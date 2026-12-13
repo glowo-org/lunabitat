@@ -6,7 +6,7 @@ The site runs as a systemd service under your own user, listening on `127.0.0.1:
 
 ```sh
 uv self update                                   # a uv that knows Python 3.14
-git clone https://github.com/GlowCheese/lunabitat ~/Programming/lunabitat
+git clone https://github.com/glowo-org/lunabitat ~/Programming/lunabitat
 cd ~/Programming/lunabitat
 cp web/.env.example web/.env                     # DATABASE_URL=postgres://lunabitat:…@localhost:5432/lunabitat
 deploy/update.sh                                 # install, migrate, build, prepare judge environments
@@ -64,12 +64,16 @@ One-time setup on the Pi:
 
 2. **Re-render the service** so it points at node's real path (a node path under `/run/user/…`, from fnm, disappears at reboot): `deploy/install-service.sh`.
 
-3. **Register the runner.** On GitHub: repository **Settings → Actions → Runners → New self-hosted runner**, pick **Linux / ARM64**, and run the download commands it shows **from your home directory** (`cd ~` first: the runner must not live inside the repository). Then configure it with the label the workflow expects (the token is on that page; don't share it):
+3. **Register the runner** at the organization level, so other repositories of `glowo-org` can deploy to the Pi with the same runner. On GitHub: organization **Settings → Actions → Runners → New runner → New self-hosted runner**, pick **Linux / ARM64**, and run the download commands it shows **from your home directory** (`cd ~` first: the runner must not live inside the repository). Then configure it with the label the workflow expects (the token is on that page; don't share it):
 
    ```sh
    cd ~/actions-runner
-   ./config.sh --url https://github.com/GlowCheese/lunabitat --token <TOKEN> --name pi5 --labels pi5 --unattended
+   ./config.sh --url https://github.com/glowo-org --token <TOKEN> --name pi5 --labels pi5 --unattended
    ```
+
+   Then, in organization **Settings → Actions → Runner groups → Default**, tick **Allow public repositories**: lunabitat is public, and without it its jobs wait for a runner forever.
+
+   Moving from a runner registered on the repository alone: stop and remove it first (`sudo ./svc.sh stop && sudo ./svc.sh uninstall`, then `./config.sh remove --token <TOKEN>` with the token from the repository's runner page, **Remove**), check that `~/actions-runner/.path` is still there (step 4), then register as above and do step 5.
 
 4. **Give the runner a PATH with node, pnpm and uv** (it does not read your shell profile):
 
@@ -84,6 +88,8 @@ One-time setup on the Pi:
 
 6. **Protect `main`.** Repository **Settings → Rules → Rulesets → New branch ruleset** for `main`: require a pull request before merging, and require the status checks `web` and `judge` (they can be picked once the workflow has run once).
 
+7. **Make every fork pull request wait for you.** For a pull request, GitHub takes the workflow from the pull request itself, so a stranger's fork could add a job for the `pi5` label and run it on the Pi. In organization **and** repository **Settings → Actions → General**, under approval for fork pull request workflows, choose **Require approval for all external contributors**, and read the diff (`.github/workflows/` first) before pressing **Approve and run**.
+
 After that, merging a pull request is the deploy: watch it in the **Actions** tab. GitHub emails you when a run fails (Settings → Notifications → Actions). Runner logs: `journalctl -u 'actions.runner.*' -f`.
 
 ## Backups and the SD card (D-009)
@@ -97,7 +103,7 @@ The Pi runs from an SD card, so it writes as little as possible and the laptop k
 ```sh
 ssh-keygen -t ed25519                     # skip if ~/.ssh/id_ed25519 exists
 ssh-copy-id glowo@<pi-address>            # key login to the Pi
-git clone https://github.com/GlowCheese/lunabitat ~/Programming/lunabitat
+git clone https://github.com/glowo-org/lunabitat ~/Programming/lunabitat
 mkdir -p ~/.config && echo 'PI=glowo@<pi-address>' > ~/.config/lunabitat-backup.env   # e.g. glowo@192.168.1.20
 ~/Programming/lunabitat/deploy/backup/install.sh
 ```
