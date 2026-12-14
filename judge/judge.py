@@ -36,7 +36,9 @@ A problem lives in problems/<slug>/:
     figures.py   optional: one function per figure of the pages, f(p) -> a drawing (judge/draw.py, D-020);
                  p is the variant's parameters, None on the overview or without variants. A page
                  shows a figure with a line of its own, `![caption](figure:name)`; `page` and `list`
-                 hand the drawings to the web, and verify draws every figure on every variant
+                 hand the drawings to the web, and verify draws every figure on every variant.
+                 `show(p) -> dict` adds numbers the text needs (a test, a reduced vector) to what
+                 the templates see, without touching the variant or its lock
                  problem.md frontmatter `samples: N` (default 2) or `samples: [0, 3]` picks the
                  visible sample tests: shown on the statement, drawn after a submission;
                  `tables: [name]` and `label_maps: [name]` tell the default drawing which arrays
@@ -242,17 +244,32 @@ def figure_names(*texts: str | None) -> list[str]:
     return sorted({n for t in texts if t for n in FIGURE.findall(t)})
 
 
+def _figures_module(slug: str):
+    """A problem's figures.py, loaded once per version of the file; None when it has none."""
+    path = PROBLEMS / slug / "figures.py"
+    if not path.is_file():
+        return None
+    key = (str(path), path.stat().st_mtime_ns)
+    if key not in _FIGURE_MODULES:
+        _FIGURE_MODULES[key] = _import(path, f"figures_{slug.replace('-', '_')}")
+    return _FIGURE_MODULES[key]
+
+
+def page_values(slug: str, p: dict) -> dict:
+    """What a page is filled with: the variant's parameters, plus the numbers figures.py's `show(p)`
+    works out for the text (D-020). Those are not part of the variant, so they never move variants.lock."""
+    module = _figures_module(slug)
+    show = getattr(module, "show", None) if module else None
+    return {**p, **show(p)} if p and callable(show) else p
+
+
 def figures(slug: str, names: list[str], p: dict | None) -> dict[str, str]:
     """Each named figure of a problem drawn for the parameters p (None: no variant), as HTML."""
     if not names:
         return {}
-    path = PROBLEMS / slug / "figures.py"
-    if not path.is_file():
+    module = _figures_module(slug)
+    if module is None:
         raise ValueError(f"{slug}: its pages name figures ({', '.join(names)}) but it has no figures.py")
-    key = (str(path), path.stat().st_mtime_ns)
-    if key not in _FIGURE_MODULES:
-        _FIGURE_MODULES[key] = _import(path, f"figures_{slug.replace('-', '_')}")
-    module = _FIGURE_MODULES[key]
     out = {}
     for name in names:
         fn = getattr(module, name.replace("-", "_"), None)
@@ -689,7 +706,10 @@ def answer_page(problem: dict, p: dict) -> tuple[dict, list[dict]]:
 
 def _filler(problem: dict, p: dict):
     """Pages and labels go through Jinja only in a problem with variants; elsewhere `{{` is LaTeX."""
-    return (lambda s: templates.render(s, p)) if problem["variants"] else (lambda s: s)
+    if not problem["variants"]:
+        return lambda s: s
+    values = page_values(problem["slug"], p)
+    return lambda s: templates.render(s, values)
 
 
 def _judge_answer(problem: dict, file: Path, variant: int | None) -> dict:

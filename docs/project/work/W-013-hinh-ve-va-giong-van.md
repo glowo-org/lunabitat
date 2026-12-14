@@ -19,4 +19,8 @@ updated: 2026-12-14
 
 **Done**: steps 1–3. `judge/draw.py`; `figures.py` drawn by `page`, `list` and verify; the web renders `![caption](figure:name)` (`web/src/lib/server/markdown.ts`) and mounts widgets (`web/src/lib/widgets/`: `linear-map`, `vectors`). Proof sheets on the dev server, `/dev/pages/<slug>?v=N` (no sign-in, dev only), and `web/scripts/proof-sheet.mjs` screenshots them with headless Chrome so agents can look at their figures. Voice and figure rules in `problems/AUTHORING.md` §2–3.
 
+Pilot (2026-12-14): Fable 5.2 rewrote `columns-of-a-matrix` with 13 figures and a widget; the generic helpers it wrote moved into `draw.py` (output unchanged on all 30 variants); primes, word captions, widget `names`/`readout` and page-sized screenshots fixed. Opus review: figures true to the numbers, no leak; fixes applied by the composer (widget settings, thin variants, wire colours, a figure for "what a drawing loses", a plainer voice, two more figures). The review's lessons are in AUTHORING §2. `show(p)` in figures.py gives the templates numbers the variant does not hold, so pages need no arithmetic in Jinja. The pilot walks through the dev web.
+
+**Next**: the owner looks at the pilot (D-020 proposed); if A, revise the other 14 linear-algebra problems the same way, one Fable composer and one Opus reviewer each, at most 3 agents at once. Several restarts of the machine stopped agents; they resume from their transcripts.
+
 **Traps**: a figure must never draw what a field asks for (the answer). SVG goes on one line in the markdown, or a blank line inside it ends marked's HTML block.
