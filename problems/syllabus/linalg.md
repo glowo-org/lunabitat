@@ -19,6 +19,7 @@ gate: vectors-gate
 
 goal: read a matrix as the map it performs, build 2D transforms from where they send the basis, and compose them in the right order.
 read: 3Blue1Brown "Linear transformations and matrices", "Matrix multiplication as composition", "Three-dimensional linear transformations", "Nonsquare matrices"; VMLS "Matrices", "Matrix multiplication".
+gate: linear-maps-gate
 
 - matrix-vector: a matrix times a vector, as a combination of columns and as dot products with rows · after: linear-combination, dot-product
 - matrix-product: a product as a composed map: order, associativity, block products · after: matrix-vector
