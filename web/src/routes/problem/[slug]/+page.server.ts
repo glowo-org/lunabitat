@@ -12,7 +12,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	const common = {
 		similar: similarTo(problem, await listProblems()),
 		recent: await listEntries(user.id, problem.slug, 5),
-		html: renderMarkdown(problem.statement)
+		html: renderMarkdown(problem.statement, problem.figures)
 	};
 	if (problem.checkpoints?.length) {
 		// D-014: the statement is an overview; the checkpoints' briefs are pages of an attempt.

@@ -1,0 +1,22 @@
+---
+id: W-013
+kind: work
+title: Figures, interactive explainers and a friendlier voice in problem pages
+summary: The owner found the linear-algebra pages text-only and dry (2026-12-14). Add per-variant figures and a small set of interactive widgets to statements, write a voice guide for composers, pilot it on one problem, then revise the bank.
+level: tech
+status: active
+links: [D-020, D-018, F-011, M-007]
+updated: 2026-12-14
+---
+**Goal**: pages a learner can see, not only read (D-020, proposed). Branch `claude/visual-statements`, on top of `claude/v3-phase1-rest`.
+
+**Plan**:
+1. Judge: `judge/draw.py`, a small SVG library (plane, grid, arrows, points, polygons, angles, a transformed grid). A problem's `figures.py` has one function per figure, taking the variant's parameters. Pages write `![caption](figure:name)`; the judge puts the SVG in its place in `page` and in the problem list. verify renders every figure on every variant.
+2. A figure function may return a widget instead: a config for an interactive Svelte component, with an SVG as its fallback. Web: mount widgets found in page HTML. First widgets: `linear-map` (drag where the basis lands; the grid, a shape and the matrix follow) and `vectors` (sum, projection, angle).
+3. Voice and figure rules in `problems/AUTHORING.md` and the composer brief.
+4. Pilot: `columns-of-a-matrix` revised by Fable 5.2 with figures, a widget and the new voice; reviewed by Opus 5.5; shown to the owner.
+5. If the owner likes it: the other 14 linear-algebra problems, then CV problems as they are touched.
+
+**Done**: steps 1–3. `judge/draw.py`; `figures.py` drawn by `page`, `list` and verify; the web renders `![caption](figure:name)` (`web/src/lib/server/markdown.ts`) and mounts widgets (`web/src/lib/widgets/`: `linear-map`, `vectors`). Proof sheets on the dev server, `/dev/pages/<slug>?v=N` (no sign-in, dev only), and `web/scripts/proof-sheet.mjs` screenshots them with headless Chrome so agents can look at their figures. Voice and figure rules in `problems/AUTHORING.md` §2–3.
+
+**Traps**: a figure must never draw what a field asks for (the answer). SVG goes on one line in the markdown, or a blank line inside it ends marked's HTML block.

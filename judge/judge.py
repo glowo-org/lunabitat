@@ -33,6 +33,10 @@ A problem lives in problems/<slug>/:
                  makes the problem scored (F-009): every test is run and the result reports
                  correct / total over all tests; AC still means every test reached `need`
     visual.py    optional: render(args, expected, got, v) -> rows, how to draw a test (judge/visual.py)
+    figures.py   optional: one function per figure of the pages, f(p) -> a drawing (judge/draw.py, D-020);
+                 p is the variant's parameters, None on the overview or without variants. A page
+                 shows a figure with a line of its own, `![caption](figure:name)`; `page` and `list`
+                 hand the drawings to the web, and verify draws every figure on every variant
                  problem.md frontmatter `samples: N` (default 2) or `samples: [0, 3]` picks the
                  visible sample tests: shown on the statement, drawn after a submission;
                  `tables: [name]` and `label_maps: [name]` tell the default drawing which arrays
@@ -87,6 +91,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import selectors
 import shutil
 import subprocess
@@ -97,6 +102,7 @@ from pathlib import Path
 
 import answers
 import catalog
+import draw
 import envs
 import grader
 import templates
@@ -212,9 +218,47 @@ def list_problems() -> list[dict]:
                 p.update({k: own[k] for k in ("title", "gist") if k in own})
                 p["skills"] = sorted({*catalog.skills_of(own), *(s for c in steps for s in catalog.skills_of(c))})
                 p["libraries"] = sorted({g for c in steps for g in c["libraries"]})
+            texts = [p["statement"]]
+            if not p["variants"]:  # these pages reach the web as they are; with variants, `page` draws them
+                texts += [t for c in p.get("checkpoints") or [] for t in (c["statement"], c["after"])]
+            try:
+                p["figures"] = figures(folder.name, figure_names(*texts), None)
+            except Exception as e:  # verify reports it; the web shows the figure as missing
+                p["figures"] = {}
+                print(f"figures of {folder.name}: {e}", file=sys.stderr)
             for k in ("dir", "key", "checkpoint", "checkpoint_statement"):
                 p.pop(k, None)
             out.append(p)
+    return out
+
+
+FIGURE = re.compile(r"^!\[[^\]\n]*\]\(figure:([\w-]+)\)[ \t]*$", re.M)
+FIGURE_MAX_KB = 160
+_FIGURE_MODULES: dict = {}
+
+
+def figure_names(*texts: str | None) -> list[str]:
+    """The figures that pages name, `![caption](figure:name)` on a line of its own (D-020)."""
+    return sorted({n for t in texts if t for n in FIGURE.findall(t)})
+
+
+def figures(slug: str, names: list[str], p: dict | None) -> dict[str, str]:
+    """Each named figure of a problem drawn for the parameters p (None: no variant), as HTML."""
+    if not names:
+        return {}
+    path = PROBLEMS / slug / "figures.py"
+    if not path.is_file():
+        raise ValueError(f"{slug}: its pages name figures ({', '.join(names)}) but it has no figures.py")
+    key = (str(path), path.stat().st_mtime_ns)
+    if key not in _FIGURE_MODULES:
+        _FIGURE_MODULES[key] = _import(path, f"figures_{slug.replace('-', '_')}")
+    module = _FIGURE_MODULES[key]
+    out = {}
+    for name in names:
+        fn = getattr(module, name.replace("-", "_"), None)
+        if not callable(fn):
+            raise ValueError(f"{slug}: figures.py has no function {name.replace('-', '_')}()")
+        out[name] = draw.to_html(fn(p))
     return out
 
 
@@ -689,7 +733,9 @@ def page(slug: str, variant: int | None = None) -> dict:
         if c["kind"] == "answer":
             entry["fields"] = answer_page(c, p)[1]
         out.append(entry)
-    return {"variant": variant if base["variants"] else None, "checkpoints": out}
+    names = figure_names(*(t for e in out for t in (e["statement"], e["after"])))
+    drawn = figures(slug, names, p if base["variants"] else None)
+    return {"variant": variant if base["variants"] else None, "checkpoints": out, "figures": drawn}
 
 
 def _draw_samples(problem: dict, folder: Path, n: int, dest: Path, prefix: str, out_dir: Path | None) -> list[dict]:
@@ -782,6 +828,7 @@ def verify(slugs: list[str]) -> bool:
             errors += catalog.wrapped_signature(statement, meta.get("entry", DEFAULTS["entry"]), str(f.relative_to(PROBLEMS)))
     for slug in slugs:
         errors += _template_errors(slug)
+        errors += _figure_errors(slug)
     for e in errors:
         print(f"catalog: {e}")
     ok = not errors
@@ -817,6 +864,36 @@ def _template_errors(slug: str) -> list[str]:
         if tagged and c["kind"] != "answer":
             errors.append(f"{c['key']}: template tags in its pages, but a {c['kind']} checkpoint does not read the variant")
     return errors
+
+
+def _figure_errors(slug: str) -> list[str]:
+    """Every figure the pages name, drawn as the web gets it: the overview's without a variant, the
+    checkpoints' on every variant (D-020). Each must be well-formed and not too large."""
+    import xml.etree.ElementTree as ET
+
+    folder = PROBLEMS / slug
+    overview = parse_frontmatter((folder / "problem.md").read_text(encoding="utf8"))[1]
+    raw = [overview, *((d / "checkpoint.md").read_text(encoding="utf8") for d in checkpoint_dirs(slug)),
+           *(_read_if(d / "after.md") for d in checkpoint_dirs(slug))]
+    if not figure_names(*raw):
+        return []
+    errors, drawn = [], []
+    try:
+        drawn.append(("overview", figures(slug, figure_names(overview), None)))
+        n = templates.count(folder)
+        for v in (range(n) if n else [None]):
+            drawn.append((f"variant {v}" if v is not None else "pages", page(slug, v)["figures"]))
+    except Exception as e:
+        return [f"{slug}: figures: {type(e).__name__}: {e}"]
+    for where, figs in drawn:
+        for name, svg in figs.items():
+            if len(svg) > FIGURE_MAX_KB * 1024:
+                errors.append(f"{slug}: figure {name} ({where}) is {len(svg) // 1024} KB, more than {FIGURE_MAX_KB}")
+            try:
+                ET.fromstring(svg)
+            except ET.ParseError as e:
+                errors.append(f"{slug}: figure {name} ({where}) is not well-formed: {e}")
+    return errors[:5]
 
 
 def _verify_one(slug: str, k: int) -> bool:

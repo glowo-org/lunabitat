@@ -51,9 +51,12 @@ export type Problem = {
 	checkpoints?: Checkpoint[];
 	/** How many variants the problem has (F-011); 0 when it has none. */
 	variants?: number;
+	/** Drawings its pages name, `![caption](figure:name)` → SVG or widget HTML (D-020): from `judge.py
+	 * list` for the overview and the pages of a problem without variants, from `judge.py page` for a variant. */
+	figures?: Record<string, string>;
 };
 
-export type ProblemSummary = Omit<Problem, 'statement' | 'checkpoints'> & {
+export type ProblemSummary = Omit<Problem, 'statement' | 'checkpoints' | 'figures'> & {
 	checkpoints?: Omit<Checkpoint, 'statement' | 'after'>[];
 };
 
