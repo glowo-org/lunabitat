@@ -5,7 +5,7 @@
 //   node web/scripts/proof-sheet.mjs <slug> [--v N] [--page K] [--out DIR] [--height PX] [--base URL]
 //
 // Without --page, every page of variant N (default 0): the overview, then each checkpoint's brief
-// and after pages. Prints the files written.
+// and after pages, each screenshot as tall as the page. Prints the files written.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -29,12 +29,19 @@ const html = await res.text();
 const count = Number(/data-count="(\d+)"/.exec(html)?.[1] ?? 0);
 const pages = opt('page') !== undefined ? [Number(opt('page'))] : [...Array(count).keys()];
 
+const chrome = (extra, url) =>
+	execFileSync('google-chrome', ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=3000', ...extra, url], {
+		stdio: ['ignore', 'pipe', 'ignore'],
+		timeout: 60_000,
+		encoding: 'utf8'
+	});
+
 for (const k of pages) {
+	const url = `${sheet}&page=${k}`;
 	const file = path.join(out, `${slug}-v${v}-p${k}.png`);
-	execFileSync(
-		'google-chrome',
-		['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=3000', `--window-size=900,${opt('height', '2000')}`, `--screenshot=${file}`, `${sheet}&page=${k}`],
-		{ stdio: 'ignore', timeout: 60_000 }
-	);
+	// the page measures itself (data-height on <body>), unless --height says otherwise
+	const measured = Number(/data-height="(\d+)"/.exec(chrome(['--window-size=900,1000', '--dump-dom'], url))?.[1] ?? 2000);
+	const height = Number(opt('height', String(Math.min(measured + 8, 12000))));
+	chrome([`--window-size=900,${height}`, `--screenshot=${file}`], url);
 	console.log(file);
 }

@@ -9,6 +9,8 @@
 	  shape    corners of a shape to carry along, e.g. a letter (optional)
 	  points   [{ at: [x, y], label: "x" }] points to carry along (optional)
 	  fixed    true: show the map without letting it be dragged
+	  names    labels of the two arrows (default ["Ae_1", "Ae_2"]; `_1` becomes a subscript)
+	  readout  what to show under the plane: any of "matrix", "det" (default both)
 -->
 <script lang="ts">
 	import { COLOURS, SIZE, View, fmt, head, shaftEnd, type Vec } from './plane';
@@ -21,6 +23,8 @@
 		shape?: number[][];
 		points?: { at: number[]; label?: string }[];
 		fixed?: boolean;
+		names?: string[];
+		readout?: string[];
 	};
 	let { config }: { config: Config } = $props();
 
@@ -46,6 +50,9 @@
 	const square = $derived([[0, 0], cols[0], [cols[0][0] + cols[1][0], cols[0][1] + cols[1][1]], cols[1]] as Vec[]);
 	const shape = $derived((config.shape ?? []).map((p) => map(p as Vec)));
 	const O = $derived(view.px([0, 0]));
+	const SUB: Record<string, string> = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+	const names = $derived((config.names ?? ['Ae_1', 'Ae_2']).map((n) => n.replace(/_(\d)/g, (_, d: string) => SUB[d])));
+	const readout = $derived(new Set(config.readout ?? ['matrix', 'det']));
 
 	const poly = (pts: Vec[]) => pts.map((p) => view.px(p).join(',')).join(' ');
 
@@ -102,7 +109,7 @@
 			{@const end = shaftEnd(O, tip)}
 			<line x1={O[0]} y1={O[1]} x2={end[0]} y2={end[1]} stroke={colour} stroke-width="2.6" />
 			<polygon points={head(O, tip)} fill={colour} />
-			<text x={tip[0] + 10} y={tip[1] - 10} class="lbl" fill={colour}>{i === 0 ? 'Ae₁' : 'Ae₂'}</text>
+			<text x={tip[0] + 10} y={tip[1] - 10} class="lbl" fill={colour}>{names[i]}</text>
 			{#if !config.fixed}
 				<circle
 					cx={tip[0]}
@@ -126,11 +133,11 @@
 	</svg>
 
 	<div class="readout">
-		<span class="matrix" aria-label="The matrix">
+		{#if readout.has('matrix')}<span class="matrix" aria-label="The matrix">
 			<span class="col" style:color={COLOURS.blue}><span>{fmt(cols[0][0])}</span><span>{fmt(cols[0][1])}</span></span>
 			<span class="col" style:color={COLOURS.orange}><span>{fmt(cols[1][0])}</span><span>{fmt(cols[1][1])}</span></span>
-		</span>
-		<span>
+		</span>{/if}
+		{#if readout.has('det')}<span>
 			det = {fmt(det)}
 			<span class="muted">
 				{#if det === 0}
@@ -139,7 +146,7 @@
 					· areas × {fmt(Math.abs(det))}{det < 0 ? ', flipped' : ''}
 				{/if}
 			</span>
-		</span>
+		</span>{/if}
 		{#if !config.fixed}
 			<button type="button" onclick={() => (cols = start())}>Reset</button>
 		{/if}

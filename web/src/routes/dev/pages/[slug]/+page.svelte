@@ -2,6 +2,14 @@
 	import { widgets } from '$lib/widgets';
 
 	let { data } = $props();
+
+	// The height of the laid-out sheet, for web/scripts/proof-sheet.mjs to size its screenshot.
+	$effect(() => {
+		void data.pages;
+		requestAnimationFrame(() => {
+			document.body.dataset.height = String(document.documentElement.scrollHeight);
+		});
+	});
 </script>
 
 <svelte:head><title>{data.title} · proof sheet</title></svelte:head>
