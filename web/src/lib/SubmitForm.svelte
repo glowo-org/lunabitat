@@ -156,6 +156,12 @@
 				numbers in the boxes below: decimals, or exact forms such as <code>2/3</code>, <code>-sqrt(3)/2</code>,
 				<code>pi/4</code>, <code>2^-3</code>
 			</dd>
+			<dt>Functions</dt>
+			<dd>
+				<code>sqrt</code>, <code>abs</code>, <code>exp</code>, <code>log</code>; <code>sin</code>, <code>cos</code>,
+				<code>tan</code> of radians; <code>asin</code>, <code>acos</code>, <code>atan</code>,
+				<code>atan2(y, x)</code> give radians (degrees: <code>acos(1/3)*180/pi</code>)
+			</dd>
 			{#if tolerance !== undefined}
 				<dt>Accepted</dt>
 				<dd>within {tolerance} of the exact value; every box must be right</dd>
