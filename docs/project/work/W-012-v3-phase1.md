@@ -4,9 +4,9 @@ kind: work
 title: v3 phase 1 (D-019): skill graph, number and matrix answers, variants, first linear-algebra blocks
 summary: The first round of D-019 A, which goes end to end on a small subject. It covers the skill graph with prerequisites and blocks, the number and matrix answer kinds, variants, and linear-algebra blocks 1–3 with their problems and gates.
 level: tech
-status: blocked
+status: active
 links: [D-019, D-016, F-010, F-011, D-018, R-001]
-updated: 2026-12-10
+updated: 2026-12-14
 ---
 **Goal**: phase 1 of D-019 A. Design sketch in R-001.
 
@@ -33,8 +33,12 @@ Free-shape fields no longer show the expected shape in a wrong answer's hint. Ju
 
 Composed, reviewed (Opus) and walked on the dev web: `mix-two-colours`, `descriptor-angles`, `split-along-a-line`, `cross-product-lines` (block `vectors`) and `columns-of-a-matrix` (block `linear-maps`). The review fixes after Fable's limit ran out were applied by the orchestrator.
 
-**Waiting for Fable** (owner, 2026-12-10): a PR for what is done now; the remaining 10 problems wait for Fable, while the owner tries the first five.
+Round 2 (from 2026-12-14) on `claude/v3-phase1-rest`:
+- Composed, reviewed, fixed, locked, walked on the dev web and committed: `vectors-gate` (its `gate:` line is in `linalg.md`), `rows-and-transposes` (checkpoint 3 now always asks l = Fᵀx'), `build-a-transform` (checkpoint 4 redesigned as setting a slanted stroke upright), `rotate-about-centre`, `eliminate-by-hand` (checkpoint 4 has the learner assemble L).
+- The answer form lists the functions an entry may use (commit e90aa82).
+- In the working tree: `linear-maps-gate` (review fixes being applied: checkpoint 4 on the steps in the other order, every variant on screen), `area-scale-and-inverse` (review running), `count-the-solutions` (being composed).
+- Fable's 5-hour limit stopped all three composers once (resumed); a reboot wiped the scratchpad, and the two briefs were restored from the session transcript.
 
-**Next**: Fable's limit resets 2026-12-14 06:00. Left: `vectors-gate`, the other four of `linear-maps` (`build-a-transform`, `rows-and-transposes`, `rotate-about-centre`, `linear-maps-gate`) and all five of `linear-systems`. Then the `gate:` lines in `linalg.md`, the bank verify, the dev web walk and a PR. The shared composer brief (rules learnt in review: no guessable fields, rejection rules written out in `variants.py`, `make(rng, index)` to spread modes) lives in the session scratchpad; its rules are now in `problems/AUTHORING.md`.
+**Next**: compose `lu-partial-pivoting` and `linear-systems-gate`, at most 3 agents at once, reviewers one at a time. Then the remaining `gate:` lines, `reviewer:` lines, `judge.py lock`, the bank verify, the dev web walk, and a PR (ask the owner before pushing).
 
 **Traps**: skill ids are global, so moving a skill to another file breaks no problem. A gate is an ordinary multi-step problem until the roadmap page exists (phase 2).

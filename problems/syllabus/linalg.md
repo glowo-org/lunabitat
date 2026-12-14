@@ -8,6 +8,7 @@ Reading for the whole subject: 3Blue1Brown, *Essence of linear algebra* (https:/
 
 goal: compute and picture linear combinations, lengths, angles and projections, and use the cross product for normals, areas and orientation.
 read: 3Blue1Brown "Vectors", "Linear combinations, span, and basis vectors", "Dot products and duality", "Cross products"; VMLS "Vectors", "Norm and distance".
+gate: vectors-gate
 
 - linear-combination: vectors as arrows and as arrays; linear combinations and their span in 2D and 3D
 - dot-product: dot product, norm, distance, angle and cosine similarity · after: linear-combination
