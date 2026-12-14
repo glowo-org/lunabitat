@@ -4,11 +4,11 @@ kind: feature
 title: Lộ trình gồm các khối kỹ năng nối nhau, mỗi khối có bài chốt
 summary: Trang lộ trình vẽ các khối (mỗi khối vài kỹ năng gần nhau) theo thứ tự cần học; mỗi khối có mục tiêu, bài luyện và một bài chốt xác nhận đã vững trước khi đi tiếp.
 level: owner
-status: accepted
+status: building
 version: v3
 area: problems
 links: [I-002, D-013, D-014, D-016, F-001]
-updated: 2026-12-10
+updated: 2026-12-14
 ---
 **Problem**: Bạn "không biết học gì tiếp" (I-002), và không biết đã vững một chủ đề chưa.
 

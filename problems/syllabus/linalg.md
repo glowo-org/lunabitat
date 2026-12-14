@@ -30,6 +30,7 @@ gate: linear-maps-gate
 
 goal: decide whether Ax = b has no, one or infinitely many solutions, solve it by elimination, and know when a matrix is invertible and what its determinant measures.
 read: 3Blue1Brown "The determinant", "Inverse matrices, column space and null space"; VMLS "Linear equations", "Matrix inverses"; 18.06 lectures 2–10.
+gate: linear-systems-gate
 
 - elimination: Gaussian elimination, pivots, row echelon form and the LU factorisation · after: matrix-vector
 - rank-nullspace: rank, column space and null space; the whole solution set of Ax = b · after: elimination

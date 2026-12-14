@@ -4,7 +4,7 @@ kind: work
 title: v3 phase 1 (D-019): skill graph, number and matrix answers, variants, first linear-algebra blocks
 summary: The first round of D-019 A, which goes end to end on a small subject. It covers the skill graph with prerequisites and blocks, the number and matrix answer kinds, variants, and linear-algebra blocks 1–3 with their problems and gates.
 level: tech
-status: active
+status: blocked
 links: [D-019, D-016, F-010, F-011, D-018, R-001]
 updated: 2026-12-14
 ---
@@ -33,12 +33,8 @@ Free-shape fields no longer show the expected shape in a wrong answer's hint. Ju
 
 Composed, reviewed (Opus) and walked on the dev web: `mix-two-colours`, `descriptor-angles`, `split-along-a-line`, `cross-product-lines` (block `vectors`) and `columns-of-a-matrix` (block `linear-maps`). The review fixes after Fable's limit ran out were applied by the orchestrator.
 
-Round 2 (from 2026-12-14) on `claude/v3-phase1-rest`:
-- Composed, reviewed, fixed, locked, walked on the dev web and committed: `vectors-gate` (its `gate:` line is in `linalg.md`), `rows-and-transposes` (checkpoint 3 now always asks l = Fᵀx'), `build-a-transform` (checkpoint 4 redesigned as setting a slanted stroke upright), `rotate-about-centre`, `eliminate-by-hand` (checkpoint 4 has the learner assemble L).
-- The answer form lists the functions an entry may use (commit e90aa82).
-- In the working tree: `linear-maps-gate` (review fixes being applied: checkpoint 4 on the steps in the other order, every variant on screen), `area-scale-and-inverse` (review running), `count-the-solutions` (being composed).
-- Fable's 5-hour limit stopped all three composers once (resumed); a reboot wiped the scratchpad, and the two briefs were restored from the session transcript.
+Round 2 (2026-12-14) on `claude/v3-phase1-rest`: the other 10 problems composed (Fable 5.2), reviewed (Opus 5.5), fixed, locked, walked on the dev web and committed. Blocks `vectors`, `linear-maps` and `linear-systems` each have 5 problems and a gate (`gate:` lines in `linalg.md`). `count-the-solutions` is the first use of `up_to: span`; `lu-partial-pivoting` is a code problem. The answer form lists the functions an entry may use (e90aa82). Bank verify and `pnpm check` pass.
 
-**Next**: compose `lu-partial-pivoting` and `linear-systems-gate`, at most 3 agents at once, reviewers one at a time. Then the remaining `gate:` lines, `reviewer:` lines, `judge.py lock`, the bank verify, the dev web walk, and a PR (ask the owner before pushing).
+**Next**: push the branch and open a PR (waits for the owner's go-ahead). After deploy, check `lu-partial-pivoting` timing on the Pi: a solution with a double loop (one numpy row operation per row) must pass, and a pure-Python triple loop over lists should be TLE; on the desktop they are 2× under and 3× over the limit at n = 600. Then this item is done; the roadmap page is phase 2.
 
 **Traps**: skill ids are global, so moving a skill to another file breaks no problem. A gate is an ordinary multi-step problem until the roadmap page exists (phase 2).
