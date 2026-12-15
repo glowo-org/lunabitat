@@ -13,17 +13,8 @@ An augmentation pipeline stretches a photo, then turns it. A warp turns an image
 
 A product has an order, and that is where the bugs are. Swap two factors and the code still runs, the shapes still fit, and the numbers that come out look as good as the right ones.
 
-*Points as Rows* defined the product of two matrices and said in one line that its factors cannot be swapped. This problem is about that line. It builds on the matrices of *Rotation, Scale, Shear, Mirror*, on the product and the rule $(AB)x = A(Bx)$ of *Points as Rows*, and on the pixel $(x, y)$ written as $(x, y, 1)$ in *Normals, Areas and Lines Through Points*. Everything is done by hand.
+*Points as Rows* defined the product of two matrices and said in one line that its factors cannot be swapped. This problem is about that line. It builds on the matrices of *Rotation, Scale, Shear, Mirror*, on the product and the rule $(AB)x = A(Bx)$ of *Points as Rows*, and on the pixel $(x, y)$ written as $(x, y, 1)$ in *Normals, Areas and Lines Through Points*. Everything is done by hand: you type matrices and points into a form, and every attempt draws other numbers.
 
-There are four short checkpoints. Each asks for matrices or points, which you type into a form, and every attempt draws other numbers.
-
-1. **Checkpoint 1**: a stretch and a rotation, used by two pipelines.
-2. **Checkpoint 2**: an image, to be turned about its centre.
-3. **Checkpoint 3**: two motions of space, to be made into one.
-4. **Checkpoint 4**: one point, followed step by step.
-
-A checkpoint opens once the one before it is accepted. After each, a short page looks back at what your numbers mean, and the last one shows where vision chains maps in the same way.
-
-Two conventions hold throughout. Vectors are columns, and a matrix acts on the vector to its right. And every rotation is handed to you as a matrix, entries and all: there is no angle to find and no sense of rotation to work out. Read each page for the order in which its maps act, because that changes from one checkpoint to the next and from one attempt to the next.
+Two conventions hold throughout. Vectors are columns, and a matrix acts on the vector to its right. And every rotation is handed to you as a matrix, entries and all: there is no angle to find and no sense of rotation to work out. Read each page for the order in which its maps act, because that changes from one page to the next and from one attempt to the next.
 
 Pencil and paper are enough. Most answers are whole numbers, and the others are fractions with a 5 below the line.

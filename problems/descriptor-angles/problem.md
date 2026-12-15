@@ -25,7 +25,4 @@ where $\theta$, between $0^\circ$ and $180^\circ$, is the angle between them.
 
 The descriptors of this problem have 3 or 4 small integer entries, so that pencil and paper are enough. Nothing in it changes at 128 entries.
 
-1. **Checkpoint 1**: a query descriptor and one candidate. You measure the pair.
-2. **Checkpoint 2**: the same query and three candidates. You say which of them is nearest.
-
-There is no code to write: each checkpoint is a short form of numbers, and every attempt draws descriptors of its own. The second checkpoint opens once the first is accepted, and a page after each looks back at what the numbers mean.
+There is no code to write: you type numbers into a short form, and every attempt draws descriptors of its own.

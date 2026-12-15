@@ -53,11 +53,8 @@ np.concatenate([K[1].ravel(), gamma[1], beta[1], mean[1], var[1], K[2].ravel(), 
 
 The four blocks take 208, 4736, 18 688 and 74 240 numbers.
 
-## Checkpoints
+## The new runes
 
-In both checkpoints you get the backbone and a handful of labelled pictures of **20 runes it has never seen**: none of them is among its 200. The class ids `0..19` are dealt anew in every test, and so is the choice of runes: each test picks its twenty from 60 that the backbone has never seen.
+You get the backbone and a handful of labelled pictures of **20 runes it has never seen**: none of them is among its 200. The class ids `0..19` are dealt anew in every test, and so is the choice of runes: each test picks its twenty from 60 that the backbone has never seen. You hand in a classifier that stands on the backbone, and the judge runs it on pictures you have not seen.
 
-1. **Checkpoint 1**: five pictures of each rune. You hand in a classifier that stands on the backbone, and the judge runs it on pictures you have not seen.
-2. **Checkpoint 2**: twenty runes again, on new pictures, eight of each. Again the judge runs what you hand in on pictures you have not seen.
-
-The second checkpoint opens once the first is accepted. Both run on the judge's GPU within a time budget, with numpy and PyTorch (`torch`, without torchvision). Between the checkpoints and at the end, a page or two look back at what you have just built: what a backbone knows, and why nearly everybody starts from one.
+Your code runs on the judge's GPU within a time budget, with numpy and PyTorch (`torch`, without torchvision).

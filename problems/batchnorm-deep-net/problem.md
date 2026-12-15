@@ -15,9 +15,4 @@ Open the code of almost any vision network of the last ten years and between eac
 
 The unusual part is where the mean and the standard deviation come from: the batch itself. What the layer does to one picture depends on the other pictures that happen to be in the batch with it. No layer you have met so far does that, and it shapes everything about this one: its gradient, the way it is trained, and the way it is used afterwards.
 
-There are two checkpoints:
-
-1. **Checkpoint 1**: one batch normalisation layer by hand, in numpy. You compute its output for a batch and the gradients it owes to backpropagation.
-2. **Checkpoint 2**: a network of twenty layers, trained in PyTorch on the judge's GPU within a time budget. You hand in its weights, and the judge runs it on pictures it has not seen.
-
-The second checkpoint opens once the first is accepted. Between them and at the end, a few pages look back at what you have just built: what the formulas mean, what the numbers inside your network were doing, and what the papers say about why this layer works.
+Part of the work is in numpy, by hand, and part is training in PyTorch on the judge's GPU, within a time budget.

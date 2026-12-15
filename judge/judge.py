@@ -53,8 +53,8 @@ A problem lives in problems/<slug>/:
     wrong/       optional: solutions that must fail; the filename starts with the verdict they
                  must get, e.g. tle_naive.py, wa_off_by_one.py, rte_shape.py
 
-A multi-step problem (D-011) keeps only its overview in problem.md (context, goal, what each
-checkpoint asks for, but not what changes at a later one) and has one folder per checkpoint,
+A multi-step problem (D-011) keeps only its opening in problem.md (context, goal, conventions;
+never a list of its checkpoints, which the learner finds in the attempt) and has one folder per checkpoint,
 problems/<slug>/checkpoints/NN-name/, holding checkpoint.md (frontmatter that overrides the
 problem's, e.g. `title`, `kind`, `needs`, `time_budget`, plus that step's brief) and the files
 above (gen.py, ref.py, check.py, visual.py, wrong/), and optionally after.md: pages shown once the

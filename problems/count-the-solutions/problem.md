@@ -15,18 +15,7 @@ Counting the equations does not answer it. Three equations can say the same thin
 
 This is the third problem of the block on linear systems. It builds on the elimination of *Three Matches, One Affine Map*, and on the pixels $(x, y, 1)$ and lines $(a, b, c)$ of *Normals, Areas and Lines Through Points*. And it starts where *Undoing a Warp* stopped. That problem found a matrix that sends a vector to zero, so that no map leads back, and it left two questions open: how much such a matrix throws away, and what that does to the solutions of a system of equations.
 
-Three things are new here: elimination carried on to a form that can be read at a glance, matrices that send more than one direction to zero, and systems with a right-hand side that is not zero. Everything is done by hand.
-
-## Checkpoints
-
-There are four. Each asks for numbers, vectors or a matrix, which you type into a form, and every attempt draws other numbers.
-
-1. **Checkpoint 1**: three lines of an image, and elimination carried to its end.
-2. **Checkpoint 2**: the vectors that a matrix sends to zero.
-3. **Checkpoint 3**: three samples of a stereo camera, one of them missing.
-4. **Checkpoint 4**: the same three pixels in two later frames.
-
-A checkpoint opens once the one before it is accepted. After each, a short page looks back at what your numbers mean, and the last one shows where vision counts solutions in the same way.
+Three things are new here: elimination carried on to a form that can be read at a glance, matrices that send more than one direction to zero, and systems with a right-hand side that is not zero. Everything is done by hand: you type numbers, vectors and matrices into a form, and every attempt draws other numbers.
 
 Vectors are columns, and a matrix acts on the vector to its right. A pixel is $(x, y)$ with $x$ to the right and $y$ down, though no answer depends on which way $y$ points.
 
