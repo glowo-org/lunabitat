@@ -27,13 +27,13 @@ The angle is doubled because $e_1$ has to reach the line and then go as far agai
 
 ## A mirror is not a turn
 
-The first column of $M$ is also the first column of the turn by $2\varphi = {{ mirror.show.double }}^\circ$; call that turn $T$. Both maps send $e_1$ to the same place. They differ on $e_2$.
+![The turn $T$ by $2\varphi$ and your mirror $M$ on the letter F (dashed: before). $e_1$ lands on the same place; $e_2$ lands on opposite points, and only the mirror makes the F read backwards.](figure:mirror_vs_turn)
+
+Look at the two blue arrows: the turn by $2\varphi = {{ mirror.show.double }}^\circ$, call it $T$, sends $e_1$ to the same place as your mirror. So the first column of $M$ is also the first column of $T$. The two maps differ on $e_2$, the orange arrow.
 
 $$
 T = {{ mirror.show.turn | tex }} \qquad M = {{ mirror.show.M | tex }}
 $$
-
-![The turn $T$ and your mirror $M$ on the letter F (dashed: before). $e_1$ lands on the same place; $e_2$ lands on opposite points, and only the mirror makes the F read backwards.](figure:mirror_vs_turn)
 
 The turn keeps $e_2$ a quarter turn ahead of $e_1$, at ${{ mirror.show.turn_e2_at }}^\circ$. The mirror puts it a quarter turn behind, at ${{ mirror.show.e2_at }}^\circ$, the opposite point of the circle. So the step from $e_1$ to $e_2$ goes one way round before the mirror and the other way round after it. The sheet has been turned over, and writing on it reads backwards. No turn does that, so no rotation matrix is a mirror, whatever its angle.
 

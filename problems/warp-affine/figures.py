@@ -12,7 +12,7 @@ import math
 
 from draw import Plane, row
 
-# A letter F of 4 x 5 pixels: one is dark. It shows a turn, a shear or a mirror at a glance.
+# A letter F of 4 x 5 pixels: one is bright, as in an image. It shows a turn, a shear or a mirror at a glance.
 F_IMAGE = [[1, 1, 1, 1],
            [1, 0, 0, 0],
            [1, 1, 1, 0],
@@ -20,7 +20,9 @@ F_IMAGE = [[1, 1, 1, 1],
            [1, 0, 0, 0]]
 DARK, PALE = "#4b5563", "#e5e7eb"
 ROLES_M = [[1.0, 0.5, 7.5], [-0.35, 0.9, 1.6]]  # the map of `roles_of_m`: shear and turn, then a shift
-HOLES_M = [[1.45, -0.38, 1.2], [0.38, 1.45, 0.4]]  # `forward_and_inverse`: grows by 1.5 and turns 15°
+HOLES_M = [[1.5, -0.5, 2.25], [0.5, 1.5, 0.25]]  # `forward_and_inverse`: grows by 1.6 and turns 18°;
+# its entries are halves and its shift quarters, so every pushed centre lands a quarter of a pixel
+# from the border of the output pixel it falls in, never on a border
 HOLES_SIZE = 5                                      # its input is 5 x 5 pixels
 
 
@@ -45,9 +47,11 @@ def _image(f, image, M=None, opacity=1.0):
     """The pixels of `image` as filled squares, carried by M when it is given."""
     for y, line in enumerate(image):
         for x, v in enumerate(line):
-            f.polygon(_square(x, y, M), DARK if v else PALE, opacity=opacity, stroke=False)
-    # the pixel borders, thin and white, so that single pixels stay visible
+            f.polygon(_square(x, y, M), PALE if v else DARK, opacity=opacity, stroke=False)
+    # the pixel borders, thin and white, so that single pixels stay visible, and the image's outline
     h, w = len(image), len(image[0])
+    outline = [(-0.5, -0.5), (w - 0.5, -0.5), (w - 0.5, h - 0.5), (-0.5, h - 0.5)]
+    f.polygon([_apply(M, q) for q in outline] if M else outline, "gray", opacity=0, width=1.2)
     for x in range(w + 1):
         a, b = (x - 0.5, -0.5), (x - 0.5, h - 0.5)
         f.segment(_apply(M, a) if M else a, _apply(M, b) if M else b, "#ffffff", width=1)
@@ -86,7 +90,7 @@ def roles_of_m(p):
     _halo(f, (0, 0), (0, 1), "orange")
     _halo(f, t, a1, "blue")
     _halo(f, t, a2, "orange")
-    f.label((t[0] + a1[0], t[1] + a1[1]), "a_1", "blue", offset=(4, -16), anchor="start")
+    f.label(_apply(M, (1, -0.5)), "a_1", "blue", offset=(0, -14))  # above the output's top edge, off its pixels
     f.label((t[0] + a2[0], t[1] + a2[1]), "a_2", "orange", offset=(-14, 4), anchor="end")
     f.point((0, 0), color="purple", r=3.4)
     f.point(t, color="purple", r=3.4)
@@ -99,7 +103,7 @@ def roles_of_m(p):
 
 def forward_and_inverse(p):
     """Left: the centres of a 5 x 5 input pushed through HOLES_M, each rounded to the output pixel it
-    falls in; output pixels inside the warped image that no input pixel reaches are red. Right: the
+    falls in (pale blue); output pixels inside the warped image that no input pixel reaches are red. Right: the
     centre of every output pixel inside the warped image pulled back through M^-1 into the input."""
     M, n = HOLES_M, HOLES_SIZE
     inv = _inverse(M)
@@ -120,6 +124,8 @@ def forward_and_inverse(p):
     for X in range(box_x[0], box_x[1] + 1):
         for Y in range(box_y[0], box_y[1] + 1):
             out.polygon(_square(X, Y), "light", opacity=0, width=0.8)
+    for X, Y in hit:
+        out.polygon(_square(X, Y), "blue", opacity=0.13, stroke=False)
     for X, Y in inside:
         if (X, Y) not in hit:
             out.polygon(_square(X, Y), "red", opacity=0.35, stroke=False)
@@ -180,7 +186,7 @@ def inside_or_not(p):
     """A 4 x 3 input. The source point must lie in the dashed rectangle through the outer pixel
     centres; a point in the outer half of an edge pixel is already outside."""
     w, h = 4, 3
-    image = [[0] * w for _ in range(h)]
+    image = [[1] * w for _ in range(h)]
     f = Plane(x=(-1.4, w + 0.4), y=(-1.2, h + 0.2), y_down=True, scale=60, pad=14)
     _image(f, image)
     f.polygon([(0, 0), (w - 1, 0), (w - 1, h - 1), (0, h - 1)], "green", opacity=0.08, width=1.6, dashed=True)

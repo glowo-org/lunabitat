@@ -52,7 +52,7 @@ $$
 {% if turn.frame == "image" -%}
 An augmentation pipeline has to do this to its labels. When it turns a training image, every keypoint and every corner of a box goes through the same matrix. If not, the labels no longer sit on the things they name. Here the origin was at the centre of the image. With the origin in the top-left corner, where pixel indices have it, a turn about the centre also needs a shift. A later problem of this block covers it.
 {%- else -%}
-A training pipeline that turns its images by a random angle (data augmentation) has to do this to its labels: every keypoint and every corner of a box goes through the same matrix as the picture, or the labels no longer sit on the things they name. The pipeline works in image coordinates, where $y$ points down. There, a turn that looks {{ turn.sense }} has the other of the two matrices.
+A training pipeline that turns its images by a random angle (data augmentation) has to do this to its labels: every keypoint and every corner of a box goes through the same matrix as the picture, or the labels no longer sit on the things they name. The pipeline works in image coordinates, where $y$ points down. There, a turn that looks {{ turn.sense }} has the matrix of the slip above: the minus sign moves to the other sine.
 {%- endif %}
 
 ## Next

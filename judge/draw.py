@@ -334,17 +334,39 @@ class Plane(_Drawing):
             self._label((V[0] + r * math.cos(mid), V[1] + r * math.sin(mid)), label, color)
         return self
 
-    def turn_arrow(self, centre, radius: float, start: float, end: float, color: str = "gray", width: float = 1.6,
-                   label: str | None = None):
-        """A curved arrow on the circle of `radius` (units) about `centre`, from the angle `start` to `end` in
-        degrees, counted from the x axis towards the y axis (so it turns the way the page's y axis says)."""
+    @staticmethod
+    def arc_segments(centre, radius: float, start: float, end: float) -> list:
+        """The arc of `turn_arrow` as short segments in the problem's coordinates, for `place(avoid=…)`."""
         steps = max(8, int(abs(end - start) / 6))
-        pts = [self.px((centre[0] + radius * math.cos(math.radians(start + (end - start) * k / steps)),
-                        centre[1] + radius * math.sin(math.radians(start + (end - start) * k / steps))))
-               for k in range(steps + 1)]
-        path = " ".join(f"{'M' if k == 0 else 'L'} {_n(x)} {_n(y)}" for k, (x, y) in enumerate(pts[:-1]))
-        self._add(3, f'<path d="{path}" fill="none" stroke="{colour(color)}" stroke-width="{width}" stroke-linecap="round"/>')
-        self._arrow(pts[-3], pts[-1], color, width)
+        pts = [(centre[0] + radius * math.cos(math.radians(start + (end - start) * k / steps)),
+                centre[1] + radius * math.sin(math.radians(start + (end - start) * k / steps))) for k in range(steps + 1)]
+        return list(zip(pts, pts[1:]))
+
+    def turn_arrow(self, centre, radius: float, start: float, end: float, color: str = "gray", width: float = 1.6,
+                   label: str | None = None, head: bool = True):
+        """A curved arrow on the circle of `radius` (units) about `centre`, from the angle `start` to `end` in
+        degrees, counted from the x axis towards the y axis (so it turns the way the page's y axis says).
+        `head=False` draws the bare arc, e.g. to mark an angle. `arc_segments` gives the same arc to avoid."""
+        segs = self.arc_segments(centre, radius, start, end)
+        pts = [self.px(segs[0][0])] + [self.px(b) for _, b in segs]
+        size = 10.0
+        if head:  # the arc runs into the base of the head, which points along the arc's end
+            tip = pts[-1]
+            t = math.radians(end)
+            sign = 1 if end >= start else -1
+            # the tangent of the circle at the end, in pixels (y flips unless the plane is a screen)
+            dx, dy = -math.sin(t) * sign, math.cos(t) * sign
+            ux, uy = dx, (dy if self.y_down else -dy)
+            bx, by = tip[0] - ux * size, tip[1] - uy * size
+            while len(pts) > 2 and math.hypot(pts[-2][0] - tip[0], pts[-2][1] - tip[1]) < size:
+                pts.pop(-2)
+            pts[-1] = (bx, by)
+        path = " ".join(f"{'M' if k == 0 else 'L'} {_n(x)} {_n(y)}" for k, (x, y) in enumerate(pts))
+        self._add(3, f'<path d="{path}" fill="none" stroke="{colour(color)}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>')
+        if head:
+            w = size * 0.42
+            head_pts = [tip, (bx - uy * w, by + ux * w), (bx + uy * w, by - ux * w)]
+            self._add(3, f'<polygon points="{" ".join(f"{_n(x)},{_n(y)}" for x, y in head_pts)}" fill="{colour(color)}"/>')
         if label:
             mid = math.radians((start + end) / 2)
             at = (centre[0] + (radius * 1.25) * math.cos(mid), centre[1] + (radius * 1.25) * math.sin(mid))
@@ -373,7 +395,8 @@ class Plane(_Drawing):
             k += 1
         k = math.ceil(self.y0 / step)
         while k * step <= self.y1:
-            self.note((self.x0, k * step), _fmt(k * step), offset=(-6, 0), anchor="end")
+            if abs(k * step - bottom) > 1e-9:  # the corner holds the first x number already
+                self.note((self.x0, k * step), _fmt(k * step), offset=(-6, 0), anchor="end")
             k += 1
         return self
 
