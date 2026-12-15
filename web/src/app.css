@@ -146,7 +146,8 @@ textarea {
 	margin: 1.2rem 0;
 	text-align: center;
 }
-.figure svg {
+/* the drawing itself only: KaTeX draws \sqrt in a caption with an SVG of its own */
+.figure > svg {
 	max-width: 100%;
 	height: auto;
 }

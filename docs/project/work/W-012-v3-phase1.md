@@ -4,9 +4,9 @@ kind: work
 title: v3 phase 1 (D-019): skill graph, number and matrix answers, variants, first linear-algebra blocks
 summary: The first round of D-019 A, which goes end to end on a small subject. It covers the skill graph with prerequisites and blocks, the number and matrix answer kinds, variants, and linear-algebra blocks 1–3 with their problems and gates.
 level: tech
-status: blocked
+status: active
 links: [D-019, D-016, F-010, F-011, D-018, R-001]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 **Goal**: phase 1 of D-019 A. Design sketch in R-001.
 
@@ -35,6 +35,6 @@ Composed, reviewed (Opus) and walked on the dev web: `mix-two-colours`, `descrip
 
 Round 2 (2026-12-14) on `claude/v3-phase1-rest`: the other 10 problems composed (Fable 5.2), reviewed (Opus 5.5), fixed, locked, walked on the dev web and committed. Blocks `vectors`, `linear-maps` and `linear-systems` each have 5 problems and a gate (`gate:` lines in `linalg.md`). `count-the-solutions` is the first use of `up_to: span`; `lu-partial-pivoting` is a code problem. The answer form lists the functions an entry may use (e90aa82). Bank verify and `pnpm check` pass.
 
-**Next**: push the branch and open a PR (waits for the owner's go-ahead). After deploy, check `lu-partial-pivoting` timing on the Pi: a solution with a double loop (one numpy row operation per row) must pass, and a pure-Python triple loop over lists should be TLE; on the desktop they are 2× under and 3× over the limit at n = 600. Then this item is done; the roadmap page is phase 2.
+**Next**: the PR from `claude/visual-statements` (it holds this branch and the first part of W-013; the owner asked for it on 2026-12-15) is merged and deployed. Then check `lu-partial-pivoting` timing on the Pi: a solution with a double loop (one numpy row operation per row) must pass, and a pure-Python triple loop over lists should be TLE; on the desktop they are 2× under and 3× over the limit at n = 600. Then this item is done; the roadmap page is phase 2.
 
 **Traps**: skill ids are global, so moving a skill to another file breaks no problem. A gate is an ordinary multi-step problem until the roadmap page exists (phase 2).

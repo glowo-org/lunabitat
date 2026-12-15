@@ -27,7 +27,8 @@ Helpers that keep figures readable on every variant: `fit(points, room)` picks a
 that hold the points; `tick_step(scale)` a step for the numbers; `Plane.numbers()` writes coordinates
 along the edges; `Plane.place(at, text, avoid)` picks a spot for a label clear of what is drawn and of
 earlier labels (`f.label(at, text, colour, **f.place(at, text, avoid))`); `Plane.walk(runs)` draws a
-combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid two arrows draw.
+combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid two arrows draw;
+`Plane.turn_arrow(centre, radius, start, end)` a curved arrow for the sense of a turn.
 `problems/columns-of-a-matrix/figures.py` uses them all.
 """
 from __future__ import annotations
@@ -45,8 +46,11 @@ GRID = "#e8eaee"
 LATTICE = "#b9cdf6"  # the grid a matrix draws (Plane.lattice), lighter than its first column
 FONT = "KaTeX_Main, 'Times New Roman', serif"
 MATH = "KaTeX_Math, 'Times New Roman', serif"
-GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "theta": "θ", "phi": "φ", "lambda": "λ",
-         "mu": "μ", "sigma": "σ", "ell": "ℓ", "pi": "π", "omega": "ω", "Delta": "Δ"}
+GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "theta": "θ", "vartheta": "ϑ",
+         "kappa": "κ", "lambda": "λ", "mu": "μ", "rho": "ρ", "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ",
+         "psi": "ψ", "ell": "ℓ", "pi": "π", "omega": "ω", "Delta": "Δ", "Sigma": "Σ", "Omega": "Ω"}
+SYMBOLS = {"circ": "°", "cdot": "·", "times": "×", "pm": "±", "infty": "∞", "to": "→", "approx": "≈", "le": "≤",
+           "ge": "≥", "ne": "≠"}  # set upright
 
 
 def colour(c: str) -> str:
@@ -67,7 +71,9 @@ def _math(text: str) -> str:
     def piece(s: str, shift: str | None = None) -> str:
         parts = []
         for m in re.finditer(r"\\([A-Za-z]+)|([A-Za-z]+)|([^A-Za-z\\]+)", s):
-            if m.group(1):
+            if m.group(1) in SYMBOLS:
+                word, italic = SYMBOLS[m.group(1)], False
+            elif m.group(1):
                 word, italic = GREEK.get(m.group(1), m.group(1)), True
             elif m.group(2):
                 word, italic = m.group(2), True
@@ -90,6 +96,9 @@ def _math(text: str) -> str:
             if text[i + 1] == "{":
                 j = text.index("}", i + 2)
                 sub, i = text[i + 2:j], j + 1
+            elif text[i + 1] == "\\" and re.match(r"\\[A-Za-z]+", text[i + 1:]):  # ^\circ
+                sub = re.match(r"\\[A-Za-z]+", text[i + 1:]).group(0)
+                i += 1 + len(sub)
             else:
                 sub, i = text[i + 1], i + 2
             out.append(piece(sub, "sub" if c == "_" else "super"))
@@ -325,6 +334,23 @@ class Plane(_Drawing):
             self._label((V[0] + r * math.cos(mid), V[1] + r * math.sin(mid)), label, color)
         return self
 
+    def turn_arrow(self, centre, radius: float, start: float, end: float, color: str = "gray", width: float = 1.6,
+                   label: str | None = None):
+        """A curved arrow on the circle of `radius` (units) about `centre`, from the angle `start` to `end` in
+        degrees, counted from the x axis towards the y axis (so it turns the way the page's y axis says)."""
+        steps = max(8, int(abs(end - start) / 6))
+        pts = [self.px((centre[0] + radius * math.cos(math.radians(start + (end - start) * k / steps)),
+                        centre[1] + radius * math.sin(math.radians(start + (end - start) * k / steps))))
+               for k in range(steps + 1)]
+        path = " ".join(f"{'M' if k == 0 else 'L'} {_n(x)} {_n(y)}" for k, (x, y) in enumerate(pts[:-1]))
+        self._add(3, f'<path d="{path}" fill="none" stroke="{colour(color)}" stroke-width="{width}" stroke-linecap="round"/>')
+        self._arrow(pts[-3], pts[-1], color, width)
+        if label:
+            mid = math.radians((start + end) / 2)
+            at = (centre[0] + (radius * 1.25) * math.cos(mid), centre[1] + (radius * 1.25) * math.sin(mid))
+            self.label(at, label, color)
+        return self
+
     def label(self, p, text: str, color: str = "ink", offset=(0, 0), anchor: str = "middle", upright=False):
         X, Y = self.px(p)
         self._label((X + offset[0], Y + offset[1]), text, color, anchor, upright=upright)
@@ -340,9 +366,10 @@ class Plane(_Drawing):
     def numbers(self, step: float = 1):
         """The coordinates along the bottom and left edges, where no arrow passes (instead of `axes(ticks=…)`)."""
         self.numbered = True
+        bottom = self.y1 if self.y_down else self.y0  # the lower edge on the page, whichever way y runs
         k = math.ceil(self.x0 / step)
         while k * step <= self.x1:
-            self.note((k * step, self.y0), _fmt(k * step), offset=(0, 11))
+            self.note((k * step, bottom), _fmt(k * step), offset=(0, 11))
             k += 1
         k = math.ceil(self.y0 / step)
         while k * step <= self.y1:
