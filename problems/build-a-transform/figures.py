@@ -74,24 +74,9 @@ def _letter(frame):
 
 
 def _arc(f, r, a0, a1, color="gray", width=1.6, head=True, centre=(0, 0)):
-    """An arc of radius r (units) about `centre`, from the angle a0 to a1 (degrees, counted from x towards
-    y, so a screen shows it mirrored), with an arrowhead at a1. Returns its pieces, for `place` to avoid."""
-    span = a1 - a0
-    length = abs(math.radians(span)) * r * f.s
-    tip = min(20.0, 0.45 * length) if head else 0.0
-    stop = a1 - math.copysign(math.degrees(tip / (r * f.s)), span)
-    n = max(2, int(abs(stop - a0) / 3) + 1)
-
-    def at(a):
-        return (centre[0] + r * math.cos(math.radians(a)), centre[1] + r * math.sin(math.radians(a)))
-
-    pts = [at(a0 + (stop - a0) * k / n) for k in range(n + 1)]
-    for a, b in zip(pts, pts[1:]):
-        f.segment(a, b, color, width=width)
-    if head:
-        f.arrow(pts[-1], at(a1), color, width=width)
-    pts.append(at(a1))
-    return list(zip(pts, pts[1:]))
+    """`Plane.turn_arrow` from the angle a0 to a1 (degrees, from x towards y); returns its segments for `place`."""
+    f.turn_arrow(centre, r, a0, a1, color, width=width, head=head)
+    return f.arc_segments(centre, r, a0, a1)
 
 
 def _circle(f, r=1.0, color="light"):
@@ -103,25 +88,8 @@ def _circle(f, r=1.0, color="light"):
             f.segment(pts[k], pts[k + 1], color, width=1.2)
 
 
-def _numbers(f, step):
-    """`Plane.numbers`, but along the bottom edge on a screen too (draw.py writes them at y0, which is
-    the top edge of a plane with y down)."""
-    if not f.y_down:
-        f.numbers(step)
-        return
-    f.numbered = True
-    k = math.ceil(f.x0 / step)
-    while k * step <= f.x1:
-        f.note((k * step, f.y1), _fmt(k * step), offset=(0, 11))
-        k += 1
-    k = math.ceil(f.y0 / step)
-    while k * step <= f.y1:
-        f.note((f.x0, k * step), _fmt(k * step), offset=(-6, 0), anchor="end")
-        k += 1
-
-
-def _fmt(v):
-    return (str(int(v)) if float(v).is_integer() else f"{v:g}").replace("-", "−")
+def _circle_segments(r=1.0):
+    return Plane.arc_segments((0, 0), r, 0, 360)
 
 
 def _unit(frame, scale=78, reach=1.6, pad=20):
@@ -145,17 +113,29 @@ def _arrows(f, arrows, avoid=(), dist=12):
 def _angle(f, a0, a1, r, text, avoid=(), color="gray", head=False):
     """An arc from the angle a0 to a1 at radius r, its text next to its middle."""
     pieces = _arc(f, r, a0, a1, color, width=1.4, head=head)
-    mid = _dir((a0 + a1) / 2, r)
-    f.label(mid, text, color, **f.place(mid, text, list(avoid) + pieces, dist=10))
+    half = 3.8 * len(text)  # about half the text's width, in pixels
+    d = r * f.s + 10 + half    # from the vertex to the text's centre, just outside the arc
+    span = abs(a1 - a0)
+    if span < 60 and d * math.sin(math.radians(span / 2)) >= 8:
+        # a narrow wedge with room on its bisector: the text there
+        f.label(_dir((a0 + a1) / 2, d / f.s), text, color)
+    elif span < 60:
+        # too thin for its text: just past the end of the arc, beside the ray it ends on, outside the wedge
+        past = math.degrees((half + 8) / d)
+        f.label(_dir(a1 + math.copysign(past, a1 - a0), d / f.s), text, color)
+    else:
+        mid = _dir((a0 + a1) / 2, r)
+        f.label(mid, text, color, **f.place(mid, text, list(avoid) + pieces, dist=10))
     return pieces
 
 
-def _frame_plane(frame, points, room, high=26, low=11, clear=26):
-    x, y, s = fit([(0, 0)] + [tuple(p) for p in points], room=room, high=high, low=low, clear=clear)
+def _frame_plane(frame, points, room, high=26, low=11, clear=26, origin=True):
+    x, y, s = fit(([(0, 0)] if origin else []) + [tuple(p) for p in points], room=room, high=high, low=low,
+                  clear=clear)
     f = Plane(x, y, y_down=_down(frame), scale=s, pad=24)
     step = tick_step(s)
     f.grid(step).axes()
-    _numbers(f, step)
+    f.numbers(step)
     return f
 
 
@@ -163,12 +143,15 @@ def _frame_plane(frame, points, room, high=26, low=11, clear=26):
 
 def four_maps(p):
     """The four kinds of map of the problem, each on the letter F: before (dashed) and after."""
-    maps = (("a turn", _rot(35)), ("a mirror", _mirror(30)), ("a turn and a scale", [[1.1, -0.55], [0.55, 1.1]]),
-            ("a shear", [[1, 0.7], [0, 1]]))
+    # numbers no variant has: turns are 30, 60, 120, 150 degrees, mirror lines 15, 30, 60, 75
+    maps = (("a turn", _rot(35)), ("a mirror", _mirror(40)), ("a turn and a scale", [[1.1, -0.55], [0.55, 1.1]]),
+            ("a shear", [[1, 1], [0, 1]]))  # shear factors of the variants are proper fractions
     panels = []
-    for _, M in maps:
+    for name, M in maps:
         f = Plane(x=(-1, 1.8), y=(-0.8, 1.9), scale=56, pad=10)
         f.grid_image(M, opacity=0.25).axes()
+        if name == "a mirror":
+            f.line((0, 0), _dir(40), "purple", width=1.6)
         f.polygon(F_SHAPE, "gray", opacity=0, width=1.2, dashed=True)
         f.polygon([_apply(M, q) for q in F_SHAPE], "purple", opacity=0.2)
         f.vector(_apply(M, (1, 0)), "blue", width=2.4).vector(_apply(M, (0, 1)), "orange", width=2.4)
@@ -237,7 +220,8 @@ def _turned_panel(frame, t, deg):
     f.vector((1, 0), FAINT["blue"], width=4).vector((0, 1), FAINT["orange"], width=4)
     r1, r2 = _dir(t), _dir(90 + t)
     f.angle((0, 0), r1, r2, "gray", radius=16)
-    arc = _angle(f, 0, t, 1.3, f"{deg}°", avoid=[((0, 0), r1), ((0, 0), r2)], head=True)
+    arc = _angle(f, 0, t, 1.3, f"{deg}°", avoid=[((0, 0), r1), ((0, 0), r2), ((0, 0), (1, 0)), ((0, 0), (0, 1))]
+                 + _circle_segments(), head=True)
     _arrows(f, [(r1, "blue", "Re_1"), (r2, "orange", "Re_2")], arc + [((0, 0), (1, 0)), ((0, 0), (0, 1))])
     return f
 
@@ -329,15 +313,15 @@ def mirrored(p):
 
 
 def _letter_panel(frame, M, names, line=None):
-    f = _unit(frame, scale=64, reach=1.6)
+    f = _unit(frame, scale=80, reach=1.6)
     f.grid_image(M, step=0.5, opacity=0.2)
-    if line is not None:
-        _line_through(f, line)
+    lines = _line_through(f, line) if line is not None else []
     f.polygon(_letter(frame), "gray", opacity=0, width=1.2, dashed=True)
     shape = [_apply(M, q) for q in _letter(frame)]
     f.polygon(shape, "purple", opacity=0.22)
     c1, c2 = _apply(M, (1, 0)), _apply(M, (0, 1))
-    _arrows(f, [(c1, "blue", names[0]), (c2, "orange", names[1])], list(zip(shape, shape[1:] + shape[:1])))
+    edges = [(a, b) for F in (shape, _letter(frame)) for a, b in zip(F, F[1:] + F[:1])]
+    _arrows(f, [(c1, "blue", names[0]), (c2, "orange", names[1])], edges + lines, dist=16)
     return f
 
 
@@ -348,7 +332,7 @@ def mirror_vs_turn(p):
     frame, s = m["frame"], m["show"]["s"]
     return row(_letter_panel(frame, _rot(2 * s), ("Te_1", "Te_2")),
                _letter_panel(frame, _mirror(s), ("Me_1", "Me_2"), line=s), gap=48,
-               captions=["the turn $T$ by $2\\phi$", "your mirror $M$"])
+               captions=["the turn $T$ by $2\\varphi$", "your mirror $M$"])
 
 
 def point_mirrored(p):
@@ -357,12 +341,15 @@ def point_mirrored(p):
     s, Q = m["show"]["s"], m["point"]
     MQ = _apply(_mirror(s), Q)
     f = _frame_plane(m["frame"], [Q, MQ], room=280, high=50, low=12, clear=30)
+    if math.dist(Q, MQ) * f.s < 40:  # Q near the line: the two points only, close up (the line still crosses)
+        f = _frame_plane(m["frame"], [Q, MQ], room=220, high=90, low=12, clear=40, origin=False)
     line = _line_through(f, s)
     d = _dir(s)
     along = Q[0] * d[0] + Q[1] * d[1]
     foot = (along * d[0], along * d[1])
     f.segment(Q, MQ, "gray", width=1.4, dashed=True)
-    f.angle(foot, Q, (foot[0] + d[0], foot[1] + d[1]), "gray", radius=14)
+    if math.dist(Q, foot) * f.s > 30:  # the right-angle mark, unless it would sit on Q
+        f.angle(foot, Q, (foot[0] + d[0], foot[1] + d[1]), "gray", radius=12)
     f.point(Q, color="green", r=4.5, hollow=True)
     f.point(MQ, color="green", r=4.5)
     avoid = line + [(Q, MQ)]
@@ -388,7 +375,7 @@ def _columns_panel(r, name, frame, lim, scale):
     f = Plane((-lim, lim), (-lim, lim), y_down=_down(frame), scale=scale, pad=24)
     step = tick_step(scale)
     f.grid(step).axes()
-    _numbers(f, step)
+    f.numbers(step)
     M = r[name]
     c1, c2 = [M[0][0], M[1][0]], [M[0][1], M[1][1]]
     return f, c1, c2
@@ -457,21 +444,19 @@ def atan_trap(p):
     a, b = d["a"], d["b"]
     true, atan = float(d["towards_y"]), float(d["atan"])
     lim = max(abs(a), abs(b)) + 1
-    f = Plane((-lim, lim), (-lim, lim), y_down=_down(r["frame"]), scale=min(26, 230 / (2 * lim)), pad=24)
+    f = Plane((-lim, lim), (-lim, lim), y_down=_down(r["frame"]), scale=min(46, 260 / (2 * lim)), pad=24)
     step = tick_step(f.s)
     f.grid(step).axes()
-    _numbers(f, step)
+    f.numbers(step)
     lines = [((0, 0), (a, b)), ((0, 0), (-a, -b))]
     f.arrow((0, 0), (-a, -b), "red", width=2.2, dashed=True)
     f.vector((a, b), "blue", width=2.6)
-    r_true, r_atan = 34 / f.s, 22 / f.s
-    arcs = _arc(f, r_true, 0, true, "blue", width=1.4) + _arc(f, r_atan, 0, atan, "red", width=1.4)
+    r_true, r_atan = 40 / f.s, 24 / f.s
+    arcs = f.arc_segments((0, 0), r_true, 0, true) + f.arc_segments((0, 0), r_atan, 0, atan)
+    arcs += _angle(f, 0, true, r_true, f"{true:.1f}°", lines + arcs, "blue")
+    arcs += _angle(f, 0, atan, r_atan, f"{atan:.1f}°", lines + arcs, "red")
     f.label((a, b), f"{X}e_1", "blue", **f.place((a, b), f"{X}e_1", lines + arcs))
     f.label((-a, -b), "arctan", "red", **f.place((-a, -b), "arctan", lines + arcs))
-    f.label(_dir(true / 2, r_true), f"{true:.1f}°", "blue",
-            **f.place(_dir(true / 2, r_true), f"{true:.1f}°", lines + arcs, dist=8))
-    f.label(_dir(atan / 2, r_atan), f"{atan:.1f}°", "red",
-            **f.place(_dir(atan / 2, r_atan), f"{atan:.1f}°", lines + arcs, dist=8))
     return f
 
 
@@ -486,11 +471,8 @@ def read_both(p):
         towards = float(r["show"][name]["towards_y"])
         shown = float(r["show"][name]["angle"])
         rad = 30 / scale
-        arc = _arc(f, rad, 0, towards, "gray", width=1.4)
-        lines = [((0, 0), c1), ((0, 0), c2)] + arc
-        mid = _dir(towards / 2, rad)
-        text = f"{shown:.1f}°"
-        f.label(mid, text, "gray", **f.place(mid, text, lines, dist=8))
+        lines = [((0, 0), c1), ((0, 0), c2)] + f.arc_segments((0, 0), rad, 0, towards)
+        arc = _angle(f, 0, towards, rad, f"{shown:.1f}°", lines)
         _arrows(f, [(c1, "blue", f"{name}e_1"), (c2, "orange", f"{name}e_2")], arc)
         panels.append(f)
     return row(*panels, _sense_icon(r["frame"], r["sense"]), gap=36,
@@ -500,31 +482,30 @@ def read_both(p):
 # ---- checkpoint 4: a slant
 
 def shear_cards(p):
-    """A shear on a pack of cards, with the factor 1/2: every card slides by k times its height."""
+    """A shear on a pack of cards with the factor k = 1, which no variant has (theirs are proper fractions):
+    every card slides by k times its distance from the axis."""
     axis = p["slant"]["axis"] if p else "x"
-    k = 0.5
+    k = 1
 
     def flip(q):  # the shear along y is the one along x with x and y exchanged
         return q if axis == "x" else (q[1], q[0])
 
     panels = []
     for kk in (0, k):
-        f = Plane(x=(-1, 5) if axis == "x" else (-0.6, 4.4), y=(-0.6, 4.4) if axis == "x" else (-1, 5),
-                  scale=34, pad=14)
+        wide, tall = (-0.6, 6.6), (-0.6, 3.8)
+        f = Plane(x=wide if axis == "x" else tall, y=tall if axis == "x" else wide, scale=32, pad=14)
         f.grid().axes()
         for i in range(3):
             card = [(kk * i, i), (3 + kk * i, i), (3 + kk * (i + 1), i + 1), (kk * (i + 1), i + 1)]
             f.polygon([flip(q) for q in card], "purple", opacity=0.1 + 0.06 * i, width=1.4)
         if kk:
             for h in (1, 2, 3):
-                f.arrow(flip((0, h)), flip((kk * h, h)), "green", width=2)
-                # the length of each slide, outside the cards: left of the y axis, or under the x axis
-                if axis == "x":
-                    f.label((0, h), f"{kk * h:g}", "green", offset=(-8, 0), anchor="end")
-                else:
-                    f.label((h, 0), f"{kk * h:g}", "green", offset=(0, 13))
+                f.arrow(flip((0, h)), flip((kk * h, h)), "green", width=2.2)
+                # how far the card slides, beside the middle of its arrow
+                f.label(flip((kk * h / 2, h)), f"+{kk * h}", "green",
+                        offset=(0, -10) if axis == "x" else (-14, 0))
         panels.append(f)
-    return row(*panels, between="→", gap=48, captions=["before", f"after a shear along ${axis}$, $k$ = 0.5"])
+    return row(*panels, between="→", gap=48, captions=["before", f"after a shear along ${axis}$, $k$ = 1"])
 
 
 def _writing(sl, S=None):
@@ -560,7 +541,7 @@ def your_stroke(p):
     T, Q = sl["tip"], sl["point"]
     segs = _writing(sl)
     shown = segs[:1] if sl["axis"] == "x" else segs
-    f = _frame_plane(sl["frame"], [T, Q] + [b for _, b in shown], room=270, high=26, low=12, clear=28)
+    f = _frame_plane(sl["frame"], [T, Q] + [b for _, b in shown], room=270, high=48, low=12, clear=28)
     for k, (a, b) in enumerate(shown):
         f.segment(a, b, "purple" if k == 0 else "gray", width=4 if k == 0 else 2.6)
     f.point(T, color="purple", r=4.5)
@@ -602,12 +583,12 @@ def _k_text(sl):
 
 
 def _writing_panel(sl, segs, points, frame_points, room=250):
-    f = _frame_plane(sl["frame"], frame_points, room=room, high=24, low=9, clear=28)
+    f = _frame_plane(sl["frame"], frame_points, room=room, high=46, low=9, clear=28)
     for a, b in segs:
         f.segment(a, b, "purple", width=3.4)
     labels = []
     for at, name, colour, hollow in points:
-        f.point(at, color=colour, r=4.5, hollow=hollow)
+        f.point(at, color=colour, r=5.5 if hollow else 4.5, hollow=hollow)  # a hollow Q stays visible on a stroke
         labels.append((at, name, colour))
     for at, name, colour in labels:
         f.label(at, name, colour, **f.place(at, name, segs))
@@ -647,7 +628,7 @@ def shear_or_turn(p):
     for segs, base in drawn:
         f = _frame_plane(sl["frame"], every, room=220, high=22, low=9, clear=16)
         if base:
-            f.segment(base[0], base[1], "gray", width=2.4)
+            f.segment(base[0], base[1], "purple", width=2, dashed=True)
         for a, b in segs:
             f.segment(a, b, "purple", width=3.4)
         panels.append(f)
@@ -681,5 +662,4 @@ def deskew_widget(p):
 def show(p):
     t = p["turn"]
     return {"words": {"turn_other_medium": "a screen" if t["frame"] == "paper" else "paper",
-                      "turn_other_sense": _other(t["sense"]),
-                      "slant_k_text": _k_text(p["slant"])}}
+                      "turn_other_sense": _other(t["sense"])}}

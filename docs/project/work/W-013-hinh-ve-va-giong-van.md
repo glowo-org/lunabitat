@@ -23,6 +23,8 @@ Pilot (2026-12-14): Fable 5.2 rewrote `columns-of-a-matrix` with 13 figures and 
 
 Two more for quick feedback (owner, 2026-12-15, revised by Opus 5.5 instead of Fable): `build-a-transform` (22 figures, two widgets, every frame drawn as the page states it) and the CV problem `warp-affine` (4 figures: the roles of M, forward against inverse mapping, bilinear weights as areas, the out-of-range rule). `draw.py`: numbers along the lower edge of a screen, `turn_arrow`, more Greek letters and symbols (`^\circ`); a KaTeX root in a figure caption keeps its sign.
 
+Those two were merged (PR #35) before their review. Review afterwards (Opus 5.5): `build-a-transform`'s checkpoint 4 brief drew v0's shear factor (k = 1/2); figures true on all 30 variants otherwise; layout, wording and `warp-affine` fixes. The composers apply them on `claude/review-visual`; lessons in AUTHORING §2; `draw.py` gained `turn_arrow(head=False)` and `arc_segments`.
+
 **Next**: the owner's feedback on the three revised problems, then D-020; if A, the other 13 linear-algebra problems, and CV problems as they are touched.
 
 **Traps**: a figure must never draw what a field asks for (the answer). SVG goes on one line in the markdown, or a blank line inside it ends marked's HTML block.

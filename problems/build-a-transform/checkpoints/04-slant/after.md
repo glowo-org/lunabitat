@@ -1,20 +1,20 @@
 ## One arrow stays, one slides
 
+![Your shear on the unit square (dashed): $Se_1$ and $Se_2$ are where $e_1$ and $e_2$ land. The gray arrow is the slide, by $k$.](figure:basis_slides)
+
 {% if slant.axis == "x" -%}
-$e_1$ lies on the $x$ axis, which the shear leaves alone, so it stays at $(1, 0)$. $e_2 = (0, 1)$ has $y = 1$, so it slides by $k$ and lands on $(k, 1)$. Whatever the factor is, a shear along $x$ has the matrix
+Look at the two arrows. $e_1$ lies on the $x$ axis, which the shear leaves alone, so it stays at $(1, 0)$. $e_2 = (0, 1)$ has $y = 1$, so it slides by $k$ and lands on $(k, 1)$. Whatever the factor is, a shear along $x$ has the matrix
 
 $$
 \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}
 $$
 {%- else -%}
-$e_2$ lies on the $y$ axis, which the shear leaves alone, so it stays at $(0, 1)$. $e_1 = (1, 0)$ has $x = 1$, so it slides by $k$ and lands on $(1, k)$. Whatever the factor is, a shear along $y$ has the matrix
+Look at the two arrows. $e_2$ lies on the $y$ axis, which the shear leaves alone, so it stays at $(0, 1)$. $e_1 = (1, 0)$ has $x = 1$, so it slides by $k$ and lands on $(1, k)$. Whatever the factor is, a shear along $y$ has the matrix
 
 $$
 \begin{bmatrix} 1 & 0 \\ k & 1 \end{bmatrix}
 $$
 {%- endif %}
-
-![Your shear on the unit square (dashed): $Se_1$ and $Se_2$ are where $e_1$ and $e_2$ land. The gray arrow is the slide, $k$ long.](figure:basis_slides)
 
 ## The factor
 
@@ -33,7 +33,7 @@ S = {{ slant.show.S | tex }}
 $$
 
 {% if slant.axis == "x" -%}
-The factor is a slide along $x$ for each unit of $y$. The stroke leans ${{ slant.show.lean }}$ of a unit off the upright for each unit of $y$, and the shear takes exactly that back. So the stroke now ends at ${{ slant.show.landed }}$.{% if slant.frame == "image" %} On the screen the stroke goes up, where $y$ is negative, and that sign is part of the factor.{% endif %}
+The factor is a slide along $x$ for each unit of $y$. The stroke leans ${{ slant.show.lean }}$ of a unit off the upright for each unit of $y$, and the shear takes exactly that back. So the stroke now ends at ${{ slant.show.landed }}$.{% if slant.frame == "image" %} On the screen the stroke goes up, so its $y$ is negative, and that minus sign goes into the factor.{% endif %}
 {%- else -%}
 The factor is a slide along $y$ for each unit of $x$. The baseline is ${{ slant.show.lean }}$ of a unit off the level for each unit of $x$, and the shear takes exactly that back. So the baseline now ends at ${{ slant.show.landed }}$.
 {%- endif %}
@@ -70,7 +70,7 @@ The baseline was ${{ slant.show.length }}$ long and is now ${{ slant.show.kept }
 
 ![The same writing straightened two ways: by your shear (left) and by a turn (right). {% if slant.axis == "x" %}The shear keeps the baseline (gray) level; the turn tilts it.{% else %}The shear keeps the strokes upright; the turn tilts them.{% endif %}](figure:shear_or_turn)
 
-A shear does not change areas either: the unit square becomes a parallelogram with the same base and the same height. A turn and a mirror keep lengths, angles and areas. The scaling of checkpoint 3 keeps only the angles.
+A shear keeps areas, though: the unit square becomes a parallelogram with the same base and the same height. A turn and a mirror keep lengths, angles and areas. The scaling of checkpoint 3 keeps only the angles.
 
 Try it below: the widget starts with your $S$, on one {% if slant.axis == "x" %}stroke{% else %}piece of baseline{% endif %} of the writing, drawn smaller. Drag the {% if slant.axis == "x" %}orange tip back to $(0, 1)$, where $e_2$ was{% else %}blue tip back to $(1, 0)$, where $e_1$ was{% endif %}, and the slant comes back.
 

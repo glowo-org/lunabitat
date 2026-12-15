@@ -10,7 +10,7 @@ composer: Opus 5.5
 tolerance: 1e-6
 samples: [0, 6]
 ---
-Rotate, scale, shear or shift an image: each of these is one 2×3 matrix $M$, applied to the position of every pixel.
+Rotate, scale, shear or shift an image: each of these is one 2×3 matrix $M$, applied to the position of every pixel. Augmenting a training set, aligning two photos and straightening a scanned page all do this.
 
 ![The letter F on the left goes through $M$ and comes out sheared, turned and moved on the right. One step right in the input (blue) becomes $a_1$, one step down (orange) becomes $a_2$, and pixel $(0, 0)$ lands on $t$ (purple).](figure:roles_of_m)
 
@@ -30,7 +30,7 @@ The output has the same size as the input, `(H, W)`.
 
 So go the other way. For each output pixel $(x', y')$, ask where it comes from: its **source** $(x, y)$, found with the inverse map $M^{-1}$. Every output pixel has exactly one source, so nothing is left empty. This is **inverse mapping**, and image libraries warp this way.
 
-![Left, forward: blue dots are input pixel centres pushed through $M$; red output pixels get no value. Right, inverse: every output pixel of the warped image, pulled back through $M^{-1}$, gives one green point in the input.](figure:forward_and_inverse)
+![Left, forward: blue dots are input pixel centres pushed through $M$, and each fills the output pixel it lands in (pale blue); red output pixels get no value. Right, inverse: every output pixel of the warped image, pulled back through $M^{-1}$, gives one green point in the input.](figure:forward_and_inverse)
 
 **Reading between pixels.** A source is rarely a pixel centre. It falls between four input pixels, and you mix their values by **bilinear interpolation**, as in *Bilinear Resize*. Let $I$ be the input image, $I[y, x]$ = `image[y, x]`, and
 
@@ -50,7 +50,7 @@ Each weight is an area. The source cuts the square between the four pixels into 
 
 **Outside the input.** If $x < 0$, $x > W - 1$, $y < 0$ or $y > H - 1$, the output pixel is 0. Notice that the limits are the outer pixel *centres*, not the outer edges of the pixels: a source in the outer half of an edge pixel is already outside. A source exactly on the last column, $x = W - 1$, is inside. There $x_1 = \min(W, W - 1) = x_0$ and $f_x = 0$, so only that column counts. The last row works the same way.
 
-![A 4×3 input. Sources in the dashed rectangle through the outer pixel centres (green) get a value; the red ones give 0, even the one that still lies on a pixel.](figure:inside_or_not)
+![A 4×3 input. Sources in the dashed rectangle through the outer pixel centres (green) get a value; the red ones give 0, even the two that still lie on a pixel.](figure:inside_or_not)
 
 ## Task
 
@@ -72,8 +72,10 @@ solve(image, M)
 #  [0, 6, 7]]
 ```
 
-Here $A$ is the identity and $t = (1, 0)$. The output pixel at $x' = 0$ comes from $x = -1$, outside the input, so the first column is 0.
+Here $A$ is the identity and $t = (1, 0)$. The output pixel at $x' = 0$ comes from $x = -1$, outside the input, so the first column is 0. (The example uses the values 0 to 8 to be easy to read; any values work.)
 
 ## Note
 
 To get $M^{-1}$, add the row $[0, 0, 1]$ under $M$ to make it 3×3, and invert that; the first two rows of the result are the inverse map. *Undoing a Warp* does this by hand. Compute the sources of all output pixels at once: `np.meshgrid` gives every $x'$ and every $y'$ as two arrays.
+
+OpenCV works the same way: `cv2.warpAffine` takes the forward $M$ and inverts it itself, unless you pass the flag `WARP_INVERSE_MAP` to say that you give it $M^{-1}$ already.

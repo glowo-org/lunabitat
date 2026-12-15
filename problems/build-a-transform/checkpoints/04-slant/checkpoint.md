@@ -13,7 +13,7 @@ A shear **along the $x$ axis** leaves every point of the $x$ axis where it is. E
 A shear **along the $y$ axis** leaves every point of the $y$ axis where it is. Every other point moves parallel to that axis and keeps its $x$. A point with the coordinate $x$ slides by $k\,x$ along $y$. The number $k$ is the **shear factor**, the same for the whole plane. Where $k\,x$ is negative, the point slides towards negative $y$.
 {%- endif %}
 
-![A shear along ${{ slant.axis }}$ with the factor $k = \tfrac{1}{2}$, on squared paper: each card slides by $k$ times its distance from the ${{ slant.axis }}$ axis (green arrows). The cards on the axis do not move.](figure:shear_cards)
+![A pack of three cards on squared paper, sheared along ${{ slant.axis }}$ with the factor $k = 1$: each card slides by $k$ times its distance from the ${{ slant.axis }}$ axis (green arrows). The points on the axis, along the {% if slant.axis == 'x' %}bottom{% else %}left{% endif %} edge, do not move.](figure:shear_cards)
 
 ## Your shear
 
