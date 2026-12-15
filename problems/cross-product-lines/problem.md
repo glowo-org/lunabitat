@@ -13,12 +13,6 @@ Which way does a surface face? How large is a triangle? Is a pixel to the left o
 
 The dot product of two vectors is a number that says how far they agree. Their cross product is a vector perpendicular to both. Its length is the area the two span between them, and its direction depends on which of the two comes first. Vision uses each of those three facts every day, on surfaces, on pixels and on the lines of a photograph.
 
-Here you use them by hand. There are three checkpoints, each a short form of numbers and vectors, and every attempt draws other numbers:
+Here you use them by hand: you type numbers and vectors into a short form, and every attempt draws other numbers.
 
-1. **Checkpoint 1**: a triangle in space.
-2. **Checkpoint 2**: three pixels of an image.
-3. **Checkpoint 3**: pixels and lines of an image, each written as three numbers.
-
-A checkpoint opens once the one before it is accepted. After each, a page looks back at what your numbers mean and at where vision uses them.
-
-Each checkpoint explains what it needs, the cross product itself included. You should already be at ease with the dot product, with the length of a vector, and with the fact that two vectors are perpendicular exactly when their dot product is 0. Pencil and paper are enough: every answer comes out as an integer, a fraction or a square root.
+The problem explains what it needs, the cross product itself included. You should already be at ease with the dot product, with the length of a vector, and with the fact that two vectors are perpendicular exactly when their dot product is 0. Pencil and paper are enough: every answer comes out as an integer, a fraction or a square root.

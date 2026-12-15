@@ -19,7 +19,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		return {
 			...common,
 			multi: true,
-			steps: problem.checkpoints.map(deliverable),
+			steps: [], // the checkpoints are found in the attempt, not on this page
 			open: await openAttempt(user.id, problem.slug),
 			samples: null
 		};

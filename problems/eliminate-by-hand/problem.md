@@ -23,17 +23,6 @@ $$
 
 Six numbers fix it. Code keeps them in a matrix with two rows and three columns, so $(a, b, c)$ is called the first row of the map and $(d, e, f)$ the second.
 
-A **match** is a point together with the place where it has to land. Each attempt hands you three matches with small whole coordinates, and you find the six numbers of the map that performs all three.
-
-## Checkpoints
-
-There are four. Each asks for a few numbers and matrices, which you type into a form, and every attempt draws other matches.
-
-1. **Checkpoint 1**: the matches as a system of equations, and the first step of elimination.
-2. **Checkpoint 2**: the rest of the elimination.
-3. **Checkpoint 3**: the first row of the map.
-4. **Checkpoint 4**: the second row of the map, from what is already on your paper.
-
-A checkpoint opens once the one before it is accepted, and each one goes on where the last one stopped, so keep your working. After each, a short page looks back at what your numbers mean, and the last one shows what libraries do with the same idea.
+A **match** is a point together with the place where it has to land. Each attempt hands you three matches with small whole coordinates, and you find the six numbers of the map that performs all three. You type numbers and matrices into a form, and every attempt draws other matches. Later answers build on earlier ones, so keep your working.
 
 The numbers are whole or fractions with small denominators. Keep the fractions as fractions. Pencil and paper are enough.

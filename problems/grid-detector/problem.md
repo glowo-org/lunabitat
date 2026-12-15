@@ -21,6 +21,8 @@ The pictures are 96×96 and grey. They show **glyphs**, drawn as bright strokes 
 
 No two drawings are alike. A glyph is between 10 and 42 pixels wide and as much high, its width and height stretched separately, by up to a quarter each. It is turned by up to 12° either way, and its stroke width and its brightness vary. Around it there is clutter: 4 to 9 stray strokes, each 3 to 9 pixels long, sometimes across a glyph. The light falls unevenly over the picture, and there is sensor noise.
 
+The networks are trained in PyTorch inside `solve`, on the GPU and within a time budget, and are judged on pictures they have not seen. Each checkpoint names its measure and its bar. The judge checks only the boxes and classes, so a pipeline made by hand, a threshold and connected components with a classifier per blob, would be judged the same way; the lesson is in the network.
+
 ## Boxes
 
 The **box** of a glyph is the smallest upright rectangle around its ink, written `[x1, y1, x2, y2]`: its left, top, right and bottom side.
@@ -32,15 +34,3 @@ The **box** of a glyph is the smallest upright rectangle around its ink, written
 Two boxes are compared by their **IoU**, as in `box-iou`: the area they share, divided by the area they cover together.
 
 $$\mathrm{IoU}(A, B) = \frac{|A \cap B|}{|A \cup B|}$$
-
-## Checkpoints
-
-There are three, and each opens once the one before it is accepted:
-
-1. **Checkpoint 1**: a network, trained in PyTorch, that says which glyph a picture shows and where it is.
-2. **Checkpoint 2**: no training. A function in numpy turns numbers into boxes.
-3. **Checkpoint 3**: a second network, trained in PyTorch.
-
-The two networks are trained inside `solve`, on the GPU and within a time budget, and are judged on pictures they have not seen. Each checkpoint names its measure and its bar. The judge checks only the boxes and classes, so a pipeline made by hand, a threshold and connected components with a classifier per blob, would be judged the same way; the lesson is in the network.
-
-Between the checkpoints and at the end, a page or two look back at what you have just built: what it can do, what it cannot, and why the detectors in the papers look the way they do.

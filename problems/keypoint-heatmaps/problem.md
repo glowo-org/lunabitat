@@ -23,11 +23,6 @@ The keypoints are the card's four **corners**:
 
 In `document-corners` you found such corners with rules made by hand: a threshold, a mask, its extreme points. Here a network has to learn the rest: you get 1000 pictures with their corners. The judge checks only the points, so a pipeline made by hand would be judged the same way; the lesson is in the network.
 
-There are two checkpoints. In each you train a network in PyTorch inside `solve`, on the GPU and within a time budget, and return the corners of 500 pictures it has not seen:
-
-1. **Checkpoint 1**: a CNN that outputs the eight coordinates.
-2. **Checkpoint 2**: a second network for new pictures of the same kind.
+You train networks in PyTorch inside `solve`, on the GPU and within a time budget, and return the corners of 500 pictures they have not seen.
 
 A corner counts as found when your point is within $r$ pixels of the true one, and a test passes when a large enough share of its 2000 corners are found. Papers call this measure **PCK**, the percentage of correct keypoints. Each checkpoint names its $r$ and its share.
-
-The second checkpoint opens once the first is accepted. Between them and at the end, a page or two look back at what you have just built: where it errs, and why the networks in the papers end the way they do.

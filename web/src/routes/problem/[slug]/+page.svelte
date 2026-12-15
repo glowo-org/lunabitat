@@ -29,24 +29,17 @@
 			</p>
 			{#if data.problem.composer}
 				<p class="muted credits">
-					composed by {data.problem.composer}{#if data.problem.reviewer}, reviewed by {data.problem.reviewer}{/if}
+					composed by <strong>{data.problem.composer}</strong>{#if data.problem.reviewer}
+						· reviewed by <strong>{data.problem.reviewer}</strong>{/if}
 				</p>
 			{/if}
 		</header>
 
+		<!-- A multi-step problem's checkpoints are found one by one in an attempt; the overview is only its opening (owner, 2026-12-15). -->
 		{#if data.multi}
-			<ol class="steps">
-				{#each data.steps as st (st.index)}
-					<li>
-						<strong>Checkpoint {st.index + 1}: {st.title}</strong>
-						<span class="muted">
-							{#if st.kind === 'predictions'}an .npy file of predictions{:else if st.kind === 'text'}a written answer{:else if st.kind === 'answer'}numbers, vectors or matrices typed in{:else if st.signature}<code>{st.signature}</code>{:else}Python, implement <code>{st.entry}</code>{/if}
-							{#if st.time_budget}· {st.time_budget} s per test{/if}
-							{#if st.needs.length}· judged on a machine with {st.needs.join(', ')}{/if}
-						</span>
-					</li>
-				{/each}
-			</ol>
+			{#if data.problem.needs.length}
+				<p class="muted facts">judged on a machine with {data.problem.needs.join(', ')}</p>
+			{/if}
 		{:else if one.time_budget || one.needs.length}
 			<p class="muted facts">
 				Python, implement {one.entry}
@@ -162,18 +155,6 @@
 	.facts {
 		font-size: 0.9em;
 		margin-top: 0;
-	}
-	.steps {
-		margin: 0 0 1rem;
-		padding-left: 0;
-		list-style: none;
-		display: grid;
-		gap: 0.35rem;
-		font-size: 0.92em;
-	}
-	.steps li {
-		display: grid;
-		gap: 0.1rem;
 	}
 	.start {
 		display: flex;
