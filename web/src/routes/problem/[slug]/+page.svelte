@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { widgets } from '$lib/widgets';
 	import AttemptVerdict from '$lib/AttemptVerdict.svelte';
 	import Rating from '$lib/Rating.svelte';
 	import SampleTests from '$lib/SampleTests.svelte';
@@ -54,7 +55,7 @@
 			</p>
 		{/if}
 
-		<div class="statement">
+		<div class="statement" {@attach widgets(data.html)}>
 			<!-- Statements are files in this repository, so their HTML is trusted. -->
 			{@html data.html}
 		</div>

@@ -1,4 +1,5 @@
 import { redirect, type Handle, type ServerInit } from '@sveltejs/kit';
+import { dev } from '$app/environment';
 import { SESSION_COOKIE, clearSessionCookie, setSessionCookie, validateSession } from '$lib/server/auth';
 import { accessEnabled, verifyAccessToken } from '$lib/server/cfaccess';
 import { closeDb } from '$lib/server/db';
@@ -43,7 +44,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 		}
 	}
 
-	if (!event.locals.user && !PUBLIC_PATHS.has(event.url.pathname)) {
+	// /dev/…: proof sheets of problem pages for composers and reviewers, on the dev server only (D-020)
+	const devSheet = dev && event.url.pathname.startsWith('/dev/');
+	if (!event.locals.user && !PUBLIC_PATHS.has(event.url.pathname) && !devSheet) {
 		const next = event.url.pathname + event.url.search;
 		redirect(303, next === '/' ? '/login' : `/login?next=${encodeURIComponent(next)}`);
 	}

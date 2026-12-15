@@ -201,7 +201,7 @@ export function pageHtml(problem: Problem, page: Page): string | null {
 	const c = problem.checkpoints?.[page.checkpoint];
 	if (!c || (page.kind !== 'brief' && page.kind !== 'after')) return null;
 	const part = split(page.kind === 'brief' ? c.statement : c.after)[page.part];
-	return part ? renderMarkdown(part) : null;
+	return part ? renderMarkdown(part, problem.figures) : null;
 }
 
 /** A text checkpoint's rubric (D-012) as HTML, and the fraction of its points needed to pass. */

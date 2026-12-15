@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { widgets } from '$lib/widgets';
 	import { DEFAULT_GRADER, GRADERS } from '$lib/graders';
 	import { goto, invalidateAll } from '$app/navigation';
 	import AttemptVerdict from '$lib/AttemptVerdict.svelte';
@@ -95,7 +96,7 @@
 	<h2>{title}{#if page.kind !== 'summary'}<span class="muted kind">&nbsp;· {page.label}</span>{/if}</h2>
 
 	{#if page.kind === 'brief' || page.kind === 'after'}
-		<div class="statement">
+		<div class="statement" {@attach widgets(data.html)}>
 			<!-- Statements are files in this repository, so their HTML is trusted. -->
 			{@html data.html}
 		</div>

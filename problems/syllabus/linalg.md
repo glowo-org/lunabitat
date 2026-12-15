@@ -8,6 +8,7 @@ Reading for the whole subject: 3Blue1Brown, *Essence of linear algebra* (https:/
 
 goal: compute and picture linear combinations, lengths, angles and projections, and use the cross product for normals, areas and orientation.
 read: 3Blue1Brown "Vectors", "Linear combinations, span, and basis vectors", "Dot products and duality", "Cross products"; VMLS "Vectors", "Norm and distance".
+gate: vectors-gate
 
 - linear-combination: vectors as arrows and as arrays; linear combinations and their span in 2D and 3D
 - dot-product: dot product, norm, distance, angle and cosine similarity · after: linear-combination
@@ -18,6 +19,7 @@ read: 3Blue1Brown "Vectors", "Linear combinations, span, and basis vectors", "Do
 
 goal: read a matrix as the map it performs, build 2D transforms from where they send the basis, and compose them in the right order.
 read: 3Blue1Brown "Linear transformations and matrices", "Matrix multiplication as composition", "Three-dimensional linear transformations", "Nonsquare matrices"; VMLS "Matrices", "Matrix multiplication".
+gate: linear-maps-gate
 
 - matrix-vector: a matrix times a vector, as a combination of columns and as dot products with rows · after: linear-combination, dot-product
 - matrix-product: a product as a composed map: order, associativity, block products · after: matrix-vector
@@ -28,6 +30,7 @@ read: 3Blue1Brown "Linear transformations and matrices", "Matrix multiplication 
 
 goal: decide whether Ax = b has no, one or infinitely many solutions, solve it by elimination, and know when a matrix is invertible and what its determinant measures.
 read: 3Blue1Brown "The determinant", "Inverse matrices, column space and null space"; VMLS "Linear equations", "Matrix inverses"; 18.06 lectures 2–10.
+gate: linear-systems-gate
 
 - elimination: Gaussian elimination, pivots, row echelon form and the LU factorisation · after: matrix-vector
 - rank-nullspace: rank, column space and null space; the whole solution set of Ax = b · after: elimination

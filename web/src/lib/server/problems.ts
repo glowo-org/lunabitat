@@ -56,13 +56,17 @@ export function getSamples(slug: string, checkpoint = 0): Promise<Samples & { di
 }
 
 /** One variant's pages (F-011) and the forms of its answer checkpoints (D-018), from `judge.py page`. */
-export type PageView = { variant: number | null; checkpoints: { index: number; statement: string; after: string | null; fields?: AnswerField[] }[] };
+export type PageView = {
+	variant: number | null;
+	checkpoints: { index: number; statement: string; after: string | null; fields?: AnswerField[] }[];
+	figures?: Record<string, string>;
+};
 const pageCache = new Map<string, { at: number; value: Promise<PageView> }>();
 
-export function getPage(slug: string, variant: number | null): Promise<PageView> {
+export function getPage(slug: string, variant: number | null, fresh = false): Promise<PageView> {
 	const key = `${slug}#${variant ?? '-'}`;
 	const hit = pageCache.get(key);
-	if (hit && Date.now() - hit.at < SAMPLES_TTL_MS) return hit.value;
+	if (hit && !fresh && Date.now() - hit.at < SAMPLES_TTL_MS) return hit.value;
 	const args = [JUDGE, 'page', slug, ...(variant === null ? [] : ['--variant', String(variant)])];
 	const value = run(PYTHON, args, { cwd: ROOT, maxBuffer: 16 * 1024 * 1024 }).then(({ stdout }) => JSON.parse(stdout) as PageView);
 	value.catch(() => pageCache.delete(key));
@@ -84,6 +88,7 @@ function labelHtml(label: string): string {
 export function withPage(p: Problem, view: PageView): Problem {
 	return {
 		...p,
+		figures: { ...p.figures, ...view.figures },
 		checkpoints: p.checkpoints?.map((c, k) => {
 			const v = view.checkpoints[k];
 			if (!v) return c;
@@ -92,7 +97,7 @@ export function withPage(p: Problem, view: PageView): Problem {
 	};
 }
 
-export function summary({ statement: _, checkpoints, ...rest }: Problem): ProblemSummary {
+export function summary({ statement: _, checkpoints, figures: _f, ...rest }: Problem): ProblemSummary {
 	return { ...rest, checkpoints: checkpoints?.map(({ statement: _s, after: _a, ...c }) => c) };
 }
 

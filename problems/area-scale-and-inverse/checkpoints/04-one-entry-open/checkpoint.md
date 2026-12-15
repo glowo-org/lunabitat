@@ -1,0 +1,69 @@
+---
+title: One entry still open
+kind: answer
+fields: [det, k, v]
+label_det: "The determinant of $H = {{ open.H | tex }}$ for $k = {{ open.k0 }}$"
+label_k: "The value of $k$ for which $H$ is singular"
+label_v: "With that value of $k$ in $H$: a vector $v$, not the zero vector, with $Hv = 0$, its three entries from top to bottom. Any nonzero multiple passes"
+up_to_v: scale
+---
+## Three rows, three columns
+
+A matrix with three rows and three columns maps space to space, and what the determinant is for areas in the plane it is for volumes in space. The unit cube has $e_1$, $e_2$ and $e_3$ as three of its edges. The matrix sends it to a slanted box that has the three columns of the matrix as edges. The **determinant** is the volume of that box, with a sign, and the matrix multiplies every volume by it.
+
+## The volume of a slanted box
+
+Let a box have the edges $a$, $b$ and $c$, three vectors that leave one corner. Its volume is the area of its base times its height. Take the parallelogram on $b$ and $c$ as the base. *Normals, Areas and Lines Through Points* found both things that are needed in one vector, the cross product
+
+$$
+b \times c = \begin{bmatrix} b_2 c_3 - b_3 c_2 \\ b_3 c_1 - b_1 c_3 \\ b_1 c_2 - b_2 c_1 \end{bmatrix}
+$$
+
+It is perpendicular to the base, and its length is the area of the base. The height of the box is how far $a$ reaches in that perpendicular direction. A dot product multiplies exactly these two, the length of one vector and the reach of the other along it:
+
+$$
+\text{volume, with a sign} = a \cdot (b \times c)
+$$
+
+This number is the **triple product** of $a$, $b$ and $c$. It is positive when $a$ lies on the side of the base that $b \times c$ points to, and negative on the other side.
+
+Two facts about it, given here without proof:
+
+- Any face of the box can be the base: $a \cdot (b \times c) = b \cdot (c \times a) = c \cdot (a \times b)$. Exchanging two of the three vectors changes the sign and nothing else.
+- The three **rows** of a matrix give the same number as its three columns. In the plane you can see it: $ad - bc$ does not notice when $b$ and $c$ change places.
+
+So, with $r_1$, $r_2$ and $r_3$ for the rows of a matrix $H$:
+
+$$
+\det H = r_1 \cdot (r_2 \times r_3)
+$$
+
+## Singular
+
+When the determinant is 0, the box is flat. The matrix presses the whole of space into a plane, or into less, and every volume becomes 0. Nothing undoes that, because many points have landed on the same place. Such a matrix has no inverse, and it is called **singular**.
+
+## Your matrix
+
+Two photos of a flat scene, a poster or a facade, are related by a matrix with three rows and three columns that acts on pixels written as $(x, y, 1)$. *Homography from Point Matches* estimates one from matched points. Suppose an estimator has settled eight of the nine entries, while the last one, $k$, still moves from one iteration to the next:
+
+$$
+H = {{ open.H | tex }}
+$$
+
+At the moment, $k = {{ open.k0 }}$.
+
+## Task
+
+1. Find the determinant of $H$ for $k = {{ open.k0 }}$.
+2. Find the value of $k$ for which $H$ is singular.
+3. Put that value into $H$. The matrix then sends some vector other than the zero vector to zero: $Hv = 0$. Find one such $v$.
+
+## What to submit
+
+- The determinant for $k = {{ open.k0 }}$, with its sign.
+- The value of $k$ that makes $H$ singular.
+- $v$, its three entries from top to bottom. Every nonzero multiple of a right answer is right, and all of them pass. The zero vector does not.
+
+## Note
+
+By *Where the Basis Lands*, the entries of $Hv$ are the dot products of $v$ with the three rows of $H$. So what does $Hv = 0$ ask of $v$? One operation on this page makes vectors of that kind.
