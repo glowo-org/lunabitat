@@ -29,8 +29,8 @@
 			</p>
 			{#if data.problem.composer}
 				<p class="muted credits">
-					composed by <strong>{data.problem.composer}</strong>{#if data.problem.reviewer}
-						· reviewed by <strong>{data.problem.reviewer}</strong>{/if}
+					composed by <strong>{data.problem.composer}</strong>{#if data.problem.reviewer}{' · '}reviewed by
+						<strong>{data.problem.reviewer}</strong>{/if}
 				</p>
 			{/if}
 		</header>
