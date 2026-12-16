@@ -16,6 +16,17 @@ EXAMPLE = [[2, 1], [-1, 3]]  # the worked example of checkpoint 1 (variants.py k
 EXAMPLE_X = [3, -2]
 SHEET = [[2, -1], [1, 1]]    # the map of the overview's house and of checkpoint 2's rubber sheet
 CHANNELS = ("red", "green", "blue")
+# the words drawn inside the colour figures, by page language (D-021); the R, G, B under the bars stay
+WORDS = {
+    "en": {"red": "red", "green": "green", "blue": "blue", "wavelength": "wavelength of the light →",
+           "pixels": "{} pixels", "red light": "red light", "a lot": "a lot", "a little": "a little",
+           "pure": "pure {}", "pure corrected": "pure {}, corrected", "your raw": "your raw pixel",
+           "raw": "raw", "corrected": "corrected", "grey raw": "grey, raw", "grey corrected": "grey, corrected"},
+    "vi": {"red": "đỏ", "green": "xanh lục", "blue": "xanh lam", "wavelength": "bước sóng của ánh sáng →",
+           "pixels": "{}", "red light": "ánh sáng đỏ", "a lot": "mạnh", "a little": "yếu",
+           "pure": "{} thuần", "pure corrected": "{} thuần, sau hiệu chỉnh", "your raw": "điểm ảnh thô của bạn",
+           "raw": "thô", "corrected": "sau hiệu chỉnh", "grey raw": "xám, thô", "grey corrected": "xám, sau hiệu chỉnh"},
+}
 FAINT = {"blue": "#a9c1f5", "orange": "#f6b896"}  # a column under the walk that goes along it
 F_SHAPE = [[0.2, 0.1], [0.2, 0.9], [0.8, 0.9], [0.8, 0.7], [0.4, 0.7], [0.4, 0.58], [0.7, 0.58], [0.7, 0.4],
            [0.4, 0.4], [0.4, 0.1]]  # a letter F inside the unit square: it shows a flip
@@ -233,11 +244,12 @@ def parallelogram_walk(p):
 
 # ---- checkpoint 3: a colour-correction matrix
 
-def sensor_bands(p):
+def sensor_bands(p, lang="en"):
     """Three overlapping bands: how strongly each kind of pixel reacts along the spectrum."""
+    w = WORDS[lang]
     f = Plane(x=(0, 10.6), y=(-0.55, 3.1), scale=44, pad=10)
     f.arrow((0.2, 0), (10.4, 0), "gray", width=1.2)
-    f.note((0.2, 0), "wavelength of the light →", offset=(0, 14), anchor="start")
+    f.note((0.2, 0), w["wavelength"], offset=(0, 14), anchor="start")
     bands = (("blue", 3.1), ("green", 5.2), ("red", 7.3))
 
     def answer(centre, t):
@@ -246,14 +258,14 @@ def sensor_bands(p):
     for name, centre in bands:
         curve = [(0.2 + 10.2 * k / 102, answer(centre, 0.2 + 10.2 * k / 102)) for k in range(103)]
         f.polygon([(0.2, 0)] + curve + [(10.4, 0)], name, opacity=0.14, width=1.8)
-        f.note((centre, 2.4), f"{name} pixels", name, offset=(0, -12))
+        f.note((centre, 2.4), w["pixels"].format(w[name]), name, offset=(0, -12))
     light = 7.7
     f.segment((light, 0), (light, answer(7.3, light)), "ink", width=1.2, dashed=True)
-    f.note((light, 0), "red light", "ink", offset=(0, 14))
+    f.note((light, 0), w["red light"], "ink", offset=(0, 14))
     f.point((light, answer(7.3, light)), color="red")
-    f.note((light, answer(7.3, light)), "a lot", "red", offset=(10, 4), anchor="start")
+    f.note((light, answer(7.3, light)), w["a lot"], "red", offset=(10, 4), anchor="start")
     f.point((light, answer(5.2, light)), color="green")
-    f.note((light, answer(5.2, light)), "a little", "green", offset=(10, -8), anchor="start")
+    f.note((light, answer(5.2, light)), w["a little"], "green", offset=(10, -8), anchor="start")
     return f
 
 
@@ -289,22 +301,24 @@ def _pixel(values, title, full=None, white=None):
     return f
 
 
-def your_pixels(p):
+def your_pixels(p, lang="en"):
     """The two raw pixels of the task (givens), as colours and as numbers."""
-    return row(_pixel(p["pure"], f"pure {p['colour']}"), _pixel(p["raw"], "your raw pixel"), gap=36)
+    w = WORDS[lang]
+    return row(_pixel(p["pure"], w["pure"].format(w[p["colour"]])), _pixel(p["raw"], w["your raw"]), gap=36)
 
 
-def _wires(p, fan_out):
+def _wires(p, fan_out, lang="en"):
     """Raw channels on the left, corrected ones on the right. `fan_out`: the wires that leave the pure
     colour of the task, with column j on them; otherwise the wires that enter the task's channel, with
     row i. The wires are ink and the one the two fans share is purple: red, green and blue are for the
     channels only."""
     M, j, i = p["M"], p["j"], p["i"]
+    w = WORDS[lang]
     f = Plane(x=(0, 330), y=(0, 196), scale=1, pad=0)
     ys = (146, 92, 38)
     xl, xr = 96, 234
-    f.note((xl, 182), "raw", "ink")
-    f.note((xr, 182), "corrected", "ink")
+    f.note((xl, 182), w["raw"], "ink")
+    f.note((xr, 182), w["corrected"], "ink")
     for a in range(3):
         for b in range(3):
             chosen = (a == j) if fan_out else (b == i)
@@ -319,32 +333,33 @@ def _wires(p, fan_out):
     for k, name in enumerate(CHANNELS):
         f.point((xl, ys[k]), color=name, r=8)
         f.point((xr, ys[k]), color=name, r=8)
-        f.note((xl - 16, ys[k]), name, name, anchor="end")
-        f.note((xr + 16, ys[k]), name, name, anchor="start")
+        f.note((xl - 16, ys[k]), w[name], name, anchor="end")
+        f.note((xr + 16, ys[k]), w[name], name, anchor="start")
     return f
 
 
-def column_fan(p):
+def column_fan(p, lang="en"):
     """Where raw `colour` goes: column j on its three wires, and the colour that comes out."""
-    return row(_wires(p, True), _pixel(p["column"], f"pure {p['colour']}, corrected"), gap=20)
+    w = WORDS[lang]
+    return row(_wires(p, True, lang), _pixel(p["column"], w["pure corrected"].format(w[p["colour"]])), gap=20)
 
 
-def row_fan(p):
+def row_fan(p, lang="en"):
     """What the corrected `channel` listens to: row i on its three wires."""
-    return _wires(p, False)
+    return _wires(p, False, lang)
 
 
-def grey_stays(p):
+def grey_stays(p, lang="en"):
     """A grey pixel through M: every row sums to 1, so it comes out as it went in."""
-    grey = [5, 5, 5]
-    return row(_pixel(grey, "grey, raw", 9, white=9), _pixel(_apply(p["M"], grey), "grey, corrected", 9, white=9),
+    grey, w = [5, 5, 5], WORDS[lang]
+    return row(_pixel(grey, w["grey raw"], 9, white=9), _pixel(_apply(p["M"], grey), w["grey corrected"], 9, white=9),
                between="→", gap=44)
 
 
-def corrected_pixel(p):
+def corrected_pixel(p, lang="en"):
     """The raw pixel and M times it, bars and swatches on one scale."""
-    full = max(p["raw"] + p["M_raw"])
-    return row(_pixel(p["raw"], "raw", full), _pixel(p["M_raw"], "corrected", full), between="→", gap=44)
+    full, w = max(p["raw"] + p["M_raw"]), WORDS[lang]
+    return row(_pixel(p["raw"], w["raw"], full), _pixel(p["M_raw"], w["corrected"], full), between="→", gap=44)
 
 
 # ---- checkpoint 4: from space to paper
@@ -473,11 +488,15 @@ def _thin(u, v):
     return 15 * det * det < (u[0] ** 2 + u[1] ** 2) * (v[0] ** 2 + v[1] ** 2)
 
 
-def show(p):
+def show(p, lang="en"):
+    """Numbers the pages need, and the names of the task's colours in the page's language."""
     P = p["P"]
     n = [P[0][1] * P[1][2] - P[0][2] * P[1][1], P[0][2] * P[1][0] - P[0][0] * P[1][2],
          P[0][0] * P[1][1] - P[0][1] * P[1][0]]
     g = math.gcd(*n) or 1
     lost = [v // g for v in n]
+    w = WORDS[lang]
     return {"thin_a": _thin(p["a1"], p["a2"]), "thin_b": _thin(p["b1"], p["b2"]),
-            "lost": lost, "lost_end": [c + d for c, d in zip(p["corner"], lost)]}
+            "lost": lost, "lost_end": [c + d for c, d in zip(p["corner"], lost)],
+            "colour_name": w[p["colour"]], "channel_name": w[p["channel"]],
+            "negative_names": [w[c] for c in p["negatives"]]}

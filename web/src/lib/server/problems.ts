@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import type { AnswerField, Checkpoint, Problem, ProblemSummary, Samples } from '$lib/types';
+import type { AnswerField, Checkpoint, ContentLang, Problem, ProblemSummary, Samples } from '$lib/types';
 import { renderMarkdown } from './markdown';
 import { JUDGE, PYTHON, ROOT } from './paths';
 
@@ -58,16 +58,16 @@ export function getSamples(slug: string, checkpoint = 0): Promise<Samples & { di
 /** One variant's pages (F-011) and the forms of its answer checkpoints (D-018), from `judge.py page`. */
 export type PageView = {
 	variant: number | null;
-	checkpoints: { index: number; statement: string; after: string | null; fields?: AnswerField[] }[];
+	checkpoints: { index: number; title?: string; statement: string; after: string | null; fields?: AnswerField[] }[];
 	figures?: Record<string, string>;
 };
 const pageCache = new Map<string, { at: number; value: Promise<PageView> }>();
 
-export function getPage(slug: string, variant: number | null, fresh = false): Promise<PageView> {
-	const key = `${slug}#${variant ?? '-'}`;
+export function getPage(slug: string, variant: number | null, fresh = false, lang: ContentLang = 'en'): Promise<PageView> {
+	const key = `${slug}#${variant ?? '-'}#${lang}`;
 	const hit = pageCache.get(key);
 	if (hit && !fresh && Date.now() - hit.at < SAMPLES_TTL_MS) return hit.value;
-	const args = [JUDGE, 'page', slug, ...(variant === null ? [] : ['--variant', String(variant)])];
+	const args = [JUDGE, 'page', slug, ...(variant === null ? [] : ['--variant', String(variant)]), '--lang', lang];
 	const value = run(PYTHON, args, { cwd: ROOT, maxBuffer: 16 * 1024 * 1024 }).then(({ stdout }) => JSON.parse(stdout) as PageView);
 	value.catch(() => pageCache.delete(key));
 	pageCache.set(key, { at: Date.now(), value });
@@ -92,12 +92,29 @@ export function withPage(p: Problem, view: PageView): Problem {
 		checkpoints: p.checkpoints?.map((c, k) => {
 			const v = view.checkpoints[k];
 			if (!v) return c;
-			return { ...c, statement: v.statement, after: v.after, fields: v.fields?.map((f) => ({ ...f, labelHtml: labelHtml(f.label) })) };
+			return { ...c, title: v.title ?? c.title, statement: v.statement, after: v.after, fields: v.fields?.map((f) => ({ ...f, labelHtml: labelHtml(f.label) })) };
 		})
 	};
 }
 
-export function summary({ statement: _, checkpoints, figures: _f, ...rest }: Problem): ProblemSummary {
+/** The problem as read in `lang` (D-021): the translated texts where it has them, English elsewhere. */
+export function localize(p: Problem, lang: ContentLang): Problem {
+	const t = lang === 'en' ? undefined : p.translations?.[lang];
+	if (!t) return p;
+	return {
+		...p,
+		statement: t.statement,
+		figures: { ...p.figures, ...t.figures },
+		checkpoints: p.checkpoints?.map((c, k) => ({ ...c, ...(t.checkpoints[k] ?? {}) }))
+	};
+}
+
+/** The content languages a problem can be read in: English, and those it has a translation in. */
+export function languagesOf(p: Problem): ContentLang[] {
+	return ['en', ...(Object.keys(p.translations ?? {}) as ContentLang[])];
+}
+
+export function summary({ statement: _, checkpoints, figures: _f, translations: _t, ...rest }: Problem): ProblemSummary {
 	return { ...rest, checkpoints: checkpoints?.map(({ statement: _s, after: _a, ...c }) => c) };
 }
 

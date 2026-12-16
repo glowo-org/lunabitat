@@ -2,17 +2,22 @@ import { error } from '@sveltejs/kit';
 import { listEntries, openAttempt } from '$lib/server/attempts';
 import { requireUser } from '$lib/server/guard';
 import { renderMarkdown } from '$lib/server/markdown';
-import { checkpointOf, deliverable, getProblem, getSamples, listProblems, similarTo } from '$lib/server/problems';
+import { contentLang } from '$lib/server/lang';
+import { checkpointOf, deliverable, getProblem, getSamples, languagesOf, listProblems, localize, similarTo } from '$lib/server/problems';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ params, locals }) => {
+export const load: PageServerLoad = async ({ params, locals, cookies }) => {
 	const user = requireUser(locals);
-	const problem = await getProblem(params.slug);
-	if (!problem) error(404, 'Problem not found');
+	const listed = await getProblem(params.slug);
+	if (!listed) error(404, 'Problem not found');
+	const lang = contentLang(cookies);
+	const problem = localize(listed, lang);
 	const common = {
 		similar: similarTo(problem, await listProblems()),
 		recent: await listEntries(user.id, problem.slug, 5),
-		html: renderMarkdown(problem.statement, problem.figures)
+		html: renderMarkdown(problem.statement, problem.figures),
+		langs: languagesOf(listed),
+		lang
 	};
 	if (problem.checkpoints?.length) {
 		// D-014: the statement is an overview; the checkpoints' briefs are pages of an attempt.

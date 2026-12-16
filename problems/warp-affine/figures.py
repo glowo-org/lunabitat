@@ -25,6 +25,18 @@ HOLES_M = [[1.5, -0.5, 2.25], [0.5, 1.5, 0.25]]  # `forward_and_inverse`: grows 
 # from the border of the output pixel it falls in, never on a border
 HOLES_SIZE = 5                                      # its input is 5 x 5 pixels
 
+# The words drawn inside the figures, by the page's language (D-021); maths labels stay as they are.
+WORDS = {
+    "en": {"input": "input", "output": "output",
+           "forward": "forward: push input pixels with $M$",
+           "inverse": "inverse: pull output pixels back with $M^{-1}$",
+           "inside": "inside", "edge": "on the edge"},
+    "vi": {"input": "ảnh vào", "output": "ảnh ra",
+           "forward": "chiều thuận: đẩy pixel vào qua $M$",
+           "inverse": "chiều ngược: kéo pixel ra về qua $M^{-1}$",
+           "inside": "ở trong", "edge": "trên biên"},
+}
+
 
 def _apply(M, q):
     return (M[0][0] * q[0] + M[0][1] * q[1] + M[0][2], M[1][0] * q[0] + M[1][1] * q[1] + M[1][2])
@@ -68,7 +80,7 @@ def _halo(f, start, v, colour):
     f.vector(v, colour, width=2.8, start=start)
 
 
-def roles_of_m(p):
+def roles_of_m(p, lang="en"):
     """The letter F before and after ROLES_M, in one plane: the 2x2 block turns and shears the grid,
     the last column moves pixel (0, 0) to t. The directions of x and y are drawn off the image, at the
     top left, so that no axis crosses its pixels."""
@@ -94,14 +106,15 @@ def roles_of_m(p):
     f.label((t[0] + a2[0], t[1] + a2[1]), "a_2", "orange", offset=(-14, 4), anchor="end")
     f.point((0, 0), color="purple", r=3.4)
     f.point(t, color="purple", r=3.4)
-    f.note((1.5, 4.5), "input", "ink", offset=(0, 28))
-    f.note(_apply(M, (1.5, 4.5)), "output", "ink", offset=(0, 34))
+    words = WORDS[lang]
+    f.note((1.5, 4.5), words["input"], "ink", offset=(0, 28))
+    f.note(_apply(M, (1.5, 4.5)), words["output"], "ink", offset=(0, 34))
     return f
 
 
 # ---- forward mapping leaves holes, inverse mapping does not
 
-def forward_and_inverse(p):
+def forward_and_inverse(p, lang="en"):
     """Left: the centres of a 5 x 5 input pushed through HOLES_M, each rounded to the output pixel it
     falls in (pale blue); output pixels inside the warped image that no input pixel reaches are red. Right: the
     centre of every output pixel inside the warped image pulled back through M^-1 into the input."""
@@ -146,8 +159,7 @@ def forward_and_inverse(p):
             inp.point((x, y), color="gray", r=3.4, hollow=True)
     for q in inside:
         inp.point(_apply(inv, q), color="green", r=3.2)
-    return row(out, inp, gap=56, captions=["forward: push input pixels with $M$",
-                                           "inverse: pull output pixels back with $M^{-1}$"])
+    return row(out, inp, gap=56, captions=[WORDS[lang]["forward"], WORDS[lang]["inverse"]])
 
 
 # ---- bilinear weights as areas
@@ -182,7 +194,7 @@ def bilinear_weights(p):
 
 # ---- where a source point counts as inside
 
-def inside_or_not(p):
+def inside_or_not(p, lang="en"):
     """A 4 x 3 input. The source point must lie in the dashed rectangle through the outer pixel
     centres; a point in the outer half of an edge pixel is already outside."""
     w, h = 4, 3
@@ -197,7 +209,8 @@ def inside_or_not(p):
     f.note((w - 1, -0.5), "$x = W - 1$", "gray", offset=(0, -12))
     f.note((-0.5, 0), "$y = 0$", "gray", offset=(-8, 0), anchor="end")
     f.note((-0.5, h - 1), "$y = H - 1$", "gray", offset=(-8, 0), anchor="end")
-    spots = [((1.45, 0.55), "green", "inside"), ((w - 1, 1.55), "green", "on the edge"),
+    words = WORDS[lang]
+    spots = [((1.45, 0.55), "green", words["inside"]), ((w - 1, 1.55), "green", words["edge"]),
              ((w - 0.75, 0.35), "red", "0"), ((0.7, h - 0.7), "red", "0"), ((-0.9, 1.6), "red", "0")]
     for q, colour, words in spots:
         f.point(q, color=colour, r=4.5)
