@@ -3,7 +3,7 @@ import { readAnswer } from '$lib/server/answer';
 import { attemptPages, finishAttempt, getAttempt, landingPage, pageHtml, rubricHtml, submitToAttempt } from '$lib/server/attempts';
 import { requireUser } from '$lib/server/guard';
 import { contentLang } from '$lib/server/lang';
-import { getPage, getProblem, getSamples, languagesOf, localize, needsPage, starterCode, withPage } from '$lib/server/problems';
+import { getPage, getProblem, getSamples, localize, needsPage, starterCode, withPage } from '$lib/server/problems';
 import type { ContentLang } from '$lib/types';
 import { getSubmission, onlineWorkers } from '$lib/server/submissions';
 import type { Actions, PageServerLoad } from './$types';
@@ -17,13 +17,13 @@ async function load_(slug: string, id: string, userId: number, lang: ContentLang
 	// The attempt's variant (F-011) filled into its pages, and the forms of answer checkpoints (D-018).
 	const here = localize(listed, lang);
 	const problem = needsPage(listed) ? withPage(here, await getPage(listed.slug, found.attempt.variant ?? null, false, lang)) : here;
-	return { problem, langs: languagesOf(listed), ...found, pages: attemptPages(problem, found.attempt) };
+	return { problem, ...found, pages: attemptPages(problem, found.attempt) };
 }
 
 export const load: PageServerLoad = async ({ params, locals, url, cookies }) => {
 	const user = requireUser(locals);
 	const lang = contentLang(cookies);
-	const { problem, langs, attempt, runs, pages } = await load_(params.slug, params.id, user.id, lang);
+	const { problem, attempt, runs, pages } = await load_(params.slug, params.id, user.id, lang);
 	const landing = landingPage(pages, attempt, runs);
 	const asked = Number(url.searchParams.get('p'));
 	const index = Number.isInteger(asked) && asked >= 1 && asked <= pages.length ? asked - 1 : landing;
@@ -45,8 +45,6 @@ export const load: PageServerLoad = async ({ params, locals, url, cookies }) => 
 		attempt,
 		pages,
 		index,
-		langs,
-		lang,
 		// the checkpoints' titles in the content language (the layout's problem is the English one)
 		titles: problem.checkpoints!.map((c) => c.title),
 		html: pageHtml(problem, page),

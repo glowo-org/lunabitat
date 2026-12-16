@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { widgets } from '$lib/widgets';
 	import AttemptVerdict from '$lib/AttemptVerdict.svelte';
-	import LangSwitch from '$lib/LangSwitch.svelte';
 	import Rating from '$lib/Rating.svelte';
 	import SampleTests from '$lib/SampleTests.svelte';
 	import { placeOf } from '$lib/subjects';
@@ -35,7 +34,6 @@
 					{/each}
 				{/if}
 			</p>
-			<LangSwitch langs={data.langs} lang={data.lang} />
 			{#if data.problem.composer}
 				<p class="muted credits">
 					composed by <strong>{data.problem.composer}</strong>{#if data.problem.reviewer}{' · '}reviewed by

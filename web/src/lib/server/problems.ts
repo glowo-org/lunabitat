@@ -109,11 +109,6 @@ export function localize(p: Problem, lang: ContentLang): Problem {
 	};
 }
 
-/** The content languages a problem can be read in: English, and those it has a translation in. */
-export function languagesOf(p: Problem): ContentLang[] {
-	return ['en', ...(Object.keys(p.translations ?? {}) as ContentLang[])];
-}
-
 export function summary({ statement: _, checkpoints, figures: _f, translations: _t, ...rest }: Problem): ProblemSummary {
 	return { ...rest, checkpoints: checkpoints?.map(({ statement: _s, after: _a, ...c }) => c) };
 }
