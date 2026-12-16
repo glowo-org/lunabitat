@@ -1,5 +1,4 @@
 <script lang="ts">
-	import LangSwitch from '$lib/LangSwitch.svelte';
 	import { widgets } from '$lib/widgets';
 	import { DEFAULT_GRADER, GRADERS } from '$lib/graders';
 	import { goto, invalidateAll } from '$app/navigation';
@@ -66,7 +65,6 @@
 <header class="panel bar">
 	<div class="line">
 		<span>Attempt {a.id} · <AttemptVerdict attempt={a} /></span>
-		<LangSwitch langs={data.langs} lang={data.lang} />
 		<span class="muted">page {data.index + 1} of {data.pages.length}{#if a.variant !== undefined}&nbsp;· variant {a.variant + 1} of {data.problem.variants}{/if}</span>
 		{#if !a.finished}
 			<form method="POST" action="?/finish">

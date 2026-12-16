@@ -17,6 +17,10 @@
 		if (menuOpen && !(event.target as Element).closest('.account')) menuOpen = false;
 	}
 
+	// The content language (D-021): one toggle in the top bar, for every problem that has a translation.
+	let next = $derived(page.url.pathname + page.url.search);
+	let other = $derived(data.lang === 'vi' ? 'en' : 'vi');
+
 	const links = [
 		{ href: '/', label: 'Problemset' },
 		{ href: '/submissions', label: 'Submissions' }
@@ -44,6 +48,15 @@
 		</nav>
 		{#if data.user}
 			<div class="account">
+				<a
+					class="lang"
+					href="/lang?to={other}&next={encodeURIComponent(next)}"
+					data-sveltekit-reload
+					title={data.lang === 'vi' ? 'Problems in Vietnamese where translated. Switch to English' : 'Problems in English. Switch to Vietnamese where translated'}
+					aria-label={data.lang === 'vi' ? 'Content language: Vietnamese. Switch to English' : 'Content language: English. Switch to Vietnamese'}
+				>
+					<span class={{ on: data.lang !== 'vi' }}>EN</span><span class={{ on: data.lang === 'vi' }}>VI</span>
+				</a>
 				<button
 					class="user"
 					aria-haspopup="menu"
@@ -104,6 +117,31 @@
 	.account {
 		margin-left: auto;
 		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+	.lang {
+		display: inline-flex;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		padding: 2px;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		text-decoration: none;
+	}
+	.lang span {
+		padding: 0.1rem 0.55rem;
+		border-radius: 999px;
+		color: var(--muted);
+	}
+	.lang span.on {
+		background: var(--accent);
+		color: #fff;
+	}
+	.lang:hover span:not(.on) {
+		color: var(--text);
 	}
 	.user {
 		background: none;
