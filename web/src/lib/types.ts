@@ -54,9 +54,23 @@ export type Problem = {
 	/** Drawings its pages name, `![caption](figure:name)` → SVG or widget HTML (D-020): from `judge.py
 	 * list` for the overview and the pages of a problem without variants, from `judge.py page` for a variant. */
 	figures?: Record<string, string>;
+	/** The problem in other content languages (D-021), from `judge.py list`: English where a page has no
+	 * translation. The overview's figures, and every page's for a problem without variants. */
+	translations?: Record<string, Translation>;
 };
 
-export type ProblemSummary = Omit<Problem, 'statement' | 'checkpoints' | 'figures'> & {
+export type Translation = {
+	title: string;
+	statement: string;
+	checkpoints: { title: string; statement: string; after: string | null }[];
+	figures: Record<string, string>;
+};
+
+/** Content languages (D-021): the interface stays English, statements may be read in either. */
+export const CONTENT_LANGS = { en: 'English', vi: 'Tiếng Việt' } as const;
+export type ContentLang = keyof typeof CONTENT_LANGS;
+
+export type ProblemSummary = Omit<Problem, 'statement' | 'checkpoints' | 'figures' | 'translations'> & {
 	checkpoints?: Omit<Checkpoint, 'statement' | 'after'>[];
 };
 

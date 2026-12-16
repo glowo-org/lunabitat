@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LangSwitch from '$lib/LangSwitch.svelte';
 	import { widgets } from '$lib/widgets';
 	import { DEFAULT_GRADER, GRADERS } from '$lib/graders';
 	import { goto, invalidateAll } from '$app/navigation';
@@ -26,7 +27,7 @@
 	});
 	let base = $derived(`/problem/${data.problem.slug}/attempt/${a.id}`);
 	let pending = $derived(data.latest?.verdict === 'QUEUED' || data.latest?.verdict === 'RUNNING');
-	let title = $derived(page.kind === 'summary' ? 'Summary' : `Checkpoint ${page.checkpoint + 1}: ${data.problem.checkpoints?.[page.checkpoint]?.title ?? ''}`);
+	let title = $derived(page.kind === 'summary' ? 'Summary' : `Checkpoint ${page.checkpoint + 1}: ${data.titles[page.checkpoint] ?? ''}`);
 	// The pages grouped by checkpoint, for the progress bar.
 	let groups = $derived(
 		[...new Set(data.pages.map((p) => p.checkpoint))].map((k) => ({
@@ -65,6 +66,7 @@
 <header class="panel bar">
 	<div class="line">
 		<span>Attempt {a.id} · <AttemptVerdict attempt={a} /></span>
+		<LangSwitch langs={data.langs} lang={data.lang} />
 		<span class="muted">page {data.index + 1} of {data.pages.length}{#if a.variant !== undefined}&nbsp;· variant {a.variant + 1} of {data.problem.variants}{/if}</span>
 		{#if !a.finished}
 			<form method="POST" action="?/finish">
@@ -184,7 +186,7 @@
 			<tbody>
 				{#each data.runs as r, k (k)}
 					<tr>
-						<td>{k + 1}: {data.problem.checkpoints?.[k]?.title}</td>
+						<td>{k + 1}: {data.titles[k]}</td>
 						<td>
 							{#if r}<a href="/submission/{r.id}">#{r.id}</a> <Verdict verdict={r.verdict} failedTest={r.failed_test} score={r.score} />{:else}<span class="muted">not reached</span>{/if}
 						</td>

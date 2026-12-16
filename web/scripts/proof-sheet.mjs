@@ -2,7 +2,7 @@
 // one PNG per page, for composers and reviewers who read images. Needs the dev server up
 // (`web-dev` in .claude/launch.json) and Google Chrome.
 //
-//   node web/scripts/proof-sheet.mjs <slug> [--v N] [--page K] [--out DIR] [--height PX] [--base URL]
+//   node web/scripts/proof-sheet.mjs <slug> [--v N] [--lang vi] [--page K] [--out DIR] [--height PX] [--base URL]
 //
 // Without --page, every page of variant N (default 0): the overview, then each checkpoint's brief
 // and after pages, each screenshot as tall as the page. Prints the files written.
@@ -22,7 +22,8 @@ const v = opt('v', '0');
 const out = opt('out', path.join(process.env.TMPDIR ?? '/tmp', 'proof-sheets'));
 mkdirSync(out, { recursive: true });
 
-const sheet = `${base}/dev/pages/${slug}?v=${v}`;
+const lang = opt('lang', 'en');
+const sheet = `${base}/dev/pages/${slug}?v=${v}&lang=${lang}`;
 const res = await fetch(sheet);
 if (!res.ok) throw new Error(`${sheet}: ${res.status} (is the dev server up?)`);
 const html = await res.text();
@@ -38,7 +39,7 @@ const chrome = (extra, url) =>
 
 for (const k of pages) {
 	const url = `${sheet}&page=${k}`;
-	const file = path.join(out, `${slug}-v${v}-p${k}.png`);
+	const file = path.join(out, `${slug}-v${v}${lang === 'en' ? '' : `-${lang}`}-p${k}.png`);
 	// the page measures itself (data-height on <body>), unless --height says otherwise
 	const measured = Number(/data-height="(\d+)"/.exec(chrome(['--window-size=900,1000', '--dump-dom'], url))?.[1] ?? 2000);
 	const height = Number(opt('height', String(Math.min(measured + 8, 12000))));

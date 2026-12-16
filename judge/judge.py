@@ -5,8 +5,9 @@
                          [--variant V] [--artifacts DIR]
                                                       judge a solution, print the result as JSON;
                                                       with DIR, draw the sample tests there (F-008)
-    python3 judge/judge.py page <slug> [--variant V]  the pages of one variant filled in, and the fields
-                                                      of its answer checkpoints (F-011, D-018)
+    python3 judge/judge.py page <slug> [--variant V] [--lang vi]   the pages of one variant filled in, and
+                                                      the fields of its answer checkpoints (F-011, D-018), in a
+                                                      content language (D-021; English where no translation exists)
     python3 judge/judge.py answer-ref <slug> [--checkpoint N] [--variant V]   ref.py's values as the
                                                       answer form sends them (end-to-end tests)
     python3 judge/judge.py lock <slug> ...            write variants.lock: the variants as released, which verify
@@ -38,7 +39,12 @@ A problem lives in problems/<slug>/:
                  shows a figure with a line of its own, `![caption](figure:name)`; `page` and `list`
                  hand the drawings to the web, and verify draws every figure on every variant.
                  `show(p) -> dict` adds numbers the text needs (a test, a reduced vector) to what
-                 the templates see, without touching the variant or its lock
+                 the templates see, without touching the variant or its lock. Both may take a second
+                 argument, `lang` ("en", "vi"), to write their words in the page's language
+    *.vi.md      optional: the Vietnamese translation of a page file beside it (problem.vi.md,
+                 checkpoint.vi.md, after.vi.md; D-021). Its body replaces the English body; its
+                 frontmatter may only override `title` and `label_<field>`. It keeps the English
+                 file's `<!-- page -->` breaks, so the pages of an attempt line up; verify checks
                  problem.md frontmatter `samples: N` (default 2) or `samples: [0, 3]` picks the
                  visible sample tests: shown on the statement, drawn after a submission;
                  `tables: [name]` and `label_maps: [name]` tell the default drawing which arrays
@@ -91,6 +97,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import inspect
 import json
 import os
 import re
@@ -160,11 +167,42 @@ def checkpoint_dirs(slug: str) -> list[Path]:
     return sorted(d for d in base.iterdir() if (d / "checkpoint.md").is_file()) if base.is_dir() else []
 
 
-def load_problem(slug: str, with_env: bool = False, checkpoint: int = 0) -> dict:
-    """A problem, or one checkpoint of a multi-step problem: the checkpoint's frontmatter overrides
-    the problem's, and its folder holds gen.py, ref.py, check.py, visual.py and wrong/."""
+LANGS = ("en", "vi")  # content languages (D-021): English is the source, the others translations beside it
+PAGE_BREAK = re.compile(r"^\s*<!--\s*page\s*-->\s*$", re.M)
+
+
+def translated(path: Path, lang: str) -> Path:
+    """The translation of a page file beside it (checkpoint.vi.md for checkpoint.md), else the file."""
+    if lang == "en":
+        return path
+    t = path.with_name(f"{path.stem}.{lang}{path.suffix}")
+    return t if t.is_file() else path
+
+
+def _read_page(path: Path, lang: str = "en") -> tuple[dict, str]:
+    """A page file's frontmatter and body in `lang`: the translation's body where there is one, and the
+    English frontmatter with the translation's `title` and `label_<field>` laid over it."""
+    meta, body = parse_frontmatter(path.read_text(encoding="utf8"))
+    t = translated(path, lang)
+    if t != path:
+        tmeta, body = parse_frontmatter(t.read_text(encoding="utf8"))
+        meta = {**meta, **{k: v for k, v in tmeta.items() if k == "title" or k.startswith("label_")}}
+    return meta, body
+
+
+def translations(slug: str) -> list[str]:
+    """The content languages a problem has a translation in, besides English."""
     folder = PROBLEMS / slug
-    meta, statement = parse_frontmatter((folder / "problem.md").read_text(encoding="utf8"))
+    files = [*folder.glob("*.md"), *(f for d in checkpoint_dirs(slug) for f in d.glob("*.md"))]
+    return [lang for lang in LANGS[1:] if any(f.name.endswith(f".{lang}.md") for f in files)]
+
+
+def load_problem(slug: str, with_env: bool = False, checkpoint: int = 0, lang: str = "en") -> dict:
+    """A problem, or one checkpoint of a multi-step problem: the checkpoint's frontmatter overrides
+    the problem's, and its folder holds gen.py, ref.py, check.py, visual.py and wrong/. `lang` picks
+    the translation of the texts (D-021); everything else is the English files'."""
+    folder = PROBLEMS / slug
+    meta, statement = _read_page(folder / "problem.md", lang)
     explicit = set(meta)
     meta = {**DEFAULTS, **meta, "slug": slug, "key": slug, "checkpoint": checkpoint, "kind": meta.get("kind", "code")}
     meta["statement"] = statement
@@ -173,7 +211,7 @@ def load_problem(slug: str, with_env: bool = False, checkpoint: int = 0) -> dict
     if dirs:
         if not 0 <= checkpoint < len(dirs):
             raise ValueError(f"{slug} has checkpoints 0..{len(dirs) - 1}, not {checkpoint}")
-        cmeta, cstatement = parse_frontmatter((dirs[checkpoint] / "checkpoint.md").read_text(encoding="utf8"))
+        cmeta, cstatement = _read_page(dirs[checkpoint] / "checkpoint.md", lang)
         meta.update(cmeta)
         explicit |= set(cmeta)
         meta.update(dir=dirs[checkpoint], key=f"{slug}@{checkpoint}", checkpoint_statement=cstatement)
@@ -228,10 +266,31 @@ def list_problems() -> list[dict]:
             except Exception as e:  # verify reports it; the web shows the figure as missing
                 p["figures"] = {}
                 print(f"figures of {folder.name}: {e}", file=sys.stderr)
+            p["translations"] = {lang: _translation(folder.name, lang, p) for lang in translations(folder.name)}
             for k in ("dir", "key", "checkpoint", "checkpoint_statement"):
                 p.pop(k, None)
             out.append(p)
     return out
+
+
+def _translation(slug: str, lang: str, p: dict) -> dict:
+    """What the web needs of a problem in another language: its title, overview, the texts of its
+    checkpoints (English where a page has no translation) and the figures of those that reach the web
+    as they are (the overview; every page of a problem without variants)."""
+    folder = PROBLEMS / slug
+    meta, statement = _read_page(folder / "problem.md", lang)
+    steps = []
+    for i, d in enumerate(checkpoint_dirs(slug)):
+        cmeta, cstatement = _read_page(d / "checkpoint.md", lang)
+        steps.append({"title": cmeta.get("title", f"Checkpoint {i + 1}"), "statement": cstatement,
+                      "after": _read_if(translated(d / "after.md", lang))})
+    texts = [statement] + ([] if p["variants"] else [t for c in steps for t in (c["statement"], c["after"])])
+    try:
+        drawn = figures(slug, figure_names(*texts), None, lang)
+    except Exception as e:  # verify reports it
+        drawn = {}
+        print(f"figures of {slug} ({lang}): {e}", file=sys.stderr)
+    return {"title": meta.get("title", p["title"]), "statement": statement, "checkpoints": steps, "figures": drawn}
 
 
 FIGURE = re.compile(r"^!\[[^\]\n]*\]\(figure:([\w-]+)\)[ \t]*$", re.M)
@@ -255,16 +314,22 @@ def _figures_module(slug: str):
     return _FIGURE_MODULES[key]
 
 
-def page_values(slug: str, p: dict) -> dict:
+def _with_lang(fn, p, lang: str):
+    """Call a figure function or `show` with the page's language when it takes one."""
+    return fn(p, lang) if len(inspect.signature(fn).parameters) >= 2 else fn(p)
+
+
+def page_values(slug: str, p: dict, lang: str = "en") -> dict:
     """What a page is filled with: the variant's parameters, plus the numbers figures.py's `show(p)`
     works out for the text (D-020). Those are not part of the variant, so they never move variants.lock."""
     module = _figures_module(slug)
     show = getattr(module, "show", None) if module else None
-    return {**p, **show(p)} if p and callable(show) else p
+    return {**p, **_with_lang(show, p, lang)} if p and callable(show) else p
 
 
-def figures(slug: str, names: list[str], p: dict | None) -> dict[str, str]:
-    """Each named figure of a problem drawn for the parameters p (None: no variant), as HTML."""
+def figures(slug: str, names: list[str], p: dict | None, lang: str = "en") -> dict[str, str]:
+    """Each named figure of a problem drawn for the parameters p (None: no variant), as HTML, with its
+    words in `lang` when the function takes it."""
     if not names:
         return {}
     module = _figures_module(slug)
@@ -275,7 +340,7 @@ def figures(slug: str, names: list[str], p: dict | None) -> dict[str, str]:
         fn = getattr(module, name.replace("-", "_"), None)
         if not callable(fn):
             raise ValueError(f"{slug}: figures.py has no function {name.replace('-', '_')}()")
-        out[name] = draw.to_html(fn(p))
+        out[name] = draw.to_html(_with_lang(fn, p, lang))
     return out
 
 
@@ -698,17 +763,18 @@ def variant_params(problem: dict, variant: int | None) -> dict:
     return templates.params(PROBLEMS / problem["slug"], variant)
 
 
-def answer_page(problem: dict, p: dict) -> tuple[dict, list[dict]]:
-    """ref.py's values for the variant and the fields the form shows for them."""
+def answer_page(problem: dict, p: dict, lang: str = "en") -> tuple[dict, list[dict]]:
+    """ref.py's values for the variant and the fields the form shows for them (labels in `lang` when the
+    problem was loaded in it)."""
     ref = _import(problem["dir"] / "ref.py", f"ref_{problem['key']}").answer(p)
-    return ref, answers.field_specs(problem, ref, render=_filler(problem, p))
+    return ref, answers.field_specs(problem, ref, render=_filler(problem, p, lang))
 
 
-def _filler(problem: dict, p: dict):
+def _filler(problem: dict, p: dict, lang: str = "en"):
     """Pages and labels go through Jinja only in a problem with variants; elsewhere `{{` is LaTeX."""
     if not problem["variants"]:
         return lambda s: s
-    values = page_values(problem["slug"], p)
+    values = page_values(problem["slug"], p, lang)
     return lambda s: templates.render(s, values)
 
 
@@ -738,24 +804,28 @@ def _judge_answer(problem: dict, file: Path, variant: int | None) -> dict:
     return res
 
 
-def page(slug: str, variant: int | None = None) -> dict:
+def page(slug: str, variant: int | None = None, lang: str = "en") -> dict:
     """What the web shows of one variant: every checkpoint's brief and after pages filled in, and
-    the fields of its answer checkpoints. Without variants, the problem as written."""
+    the fields of its answer checkpoints. Without variants, the problem as written. `lang` picks the
+    translation (D-021); a page without one stays English."""
+    if lang not in LANGS:
+        raise ValueError(f"no content language {lang!r}; there are {', '.join(LANGS)}")
     base = load_problem(slug)
     p = variant_params(base, variant)
-    fill = _filler(base, p)
+    fill = _filler(base, p, lang)
     out = []
     dirs = checkpoint_dirs(slug)
     for k in range(max(1, len(dirs))):
-        c = load_problem(slug, checkpoint=k)
-        entry = {"index": k, "statement": fill(c.get("checkpoint_statement", c["statement"])),
-                 "after": fill(_read_if(dirs[k] / "after.md")) if dirs else None}
+        c = load_problem(slug, checkpoint=k, lang=lang)
+        entry = {"index": k, "title": c.get("title", f"Checkpoint {k + 1}"),
+                 "statement": fill(c.get("checkpoint_statement", c["statement"])),
+                 "after": fill(_read_if(translated(dirs[k] / "after.md", lang))) if dirs else None}
         if c["kind"] == "answer":
-            entry["fields"] = answer_page(c, p)[1]
+            entry["fields"] = answer_page(c, p, lang)[1]
         out.append(entry)
     names = figure_names(*(t for e in out for t in (e["statement"], e["after"])))
-    drawn = figures(slug, names, p if base["variants"] else None)
-    return {"variant": variant if base["variants"] else None, "checkpoints": out, "figures": drawn}
+    drawn = figures(slug, names, p if base["variants"] else None, lang)
+    return {"variant": variant if base["variants"] else None, "lang": lang, "checkpoints": out, "figures": drawn}
 
 
 def _draw_samples(problem: dict, folder: Path, n: int, dest: Path, prefix: str, out_dir: Path | None) -> list[dict]:
@@ -849,6 +919,7 @@ def verify(slugs: list[str]) -> bool:
     for slug in slugs:
         errors += _template_errors(slug)
         errors += _figure_errors(slug)
+        errors += _translation_errors(slug)
     for e in errors:
         print(f"catalog: {e}")
     ok = not errors
@@ -884,6 +955,49 @@ def _template_errors(slug: str) -> list[str]:
         if tagged and c["kind"] != "answer":
             errors.append(f"{c['key']}: template tags in its pages, but a {c['kind']} checkpoint does not read the variant")
     return errors
+
+
+def _translation_errors(slug: str) -> list[str]:
+    """Each translation (`*.vi.md`, D-021) sits beside an English file, keeps its page breaks, overrides
+    only `title` and the labels of fields that exist, and renders on every variant with its figures."""
+    import xml.etree.ElementTree as ET
+
+    folder = PROBLEMS / slug
+    files = [*folder.glob("*.md"), *(f for d in checkpoint_dirs(slug) for f in d.glob("*.md"))]
+    errors = []
+    for lang in LANGS[1:]:
+        found = [f for f in files if f.name.endswith(f".{lang}.md")]
+        for t in found:
+            src = t.with_name(t.name.replace(f".{lang}.md", ".md"))
+            where = t.relative_to(PROBLEMS)
+            if not src.is_file():
+                errors.append(f"{where}: no English {src.name} beside it")
+                continue
+            smeta, sbody = parse_frontmatter(src.read_text(encoding="utf8"))
+            tmeta, tbody = parse_frontmatter(t.read_text(encoding="utf8"))
+            if len(PAGE_BREAK.findall(sbody)) != len(PAGE_BREAK.findall(tbody)):
+                errors.append(f"{where}: {len(PAGE_BREAK.findall(tbody))} page breaks, the English has {len(PAGE_BREAK.findall(sbody))}")
+            bad = [k for k in tmeta if k != "title" and not (k.startswith("label_") and k in smeta)]
+            if bad:
+                errors.append(f"{where}: a translation's frontmatter overrides only `title` and existing `label_<field>`, not {', '.join(bad)}")
+            if src.name == "problem.md" and templates.count(folder) and templates.has_tags(tbody):
+                errors.append(f"{where}: the overview every variant shares has no template tags")
+        if not found:
+            continue
+        try:
+            n = templates.count(folder)
+            drawn = [figures(slug, figure_names(_read_page(folder / "problem.md", lang)[1]), None, lang)]
+            drawn += [page(slug, v, lang)["figures"] for v in (range(n) if n else [None])]
+        except Exception as e:
+            errors.append(f"{slug} ({lang}): {type(e).__name__}: {e}")
+            continue
+        for figs in drawn:
+            for name, svg in figs.items():
+                try:
+                    ET.fromstring(svg)
+                except ET.ParseError as e:
+                    errors.append(f"{slug} ({lang}): figure {name} is not well-formed: {e}")
+    return errors[:8]
 
 
 def _figure_errors(slug: str) -> list[str]:
@@ -1085,7 +1199,8 @@ def main(argv: list[str]) -> int:
     checkpoint = int(argv[argv.index("--checkpoint") + 1]) if "--checkpoint" in argv else 0
     variant = int(argv[argv.index("--variant") + 1]) if "--variant" in argv else None
     if argv[0] == "page":
-        print(json.dumps(page(argv[1], variant), ensure_ascii=False))
+        lang = argv[argv.index("--lang") + 1] if "--lang" in argv else "en"
+        print(json.dumps(page(argv[1], variant, lang), ensure_ascii=False))
         return 0
     if argv[0] == "answer-ref":  # for end-to-end tests: ref.py's values as the form would send them
         problem = load_problem(argv[1], checkpoint=checkpoint)

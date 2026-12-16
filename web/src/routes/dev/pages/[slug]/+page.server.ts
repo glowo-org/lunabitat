@@ -1,7 +1,8 @@
 import { error } from '@sveltejs/kit';
 import { dev } from '$app/environment';
 import { renderMarkdown } from '$lib/server/markdown';
-import { getPage, getProblem, needsPage, withPage } from '$lib/server/problems';
+import { getPage, getProblem, localize, needsPage, withPage } from '$lib/server/problems';
+import { CONTENT_LANGS, type ContentLang } from '$lib/types';
 import type { PageServerLoad } from './$types';
 
 // A proof sheet (D-020): every page of one variant of a problem on one screen, figures and widgets
@@ -12,7 +13,10 @@ export const load: PageServerLoad = async ({ params, url }) => {
 	if (!listed) error(404, 'Problem not found');
 	const variants = listed.variants ?? 0;
 	const v = variants ? Math.min(Math.max(Number(url.searchParams.get('v') ?? 0) || 0, 0), variants - 1) : null;
-	const problem = needsPage(listed) ? withPage(listed, await getPage(listed.slug, v, true)) : listed;
+	const asked = url.searchParams.get('lang') ?? 'en';
+	const lang = (asked in CONTENT_LANGS ? asked : 'en') as ContentLang;
+	const here = localize(listed, lang);
+	const problem = needsPage(listed) ? withPage(here, await getPage(listed.slug, v, true, lang)) : here;
 	const pages = [{ title: 'Overview', html: renderMarkdown(problem.statement, problem.figures) }];
 	for (const c of problem.checkpoints ?? []) {
 		pages.push({ title: `${c.index + 1}. ${c.title}: brief`, html: renderMarkdown(c.statement, problem.figures) });
@@ -21,5 +25,5 @@ export const load: PageServerLoad = async ({ params, url }) => {
 	// ?page=K keeps only page K (from 0), for a screenshot of one page (web/scripts/proof-sheet.mjs)
 	const only = url.searchParams.get('page');
 	const shown = only === null ? pages : pages.slice(Number(only), Number(only) + 1);
-	return { slug: listed.slug, title: listed.title, variant: v, variants, pages: shown, count: pages.length };
+	return { slug: listed.slug, title: listed.title, variant: v, variants, lang, pages: shown, count: pages.length };
 };

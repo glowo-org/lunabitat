@@ -19,8 +19,8 @@
 	{#if data.variants}
 		<p>
 			Variant {data.variant} of {data.variants}:
-			{#if data.variant}<a href="?v={data.variant - 1}">previous</a>{/if}
-			{#if data.variant !== null && data.variant < data.variants - 1}<a href="?v={data.variant + 1}">next</a>{/if}
+			{#if data.variant}<a href="?v={data.variant - 1}&lang={data.lang}">previous</a>{/if}
+			{#if data.variant !== null && data.variant < data.variants - 1}<a href="?v={data.variant + 1}&lang={data.lang}">next</a>{/if}
 		</p>
 	{/if}
 </header>

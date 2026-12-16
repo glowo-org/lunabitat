@@ -1,0 +1,9 @@
+Một quy trình huấn luyện (training pipeline) xoay và lật ngẫu nhiên từng bức ảnh trước khi đưa cho mạng. Một bộ theo dõi (tracker) báo một vật đã xoay bao nhiêu và to lên bao nhiêu giữa hai khung hình. Một máy scan nắn thẳng nét chữ viết tay bị nghiêng. Mỗi việc này đều dùng một ma trận có hai hàng và hai cột. Các bảng công thức ghi sẵn một ma trận cho phép quay, một cho phép đối xứng, một cho phép trượt, và ma trận nào cũng có một dấu hay một phần tử rất dễ đặt nhầm chỗ.
+
+![Bốn ánh xạ của mặt phẳng, mỗi ánh xạ tác động lên chữ F: nét đứt là trước, màu tím là sau. Mũi tên xanh dương và mũi tên cam là nơi $e_1$ và $e_2$ rơi tới.](figure:four_maps)
+
+Bạn không cần bảng đó. *Where the Basis Lands* đã cho thấy các cột của một ma trận chính là nơi nó đưa hai vectơ cơ sở (basis vectors) $e_1 = (1, 0)$ và $e_2 = (0, 1)$ tới. Vì vậy bạn viết được ma trận của mọi ánh xạ giữ nguyên gốc toạ độ và giữ cho các đường lưới thẳng, song song và cách đều, chỉ bằng cách hỏi một câu hai lần: $e_1$ đi đâu, và $e_2$ đi đâu? Trong bài này bạn làm việc đó bằng tay, cho bốn phép biến đổi mà thị giác máy tính dùng nhiều nhất. Bạn gõ các ma trận và vài con số vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
+
+Có hai quy ước dùng ở mọi nơi. Vectơ là vectơ cột, và ma trận tác động lên vectơ đứng bên phải nó. Và mỗi checkpoint đều nói trục $y$ của nó hướng về đâu: **lên trên**, như trên giấy kẻ ô, hay **xuống dưới**, như trong một bức ảnh, nơi các hàng được đếm từ trên xuống. Hãy đọc dòng đó mỗi lần, vì nó có thể đổi từ trang này sang trang khác. Khi một trang nói "theo chiều kim đồng hồ" (clockwise) hay "đi lên về bên phải", ma trận bạn viết phụ thuộc vào việc $y$ hướng về đâu.
+
+Bạn cần biết sin và cos của $30^\circ$ và $60^\circ$, và cách tìm một điểm trên đường tròn đơn vị. Bút chì và giấy kẻ ô là đủ.

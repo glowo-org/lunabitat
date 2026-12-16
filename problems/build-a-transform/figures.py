@@ -20,6 +20,38 @@ FAINT = {"blue": "#a9c1f5", "orange": "#f6b896"}  # e_1 and e_2 where they were,
 F_SHAPE = [[0.2, 0.1], [0.2, 0.9], [0.8, 0.9], [0.8, 0.7], [0.4, 0.7], [0.4, 0.58], [0.7, 0.58], [0.7, 0.4],
            [0.4, 0.4], [0.4, 0.1]]
 
+# the words of the variant and of the figures in each content language (D-021); maths labels stay as they are
+VI = {"clockwise": "theo chiều kim đồng hồ", "counter-clockwise": "ngược chiều kim đồng hồ",
+      "paper": "tờ giấy", "screen": "màn hình", "up": "hướng lên", "down": "hướng xuống",
+      "rises": "đi lên", "falls": "đi xuống"}
+WORDS = {
+    "en": {"maps": ("a turn", "a mirror", "a turn and a scale", "a shear"),
+           "before": "before", "quarter": "after a quarter turn counter-clockwise",
+           "the_turn": "the turn: {deg}°, {sense}", "K_on": "$K$ on the {medium}",
+           "yours": "your {medium}, $y$ {y}: {sense}", "same_R": "the same $R$ on {medium}, $y$ {y}: {sense}",
+           "mirror": "mirror", "mirror_line": "the mirror line {slope} at {deg}°", "Q_on": "$Q$ on the {medium}",
+           "turn_T": "the turn $T$ by $2\\varphi$", "your_M": "your mirror $M$",
+           "columns": "the columns of ${name}$", "positive": "positive: {sense}",
+           "side_1": "side 1", "side": "side {side}, area {area}",
+           "after_shear_k": "after a shear along ${axis}$, $k$ = 1", "after_S": "after the shear $S$",
+           "shear": "shear", "turn": "turn"},
+    "vi": {"maps": ("phép quay", "phép đối xứng", "quay và co giãn", "phép trượt"),
+           "before": "trước", "quarter": "quay 90° ngược chiều kim đồng hồ",
+           "the_turn": "phép quay: {deg}°, {sense}", "K_on": "$K$ trên {medium}",
+           "yours": "{medium} của bạn: {sense}", "same_R": "cùng $R$ trên {medium}: {sense}",
+           "mirror": "trục đối xứng", "mirror_line": "trục đối xứng {slope}, nghiêng {deg}°", "Q_on": "$Q$ trên {medium}",
+           "turn_T": "phép quay $T$ một góc $2\\varphi$", "your_M": "phép đối xứng $M$ của bạn",
+           "columns": "các cột của ${name}$", "positive": "dương: {sense}",
+           "side_1": "cạnh 1", "side": "cạnh {side}, diện tích {area}",
+           "after_shear_k": "sau phép trượt dọc ${axis}$, $k$ = 1", "after_S": "sau phép trượt $S$",
+           "shear": "trượt", "turn": "quay"},
+}
+
+
+def _say(word, lang):
+    """A word of the variant (a sense, a medium, a direction, a slope) in the page's language."""
+    return VI[word] if lang == "vi" else word
+
 
 # ---- helpers
 
@@ -141,16 +173,16 @@ def _frame_plane(frame, points, room, high=26, low=11, clear=26, origin=True):
 
 # ---- the overview
 
-def four_maps(p):
+def four_maps(p, lang="en"):
     """The four kinds of map of the problem, each on the letter F: before (dashed) and after."""
     # numbers no variant has: turns are 30, 60, 120, 150 degrees, mirror lines 15, 30, 60, 75
-    maps = (("a turn", _rot(35)), ("a mirror", _mirror(40)), ("a turn and a scale", [[1.1, -0.55], [0.55, 1.1]]),
-            ("a shear", [[1, 1], [0, 1]]))  # shear factors of the variants are proper fractions
+    maps = tuple(zip(WORDS[lang]["maps"], (_rot(35), _mirror(40), [[1.1, -0.55], [0.55, 1.1]],
+                                           [[1, 1], [0, 1]])))  # shear factors of the variants are proper fractions
     panels = []
-    for name, M in maps:
+    for k, (name, M) in enumerate(maps):
         f = Plane(x=(-1, 1.8), y=(-0.8, 1.9), scale=56, pad=10)
         f.grid_image(M, opacity=0.25).axes()
-        if name == "a mirror":
+        if k == 1:  # the mirror
             f.line((0, 0), _dir(40), "purple", width=1.6)
         f.polygon(F_SHAPE, "gray", opacity=0, width=1.2, dashed=True)
         f.polygon([_apply(M, q) for q in F_SHAPE], "purple", opacity=0.2)
@@ -183,7 +215,7 @@ def circle_angle(p):
     return f
 
 
-def example_quarter(p):
+def example_quarter(p, lang="en"):
     """The worked example: a quarter turn counter-clockwise on paper."""
     left = _unit("paper", scale=62, reach=1.6)
     arc = _arc(left, 1.3, 15, 75)
@@ -191,11 +223,11 @@ def example_quarter(p):
     right = _unit("paper", scale=62, reach=1.6)
     right.vector((1, 0), FAINT["blue"], width=4).vector((0, 1), FAINT["orange"], width=4)
     _arrows(right, [((0, 1), "blue", "(0, 1)"), ((-1, 0), "orange", "(−1, 0)")])
-    return row(left, right, between="→", gap=48,
-               captions=["before", "after a quarter turn counter-clockwise"])
+    w = WORDS[lang]
+    return row(left, right, between="→", gap=48, captions=[w["before"], w["quarter"]])
 
 
-def your_turn(p):
+def your_turn(p, lang="en"):
     """The variant's frame: e_1, e_2 and the sense of the turn (not how far it goes), and the point K."""
     t = p["turn"]
     frame = t["frame"]
@@ -210,8 +242,10 @@ def your_turn(p):
     right = _frame_plane(frame, [K], room=200, high=22, low=12)
     right.point(K, color="green", r=4.5)
     right.label(K, "K", "green", **right.place(K, "K", [((0, 0), K)]))
+    w = WORDS[lang]
     return row(left, right, gap=48,
-               captions=[f"the turn: {t['deg']}°, {t['sense']}", f"$K$ on the {t['medium']}"])
+               captions=[w["the_turn"].format(deg=t["deg"], sense=_say(t["sense"], lang)),
+                         w["K_on"].format(medium=_say(t["medium"], lang))])
 
 
 def _turned_panel(frame, t, deg):
@@ -226,15 +260,19 @@ def _turned_panel(frame, t, deg):
     return f
 
 
-def turned(p):
+def turned(p, lang="en"):
     """The answer R drawn twice: in the page's frame, where the turn looks as the page said, and in
     the other frame, where the same four numbers turn the other way to the eye."""
     t = p["turn"]
     other = "paper" if t["frame"] == "image" else "image"
-    words = {"paper": "paper, $y$ up", "image": "screen, $y$ down"}
+    w = WORDS[lang]
+
+    def say(frame, sense):  # paper or screen, which way y points, and how the turn looks there
+        return {"medium": _say(_medium(frame), lang), "y": _say("up" if frame == "paper" else "down", lang),
+                "sense": _say(sense, lang)}
     return row(_turned_panel(t["frame"], t["show"]["t"], t["deg"]), _turned_panel(other, t["show"]["t"], t["deg"]),
-               gap=56, captions=[f"your {words[t['frame']]}: {t['sense']}",
-                                 f"the same $R$ on {words[other]}: {_other(t['sense'])}"])
+               gap=56, captions=[w["yours"].format(**say(t["frame"], t["sense"])),
+                                 w["same_R"].format(**say(other, _other(t["sense"])))])
 
 
 def point_rides(p):
@@ -257,13 +295,15 @@ def point_rides(p):
 
 # ---- checkpoint 2: a mirror
 
-def mirror_rule(p):
+def mirror_rule(p, lang="en"):
     """A mirror keeps the angle between an arrow and the line, and puts the arrow on the other side."""
     f = Plane(x=(-0.3, 1.5), y=(-0.3, 1.4), scale=125, pad=16)
     f.grid(0.5).axes()
     line = 50
     f.line((0, 0), _dir(line), "purple", width=2)
-    f.label(_dir(line, 1.45), "mirror", "purple", offset=(12, 4), anchor="start", upright=True)
+    # the longer Vietnamese word sits lower on the line, where the plane has room for it on the right
+    f.label(_dir(line, 1.45 if lang == "en" else 1.0), WORDS[lang]["mirror"], "purple", offset=(12, 4), anchor="start",
+            upright=True)
     v, w = _dir(20), _dir(80)
     avoid = [((0, 0), v), ((0, 0), w), ((0, 0), _dir(line, 1.6))]
     a1 = _arc(f, 0.42, 20, line, "gray", width=1.4, head=False)
@@ -279,7 +319,7 @@ def _line_through(f, deg, color="purple"):
     return [(_dir(deg, -reach), _dir(deg, reach))]
 
 
-def your_mirror(p):
+def your_mirror(p, lang="en"):
     """The variant's frame: the mirror line, e_1 and e_2, the angle the page gives; and the point Q."""
     m = p["mirror"]
     frame, s = m["frame"], m["show"]["s"]
@@ -293,8 +333,10 @@ def your_mirror(p):
     line = _line_through(right, s)
     right.point(Q, color="green", r=4.5)
     right.label(Q, "Q", "green", **right.place(Q, "Q", line))
+    w = WORDS[lang]
     return row(left, right, gap=48,
-               captions=[f"the mirror line {m['slope']} at {m['deg']}°", f"$Q$ on the {m['medium']}"])
+               captions=[w["mirror_line"].format(slope=_say(m["slope"], lang), deg=m["deg"]),
+                         w["Q_on"].format(medium=_say(m["medium"], lang))])
 
 
 def mirrored(p):
@@ -325,14 +367,14 @@ def _letter_panel(frame, M, names, line=None):
     return f
 
 
-def mirror_vs_turn(p):
+def mirror_vs_turn(p, lang="en"):
     """The turn by 2 phi and the mirror: e_1 lands on the same place, e_2 on opposite places, and the
     letter F reads backwards after the mirror only."""
     m = p["mirror"]
     frame, s = m["frame"], m["show"]["s"]
     return row(_letter_panel(frame, _rot(2 * s), ("Te_1", "Te_2")),
                _letter_panel(frame, _mirror(s), ("Me_1", "Me_2"), line=s), gap=48,
-               captions=["the turn $T$ by $2\\varphi$", "your mirror $M$"])
+               captions=[WORDS[lang]["turn_T"], WORDS[lang]["your_M"]])
 
 
 def point_mirrored(p):
@@ -396,7 +438,7 @@ def _sense_icon(frame, sense):
     return f
 
 
-def your_matrices(p):
+def your_matrices(p, lang="en"):
     """The columns of A and of B as arrows, in the page's frame, and the sense the page calls positive."""
     r = p["read"]
     lim = _lim(r)
@@ -407,7 +449,8 @@ def your_matrices(p):
         _arrows(f, [(c1, "blue", f"{name}e_1"), (c2, "orange", f"{name}e_2")])
         panels.append(f)
     return row(*panels, _sense_icon(r["frame"], r["sense"]), gap=36,
-               captions=["the columns of $A$", "the columns of $B$", f"positive: {r['sense']}"])
+               captions=[WORDS[lang]["columns"].format(name=name) for name in "AB"]
+               + [WORDS[lang]["positive"].format(sense=_say(r["sense"], lang))])
 
 
 def _root_text(n):
@@ -416,7 +459,7 @@ def _root_text(n):
     return str(k) if rest == 1 else ("" if k == 1 else str(k)) + "√" + str(rest)
 
 
-def square_grows(p):
+def square_grows(p, lang="en"):
     """The unit square, and the square of A's two columns: as long as A's scale, turned."""
     r = p["read"]
     a, b = r["show"]["A"]["a"], r["show"]["A"]["b"]
@@ -433,7 +476,7 @@ def square_grows(p):
     edges = [((0, 0), c1), ((0, 0), c2), (c1, corner), (c2, corner)]
     right.label(mid, side, "gray", **right.place(mid, side, edges + [((0, 0), corner)], dist=10))
     _arrows(right, [(c1, "blue", "Ae_1"), (c2, "orange", "Ae_2")], edges)
-    return row(left, right, between="→", gap=48, captions=["side 1", f"side {side}, area {a * a + b * b}"])
+    return row(left, right, between="→", gap=48, captions=[WORDS[lang]["side_1"], WORDS[lang]["side"].format(side=side, area=a * a + b * b)])
 
 
 def atan_trap(p):
@@ -460,7 +503,7 @@ def atan_trap(p):
     return f
 
 
-def read_both(p):
+def read_both(p, lang="en"):
     """The angles of A and B as the page counts them: from the x axis to the first column."""
     r = p["read"]
     lim = _lim(r)
@@ -476,12 +519,12 @@ def read_both(p):
         _arrows(f, [(c1, "blue", f"{name}e_1"), (c2, "orange", f"{name}e_2")], arc)
         panels.append(f)
     return row(*panels, _sense_icon(r["frame"], r["sense"]), gap=36,
-               captions=["$A$", "$B$", f"positive: {r['sense']}"])
+               captions=["$A$", "$B$", WORDS[lang]["positive"].format(sense=_say(r["sense"], lang))])
 
 
 # ---- checkpoint 4: a slant
 
-def shear_cards(p):
+def shear_cards(p, lang="en"):
     """A shear on a pack of cards with the factor k = 1, which no variant has (theirs are proper fractions):
     every card slides by k times its distance from the axis."""
     axis = p["slant"]["axis"] if p else "x"
@@ -505,7 +548,8 @@ def shear_cards(p):
                 f.label(flip((kk * h / 2, h)), f"+{kk * h}", "green",
                         offset=(0, -10) if axis == "x" else (-14, 0))
         panels.append(f)
-    return row(*panels, between="→", gap=48, captions=["before", f"after a shear along ${axis}$, $k$ = 1"])
+    w = WORDS[lang]
+    return row(*panels, between="→", gap=48, captions=[w["before"], w["after_shear_k"].format(axis=axis)])
 
 
 def _writing(sl, S=None):
@@ -595,7 +639,7 @@ def _writing_panel(sl, segs, points, frame_points, room=250):
     return f
 
 
-def deskew(p):
+def deskew(p, lang="en"):
     """The writing and Q before the shear, and after it: the stroke upright (or the baseline level)."""
     sl = p["slant"]
     S = _shear(sl)
@@ -605,10 +649,10 @@ def deskew(p):
     every = [q for seg in before + after for q in seg] + [Q, SQ]
     return row(_writing_panel(sl, before, [(T, "T", "purple", False), (Q, "Q", "green", True)], every),
                _writing_panel(sl, after, [(ST, "ST", "purple", False), (SQ, "SQ", "green", False)], every),
-               between="→", gap=44, captions=["before", "after the shear $S$"])
+               between="→", gap=44, captions=[WORDS[lang]["before"], WORDS[lang]["after_S"]])
 
 
-def shear_or_turn(p):
+def shear_or_turn(p, lang="en"):
     """The same writing sheared and turned: both set the stroke straight, only the shear keeps the rest.
     Along x the baseline of the letter is drawn in gray: the shear keeps it level, the turn tilts it."""
     sl = p["slant"]
@@ -632,7 +676,7 @@ def shear_or_turn(p):
         for a, b in segs:
             f.segment(a, b, "purple", width=3.4)
         panels.append(f)
-    return row(*panels, gap=48, captions=["shear", "turn"])
+    return row(*panels, gap=48, captions=[WORDS[lang]["shear"], WORDS[lang]["turn"]])
 
 
 def deskew_widget(p):
@@ -659,7 +703,17 @@ def deskew_widget(p):
 
 # ---- words the pages need that the variant does not hold (judge.py page_values)
 
-def show(p):
+def show(p, lang="en"):
     t = p["turn"]
-    return {"words": {"turn_other_medium": "a screen" if t["frame"] == "paper" else "paper",
-                      "turn_other_sense": _other(t["sense"])}}
+    if lang != "vi":
+        return {"words": {"turn_other_medium": "a screen" if t["frame"] == "paper" else "paper",
+                          "turn_other_sense": _other(t["sense"])}}
+    # the Vietnamese pages take every English word of the variant from here
+    words = {"turn_other_medium": VI[_medium("image" if t["frame"] == "paper" else "paper")],
+             "turn_other_sense": VI[_other(t["sense"])]}
+    for part in ("turn", "mirror", "read", "slant"):
+        for key in ("sense", "other_sense", "medium", "y", "slope"):
+            if key in p[part]:
+                words[f"{part}_{key}"] = VI[p[part][key]]
+    words["read_towards_y"] = VI[_towards_y(p["read"]["frame"])]
+    return {"words": words}

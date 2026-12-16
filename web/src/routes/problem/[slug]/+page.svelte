@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { widgets } from '$lib/widgets';
 	import AttemptVerdict from '$lib/AttemptVerdict.svelte';
+	import LangSwitch from '$lib/LangSwitch.svelte';
 	import Rating from '$lib/Rating.svelte';
 	import SampleTests from '$lib/SampleTests.svelte';
 	import { placeOf } from '$lib/subjects';
@@ -11,6 +12,10 @@
 
 	const when = (iso: string) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 	let one = $derived(data.steps[0]);
+	// Libraries matter only where the learner's code runs: not in a problem of typed answers or written ones.
+	let runsCode = $derived(
+		(data.multi ? (data.problem.checkpoints ?? []) : data.steps).some((c) => c.kind === 'code' || c.kind === 'predictions')
+	);
 </script>
 
 <svelte:head>
@@ -22,11 +27,15 @@
 		<header>
 			<h1>{data.problem.title}</h1>
 			<p class="muted">
-				{placeOf(data.problem)} · rating <Rating rating={data.problem.rating} /> · allowed libraries:
-				{#each ['numpy', ...data.problem.libraries] as lib (lib)}
-					<code>{lib}</code>
-				{/each}
+				{placeOf(data.problem)} · rating <Rating rating={data.problem.rating} />
+				{#if runsCode}
+					· allowed libraries:
+					{#each ['numpy', ...data.problem.libraries] as lib (lib)}
+						<code>{lib}</code>
+					{/each}
+				{/if}
 			</p>
+			<LangSwitch langs={data.langs} lang={data.lang} />
 			{#if data.problem.composer}
 				<p class="muted credits">
 					composed by <strong>{data.problem.composer}</strong>{#if data.problem.reviewer}{' · '}reviewed by
