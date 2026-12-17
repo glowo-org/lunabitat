@@ -619,46 +619,42 @@ class Space(Plane):
         return self._project(p)
 
     @staticmethod
-    def best_view(vectors, turns=range(-170, 181, 10), tilts=(12, 18, 24, 30, 36), axes: bool = True, faces=()):
-        """The (turn, tilt) that shows `vectors` best: none seen end-on, none lying on another or on an
-        axis. Pass it on: `Space(..., turn=t, tilt=e)` with `t, e = Space.best_view([u, v, n])`.
-        `faces` are normals of flat shapes to show open, never edge-on (a triangle by its normal)."""
+    def best_view(vectors, turns=range(-160, -64, 5), tilts=(12, 18, 24, 30, 36), axes: bool = True, faces=(),
+                  min_seen: float = 0.6):
+        """The (turn, tilt) that shows `vectors` best: each drawn at least `min_seen` of its length (when
+        some view allows it), none lying on another or on an axis, the axes apart. The default turns keep
+        the textbook view, x towards you. Pass it on: `Space(..., turn=t, tilt=e)` with
+        `t, e = Space.best_view([u, v])`. `faces` are normals of flat shapes to show open, never edge-on."""
         vs = [tuple(float(c) for c in v) for v in vectors if any(v)]
-        if axes:
-            vs_axes = [(1.0, 0, 0), (0, 1.0, 0), (0, 0, 1.0)]
-        else:
-            vs_axes = []
-        best, pick = -1.0, (-115, 22)
-        for t in turns:
-            for e in tilts:
-                a, el = math.radians(t), math.radians(e)
-                ca, sa, se, ce = math.cos(a), math.sin(a), math.sin(el), math.cos(el)
+        vs_axes = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)] if axes else []
 
-                def proj(p):
-                    x, y, z = p
-                    return (ca * x - sa * y, ce * z + se * (sa * x + ca * y))
+        def score(t: float, e: float, floor: float) -> float | None:
+            a, el = math.radians(t), math.radians(e)
+            ca, sa, se, ce = math.cos(a), math.sin(a), math.sin(el), math.cos(el)
+            if faces:  # how squarely each face is seen: its normal against the line of sight
+                sight = (-sa * ce, -ca * ce, se)
+                opens = [abs(sum(x * y for x, y in zip(n, sight))) / (math.sqrt(sum(c * c for c in n)) or 1)
+                         for n in faces]
+                if min(opens) < 0.35:
+                    return None
+            every = vs + vs_axes
+            shown = [(ca * x - sa * y, ce * z + se * (sa * x + ca * y)) for x, y, z in every]
+            seen = [math.hypot(*q) / (math.sqrt(sum(c * c for c in v)) or 1) for q, v in zip(shown, every)]
+            if min(seen) < 1e-6 or (vs and min(seen[:len(vs)]) < floor):
+                return None
+            gap = math.pi
+            for i in range(len(shown)):
+                for j in range(i + 1, len(shown)):
+                    d = abs(math.atan2(shown[i][1], shown[i][0]) - math.atan2(shown[j][1], shown[j][0])) % (2 * math.pi)
+                    d = min(d, 2 * math.pi - d)
+                    gap = min(gap, d * 1.5 if i >= len(vs) and j >= len(vs) else d)  # two axes may sit closer
+            return min(min(seen[:len(vs)] or [1.0]), 1.0) + gap + (min(min(opens), 0.8) if faces else 0)
 
-                if faces:  # how squarely each face is seen: its normal against the line of sight
-                    sight = (-sa * ce, -ca * ce, se)
-                    opens = [abs(sum(a_ * b_ for a_, b_ in zip(n, sight))) / (math.sqrt(sum(c * c for c in n)) or 1)
-                             for n in faces]
-                    if min(opens) < 0.35:
-                        continue
-                shown = [proj(v) for v in vs + vs_axes]
-                lengths = [math.hypot(*q) / (math.hypot(*v) or 1) for q, v in zip(shown, vs + vs_axes)]
-                if min(lengths) < 1e-6:
-                    continue
-                gap = math.pi
-                for i in range(len(shown)):
-                    for j in range(i + 1, len(shown)):
-                        both_axes = i >= len(vs) and j >= len(vs)
-                        d = abs(math.atan2(shown[i][1], shown[i][0]) - math.atan2(shown[j][1], shown[j][0])) % (2 * math.pi)
-                        d = min(d, 2 * math.pi - d)
-                        gap = min(gap, d * 1.5 if both_axes else d)  # two axes may sit closer than an arrow and an axis
-                score = min(min(lengths[:len(vs)] or [1.0]), 1.0) * 0.5 + gap + (min(min(opens), 0.8) if faces else 0)
-                if score > best:
-                    best, pick = score, (t, e)
-        return pick
+        for floor in (min_seen, 0.0):  # without the floor only if no view reached it
+            scored = [(sc, (t, e)) for t in turns for e in tilts if (sc := score(t, e, floor)) is not None]
+            if scored:
+                return max(scored)[1]
+        return (-115, 22)
 
     def line(self, a, b, color: str = "gray", width: float = 1.4, dashed=False, label: str | None = None):
         """The whole line of space through a and b, as far as the box goes."""
