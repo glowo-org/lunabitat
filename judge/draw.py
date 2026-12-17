@@ -695,12 +695,14 @@ class Space(Plane):
     def grid(self, step: float = 1, color: str = GRID):
         return self.floor(step, color)
 
-    def drop(self, p, color: str = "light"):
-        """Dashed guides from a point down to the floor and across to the axes, to show where it is."""
+    def drop(self, p, color: str = "light", axes: bool = True):
+        """Dashed guides from a point to the floor (z = 0), above or below it, and from there across to
+        the axes (`axes=False` keeps only the first), to show where it is."""
         x, y, z = p
         self._line(self.px((x, y, 0)), self.px((x, y, z)), color, 1.2, dashed=True, layer=1)
-        self._line(self.px((x, 0, 0)), self.px((x, y, 0)), color, 1.2, dashed=True, layer=1)
-        self._line(self.px((0, y, 0)), self.px((x, y, 0)), color, 1.2, dashed=True, layer=1)
+        if axes:
+            self._line(self.px((x, 0, 0)), self.px((x, y, 0)), color, 1.2, dashed=True, layer=1)
+            self._line(self.px((0, y, 0)), self.px((x, y, 0)), color, 1.2, dashed=True, layer=1)
         return self
 
 
