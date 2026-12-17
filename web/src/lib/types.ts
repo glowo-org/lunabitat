@@ -202,7 +202,7 @@ export type RoadmapTopic = {
 	/** passed, or stopped at a skill (the latest attempt has a wrong answer it has not mended) */
 	gateResult: { passed: true } | { passed: false; skill: string | null } | null;
 	state: TopicState;
-	/** Earlier blocks of the same subject that are not solid yet (a soft lock: the block stays open). */
+	/** The blocks of the same subject it builds on directly that are not solid yet (a soft lock: it stays open). */
 	waitsOn: string[];
 	/** Topics of other subjects it builds on (a CV topic on linear algebra). */
 	uses: string[];

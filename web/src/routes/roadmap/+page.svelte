@@ -29,7 +29,7 @@
 		solid: 'Solid',
 		progress: 'In progress',
 		ready: 'Ready',
-		waiting: 'Ready, after earlier blocks',
+		waiting: 'Not started',
 		coming: 'No problems yet'
 	};
 
@@ -91,7 +91,7 @@
 						</div>
 					{/if}
 					{#if t.waitsOn.length}
-						<div class="small warn">Before it: {t.waitsOn.join(', ')}</div>
+						<div class="small muted">Builds on {t.waitsOn.join(', ')}, not solid yet</div>
 					{:else if t.uses.length}
 						<div class="small muted">Uses: {t.uses.join(', ')}</div>
 					{/if}
@@ -239,7 +239,6 @@
 	.kicker.state-ready {
 		color: var(--accent);
 	}
-	.kicker.state-waiting,
 	.kicker.state-failed,
 	.kicker.state-tried {
 		color: var(--warn);
@@ -259,10 +258,6 @@
 	}
 	.bad {
 		color: var(--bad);
-	}
-	.warn {
-		color: var(--warn);
-		margin-top: 0.15rem;
 	}
 	.tiles {
 		flex: 1 1 300px;

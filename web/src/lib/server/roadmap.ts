@@ -81,7 +81,10 @@ export async function roadmapFor(userId: number): Promise<Roadmap> {
 		let state: TopicState = solidTopic(t) ? 'solid'
 			: states.every((s) => s === 'gap') ? 'coming'
 			: states.some((s) => s === 'practised' || s === 'tried' || s === 'failed') ? 'progress' : 'ready';
-		const waitsOn = state === 'solid' ? [] : topics.filter((x) => x.subject === t.subject && reach(t).has(x.id) && !solidTopic(x)).map((x) => x.title);
+		// the blocks it builds on directly (not through another of them), those not solid yet
+		const direct = before(t).filter((x) => x.subject === t.subject);
+		const nearest = direct.filter((x) => !direct.some((y) => y.id !== x.id && reach(y).has(x.id)));
+		const waitsOn = state === 'solid' ? [] : nearest.filter((x) => !solidTopic(x)).map((x) => x.title);
 		if (state === 'ready' && waitsOn.length) state = 'waiting';
 		const uses = before(t).filter((x) => x.subject !== t.subject).map((x) => x.title);
 		return { id: t.id, subject: t.subject, title: t.title, tier: t.tier, goal: t.goal, gate: t.gate, gateResult: result, state, waitsOn, uses, skills: ids };
