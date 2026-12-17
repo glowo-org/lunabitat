@@ -4,10 +4,10 @@ kind: decision
 title: Trang đề có hình vẽ theo từng biến thể, widget tương tác, và giọng văn dễ đọc hơn
 summary: Bạn thấy các bài đại số tuyến tính toàn chữ và LaTeX, phải tự hình dung, và câu chữ khô; đề xuất hình vẽ sinh theo số của từng biến thể, vài widget kéo thả dùng chung, và hướng dẫn giọng văn cho agent soạn đề.
 level: owner
-status: proposed
+status: accepted
 area: problems
 links: [D-018, F-011, M-007]
-updated: 2026-12-14
+updated: 2026-12-17
 ---
 **Problem**: Bạn làm thử các bài đại số tuyến tính (2026-12-14): không có hình, phải tự mô phỏng trong đầu; câu chữ formal ở cả những chỗ không cần. Bài CV có ảnh mẫu, nhưng phần đề cũng ít hình.
 
@@ -19,3 +19,5 @@ updated: 2026-12-14
 - C. Video kiểu manim cho từng khái niệm: đẹp nhưng không theo số của biến thể, render lâu, tốn nhiều.
 
 **Recommendation**: A. Hình theo biến thể khớp đúng số bạn đang làm; widget dùng lại được ở mọi bài; chi phí chính là một lượt Fable cho mỗi bài cần sửa.
+
+**Owner chọn**: A (2026-12-17, trong chat), sau khi dùng thử ba bài kiểu mới: sửa cả 13 bài đại số tuyến tính còn lại, Opus sửa, Opus soát, rồi dịch tiếng Việt (D-021).

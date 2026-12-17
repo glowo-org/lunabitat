@@ -64,6 +64,8 @@ export type Translation = {
 	statement: string;
 	checkpoints: { title: string; statement: string; after: string | null }[];
 	figures: Record<string, string>;
+	/** Whether every page has a translation; else the pages without one show in English. */
+	complete: boolean;
 };
 
 /** Content languages (D-021): the interface stays English, statements may be read in either. */

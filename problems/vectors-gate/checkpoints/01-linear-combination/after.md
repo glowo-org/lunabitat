@@ -1,18 +1,24 @@
 ## What the result shows
 
+![The plane of your triangle, laid flat on the page, with the grid that the two edges draw. From $A$: ${{ s_tex }}$ times along $B - A$ (blue), then ${{ t_tex }}$ times along $C - A$ (orange), to $P$.](figure:combination_walk)
+
 {% if mode == "forward" -%}
-From $A$ you took ${{ s_tex }}$ of the edge $B - A = ({{ show.e1 | join(', ') }})$ and ${{ t_tex }}$ of the edge $C - A = ({{ show.e2 | join(', ') }})$, and stood at $P = ({{ P_tex | join(', ') }})$. The two numbers are the address of $P$ in the plane of the triangle, as good as its three coordinates.
+From $A$, you walked ${{ s_tex }}$ times{% if s[0] < 0 %} (backwards, since it is negative){% endif %} along the edge $B - A = ({{ show.e1 | join(', ') }})$ and ${{ t_tex }}$ times{% if t[0] < 0 %} (backwards, since it is negative){% endif %} along the edge $C - A = ({{ show.e2 | join(', ') }})$. You arrived at $P = ({{ P_tex | join(', ') }})$.
 
-Another attempt may ask this the other way round: $P$ is given, and $s$ and $t$ are to be found.
+So the two numbers are an address of $P$ in the plane of the triangle. They say where $P$ is just as well as its three coordinates do.
+
+Another attempt may ask the other way round: $P$ is given, and you find $s$ and $t$.
 {%- else -%}
-$s = {{ s_tex }}$ and $t = {{ t_tex }}$: from $A$, that much of the edge $B - A = ({{ show.e1 | join(', ') }})$ and of the edge $C - A = ({{ show.e2 | join(', ') }})$ leads to $P$. Two of the three coordinate equations were enough to find the two numbers, and the third agreed. That agreement is what "$P$ lies in the plane" means: for a point off the plane, no $s$ and $t$ satisfy all three.
+$s = {{ s_tex }}$ and $t = {{ t_tex }}$: from $A$, walk that many times along the edge $B - A = ({{ show.e1 | join(', ') }})$ and along the edge $C - A = ({{ show.e2 | join(', ') }})$, and you arrive at $P$.
 
-Another attempt may ask this the other way round: $s$ and $t$ are given, and $P$ is to be found.
+Two of the three coordinate equations were enough to find the two numbers, and the third one agreed. That agreement is what "$P$ lies in the plane" means. For a point off the plane, no pair $s$, $t$ fits all three equations.
+
+Another attempt may ask the other way round: $s$ and $t$ are given, and you find $P$.
 {%- endif %}
 
-Two things go wrong here more than any other. Each coefficient belongs to its own edge, $s$ to $B - A$ and $t$ to $C - A$. And the walk starts at $A$, not at the origin: the edges are differences of points, so $A$ is taken away before the combination and added back after it.
+Two mistakes are common here. The first mistake is to mix up the numbers: $s$ goes with $B - A$, and $t$ with $C - A$. The second is to start at the origin: the walk starts at $A$, so take $A$ away before you combine, and add it back after.
 
-If this checkpoint cost you more than it should, the practice problem for it is *Mixing Two Colours*.
+If this checkpoint was harder than it should be, the practice problem for it is *Mixing Two Colours*.
 
 ## Next
 

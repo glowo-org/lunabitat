@@ -7,9 +7,11 @@ label_point: "{% if affine.mode == 'forward' %}The point of the source that the 
 ---
 ## A warp runs backwards
 
-*Affine Warp* fills its output image pixel by pixel. For each pixel of the output it asks where that pixel **came from** in the source image, and reads the colour there. Sending each pixel of the source forward to its new place would not do: some pixels of the output would be hit twice and others never, and the picture would have holes.
+*Affine Warp* fills its output image pixel by pixel. For each pixel of the output it asks where that pixel **came from** in the source image, and reads the colour there. Why not push each pixel of the source forward to its new place? Look at what happens:
 
-So a warp is described by one map, from the source to the output, and computed with another, from the output to the source. Each of the two **undoes** the other.
+![An example warp that enlarges a little. Left: the pixels of the source pushed forward onto the output (dots). The white pixels of the output got none: they are holes. Right: every pixel of the output pulled back into the source (green dots). Each one lands somewhere between the pixels of the source, and its colour is read there.](figure:push_or_pull)
+
+So a warp is described by one map, from the source to the output, and computed with another, from the output back to the source. Each of the two **undoes** the other.
 
 ## The inverse of a matrix
 
@@ -19,29 +21,33 @@ $$
 A^{-1} A = I
 $$
 
-where $I$ is the identity matrix, with ones on its diagonal and zeros elsewhere. For two rows and two columns there is a formula. Swap the two entries of the diagonal, change the sign of the other two, and multiply the result by $A$:
+where $I$ is the identity matrix, with ones on its diagonal and zeros elsewhere. For two rows and two columns there is a formula. Swap the two entries on the diagonal, change the sign of the other two, and multiply the result by $A$:
 
 $$
 \begin{bmatrix} d & -b \\ -c & a \end{bmatrix} \begin{bmatrix} a & b \\ c & d \end{bmatrix} = \begin{bmatrix} ad - bc & 0 \\ 0 & ad - bc \end{bmatrix}
 $$
 
-That is the identity times the determinant of $A$. One division is missing:
+That is the identity times the determinant of $A$. Divide by it, and you have the inverse:
 
 $$
 A^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}
 $$
 
-The division had to come from somewhere. $A$ multiplies every area by $\det A$, so the map that undoes it has to divide every area by $\det A$. A matrix whose determinant is 0 leaves nothing to divide by, and has no inverse. Checkpoint 4 is about such a matrix.
+The division makes sense. $A$ multiplies every area by $\det A$, so the map that undoes it must divide every area by $\det A$. A matrix whose determinant is 0 leaves nothing to divide by, and it has no inverse. A later checkpoint is about such a matrix.
 
 ## A map with a shift
 
-A warp turns, stretches and also **shifts**. As in *Three Matches, One Affine Map* and *Order of Composition*, a matrix with two rows and three columns holds both parts:
+A warp turns and stretches, and it also **shifts**. As in *Three Matches, One Affine Map* and *Order of Composition*, a matrix with two rows and three columns holds both parts:
 
 $$
 \begin{bmatrix} a & b & t_x \\ c & d & t_y \end{bmatrix} \qquad \text{sends the point } z \text{ to } \quad A z + t \qquad \text{with} \quad A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \quad t = \begin{bmatrix} t_x \\ t_y \end{bmatrix}
 $$
 
-First the block $A$ acts on the point, then the last column is added. The map that undoes this is of the same kind: a block and a shift of its own, so it is a matrix with two rows and three columns too.
+First the block $A$ acts on the point. Then the last column $t$ is added.
+
+![An example on the letter F (dashed): first the block $A$ turns and enlarges it (light purple), then the shift $t$ moves the result (purple).](figure:block_then_shift)
+
+The map that undoes this is of the same kind: a block and a shift of its own. So it is a matrix with two rows and three columns too.
 
 {% if affine.mode == "forward" -%}
 ## Your warp
@@ -53,6 +59,8 @@ M = {{ affine.G | tex }}
 $$
 
 The loop that fills the output needs the other direction: the matrix $N$, with two rows and three columns, that takes every pixel of the output back to the point of the source it came from.
+
+![Left: a square of 16 by 16 pixels in the source; its edges from the origin are blue and orange. Right: where $M$ puts it in the output, and the output pixel $w = ({{ affine.w | join(", ") }})$ of the task. Both are screens, with $y$ down.](figure:your_warp)
 
 ## Task
 
@@ -69,6 +77,8 @@ $$
 
 For each pixel of the output, $N$ gives the point of the source where the loop reads the colour. Your source image comes with labels, keypoints marked on it by hand, and they have to move with the picture. That takes the other direction: the matrix $M$, with two rows and three columns, that takes every point of the source to its place in the output.
 
+![Left: a square of 16 by 16 pixels in the output; its edges from the origin are blue and orange. Right: the points of the source that $N$ reads for it, and the keypoint $w = ({{ affine.w | join(", ") }})$ of the task. Both are screens, with $y$ down.](figure:your_warp)
+
 ## Task
 
 1. Write $M$.
@@ -84,4 +94,4 @@ Nothing here depends on which way the $y$ axis points.
 
 ## Note
 
-A map made of two steps is undone step by step. Mind which of the two steps is undone first.
+A map made of two steps is undone step by step. Think about which of the two steps you undo first.

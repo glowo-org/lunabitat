@@ -5,14 +5,18 @@ fields: [mid, end]
 label_mid: "Where the point $X = ({{ chain.X | join(', ') }})$ is after the first of the two motions has acted on it and before the other one has, when {% if chain.stated4 == 'code' %}a program computes `M = {{ chain.last4 }} @ {{ chain.first4 }}` and then `M @ X`{% else %}it is sent to $MX$ with $M = {{ chain.last4 }}{{ chain.first4 }}${% endif %}, for $A = {{ chain.A | tex }}$ and $B = {{ chain.B | tex }}$: its $x$, $y$, $z$ from top to bottom, without the 1"
 label_end: "Where the same point is after both motions: its $x$, $y$, $z$ from top to bottom, without the 1"
 ---
-The two motions of checkpoint 3 once more, and a point of space for them to move:
+Here are the two motions of checkpoint 3 once more, and a point of space for them to move:
 
 $$
 A = {{ chain.A | tex }} \qquad B = {{ chain.B | tex }} \qquad X = {{ chain.X | tex }}
 $$
 
+![What $A$ and $B$ each do to the card, as in checkpoint 3 (dashed: where it starts).](figure:two_motions)
+
+![The point $X$, with guides down to the floor and across to the axes.](figure:point_X)
+
 {% if chain.stated4 == "code" -%}
-This time a program multiplies the two matrices first and applies the product to the point. `X` is the point as a vector of four entries that ends with a 1:
+This time a program multiplies the two matrices first, then applies the product to the point. `X` is the point as a vector of four entries that ends with a 1:
 
 ```python
 M = {{ chain.last4 }} @ {{ chain.first4 }}
@@ -27,10 +31,10 @@ $$
 Y = M X \qquad \text{with} \quad M = {{ chain.last4 }}{{ chain.first4 }}
 $$
 
-where $X$ and $Y$ carry a 1 as their fourth entry.
+Here $X$ and $Y$ carry a 1 as their fourth entry.
 {%- endif %}
 
-Nobody holds the point between the two motions here. They still act on it one after the other, and which of them acts first is for you to read off the product.
+Here the point is never stored between the two motions. Still, they act on it one after the other, and the product tells you which one acts first.
 
 ## Task
 
@@ -39,4 +43,4 @@ Nobody holds the point between the two motions here. They still act on it one af
 
 ## What to submit
 
-Two points of space: the place after the first motion alone, and the place after both. Each has its $x$, $y$ and $z$ from top to bottom. The 1 of the homogeneous coordinates is not typed.
+Two points of space: the place after the first motion alone, and the place after both. Give each with its $x$, $y$ and $z$ from top to bottom. Do not type the 1 of the homogeneous coordinates.

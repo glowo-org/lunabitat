@@ -9,8 +9,12 @@ gist: Projection of a vector onto a non-unit direction, its orthogonal remainder
 composer: Fable 5.2
 reviewer: Opus 5.5
 ---
-Fit a line to edge points, and each point is judged by how far it lies from the line. Shade a surface, and its brightness is how much of the light arrives along the normal. Look for a highlight, and it sits where the light, mirrored about that normal, meets the eye. All three are one move: taking a vector apart into the piece **along** a direction and the piece **away from** it.
+Fit a line to the edge points of an image, and you judge each point by how far it is from the line. Shade a matte surface, and its brightness depends on how much of the light comes in along the surface's normal. Look for a highlight on a shiny surface: it sits where the light, mirrored about the normal, goes into the eye.
 
-Here you make that move by hand. An attempt gives you a vector and a direction, and a point and a line, in 2D or in 3D, all with small integer coordinates. You type numbers and vectors into a short form. Another attempt gives other numbers, and sometimes turns a question around.
+![Three places where vision splits a vector. Left: each point's distance from a line (green). Middle: the part of the light $l$ that falls along the normal $n$ (purple). Right: $l$ mirrored about $n$.](figure:three_uses)
 
-Vectors are written as columns, points by their coordinates, such as $(x, y)$. Paper and a pencil are enough: every answer comes out as a fraction or a square root.
+These look like three different problems, but they use one move. You take a vector apart into two pieces: the piece **along** a direction, and the piece **away from** it, at a right angle. In this problem you make that move by hand.
+
+An attempt gives you a vector and a direction, and a point and a line, in 2D or in 3D, all with small whole-number coordinates. You type numbers and vectors into a short form. Another attempt gives other numbers, and sometimes asks a question the other way round.
+
+Vectors are written as columns, and points by their coordinates, such as $(x, y)$. Paper and a pencil are enough: every answer is a fraction or a square root.

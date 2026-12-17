@@ -1,21 +1,32 @@
 ## Where you ended up
 
-You took {{ alpha | abs }} steps {{ "of" if alpha > 0 else "against" }} $u$ and {{ beta | abs }} steps {{ "of" if beta > 0 else "against" }} $v$, and stood at
+You took {{ alpha | abs }} steps {{ "along" if alpha > 0 else "backwards along" }} $u$ and {{ beta | abs }} steps {{ "along" if beta > 0 else "backwards along" }} $v$, and you stopped at
 
 $$
 p = {{ expr }} = {{ combo | tex }}
 $$
 
-Two things about that walk are worth keeping.
+![Your walk to $p$, on the cells that $u$ and $v$ draw. Dashed: the other way round, along $v$ first. It ends at the same $p$.](figure:your_walk)
 
-- **The order does not matter.** Take the steps of $v$ first and you arrive at the same point, because the entries are plain numbers and numbers add in any order.
-- **Each coefficient belongs to its vector.** Hand ${{ alpha }}$ to $v$ and ${{ beta }}$ to $u$ and you walk somewhere else: ${{ expr_swapped }} = {{ combo_swapped | tex }}$. The minus sign belongs to its vector in the same way, and it is the first thing to check when a combination comes out wrong.
+Look at the two routes in the picture. They go round the same parallelogram, so **the order does not matter**. The entries are plain numbers, and numbers add in any order.
 
+**Each coefficient belongs to its vector.** Give ${{ alpha }}$ to $v$ and ${{ beta }}$ to $u$, and you walk somewhere else:
+
+$$
+{{ expr_swapped }} = {{ combo_swapped | tex }}
+$$
+
+![In red, the walk with the two coefficients swapped. It does not end at $p$.](figure:swapped)
+
+A minus sign belongs to its vector in the same way. When a combination comes out wrong, check the signs first.
+{% if thin %}
+Your $u$ and $v$ lie almost on one line, so the cells are long and thin, and a walk to a nearby point can go a long way out and back.
+{% endif %}
 ## The question behind it
 
-You were handed the coefficients, and they led to a point. Other coefficients lead to other points. All the points that $u$ and $v$ can reach between them, with any coefficients at all, are called the **span** of $u$ and $v$.
+Other coefficients take you to other points. All the points that $u$ and $v$ can reach together, with any coefficients at all (fractions and negative numbers too), are called the **span** of $u$ and $v$.
 
-$p$ is in the span: you have just walked there. Whether some other point is in it is a harder kind of question, because nobody tells you the coefficients.
+Your $p$ is in the span: you have just walked there. Is some other point in the span too? That is a harder question, because nobody gives you the coefficients.
 
 ## Next
 

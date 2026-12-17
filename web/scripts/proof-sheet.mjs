@@ -1,6 +1,6 @@
 // Screenshots of a problem's pages as the learner sees them, figures and widgets included (D-020),
 // one PNG per page, for composers and reviewers who read images. Needs the dev server up
-// (`web-dev` in .claude/launch.json) and Google Chrome.
+// (`web-dev` in .claude/launch.json) and a Chromium-family browser (Chrome, Chromium, Brave; or $CHROME).
 //
 //   node web/scripts/proof-sheet.mjs <slug> [--v N] [--lang vi] [--page K] [--out DIR] [--height PX] [--base URL]
 //
@@ -30,8 +30,20 @@ const html = await res.text();
 const count = Number(/data-count="(\d+)"/.exec(html)?.[1] ?? 0);
 const pages = opt('page') !== undefined ? [Number(opt('page'))] : [...Array(count).keys()];
 
+// A Chromium-family browser: $CHROME, else the first of these on the PATH.
+const browser =
+	process.env.CHROME ??
+	['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'brave-browser'].find((b) => {
+		try {
+			execFileSync('which', [b], { stdio: 'ignore' });
+			return true;
+		} catch {
+			return false;
+		}
+	});
+if (!browser) throw new Error('no Chromium-family browser found; set CHROME');
 const chrome = (extra, url) =>
-	execFileSync('google-chrome', ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=3000', ...extra, url], {
+	execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=6000', ...extra, url], {
 		stdio: ['ignore', 'pipe', 'ignore'],
 		timeout: 60_000,
 		encoding: 'utf8'
@@ -41,7 +53,9 @@ for (const k of pages) {
 	const url = `${sheet}&page=${k}`;
 	const file = path.join(out, `${slug}-v${v}${lang === 'en' ? '' : `-${lang}`}-p${k}.png`);
 	// the page measures itself (data-height on <body>), unless --height says otherwise
-	const measured = Number(/data-height="(\d+)"/.exec(chrome(['--window-size=900,1000', '--dump-dom'], url))?.[1] ?? 2000);
+	// measure twice if the first read finds no height (fonts and widgets were still loading)
+	const measure = () => Number(/data-height="(\d+)"/.exec(chrome(['--window-size=900,1000', '--dump-dom'], url))?.[1] ?? 0);
+	const measured = measure() || measure() || 6000;
 	const height = Number(opt('height', String(Math.min(measured + 8, 12000))));
 	chrome([`--window-size=900,${height}`, `--screenshot=${file}`], url);
 	console.log(file);

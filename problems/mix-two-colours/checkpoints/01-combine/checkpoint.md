@@ -4,43 +4,49 @@ kind: answer
 fields: [p]
 label_p: "$p = {{ expr }}$ for $u = {{ u | tex }}$ and $v = {{ v | tex }}$: the $x$ entry in the top box, the $y$ entry in the bottom box"
 ---
-A **vector** is a list of numbers treated as one thing. In the plane it has two entries, written as a column:
+Look at an arrow on squared paper. It goes $u_x$ steps to the right and $u_y$ steps up (a negative number goes left or down). Write these two numbers in a column, and you have a **vector**:
 
 $$
 u = \begin{bmatrix} u_x \\ u_y \end{bmatrix}
 $$
 
-Picture it as an **arrow**: $u_x$ steps to the right and $u_y$ steps up, where a negative entry goes left or down. The column of numbers and the arrow are the same vector. You compute with the numbers, and the arrow shows what the computation did.
+The column and the arrow are the same vector. You compute with the numbers, and the arrow shows you what the computation did.
 
-There are two things to do with vectors.
+You can do two things with vectors.
 
-- **Scale.** A number times a vector multiplies every entry: $c\,u$ has the entries $c\,u_x$ and $c\,u_y$. The arrow becomes $c$ times as long, and a negative $c$ turns it round.
-- **Add.** Two vectors add entry by entry: $u + v$ has the entries $u_x + v_x$ and $u_y + v_y$. With arrows: walk along $u$, then along $v$ from where you stopped.
+- **Scale.** Multiply a vector by a number $c$, and every entry is multiplied by $c$. The arrow gets $c$ times as long, and a negative $c$ makes it point the opposite way.
+- **Add.** Add two vectors entry by entry. With arrows: walk along $u$, then walk along $v$ from where you stopped.
 
-Do both at once and you have a **linear combination** of $u$ and $v$:
+![Left: $u$, $3u$ and $-u$ lie on one line. Right: walk along $u$, then along $v$, and you reach $u + v$.](figure:scale_and_add)
+
+Do both at once, and you get a **linear combination** of $u$ and $v$:
 
 $$
 a\,u + b\,v
 $$
 
-The numbers $a$ and $b$ are its **coefficients**: $a$ steps of $u$, then $b$ steps of $v$.
+The numbers $a$ and $b$ are its **coefficients**. Read it as a walk: $a$ steps along $u$, then $b$ steps along $v$. A negative coefficient means steps backwards.
 
-## Task
-
-$$
-u = {{ u | tex }} \qquad v = {{ v | tex }}
-$$
-
-Compute $p = {{ expr }}$.
-
-Submit the two entries of $p$: the $x$ entry (to the right) in the top box, the $y$ entry (up) in the bottom box.
-
-## Example
-
-With other vectors, $u = (2, 1)$ and $v = (1, -3)$, written as rows here to save space:
+For example, take $u = (2, 1)$ and $v = (1, -3)$, written as rows here to save space. Then
 
 $$
 3u - 2v = \begin{bmatrix} 6 \\ 3 \end{bmatrix} - \begin{bmatrix} 2 \\ -6 \end{bmatrix} = \begin{bmatrix} 4 \\ 9 \end{bmatrix}
 $$
 
-On squared paper: three steps of $u$ take you from the origin to $(6, 3)$, and two steps *against* $v$ from there to $(4, 9)$.
+![The same sum as a walk: three steps along $u$ take you to $(6, 3)$, then two steps backwards along $v$ take you to $(4, 9)$.](figure:example_walk)
+
+## Task
+
+Your two vectors:
+
+$$
+u = {{ u | tex }} \qquad v = {{ v | tex }}
+$$
+
+![Your $u$ and $v$, as arrows.](figure:your_arrows)
+
+Compute $p = {{ expr }}$.
+
+## What to submit
+
+The two entries of $p$: the $x$ entry (to the right) in the top box, the $y$ entry (up) in the bottom box.

@@ -28,11 +28,26 @@ that hold the points; `tick_step(scale)` a step for the numbers; `Plane.numbers(
 along the edges; `Plane.place(at, text, avoid)` picks a spot for a label clear of what is drawn and of
 earlier labels (`f.label(at, text, colour, **f.place(at, text, avoid))`); `Plane.walk(runs)` draws a
 combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid two arrows draw;
-`Plane.turn_arrow(centre, radius, start, end)` a curved arrow for the sense of a turn.
+`Plane.turn_arrow(centre, radius, start, end)` a curved arrow for the sense of a turn;
+`Plane.right_angle(vertex, a, b)` a square mark that shrinks with short legs; `angle(..., clamp=True)`
+keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the frame (a band);
+`Plane.line_abc((a, b, c))` the line a x + b y + c = 0; `Plane.sheet(u, v)` the grid two arrows draw across the whole plane, thinned where it would hatch;
+`Space(..., fit=points)` cuts the frame to what is drawn; `Space.box_edges(o, a, b, c)` a box with its
+hidden edges dashed; `Space.best_view(vectors, faces=[n])` a (turn, tilt) that shows arrows apart and off the axes, and
+faces open; in `Space`, `place(..., axes=True)` keeps a label off the axes and their names; `Space.line`
+a whole line of space within the box; `Space.project` where a point falls; `row(between=["+", "="])`
+a sign per gap. Labels take `\\hat{q}`, `\\bar{x}`, `\\tilde{x}`, `\\vec{v}`.
+Matrices as grids of cells: `matrix(M, fills=..., dim=..., outline=...)` one on its own drawing,
+`Plane.matrix(M, at=...)` several on one `canvas(width, height)` (pixels, y down), with one look for
+one role on every page (a pivot `strong`, a finished part `dim`, a block `outline`, a right-hand side
+after `bar`). `Plane.cycle(points)` a shape with arrows along its edges in corner order (a signed
+area); `Plane.visible(a, b)` / `visible_abc(l)` the piece of a line inside the frame, for `avoid`;
+`place(..., inside=[corners])` keeps a label out of a shape.
 `problems/columns-of-a-matrix/figures.py` uses them all.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import math
@@ -49,7 +64,8 @@ MATH = "KaTeX_Math, 'Times New Roman', serif"
 GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "theta": "θ", "vartheta": "ϑ",
          "kappa": "κ", "lambda": "λ", "mu": "μ", "rho": "ρ", "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ",
          "psi": "ψ", "ell": "ℓ", "pi": "π", "omega": "ω", "Delta": "Δ", "Sigma": "Σ", "Omega": "Ω"}
-SYMBOLS = {"circ": "°", "cdot": "·", "times": "×", "pm": "±", "infty": "∞", "to": "→", "approx": "≈", "le": "≤",
+ACCENTS = {"hat": "\u0302", "bar": "\u0304", "tilde": "\u0303", "vec": "\u20d7"}  # combining marks: \hat{q} is q̂
+SYMBOLS = {"top": "⊤", "circ": "°", "cdot": "·", "times": "×", "pm": "±", "infty": "∞", "to": "→", "approx": "≈", "le": "≤",
            "ge": "≥", "ne": "≠"}  # set upright
 
 
@@ -70,7 +86,9 @@ def _math(text: str) -> str:
 
     def piece(s: str, shift: str | None = None) -> str:
         parts = []
-        for m in re.finditer(r"\\([A-Za-z]+)|([A-Za-z]+)|([^A-Za-z\\]+)", s):
+        s = re.sub(r"\\(hat|bar|tilde|vec)\{(\w)\}", lambda m: m.group(2) + ACCENTS[m.group(1)], s)
+        s = s.replace("\\,", "\u2009").replace("\\;", "\u2005").replace("\\!", "").replace("\\quad", "\u2003")
+        for m in re.finditer(r"\\([A-Za-z]+)|([A-Za-zĉĝĥĵŝŭ][A-Za-zĉĝĥĵŝŭ\u0300-\u036f\u20d7]*)|([^A-Za-zĉĝĥĵŝŭ\\]+)", s):
             if m.group(1) in SYMBOLS:
                 word, italic = SYMBOLS[m.group(1)], False
             elif m.group(1):
@@ -92,6 +110,10 @@ def _math(text: str) -> str:
 
     while i < len(text):
         c = text[i]
+        if text.startswith("^\\circ", i):  # a degree sign reads better at full size
+            out.append(piece("°"))
+            i += len("^\\circ")
+            continue
         if c in "_^" and i + 1 < len(text):
             if text[i + 1] == "{":
                 j = text.index("}", i + 2)
@@ -160,6 +182,11 @@ class _Drawing:
             pts = [b, (tip_base[0] - uy * w, tip_base[1] + ux * w), (tip_base[0] + uy * w, tip_base[1] - ux * w)]
             self._add(layer, f'<polygon points="{" ".join(f"{_n(x)},{_n(y)}" for x, y in pts)}" fill="{colour(color)}"/>')
 
+    def _rect(self, x0, y0, x1, y1, color, opacity=0.16, stroke=None, width=1.4, layer=1):
+        edge = f' stroke="{colour(stroke)}" stroke-width="{width}"' if stroke else ""
+        self._add(layer, f'<rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}" '
+                         f'fill="{colour(color)}" fill-opacity="{opacity}"{edge}/>')
+
     def _label(self, at, text, color="ink", anchor="middle", size=15, upright=False):
         content = _mixed(text) if upright else _math(text)
         self._add(5, f'<text x="{_n(at[0])}" y="{_n(at[1])}" text-anchor="{anchor}" dominant-baseline="central" '
@@ -182,6 +209,19 @@ class Plane(_Drawing):
         X = self.pad + (x - self.x0) * self.s
         Y = self.pad + ((y - self.y0) if self.y_down else (self.y1 - y)) * self.s
         return X, Y
+
+    def visible(self, a, b):
+        """The part of the whole line through a and b inside the frame, as two points, or None: what
+        `line` draws, for `place(avoid=[...])`. `visible_abc(l)` the same for a x + b y + c = 0."""
+        return self._clip(a, b)
+
+    def visible_abc(self, l):
+        a, b, c = (float(v) for v in l)
+        if abs(a) < 1e-12 and abs(b) < 1e-12:
+            return None
+        n2 = a * a + b * b
+        foot = (-a * c / n2, -b * c / n2)
+        return self._clip(foot, (foot[0] - b, foot[1] + a))
 
     def _clip(self, a, b):
         """The part of the line through a and b (world) inside the plane's box, or None."""
@@ -213,16 +253,29 @@ class Plane(_Drawing):
             k += 1
         return self
 
+    def _axis_names(self):
+        """Where `axes` writes the names of the x and y axes (None for an axis outside the frame)."""
+        xname = yname = None
+        if self.y0 <= 0 <= self.y1:
+            xname = (self.px((self.x1, 0))[0] - 6, self.px((self.x1, 0))[1] - 12)
+        if self.x0 <= 0 <= self.x1:
+            ex, ey = self.px((0, self.y1))
+            yname = (ex + 12, ey + (-6 if self.y_down else 6))
+        if xname and yname and abs(xname[0] - yname[0]) < 22 and abs(xname[1] - yname[1]) < 16:
+            xname = (xname[0], xname[1] + 24)  # both ends in one corner: the x name goes under its axis
+        return xname, yname
+
     def axes(self, names=("x", "y"), ticks: float | None = None, color: str = "gray"):
         """The two axes through the origin, arrows at their positive ends; numbers every `ticks` units."""
         if self.y0 <= 0 <= self.y1:
             self._arrow(self.px((self.x0, 0)), self.px((self.x1, 0)), color, 1.2, layer=1)
-            self._label((self.px((self.x1, 0))[0] - 6, self.px((self.x1, 0))[1] - 12), names[0], color, "end")
         if self.x0 <= 0 <= self.x1:
-            end, start = (0, self.y1), (0, self.y0)
-            self._arrow(self.px(start), self.px(end), color, 1.2, layer=1)
-            ex, ey = self.px(end)
-            self._label((ex + 12, ey + (-6 if self.y_down else 6)), names[1], color, "start")
+            self._arrow(self.px((0, self.y0)), self.px((0, self.y1)), color, 1.2, layer=1)
+        xname, yname = self._axis_names()
+        if xname:
+            self._label(xname, names[0], color, "end")
+        if yname:
+            self._label(yname, names[1], color, "start")
         if ticks:
             k = math.ceil(self.x0 / ticks)
             while k * ticks <= self.x1 - 1e-9:
@@ -254,6 +307,21 @@ class Plane(_Drawing):
                 if seg:
                     self._line(self.px(seg[0]), self.px(seg[1]), color, 1, layer=0, opacity=opacity)
         return self
+
+    def sheet(self, u, v, color: str = "blue", opacity: float = 0.22, min_gap: float = 5):
+        """The grid two arrows u and v draw across the whole plane (the points a u + b v with a whole a
+        or b); where its lines would be closer than `min_gap` pixels, only every n-th line."""
+        det = u[0] * v[1] - u[1] * v[0]
+        if abs(det) < 1e-12:
+            return self
+        gap = abs(det) / max(math.hypot(*u), math.hypot(*v)) * self.s
+        n = max(1, math.ceil(min_gap / gap))
+        far = 0.0
+        for cx in (self.x0, self.x1):
+            for cy in (self.y0, self.y1):
+                far = max(far, abs(cx * v[1] - cy * v[0]) / abs(det), abs(u[0] * cy - u[1] * cx) / abs(det))
+        return self.grid_image([[u[0], v[0]], [u[1], v[1]]], step=n, reach=math.ceil(far / n) + 1, color=color,
+                               opacity=opacity)
 
     # ---- shapes, in the problem's coordinates
     def arrow(self, a, b, color: str = "blue", label: str | None = None, width: float = 2.2, dashed=False,
@@ -287,6 +355,16 @@ class Plane(_Drawing):
                 self._label(self._label_spot(A, B, 0.92, "left", None), label, color)
         return self
 
+    def line_abc(self, l, color: str = "gray", width: float = 1.4, dashed=False, label: str | None = None):
+        """The line a x + b y + c = 0 given as l = (a, b, c), homogeneous coordinates, as far as the
+        plane goes; nothing for (0, 0, c), the line at infinity."""
+        a, b, c = (float(v) for v in l)
+        if abs(a) < 1e-12 and abs(b) < 1e-12:
+            return self
+        n2 = a * a + b * b
+        foot = (-a * c / n2, -b * c / n2)
+        return self.line(foot, (foot[0] - b, foot[1] + a), color, width, dashed, label)
+
     def point(self, p, label: str | None = None, color: str = "ink", r: float = 3.6, hollow=False,
               offset=(10, -12), anchor: str = "start"):
         X, Y = self.px(p)
@@ -297,21 +375,50 @@ class Plane(_Drawing):
         return self
 
     def polygon(self, points, color: str = "blue", opacity: float = 0.14, stroke: bool = True, width: float = 1.6,
-                dashed=False, label: str | None = None):
+                dashed=False, label: str | None = None, clip: bool = False):
+        """A filled shape; `clip=True` cuts it at the edge of the frame (a band, a half-plane)."""
         pts = [self.px(p) for p in points]
         s = f' stroke="{colour(color)}" stroke-width="{width}"' if stroke else ""
         dash = ' stroke-dasharray="5 4"' if dashed else ""
-        self._add(1, f'<polygon points="{" ".join(f"{_n(x)},{_n(y)}" for x, y in pts)}" fill="{colour(color)}" '
-                     f'fill-opacity="{opacity}"{s}{dash} stroke-linejoin="round"/>')
+        shape = (f'<polygon points="{" ".join(f"{_n(x)},{_n(y)}" for x, y in pts)}" fill="{colour(color)}" '
+                 f'fill-opacity="{opacity}"{s}{dash} stroke-linejoin="round"/>')
+        if clip:
+            x0, y0 = self.pad, self.pad
+            x1, y1 = self.width - self.pad, self.height - self.pad
+            key = hashlib.sha1(f"{shape}{x0}{y0}{x1}{y1}".encode()).hexdigest()[:10]  # stable: same figure, same id
+            shape = (f'<clipPath id="c{key}"><rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}"/>'
+                     f'</clipPath><g clip-path="url(#c{key})">{shape}</g>')
+        self._add(1, shape)
         if label:
             cx, cy = sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
             self._label((cx, cy), label, color)
         return self
 
-    def angle(self, vertex, a, b, color: str = "gray", label: str | None = None, radius: float = 22):
-        """The angle at `vertex` between the directions to a and b, as an arc (a square mark at 90°)."""
+    def right_angle(self, vertex, a, b, color: str = "gray", size: float = 9):
+        """A square mark at `vertex` between the directions to a and b, never longer than 0.4 of the
+        shorter leg (a foot close to a point stays readable)."""
+        V, A, B = self.px(vertex), self.px(a), self.px(b)
+        la, lb = math.hypot(A[0] - V[0], A[1] - V[1]), math.hypot(B[0] - V[0], B[1] - V[1])
+        if min(la, lb) < 1e-6:
+            return self
+        r = min(size, 0.4 * min(la, lb))
+        ua = ((A[0] - V[0]) / la * r, (A[1] - V[1]) / la * r)
+        ub = ((B[0] - V[0]) / lb * r, (B[1] - V[1]) / lb * r)
+        p1, p2 = (V[0] + ua[0], V[1] + ua[1]), (V[0] + ub[0], V[1] + ub[1])
+        c = (V[0] + ua[0] + ub[0], V[1] + ua[1] + ub[1])
+        self._add(2, f'<polyline points="{_n(p1[0])},{_n(p1[1])} {_n(c[0])},{_n(c[1])} {_n(p2[0])},{_n(p2[1])}" '
+                     f'fill="none" stroke="{colour(color)}" stroke-width="1.4"/>')
+        return self
+
+    def angle(self, vertex, a, b, color: str = "gray", label: str | None = None, radius: float = 22,
+              clamp: bool = False):
+        """The angle at `vertex` between the directions to a and b, as an arc (a square mark at 90°).
+        `clamp=True` keeps the arc and its label within the shorter arm."""
         V = self.px(vertex)
         A, B = self.px(a), self.px(b)
+        if clamp:
+            arm = min(math.hypot(A[0] - V[0], A[1] - V[1]), math.hypot(B[0] - V[0], B[1] - V[1]))
+            radius = max(8.0, min(radius, 0.6 * arm))
         t1 = math.atan2(A[1] - V[1], A[0] - V[0])
         t2 = math.atan2(B[1] - V[1], B[0] - V[0])
         d = (t2 - t1 + math.pi) % (2 * math.pi) - math.pi
@@ -384,6 +491,104 @@ class Plane(_Drawing):
         self._label((X + offset[0], Y + offset[1]), text, color, anchor, size=12, upright=True)
         return self
 
+    def cycle(self, points, color: str = "blue", opacity: float = 0.16, stroke: str = "ink", width: float = 1.4):
+        """A shape filled, with an arrow head halfway along each edge in the order of its corners (the
+        sense of a signed area). Returns its edges, for `place(avoid=...)`."""
+        pts = [tuple(q) for q in points]
+        self.polygon(pts, color, opacity=opacity, stroke=False)
+        edges = list(zip(pts, pts[1:] + pts[:1]))
+        for a, b in edges:
+            self.segment(a, b, stroke, width=width)
+            self.arrow(a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), stroke, width=width)
+        return edges
+
+    def matrix(self, values, at=(0, 0), cell=44, fills=None, rows=None, cols=None, strong=(), colors=None,
+               dim=(), outline=None, bar=None, heads=None, names=None, shade: float = 0.16, brackets: bool = True,
+               label=None):
+        """A matrix as rows of cells in brackets, its top left corner at the point `at`; `cell` is the
+        size of a cell in pixels, one number or (width, height). Entries are numbers (a Fraction is
+        stacked when the cell is 38 px tall or more, else written a/b; a float as %g) or strings, LaTeX
+        lite ("" leaves a cell empty).
+
+        One role, one look, on every page: `fills` {(i, j): colour} shades cells, `rows` {i: colour}
+        and `cols` {j: colour} shade bands, `strong` cells get an outline too (a pivot), `colors`
+        {(i, j): colour} colours a number, `dim` cells have gray numbers (a finished part), `outline`
+        ((i0, j0), (i1, j1)[, colour]) boxes a block (purple), `bar` a column before which a line sets
+        off a right-hand side, `heads` names over the columns and `names` names left of the rows, each
+        a text or (text, colour); `label` names the whole matrix on its left, halfway down ("A =").
+        Returns the cells' box in pixels (x0, y0, x1, y1).
+
+            f = canvas(300, 160); x0, y0, x1, y1 = f.matrix(M, at=(20, 20), fills={(0, 0): "blue"})
+        """
+        cw, ch = (cell, cell) if isinstance(cell, (int, float)) else cell
+        m, n = len(values), max(len(r) for r in values)
+        X, Y = self.px(at)
+        W, H = n * cw, m * ch
+        box = lambda i, j: (X + j * cw, Y + i * ch, X + (j + 1) * cw, Y + (i + 1) * ch)
+        for i, c in (rows or {}).items():
+            self._rect(X, Y + i * ch, X + W, Y + (i + 1) * ch, c, shade * 0.8)
+        for j, c in (cols or {}).items():
+            self._rect(X + j * cw, Y, X + (j + 1) * cw, Y + H, c, shade * 0.8)
+        fills, colors = dict(fills or {}), colors or {}
+        for (i, j), c in fills.items():
+            x0, y0, x1, y1 = box(i, j)
+            self._rect(x0 + 1.5, y0 + 1.5, x1 - 1.5, y1 - 1.5, c, shade * 2 if (i, j) in strong else shade)
+        for (i, j) in strong:
+            x0, y0, x1, y1 = box(i, j)
+            self._rect(x0 + 1.5, y0 + 1.5, x1 - 1.5, y1 - 1.5, fills.get((i, j), "blue"), 0, fills.get((i, j), "blue"), 1.6, 2)
+        for k in range(n + 1):  # the cells, thin
+            self._line((X + k * cw, Y), (X + k * cw, Y + H), "#e5e7eb", 1, layer=0)
+        for k in range(m + 1):
+            self._line((X, Y + k * ch), (X + W, Y + k * ch), "#e5e7eb", 1, layer=0)
+        if outline:
+            (i0, j0), (i1, j1), *c = outline
+            self._rect(X + j0 * cw + 2, Y + i0 * ch + 2, X + (j1 + 1) * cw - 2, Y + (i1 + 1) * ch - 2, "purple", 0,
+                       c[0] if c else "purple", 1.8, 2)
+        if bar is not None:
+            self._line((X + bar * cw, Y + 4), (X + bar * cw, Y + H - 4), "gray", 1.4)
+        if brackets:
+            for side, tip in ((X - 4, 6), (X + W + 4, -6)):
+                self._line((side + tip, Y - 2), (side, Y - 2), "ink", 1.4)
+                self._line((side, Y - 2), (side, Y + H + 2), "ink", 1.4)
+                self._line((side, Y + H + 2), (side + tip, Y + H + 2), "ink", 1.4)
+        for j, h in enumerate(heads or []):
+            text, c = (h, "gray") if isinstance(h, str) else h
+            self._label((X + (j + 0.5) * cw, Y - 14), text, c)
+        for i, h in enumerate(names or []):
+            text, c = (h, "gray") if isinstance(h, str) else h
+            self._label((X - 12, Y + (i + 0.5) * ch), text, c, "end")
+        if label:
+            text, c = (label, "ink") if isinstance(label, str) else label
+            room = max((_text_width(h if isinstance(h, str) else h[0], 15) for h in names or []), default=-12) + 12
+            self._label((X - 12 - room, Y + H / 2), text, c, "end")
+        for i, r in enumerate(values):
+            for j, v in enumerate(r):
+                if isinstance(v, str) and not v:
+                    continue
+                c = colors.get((i, j), "#9ca3af" if (i, j) in dim else "ink")
+                self._entry((X + (j + 0.5) * cw, Y + (i + 0.5) * ch), v, c, ch >= 38)
+        return X, Y, X + W, Y + H
+
+    def _entry(self, at, v, color, stack):
+        """One entry of a matrix, centred on the pixel `at`."""
+        from fractions import Fraction
+        if isinstance(v, str):
+            return self._label(at, v, color)
+        if isinstance(v, float) and not v.is_integer():
+            return self._label(at, f"{v:g}", color)
+        v = Fraction(v)
+        if v.denominator == 1:
+            return self._label(at, str(v.numerator), color)
+        num, den = str(abs(v.numerator)), str(v.denominator)
+        if not stack:
+            return self._label(at, f"{'-' if v < 0 else ''}{num}/{den}", color)
+        half = 3.6 * max(len(num), len(den)) + 1.5
+        self._label((at[0], at[1] - 8.5), num, color, size=12, upright=True)
+        self._label((at[0], at[1] + 8.5), den, color, size=12, upright=True)
+        self._line((at[0] - half, at[1]), (at[0] + half, at[1]), color, 1.1)
+        if v < 0:
+            self._label((at[0] - half - 6, at[1]), "-", color)
+
     # ---- placing labels, walks and lattices (from the first figures, columns-of-a-matrix)
     def numbers(self, step: float = 1):
         """The coordinates along the bottom and left edges, where no arrow passes (instead of `axes(ticks=…)`)."""
@@ -400,15 +605,17 @@ class Plane(_Drawing):
             k += 1
         return self
 
-    def place(self, at, text: str, avoid=(), dist: float = 13, axes: bool | None = None) -> dict:
+    def place(self, at, text: str, avoid=(), dist: float = 13, axes: bool | None = None, inside=()) -> dict:
         """Where to put the label `text` of the point `at`, as `offset` and `anchor` for `label`: the best
         of eight spots around it and eight further out, the first of them when several are clear. A spot
         is worst on a label placed before by `place` or outside the frame, bad on something in `avoid`
-        (points, and segments as pairs of points), and second best across an axis of the plane.
+        (points, and segments as pairs of points) or inside a shape of `inside` (lists of corners: a
+        triangle's name stays outside it), and second best across an axis of the plane.
 
             f.label(a1, "a_1", "blue", **f.place(a1, "a_1", avoid=[((0, 0), a1), ((0, 0), a2)]))
         """
-        axes = not isinstance(self, Space) if axes is None else axes
+        axes3 = isinstance(self, Space) and axes is True  # in space: keep off the three axes and their names
+        axes = not isinstance(self, Space) if axes is None else (axes and not isinstance(self, Space))
         X, Y = self.px(at)
         w, h = max(12.0, 7.6 * len(re.sub(r"[_^{}\\$]", "", text))), 16.0
 
@@ -424,10 +631,34 @@ class Plane(_Drawing):
             return dots
 
         dots = dotted(avoid)
+        for shape in inside:  # an area counts as taken: dots on a 6 px grid inside it
+            pts = [self.px(q) for q in shape]
+            xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+            gy = min(ys)
+            while gy <= max(ys):
+                gx = min(xs)
+                while gx <= max(xs):
+                    crossings = 0
+                    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+                        if (y0 > gy) != (y1 > gy) and gx < x0 + (gy - y0) * (x1 - x0) / (y1 - y0):
+                            crossings += 1
+                    if crossings % 2:
+                        dots.append((gx, gy))
+                    gx += 6
+                gy += 6
+        if axes3:
+            (bx0, bx1), (by0, by1), (bz0, bz1) = self.box
+            ends = [(bx1, 0, 0), (0, by1, 0), (0, 0, bz1)]
+            dots += dotted([((0, 0, 0), e) for e in ends] + [((bx0, 0, 0), (0, 0, 0)), ((0, by0, 0), (0, 0, 0)), ((0, 0, bz0), (0, 0, 0))])
+            for e in ends:  # where `axes` writes the names, a little past each end
+                E, O = self.px(e), self.px((0, 0, 0))
+                L = math.hypot(E[0] - O[0], E[1] - O[1]) or 1
+                dots.append((E[0] + (E[0] - O[0]) / L * 12, E[1] + (E[1] - O[1]) / L * 12))
         soft = dotted([((self.x0, 0), (self.x1, 0)), ((0, self.y0), (0, self.y1))]) if axes else []
-        if axes:  # the names of the two axes, where `axes` writes them
-            (ax, ay), (bx, by) = self.px((self.x1, 0)), self.px((0, self.y1))
-            dots += [(ax - 6, ay - 12), (bx + 12, by + 6)]
+        if axes:  # the names of the two axes, where `axes` writes them (x ends there, y starts there)
+            xname, yname = self._axis_names()
+            dots += [(xname[0] - k, xname[1]) for k in (0, 6)] if xname else []
+            dots += [(yname[0] + k, yname[1]) for k in (0, 6)] if yname else []
         boxes = self.__dict__.setdefault("_taken", [])
         edge = self.pad if getattr(self, "numbered", False) else 3  # `numbers` writes along the left and the bottom
 
@@ -511,11 +742,13 @@ class Space(Plane):
     `line` and `grid_image` are for the plane only."""
 
     def __init__(self, x=(-3, 3), y=(-3, 3), z=(-3, 3), *, turn: float = -115, tilt: float = 22,
-                 scale: float = 40, pad: float = 22, title: str | None = None):
+                 scale: float = 40, pad: float = 22, title: str | None = None, fit=None):
+        """`fit`: points of space whose drawing the frame is cut to, instead of the whole box (a flat or
+        slanted shape in a tall box leaves wide empty bands otherwise)."""
         self.box = (x, y, z)
         a, e = math.radians(turn), math.radians(tilt)
         self._r = (math.cos(a), math.sin(a), math.sin(e), math.cos(e))
-        corners = [self._project((cx, cy, cz)) for cx in x for cy in y for cz in z]
+        corners = [self._project(q) for q in fit] if fit else [self._project((cx, cy, cz)) for cx in x for cy in y for cz in z]
         us, vs = [u for u, _ in corners], [v for _, v in corners]
         super().__init__((min(us), max(us)), (min(vs), max(vs)), scale=scale, pad=pad, title=title)
 
@@ -529,6 +762,73 @@ class Space(Plane):
 
     def px(self, p):
         return Plane.px(self, self._project(p)) if len(p) == 3 else Plane.px(self, p)
+
+    def project(self, p) -> tuple[float, float]:
+        """Where a point of space falls on the page, in the units of the page (before scaling)."""
+        return self._project(p)
+
+    @staticmethod
+    def best_view(vectors, turns=range(-160, -64, 5), tilts=(12, 18, 24, 30, 36), axes: bool = True, faces=(),
+                  min_seen: float = 0.6, axis_lines: bool = False):
+        """The (turn, tilt) that shows `vectors` best: each drawn at least `min_seen` of its length (when
+        some view allows it), none lying on another or on an axis, the axes apart. The default turns keep
+        the textbook view, x towards you. Pass it on: `Space(..., turn=t, tilt=e)` with
+        `t, e = Space.best_view([u, v])`. `faces` are normals of flat shapes to show open, never edge-on. `axis_lines=True` keeps arrows off
+        the negative halves of the axes too."""
+        vs = [tuple(float(c) for c in v) for v in vectors if any(v)]
+        vs_axes = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)] if axes else []
+
+        def score(t: float, e: float, floor: float) -> float | None:
+            a, el = math.radians(t), math.radians(e)
+            ca, sa, se, ce = math.cos(a), math.sin(a), math.sin(el), math.cos(el)
+            if faces:  # how squarely each face is seen: its normal against the line of sight
+                sight = (-sa * ce, -ca * ce, se)
+                opens = [abs(sum(x * y for x, y in zip(n, sight))) / (math.sqrt(sum(c * c for c in n)) or 1)
+                         for n in faces]
+                if min(opens) < 0.35:
+                    return None
+            every = vs + vs_axes
+            shown = [(ca * x - sa * y, ce * z + se * (sa * x + ca * y)) for x, y, z in every]
+            seen = [math.hypot(*q) / (math.sqrt(sum(c * c for c in v)) or 1) for q, v in zip(shown, every)]
+            if min(seen) < 1e-6 or (vs and min(seen[:len(vs)]) < floor):
+                return None
+            gap = math.pi
+            for i in range(len(shown)):
+                for j in range(i + 1, len(shown)):
+                    d = abs(math.atan2(shown[i][1], shown[i][0]) - math.atan2(shown[j][1], shown[j][0])) % (2 * math.pi)
+                    d = min(d, 2 * math.pi - d)
+                    if axis_lines and (i >= len(vs) or j >= len(vs)):
+                        d = min(d, math.pi - d)  # an axis is a whole line: its negative half counts too
+                    gap = min(gap, d * 1.5 if i >= len(vs) and j >= len(vs) else d)  # two axes may sit closer
+            return min(min(seen[:len(vs)] or [1.0]), 1.0) + gap + (min(min(opens), 0.8) if faces else 0)
+
+        for floor in (min_seen, 0.0):  # without the floor only if no view reached it
+            scored = [(sc, (t, e)) for t in turns for e in tilts if (sc := score(t, e, floor)) is not None]
+            if scored:
+                return max(scored)[1]
+        return (-115, 22)
+
+    def line(self, a, b, color: str = "gray", width: float = 1.4, dashed=False, label: str | None = None):
+        """The whole line of space through a and b, as far as the box goes."""
+        (x0, x1), (y0, y1), (z0, z1) = self.box
+        d = [b[i] - a[i] for i in range(3)]
+        lo, hi = -1e9, 1e9
+        for k, (low, high) in enumerate(((x0, x1), (y0, y1), (z0, z1))):
+            if abs(d[k]) < 1e-12:
+                if not low <= a[k] <= high:
+                    return self
+                continue
+            t1, t2 = (low - a[k]) / d[k], (high - a[k]) / d[k]
+            lo, hi = max(lo, min(t1, t2)), min(hi, max(t1, t2))
+        if lo > hi:
+            return self
+        P = tuple(a[i] + lo * d[i] for i in range(3))
+        Q = tuple(a[i] + hi * d[i] for i in range(3))
+        A, B = self.px(P), self.px(Q)
+        self._line(A, B, color, width, dashed)
+        if label:
+            self._label(self._label_spot(A, B, 0.92, "left", None), label, color)
+        return self
 
     def axes(self, names=("x", "y", "z"), color: str = "gray", reach: float | None = None):
         (x0, x1), (y0, y1), (z0, z1) = self.box
@@ -557,12 +857,36 @@ class Space(Plane):
     def grid(self, step: float = 1, color: str = GRID):
         return self.floor(step, color)
 
-    def drop(self, p, color: str = "light"):
-        """Dashed guides from a point down to the floor and across to the axes, to show where it is."""
+    def box_edges(self, origin, a, b, c, color: str = "ink", width: float = 1.4, fill: str | None = None,
+                  opacity: float = 0.08):
+        """The parallelepiped on the edges a, b, c from `origin` (a box, slanted or not): its twelve
+        edges, those meeting at the corner furthest from the reader dashed, as hidden."""
+        o = tuple(float(v) for v in origin)
+        corner = {(i, j, k): tuple(o[n] + i * a[n] + j * b[n] + k * c[n] for n in range(3))
+                  for i in (0, 1) for j in (0, 1) for k in (0, 1)}
+        ca, sa, se, ce = self._r
+        into = (sa * ce, ca * ce, -se)  # the direction into the page
+        hidden = max(corner, key=lambda key: sum(x * y for x, y in zip(corner[key], into)))
+        if fill:
+            for face in (((0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)), ((0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)),
+                         ((0, 0, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1))):
+                self.polygon([corner[q] for q in face], fill, opacity, stroke=False)
+        for key, p in corner.items():
+            for n in range(3):
+                if key[n] == 0:
+                    other = tuple(1 if m == n else key[m] for m in range(3))
+                    dashed = hidden in (key, other)
+                    self._line(self.px(p), self.px(corner[other]), "light" if dashed else color, width, dashed=dashed)
+        return self
+
+    def drop(self, p, color: str = "light", axes: bool = True):
+        """Dashed guides from a point to the floor (z = 0), above or below it, and from there across to
+        the axes (`axes=False` keeps only the first), to show where it is."""
         x, y, z = p
         self._line(self.px((x, y, 0)), self.px((x, y, z)), color, 1.2, dashed=True, layer=1)
-        self._line(self.px((x, 0, 0)), self.px((x, y, 0)), color, 1.2, dashed=True, layer=1)
-        self._line(self.px((0, y, 0)), self.px((x, y, 0)), color, 1.2, dashed=True, layer=1)
+        if axes:
+            self._line(self.px((x, 0, 0)), self.px((x, y, 0)), color, 1.2, dashed=True, layer=1)
+            self._line(self.px((0, y, 0)), self.px((x, y, 0)), color, 1.2, dashed=True, layer=1)
         return self
 
 
@@ -582,8 +906,15 @@ def fit(points, room: float, high: float = 30.0, low: float = 8.0, margin: float
 
 
 def tick_step(scale: float) -> int:
-    """A step for grid numbers that stay readable at this scale."""
-    return 1 if scale >= 24 else 2 if scale >= 14 else 5
+    """A step for grid numbers that stay readable at this scale (at least about 26 px apart)."""
+    if scale >= 24:
+        return 1
+    if scale >= 14:
+        return 2
+    for step in (5, 10, 20, 50, 100):
+        if step * scale >= 26:
+            return step
+    return 200
 
 
 def _fmt(v: float) -> str:
@@ -592,25 +923,30 @@ def _fmt(v: float) -> str:
 
 class Row:
     """Drawings side by side, each with an optional caption under it ("words, $maths$"), and an
-    optional sign between them."""
+    optional sign between them: one for every gap ("→"), or one per gap (["+", "="])."""
 
     def __init__(self, *drawings, captions=None, between: str | None = None, gap: float = 28,
                  title: str | None = None):
         self.drawings, self.captions, self.between, self.gap, self.title = drawings, captions, between, gap, title
 
     def svg(self) -> str:
-        cap_h = 24 if self.captions else 0
+        # a caption wider than its drawing wraps onto more lines (a translation is often longer)
+        lines = [_wrap(c or "", d.width) for c, d in zip(self.captions or [], self.drawings)]
+        cap_h = (24 + 16 * (max((len(ls) for ls in lines), default=1) - 1)) if self.captions else 0
         height = max(d.height for d in self.drawings) + cap_h
         parts, x = [], 0.0
         for i, d in enumerate(self.drawings):
-            if i and self.between:
+            sign = (self.between[i - 1] if i - 1 < len(self.between) else None) if isinstance(self.between, (list, tuple)) else self.between
+            if i and sign:
                 parts.append(f'<text x="{_n(x - self.gap / 2)}" y="{_n((height - cap_h) / 2)}" text-anchor="middle" '
-                             f'dominant-baseline="central" font-size="22" fill="{PALETTE["gray"]}">{html.escape(self.between)}</text>')
+                             f'dominant-baseline="central" font-size="22" fill="{PALETTE["gray"]}">{html.escape(sign)}</text>')
             top = (height - cap_h - d.height) / 2
             parts.append(f'<g transform="translate({_n(x)} {_n(top)})">{d.body()}</g>')
             if self.captions and i < len(self.captions) and self.captions[i]:
-                parts.append(f'<text x="{_n(x + d.width / 2)}" y="{_n(height - 8)}" text-anchor="middle" '
-                             f'font-size="13" fill="{PALETTE["gray"]}">{_mixed(self.captions[i])}</text>')
+                first = height - cap_h + 16
+                for k, line in enumerate(lines[i]):
+                    parts.append(f'<text x="{_n(x + d.width / 2)}" y="{_n(first + 16 * k)}" text-anchor="middle" '
+                                 f'font-size="13" fill="{PALETTE["gray"]}">{_mixed(line)}</text>')
             x += d.width + self.gap
         width = x - self.gap
         label = f' aria-label="{html.escape(self.title)}"' if self.title else ""
@@ -618,8 +954,55 @@ class Row:
                 f'height="{_n(height)}" role="img"{label} font-family="{FONT}" font-size="15">{"".join(parts)}</svg>')
 
 
+def _text_width(text: str, size: float = 13) -> float:
+    """About how wide a caption is drawn: maths counts what it shows, not its LaTeX."""
+    shown = re.sub(r"\\[A-Za-z]+|[_^{}$]", "", text)
+    return 0.52 * size * len(shown)
+
+
+def _wrap(text: str, width: float, size: float = 13) -> list[str]:
+    """A caption broken into lines no wider than `width`, never inside `$…$`."""
+    words, buf = [], []
+    for w in text.split(" "):  # keep a $…$ group whole
+        buf.append(w)
+        if " ".join(buf).count("$") % 2 == 0:
+            words.append(" ".join(buf))
+            buf = []
+    if buf:
+        words.append(" ".join(buf))
+    lines, line = [], ""
+    for w in words:
+        trial = f"{line} {w}".strip()
+        if line and _text_width(trial, size) > width - 8:
+            lines.append(line)
+            line = w
+        else:
+            line = trial
+    return lines + [line] if line else lines or [""]
+
+
 def row(*drawings, **kw) -> Row:
     return Row(*drawings, **kw)
+
+
+def canvas(width: float, height: float, title: str | None = None) -> Plane:
+    """A drawing in pixels, y down: a point (x, y) is the pixel (x, y). For matrices and layouts."""
+    return Plane(x=(0, width), y=(0, height), y_down=True, scale=1, pad=0, title=title)
+
+
+def matrix(values, cell=44, title: str | None = None, **kw) -> Plane:
+    """One matrix on a drawing of its own, just large enough (room for `heads` and `names` included);
+    the options are those of `Plane.matrix`. Put several in a row: `row(matrix(L), matrix(U), between="·")`."""
+    cw, ch = (cell, cell) if isinstance(cell, (int, float)) else cell
+    m, n = len(values), max(len(r) for r in values)
+    names = kw.get("names") or []
+    left = 10 + (max(_text_width(h if isinstance(h, str) else h[0], 15) for h in names) + 14 if names else 0)
+    label = kw.get("label")
+    left += _text_width(label if isinstance(label, str) else label[0], 15) + 14 if label else 0
+    top = 8 + (22 if kw.get("heads") else 0)
+    f = canvas(left + n * cw + 10, top + m * ch + 8, title)
+    f.matrix(values, at=(left, top), cell=cell, **kw)
+    return f
 
 
 class Widget:
