@@ -11,6 +11,8 @@
 	  fixed    true: show the map without letting it be dragged
 	  names    labels of the two arrows (default ["Ae_1", "Ae_2"]; `_1` becomes a subscript)
 	  readout  what to show under the plane: any of "matrix", "det" (default both)
+	  flip     colour the unit cell red when the map flips the plane (default true; false keeps it
+	           blue, for a problem that does not teach orientation)
 -->
 <script lang="ts">
 	import { COLOURS, SIZE, View, fmt, head, shaftEnd, type Vec } from './plane';
@@ -25,6 +27,7 @@
 		fixed?: boolean;
 		names?: string[];
 		readout?: string[];
+		flip?: boolean;
 	};
 	let { config }: { config: Config } = $props();
 
@@ -93,7 +96,7 @@
 		<line x1="0" y1={O[1]} x2={SIZE} y2={O[1]} stroke={COLOURS.gray} />
 		<line x1={O[0]} y1="0" x2={O[0]} y2={SIZE} stroke={COLOURS.gray} />
 
-		<polygon points={poly(square)} fill={det < 0 ? COLOURS.red : COLOURS.blue} fill-opacity="0.13" stroke="none" />
+		<polygon points={poly(square)} fill={det < 0 && config.flip !== false ? COLOURS.red : COLOURS.blue} fill-opacity="0.13" stroke="none" />
 		{#if shape.length}
 			<polygon points={poly(shape)} fill={COLOURS.purple} fill-opacity="0.18" stroke={COLOURS.purple} stroke-width="1.6" />
 		{/if}
@@ -120,7 +123,7 @@
 					class="handle"
 					role="slider"
 					tabindex="0"
-					aria-label="Where e{i + 1} lands: ({fmt(cols[i][0])}, {fmt(cols[i][1])})"
+					aria-label="{names[i]}: ({fmt(cols[i][0])}, {fmt(cols[i][1])})"
 					aria-valuenow={cols[i][0]}
 					onpointerdown={(e) => {
 						dragging = i;
