@@ -43,7 +43,7 @@ const browser =
 	});
 if (!browser) throw new Error('no Chromium-family browser found; set CHROME');
 const chrome = (extra, url) =>
-	execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=3000', ...extra, url], {
+	execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=6000', ...extra, url], {
 		stdio: ['ignore', 'pipe', 'ignore'],
 		timeout: 60_000,
 		encoding: 'utf8'
