@@ -5,17 +5,17 @@ fields: [det, area]
 label_det: "The determinant of $M = {{ chain.product }}$, the matrix of the whole pipeline"
 label_area: "The area of the ellipse that $M$ makes of a disc of radius ${{ chain.r }}$: an area as a ruler measures it, without a sign"
 ---
-An augmentation pipeline turns a photo, flips it, zooms into it and slants it. Each step is a matrix, and *Order of Composition* made one matrix of them all by multiplying, with the last step on the left. Whether the pipeline enlarges the picture, and whether the picture comes out mirrored, can be said without that product.
+An augmentation pipeline turns a photo, flips it, zooms into it and slants it. Each step is a matrix, and *Order of Composition* multiplied them into one matrix, with the last step on the left. But to find out whether the pipeline enlarges the picture, and whether it mirrors it, you do not need that product.
 
 ## The determinant of a product
 
-Let two maps act one after the other, first $B$, then $A$. $B$ multiplies every signed area by $\det B$. $A$ takes what $B$ has left and multiplies its signed area by $\det A$. Together they multiply it by both numbers:
+Let two maps act one after the other: first $B$, then $A$. $B$ multiplies every signed area by $\det B$. Then $A$ multiplies what it gets by $\det A$. Together they multiply it by both numbers:
 
 $$
 \det(AB) = \det A \cdot \det B
 $$
 
-The same goes for three factors, or for five.
+The same holds for three factors, or for five: multiply the determinants of the steps.
 
 ## Your pipeline
 
@@ -24,13 +24,16 @@ The picture lies on squared paper, with $x$ to the right and $y$ up, and its cen
 {% for s in chain.steps -%}
 {{ loop.index }}. {{ s.text }}
 {% endfor %}
+
+![Each step on its own, in the order in which they act: the letter F before the step (dashed) and after it (purple).](figure:pipeline)
+
 The last step stands on the left, so the matrix of the whole pipeline is
 
 $$
 M = {{ chain.product }}
 $$
 
-Somewhere in the picture, before the pipeline, there is a round blob: a disc of radius ${{ chain.r }}$. The pipeline makes an ellipse of it.
+Somewhere in the picture, before the pipeline, there is a round blob: a disc of radius ${{ chain.r }}$. The pipeline turns it into an ellipse.
 
 ## Task
 
@@ -44,4 +47,4 @@ Somewhere in the picture, before the pipeline, there is a round blob: a disc of 
 
 ## Note
 
-No matrix on this page has to be multiplied by another, and most of them need not even be written down. Ask of each step what it does to the unit square.
+You never need to multiply two matrices here, and most of them you need not even write down. For each step, ask what it does to the unit square.

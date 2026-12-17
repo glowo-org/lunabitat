@@ -9,17 +9,21 @@ up_to_v: scale
 ---
 ## Three rows, three columns
 
-A matrix with three rows and three columns maps space to space, and what the determinant is for areas in the plane it is for volumes in space. The unit cube has $e_1$, $e_2$ and $e_3$ as three of its edges. The matrix sends it to a slanted box that has the three columns of the matrix as edges. The **determinant** is the volume of that box, with a sign, and the matrix multiplies every volume by it.
+A matrix with three rows and three columns maps space to space. In the plane the determinant scales areas; in space it scales volumes. The matrix sends the unit cube, with the edges $e_1$, $e_2$ and $e_3$, to a slanted box with the three columns as its edges. The **determinant** is the volume of that box, with a sign, and the matrix multiplies every volume by it.
 
 ## The volume of a slanted box
 
-Let a box have the edges $a$, $b$ and $c$, three vectors that leave one corner. Its volume is the area of its base times its height. Take the parallelogram on $b$ and $c$ as the base. *Normals, Areas and Lines Through Points* found both things that are needed in one vector, the cross product
+Look at a box with the edges $a$, $b$ and $c$: three vectors that leave one corner.
+
+![The box on $a$, $b$ and $c$. Its base is the parallelogram on $b$ and $c$ (gray). The cross product $b \times c$ (purple) stands perpendicular to the base. The height is how far $a$ reaches above the base (dashed).](figure:slanted_box)
+
+Its volume is the area of the base times the height. *Normals, Areas and Lines Through Points* found one vector that holds both things you need, the cross product
 
 $$
 b \times c = \begin{bmatrix} b_2 c_3 - b_3 c_2 \\ b_3 c_1 - b_1 c_3 \\ b_1 c_2 - b_2 c_1 \end{bmatrix}
 $$
 
-It is perpendicular to the base, and its length is the area of the base. The height of the box is how far $a$ reaches in that perpendicular direction. A dot product multiplies exactly these two, the length of one vector and the reach of the other along it:
+It is perpendicular to the base, and its length is the area of the base. The height is how far $a$ reaches in that perpendicular direction. A dot product multiplies exactly these two: the length of one vector and the reach of the other along it.
 
 $$
 \text{volume, with a sign} = a \cdot (b \times c)
@@ -27,10 +31,10 @@ $$
 
 This number is the **triple product** of $a$, $b$ and $c$. It is positive when $a$ lies on the side of the base that $b \times c$ points to, and negative on the other side.
 
-Two facts about it, given here without proof:
+Two facts about it, without proof:
 
-- Any face of the box can be the base: $a \cdot (b \times c) = b \cdot (c \times a) = c \cdot (a \times b)$. Exchanging two of the three vectors changes the sign and nothing else.
-- The three **rows** of a matrix give the same number as its three columns. In the plane you can see it: $ad - bc$ does not notice when $b$ and $c$ change places.
+- Any face of the box can be the base: $a \cdot (b \times c) = b \cdot (c \times a) = c \cdot (a \times b)$. Swapping two of the three vectors changes the sign and nothing else.
+- The three **rows** of a matrix give the same number as its three columns. In the plane you can see this: $ad - bc$ stays the same when $b$ and $c$ swap places.
 
 So, with $r_1$, $r_2$ and $r_3$ for the rows of a matrix $H$:
 
@@ -40,11 +44,13 @@ $$
 
 ## Singular
 
-When the determinant is 0, the box is flat. The matrix presses the whole of space into a plane, or into less, and every volume becomes 0. Nothing undoes that, because many points have landed on the same place. Such a matrix has no inverse, and it is called **singular**.
+![The same $b$ and $c$, but now $a$ lies in their plane. The box is flat: it has a base and no height, and its volume is 0.](figure:flat_box)
+
+When the determinant is 0, the box is flat. The matrix presses the whole of space into a plane, or into something even smaller, and every volume becomes 0. Nothing can undo that, because many points have landed on the same place. Such a matrix has no inverse, and it is called **singular**.
 
 ## Your matrix
 
-Two photos of a flat scene, a poster or a facade, are related by a matrix with three rows and three columns that acts on pixels written as $(x, y, 1)$. *Homography from Point Matches* estimates one from matched points. Suppose an estimator has settled eight of the nine entries, while the last one, $k$, still moves from one iteration to the next:
+Two photos of a flat scene, such as a poster or a facade, are related by a matrix with three rows and three columns that acts on pixels written as $(x, y, 1)$. *Homography from Point Matches* estimates one from matched points. Suppose an estimator has settled eight of the nine entries, but one entry, $k$, still changes from one iteration to the next:
 
 $$
 H = {{ open.H | tex }}
