@@ -102,6 +102,10 @@ def _math(text: str) -> str:
 
     while i < len(text):
         c = text[i]
+        if text.startswith("^\\circ", i):  # a degree sign reads better at full size
+            out.append(piece("°"))
+            i += len("^\\circ")
+            continue
         if c in "_^" and i + 1 < len(text):
             if text[i + 1] == "{":
                 j = text.index("}", i + 2)
@@ -637,10 +641,10 @@ class Space(Plane):
                 gap = math.pi
                 for i in range(len(shown)):
                     for j in range(i + 1, len(shown)):
-                        if i >= len(vs) and j >= len(vs):
-                            continue  # the axes against each other
+                        both_axes = i >= len(vs) and j >= len(vs)
                         d = abs(math.atan2(shown[i][1], shown[i][0]) - math.atan2(shown[j][1], shown[j][0])) % (2 * math.pi)
-                        gap = min(gap, d, 2 * math.pi - d)
+                        d = min(d, 2 * math.pi - d)
+                        gap = min(gap, d * 1.5 if both_axes else d)  # two axes may sit closer than an arrow and an axis
                 score = min(min(lengths[:len(vs)] or [1.0]), 1.0) * 0.5 + gap + (min(min(opens), 0.8) if faces else 0)
                 if score > best:
                     best, pick = score, (t, e)
