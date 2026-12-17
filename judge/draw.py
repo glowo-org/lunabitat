@@ -81,6 +81,7 @@ def _math(text: str) -> str:
     def piece(s: str, shift: str | None = None) -> str:
         parts = []
         s = re.sub(r"\\(hat|bar|tilde|vec)\{(\w)\}", lambda m: m.group(2) + ACCENTS[m.group(1)], s)
+        s = s.replace("\\,", "\u2009").replace("\\;", "\u2005").replace("\\!", "").replace("\\quad", "\u2003")
         for m in re.finditer(r"\\([A-Za-z]+)|([A-Za-zĉĝĥĵŝŭ][A-Za-zĉĝĥĵŝŭ\u0300-\u036f\u20d7]*)|([^A-Za-zĉĝĥĵŝŭ\\]+)", s):
             if m.group(1) in SYMBOLS:
                 word, italic = SYMBOLS[m.group(1)], False
