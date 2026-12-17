@@ -28,11 +28,17 @@ that hold the points; `tick_step(scale)` a step for the numbers; `Plane.numbers(
 along the edges; `Plane.place(at, text, avoid)` picks a spot for a label clear of what is drawn and of
 earlier labels (`f.label(at, text, colour, **f.place(at, text, avoid))`); `Plane.walk(runs)` draws a
 combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid two arrows draw;
-`Plane.turn_arrow(centre, radius, start, end)` a curved arrow for the sense of a turn.
+`Plane.turn_arrow(centre, radius, start, end)` a curved arrow for the sense of a turn;
+`Plane.right_angle(vertex, a, b)` a square mark that shrinks with short legs; `angle(..., clamp=True)`
+keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the frame (a band);
+`Space.best_view(vectors)` a (turn, tilt) that shows arrows apart and off the axes; `Space.line`
+a whole line of space within the box; `Space.project` where a point falls; `row(between=["+", "="])`
+a sign per gap. Labels take `\hat{q}`, `\bar{x}`, `\tilde{x}`, `\vec{v}`.
 `problems/columns-of-a-matrix/figures.py` uses them all.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import math
@@ -49,6 +55,7 @@ MATH = "KaTeX_Math, 'Times New Roman', serif"
 GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "theta": "θ", "vartheta": "ϑ",
          "kappa": "κ", "lambda": "λ", "mu": "μ", "rho": "ρ", "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ",
          "psi": "ψ", "ell": "ℓ", "pi": "π", "omega": "ω", "Delta": "Δ", "Sigma": "Σ", "Omega": "Ω"}
+ACCENTS = {"hat": "\u0302", "bar": "\u0304", "tilde": "\u0303", "vec": "\u20d7"}  # combining marks: \hat{q} is q̂
 SYMBOLS = {"circ": "°", "cdot": "·", "times": "×", "pm": "±", "infty": "∞", "to": "→", "approx": "≈", "le": "≤",
            "ge": "≥", "ne": "≠"}  # set upright
 
@@ -70,7 +77,8 @@ def _math(text: str) -> str:
 
     def piece(s: str, shift: str | None = None) -> str:
         parts = []
-        for m in re.finditer(r"\\([A-Za-z]+)|([A-Za-z]+)|([^A-Za-z\\]+)", s):
+        s = re.sub(r"\\(hat|bar|tilde|vec)\{(\w)\}", lambda m: m.group(2) + ACCENTS[m.group(1)], s)
+        for m in re.finditer(r"\\([A-Za-z]+)|([A-Za-zĉĝĥĵŝŭ][A-Za-zĉĝĥĵŝŭ\u0300-\u036f\u20d7]*)|([^A-Za-zĉĝĥĵŝŭ\\]+)", s):
             if m.group(1) in SYMBOLS:
                 word, italic = SYMBOLS[m.group(1)], False
             elif m.group(1):
@@ -297,21 +305,50 @@ class Plane(_Drawing):
         return self
 
     def polygon(self, points, color: str = "blue", opacity: float = 0.14, stroke: bool = True, width: float = 1.6,
-                dashed=False, label: str | None = None):
+                dashed=False, label: str | None = None, clip: bool = False):
+        """A filled shape; `clip=True` cuts it at the edge of the frame (a band, a half-plane)."""
         pts = [self.px(p) for p in points]
         s = f' stroke="{colour(color)}" stroke-width="{width}"' if stroke else ""
         dash = ' stroke-dasharray="5 4"' if dashed else ""
-        self._add(1, f'<polygon points="{" ".join(f"{_n(x)},{_n(y)}" for x, y in pts)}" fill="{colour(color)}" '
-                     f'fill-opacity="{opacity}"{s}{dash} stroke-linejoin="round"/>')
+        shape = (f'<polygon points="{" ".join(f"{_n(x)},{_n(y)}" for x, y in pts)}" fill="{colour(color)}" '
+                 f'fill-opacity="{opacity}"{s}{dash} stroke-linejoin="round"/>')
+        if clip:
+            x0, y0 = self.pad, self.pad
+            x1, y1 = self.width - self.pad, self.height - self.pad
+            key = hashlib.sha1(f"{shape}{x0}{y0}{x1}{y1}".encode()).hexdigest()[:10]  # stable: same figure, same id
+            shape = (f'<clipPath id="c{key}"><rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}"/>'
+                     f'</clipPath><g clip-path="url(#c{key})">{shape}</g>')
+        self._add(1, shape)
         if label:
             cx, cy = sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
             self._label((cx, cy), label, color)
         return self
 
-    def angle(self, vertex, a, b, color: str = "gray", label: str | None = None, radius: float = 22):
-        """The angle at `vertex` between the directions to a and b, as an arc (a square mark at 90°)."""
+    def right_angle(self, vertex, a, b, color: str = "gray", size: float = 9):
+        """A square mark at `vertex` between the directions to a and b, never longer than 0.4 of the
+        shorter leg (a foot close to a point stays readable)."""
+        V, A, B = self.px(vertex), self.px(a), self.px(b)
+        la, lb = math.hypot(A[0] - V[0], A[1] - V[1]), math.hypot(B[0] - V[0], B[1] - V[1])
+        if min(la, lb) < 1e-6:
+            return self
+        r = min(size, 0.4 * min(la, lb))
+        ua = ((A[0] - V[0]) / la * r, (A[1] - V[1]) / la * r)
+        ub = ((B[0] - V[0]) / lb * r, (B[1] - V[1]) / lb * r)
+        p1, p2 = (V[0] + ua[0], V[1] + ua[1]), (V[0] + ub[0], V[1] + ub[1])
+        c = (V[0] + ua[0] + ub[0], V[1] + ua[1] + ub[1])
+        self._add(2, f'<polyline points="{_n(p1[0])},{_n(p1[1])} {_n(c[0])},{_n(c[1])} {_n(p2[0])},{_n(p2[1])}" '
+                     f'fill="none" stroke="{colour(color)}" stroke-width="1.4"/>')
+        return self
+
+    def angle(self, vertex, a, b, color: str = "gray", label: str | None = None, radius: float = 22,
+              clamp: bool = False):
+        """The angle at `vertex` between the directions to a and b, as an arc (a square mark at 90°).
+        `clamp=True` keeps the arc and its label within the shorter arm."""
         V = self.px(vertex)
         A, B = self.px(a), self.px(b)
+        if clamp:
+            arm = min(math.hypot(A[0] - V[0], A[1] - V[1]), math.hypot(B[0] - V[0], B[1] - V[1]))
+            radius = max(8.0, min(radius, 0.6 * arm))
         t1 = math.atan2(A[1] - V[1], A[0] - V[0])
         t2 = math.atan2(B[1] - V[1], B[0] - V[0])
         d = (t2 - t1 + math.pi) % (2 * math.pi) - math.pi
@@ -530,6 +567,67 @@ class Space(Plane):
     def px(self, p):
         return Plane.px(self, self._project(p)) if len(p) == 3 else Plane.px(self, p)
 
+    def project(self, p) -> tuple[float, float]:
+        """Where a point of space falls on the page, in the units of the page (before scaling)."""
+        return self._project(p)
+
+    @staticmethod
+    def best_view(vectors, turns=range(-170, 181, 10), tilts=(12, 18, 24, 30, 36), axes: bool = True):
+        """The (turn, tilt) that shows `vectors` best: none seen end-on, none lying on another or on an
+        axis. Pass it on: `Space(..., turn=t, tilt=e)` with `t, e = Space.best_view([u, v, n])`."""
+        vs = [tuple(float(c) for c in v) for v in vectors if any(v)]
+        if axes:
+            vs_axes = [(1.0, 0, 0), (0, 1.0, 0), (0, 0, 1.0)]
+        else:
+            vs_axes = []
+        best, pick = -1.0, (-115, 22)
+        for t in turns:
+            for e in tilts:
+                a, el = math.radians(t), math.radians(e)
+                ca, sa, se, ce = math.cos(a), math.sin(a), math.sin(el), math.cos(el)
+
+                def proj(p):
+                    x, y, z = p
+                    return (ca * x - sa * y, ce * z + se * (sa * x + ca * y))
+
+                shown = [proj(v) for v in vs + vs_axes]
+                lengths = [math.hypot(*q) / (math.hypot(*v) or 1) for q, v in zip(shown, vs + vs_axes)]
+                if min(lengths) < 1e-6:
+                    continue
+                gap = math.pi
+                for i in range(len(shown)):
+                    for j in range(i + 1, len(shown)):
+                        if i >= len(vs) and j >= len(vs):
+                            continue  # the axes against each other
+                        d = abs(math.atan2(shown[i][1], shown[i][0]) - math.atan2(shown[j][1], shown[j][0])) % (2 * math.pi)
+                        gap = min(gap, d, 2 * math.pi - d)
+                score = min(min(lengths[:len(vs)] or [1.0]), 1.0) * 0.5 + gap
+                if score > best:
+                    best, pick = score, (t, e)
+        return pick
+
+    def line(self, a, b, color: str = "gray", width: float = 1.4, dashed=False, label: str | None = None):
+        """The whole line of space through a and b, as far as the box goes."""
+        (x0, x1), (y0, y1), (z0, z1) = self.box
+        d = [b[i] - a[i] for i in range(3)]
+        lo, hi = -1e9, 1e9
+        for k, (low, high) in enumerate(((x0, x1), (y0, y1), (z0, z1))):
+            if abs(d[k]) < 1e-12:
+                if not low <= a[k] <= high:
+                    return self
+                continue
+            t1, t2 = (low - a[k]) / d[k], (high - a[k]) / d[k]
+            lo, hi = max(lo, min(t1, t2)), min(hi, max(t1, t2))
+        if lo > hi:
+            return self
+        P = tuple(a[i] + lo * d[i] for i in range(3))
+        Q = tuple(a[i] + hi * d[i] for i in range(3))
+        A, B = self.px(P), self.px(Q)
+        self._line(A, B, color, width, dashed)
+        if label:
+            self._label(self._label_spot(A, B, 0.92, "left", None), label, color)
+        return self
+
     def axes(self, names=("x", "y", "z"), color: str = "gray", reach: float | None = None):
         (x0, x1), (y0, y1), (z0, z1) = self.box
         for name, a, b in ((names[0], (x0, 0, 0), (x1, 0, 0)), (names[1], (0, y0, 0), (0, y1, 0)),
@@ -592,7 +690,7 @@ def _fmt(v: float) -> str:
 
 class Row:
     """Drawings side by side, each with an optional caption under it ("words, $maths$"), and an
-    optional sign between them."""
+    optional sign between them: one for every gap ("→"), or one per gap (["+", "="])."""
 
     def __init__(self, *drawings, captions=None, between: str | None = None, gap: float = 28,
                  title: str | None = None):
@@ -605,9 +703,10 @@ class Row:
         height = max(d.height for d in self.drawings) + cap_h
         parts, x = [], 0.0
         for i, d in enumerate(self.drawings):
-            if i and self.between:
+            sign = (self.between[i - 1] if i - 1 < len(self.between) else None) if isinstance(self.between, (list, tuple)) else self.between
+            if i and sign:
                 parts.append(f'<text x="{_n(x - self.gap / 2)}" y="{_n((height - cap_h) / 2)}" text-anchor="middle" '
-                             f'dominant-baseline="central" font-size="22" fill="{PALETTE["gray"]}">{html.escape(self.between)}</text>')
+                             f'dominant-baseline="central" font-size="22" fill="{PALETTE["gray"]}">{html.escape(sign)}</text>')
             top = (height - cap_h - d.height) / 2
             parts.append(f'<g transform="translate({_n(x)} {_n(top)})">{d.body()}</g>')
             if self.captions and i < len(self.captions) and self.captions[i]:
