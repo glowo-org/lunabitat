@@ -1,6 +1,6 @@
 // Screenshots of a problem's pages as the learner sees them, figures and widgets included (D-020),
 // one PNG per page, for composers and reviewers who read images. Needs the dev server up
-// (`web-dev` in .claude/launch.json) and Google Chrome.
+// (`web-dev` in .claude/launch.json) and a Chromium-family browser (Chrome, Chromium, Brave; or $CHROME).
 //
 //   node web/scripts/proof-sheet.mjs <slug> [--v N] [--lang vi] [--page K] [--out DIR] [--height PX] [--base URL]
 //
@@ -30,8 +30,20 @@ const html = await res.text();
 const count = Number(/data-count="(\d+)"/.exec(html)?.[1] ?? 0);
 const pages = opt('page') !== undefined ? [Number(opt('page'))] : [...Array(count).keys()];
 
+// A Chromium-family browser: $CHROME, else the first of these on the PATH.
+const browser =
+	process.env.CHROME ??
+	['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'brave-browser'].find((b) => {
+		try {
+			execFileSync('which', [b], { stdio: 'ignore' });
+			return true;
+		} catch {
+			return false;
+		}
+	});
+if (!browser) throw new Error('no Chromium-family browser found; set CHROME');
 const chrome = (extra, url) =>
-	execFileSync('google-chrome', ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=3000', ...extra, url], {
+	execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=3000', ...extra, url], {
 		stdio: ['ignore', 'pipe', 'ignore'],
 		timeout: 60_000,
 		encoding: 'utf8'

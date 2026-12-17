@@ -599,7 +599,9 @@ class Row:
         self.drawings, self.captions, self.between, self.gap, self.title = drawings, captions, between, gap, title
 
     def svg(self) -> str:
-        cap_h = 24 if self.captions else 0
+        # a caption wider than its drawing wraps onto more lines (a translation is often longer)
+        lines = [_wrap(c or "", d.width) for c, d in zip(self.captions or [], self.drawings)]
+        cap_h = (24 + 16 * (max((len(ls) for ls in lines), default=1) - 1)) if self.captions else 0
         height = max(d.height for d in self.drawings) + cap_h
         parts, x = [], 0.0
         for i, d in enumerate(self.drawings):
@@ -609,13 +611,42 @@ class Row:
             top = (height - cap_h - d.height) / 2
             parts.append(f'<g transform="translate({_n(x)} {_n(top)})">{d.body()}</g>')
             if self.captions and i < len(self.captions) and self.captions[i]:
-                parts.append(f'<text x="{_n(x + d.width / 2)}" y="{_n(height - 8)}" text-anchor="middle" '
-                             f'font-size="13" fill="{PALETTE["gray"]}">{_mixed(self.captions[i])}</text>')
+                first = height - cap_h + 16
+                for k, line in enumerate(lines[i]):
+                    parts.append(f'<text x="{_n(x + d.width / 2)}" y="{_n(first + 16 * k)}" text-anchor="middle" '
+                                 f'font-size="13" fill="{PALETTE["gray"]}">{_mixed(line)}</text>')
             x += d.width + self.gap
         width = x - self.gap
         label = f' aria-label="{html.escape(self.title)}"' if self.title else ""
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_n(width)} {_n(height)}" width="{_n(width)}" '
                 f'height="{_n(height)}" role="img"{label} font-family="{FONT}" font-size="15">{"".join(parts)}</svg>')
+
+
+def _text_width(text: str, size: float = 13) -> float:
+    """About how wide a caption is drawn: maths counts what it shows, not its LaTeX."""
+    shown = re.sub(r"\\[A-Za-z]+|[_^{}$]", "", text)
+    return 0.52 * size * len(shown)
+
+
+def _wrap(text: str, width: float, size: float = 13) -> list[str]:
+    """A caption broken into lines no wider than `width`, never inside `$…$`."""
+    words, buf = [], []
+    for w in text.split(" "):  # keep a $…$ group whole
+        buf.append(w)
+        if " ".join(buf).count("$") % 2 == 0:
+            words.append(" ".join(buf))
+            buf = []
+    if buf:
+        words.append(" ".join(buf))
+    lines, line = [], ""
+    for w in words:
+        trial = f"{line} {w}".strip()
+        if line and _text_width(trial, size) > width - 8:
+            lines.append(line)
+            line = w
+        else:
+            line = trial
+    return lines + [line] if line else lines or [""]
 
 
 def row(*drawings, **kw) -> Row:
