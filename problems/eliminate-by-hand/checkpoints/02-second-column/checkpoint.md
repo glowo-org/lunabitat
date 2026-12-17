@@ -15,15 +15,17 @@ Row 1 is finished, and so is column 1. The second step works on rows 2 and 3 onl
 
 ## The second step
 
-It clears the entry of row 3 in column 2. Its pivot is the entry of row 2 in column 2, and its multiplier $\ell_{32}$ is the entry to clear divided by that pivot, both read from $M_1$. Subtract $\ell_{32}$ times row 2 from row 3.
+![Your $M_1$. Row 1 and column 1 are finished (gray). The pivot of the second step is blue, and the entry it clears is orange.](figure:your_second_step)
 
-The matrix then has nothing but zeros below its diagonal. Such a matrix is called **upper triangular**, and the one that elimination ends with is named $U$.
+Look at the figure. The second step clears the orange entry: row 3, column 2. Its pivot is the blue entry just above it: row 2, column 2. The multiplier $\ell_{32}$ is the entry to clear divided by that pivot, both read from $M_1$. Subtract $\ell_{32}$ times row 2 from row 3.
+
+After this step, every entry below the diagonal is zero. The numbers sit on the diagonal and above it, in a triangle, so a matrix like this is called **upper triangular**. The one that elimination ends with is named $U$.
 
 ## Pivots
 
-Each row of $U$ has a **pivot**: its first entry that is not zero. In $U$ the three pivots stand on the diagonal. The first two are the numbers you divided by to get the multipliers. The third has divided nothing yet, and gets its turn in the next checkpoint.
+Each row of $U$ has a **pivot**: its first entry that is not zero. In $U$ the three pivots stand on the diagonal. You divided by the first two to get the multipliers. You will divide by the third when you solve for the map.
 
-Elimination as you are doing it needs every pivot to be different from zero. When a zero turns up where a pivot should stand, rows have to be exchanged. A later problem of this block is about that, and your matches are listed in an order in which it does not happen.
+Elimination as you do it here needs every pivot to be different from zero. When a zero turns up where a pivot should stand, rows have to be exchanged. A later problem of this block is about that. Your matches are listed in an order where it does not happen.
 
 ## Task
 

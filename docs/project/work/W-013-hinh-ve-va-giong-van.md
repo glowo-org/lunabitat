@@ -30,6 +30,6 @@ Rollout (owner, 2026-12-17: D-020 A, all of them) on `claude/linalg-style`. For 
 - linear-maps: `rows-and-transposes`, `rotate-about-centre`, `linear-maps-gate`;
 - linear-systems: `eliminate-by-hand`, `area-scale-and-inverse`, `count-the-solutions`, `lu-partial-pivoting` (code), `linear-systems-gate`.
 
-**Done in the rollout**: `mix-two-colours`, `split-along-a-line`, `descriptor-angles`, `cross-product-lines`, `vectors-gate` (block `vectors` complete), `rows-and-transposes`, `area-scale-and-inverse`, `linear-maps-gate`, `rotate-about-centre` — batch 1, PR #41, merged and deployed 2026-12-17 (owner asked: ship what is done, the rest in a later batch). Batch 2: `lu-partial-pivoting`.
+**Done in the rollout**: `mix-two-colours`, `split-along-a-line`, `descriptor-angles`, `cross-product-lines`, `vectors-gate` (block `vectors` complete), `rows-and-transposes`, `area-scale-and-inverse`, `linear-maps-gate`, `rotate-about-centre` — batch 1, PR #41, merged and deployed 2026-12-17 (owner asked: ship what is done, the rest in a later batch). Batch 2: `lu-partial-pivoting`, `eliminate-by-hand`.
 
 **Traps**: a figure must never draw what a field asks for (the answer). SVG goes on one line in the markdown, or a blank line inside it ends marked's HTML block.
