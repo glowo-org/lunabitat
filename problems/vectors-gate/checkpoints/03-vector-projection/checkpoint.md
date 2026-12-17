@@ -1,6 +1,7 @@
 ---
 title: "Projection: a height"
 kind: answer
+skills: [vector-projection]
 fields: [foot, height]
 label_foot: "The foot $F$ of the perpendicular from ${{ height_from }}$ to the line through ${{ side[0] }}$ and ${{ side[1] }}$, for $A = ({{ A | join(', ') }})$, $B = ({{ B | join(', ') }})$ and $C = ({{ C | join(', ') }})$: its $x$, $y$, $z$ coordinates from top to bottom"
 label_height: "The length of the height from ${{ height_from }}$: the distance from ${{ height_from }}$ to $F$"

@@ -18,6 +18,7 @@
     python3 judge/judge.py envs [--prune]             build every problem's environment; --prune drops unused ones
     python3 judge/judge.py catalog                    every problem on one line: slug, tier, rating, skills, gist
     python3 judge/judge.py coverage                   problems per skill of the syllabus (problems/syllabus/); gaps (D-013)
+    python3 judge/judge.py syllabus                   the syllabus as JSON: topics (blocks), their goal, reading, gate and skills
 
 A problem lives in problems/<slug>/:
     problem.md   frontmatter + statement (markdown); the frontmatter holds title, `subject:` (a file
@@ -248,6 +249,7 @@ def list_problems() -> list[dict]:
                     {"index": i, "title": c.get("title", f"Checkpoint {i + 1}"), "kind": c["kind"], "needs": c["needs"],
                      "statement": c["checkpoint_statement"], "time_budget": c.get("time_budget"), "entry": c["entry"],
                      "libraries": c["libraries"], "after": _read_if(dirs[i] / "after.md"),
+                     "skills": catalog.skills_of(parse_frontmatter((dirs[i] / "checkpoint.md").read_text(encoding="utf8"))[0]),
                      "rubric": _read_if(dirs[i] / "rubric.md") if c["kind"] == "text" else None}
                     for i, c in enumerate(steps)
                 ]
@@ -910,7 +912,8 @@ def verify(slugs: list[str]) -> bool:
     starts with. A checkpoint needing what this machine lacks (e.g. a GPU) is skipped, not failed.
     For a predictions checkpoint, ref.py and wrong/*.py are code whose output is graded as the file.
     Every problem must also have a gist and skills from the syllabus, frontmatter that stays
-    valid YAML, as GitHub renders it, and a solve signature on one line (judge/catalog.py)."""
+    valid YAML, as GitHub renders it, and a solve signature on one line (judge/catalog.py); a
+    block's gate has one checkpoint per skill of the block, each naming it in `skills: [<id>]`."""
     problems = list_problems()
     slugs = slugs or [p["slug"] for p in problems]
     errors = catalog.check([p for p in problems if p["slug"] in slugs], SYLLABUS, {p["slug"] for p in problems})
@@ -1181,7 +1184,7 @@ def main(argv: list[str]) -> int:
         except ImportError:
             print(f"numpy is not installed for {sys.executable}. Run `uv sync` at the repository root.", file=sys.stderr)
             return 3
-    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "page", "answer-ref", "lock"):
+    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock"):
         print(__doc__)
         return 2
     if argv[0] == "list":
@@ -1192,6 +1195,10 @@ def main(argv: list[str]) -> int:
         return 0
     if argv[0] == "coverage":
         print(catalog.coverage(list_problems(), SYLLABUS))
+        return 0
+    if argv[0] == "syllabus":  # the roadmap's topics: blocks and CV topics, with goal, reading, gate and skills
+        topics, _ = catalog.load_syllabus(SYLLABUS)
+        print(json.dumps([{k: v for k, v in t.items() if k != "where"} for t in topics], ensure_ascii=False))
         return 0
     if argv[0] == "envs":
         return build_envs("--prune" in argv)

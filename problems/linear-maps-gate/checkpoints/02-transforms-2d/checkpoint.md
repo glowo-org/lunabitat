@@ -1,6 +1,7 @@
 ---
 title: "Transforms of the plane: the second step"
 kind: answer
+skills: [transforms-2d]
 fields: [B]
 label_B: "The matrix $B$ of {% if kind == 'turn' %}the turn about the origin by ${{ deg }}^\circ$ that you see go {{ sense }} on the screen{% elif kind == 'mirror' %}the mirror in the line through the origin at ${{ deg }}^\circ$ to the $x$ axis that you see run from the {{ runs }} on the screen{% elif axis == 'x' %}the shear along the $x$ axis that slides the point you see ${{ dist }}$ units above the origin on the screen by ${{ slide }}$ to the {{ toward }}{% else %}the shear along the $y$ axis that slides the point ${{ dist }}$ units to the right of the origin by ${{ slide }}$, {{ toward }} as you see it on the screen{% endif %}, in coordinates with $x$ to the right and $y$ down: entry by entry as you would write it on paper"
 ---

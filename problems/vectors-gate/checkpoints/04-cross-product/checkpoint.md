@@ -1,6 +1,7 @@
 ---
 title: "Cross product: a normal and an area"
 kind: answer
+skills: [cross-product]
 fields: [n, area]
 label_n: "The unit normal $n$ of the triangle with $A = ({{ A | join(', ') }})$, $B = ({{ B | join(', ') }})$ and $C = ({{ C | join(', ') }})$ that points to the side of the camera at $E = ({{ E | join(', ') }})$: its $x$, $y$, $z$ entries from top to bottom"
 label_area: "The area of the triangle $ABC$"

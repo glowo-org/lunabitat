@@ -1,6 +1,7 @@
 ---
 title: "Determinant: the warp and an area"
 kind: answer
+skills: [determinant]
 fields: [area, factor]
 label_area: "The signed area of the parallelogram that $G = {{ G | tex }}$ makes of the box with the corners $({{ box[0] | join(', ') }})$, $({{ box[1] | join(', ') }})$, $({{ box[2] | join(', ') }})$, $({{ box[3] | join(', ') }})$, its corners taken in this order: positive when they turn the same way as $(0, 0)$, $(1, 0)$, $(0, 1)$"
 label_factor: "The number by which every signed area is multiplied when the warp $G$ is followed by a scaling of the output by the factor ${{ zoom_tex }}$"

@@ -1,6 +1,7 @@
 ---
 title: "Inverse: from the output back to the source"
 kind: answer
+skills: [matrix-inverse]
 fields: [N, source]
 label_N: "The matrix $N$, two rows and three columns, of the map that undoes the warp $G = {{ G | tex }}$: it sends a point $w$ of the output to $B w + s$ in the source, with $B$ in its first two columns and $s$ in its last. Entry by entry as you would write it on paper"
 label_source: "The point of the source that $G$ sends to the output pixel $({{ pixel | join(', ') }})$: its $x$ coordinate in the top box, its $y$ coordinate in the bottom box"

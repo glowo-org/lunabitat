@@ -1,6 +1,7 @@
 ---
 title: "Matrix product: both steps as one"
 kind: answer
+skills: [matrix-product]
 fields: [M]
 label_M: "The single matrix $M$ that does the work of {% if stated == 'words' %}the pipeline that applies first $A$, then $B${% elif stated == 'lines' %}the two lines `mid = A @ x` and `out = B @ mid`, so that `out = M @ x`{% else %}the line `out = B @ (A @ x)`, so that `out = M @ x`{% endif %}, for $A = {{ A | tex }}$ and $B = {{ B | tex }}$: entry by entry as you would write it on paper"
 ---

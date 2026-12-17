@@ -1,6 +1,7 @@
 ---
 title: "Elimination: three matches, one row of the warp"
 kind: answer
+skills: [elimination]
 fields: [L, row]
 label_L: "The matrix $L$ of the factorisation $K = LU$ of $K = {{ K | tex }}$, made without exchanging or rescaling a row: lower triangular with ones on its diagonal, entry by entry as you would write it on paper"
 label_row: "The {{ 'first' if which == 'x' else 'second' }} row of the warp $G$, the solution of $K r = {{ rhs | tex }}$: ${{ 'a' if which == 'x' else 'c' }}$ in the top box, ${{ 'b' if which == 'x' else 'd' }}$ in the middle, ${{ 't_x' if which == 'x' else 't_y' }}$ in the bottom"
