@@ -9,10 +9,14 @@ gist: "Gate of the linear-systems block, by hand on one affine warp: the L of th
 composer: Fable 5.2
 reviewer: Opus 5.5
 ---
-This is the **gate** of the block *Linear systems, inverses and determinants*, the third block of the linear-algebra track. The block's four practice problems teach. This one only asks: it is here to tell you, and the roadmap, whether the block is yours. If you know elimination, determinants, inverses and null spaces already, come straight here and skip the practice.
+Two frames of a video show the same scene, a moment apart. A matcher finds a few points that appear in both. Three such matches are enough to work out an **affine warp**: the map that carries every point of one image, the source, to its place in the other, the output. Video stabilisation, image registration and data augmentation use such warps, or close relatives of them.
 
-An attempt hands you one affine warp between two images, found from point matches, and puts a question to it for each skill of the block. Nothing is explained on the way. Each checkpoint states its question and the conventions its answer depends on, and you type numbers, vectors and matrices into a form. Every attempt draws another warp, and may put a question another way.
+![An example warp. Left: a source image with three matched points. Right: the output, where they landed (green). Straight lines stay straight, and parallel lines stay parallel.](figure:overview)
 
-A checkpoint that will not go through names the skill to work on: do the practice problem it points to, then come back for another warp.
+This problem is the **gate** of the block *Linear systems, inverses and determinants*, the third block of the linear-algebra track. The four practice problems of the block teach. The gate does not teach: it checks, and it tells you, and the roadmap, whether you know the block well enough. If you know elimination, determinants, inverses and null spaces already, skip the practice and come straight here.
 
-A point is written by its coordinates $(x, y)$, and as a column when a matrix acts on it. Each checkpoint says how its matrices are laid out, and how a signed quantity gets its sign. Pencil and paper are enough: every answer is a whole number or a fraction with a small denominator.
+An attempt gives you one warp, found from three matches, and asks you questions about it that use what the block teaches. Nothing is explained on the way. Each question says exactly what it asks and which conventions the answer follows, and you type numbers, vectors and matrices into a form. Every attempt gets another warp, and a question may be asked in another way.
+
+When a question does not pass, it names the skill to work on. Do the practice problem for that skill, then come back for a new warp.
+
+A point is written by its coordinates $(x, y)$, counted from the centre of its image, and as a column when a matrix acts on it. Pencil and paper are enough: every answer is a whole number or a fraction with a small denominator.
