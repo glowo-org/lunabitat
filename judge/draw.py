@@ -37,6 +37,11 @@ hidden edges dashed; `Space.best_view(vectors, faces=[n])` a (turn, tilt) that s
 faces open; in `Space`, `place(..., axes=True)` keeps a label off the axes and their names; `Space.line`
 a whole line of space within the box; `Space.project` where a point falls; `row(between=["+", "="])`
 a sign per gap. Labels take `\\hat{q}`, `\\bar{x}`, `\\tilde{x}`, `\\vec{v}`.
+Matrices as grids of cells: `matrix(M, fills=..., dim=..., outline=...)` one on its own drawing,
+`Plane.matrix(M, at=...)` several on one `canvas(width, height)` (pixels, y down), with one look for
+one role on every page (a pivot `strong`, a finished part `dim`, a block `outline`, a right-hand side
+after `bar`). `Plane.cycle(points)` a shape with arrows along its edges in corner order (a signed
+area); `Plane.visible(a, b)` / `visible_abc(l)` the piece of a line inside the frame, for `avoid`.
 `problems/columns-of-a-matrix/figures.py` uses them all.
 """
 from __future__ import annotations
@@ -176,6 +181,11 @@ class _Drawing:
             pts = [b, (tip_base[0] - uy * w, tip_base[1] + ux * w), (tip_base[0] + uy * w, tip_base[1] - ux * w)]
             self._add(layer, f'<polygon points="{" ".join(f"{_n(x)},{_n(y)}" for x, y in pts)}" fill="{colour(color)}"/>')
 
+    def _rect(self, x0, y0, x1, y1, color, opacity=0.16, stroke=None, width=1.4, layer=1):
+        edge = f' stroke="{colour(stroke)}" stroke-width="{width}"' if stroke else ""
+        self._add(layer, f'<rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}" '
+                         f'fill="{colour(color)}" fill-opacity="{opacity}"{edge}/>')
+
     def _label(self, at, text, color="ink", anchor="middle", size=15, upright=False):
         content = _mixed(text) if upright else _math(text)
         self._add(5, f'<text x="{_n(at[0])}" y="{_n(at[1])}" text-anchor="{anchor}" dominant-baseline="central" '
@@ -198,6 +208,19 @@ class Plane(_Drawing):
         X = self.pad + (x - self.x0) * self.s
         Y = self.pad + ((y - self.y0) if self.y_down else (self.y1 - y)) * self.s
         return X, Y
+
+    def visible(self, a, b):
+        """The part of the whole line through a and b inside the frame, as two points, or None: what
+        `line` draws, for `place(avoid=[...])`. `visible_abc(l)` the same for a x + b y + c = 0."""
+        return self._clip(a, b)
+
+    def visible_abc(self, l):
+        a, b, c = (float(v) for v in l)
+        if abs(a) < 1e-12 and abs(b) < 1e-12:
+            return None
+        n2 = a * a + b * b
+        foot = (-a * c / n2, -b * c / n2)
+        return self._clip(foot, (foot[0] - b, foot[1] + a))
 
     def _clip(self, a, b):
         """The part of the line through a and b (world) inside the plane's box, or None."""
@@ -466,6 +489,98 @@ class Plane(_Drawing):
         X, Y = self.px(p)
         self._label((X + offset[0], Y + offset[1]), text, color, anchor, size=12, upright=True)
         return self
+
+    def cycle(self, points, color: str = "blue", opacity: float = 0.16, stroke: str = "ink", width: float = 1.4):
+        """A shape filled, with an arrow head halfway along each edge in the order of its corners (the
+        sense of a signed area). Returns its edges, for `place(avoid=...)`."""
+        pts = [tuple(q) for q in points]
+        self.polygon(pts, color, opacity=opacity, stroke=False)
+        edges = list(zip(pts, pts[1:] + pts[:1]))
+        for a, b in edges:
+            self.segment(a, b, stroke, width=width)
+            self.arrow(a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), stroke, width=width)
+        return edges
+
+    def matrix(self, values, at=(0, 0), cell=44, fills=None, rows=None, cols=None, strong=(), colors=None,
+               dim=(), outline=None, bar=None, heads=None, names=None, shade: float = 0.16, brackets: bool = True):
+        """A matrix as rows of cells in brackets, its top left corner at the point `at`; `cell` is the
+        size of a cell in pixels, one number or (width, height). Entries are numbers (a Fraction is
+        stacked when the cell is 38 px tall or more, else written a/b; a float as %g) or strings, LaTeX
+        lite ("" leaves a cell empty).
+
+        One role, one look, on every page: `fills` {(i, j): colour} shades cells, `rows` {i: colour}
+        and `cols` {j: colour} shade bands, `strong` cells get an outline too (a pivot), `colors`
+        {(i, j): colour} colours a number, `dim` cells have gray numbers (a finished part), `outline`
+        ((i0, j0), (i1, j1)[, colour]) boxes a block (purple), `bar` a column before which a line sets
+        off a right-hand side, `heads` names over the columns and `names` names left of the rows, each
+        a text or (text, colour). Returns the cells' box in pixels (x0, y0, x1, y1).
+
+            f = canvas(300, 160); x0, y0, x1, y1 = f.matrix(M, at=(20, 20), fills={(0, 0): "blue"})
+        """
+        cw, ch = (cell, cell) if isinstance(cell, (int, float)) else cell
+        m, n = len(values), max(len(r) for r in values)
+        X, Y = self.px(at)
+        W, H = n * cw, m * ch
+        box = lambda i, j: (X + j * cw, Y + i * ch, X + (j + 1) * cw, Y + (i + 1) * ch)
+        for i, c in (rows or {}).items():
+            self._rect(X, Y + i * ch, X + W, Y + (i + 1) * ch, c, shade * 0.8)
+        for j, c in (cols or {}).items():
+            self._rect(X + j * cw, Y, X + (j + 1) * cw, Y + H, c, shade * 0.8)
+        fills, colors = dict(fills or {}), colors or {}
+        for (i, j), c in fills.items():
+            x0, y0, x1, y1 = box(i, j)
+            self._rect(x0 + 1.5, y0 + 1.5, x1 - 1.5, y1 - 1.5, c, shade * 2 if (i, j) in strong else shade)
+        for (i, j) in strong:
+            x0, y0, x1, y1 = box(i, j)
+            self._rect(x0 + 1.5, y0 + 1.5, x1 - 1.5, y1 - 1.5, fills.get((i, j), "blue"), 0, fills.get((i, j), "blue"), 1.6, 2)
+        for k in range(n + 1):  # the cells, thin
+            self._line((X + k * cw, Y), (X + k * cw, Y + H), "#e5e7eb", 1, layer=0)
+        for k in range(m + 1):
+            self._line((X, Y + k * ch), (X + W, Y + k * ch), "#e5e7eb", 1, layer=0)
+        if outline:
+            (i0, j0), (i1, j1), *c = outline
+            self._rect(X + j0 * cw + 2, Y + i0 * ch + 2, X + (j1 + 1) * cw - 2, Y + (i1 + 1) * ch - 2, "purple", 0,
+                       c[0] if c else "purple", 1.8, 2)
+        if bar is not None:
+            self._line((X + bar * cw, Y + 4), (X + bar * cw, Y + H - 4), "gray", 1.4)
+        if brackets:
+            for side, tip in ((X - 4, 6), (X + W + 4, -6)):
+                self._line((side + tip, Y - 2), (side, Y - 2), "ink", 1.4)
+                self._line((side, Y - 2), (side, Y + H + 2), "ink", 1.4)
+                self._line((side, Y + H + 2), (side + tip, Y + H + 2), "ink", 1.4)
+        for j, h in enumerate(heads or []):
+            text, c = (h, "gray") if isinstance(h, str) else h
+            self._label((X + (j + 0.5) * cw, Y - 14), text, c)
+        for i, h in enumerate(names or []):
+            text, c = (h, "gray") if isinstance(h, str) else h
+            self._label((X - 12, Y + (i + 0.5) * ch), text, c, "end")
+        for i, r in enumerate(values):
+            for j, v in enumerate(r):
+                if isinstance(v, str) and not v:
+                    continue
+                c = colors.get((i, j), "#9ca3af" if (i, j) in dim else "ink")
+                self._entry((X + (j + 0.5) * cw, Y + (i + 0.5) * ch), v, c, ch >= 38)
+        return X, Y, X + W, Y + H
+
+    def _entry(self, at, v, color, stack):
+        """One entry of a matrix, centred on the pixel `at`."""
+        from fractions import Fraction
+        if isinstance(v, str):
+            return self._label(at, v, color)
+        if isinstance(v, float) and not v.is_integer():
+            return self._label(at, f"{v:g}", color)
+        v = Fraction(v)
+        if v.denominator == 1:
+            return self._label(at, str(v.numerator), color)
+        num, den = str(abs(v.numerator)), str(v.denominator)
+        if not stack:
+            return self._label(at, f"{'-' if v < 0 else ''}{num}/{den}", color)
+        half = 3.6 * max(len(num), len(den)) + 1.5
+        self._label((at[0], at[1] - 8.5), num, color, size=12, upright=True)
+        self._label((at[0], at[1] + 8.5), den, color, size=12, upright=True)
+        self._line((at[0] - half, at[1]), (at[0] + half, at[1]), color, 1.1)
+        if v < 0:
+            self._label((at[0] - half - 6, at[1]), "-", color)
 
     # ---- placing labels, walks and lattices (from the first figures, columns-of-a-matrix)
     def numbers(self, step: float = 1):
@@ -845,6 +960,24 @@ def _wrap(text: str, width: float, size: float = 13) -> list[str]:
 
 def row(*drawings, **kw) -> Row:
     return Row(*drawings, **kw)
+
+
+def canvas(width: float, height: float, title: str | None = None) -> Plane:
+    """A drawing in pixels, y down: a point (x, y) is the pixel (x, y). For matrices and layouts."""
+    return Plane(x=(0, width), y=(0, height), y_down=True, scale=1, pad=0, title=title)
+
+
+def matrix(values, cell=44, title: str | None = None, **kw) -> Plane:
+    """One matrix on a drawing of its own, just large enough (room for `heads` and `names` included);
+    the options are those of `Plane.matrix`. Put several in a row: `row(matrix(L), matrix(U), between="·")`."""
+    cw, ch = (cell, cell) if isinstance(cell, (int, float)) else cell
+    m, n = len(values), max(len(r) for r in values)
+    names = kw.get("names") or []
+    left = 10 + (max(_text_width(h if isinstance(h, str) else h[0], 15) for h in names) + 14 if names else 0)
+    top = 8 + (22 if kw.get("heads") else 0)
+    f = canvas(left + n * cw + 10, top + m * ch + 8, title)
+    f.matrix(values, at=(left, top), cell=cell, **kw)
+    return f
 
 
 class Widget:
