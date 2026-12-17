@@ -7,7 +7,7 @@ label_direction: "A basis of the null space of $S = {{ S | tex }}$: each vector 
 label_plane: "For the frame that a plane fits: the plane that also gives the pixel $({{ Q | join(', ') }})$ the disparity ${{ dq }}$, with $u$ in the top box, $v$ in the middle, $h$ in the bottom"
 up_to_direction: span
 ---
-The camera keeps looking at the same three pixels, $({{ pix[0] | join(', ') }})$, $({{ pix[1] | join(', ') }})$ and $({{ pix[2] | join(', ') }})$, so the matrix is still
+The camera keeps looking at the same three pixels, $p_1 = ({{ pix[0] | join(', ') }})$, $p_2 = ({{ pix[1] | join(', ') }})$ and $p_3 = ({{ pix[2] | join(', ') }})$, so the matrix is still
 
 $$
 S = {{ S | tex }}
@@ -17,13 +17,13 @@ and its elimination is on your paper: the multipliers were ${{ show.l21 }}$, ${{
 
 ## Two frames
 
-In two later frames the matcher returns all three disparities:
+In two later frames the matcher gives all three disparities:
 
 $$
 \text{frame A:} \quad b_A = {{ da | tex }} \qquad\qquad \text{frame B:} \quad b_B = {{ db | tex }}
 $$
 
-In one of the two frames the three pixels look at one flat surface, and $Sq = b$ has solutions. In the other they straddle an edge, the rim of a table perhaps, and no plane $d = u\,x + v\,y + h$ fits the three samples. The page does not say which frame is which.
+In one of the two frames, the three pixels look at one flat surface, and $Sq = b$ has solutions. In the other frame they look across an edge, such as the rim of a table, and no plane $d = u\,x + v\,y + h$ fits the three samples. The page does not say which frame is which.
 
 ## All the solutions at once
 
@@ -39,15 +39,17 @@ $$
 \text{all the solutions of } Sq = b \;=\; \text{one solution} \;+\; \text{the null space of } S
 $$
 
-The one solution may be any that you have found. The null space belongs to $S$ alone: no right-hand side has a say in it.
+The one solution can be any solution you have found. The null space belongs to $S$ alone: the right-hand side has no say in it.
 
 ## A fourth sample
 
-In the frame that a plane fits, the matcher returns one more sample: the pixel $({{ Q | join(', ') }})$ has disparity ${{ dq }}$. Among all the planes through the three samples of that frame, one passes through this fourth sample too.
+In the frame that a plane fits, the matcher gives one more sample: the pixel $Q = ({{ Q | join(', ') }})$ has disparity ${{ dq }}$. Of all the planes through the three samples of that frame, one passes through this fourth sample too.
+
+![The four pixels in the image, $y$ down: $p_1$, $p_2$ and $p_3$, and $Q$.](figure:four_samples)
 
 ## Task
 
-1. For the frame that no plane fits, say by how much it fails. Its first two disparities fix what the third would have to be, as they fixed $k$ in checkpoint 3. The **gap** is the third disparity as measured minus that value.
+1. For the frame that no plane fits, say by how much it fails. Its first two disparities fix what the third one would have to be, just as they fixed $k$ in checkpoint 3. The **gap** is the third disparity as measured, minus that value.
 2. Find a basis of the null space of $S$.
 3. For the frame that a plane fits, find the plane through all four samples.
 
@@ -59,4 +61,4 @@ In the frame that a plane fits, the matcher returns one more sample: the pixel $
 
 ## Note
 
-Take a right-hand side through the three row operations of checkpoint 3 without exchanging or rescaling a row, and the gap is what its last row is left with: $0 = \text{gap}$.
+Take a right-hand side through the three row operations of checkpoint 3, without exchanging or rescaling a row. The gap is what its last row is left with: $0 = \text{gap}$.
