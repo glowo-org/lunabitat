@@ -30,6 +30,6 @@ Rollout (owner, 2026-12-17: D-020 A, all of them) on `claude/linalg-style`. For 
 - linear-maps: `rows-and-transposes`, `rotate-about-centre`, `linear-maps-gate`;
 - linear-systems: `eliminate-by-hand`, `area-scale-and-inverse`, `count-the-solutions`, `lu-partial-pivoting` (code), `linear-systems-gate`.
 
-**Done in the rollout**: nothing yet.
+**Done in the rollout**: `mix-two-colours`.
 
 **Traps**: a figure must never draw what a field asks for (the answer). SVG goes on one line in the markdown, or a blank line inside it ends marked's HTML block.
