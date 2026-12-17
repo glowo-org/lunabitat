@@ -53,7 +53,9 @@ for (const k of pages) {
 	const url = `${sheet}&page=${k}`;
 	const file = path.join(out, `${slug}-v${v}${lang === 'en' ? '' : `-${lang}`}-p${k}.png`);
 	// the page measures itself (data-height on <body>), unless --height says otherwise
-	const measured = Number(/data-height="(\d+)"/.exec(chrome(['--window-size=900,1000', '--dump-dom'], url))?.[1] ?? 2000);
+	// measure twice if the first read finds no height (fonts and widgets were still loading)
+	const measure = () => Number(/data-height="(\d+)"/.exec(chrome(['--window-size=900,1000', '--dump-dom'], url))?.[1] ?? 0);
+	const measured = measure() || measure() || 6000;
 	const height = Number(opt('height', String(Math.min(measured + 8, 12000))));
 	chrome([`--window-size=900,${height}`, `--screenshot=${file}`], url);
 	console.log(file);
