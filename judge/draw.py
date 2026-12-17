@@ -229,19 +229,25 @@ class Plane(_Drawing):
             k += 1
         return self
 
-    def axes(self, names=("x", "y"), ticks: float | None = None, color: str = "gray"):
-        """The two axes through the origin, arrows at their positive ends; numbers every `ticks` units."""
+    def _axis_names(self):
+        """Where `axes` writes the names of the x and y axes (None for an axis outside the frame)."""
         xname = yname = None
         if self.y0 <= 0 <= self.y1:
-            self._arrow(self.px((self.x0, 0)), self.px((self.x1, 0)), color, 1.2, layer=1)
             xname = (self.px((self.x1, 0))[0] - 6, self.px((self.x1, 0))[1] - 12)
         if self.x0 <= 0 <= self.x1:
-            end, start = (0, self.y1), (0, self.y0)
-            self._arrow(self.px(start), self.px(end), color, 1.2, layer=1)
-            ex, ey = self.px(end)
+            ex, ey = self.px((0, self.y1))
             yname = (ex + 12, ey + (-6 if self.y_down else 6))
         if xname and yname and abs(xname[0] - yname[0]) < 22 and abs(xname[1] - yname[1]) < 16:
             xname = (xname[0], xname[1] + 24)  # both ends in one corner: the x name goes under its axis
+        return xname, yname
+
+    def axes(self, names=("x", "y"), ticks: float | None = None, color: str = "gray"):
+        """The two axes through the origin, arrows at their positive ends; numbers every `ticks` units."""
+        if self.y0 <= 0 <= self.y1:
+            self._arrow(self.px((self.x0, 0)), self.px((self.x1, 0)), color, 1.2, layer=1)
+        if self.x0 <= 0 <= self.x1:
+            self._arrow(self.px((0, self.y0)), self.px((0, self.y1)), color, 1.2, layer=1)
+        xname, yname = self._axis_names()
         if xname:
             self._label(xname, names[0], color, "end")
         if yname:
@@ -511,9 +517,10 @@ class Plane(_Drawing):
                 L = math.hypot(E[0] - O[0], E[1] - O[1]) or 1
                 dots.append((E[0] + (E[0] - O[0]) / L * 12, E[1] + (E[1] - O[1]) / L * 12))
         soft = dotted([((self.x0, 0), (self.x1, 0)), ((0, self.y0), (0, self.y1))]) if axes else []
-        if axes:  # the names of the two axes, where `axes` writes them
-            (ax, ay), (bx, by) = self.px((self.x1, 0)), self.px((0, self.y1))
-            dots += [(ax - 6, ay - 12), (bx + 12, by + 6)]
+        if axes:  # the names of the two axes, where `axes` writes them (x ends there, y starts there)
+            xname, yname = self._axis_names()
+            dots += [(xname[0] - k, xname[1]) for k in (0, 6)] if xname else []
+            dots += [(yname[0] + k, yname[1]) for k in (0, 6)] if yname else []
         boxes = self.__dict__.setdefault("_taken", [])
         edge = self.pad if getattr(self, "numbered", False) else 3  # `numbers` writes along the left and the bottom
 
