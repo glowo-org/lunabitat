@@ -503,7 +503,8 @@ class Plane(_Drawing):
         return edges
 
     def matrix(self, values, at=(0, 0), cell=44, fills=None, rows=None, cols=None, strong=(), colors=None,
-               dim=(), outline=None, bar=None, heads=None, names=None, shade: float = 0.16, brackets: bool = True):
+               dim=(), outline=None, bar=None, heads=None, names=None, shade: float = 0.16, brackets: bool = True,
+               label=None):
         """A matrix as rows of cells in brackets, its top left corner at the point `at`; `cell` is the
         size of a cell in pixels, one number or (width, height). Entries are numbers (a Fraction is
         stacked when the cell is 38 px tall or more, else written a/b; a float as %g) or strings, LaTeX
@@ -514,7 +515,8 @@ class Plane(_Drawing):
         {(i, j): colour} colours a number, `dim` cells have gray numbers (a finished part), `outline`
         ((i0, j0), (i1, j1)[, colour]) boxes a block (purple), `bar` a column before which a line sets
         off a right-hand side, `heads` names over the columns and `names` names left of the rows, each
-        a text or (text, colour). Returns the cells' box in pixels (x0, y0, x1, y1).
+        a text or (text, colour); `label` names the whole matrix on its left, halfway down ("A =").
+        Returns the cells' box in pixels (x0, y0, x1, y1).
 
             f = canvas(300, 160); x0, y0, x1, y1 = f.matrix(M, at=(20, 20), fills={(0, 0): "blue"})
         """
@@ -555,6 +557,10 @@ class Plane(_Drawing):
         for i, h in enumerate(names or []):
             text, c = (h, "gray") if isinstance(h, str) else h
             self._label((X - 12, Y + (i + 0.5) * ch), text, c, "end")
+        if label:
+            text, c = (label, "ink") if isinstance(label, str) else label
+            room = max((_text_width(h if isinstance(h, str) else h[0], 15) for h in names or []), default=-12) + 12
+            self._label((X - 12 - room, Y + H / 2), text, c, "end")
         for i, r in enumerate(values):
             for j, v in enumerate(r):
                 if isinstance(v, str) and not v:
@@ -991,6 +997,8 @@ def matrix(values, cell=44, title: str | None = None, **kw) -> Plane:
     m, n = len(values), max(len(r) for r in values)
     names = kw.get("names") or []
     left = 10 + (max(_text_width(h if isinstance(h, str) else h[0], 15) for h in names) + 14 if names else 0)
+    label = kw.get("label")
+    left += _text_width(label if isinstance(label, str) else label[0], 15) + 14 if label else 0
     top = 8 + (22 if kw.get("heads") else 0)
     f = canvas(left + n * cw + 10, top + m * ch + 8, title)
     f.matrix(values, at=(left, top), cell=cell, **kw)
