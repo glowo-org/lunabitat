@@ -624,11 +624,12 @@ class Space(Plane):
 
     @staticmethod
     def best_view(vectors, turns=range(-160, -64, 5), tilts=(12, 18, 24, 30, 36), axes: bool = True, faces=(),
-                  min_seen: float = 0.6):
+                  min_seen: float = 0.6, axis_lines: bool = False):
         """The (turn, tilt) that shows `vectors` best: each drawn at least `min_seen` of its length (when
         some view allows it), none lying on another or on an axis, the axes apart. The default turns keep
         the textbook view, x towards you. Pass it on: `Space(..., turn=t, tilt=e)` with
-        `t, e = Space.best_view([u, v])`. `faces` are normals of flat shapes to show open, never edge-on."""
+        `t, e = Space.best_view([u, v])`. `faces` are normals of flat shapes to show open, never edge-on. `axis_lines=True` keeps arrows off
+        the negative halves of the axes too."""
         vs = [tuple(float(c) for c in v) for v in vectors if any(v)]
         vs_axes = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)] if axes else []
 
@@ -651,6 +652,8 @@ class Space(Plane):
                 for j in range(i + 1, len(shown)):
                     d = abs(math.atan2(shown[i][1], shown[i][0]) - math.atan2(shown[j][1], shown[j][0])) % (2 * math.pi)
                     d = min(d, 2 * math.pi - d)
+                    if axis_lines and (i >= len(vs) or j >= len(vs)):
+                        d = min(d, math.pi - d)  # an axis is a whole line: its negative half counts too
                     gap = min(gap, d * 1.5 if i >= len(vs) and j >= len(vs) else d)  # two axes may sit closer
             return min(min(seen[:len(vs)] or [1.0]), 1.0) + gap + (min(min(opens), 0.8) if faces else 0)
 

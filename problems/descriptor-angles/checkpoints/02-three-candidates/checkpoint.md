@@ -11,14 +11,20 @@ The matcher's index answers the query $q = ({{ q | join(", ") }})$ with three ca
 
 - $c_1 = ({{ c1 | join(", ") }})$, the one you have measured;
 - $c_2 = ({{ c2 | join(", ") }})$;
-- $c_3$, whose entries the index keeps to itself. It reports two numbers about it: its length $\lVert c_3 \rVert = {{ c3_norm }}$ and {% if given == "distance" %}its distance to the query $\lVert q - c_3 \rVert = {{ c3_dist }}${% else %}its dot product with the query $q \cdot c_3 = {{ c3_dot }}${% endif %}.
+- $c_3$. The index keeps its entries to itself. It reports only two numbers about it: its length $\lVert c_3 \rVert = {{ c3_norm }}$, and {% if given == "distance" %}its distance to the query, $\lVert q - c_3 \rVert = {{ c3_dist }}${% else %}its dot product with the query, $q \cdot c_3 = {{ c3_dot }}${% endif %}.
 
-Four things to find.
+{% if n == 3 %}
+![Your $q$, $c_1$ and $c_2$ as arrows in space ($x$, $y$, $z$: the first, second and third entry), each tip joined to the floor by a dashed line. There is no arrow for $c_3$: you know only two numbers about it.](figure:your_candidates)
+{% else %}
+![Your $q$, $c_1$ and $c_2$ as bars, three bars for each entry. There are no bars for $c_3$: you know only two numbers about it.](figure:your_candidates)
+{% endif %}
 
-1. **The angle** $\theta$ between $q$ and $c_1$, in degrees, with $0^\circ \le \theta \le 180^\circ$: the angle whose cosine is the cosine similarity you found in checkpoint 1.
-2. {% if given == "distance" %}**The dot product** $q \cdot c_3$.{% else %}**The Euclidean distance** $\lVert q - c_3 \rVert$.{% endif %} The two reported numbers are enough for it. The squared distance $\lVert q - c_3 \rVert^2$ is the dot product of $q - c_3$ with itself: expand that product.
-3. **The nearest candidate by Euclidean distance**, the $c_i$ with the smallest $\lVert q - c_i \rVert$: its distance to $q$.
-4. **The nearest candidate by cosine similarity**, the $c_i$ with the largest cosine similarity to $q$, which is the one at the smallest angle from it: its cosine similarity.
+## What to find
+
+1. **The angle** $\theta$ between $q$ and $c_1$, in degrees, with $0^\circ \le \theta \le 180^\circ$. You found its cosine in checkpoint 1. Now go back from the cosine to the angle.
+2. {% if given == "distance" %}**The dot product** $q \cdot c_3$.{% else %}**The Euclidean distance** $\lVert q - c_3 \rVert$.{% endif %} The two numbers the index reports are enough. Write the squared distance as a dot product, $\lVert q - c_3 \rVert^2 = (q - c_3) \cdot (q - c_3)$, and multiply it out.
+3. **The nearest candidate by distance**: the $c_i$ with the smallest distance $\lVert q - c_i \rVert$. Give that distance.
+4. **The nearest candidate by cosine**: the $c_i$ with the largest cosine similarity to $q$. It is the one at the smallest angle from $q$. Give that cosine similarity.
 
 ## What to submit
 
