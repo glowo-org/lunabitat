@@ -4,7 +4,7 @@ kind: work
 title: Linear-algebra blocks 4–5 (orthogonality, least squares)
 summary: Phase 2 of D-019 goes on: practice problems and a gate for block orthogonality and block least-squares, through M-007 (Fable ideas, the owner picks, Fable composes, Opus reviews), with figures, the plainer voice and a Vietnamese translation (D-020, D-021).
 level: tech
-status: active
+status: blocked
 links: [D-019, F-010, F-011, M-007, D-020, D-021]
 updated: 2026-12-18
 ---
@@ -21,5 +21,13 @@ updated: 2026-12-18
 Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
 **Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`.
+
+**In progress when the usage limit stopped the session (2026-12-18)**:
+- `best-fit-by-hand`, composed and verified; its Opus review was stopped part-way, so run it again;
+- `one-map-two-bases`, composed and verified, waiting for review;
+- `where-the-camera-stands` and `straighten-a-frame`, Fable composers stopped part-way: check their folders, then resume or restart;
+- not started: `what-a-fit-can-reach`, `damped-and-weighted`, `response-curve-fit`, and the two gates.
+
+Briefs: the scratchpad's `brief-compose-45.md` and `brief-review-45.md`. Nothing is pushed.
 
 **Traps**: every gate checkpoint names its one skill (`skills: [id]`), or verify fails. Figures must never draw an asked value. Fixed examples must be no variant's values.
