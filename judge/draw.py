@@ -41,7 +41,8 @@ Matrices as grids of cells: `matrix(M, fills=..., dim=..., outline=...)` one on 
 `Plane.matrix(M, at=...)` several on one `canvas(width, height)` (pixels, y down), with one look for
 one role on every page (a pivot `strong`, a finished part `dim`, a block `outline`, a right-hand side
 after `bar`). `Plane.cycle(points)` a shape with arrows along its edges in corner order (a signed
-area); `Plane.visible(a, b)` / `visible_abc(l)` the piece of a line inside the frame, for `avoid`.
+area); `Plane.visible(a, b)` / `visible_abc(l)` the piece of a line inside the frame, for `avoid`;
+`place(..., inside=[corners])` keeps a label out of a shape.
 `problems/columns-of-a-matrix/figures.py` uses them all.
 """
 from __future__ import annotations
@@ -598,11 +599,12 @@ class Plane(_Drawing):
             k += 1
         return self
 
-    def place(self, at, text: str, avoid=(), dist: float = 13, axes: bool | None = None) -> dict:
+    def place(self, at, text: str, avoid=(), dist: float = 13, axes: bool | None = None, inside=()) -> dict:
         """Where to put the label `text` of the point `at`, as `offset` and `anchor` for `label`: the best
         of eight spots around it and eight further out, the first of them when several are clear. A spot
         is worst on a label placed before by `place` or outside the frame, bad on something in `avoid`
-        (points, and segments as pairs of points), and second best across an axis of the plane.
+        (points, and segments as pairs of points) or inside a shape of `inside` (lists of corners: a
+        triangle's name stays outside it), and second best across an axis of the plane.
 
             f.label(a1, "a_1", "blue", **f.place(a1, "a_1", avoid=[((0, 0), a1), ((0, 0), a2)]))
         """
@@ -623,6 +625,21 @@ class Plane(_Drawing):
             return dots
 
         dots = dotted(avoid)
+        for shape in inside:  # an area counts as taken: dots on a 6 px grid inside it
+            pts = [self.px(q) for q in shape]
+            xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+            gy = min(ys)
+            while gy <= max(ys):
+                gx = min(xs)
+                while gx <= max(xs):
+                    crossings = 0
+                    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+                        if (y0 > gy) != (y1 > gy) and gx < x0 + (gy - y0) * (x1 - x0) / (y1 - y0):
+                            crossings += 1
+                    if crossings % 2:
+                        dots.append((gx, gy))
+                    gx += 6
+                gy += 6
         if axes3:
             (bx0, bx1), (by0, by1), (bz0, bz1) = self.box
             ends = [(bx1, 0, 0), (0, by1, 0), (0, 0, bz1)]
