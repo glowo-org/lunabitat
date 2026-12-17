@@ -31,7 +31,7 @@ combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid tw
 `Plane.turn_arrow(centre, radius, start, end)` a curved arrow for the sense of a turn;
 `Plane.right_angle(vertex, a, b)` a square mark that shrinks with short legs; `angle(..., clamp=True)`
 keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the frame (a band);
-`Plane.sheet(u, v)` the grid two arrows draw across the whole plane, thinned where it would hatch;
+`Plane.line_abc((a, b, c))` the line a x + b y + c = 0; `Plane.sheet(u, v)` the grid two arrows draw across the whole plane, thinned where it would hatch;
 `Space.best_view(vectors, faces=[n])` a (turn, tilt) that shows arrows apart and off the axes, and
 faces open; in `Space`, `place(..., axes=True)` keeps a label off the axes and their names; `Space.line`
 a whole line of space within the box; `Space.project` where a point falls; `row(between=["+", "="])`
@@ -58,7 +58,7 @@ GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "
          "kappa": "κ", "lambda": "λ", "mu": "μ", "rho": "ρ", "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ",
          "psi": "ψ", "ell": "ℓ", "pi": "π", "omega": "ω", "Delta": "Δ", "Sigma": "Σ", "Omega": "Ω"}
 ACCENTS = {"hat": "\u0302", "bar": "\u0304", "tilde": "\u0303", "vec": "\u20d7"}  # combining marks: \hat{q} is q̂
-SYMBOLS = {"circ": "°", "cdot": "·", "times": "×", "pm": "±", "infty": "∞", "to": "→", "approx": "≈", "le": "≤",
+SYMBOLS = {"top": "⊤", "circ": "°", "cdot": "·", "times": "×", "pm": "±", "infty": "∞", "to": "→", "approx": "≈", "le": "≤",
            "ge": "≥", "ne": "≠"}  # set upright
 
 
@@ -322,6 +322,16 @@ class Plane(_Drawing):
             if label:
                 self._label(self._label_spot(A, B, 0.92, "left", None), label, color)
         return self
+
+    def line_abc(self, l, color: str = "gray", width: float = 1.4, dashed=False, label: str | None = None):
+        """The line a x + b y + c = 0 given as l = (a, b, c), homogeneous coordinates, as far as the
+        plane goes; nothing for (0, 0, c), the line at infinity."""
+        a, b, c = (float(v) for v in l)
+        if abs(a) < 1e-12 and abs(b) < 1e-12:
+            return self
+        n2 = a * a + b * b
+        foot = (-a * c / n2, -b * c / n2)
+        return self.line(foot, (foot[0] - b, foot[1] + a), color, width, dashed, label)
 
     def point(self, p, label: str | None = None, color: str = "ink", r: float = 3.6, hollow=False,
               offset=(10, -12), anchor: str = "start"):
