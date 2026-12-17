@@ -90,7 +90,7 @@
 		{#each view.gridLines() as [a, b], i (i)}
 			<line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={COLOURS.grid} />
 		{/each}
-		{#each view.gridLines(map) as [a, b], i (i)}
+		{#each view.carriedLines(cols[0], cols[1]) as [a, b], i (i)}
 			<line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={COLOURS.blue} stroke-opacity="0.28" />
 		{/each}
 		<line x1="0" y1={O[1]} x2={SIZE} y2={O[1]} stroke={COLOURS.gray} />

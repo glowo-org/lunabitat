@@ -40,6 +40,28 @@ export class View {
 		return [round(x), round(y)];
 	}
 
+	/** The grid drawn by the columns c1, c2 of a map: the lines that cross the view, thinned to every
+	 * n-th line where they would be closer than `minGap` pixels (a nearly flat map would hatch). */
+	carriedLines(c1: Vec, c2: Vec, minGap = 6): [Vec, Vec][] {
+		const det = c1[0] * c2[1] - c1[1] * c2[0];
+		if (Math.abs(det) < 1e-9) return [];
+		const R = this.range;
+		// the view's corners in the map's own coordinates: which lines cross it
+		const back = (p: Vec): Vec => [(p[0] * c2[1] - p[1] * c2[0]) / det, (c1[0] * p[1] - c1[1] * p[0]) / det];
+		const corners = ([[-R, -R], [R, -R], [R, R], [-R, R]] as Vec[]).map(back);
+		const span = (i: 0 | 1): [number, number] => [Math.floor(Math.min(...corners.map((c) => c[i]))), Math.ceil(Math.max(...corners.map((c) => c[i])))];
+		const step = (len: number) => Math.max(1, Math.ceil(minGap / ((Math.abs(det) / len) * this.scale)));
+		const map = (p: Vec): Vec => [c1[0] * p[0] + c2[0] * p[1], c1[1] * p[0] + c2[1] * p[1]];
+		const out: [Vec, Vec][] = [];
+		const [a0, a1] = span(0);
+		const [b0, b1] = span(1);
+		const sa = step(Math.hypot(...c2));
+		const sb = step(Math.hypot(...c1));
+		for (let k = Math.ceil(a0 / sa) * sa; k <= a1; k += sa) out.push([this.px(map([k, b0])), this.px(map([k, b1]))]);
+		for (let k = Math.ceil(b0 / sb) * sb; k <= b1; k += sb) out.push([this.px(map([a0, k])), this.px(map([a1, k]))]);
+		return out;
+	}
+
 	/** The lines x = k and y = k of the grid, carried by `map`, as pixel segments. */
 	gridLines(map: (p: Vec) => Vec = (p) => p): [Vec, Vec][] {
 		const out: [Vec, Vec][] = [];

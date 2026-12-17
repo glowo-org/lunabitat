@@ -31,6 +31,7 @@ combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid tw
 `Plane.turn_arrow(centre, radius, start, end)` a curved arrow for the sense of a turn;
 `Plane.right_angle(vertex, a, b)` a square mark that shrinks with short legs; `angle(..., clamp=True)`
 keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the frame (a band);
+`Plane.sheet(u, v)` the grid two arrows draw across the whole plane, thinned where it would hatch;
 `Space.best_view(vectors)` a (turn, tilt) that shows arrows apart and off the axes; `Space.line`
 a whole line of space within the box; `Space.project` where a point falls; `row(between=["+", "="])`
 a sign per gap. Labels take `\hat{q}`, `\bar{x}`, `\tilde{x}`, `\vec{v}`.
@@ -223,14 +224,21 @@ class Plane(_Drawing):
 
     def axes(self, names=("x", "y"), ticks: float | None = None, color: str = "gray"):
         """The two axes through the origin, arrows at their positive ends; numbers every `ticks` units."""
+        xname = yname = None
         if self.y0 <= 0 <= self.y1:
             self._arrow(self.px((self.x0, 0)), self.px((self.x1, 0)), color, 1.2, layer=1)
-            self._label((self.px((self.x1, 0))[0] - 6, self.px((self.x1, 0))[1] - 12), names[0], color, "end")
+            xname = (self.px((self.x1, 0))[0] - 6, self.px((self.x1, 0))[1] - 12)
         if self.x0 <= 0 <= self.x1:
             end, start = (0, self.y1), (0, self.y0)
             self._arrow(self.px(start), self.px(end), color, 1.2, layer=1)
             ex, ey = self.px(end)
-            self._label((ex + 12, ey + (-6 if self.y_down else 6)), names[1], color, "start")
+            yname = (ex + 12, ey + (-6 if self.y_down else 6))
+        if xname and yname and abs(xname[0] - yname[0]) < 22 and abs(xname[1] - yname[1]) < 16:
+            xname = (xname[0], xname[1] + 24)  # both ends in one corner: the x name goes under its axis
+        if xname:
+            self._label(xname, names[0], color, "end")
+        if yname:
+            self._label(yname, names[1], color, "start")
         if ticks:
             k = math.ceil(self.x0 / ticks)
             while k * ticks <= self.x1 - 1e-9:
@@ -262,6 +270,21 @@ class Plane(_Drawing):
                 if seg:
                     self._line(self.px(seg[0]), self.px(seg[1]), color, 1, layer=0, opacity=opacity)
         return self
+
+    def sheet(self, u, v, color: str = "blue", opacity: float = 0.22, min_gap: float = 5):
+        """The grid two arrows u and v draw across the whole plane (the points a u + b v with a whole a
+        or b); where its lines would be closer than `min_gap` pixels, only every n-th line."""
+        det = u[0] * v[1] - u[1] * v[0]
+        if abs(det) < 1e-12:
+            return self
+        gap = abs(det) / max(math.hypot(*u), math.hypot(*v)) * self.s
+        n = max(1, math.ceil(min_gap / gap))
+        far = 0.0
+        for cx in (self.x0, self.x1):
+            for cy in (self.y0, self.y1):
+                far = max(far, abs(cx * v[1] - cy * v[0]) / abs(det), abs(u[0] * cy - u[1] * cx) / abs(det))
+        return self.grid_image([[u[0], v[0]], [u[1], v[1]]], step=n, reach=math.ceil(far / n) + 1, color=color,
+                               opacity=opacity)
 
     # ---- shapes, in the problem's coordinates
     def arrow(self, a, b, color: str = "blue", label: str | None = None, width: float = 2.2, dashed=False,
