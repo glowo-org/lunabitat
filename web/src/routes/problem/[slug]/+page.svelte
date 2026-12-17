@@ -80,7 +80,6 @@
 	<aside>
 		{#if data.warnings.length}
 			<section class="panel warnings" aria-label="Warnings">
-				<h3>Warnings</h3>
 				<ul>
 					{#each data.warnings as w (w)}<li>{w}</li>{/each}
 				</ul>
@@ -196,7 +195,8 @@
 	}
 	.warnings ul {
 		margin: 0;
-		padding-left: 1.1rem;
+		padding: 0;
+		list-style: none;
 		display: grid;
 		gap: 0.35rem;
 		font-size: 0.92em;
