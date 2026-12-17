@@ -9,10 +9,14 @@ gist: "Gate of the vectors block, by hand on one 3D triangle: a point of its pla
 composer: Fable 5.2
 reviewer: Opus 5.5
 ---
-This is the **gate** of the block *Vectors, dot products and projections*, the first block of the linear-algebra track. The block's four practice problems teach. This one only asks: it is here to tell you, and the roadmap, whether the block is yours. If you know vectors already, come straight here and skip the practice.
+A 3D model in a game, or the scan of a room, is a mesh: a surface made of many small flat triangles. To draw it, a renderer does a little vector work on every one of those triangles.
 
-An attempt hands you one triangle in space, three points with small whole coordinates, and puts a question to it for each skill of the block. Nothing is explained on the way. Each checkpoint states its question and the conventions its answer depends on, and you type numbers into a form. Every attempt draws another triangle, and may turn a question around.
+![A small mesh. Each triangle is three points in space, joined by straight edges. An attempt gives you one triangle like the shaded one.](figure:mesh)
 
-A checkpoint that will not go through names the skill to work on: do the practice problem it points to, then come back for another triangle.
+This problem is the **gate** of the block *Vectors, dot products and projections*, the first block of the linear-algebra track. The four practice problems of the block teach. The gate does not teach; it only checks. Its result tells you and the roadmap whether you know this block. If you know vectors already, skip the practice and come straight here.
 
-Points are written by their coordinates $(x, y, z)$. Pencil and paper are enough: the answers are fractions and square roots, and one angle that the form lets you type as an expression.
+An attempt gives you one triangle in space: three points with small whole coordinates. Then it asks you questions about that triangle; each question needs a skill the block teaches. Nothing is explained on the way. Each question says exactly what it asks and which conventions the answer follows, and you type numbers into a form. Every attempt gets another triangle, and a question may come the other way round.
+
+When your answer to a question does not pass, the question names the skill to work on. Do the practice problem for that skill, then come back for a new triangle.
+
+Points are written by their coordinates $(x, y, z)$. Pencil and paper are enough: the answers are fractions and square roots, and one angle, which the form lets you type as an expression.
