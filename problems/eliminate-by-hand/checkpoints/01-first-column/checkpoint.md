@@ -12,7 +12,9 @@ label_M1: "The matrix $M_1$: $M$ after both subtractions, entry by entry as you 
 - Match 2: the point $({{ src[1] | join(", ") }})$ lands on $({{ dst[1] | join(", ") }})$.
 - Match 3: the point $({{ src[2] | join(", ") }})$ lands on $({{ dst[2] | join(", ") }})$.
 
-One affine map does all three:
+![Your three points (black) and where they must land (green). Follow the dashed arrows: point 1 lands on $1'$, point 2 on $2'$, point 3 on $3'$.](figure:your_matches)
+
+You are looking for one affine map that does all three:
 
 $$
 x' = a\,x + b\,y + c \qquad y' = d\,x + e\,y + f
@@ -20,69 +22,65 @@ $$
 
 ## Two systems with one matrix
 
-Put the three matches into the formula for $x'$, one after the other:
+Put the three matches into the formula for $x'$, one after the other. Each match gives one equation:
 
 $$
 \begin{aligned} {{ left_x[0] }} &= {{ xs[0] }} \\ {{ left_x[1] }} &= {{ xs[1] }} \\ {{ left_x[2] }} &= {{ xs[2] }} \end{aligned}
 $$
 
-Then into the formula for $y'$:
+Do the same with the formula for $y'$:
 
 $$
 \begin{aligned} {{ left_y[0] }} &= {{ ys[0] }} \\ {{ left_y[1] }} &= {{ ys[1] }} \\ {{ left_y[2] }} &= {{ ys[2] }} \end{aligned}
 $$
 
-The first three equations hold only $a$, $b$ and $c$, the last three only $d$, $e$ and $f$. So the six equations are two systems of three, and the two have the same left sides. With a matrix:
+Look at the unknowns. The first three equations hold only $a$, $b$ and $c$; the last three hold only $d$, $e$ and $f$. So you have two separate systems of three equations. Now look at the numbers on the left: they are the same in both systems, because they are the coordinates of your three points. Only the right-hand sides differ. With one matrix $M$:
 
 $$
 M \begin{bmatrix} a \\ b \\ c \end{bmatrix} = {{ xs | tex }} \qquad M \begin{bmatrix} d \\ e \\ f \end{bmatrix} = {{ ys | tex }} \qquad M = {{ M | tex }}
 $$
 
-Row $i$ of $M$ is $(x_i, y_i, 1)$: the point of match $i$ in the homogeneous coordinates of *Order of Composition*, the 1 carrying the shift. Where the points land shows only on the right-hand sides.
+Row $i$ of $M$ is $(x_i, y_i, 1)$: the point of match $i$, with a 1 that carries the shift. These are the homogeneous coordinates of *Order of Composition*. Where the points land shows only on the right-hand sides.
 
-This checkpoint and the next work on $M$ alone. The right-hand sides come in at checkpoint 3.
+So the work on $M$ serves both systems. For now you work on $M$ alone; the right-hand sides come back later.
 
 <!-- page -->
 
 ## Elimination
 
-A system of equations keeps its solutions when a multiple of one equation is subtracted from another. Elimination solves a system with this one move, used again and again to make unknowns disappear from equations. Take two equations in two unknowns:
+Elimination uses one move, again and again: subtract a multiple of one equation from another. The solutions stay the same, and if you choose the multiple well, an unknown disappears. Look at two equations in two unknowns:
 
 $$
-2a + b = 7 \qquad 6a + 5b = 27
+2a + b = 7 \qquad 12a + 7b = 45
 $$
 
-The first holds $a$ with the factor 2, the second with the factor 6, which is 3 times as much. Subtract 3 times the first equation from the second, and $a$ is gone from it:
+The second equation has $12a$, which is 6 times the $2a$ of the first. Subtract 6 times the first equation from the second, and $a$ is gone:
 
 $$
-(6 - 3 \cdot 2)\,a + (5 - 3 \cdot 1)\,b = 27 - 3 \cdot 7 \qquad \text{which is} \qquad 2b = 6
+(12 - 6 \cdot 2)\,a + (7 - 6 \cdot 1)\,b = 45 - 6 \cdot 7 \qquad \text{which is} \qquad b = 3
 $$
 
-Two words go with the step. The factor 2 of $a$ in the first equation, the number the step divides by, is the **pivot**. The number $3 = 6 / 2$ is the **multiplier**: the entry to clear, divided by the pivot.
+Two words go with this step. The 2 in front of $a$ in the first equation is the **pivot**: the number you divide by. The 6 is the **multiplier**: the entry you want to clear, divided by the pivot, $6 = 12 / 2$.
 
-On the matrix of the system, the step is an operation on rows, $\text{row 2} - 3 \cdot \text{row 1}$:
+On the matrix of the system, the step works on rows: $\text{row 2} - 6 \cdot \text{row 1}$.
 
-$$
-\begin{bmatrix} 2 & 1 \\ 6 & 5 \end{bmatrix} \longrightarrow \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}
-$$
+![The example as a matrix. Left: the pivot (blue) and the entry to clear (orange). Right: after $\text{row 2} - 6 \cdot \text{row 1}$ that entry is 0. The rest of row 2 changed too: $7 - 6 \cdot 1 = 1$.](figure:example_step)
 
 ## Conventions
 
-They hold in all four checkpoints.
+They hold for the whole problem.
 
-- The rows of $M$ stay in the order of the matches. No two rows are exchanged, and no row is multiplied or divided by a number on its own.
-- The only move is $\text{row } i - \ell_{ij} \cdot \text{row } j$, with row $j$ above row $i$. The result takes the place of row $i$, and row $j$ stays as it is.
-- The **multiplier** $\ell_{ij}$ is the number that row $j$ is multiplied by before it is *subtracted* from row $i$. It is the entry of row $i$ in column $j$ divided by the pivot, the entry of row $j$ in column $j$, both read from the matrix as it stands when the step is made.
+- The rows of $M$ stay in the order of the matches. You never exchange two rows, and you never multiply or divide a row by a number on its own.
+- The only move is $\text{row } i - \ell_{ij} \cdot \text{row } j$, with row $j$ above row $i$. The result replaces row $i$; row $j$ stays as it is.
+- The **multiplier** $\ell_{ij}$ is the number that row $j$ is multiplied by before it is *subtracted* from row $i$. It is the entry of row $i$ in column $j$ divided by the pivot, the entry of row $j$ in column $j$. Read both from the matrix as it is at the moment of the step.
 
 ## Task
 
-Make the first step on your matrix
+Make the first step on your matrix $M$: use row 1 to clear the first column below it.
 
-$$
-M = {{ M | tex }}
-$$
+![Your $M$: the pivot of the first step (blue) and the two entries it clears (orange).](figure:your_first_step)
 
-With its first row, clear the first column below it. That is two subtractions: $\text{row 2} - \ell_{21} \cdot \text{row 1}$ and $\text{row 3} - \ell_{31} \cdot \text{row 1}$. Call the matrix after both of them $M_1$.
+That is two subtractions: $\text{row 2} - \ell_{21} \cdot \text{row 1}$ and $\text{row 3} - \ell_{31} \cdot \text{row 1}$. Call the matrix after both of them $M_1$.
 
 ## What to submit
 

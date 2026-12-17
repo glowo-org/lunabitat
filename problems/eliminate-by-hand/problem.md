@@ -9,9 +9,13 @@ gist: "Gaussian elimination by hand on the 3x3 system of an affine map through t
 composer: Fable 5.2
 reviewer: Opus 5.5
 ---
-Drag three corners of a picture in an image editor and the whole picture follows: it shifts, turns, stretches and slants until the three points sit where you put them. A panorama stitcher lines one photo up with the next in much the same way, with a map of a few more numbers, and OpenCV has a function for it, `cv2.getAffineTransform`: three point matches go in, a map of the whole plane comes out.
+Drag three corners of a picture in an image editor, and the whole picture follows. It shifts, turns, stretches and slants until the three corners sit where you put them.
 
-Between the matches and the map stands a system of linear equations. This problem solves it as every library does underneath, by **elimination**. It is the first problem of the block on linear systems. It builds on *Where the Basis Lands* (a matrix times a vector) and on *Points as Rows* (the product of two matrices), and everything is done by hand.
+![Left: a picture with three corners marked. Right: the three corners are dragged to new places, and every other point of the picture follows. Straight lines stay straight, and parallel lines stay parallel.](figure:drag_corners)
+
+OpenCV does this with `cv2.getAffineTransform`: three point matches go in, a map of the whole plane comes out. A panorama stitcher lines up one photo with the next in a similar way, with a map of a few more numbers.
+
+Between the matches and the map there is a system of linear equations. In this problem you solve it the way every library does underneath: by **elimination**. It is the first problem of the block on linear systems. You need a matrix times a vector (*Where the Basis Lands*) and the product of two matrices (*Points as Rows*).
 
 ## The map
 
@@ -21,8 +25,8 @@ $$
 x' = a\,x + b\,y + c \qquad y' = d\,x + e\,y + f
 $$
 
-Six numbers fix it. Code keeps them in a matrix with two rows and three columns, so $(a, b, c)$ is called the first row of the map and $(d, e, f)$ the second.
+Six numbers fix it. Code keeps them in a matrix with two rows and three columns: $(a, b, c)$ is called the first row of the map, and $(d, e, f)$ the second.
 
-A **match** is a point together with the place where it has to land. Each attempt hands you three matches with small whole coordinates, and you find the six numbers of the map that performs all three. You type numbers and matrices into a form, and every attempt draws other matches. Later answers build on earlier ones, so keep your working.
+A **match** is a point together with the place where it has to land. Each attempt gives you three matches with small whole coordinates, and you find the six numbers of the map that does all three.
 
-The numbers are whole or fractions with small denominators. Keep the fractions as fractions. Pencil and paper are enough.
+You do everything by hand and type numbers and matrices into a form; every attempt gets new matches. The numbers are whole, or fractions with small denominators: keep fractions as fractions. Later answers build on earlier ones, so keep your working. Pencil and paper are enough.
