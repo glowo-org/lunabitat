@@ -9,12 +9,14 @@ gist: "Products as chains of maps, by hand: a stretch and a rotation multiplied 
 composer: Fable 5.2
 reviewer: Opus 5.5
 ---
-An augmentation pipeline stretches a photo, then turns it. A warp turns an image about its centre, not about its corner. A tracker knows the world as one camera sees it, and that camera as the next one sees it, and wants the world as the second camera sees it. Each of these is several maps applied one after the other, and each is written as a **product** of matrices.
+An augmentation pipeline stretches a photo, then turns it. A warp turns an image about its centre, not about its corner. A tracker knows the world as camera 1 sees it, and camera 1 as camera 2 sees it. It wants the world as camera 2 sees it. Each of these is several maps, one after the other, and you write each one as a **product** of matrices.
 
-A product has an order, and that is where the bugs are. Swap two factors and the code still runs, the shapes still fit, and the numbers that come out look as good as the right ones.
+![The letter F with a stretch and a turn, in the two orders. The dashed square is where it started; the blue and orange arrows are where $e_1$ and $e_2$ (the unit arrows along $x$ and $y$) land.](figure:two_orders)
 
-*Points as Rows* defined the product of two matrices and said in one line that its factors cannot be swapped. This problem is about that line. It builds on the matrices of *Rotation, Scale, Shear, Mirror*, on the product and the rule $(AB)x = A(Bx)$ of *Points as Rows*, and on the pixel $(x, y)$ written as $(x, y, 1)$ in *Normals, Areas and Lines Through Points*. Everything is done by hand: you type matrices and points into a form, and every attempt draws other numbers.
+Look at the two results. The two steps are the same; only their order differs, and the pictures do not match. A product of matrices has an order too, and that is where the bugs are. Swap two factors and the code still runs, the shapes still fit, and the wrong numbers look as good as the right ones.
 
-Two conventions hold throughout. Vectors are columns, and a matrix acts on the vector to its right. And every rotation is handed to you as a matrix, entries and all: there is no angle to find and no sense of rotation to work out. Read each page for the order in which its maps act, because that changes from one page to the next and from one attempt to the next.
+*Points as Rows* defined the product of two matrices and said in one line that you cannot swap its factors. This problem is about that line. You need the matrices of *Rotation, Scale, Shear, Mirror*, the rule $(AB)x = A(Bx)$ of *Points as Rows*, and the pixel $(x, y)$ written as $(x, y, 1)$, from *Normals, Areas and Lines Through Points*. You work by hand: you type matrices and points into a form, and every attempt gets other numbers.
 
-Pencil and paper are enough. Most answers are whole numbers, and the others are fractions with a 5 below the line.
+Two conventions hold everywhere. Vectors are columns, and a matrix acts on the vector to its right. And every rotation comes as a matrix, with all its entries: you never have to find an angle or the direction of a turn. Read each page for the order in which its maps act, because that order changes from page to page and from one attempt to the next.
+
+Pencil and paper are enough. Most answers are whole numbers; the others are fractions with 5 below the line.

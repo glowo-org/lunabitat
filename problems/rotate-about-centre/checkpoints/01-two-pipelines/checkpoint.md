@@ -7,31 +7,39 @@ label_M2: "The matrix $M_2$ of pipeline 2 (first the {% if two.first == 'stretch
 label_k1: "Where pipeline 1 puts the point $K = ({{ two.K | join(', ') }})$: its $x$ coordinate in the top box, its $y$ coordinate in the bottom box"
 label_k2: "Where pipeline 2 puts the same point $K$"
 ---
-A training pipeline rarely does one thing to a photo. It stretches it, turns it, flips it, one step after the other, and each step is a matrix. *Points as Rows* gave the tool that runs several steps as one, the product of two matrices. For two matrices $A$ and $B$ with two rows and two columns,
+Think of a photo going through a training pipeline. One step stretches it, the next one turns it, and each step is a matrix. *Points as Rows* gave you the tool that runs two steps as one, the product:
 
 $$
 (AB)\,x = A\,(Bx) \qquad \text{for every vector } x
 $$
 
-so the one matrix $AB$ does the work of two steps. The same page showed, on one example, that $AB$ and $BA$ are different matrices as a rule. This checkpoint looks at what that difference does to a picture.
+Read the right-hand side from the inside out: $B$ acts on $x$ first, then $A$ acts on what comes out. The one matrix $AB$ does the work of both steps. For example, if $B$ multiplies every $x$ coordinate by 5 and $A$ is a quarter turn counter-clockwise, the point $(1, 0)$ goes to $(5, 0)$, then to $(0, 5)$: that is $(AB)$ times $(1, 0)$.
+
+The same page showed that $AB$ and $BA$ are usually different matrices. Here you see what that difference does to a picture.
 
 ## Two steps
 
-A **stretch** along the axes, which {% if two.a == 1 %}leaves every $x$ coordinate as it is and multiplies every $y$ coordinate by {{ two.b }}{% elif two.b == 1 %}multiplies every $x$ coordinate by {{ two.a }} and leaves every $y$ coordinate as it is{% else %}multiplies every $x$ coordinate by {{ two.a }} and every $y$ coordinate by {{ two.b }}{% endif %}:
+Work on squared paper, with $x$ to the right and $y$ up.
+
+The first step is a **stretch** along the axes. It {% if two.a == 1 %}keeps every $x$ coordinate and multiplies every $y$ coordinate by {{ two.b }}{% elif two.b == 1 %}multiplies every $x$ coordinate by {{ two.a }} and keeps every $y$ coordinate{% else %}multiplies every $x$ coordinate by {{ two.a }} and every $y$ coordinate by {{ two.b }}{% endif %}:
 
 $$
 S = {{ two.S | tex }}
 $$
 
-And a **rotation** about the origin, {% if two.kind == "quarter" %}a quarter turn{% else %}by an angle of about ${{ two.deg }}^\circ${% endif %}:
+The second is a **rotation** about the origin, {% if two.kind == "quarter" %}a quarter turn{% else %}by about ${{ two.deg }}^\circ${% endif %}:
 
 $$
 R = {{ two.R | tex }}
 $$
 
-Its columns are the places where it sends $e_1$ and $e_2$, as in *Rotation, Scale, Shear, Mirror*. The matrix is all you need of it: which way it turns plays no part here.
+![Each step alone, on the unit square and the letter F (dashed: before the step). The blue and orange arrows are where $e_1$ and $e_2$ land: the columns of the matrix. Right: the keypoint $K$.](figure:two_steps)
 
-Two pipelines are built from these two steps.
+As in *Rotation, Scale, Shear, Mirror*, the columns of a matrix are where it sends $e_1$ and $e_2$. You do not need to know which way $R$ turns: its matrix is enough.
+
+## Two pipelines
+
+Both pipelines use these two steps, in different orders.
 
 {% if two.first == "stretch" -%}
 - **Pipeline 1**: first the stretch $S$, then the rotation $R$.
@@ -43,9 +51,9 @@ Two pipelines are built from these two steps.
 
 ## Task
 
-1. Write the matrix $M_1$ of pipeline 1: the single matrix for which $M_1 x$ is where the pipeline puts the point $x$, whatever $x$ is.
+1. Write the matrix $M_1$ of pipeline 1: the single matrix for which $M_1 x$ is where the pipeline puts the point $x$, for every $x$.
 2. Write the matrix $M_2$ of pipeline 2 in the same way.
-3. A keypoint is labelled at $K = ({{ two.K | join(", ") }})$. Where does each pipeline put it?
+3. A keypoint is marked at $K = ({{ two.K | join(", ") }})$. Where does each pipeline put it?
 
 ## What to submit
 
