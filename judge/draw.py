@@ -32,7 +32,8 @@ combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid tw
 `Plane.right_angle(vertex, a, b)` a square mark that shrinks with short legs; `angle(..., clamp=True)`
 keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the frame (a band);
 `Plane.line_abc((a, b, c))` the line a x + b y + c = 0; `Plane.sheet(u, v)` the grid two arrows draw across the whole plane, thinned where it would hatch;
-`Space.best_view(vectors, faces=[n])` a (turn, tilt) that shows arrows apart and off the axes, and
+`Space(..., fit=points)` cuts the frame to what is drawn; `Space.box_edges(o, a, b, c)` a box with its
+hidden edges dashed; `Space.best_view(vectors, faces=[n])` a (turn, tilt) that shows arrows apart and off the axes, and
 faces open; in `Space`, `place(..., axes=True)` keeps a label off the axes and their names; `Space.line`
 a whole line of space within the box; `Space.project` where a point falls; `row(between=["+", "="])`
 a sign per gap. Labels take `\\hat{q}`, `\\bar{x}`, `\\tilde{x}`, `\\vec{v}`.
@@ -595,11 +596,13 @@ class Space(Plane):
     `line` and `grid_image` are for the plane only."""
 
     def __init__(self, x=(-3, 3), y=(-3, 3), z=(-3, 3), *, turn: float = -115, tilt: float = 22,
-                 scale: float = 40, pad: float = 22, title: str | None = None):
+                 scale: float = 40, pad: float = 22, title: str | None = None, fit=None):
+        """`fit`: points of space whose drawing the frame is cut to, instead of the whole box (a flat or
+        slanted shape in a tall box leaves wide empty bands otherwise)."""
         self.box = (x, y, z)
         a, e = math.radians(turn), math.radians(tilt)
         self._r = (math.cos(a), math.sin(a), math.sin(e), math.cos(e))
-        corners = [self._project((cx, cy, cz)) for cx in x for cy in y for cz in z]
+        corners = [self._project(q) for q in fit] if fit else [self._project((cx, cy, cz)) for cx in x for cy in y for cz in z]
         us, vs = [u for u, _ in corners], [v for _, v in corners]
         super().__init__((min(us), max(us)), (min(vs), max(vs)), scale=scale, pad=pad, title=title)
 
@@ -705,6 +708,28 @@ class Space(Plane):
     def grid(self, step: float = 1, color: str = GRID):
         return self.floor(step, color)
 
+    def box_edges(self, origin, a, b, c, color: str = "ink", width: float = 1.4, fill: str | None = None,
+                  opacity: float = 0.08):
+        """The parallelepiped on the edges a, b, c from `origin` (a box, slanted or not): its twelve
+        edges, those meeting at the corner furthest from the reader dashed, as hidden."""
+        o = tuple(float(v) for v in origin)
+        corner = {(i, j, k): tuple(o[n] + i * a[n] + j * b[n] + k * c[n] for n in range(3))
+                  for i in (0, 1) for j in (0, 1) for k in (0, 1)}
+        ca, sa, se, ce = self._r
+        into = (sa * ce, ca * ce, -se)  # the direction into the page
+        hidden = max(corner, key=lambda key: sum(x * y for x, y in zip(corner[key], into)))
+        if fill:
+            for face in (((0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)), ((0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)),
+                         ((0, 0, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1))):
+                self.polygon([corner[q] for q in face], fill, opacity, stroke=False)
+        for key, p in corner.items():
+            for n in range(3):
+                if key[n] == 0:
+                    other = tuple(1 if m == n else key[m] for m in range(3))
+                    dashed = hidden in (key, other)
+                    self._line(self.px(p), self.px(corner[other]), "light" if dashed else color, width, dashed=dashed)
+        return self
+
     def drop(self, p, color: str = "light", axes: bool = True):
         """Dashed guides from a point to the floor (z = 0), above or below it, and from there across to
         the axes (`axes=False` keeps only the first), to show where it is."""
@@ -732,8 +757,15 @@ def fit(points, room: float, high: float = 30.0, low: float = 8.0, margin: float
 
 
 def tick_step(scale: float) -> int:
-    """A step for grid numbers that stay readable at this scale."""
-    return 1 if scale >= 24 else 2 if scale >= 14 else 5
+    """A step for grid numbers that stay readable at this scale (at least about 26 px apart)."""
+    if scale >= 24:
+        return 1
+    if scale >= 14:
+        return 2
+    for step in (5, 10, 20, 50, 100):
+        if step * scale >= 26:
+            return step
+    return 200
 
 
 def _fmt(v: float) -> str:
