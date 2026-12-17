@@ -8,7 +8,7 @@ status: accepted
 version: v3
 area: problems
 links: [F-001]
-updated: 2026-12-10
+updated: 2026-12-18
 ---
 **Problem**: Chủ đề ít bài, ít gặp lại thì học xong quên nhanh.
 
@@ -23,3 +23,4 @@ updated: 2026-12-10
 **Owner chọn**: A (2026-11-14).
 **Hoãn** (2026-11-25): bạn thấy quan trọng nhưng để sau; làm khi kho đủ bài cho mỗi chủ đề.
 **Thôi hoãn** (2026-12-10): vào v3; tính theo từng kỹ năng thay vì từng chủ đề (D-017), kho đủ bài nhờ biến thể (F-011).
+**Giao diện** (bạn chọn 2026-12-18): chế độ Trí nhớ của lưới kỹ năng, kiểu dự báo hai tuần; thời gian tương đối, không hiện phần trăm.

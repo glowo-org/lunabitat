@@ -17,6 +17,20 @@ export type Checkpoint = {
 	rubric?: string | null;
 	/** An answer checkpoint's form, for the attempt's variant (judge.py page). */
 	fields?: AnswerField[];
+	/** The skills this checkpoint names in its own frontmatter: a gate's one skill per checkpoint (F-010). */
+	skills?: string[];
+};
+
+/** A topic of the syllabus (judge.py syllabus): a block of a subject (F-010), or a CV topic with its tier. */
+export type Topic = {
+	id: string;
+	subject: string;
+	title: string;
+	tier: number | null;
+	goal: string | null;
+	read: string | null;
+	gate: string | null;
+	skills: Record<string, { text: string; after: string[] }>;
 };
 
 /** One field of an answer form (judge/answers.py): `shape` null when the learner types rows freely. */
@@ -40,6 +54,8 @@ export type Problem = {
 	rating: number;
 	tags: string[];
 	similar?: string[];
+	/** Skill ids from the syllabus (problems/syllabus/), the checkpoints' included. */
+	skills?: string[];
 	/** The model that wrote the problem, and the one that reviewed it (problems/AUTHORING.md). */
 	composer?: string;
 	reviewer?: string;
@@ -158,3 +174,46 @@ export type Attempt = {
 
 /** A row of a submissions list: a one-step submission, or a whole attempt (D-014). */
 export type Entry = { kind: 'submission'; at: string; submission: Submission } | { kind: 'attempt'; at: string; attempt: Attempt };
+
+// ---- the roadmap (F-010): built by lib/server/roadmap.ts
+
+export type SkillState = 'solid' | 'practised' | 'tried' | 'failed' | 'open' | 'gap';
+export type TopicState = 'solid' | 'progress' | 'ready' | 'waiting' | 'coming';
+
+export type RoadmapSkill = {
+	id: string;
+	topic: string;
+	text: string;
+	after: string[];
+	/** Skills that list this one in their `after`: what it opens the way to. */
+	usedBy: string[];
+	state: SkillState;
+	/** Problems that train it, easiest first. */
+	problems: string[];
+};
+
+export type RoadmapTopic = {
+	id: string;
+	subject: string;
+	title: string;
+	tier: number | null;
+	goal: string | null;
+	gate: string | null;
+	/** passed, or stopped at a skill (the latest attempt has a wrong answer it has not mended) */
+	gateResult: { passed: true } | { passed: false; skill: string | null } | null;
+	state: TopicState;
+	/** Earlier blocks of the same subject that are not solid yet (a soft lock: the block stays open). */
+	waitsOn: string[];
+	/** Topics of other subjects it builds on (a CV topic on linear algebra). */
+	uses: string[];
+	skills: string[];
+};
+
+export type Roadmap = {
+	subjects: string[];
+	topics: RoadmapTopic[];
+	skills: Record<string, RoadmapSkill>;
+	problems: Record<string, { title: string; rating: number; status: 'ac' | 'tried' | 'none' }>;
+	/** Per subject, the skill to show first: where a gate stopped, else one being worked on, else the next to start. */
+	starts: Record<string, string | null>;
+};

@@ -23,6 +23,7 @@
 
 	const links = [
 		{ href: '/', label: 'Problemset' },
+		{ href: '/roadmap', label: 'Roadmap' },
 		{ href: '/submissions', label: 'Submissions' }
 	];
 </script>

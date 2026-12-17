@@ -8,7 +8,7 @@ status: building
 version: v3
 area: problems
 links: [I-002, D-013, D-014, D-016, F-001]
-updated: 2026-12-14
+updated: 2026-12-18
 ---
 **Problem**: Bạn "không biết học gì tiếp" (I-002), và không biết đã vững một chủ đề chưa.
 
@@ -17,3 +17,5 @@ updated: 2026-12-14
 **Cách làm**: Kỹ năng ghi kỹ năng cần học trước. Khối gom 3–6 kỹ năng gần nhau, có mục tiêu, link đọc thêm (không bài giảng), bài luyện dễ đến khó (bài đầu dẫn từng bước), và một bài chốt: lượt làm nhiều nấc, mỗi nấc một kỹ năng, với biến thể chưa gặp (F-011). Qua thì khối "vững"; trượt thì biết trượt ở kỹ năng nào, luyện rồi thi lại với biến thể khác. Làm thẳng bài chốt để bỏ qua khối đã biết. Khoá mềm: khối chưa đủ nền vẫn mở, chỉ bị đánh dấu. Lộ trình đi qua bản đồ kỹ năng chung (D-016).
 
 **Owner chọn**: A (2026-12-10), thay vì khoá cứng (B) hay đếm số bài AC (C).
+
+**Giao diện** (bạn chọn 2026-12-18): lưới kỹ năng tô màu theo tiến độ.
