@@ -10,6 +10,8 @@ $$
 A = {{ A | tex }} \qquad B = {{ B | tex }}
 $$
 
+![Each step on your screen, with $y$ down, drawn by where it sends $e_1 = (1, 0)$ (blue) and $e_2 = (0, 1)$ (orange). These two arrows are the columns of its matrix.](figure:two_steps)
+
 A point is a column, and a matrix stands to the left of the point it moves.
 
 {% if stated == "words" -%}
