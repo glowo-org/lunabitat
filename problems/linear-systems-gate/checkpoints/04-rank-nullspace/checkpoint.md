@@ -1,6 +1,7 @@
 ---
 title: "Rank and null space: an estimate that went wrong"
 kind: answer
+skills: [rank-nullspace]
 fields: [kernel, k, one]
 label_kernel: "A basis of the null space of {% if case == 'landings' %}$M = {{ second.M | tex }}${% else %}$K = {{ second.K | tex }}${% endif %}: each vector on a row of its own, its three entries separated by spaces"
 label_k: "{% if case == 'landings' %}The ${{ 'y' if second.line == 'column' else 'x' }}$ coordinate of the one point that $F = {{ second.F | tex }}$ reaches on the output {{ second.line }} ${{ 'x' if second.line == 'column' else 'y' }} = {{ second.at }}${% else %}The $x'$ that every solution $r$ of $K r = {{ second.xs | tex }}$ gives the point $Q = ({{ second.Q | join(', ') }})$, which is $r \cdot ({{ second.Q | join(', ') }}, 1)${% endif %}"

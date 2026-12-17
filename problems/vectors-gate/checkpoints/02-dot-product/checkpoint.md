@@ -1,6 +1,7 @@
 ---
 title: "Dot product: an angle"
 kind: answer
+skills: [dot-product]
 fields: [angle]
 label_angle: "The angle of the triangle at the vertex ${{ angle_at }}$, in degrees, for $A = ({{ A | join(', ') }})$, $B = ({{ B | join(', ') }})$ and $C = ({{ C | join(', ') }})$"
 ---

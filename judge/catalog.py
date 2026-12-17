@@ -166,6 +166,15 @@ def check(problems: list[dict], syllabus: Path, all_slugs: set[str] | None = Non
         for s in skills:
             if s not in known:
                 errors.append(f"{p['slug']}: skill {s!r} is not in the syllabus (problems/syllabus/)")
+    by_slug = {p["slug"]: p for p in problems}
+    for t in topics:  # a gate checks each skill of its block in a checkpoint of its own (F-010): the roadmap reads them
+        g = by_slug.get(t["gate"] or "")
+        if not g:
+            continue
+        steps = [skills_of(c) for c in g.get("checkpoints") or []]
+        if any(len(s) != 1 for s in steps) or sorted(s[0] for s in steps if s) != sorted(t["skills"]):
+            errors.append(f"{g['slug']}: the gate of block {t['id']} needs one checkpoint per skill of the block, "
+                          f"each with `skills: [<that skill>]` in its checkpoint.md (block: {', '.join(t['skills'])})")
     return errors
 
 
