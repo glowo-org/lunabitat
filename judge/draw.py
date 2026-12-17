@@ -32,9 +32,10 @@ combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid tw
 `Plane.right_angle(vertex, a, b)` a square mark that shrinks with short legs; `angle(..., clamp=True)`
 keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the frame (a band);
 `Plane.sheet(u, v)` the grid two arrows draw across the whole plane, thinned where it would hatch;
-`Space.best_view(vectors)` a (turn, tilt) that shows arrows apart and off the axes; `Space.line`
+`Space.best_view(vectors, faces=[n])` a (turn, tilt) that shows arrows apart and off the axes, and
+faces open; in `Space`, `place(..., axes=True)` keeps a label off the axes and their names; `Space.line`
 a whole line of space within the box; `Space.project` where a point falls; `row(between=["+", "="])`
-a sign per gap. Labels take `\hat{q}`, `\bar{x}`, `\tilde{x}`, `\vec{v}`.
+a sign per gap. Labels take `\\hat{q}`, `\\bar{x}`, `\\tilde{x}`, `\\vec{v}`.
 `problems/columns-of-a-matrix/figures.py` uses them all.
 """
 from __future__ import annotations
@@ -468,7 +469,8 @@ class Plane(_Drawing):
 
             f.label(a1, "a_1", "blue", **f.place(a1, "a_1", avoid=[((0, 0), a1), ((0, 0), a2)]))
         """
-        axes = not isinstance(self, Space) if axes is None else axes
+        axes3 = isinstance(self, Space) and axes is True  # in space: keep off the three axes and their names
+        axes = not isinstance(self, Space) if axes is None else (axes and not isinstance(self, Space))
         X, Y = self.px(at)
         w, h = max(12.0, 7.6 * len(re.sub(r"[_^{}\\$]", "", text))), 16.0
 
@@ -484,6 +486,14 @@ class Plane(_Drawing):
             return dots
 
         dots = dotted(avoid)
+        if axes3:
+            (bx0, bx1), (by0, by1), (bz0, bz1) = self.box
+            ends = [(bx1, 0, 0), (0, by1, 0), (0, 0, bz1)]
+            dots += dotted([((0, 0, 0), e) for e in ends] + [((bx0, 0, 0), (0, 0, 0)), ((0, by0, 0), (0, 0, 0)), ((0, 0, bz0), (0, 0, 0))])
+            for e in ends:  # where `axes` writes the names, a little past each end
+                E, O = self.px(e), self.px((0, 0, 0))
+                L = math.hypot(E[0] - O[0], E[1] - O[1]) or 1
+                dots.append((E[0] + (E[0] - O[0]) / L * 12, E[1] + (E[1] - O[1]) / L * 12))
         soft = dotted([((self.x0, 0), (self.x1, 0)), ((0, self.y0), (0, self.y1))]) if axes else []
         if axes:  # the names of the two axes, where `axes` writes them
             (ax, ay), (bx, by) = self.px((self.x1, 0)), self.px((0, self.y1))
@@ -595,9 +605,10 @@ class Space(Plane):
         return self._project(p)
 
     @staticmethod
-    def best_view(vectors, turns=range(-170, 181, 10), tilts=(12, 18, 24, 30, 36), axes: bool = True):
+    def best_view(vectors, turns=range(-170, 181, 10), tilts=(12, 18, 24, 30, 36), axes: bool = True, faces=()):
         """The (turn, tilt) that shows `vectors` best: none seen end-on, none lying on another or on an
-        axis. Pass it on: `Space(..., turn=t, tilt=e)` with `t, e = Space.best_view([u, v, n])`."""
+        axis. Pass it on: `Space(..., turn=t, tilt=e)` with `t, e = Space.best_view([u, v, n])`.
+        `faces` are normals of flat shapes to show open, never edge-on (a triangle by its normal)."""
         vs = [tuple(float(c) for c in v) for v in vectors if any(v)]
         if axes:
             vs_axes = [(1.0, 0, 0), (0, 1.0, 0), (0, 0, 1.0)]
@@ -613,6 +624,12 @@ class Space(Plane):
                     x, y, z = p
                     return (ca * x - sa * y, ce * z + se * (sa * x + ca * y))
 
+                if faces:  # how squarely each face is seen: its normal against the line of sight
+                    sight = (-sa * ce, -ca * ce, se)
+                    opens = [abs(sum(a_ * b_ for a_, b_ in zip(n, sight))) / (math.sqrt(sum(c * c for c in n)) or 1)
+                             for n in faces]
+                    if min(opens) < 0.35:
+                        continue
                 shown = [proj(v) for v in vs + vs_axes]
                 lengths = [math.hypot(*q) / (math.hypot(*v) or 1) for q, v in zip(shown, vs + vs_axes)]
                 if min(lengths) < 1e-6:
@@ -624,7 +641,7 @@ class Space(Plane):
                             continue  # the axes against each other
                         d = abs(math.atan2(shown[i][1], shown[i][0]) - math.atan2(shown[j][1], shown[j][0])) % (2 * math.pi)
                         gap = min(gap, d, 2 * math.pi - d)
-                score = min(min(lengths[:len(vs)] or [1.0]), 1.0) * 0.5 + gap
+                score = min(min(lengths[:len(vs)] or [1.0]), 1.0) * 0.5 + gap + (min(min(opens), 0.8) if faces else 0)
                 if score > best:
                     best, pick = score, (t, e)
         return pick
