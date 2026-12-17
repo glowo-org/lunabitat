@@ -290,7 +290,10 @@ def _translation(slug: str, lang: str, p: dict) -> dict:
     except Exception as e:  # verify reports it
         drawn = {}
         print(f"figures of {slug} ({lang}): {e}", file=sys.stderr)
-    return {"title": meta.get("title", p["title"]), "statement": statement, "checkpoints": steps, "figures": drawn}
+    pages = [folder / "problem.md", *(f for d in checkpoint_dirs(slug) for f in (d / "checkpoint.md", d / "after.md") if f.is_file())]
+    complete = all(translated(f, lang) != f for f in pages)  # else some pages show in English
+    return {"title": meta.get("title", p["title"]), "statement": statement, "checkpoints": steps, "figures": drawn,
+            "complete": complete}
 
 
 FIGURE = re.compile(r"^!\[[^\]\n]*\]\(figure:([\w-]+)\)[ \t]*$", re.M)

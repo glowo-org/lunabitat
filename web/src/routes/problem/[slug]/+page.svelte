@@ -78,6 +78,14 @@
 	</article>
 
 	<aside>
+		{#if data.warnings.length}
+			<section class="panel warnings" aria-label="Warnings">
+				<h3>Warnings</h3>
+				<ul>
+					{#each data.warnings as w (w)}<li>{w}</li>{/each}
+				</ul>
+			</section>
+		{/if}
 		<section class="panel">
 			<h3>Tags</h3>
 			<div class="tags">
@@ -182,6 +190,16 @@
 	}
 	.start .muted {
 		font-size: 0.9em;
+	}
+	.warnings {
+		border-left: 3px solid var(--warn);
+	}
+	.warnings ul {
+		margin: 0;
+		padding-left: 1.1rem;
+		display: grid;
+		gap: 0.35rem;
+		font-size: 0.92em;
 	}
 	aside {
 		display: grid;

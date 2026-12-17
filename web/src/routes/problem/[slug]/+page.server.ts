@@ -4,7 +4,19 @@ import { requireUser } from '$lib/server/guard';
 import { renderMarkdown } from '$lib/server/markdown';
 import { contentLang } from '$lib/server/lang';
 import { checkpointOf, deliverable, getProblem, getSamples, listProblems, localize, similarTo } from '$lib/server/problems';
+import type { ContentLang, Problem } from '$lib/types';
 import type { PageServerLoad } from './$types';
+
+/** What the learner should know before reading the problem: shown in a box above its tags. */
+function warningsFor(p: Problem, lang: ContentLang): string[] {
+	const out: string[] = [];
+	if (lang !== 'en') {
+		const t = p.translations?.[lang];
+		if (!t) out.push('This problem has no Vietnamese translation yet, so it is shown in English.');
+		else if (!t.complete) out.push('Some pages of this problem have no Vietnamese translation yet; they are shown in English.');
+	}
+	return out;
+}
 
 export const load: PageServerLoad = async ({ params, locals, cookies }) => {
 	const user = requireUser(locals);
@@ -15,7 +27,8 @@ export const load: PageServerLoad = async ({ params, locals, cookies }) => {
 	const common = {
 		similar: similarTo(problem, await listProblems()),
 		recent: await listEntries(user.id, problem.slug, 5),
-		html: renderMarkdown(problem.statement, problem.figures)
+		html: renderMarkdown(problem.statement, problem.figures),
+		warnings: warningsFor(listed, lang)
 	};
 	if (problem.checkpoints?.length) {
 		// D-014: the statement is an overview; the checkpoints' briefs are pages of an attempt.
