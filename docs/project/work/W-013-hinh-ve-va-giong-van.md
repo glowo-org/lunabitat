@@ -25,11 +25,11 @@ Two more for quick feedback (owner, 2026-12-15, revised by Opus 5.5 instead of F
 
 Those two were merged (PR #35) before their review. Review afterwards (Opus 5.5): `build-a-transform`'s checkpoint 4 brief drew v0's shear factor (k = 1/2); figures true on all 30 variants otherwise; layout, wording and `warp-affine` fixes. The composers apply them on `claude/review-visual`; lessons in AUTHORING §2; `draw.py` gained `turn_arrow(head=False)` and `arc_segments`.
 
-Rollout (owner, 2026-12-17: D-020 A, all of them) on `claude/linalg-style`. For each of the 13 other linear-algebra problems: an Opus reviser (figures, voice), an Opus reviewer (one at a time), then the reviser applies the findings and adds the Vietnamese translation (D-021). At most 3 agents at once. Order by block:
+Rollout (owner, 2026-12-17: D-020 A, all of them) on `claude/linalg-style`. For each of the 13 other linear-algebra problems: an Opus reviser (figures, voice), an Opus reviewer (one at a time), then the reviser applies the findings and adds the Vietnamese translation (D-021). At most 3 agents at once; for this rollout the owner allowed 7 (2026-12-17), reviewers still one at a time. Order by block:
 - vectors: `mix-two-colours`, `descriptor-angles`, `split-along-a-line`, `cross-product-lines`, `vectors-gate`;
 - linear-maps: `rows-and-transposes`, `rotate-about-centre`, `linear-maps-gate`;
 - linear-systems: `eliminate-by-hand`, `area-scale-and-inverse`, `count-the-solutions`, `lu-partial-pivoting` (code), `linear-systems-gate`.
 
-**Done in the rollout**: `mix-two-colours`.
+**Done in the rollout**: `mix-two-colours`, `split-along-a-line`.
 
 **Traps**: a figure must never draw what a field asks for (the answer). SVG goes on one line in the markdown, or a blank line inside it ends marked's HTML block.
