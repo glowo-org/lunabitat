@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 8
 
@@ -30,5 +31,5 @@ WRONG = [
 ]
 WHY = {
     "en": "In a flat area the result is the pixel value times the sum of the kernel: {{ total }} times as bright. A blur should leave flat areas alone, so the sum must be 1.",
-    "vi": "Ở vùng phẳng, kết quả là giá trị điểm ảnh nhân với tổng của kernel: sáng gấp {{ total }} lần. Phép làm mờ phải giữ nguyên vùng phẳng, nên tổng phải bằng 1.",
+    "vi": "Ở vùng phẳng, kết quả là giá trị điểm ảnh nhân với tổng của kernel: độ sáng bị nhân với {{ total }}. Phép làm mờ phải giữ nguyên vùng phẳng, nên tổng phải bằng 1.",
 }

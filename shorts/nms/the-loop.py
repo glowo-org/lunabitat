@@ -2,6 +2,7 @@
 KIND = "order"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {"en": "Put the steps of greedy NMS in order.", "vi": "Xếp các bước của NMS tham lam theo đúng thứ tự."}
 STEPS = [

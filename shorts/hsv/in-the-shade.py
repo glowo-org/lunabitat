@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "A shadow multiplies $R$, $G$ and $B$ of a coloured pixel by the same factor, 0.5. What changes in HSV?",
@@ -14,6 +15,6 @@ WRONG = [
     ({"en": "nothing", "vi": "không gì cả"}, {"en": "The pixel does get darker: its maximum is halved.", "vi": "Điểm ảnh có tối đi: giá trị lớn nhất giảm một nửa."}),
 ]
 WHY = {
-    "en": "The maximum is halved, and $H$ and $S$ are ratios of differences. That is why a threshold on hue survives changing light.",
-    "vi": "Giá trị lớn nhất giảm một nửa, còn $H$ và $S$ là tỉ số của các hiệu. Vì vậy ngưỡng đặt trên sắc độ chịu được ánh sáng thay đổi.",
+    "en": "The maximum is halved, but $H$ and $S$ are ratios, so the factor cancels. That is why a threshold on hue survives changing light.",
+    "vi": "Giá trị lớn nhất giảm một nửa, còn $H$ và $S$ là các tỉ số nên hệ số bị triệt tiêu. Vì vậy ngưỡng đặt trên sắc độ chịu được ánh sáng thay đổi.",
 }

@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "For which $(R, G, B)$ does the hue say nothing about the colour? Tick all.",

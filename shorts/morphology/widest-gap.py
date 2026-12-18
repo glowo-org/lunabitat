@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 10
 
@@ -31,8 +32,8 @@ def check(p):
 
 
 ASK = {
-    "en": "{% if closing %}A crack runs through a large white area. How wide can it be, in pixels, so that a closing with a ${{ k }} \\times {{ k }}$ square still fills it?{% else %}A long white bar crosses a black image. How thick can it be, in pixels, so that an opening with a ${{ k }} \\times {{ k }}$ square still removes it?{% endif %}",
-    "vi": "{% if closing %}Một vết nứt chạy ngang qua vùng trắng lớn. Nó rộng nhất bao nhiêu điểm ảnh để phép đóng (closing) với hình vuông ${{ k }} \\times {{ k }}$ vẫn lấp được?{% else %}Một thanh trắng dài vắt qua ảnh đen. Nó dày nhất bao nhiêu điểm ảnh để phép mở (opening) với hình vuông ${{ k }} \\times {{ k }}$ vẫn xoá được?{% endif %}",
+    "en": "{% if closing %}A straight vertical crack runs through a large white area. What is the widest it can be, in pixels, so that a closing with a{{ 'n' if k == 11 }} ${{ k }} \\times {{ k }}$ square still fills it?{% else %}A long vertical white bar crosses a black image. What is the thickest it can be, in pixels, so that an opening with a{{ 'n' if k == 11 }} ${{ k }} \\times {{ k }}$ square still removes it?{% endif %}",
+    "vi": "{% if closing %}Một vết nứt thẳng đứng chạy qua vùng trắng lớn. Nó rộng nhất bao nhiêu điểm ảnh để phép đóng (closing) với hình vuông ${{ k }} \\times {{ k }}$ vẫn lấp được?{% else %}Một thanh trắng dài, thẳng đứng, vắt qua ảnh đen. Nó dày nhất bao nhiêu điểm ảnh để phép mở (opening) với hình vuông ${{ k }} \\times {{ k }}$ vẫn xoá được?{% endif %}",
 }
 ANSWER = "answer"
 SLIPS = [

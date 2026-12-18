@@ -3,6 +3,7 @@ ALSO = ["separable-filter"]
 KIND = "number"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 8
 
@@ -20,7 +21,7 @@ def check(p):
 
 
 ASK = {
-    "en": "You blur with a ${{ n }} \\times {{ n }}$ Gaussian the fast way, as two 1D passes. How many multiplications does each pixel cost?",
+    "en": "You blur with a{{ 'n' if n == 11 }} ${{ n }} \\times {{ n }}$ Gaussian the fast way, as two 1D passes. How many multiplications does each pixel cost?",
     "vi": "Bạn làm mờ bằng Gauss ${{ n }} \\times {{ n }}$ theo cách nhanh, gồm hai lượt 1D. Mỗi điểm ảnh tốn bao nhiêu phép nhân?",
 }
 ANSWER = "answer"

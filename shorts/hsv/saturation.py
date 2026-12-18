@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -30,7 +31,7 @@ ANSWER = "answer"
 SLIPS = [
     ("chroma", {"en": "Divide that by the maximum.", "vi": "Còn phải chia số đó cho giá trị lớn nhất."}),
     ("mx", {"en": "That is the value $V$.", "vi": "Đó là độ sáng $V$."}),
-    ("ratio", {"en": "That is $\\min / \\max$. The saturation is what is missing to 1.", "vi": "Đó là $\\min / \\max$. Độ bão hoà là phần còn thiếu để đủ 1."}),
+    ("ratio", {"en": "That is $\\min / \\max$. The saturation is 1 minus that.", "vi": "Đó là $\\min / \\max$. Độ bão hoà bằng 1 trừ số đó."}),
 ]
 WHY = {
     "en": r"$S = \tfrac{\max - \min}{\max} = \tfrac{ {{ mx | num }} - {{ mn | num }} }{ {{ mx | num }} } = {{ answer | num }}$. The middle channel does not matter.",

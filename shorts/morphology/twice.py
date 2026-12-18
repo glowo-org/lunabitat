@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "You open a mask with a square, then open the result again with the same square. What does the second opening do?",

@@ -3,6 +3,7 @@ ALSO = ["color-segmentation"]
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 6
 
@@ -21,7 +22,7 @@ def check(p):
 
 
 ASK = {
-    "en": "You want every pixel whose hue $H$ (0 to 360) is within ${{ t }}^\\circ$ of pure red. Which rule does it?",
+    "en": "You want every pixel whose hue $H$ (0 to 360) is less than ${{ t }}^\\circ$ from pure red. Which rule does it?",
     "vi": "Bạn muốn lấy mọi điểm ảnh có sắc độ $H$ (0 đến 360) cách đỏ thuần chưa tới ${{ t }}^\\circ$. Quy tắc nào đúng?",
 }
 RIGHT = {"en": "$H < {{ t }}$ or $H > {{ u }}$", "vi": "$H < {{ t }}$ hoặc $H > {{ u }}$"}

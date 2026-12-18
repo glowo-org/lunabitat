@@ -2,8 +2,9 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
-COUNT = 6
+COUNT = 12
 
 
 def make(rng):
@@ -28,7 +29,7 @@ RIGHT = {lang: "{% if up %}" + MORE[lang] + "{% else %}" + FEWER[lang] + "{% end
 WRONG = [
     ({lang: "{% if up %}" + FEWER[lang] + "{% else %}" + MORE[lang] + "{% endif %}" for lang in MORE},
      {"en": "The other way: a box goes only when its IoU is above the threshold.", "vi": "Ngược lại: một hộp chỉ bị loại khi IoU của nó vượt ngưỡng."}),
-    ({"en": "more boxes with a low score", "vi": "nhiều hộp điểm thấp hơn, dù đứng riêng"}, {"en": "A box that stands alone is always kept, whatever the IoU threshold. Low scores are cut by another threshold.", "vi": "Hộp đứng một mình luôn được giữ, dù ngưỡng IoU là bao nhiêu. Điểm thấp bị cắt bởi một ngưỡng khác."}),
+    ({"en": "more of the low-score boxes that stand alone", "vi": "nhiều hộp điểm thấp đứng riêng hơn"}, {"en": "A box that stands alone is always kept, whatever the IoU threshold. Low scores are cut by another threshold.", "vi": "Hộp đứng một mình luôn được giữ, dù ngưỡng IoU là bao nhiêu. Điểm thấp bị cắt bởi một ngưỡng khác."}),
     ({"en": "the same boxes, with new scores", "vi": "vẫn các hộp đó, với điểm mới"}, {"en": "NMS never changes a score. It only keeps or removes.", "vi": "NMS không bao giờ đổi điểm. Nó chỉ giữ hoặc bỏ."}),
 ]
 WHY = {

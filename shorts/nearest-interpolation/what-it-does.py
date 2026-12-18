@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "You enlarge an image by nearest neighbour. What is true of the result? Tick all.",

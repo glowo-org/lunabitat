@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "All scores are different. Which of these can change which boxes NMS keeps? Tick all.",

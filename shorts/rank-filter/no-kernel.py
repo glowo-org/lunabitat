@@ -3,9 +3,10 @@ ALSO = ["cross-correlation"]
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
-    "en": "Which of these can not be written as sliding one fixed kernel over the image?",
+    "en": "Which of these cannot be written as sliding one fixed kernel over the image?",
     "vi": "Phép nào không thể viết thành việc trượt một kernel cố định trên ảnh?",
 }
 RIGHT = {"en": "the median of a $3 \\times 3$ window", "vi": "trung vị của cửa sổ $3 \\times 3$"}

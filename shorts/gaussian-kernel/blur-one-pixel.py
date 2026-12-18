@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -21,7 +22,7 @@ def check(p):
 
 ASK = {
     "en": r"Three pixels in a row are $({{ row | join(', ') }})$. Blur them with the kernel $(1, 2, 1)$, normalised. What does the middle one become?",
-    "vi": r"Ba điểm ảnh liền nhau là $({{ row | join(', ') }})$. Làm mờ chúng bằng kernel $(1, 2, 1)$ đã chuẩn hoá. Điểm ở giữa trở thành bao nhiêu?",
+    "vi": r"Ba điểm ảnh liền nhau là $({{ row | join(', ') }})$. Làm mờ chúng bằng kernel $(1, 2, 1)$ đã chuẩn hoá. Điểm ảnh ở giữa trở thành bao nhiêu?",
 }
 ANSWER = "answer"
 SLIPS = [("total", {"en": "The kernel is not normalised yet: divide by its sum, 4.", "vi": "Kernel chưa được chuẩn hoá: chia cho tổng của nó, là 4."})]

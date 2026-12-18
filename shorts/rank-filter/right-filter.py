@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "A scan has sharp black text and about 5% of its pixels jumped to pure white or pure black. Which filter cleans it best?",

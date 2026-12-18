@@ -3,11 +3,12 @@ ALSO = ["nearest-interpolation"]
 KIND = "line"
 SECONDS = 30
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 10
 BUGS = {
     1: ("src = i * {a} / {b}", "Without the half pixel the corners line up instead of the centres.", "Thiếu nửa điểm ảnh thì các góc được căn thẳng, không phải các tâm."),
-    2: ("src = np.ceil(src).astype(int)", "Rounding up takes the next pixel, and at the end there is none.", "Làm tròn lên thì lấy điểm ảnh kế tiếp, mà ở cuối thì không còn điểm nào."),
+    2: ("src = np.ceil(src).astype(int)", "From the left edge, pixel k covers k to k + 1. Rounding up takes the pixel after the right one.", "Tính từ mép trái, điểm ảnh k phủ từ k đến k + 1. Làm tròn lên thì lấy nhầm điểm ảnh kế sau."),
 }
 
 

@@ -2,6 +2,7 @@
 KIND = "order"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 8
 WHEEL = [("orange", "cam", 30), ("yellow", "vàng", 60), ("green", "xanh lục", 120), ("cyan", "xanh lơ (cyan)", 180), ("blue", "xanh lam", 240), ("magenta", "hồng tím (magenta)", 300)]

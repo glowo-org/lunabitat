@@ -2,14 +2,15 @@
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
-    "en": "You may build integral images of anything you like. Which of these can you then read for any window in constant time? Tick all.",
-    "vi": "Bạn được dựng ảnh tích phân của bất cứ thứ gì. Sau đó, đại lượng nào đọc được trong thời gian không đổi với mọi cửa sổ? Chọn tất cả.",
+    "en": "The pixels are real numbers. You may build two integral images, of any values computed pixel by pixel. Which of these can you then read for any window in constant time? Tick all.",
+    "vi": "Các điểm ảnh là số thực. Bạn được dựng hai ảnh tích phân, của giá trị nào tính theo từng điểm ảnh cũng được. Sau đó, đại lượng nào đọc được trong thời gian không đổi với mọi cửa sổ? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "the mean", "vi": "trung bình"},
-    {"en": "how many pixels of a mask are on", "vi": "số điểm ảnh đang bật của một mask"},
+    {"en": "how many pixels are above 0.5", "vi": "số điểm ảnh lớn hơn 0.5"},
     {"en": "the variance", "vi": "phương sai"},
 ]
 WRONG = [

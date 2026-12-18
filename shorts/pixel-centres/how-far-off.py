@@ -2,12 +2,13 @@
 KIND = "number"
 SECONDS = 30
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 8
 
 
 def make(rng):
-    s = int(rng.choice([2, 3, 4, 5, 6, 8, 9, 10, 16]))
+    s = int(rng.choice([3, 4, 5, 6, 8, 9, 10, 16]))
     return {"s": s, "answer": (s - 1) / 2, "half": 0.5, "full": s / 2}
 
 
@@ -22,7 +23,7 @@ ASK = {
 }
 ANSWER = "answer"
 SLIPS = [
-    ("half", {"en": "The half pixel is an output pixel: it gets scaled too.", "vi": "Nửa điểm ảnh đó là của ảnh ra: nó cũng được nhân tỉ lệ."}),
+    ("half", {"en": "The first 0.5 is half an output pixel: it gets scaled too.", "vi": "Số 0.5 đầu tiên là nửa điểm ảnh của ảnh ra: nó cũng được nhân tỉ lệ."}),
     ("full", {"en": "Do not forget the $-0.5$ at the end.", "vi": "Đừng quên $-0.5$ ở cuối."}),
 ]
 WHY = {

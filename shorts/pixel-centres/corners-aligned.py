@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 8
 SIZES = [(5, 9), (9, 5), (9, 3), (5, 3), (3, 5), (7, 4), (4, 7), (13, 4), (11, 6), (6, 11), (3, 9), (9, 17)]
@@ -20,7 +21,7 @@ def check(p):
 
 
 ASK = {
-    "en": "A row of {{ n_in }} pixels is resized to {{ n_out }} so that the first centres fall on each other and the last ones too (align corners). How many input pixels lie between two neighbouring samples?",
+    "en": "A row of {{ n_in }} pixels is resized to {{ n_out }} so that the first centres fall on each other and the last ones too (align corners). How far apart are two neighbouring samples, in input pixels?",
     "vi": "Một hàng {{ n_in }} điểm ảnh được đổi cỡ thành {{ n_out }} sao cho hai tâm đầu trùng nhau và hai tâm cuối cũng vậy (align corners). Hai mẫu kề nhau cách nhau bao nhiêu điểm ảnh của ảnh vào?",
 }
 ANSWER = "answer"

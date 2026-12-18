@@ -16,10 +16,11 @@ updated: 2026-12-18
 - Rules in `web/src/lib/memory/`: one wrong answer alone counts for nothing; it brings a second question on that skill later. Slow is relative to the learner's own pace. Guessable kinds weigh less. Only learnt skills are asked.
 - Page `/shorts`; `/dev/shorts` shows every question with its key, for authors and reviewers.
 
-**Done**: memory model and view (94b36b6); bank, checks, page, picker and memory feed; 24 questions on `linear-combination`, `matrix-vector`, `transforms-2d`; `web/scripts/e2e-shorts.mjs`.
+**Done**: memory model and view; bank, checks, page, picker and memory feed; `web/scripts/e2e-shorts.mjs`; 82 questions on 11 skills, all written by Opus and reviewed by another Opus that answered them blind first (82 and 106 entries, no wrong key); the findings are applied. A simulated first session on the owner's production history: 8 faded skills, none left after 25 questions, about 9 minutes.
 
-Reviewed (2026-12-18): an Opus reviewer answered 82 entries blind, all as the keys; its findings are applied. Five questions became another kind in doing so and go with the next review (no `REVIEWER` yet): `find-the-weights`, `split-the-input`, `as-columns`, `quarter-turn`, `matrix-from-images`.
-
-**Next**: ask the owner to push and open the PR (branches `claude/newest-first`, `claude/skill-memory`, `claude/shorts` are stacked; one PR from the last). Migration 009 runs with the deploy. Then fill the pilot to about 100, with a brief for GPT-6.2 Sol on two skills.
+**Next**:
+1. The owner's OK to push and open the PR (branches `claude/newest-first`, `claude/skill-memory`, `claude/shorts` are stacked; one PR from the last). Migration 009 runs with the deploy.
+2. Once it is on main, the owner sends `data/drafts/shorts/brief-gpt-6.2-sol.md` to GPT-6.2 Sol: 16 questions on `segmentation-metrics` and `otsu`, on branch `gpt/shorts-metrics-otsu`. Read its files before running them, then the same blind review.
+3. The owner tries it for a week or two; then decide how to widen (F-012).
 
 **Pilot skills** (owner, 2026-12-18: skills already learnt): the three above, then `integral-image`, `gaussian-kernel`, `nms`, `morphology`, `rank-filter`, `hsv`, `pixel-centres` with `nearest-interpolation` (Opus writes them), `segmentation-metrics` and `otsu` (kept for GPT-6.2 Sol, as a trial against Claude's; the owner keeps GPT-6.3 Astra for ideas).

@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 8
 
@@ -21,12 +22,12 @@ def check(p):
 
 
 ASK = {
-    "en": "{{ n }} boxes stand in a row, scores falling from left to right. Each overlaps only its direct neighbours, with IoU {{ iou }}. NMS with threshold 0.5 keeps how many?",
-    "vi": "{{ n }} hộp xếp thành hàng, điểm giảm dần từ trái sang phải. Mỗi hộp chỉ chồng lên hai hộp kề nó, với IoU {{ iou }}. NMS với ngưỡng 0.5 giữ lại bao nhiêu hộp?",
+    "en": "{{ n }} boxes stand in a row, scores falling from left to right. Direct neighbours have IoU {{ iou }}, all other pairs less than 0.5. NMS with threshold 0.5 keeps how many?",
+    "vi": "{{ n }} hộp xếp thành hàng, điểm giảm dần từ trái sang phải. Hai hộp kề nhau có IoU {{ iou }}, mọi cặp khác dưới 0.5. NMS với ngưỡng 0.5 giữ lại bao nhiêu hộp?",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("one", {"en": "The first box removes only its neighbour. The third does not overlap it.", "vi": "Hộp đầu chỉ loại hộp kề nó. Hộp thứ ba không chồng lên nó."}),
+    ("one", {"en": "The first box removes only its neighbour. The third overlaps it too little.", "vi": "Hộp đầu chỉ loại hộp kề nó. Hộp thứ ba chồng lên nó quá ít."}),
     ("n", {"en": "IoU {{ iou }} is over the threshold, so neighbours do remove each other.", "vi": "IoU {{ iou }} vượt ngưỡng, nên các hộp kề nhau có loại nhau."}),
 ]
 WHY = {

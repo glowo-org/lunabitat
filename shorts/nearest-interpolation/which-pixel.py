@@ -3,11 +3,12 @@ ALSO = ["pixel-centres"]
 KIND = "number"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
     while True:
-        a, b = int(rng.integers(3, 13)), int(rng.integers(3, 13))
+        a, b = int(rng.integers(3, 13)), int(rng.choice([2, 4, 5, 8, 10]))  # halves, quarters, tenths
         i = int(rng.integers(1, b))
         right, corner = ((2 * i + 1) * a) // (2 * b), (i * a) // b
         if a != b and right != corner and ((2 * i + 1) * a) % (2 * b):

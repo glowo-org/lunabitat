@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "Black and white image, $3 \\times 3$ median. What comes out exactly as it went in? Tick all.",
@@ -9,10 +10,10 @@ ASK = {
 }
 RIGHT = [
     {"en": "a straight edge between two large areas", "vi": "cạnh thẳng giữa hai vùng lớn"},
-    {"en": "a white line 2 pixels thick", "vi": "đường trắng dày 2 điểm ảnh"},
+    {"en": "the middle of a long vertical white line, 2 pixels thick", "vi": "phần giữa của một đường trắng dọc, dài, dày 2 điểm ảnh"},
 ]
 WRONG = [
-    ({"en": "a white line 1 pixel thick", "vi": "đường trắng dày 1 điểm ảnh"}, {"en": "The thin line fills 3 of the 9 pixels, so black wins.", "vi": "Đường mảnh chiếm 3 trong 9 điểm, nên đen thắng."}),
+    ({"en": "the middle of a long vertical white line, 1 pixel thick", "vi": "phần giữa của một đường trắng dọc, dài, dày 1 điểm ảnh"}, {"en": "The thin line fills 3 of the 9 pixels, so black wins.", "vi": "Đường mảnh chiếm 3 trong 9 điểm, nên đen thắng."}),
     ({"en": "the corner of a large white square", "vi": "góc của một hình vuông trắng lớn"}, {"en": "At the corner pixel only 4 of 9 are white, so it turns black.", "vi": "Ở điểm góc chỉ có 4 trong 9 điểm trắng, nên nó thành đen."}),
     ({"en": "a single white pixel", "vi": "một điểm trắng đơn lẻ"}, {"en": "The single pixel is 1 against 8.", "vi": "Điểm đơn lẻ là 1 chọi 8."}),
 ]

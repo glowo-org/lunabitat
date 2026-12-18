@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 NAMES = "ABC"
 
@@ -20,6 +21,9 @@ def make(rng):
     while True:
         near = lambda: round(float(rng.choice([t + 0.1, t + 0.2, t - 0.1, t - 0.2, 0.1])), 1)  # noqa: E731
         over = {(0, 1): near(), (0, 2): near(), (1, 2): near()}
+        gaps = sorted(1 - v for v in over.values())
+        if gaps[2] > gaps[0] + gaps[1] + 1e-9:  # 1 - IoU is a distance: no three boxes have these numbers
+            continue
         kept = greedy(over, t)
         chain = over[(0, 1)] > t and over[(1, 2)] > t >= over[(0, 2)]
         if not (chain or rng.random() < 0.25):
@@ -59,6 +63,6 @@ ASK = {
 RIGHT = "{{ right }}"
 WRONG = [("{{ wrong[%d] }}" % k, {"en": "{{ slip_en[%d] }}" % k, "vi": "{{ slip_vi[%d] }}" % k}) for k in range(3)]
 WHY = {
-    "en": "A is kept first. {% if b_gone %}It removes B, and a removed box removes nothing: C only has to clear A.{% else %}B is close to A but not over the threshold, so it stays. C has to clear both.{% endif %}",
+    "en": "A is kept first. {% if b_gone %}It removes B, and a removed box removes nothing: C only has to clear A.{% else %}B overlaps A, but not over the threshold, so it stays. C has to clear both.{% endif %}",
     "vi": "A được giữ trước. {% if b_gone %}Nó loại B, và hộp đã bị loại thì không loại được ai: C chỉ cần không chồng quá nhiều lên A.{% else %}B chồng lên A nhưng không quá ngưỡng, nên ở lại. C phải không chồng quá nhiều lên cả hai.{% endif %}",
 }

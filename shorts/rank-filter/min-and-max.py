@@ -3,6 +3,7 @@ ALSO = ["morphology"]
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 6
 

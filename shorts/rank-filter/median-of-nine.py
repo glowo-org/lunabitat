@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -23,11 +24,11 @@ def check(p):
 
 ASK = {
     "en": r"A median filter looks at the window ${{ w | tex }}$. What does the centre pixel become?",
-    "vi": r"Bộ lọc trung vị nhìn vào cửa sổ ${{ w | tex }}$. Điểm ở giữa trở thành bao nhiêu?",
+    "vi": r"Bộ lọc trung vị nhìn vào cửa sổ ${{ w | tex }}$. Điểm ảnh ở giữa trở thành bao nhiêu?",
 }
 ANSWER = "answer"
 SLIPS = [("centre", {"en": "That is the pixel as it was. The median is the middle of the sorted values, not of the window.", "vi": "Đó là giá trị cũ. Trung vị đứng giữa dãy đã sắp xếp, không phải giữa cửa sổ."})]
 WHY = {
-    "en": "Sorted: ${{ sorted | join(', ') }}$. The fifth of nine is {{ answer }}. The 0s and 99s end up at the two ends, where they do no harm.",
-    "vi": "Sắp xếp lại: ${{ sorted | join(', ') }}$. Số thứ năm trong chín số là {{ answer }}. Các số 0 và 99 dồn về hai đầu, nên không gây hại.",
+    "en": "Sorted: ${{ sorted | join(', ') }}$. The fifth of nine is {{ answer }}. A 0 or a 99 from the noise lands at an end of the row, where it does no harm.",
+    "vi": "Sắp xếp lại: ${{ sorted | join(', ') }}$. Số thứ năm trong chín số là {{ answer }}. Số 0 hay 99 do nhiễu đều bị dồn về một đầu của dãy, nên không gây hại.",
 }

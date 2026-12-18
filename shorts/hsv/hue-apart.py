@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -27,6 +28,6 @@ ASK = {
 ANSWER = "answer"
 SLIPS = [("straight", {"en": "That is the long way round. The hue is an angle on a circle.", "vi": "Đó là đi đường vòng. Sắc độ là một góc trên đường tròn."})]
 WHY = {
-    "en": "From {{ a }} it is {{ to_top }} up to 360, which is 0 again, and {{ b }} more: {{ answer }}. Both look reddish, although the numbers are far apart.",
-    "vi": "Từ {{ a }} đi {{ to_top }} nữa là tới 360, tức là lại về 0, rồi thêm {{ b }}: {{ answer }}. Cả hai đều ngả đỏ, dù hai con số cách xa nhau.",
+    "en": "From {{ a }} it is {{ to_top }} up to 360, which is 0 again{% if b %}, and {{ b }} more: {{ answer }}{% endif %}. Two hues are never more than 180 apart.",
+    "vi": "Từ {{ a }} đi {{ to_top }} nữa là tới 360, tức là lại về 0{% if b %}, rồi thêm {{ b }}: {{ answer }}{% endif %}. Hai sắc độ không bao giờ cách nhau quá 180.",
 }

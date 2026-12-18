@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -28,7 +29,7 @@ ASK = {
 }
 ANSWER = "answer"
 SLIPS = [
-    ("late", {"en": "That includes one row and one column too many. Row {{ y }} and column {{ x }} of the image are not in it.", "vi": "Cách đó tính thừa một hàng và một cột. Hàng {{ y }} và cột {{ x }} của ảnh không nằm trong tổng."}),
+    ("late", {"en": "That goes too far: {% if y < 3 %}row {{ y }}{% endif %}{% if y < 3 and x < 3 %} and {% endif %}{% if x < 3 %}column {{ x }}{% endif %} of the image {{ 'are' if y < 3 and x < 3 else 'is' }} not in it.", "vi": "Cách đó tính thừa: {% if y < 3 %}hàng {{ y }}{% endif %}{% if y < 3 and x < 3 %} và {% endif %}{% if x < 3 %}cột {{ x }}{% endif %} của ảnh không nằm trong tổng."}),
     ("pixel", {"en": "That is one pixel. $S$ holds the sum of everything above and to the left.", "vi": "Đó là một điểm ảnh. $S$ giữ tổng của mọi thứ ở phía trên và bên trái."}),
 ]
 WHY = {

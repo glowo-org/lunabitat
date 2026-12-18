@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 8
 
@@ -20,7 +21,7 @@ def check(p):
 
 
 ASK = {
-    "en": "A median filter with a ${{ h }} \\times {{ w }}$ window runs over a flat gray area with white specks. How many white pixels can one window hold and still give gray?",
+    "en": "A median filter with a ${{ h }} \\times {{ w }}$ window runs over a flat gray area with white specks. At most how many white pixels can one window hold and still give gray?",
     "vi": "Bộ lọc trung vị với cửa sổ ${{ h }} \\times {{ w }}$ chạy trên vùng xám phẳng có các đốm trắng. Một cửa sổ chứa được nhiều nhất bao nhiêu điểm trắng mà vẫn cho ra xám?",
 }
 ANSWER = "answer"

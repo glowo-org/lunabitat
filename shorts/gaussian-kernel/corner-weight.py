@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 8
 
@@ -29,6 +30,6 @@ SLIPS = [
     ("line", {"en": "A Gaussian does not fall by equal amounts. Each step multiplies.", "vi": "Gauss không giảm những lượng bằng nhau. Mỗi bước là một phép nhân."}),
 ]
 WHY = {
-    "en": "The squared distance is 2 instead of 1, and distances add in the exponent. So the weight is ${{ side }} \\cdot {{ side }} = {{ answer | num }}$: one step across times one step down.",
-    "vi": "Bình phương khoảng cách là 2 thay vì 1, và các khoảng cách cộng lại ở số mũ. Nên hệ số là ${{ side }} \\cdot {{ side }} = {{ answer | num }}$: một bước ngang nhân một bước dọc.",
+    "en": "A corner is one step across and one step down. The squared distances add in the exponent, so the weights multiply: ${{ side }} \\cdot {{ side }} = {{ answer | num }}$.",
+    "vi": "Góc cách tâm một bước ngang và một bước dọc. Bình phương các khoảng cách cộng lại ở số mũ, nên các hệ số nhân với nhau: ${{ side }} \\cdot {{ side }} = {{ answer | num }}$.",
 }

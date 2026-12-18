@@ -3,6 +3,7 @@ ALSO = ["iou"]
 KIND = "number"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 8
 # widths and shifts whose IoU (w - s) / (w + s) is a short decimal
@@ -20,8 +21,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Two boxes of the same height are {{ w }} wide. The second, with the lower score, sits {{ s }} further right. NMS removes it when the threshold is below which value?",
-    "vi": "Hai hộp cao bằng nhau, cùng rộng {{ w }}. Hộp thứ hai, điểm thấp hơn, nằm lệch sang phải {{ s }}. NMS loại nó khi ngưỡng nhỏ hơn giá trị nào?",
+    "en": "A box is {{ w }} wide. A second box, with a lower score, is the same box moved {{ s }} to the right. NMS removes the second when the threshold is below which value?",
+    "vi": "Một hộp rộng {{ w }}. Hộp thứ hai, điểm thấp hơn, chính là hộp đó dịch sang phải {{ s }}. NMS loại hộp thứ hai khi ngưỡng nhỏ hơn giá trị nào?",
 }
 ANSWER = "answer"
 SLIPS = [

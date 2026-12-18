@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 30
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 RIGHT_CODE = ["S = np.zeros((H + 1, W + 1))", "S[1:, 1:] = image.cumsum(0).cumsum(1)", "a, b = S[y1, x1], S[y0, x0]", "total = a - S[y0, x1] - S[y1, x0] + b"]
 BUGS = [
@@ -42,6 +43,6 @@ ASK = {
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[3] }}`"]
 BAD = "bad"
 WHY = {
-    "en": "It should be `{{ fixed }}`. {% if bad == 1 %}The table sums down the rows, then along the columns of that result.{% elif bad == 2 %}With the extra zeros in front, the slice bounds are the indices.{% else %}The common corner was taken off twice, so it is added once.{% endif %}",
-    "vi": "Dòng đúng là `{{ fixed }}`. {% if bad == 1 %}Bảng cộng dồn theo hàng, rồi cộng dồn kết quả đó theo cột.{% elif bad == 2 %}Nhờ hàng và cột 0 ở đầu, hai đầu của lát cắt chính là chỉ số.{% else %}Góc chung bị trừ hai lần, nên phải cộng lại một lần.{% endif %}",
+    "en": "It should be `{{ fixed }}`. {% if bad == 1 %}Add up down each column first, then add up that result along each row.{% elif bad == 2 %}With the extra zeros in front, the slice bounds are the indices.{% else %}The common corner was taken off twice, so it is added once.{% endif %}",
+    "vi": "Dòng đúng là `{{ fixed }}`. {% if bad == 1 %}Cộng dồn dọc theo từng cột trước, rồi cộng dồn kết quả đó dọc theo từng hàng.{% elif bad == 2 %}Nhờ hàng và cột 0 ở đầu, hai đầu của lát cắt chính là chỉ số.{% else %}Góc chung bị trừ hai lần, nên phải cộng lại một lần.{% endif %}",
 }

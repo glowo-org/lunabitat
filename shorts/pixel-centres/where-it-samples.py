@@ -4,6 +4,7 @@ from draw import canvas
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 COUNT = 6
 SIZES = [(4, 2), (6, 2), (6, 3), (8, 2), (8, 4), (9, 3), (10, 5)]
@@ -44,7 +45,7 @@ ASK = {
 RIGHT = "![](figure:r0)"
 WRONG = [
     ("![](figure:r1)", {"en": "That is $i \\cdot {{ s }}$: it lines up the left corners and leaves the right end uncovered.", "vi": "Đó là $i \\cdot {{ s }}$: nó căn theo góc trái và bỏ trống đầu bên phải."}),
-    ("![](figure:r2)", {"en": "That is align corners: the first and last centres coincide.", "vi": "Đó là align corners: tâm đầu và tâm cuối trùng nhau."}),
+    ("![](figure:r2)", {"en": "That is align corners: the first and last dots sit on the first and last input centres.", "vi": "Đó là align corners: hai chấm ngoài cùng trùng với tâm đầu và tâm cuối của ảnh vào."}),
     ("![](figure:r3)", {"en": "That leans to the right end, and leaves the left uncovered.", "vi": "Cách đó lệch về đầu bên phải và bỏ trống bên trái."}),
 ]
 WHY = {
