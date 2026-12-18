@@ -21,6 +21,6 @@ Bạn muốn có trang này (2026-12-18).
 - histogram số bài giải được theo rating; pie chart kết quả nộp bài;
 - số kỹ năng theo thời gian, kèm số chưa phai; kỹ năng còn giữ được bao lâu;
 - Shorts trong 7 ngày gần nhất;
-- tuần này tới giờ: Shorts hôm nay và cả tuần (số câu, thời gian, tỉ lệ đúng); kỹ năng bị phai, kỹ năng kịp ôn trước khi phai, tổng số đã học. Mỗi số so với cùng thời điểm tuần trước.
+- tuần này tới giờ, ba hàng: Today và This week (số câu Shorts, thời gian, tỉ lệ đúng), Skills (bị phai, kịp ôn trước khi phai, đã học trên tổng số kỹ năng kho có bài). Trừ hàng Today, mỗi số so với cùng thời điểm tuần trước.
 
 **Tiếp theo**: bản 3 chờ bạn gật để dựng thật.
