@@ -531,6 +531,10 @@
 	.summary :global(.figure) {
 		margin: 0.8rem 0 0.4rem;
 	}
+	.summary :global(.katex-display) {
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
 	.summary :global(ul) {
 		padding-left: 1.2rem;
 	}

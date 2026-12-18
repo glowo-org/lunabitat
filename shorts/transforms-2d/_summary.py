@@ -1,4 +1,5 @@
 """transforms-2d, in short: what See why opens."""
+from draw import Widget
 
 TEXT = {
     "en": r"""The columns of the matrix say where $(1, 0)$ and $(0, 1)$ land. Everything else follows from that.
@@ -8,7 +9,9 @@ TEXT = {
 - **Shear**: one unit arrow stays, the other slides.
 - **Scaling**: numbers only on the diagonal.
 
-About a centre $c$: subtract $c$, apply the matrix, add $c$.""",
+About a centre $c$: subtract $c$, apply the matrix, add $c$.
+
+![](figure:try)""",
     "vi": r"""Các cột của ma trận cho biết $(1, 0)$ và $(0, 1)$ rơi vào đâu. Mọi thứ khác suy ra từ đó.
 
 - **Phép quay**: $\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$. Khi $y$ hướng lên, nó quay ngược chiều kim đồng hồ; trên màn hình ($y$ hướng xuống) thì cùng chiều. Muốn quay lại, lấy ma trận chuyển vị.
@@ -16,5 +19,16 @@ About a centre $c$: subtract $c$, apply the matrix, add $c$.""",
 - **Phép trượt**: một vectơ đơn vị đứng yên, vectơ kia trượt.
 - **Phép co giãn**: chỉ có số trên đường chéo.
 
-Quanh tâm $c$: trừ $c$, nhân ma trận, cộng $c$.""",
+Quanh tâm $c$: trừ $c$, nhân ma trận, cộng $c$.
+
+![](figure:try)""",
 }
+
+LABELS = {
+    "en": {"hint": "Drag the two arrows: they are the columns. The F goes along.", "reset": "Reset"},
+    "vi": {"hint": "Kéo hai mũi tên: chúng là hai cột của ma trận. Chữ F đi theo.", "reset": "Làm lại"},
+}
+
+
+def figures(p, lang):
+    return {"try": Widget("linear-map", {"matrix": [[0, -1], [1, 0]], "range": 4, "snap": 0.5, "shape": [(0, 0), (0.5, 0), (0.5, 1), (1.2, 1), (1.2, 1.5), (0.5, 1.5), (0.5, 2), (1.6, 2), (1.6, 2.5), (0, 2.5)], "names": ["(1, 0)", "(0, 1)"], "readout": ["matrix"], "flip": False, "labels": LABELS[lang]})}

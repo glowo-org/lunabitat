@@ -1042,7 +1042,7 @@ class Widget:
     """An interactive component of the web (`web/src/lib/widgets/`), its settings, and a drawing to
     show until it starts (and where scripts do not run)."""
 
-    KINDS = {"linear-map", "vectors", "morphology"}
+    KINDS = {"gaussian", "hsv", "integral-image", "linear-map", "mix", "morphology", "otsu", "resize", "vectors"}
 
     def __init__(self, kind: str, config: dict, fallback=None):
         if kind not in self.KINDS:

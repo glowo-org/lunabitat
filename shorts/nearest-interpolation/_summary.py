@@ -1,14 +1,28 @@
 """nearest-interpolation, in short: what See why opens."""
+from draw import Widget
 
 TEXT = {
     "en": r"""Output pixel $i$ copies the input pixel its centre falls into:
 
 $$\lfloor (i + 0.5) \cdot \tfrac{n_{in}}{n_{out}} \rfloor$$
 
-It only copies, so no new value appears. That makes photos blocky, and it is what label masks need: the average of class 1 and class 3 would be class 2, which is not there.""",
+It only copies, so no new value appears. That makes photos blocky, and it is what label masks need: the average of class 1 and class 3 would be class 2, which is not there.
+
+![](figure:try)""",
     "vi": r"""Điểm ảnh ra số $i$ chép điểm ảnh vào mà tâm của nó rơi vào:
 
 $$\lfloor (i + 0.5) \cdot \tfrac{n_{in}}{n_{out}} \rfloor$$
 
-Nó chỉ chép, nên không có giá trị mới nào xuất hiện. Vì vậy ảnh chụp bị vỡ khối, nhưng mask nhãn lại cần đúng như thế: trung bình của lớp 1 và lớp 3 sẽ là lớp 2, một lớp không hề có ở đó.""",
+Nó chỉ chép, nên không có giá trị mới nào xuất hiện. Vì vậy ảnh chụp bị vỡ khối, nhưng mask nhãn lại cần đúng như thế: trung bình của lớp 1 và lớp 3 sẽ là lớp 2, một lớp không hề có ở đó.
+
+![](figure:try)""",
 }
+
+LABELS = {
+    "en": {"in": "input", "out": "output", "centres": "half-pixel centres", "plain": "", "corners": "", "hint": "Each output pixel takes the colour of the input pixel its centre falls into."},
+    "vi": {"in": "ảnh vào", "out": "ảnh ra", "centres": "tâm lệch nửa điểm ảnh", "plain": "", "corners": "", "hint": "Mỗi điểm ảnh ra lấy màu của điểm ảnh vào mà tâm của nó rơi vào."},
+}
+
+
+def figures(p, lang):
+    return {"try": Widget("resize", {"n_in": 5, "n_out": 8, "align": "centres", "choose": ["centres"], "labels": LABELS[lang]})}

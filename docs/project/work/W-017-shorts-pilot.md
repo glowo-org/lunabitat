@@ -32,6 +32,8 @@ Migrations 010 and 011. One agent, one job (the owner): questions, hints and rev
 
 The hints of all 98 were then written by a hint writer, who found five questions resting on a rule their text did not give, and reviewed with the summaries and the changed questions by a third agent (30 blind entries, no wrong key); all applied (2026-12-18).
 
+"See why" has something to play with on ten skills (the owner, 2026-12-18: better than words alone); `nms`, `rank-filter` and `segmentation-metrics` are text, a procedure or a count.
+
 **Next**:
 1. PR (asks first). Migrations 010 and 011 run with the deploy.
 2. The owner tries it again; then decide how to widen (F-012).

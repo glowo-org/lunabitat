@@ -13,6 +13,7 @@
 	  readout  what to show under the plane: any of "matrix", "det" (default both)
 	  flip     colour the unit cell red when the map flips the plane (default true; false keeps it
 	           blue, for a problem that does not teach orientation)
+	  labels   { hint, reset } in the page's language (default English)
 -->
 <script lang="ts">
 	import { COLOURS, SIZE, View, fmt, head, shaftEnd, type Vec } from './plane';
@@ -28,6 +29,7 @@
 		names?: string[];
 		readout?: string[];
 		flip?: boolean;
+		labels?: { hint: string; reset: string };
 	};
 	let { config }: { config: Config } = $props();
 
@@ -151,11 +153,11 @@
 			</span>
 		</span>{/if}
 		{#if !config.fixed}
-			<button type="button" onclick={() => (cols = start())}>Reset</button>
+			<button type="button" onclick={() => (cols = start())}>{config.labels?.reset ?? 'Reset'}</button>
 		{/if}
 	</div>
 	{#if !config.fixed}
-		<p class="muted hint">Drag the tips of the two arrows (or focus one and use the arrow keys).</p>
+		<p class="muted hint">{config.labels?.hint ?? 'Drag the tips of the two arrows (or focus one and use the arrow keys).'}</p>
 	{/if}
 </div>
 

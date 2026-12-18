@@ -1,0 +1,66 @@
+/* Shared by the widgets of the skill summaries (shorts, F-012). */
+.wd {
+	display: inline-grid;
+	gap: 0.55rem;
+	justify-items: center;
+	max-width: 100%;
+	font-size: 0.88rem;
+}
+.wd svg {
+	max-width: 100%;
+	height: auto;
+	background: #fff;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+}
+.wd text {
+	font: 13px system-ui, sans-serif;
+	fill: #1f2328;
+}
+.wd .sliders {
+	display: grid;
+	grid-template-columns: auto minmax(9rem, 16rem) 3.2rem;
+	align-items: center;
+	gap: 0.3rem 0.6rem;
+}
+.wd .sliders input {
+	width: 100%;
+	padding: 0;
+	accent-color: var(--accent);
+}
+.wd .sliders output {
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+.wd .read {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.15rem 1.1rem;
+	font-variant-numeric: tabular-nums;
+}
+.wd .row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.4rem;
+}
+.wd button {
+	background: #fff;
+	color: var(--accent);
+	border: 1px solid var(--border);
+	border-radius: 5px;
+	padding: 0.25rem 0.65rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+.wd button.on {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #fff;
+}
+.wd .hint {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.85rem;
+}
