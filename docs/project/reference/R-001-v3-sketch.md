@@ -5,7 +5,7 @@ title: v3 technical sketch (skill graph, variants, memory, answer kinds)
 summary: How the v3 proposals (D-016 to D-019, F-010, F-011) could be built on today's judge and web; the owner picked every recommended option (2026-12-10); a starting point, revised as v3 is built.
 level: tech
 links: [D-016, D-017, D-018, D-019, F-010, F-011]
-updated: 2026-12-10
+updated: 2026-12-18
 ---
 Written while proposing v3 (2026-12-10); the owner then picked the recommended option everywhere. A starting point: revise it as each phase of D-019 is built.
 
@@ -25,9 +25,7 @@ Written while proposing v3 (2026-12-10); the owner then picked the recommended o
 
 ## Memory (D-017, F-005)
 
-- Review events are derived, not stored. Each graded attempt or submission yields, for each skill of the problem: a timestamp and a grade. The grades are 1 (final WA, or abandoned), 2 (AC after WA, or slow), and 3 (AC on the first submission). Repeating a variant the learner has already seen counts with a lower weight.
-- FSRS-6 state (difficulty, stability) per skill, replayed from events with the default parameters. Desired retention is 0.9. Parameters are refit with the FSRS optimizer once a few hundred events exist. Because the state is a replay, changing the parameters needs no migration.
-- Implicit credit, after Math Academy's FIRe: a review of skill s also gives a partial review to s's prerequisites, weight 0.5 per level (to tune). Failures only touch the skills the problem lists.
+- Built 2026-12-18: the rules are in [[M-009]], the code in `web/src/lib/memory/` (pure, tested with `pnpm test`) and `web/src/lib/server/memory.ts`. State is a replay of graded submissions, so changing a rule or weight needs no migration. Refit the weights once there are a few hundred reviews.
 - The Today page gets the due skills (R < 0.9). It picks reviews greedily, preferring the problem whose skills cover the most due ones. It caps reviews per day and adds the next problem of the active roadmap block. Without a database table it is computed on read, which is cheap for one user. Add a cache only if it gets slow.
 
 ## Answer kinds and interaction (D-018)

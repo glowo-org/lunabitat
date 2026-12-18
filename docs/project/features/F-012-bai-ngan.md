@@ -4,7 +4,7 @@ kind: feature
 title: Bài ngắn 10–30 giây để giữ trí nhớ
 summary: Một dòng câu hỏi nhỏ nối nhau, hệ thống tự chọn theo kỹ năng sắp quên; mỗi câu trả lời cập nhật lại trí nhớ của kỹ năng, không phải làm lại bài dài.
 level: owner
-status: proposed
+status: accepted
 version: v3
 area: problems
 links: [F-005, F-011, D-017, D-018, D-019]
@@ -22,3 +22,5 @@ updated: 2026-12-18
 - C. **Đợi xong đại số tuyến tính** rồi mới làm. Đúng thứ tự D-019, nhưng trong lúc đó kiến thức đã học tiếp tục phai.
 
 **Recommendation**: A. Lỗi thiết kế lộ ra khi sửa còn rẻ, và có thứ để ôn sớm nhất.
+
+**Owner chọn**: A (2026-12-18).

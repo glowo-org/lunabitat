@@ -6,7 +6,7 @@ summary: Theo dõi trí nhớ của từng kỹ năng theo kiểu FSRS; bài kh�
 level: owner
 status: accepted
 area: problems
-links: [F-005, F-010, F-011, D-013]
+links: [F-005, F-010, F-011, D-013, F-012]
 updated: 2026-12-10
 ---
 **Problem**: F-005 hoãn để chờ kho đủ bài; bài biến thể (F-011) gỡ được chỗ này. Còn thiếu cách tính: bạn giải nhiều bài nhưng không trúng kỹ năng đang phai, cũng không biết kỹ năng nào đang phai.
@@ -21,3 +21,4 @@ updated: 2026-12-10
 **Recommendation**: A. Tham số FSRS đo trên flashcard nên lúc đầu chỉ là ước lượng; có vài tháng lịch sử thì khớp lại. Trạng thái tính lại được từ bài nộp (có từ v0), đổi tham số không mất gì. Chọn A là đưa F-005 vào v3, thôi hoãn.
 
 **Owner chọn**: A (2026-12-10).
+**Đổi một phần** (2026-12-18, F-012): trang Hôm nay ôn bằng bài ngắn trước, bài dài khi một kỹ năng sai nhiều lần.
