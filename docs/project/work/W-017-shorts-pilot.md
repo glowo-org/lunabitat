@@ -2,7 +2,7 @@
 id: W-017
 kind: work
 title: Short questions pilot (F-012)
-summary: Build the 10-30 second questions of F-012 end to end (bank, verify, page, picker, memory) and fill a pilot of about 100, then let the owner try it for a week or two before widening.
+summary: The 10-30 second questions of F-012 are built and live with 98 questions on 13 skills; left are the review of See why, the owner's second try, and then how to widen.
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021]
@@ -10,32 +10,20 @@ updated: 2026-12-18
 ---
 **Goal**: F-012 option A. Serves F-005.
 
-**Design**:
-- `shorts/<skill>/<name>.py`, one file per question: `KIND` (choice, multi, number, order, line), `make(rng)`, texts in English and Vietnamese, named slips for tempting wrong answers, `check(p)` as a second way to the answer. `judge/shorts.py` renders 12 versions of each; `judge.py shorts` hands them to the web, `judge.py verify` checks them.
-- The web keeps the keys and grades at once (no worker). `short_answers` stores every answer with its visible time.
-- Rules in `web/src/lib/memory/`: one wrong answer alone counts for nothing; it brings a second question on that skill later. Slow is relative to the learner's own pace. Guessable kinds weigh less. Only learnt skills are asked.
-- Page `/shorts`; `/dev/shorts` shows every question with its key, for authors and reviewers.
+**Where things are**: questions, hints and summaries in `shorts/` (`shorts/README.md`: the rules and who does what; `judge/shorts.py`: the format); page `/shorts`, proof sheet `/dev/shorts`; picking, grading and reports in `web/src/lib/server/shorts.ts`; the memory rules in `web/src/lib/memory/` (M-009); widgets in `web/src/lib/widgets/`, what they compute in `calc.ts`. Walk: `web/scripts/e2e-shorts.mjs`.
 
-**Done**: memory model and view; bank, checks, page, picker and memory feed; `web/scripts/e2e-shorts.mjs`; 82 questions on 11 skills, all written by Opus and reviewed by another Opus that answered them blind first (82 and 106 entries, no wrong key); the findings are applied. A simulated first session on the owner's production history: 8 faded skills, none left after 25 questions, about 9 minutes.
+**Done** (2026-12-18): PRs #46 (memory view, shorts, newest-first list), #47 (GPT-6.2 Sol's 16 questions) and #48 (hints, See why with widgets, how sure, dragging, reports; migrations 010 and 011) are merged. The deploy of #48 was still running when last looked at: check `git log -1` on the Pi.
 
-PR #46 merged and deployed (2026-12-18). GPT-6.2 Sol then wrote 16 questions on `segmentation-metrics` and `otsu` from a brief, checked and reviewed the same way (48 entries blind, no wrong key), on branch `claude/shorts-metrics-otsu`: 98 questions on 13 skills.
-
-**GPT-6.2 Sol against Opus** (small sample): no wrong key from either. Questions that had to be fixed: 3 of 16 for GPT, 14 of 87 for Opus; that should be fixed: about half against a quarter. GPT's typical faults: figures it cannot look at, and keys that stand out without the skill; its ideas are good. The review costs about the same for 16 questions as two thirds of the one for 63, so hand out larger batches.
-
-PR #47 merged. **The owner's first try (2026-12-18)** ended in a new design (F-012), on branch `claude/shorts-reminders`:
-- before the answer, one to three hints (`HINTS`), each giving away more; after it, "See why": a short summary of the skill (`_summary.py`) and the problems it was learnt with;
-- a right answer is rated: knew it, not quite sure, lucky guess (a guess counts as a miss);
-- a question can be reported at any time: not understood, never learnt, wrong (`short_reports`);
-- order questions are boxes to drag;
-- pictures only where words are not enough (the morphology questions are rewritten by that rule).
-Migrations 010 and 011. One agent, one job (the owner): questions, hints and review by different agents (`shorts/README.md`).
-
-The hints of all 98 were then written by a hint writer, who found five questions resting on a rule their text did not give, and reviewed with the summaries and the changed questions by a third agent (30 blind entries, no wrong key); all applied (2026-12-18).
-
-"See why" has something to play with on ten skills (the owner, 2026-12-18: better than words alone); `nms`, `rank-filter` and `segmentation-metrics` are text, a procedure or a count.
+**Running when this was written**: a reviewer agent (Opus, high) on See why, the thirteen summaries and ten widgets. It reports as a message and leaves a patch in the scratchpad, `review-why/fix.diff`. It uses the dev server `web-dev` (port 5173): stop that when it is done. If it was lost: start it again; the checks are correctness in odd states, the conventions of the text and the problems, the first glance, mouse, touch and keyboard, labels in both languages, length.
 
 **Next**:
-1. PR (asks first). Migrations 010 and 011 run with the deploy.
-2. The owner tries it again; then decide how to widen (F-012).
+1. Read its findings, hand them to a **fresh agent** to apply (the owner: one makes, another checks; this session plans, it does not do the repeated work), check, commit.
+2. Branch `claude/working-rule` (from main, not pushed) holds the working rule and these notes; the fixes go on it. Ask before pushing.
+3. The owner tries the new Shorts for some days. Then decide how to widen: more skills they have learnt, larger batches (40 to 60 questions) to GPT-6.2 Sol, always with a review.
 
-**Pilot skills** (owner, 2026-12-18: skills already learnt): the three above, then `integral-image`, `gaussian-kernel`, `nms`, `morphology`, `rank-filter`, `hsv`, `pixel-centres` with `nearest-interpolation` (Opus writes them), `segmentation-metrics` and `otsu` (written by GPT-6.2 Sol, as a trial against Claude's; the owner keeps GPT-6.3 Astra for ideas).
+**What was learnt**:
+- An AC weeks ago does not mean the idea stuck: the owner had forgotten opening, and the question did not say plainly what was there.
+- GPT-6.2 Sol against Opus (small sample): no wrong key from either; questions that had to be fixed 3 of 16 against 14 of 87. GPT is weaker at figures, which it cannot see, and at keys that stand out. A review of 16 questions costs two thirds of one of 63.
+- A hint writer who answers first finds questions that rest on an unstated rule, which two reviews had missed.
+
+**Tools** (dev machine, git-ignored): `data/drafts/tools/` (`shot-as-user.mjs`, `new-ui.mjs` drives the page, `clean.mjs` removes the test account's answers on dev, `day1.ts` simulates a first session from production history), `data/drafts/shorts/` (the brief for GPT-6.2 Sol, `widgets-walk.mjs`, the review patches).

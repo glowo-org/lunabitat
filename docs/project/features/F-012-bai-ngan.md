@@ -4,7 +4,7 @@ kind: feature
 title: Bài ngắn 10–30 giây để giữ trí nhớ
 summary: Một dòng câu hỏi nhỏ nối nhau, hệ thống tự chọn theo kỹ năng sắp quên; mỗi câu trả lời cập nhật lại trí nhớ của kỹ năng, không phải làm lại bài dài.
 level: owner
-status: accepted
+status: building
 version: v3
 area: problems
 links: [F-005, F-011, D-017, D-018, D-019]

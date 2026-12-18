@@ -29,7 +29,9 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
 Briefs, ideas and a copy of the partial `damped-and-weighted`: `data/drafts/blocks-4-5/` on the dev machine (git-ignored; a reboot cleared the scratchpad once). The six landed problems are on main (PR #45).
 
-**After the batch (draw.py)**: shared helpers the composers had to write themselves:
+**Open question to the owner** (asked 2026-12-18, no answer): should Opus check the Vietnamese of `coordinates-in-a-basis`, the one translation Fable made?
+
+**Better before Fable starts again (draw.py)**, by an agent with a reviewer: shared helpers the composers had to write themselves:
 - pixel bars and a colour swatch (`columns-of-a-matrix` `_pixel`, `mix-two-colours` `_rgb`, `one-map-two-bases` `_bars`/`_swatch`);
 - a camera pyramid in `Space` (`one-map-two-bases` `_camera`, `where-the-camera-stands` `_pyramid`);
 - `best_view` for arrows from several start points (`where-the-camera-stands` `_view`);
