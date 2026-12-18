@@ -1,6 +1,7 @@
 <!--
 	Today: the days before it as a chain that leads into the line of the day, with each problem solved
-	(named above the line) and each sitting of short questions (below it) at its hour.
+	(named above the line) and each sitting of short questions (below it) at its hour. A phone shows the
+	chain alone, with today as its last day.
 -->
 <script lang="ts">
 	import { dayText, plural, spent } from '$lib/stats/format';
@@ -8,6 +9,7 @@
 
 	let { today }: { today: Stats['today'] } = $props();
 
+	const days = $derived([...today.before, { day: today.day, on: today.on }]);
 	const hours = $derived([today.now, ...today.problems.map((p) => p.hour), ...today.shorts.map((s) => s.hour)]);
 	// a learner day runs from 4 to 28 (4 a.m.); the line shows 6 to 24 unless something happened outside
 	const from = $derived(Math.min(...hours) < 6 ? 4 : 6);
@@ -33,7 +35,7 @@
 		}
 		return groups.map((g) => ({ x: middle(g), ...mark(g) }));
 	}
-	/** On a phone a title would cover half the day. */
+	/** On a short line a title would cover half the day. */
 	const titled = $derived(width > 560);
 	const problems = $derived(
 		join(today.problems, (p) => p.hour, (ps) => ({
@@ -70,24 +72,24 @@
 	<div class="line">
 		<div class="chain">
 			<div class="streak">
-				<svg viewBox="4 1 15.500 20.500" width="36" height="46" aria-hidden="true" class={{ out: !today.streak }}>
+				<svg viewBox="4 1 15.500 20.500" width="29" height="38" aria-hidden="true" class={{ out: !today.streak }}>
 					<path class="flame" d="M12.6 1.8c.5 3.700 5.900 5.900 5.900 12a6.700 6.700 0 0 1-13.400 0c0-2.600 1.400-4.300 2.600-5.600.5 1.500 1.200 2.200 2 2.500-.3-3.300.6-6.600 2.900-8.900z" />
 					<path class="heart" d="M12.100 11.600c.3 1.800 2.700 2.500 2.700 4.900a2.900 2.900 0 0 1-5.800 0c0-1.500.9-2.200 1.500-2.900.3.700.6 1 1 1.100-.1-1.200.1-2.300.6-3.100z" />
 				</svg>
 				{today.streak ? `${plural(today.streak, 'day')} in a row` : 'No streak yet'}
 			</div>
-			{#each today.before as d, i (d.day)}
-				{#if d.on && (today.before[i + 1]?.on ?? today.on)}<span class="link" style:left="{(i * 100) / 6}%"></span>{/if}
-				<span class={['bead', { on: d.on }]} style:left="{(i * 100) / 6}%" title="{dayText(d.day, { weekday: 'long' })}: {d.on ? 'practised' : 'a day off'}">{d.on ? '✓' : ''}</span>
-				<span class="weekday" style:left="{(i * 100) / 6}%">{dayText(d.day, { weekday: 'short' })}</span>
+			{#each days as d, i (d.day)}
+				{#if d.on && (days[i + 1]?.on ?? false)}<span class="link" style:--i={i}></span>{/if}
+				<span class={['bead', { on: d.on, now: d.day === today.day }]} style:--i={i} title="{dayText(d.day, { weekday: 'long' })}: {d.on ? 'practised' : 'a day off'}">{d.on ? '✓' : ''}</span>
+				<span class={['weekday', { now: d.day === today.day }]} style:--i={i}>{dayText(d.day, { weekday: 'short' })}</span>
 			{/each}
 		</div>
 		<div class="day">
 			<div class="track" bind:clientWidth={width}>
 				<span class="rail"></span>
 				<span class={['rail', 'past', { on: today.on }]} style:width="{at(today.now)}%"></span>
-				{#each ticks as h, i (h)}
-					<span class={['tick', { odd: i % 2 }]} style:left="{at(h)}%" style:transform="translateX({h === from ? '0' : h === to ? '-100%' : '-50%'})">{clock(h)}</span>
+				{#each ticks as h (h)}
+					<span class="tick" style:left="{at(h)}%" style:transform="translateX({h === from ? '0' : h === to ? '-100%' : '-50%'})">{clock(h)}</span>
 				{/each}
 				{#each problems as m (m.x)}
 					<div class={['mark', 'problem', { near: near(m, shorts) }]} style:left="{m.x}%" title={m.tip}>
@@ -144,6 +146,7 @@
 		margin-top: 0.6rem;
 	}
 	.chain {
+		--beads: 6;
 		flex: 0 1 318px;
 		min-width: 290px;
 		position: relative;
@@ -174,8 +177,16 @@
 		height: 4px;
 		background: #9ed3aa;
 	}
+	.link,
+	.bead,
+	.weekday {
+		left: calc(var(--i) * 100% / var(--beads));
+	}
 	.link {
-		width: 16.667%;
+		width: calc(100% / var(--beads));
+	}
+	.chain .now {
+		display: none;
 	}
 	.bead,
 	.dot {
@@ -282,14 +293,14 @@
 		color: inherit;
 	}
 	@media (max-width: 640px) {
-		.today {
-			padding: 1rem;
-		}
-		.tick.odd {
+		.day {
 			display: none;
 		}
-		.day::before {
-			inset: 14px -8px 0 -8px;
+		.chain {
+			--beads: 7;
+		}
+		.chain .now {
+			display: grid;
 		}
 	}
 </style>

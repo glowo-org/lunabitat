@@ -13,7 +13,7 @@ updated: 2026-12-19
 **Story**: "thấy rõ mình tiến bộ". Tính từ lịch sử làm bài, không cần nhập gì thêm.
 
 **Trang Statistics** (bạn chọn 2026-12-19, qua năm bản mẫu):
-- Today: sáu ngày trước là một chuỗi nối vào dòng thời gian của hôm nay;
+- Today: sáu ngày trước là một chuỗi nối vào dòng thời gian của hôm nay (điện thoại chỉ có chuỗi ngày);
 - 12 tháng gần nhất, bài tập hoặc Shorts;
 - số bài theo rating; pie chart kết quả nộp;
 - số kỹ năng theo thời gian, và chúng còn giữ được bao lâu;
