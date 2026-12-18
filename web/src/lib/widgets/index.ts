@@ -1,6 +1,7 @@
 import { mount, unmount, type Component } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import LinearMap from './LinearMap.svelte';
+import Morphology from './Morphology.svelte';
 import Vectors from './Vectors.svelte';
 
 // The interactive widgets of problem pages (D-018 A, D-020). A page holds
@@ -8,7 +9,7 @@ import Vectors from './Vectors.svelte';
 // (judge/draw.py Widget); this starts each one in place of its fallback. Kinds here and in
 // draw.Widget.KINDS must match.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const KINDS: Record<string, Component<{ config: any }>> = { 'linear-map': LinearMap, vectors: Vectors };
+const KINDS: Record<string, Component<{ config: any }>> = { 'linear-map': LinearMap, morphology: Morphology, vectors: Vectors };
 
 /** Start the widgets in a block of statement HTML; a new `html` (another page) starts them again. */
 export function widgets(html: string | null | undefined): Attachment<HTMLElement> {

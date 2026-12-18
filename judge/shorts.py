@@ -27,6 +27,11 @@ and what its kind needs:
     line     LINES = [text, …], BAD = the index of the wrong line, or the parameter holding it
 
 `from shorts import mix` writes a combination such as `2 a_1 - a_2`.
+
+`shorts/<skill>/_remind.py` reminds somebody who has forgotten the skill, before or after they answer:
+`TEXT = {"en": "…", "vi": "…"}`, a few sentences from the idea up, and `figures(p, lang)` (p is {}), at best
+with a widget to try it out. It assumes nothing but the skills listed before this one in the syllabus.
+
 A text is a string, or {"en": …, "vi": …} when it has words. Texts are Jinja2 templates over the
 parameters, with the filters of judge/templates.py (`{{ a | tex }}`). A slip is what to tell whoever
 picked that option: the mistake that leads there.
@@ -46,7 +51,8 @@ import templates
 KINDS = ("choice", "multi", "number", "order", "line")
 LANGS = ("en", "vi")
 COUNT = 12
-MAX_WORDS = {"ASK": 45, "WHY": 50, "option": 18, "slip": 35}
+MAX_WORDS = {"ASK": 45, "WHY": 50, "option": 18, "slip": 35, "reminder": 130}
+REMINDER = "_remind.py"
 FIGURE = re.compile(r"!\[[^\]]*\]\(figure:([\w-]+)\)")
 
 
@@ -61,7 +67,7 @@ def mix(*terms) -> str:
 
 def files(root: Path, only: list[str] = []) -> list[Path]:
     """Every question, or those of the skills (`dot-product`) and questions (`dot-product/sign`) named."""
-    found = sorted(root.glob("*/*.py"))
+    found = sorted(f for f in root.glob("*/*.py") if not f.name.startswith("_"))
     return [f for f in found if not only or f.parent.name in only or name(f) in only]
 
 
@@ -156,6 +162,7 @@ def load(path: Path) -> dict:
     mod = _module(path)
     return {
         "id": name(path),
+        "rev": hashlib.sha256(path.read_bytes()).hexdigest()[:12],  # a reported question returns once it changed
         "skill": path.parent.name,
         "also": list(getattr(mod, "ALSO", [])),
         "kind": mod.KIND,
@@ -167,17 +174,44 @@ def load(path: Path) -> dict:
     }
 
 
-def bank(root: Path, only: list[str] = []) -> list[dict]:
-    """Every question as the web asks it. One that fails to load is left out, so it cannot take the
-    page down; verify reports it."""
+def remind(folder: Path) -> dict | None:
+    """The reminder of a skill in each language, with its figures."""
+    path = folder / REMINDER
+    if not path.is_file():
+        return None
+    mod = _module(path)
+    from draw import to_html
+
+    return {lang: {"text": _in(mod.TEXT, lang, {}), "figures": {k: to_html(d) for k, d in mod.figures({}, lang).items()} if hasattr(mod, "figures") else {}}
+            for lang in LANGS}
+
+
+def bank(root: Path, only: list[str] = []) -> dict:
+    """Every question as the web asks it, and the skills' reminders. One that fails to load is left
+    out, so it cannot take the page down; verify reports it."""
     import sys
 
-    out = []
+    questions, reminders = [], {}
     for f in files(root, only):
         try:
-            out.append(load(f))
+            questions.append(load(f))
+            if f.parent.name not in reminders:
+                reminders[f.parent.name] = remind(f.parent)
         except Exception as e:  # noqa: BLE001
             print(f"shorts: {name(f)}: {type(e).__name__}: {e}", file=sys.stderr)
+    return {"questions": questions, "reminders": {k: r for k, r in reminders.items() if r}}
+
+
+def reminder_errors(folder: Path) -> list[str]:
+    try:
+        r = remind(folder)
+    except Exception as e:  # noqa: BLE001
+        return [f"{folder.name}/{REMINDER}: {type(e).__name__}: {e}"]
+    out = []
+    for lang, page in (r or {}).items():
+        if words(page["text"]) > MAX_WORDS["reminder"] * (1.4 if lang == "vi" else 1):
+            out.append(f"{folder.name}/{REMINDER} ({lang}): {words(page['text'])} words, more than {MAX_WORDS['reminder']}")
+        out += [f"{folder.name}/{REMINDER} ({lang}): no figure {n}" for n in FIGURE.findall(page["text"]) if n not in page["figures"]]
     return out
 
 
@@ -263,7 +297,11 @@ def errors(path: Path, skills: set[str]) -> list[str]:
 
 def verify(root: Path, skills: set[str], only: list[str] = []) -> bool:
     found = files(root, only)
-    bad = [e for f in found for e in errors(f, skills)]
+    folders = sorted({f.parent for f in found})
+    bad = [e for f in found for e in errors(f, skills)] + [e for d in folders for e in reminder_errors(d)]
+    without = [d.name for d in folders if not (d / REMINDER).is_file()]
+    if without:
+        print(f"note: no reminder yet for {', '.join(without)}")
     for e in bad:
         print(f"shorts: {e}")
     print(f"shorts: {len(found)} questions, {len(bad)} errors")

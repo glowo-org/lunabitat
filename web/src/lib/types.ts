@@ -233,6 +233,8 @@ export type ShortPage = {
 };
 export type ShortQuestion = {
 	id: string;
+	/** Changes with its file: a reported question comes back once it was rewritten. */
+	rev: string;
 	skill: string;
 	also: string[];
 	kind: ShortKind;
@@ -244,7 +246,17 @@ export type ShortQuestion = {
 };
 
 /** A question on screen: HTML, no key. */
-export type ShortCard = { id: string; version: number; kind: ShortKind; reason: Reason; askHtml: string; options: string[] | null };
+export type ShortCard = {
+	id: string;
+	version: number;
+	kind: ShortKind;
+	reason: Reason;
+	askHtml: string;
+	options: string[] | null;
+	/** What the skill is about, for somebody who has forgotten, and the problem it was met in. */
+	reminder: { html: string | null; problem: { slug: string; title: string } | null };
+};
+export type ShortReason = 'unclear' | 'unlearnt' | 'wrong';
 /** What comes back for an answer. */
 export type ShortResult = {
 	answerId: number;

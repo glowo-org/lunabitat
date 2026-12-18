@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { widgets } from '$lib/widgets';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
 	const isKey = (key: number | number[], k: number) => Array.isArray(key) && key.includes(k);
@@ -10,6 +11,7 @@
 <p>{#each data.skills as s (s)}<a href="?skill={s}&lang={data.lang}&n=3">{s}</a> · {/each}{data.questions.length} shown</p>
 
 <!-- eslint-disable svelte/no-at-html-tags -- rendered server-side from our own question files -->
+{#if data.reminder}<article class="panel" {@attach widgets(data.reminder)}><div class="muted">The reminder</div>{@html data.reminder}</article>{/if}
 {#each data.questions as q (q.id)}
 	{#each q.versions as v (v.index)}
 		<article class="panel">

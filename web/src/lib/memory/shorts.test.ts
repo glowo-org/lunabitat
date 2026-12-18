@@ -39,6 +39,17 @@ test('slow is measured against the learner, and being away is not slow', () => {
 	assert.equal(day10(600_000), 'ok');
 });
 
+test('with the reminder open a right answer counts for little, and a reported question is not asked', () => {
+	const plain = only([answer('a', true)])!;
+	const hinted = only([answer('a', true, { hinted: true })])!;
+	assert.equal(hinted.outcome, 'struggled');
+	assert.ok(hinted.weight < plain.weight / 2);
+	const questions = [1, 2].map((n) => ({ id: `a/${n}`, skill: 'a', also: [], kind: 'choice' as const, versions: 3 }));
+	const ask = (skip: string[]) => pickNext({ questions, fades: { a: -1 }, answers: [], today: 10, skip: new Set(skip) });
+	assert.equal(ask(['a/1'])!.id, 'a/2');
+	assert.equal(ask(['a/1', 'a/2']), null);
+});
+
 test('a question on two skills reviews both when right, and blames its own when wrong', () => {
 	const two = (correct: boolean) => answer('a', correct, { skills: ['a', 'b'] });
 	assert.deepEqual(shortsWorks([two(true)]).map((w) => w.skills[0]).sort(), ['a', 'b']);

@@ -1,20 +1,31 @@
 """Opening a mask that was already opened."""
+from draw import bitmap, row
+
 KIND = "choice"
-SECONDS = 15
+SECONDS = 20
 COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+
+MASK = ["..............", ".######....#..", ".######.......", ".#########....", ".######.......", ".######..#....", ".............."]
+
+
+def figures(p, lang):
+    m = [[int(c == "#") for c in r] for r in MASK]
+    once = [[int(1 <= i <= 5 and 1 <= j <= 6) for j in range(14)] for i in range(7)]
+    words = ("the mask", "after one opening") if lang == "en" else ("mask ban đầu", "sau một lần mở")
+    return {"steps": row(bitmap(m, cell=14), bitmap(once, cell=14), captions=words, between="→")}
+
 
 ASK = {
-    "en": "You open a mask with a square, then open the result again with the same square. What does the second opening do?",
-    "vi": "Bạn mở (opening) một mask bằng một hình vuông, rồi mở kết quả lần nữa bằng chính hình vuông đó. Lần thứ hai làm gì?",
+    "en": "![](figure:steps)\n\nAn **opening** with a $3 \\times 3$ square has cleaned this mask. You open the result again with the same square. What changes?",
+    "vi": "![](figure:steps)\n\n**Phép mở (opening)** với hình vuông $3 \\times 3$ đã làm sạch mask này. Bạn mở kết quả thêm lần nữa bằng chính hình vuông đó. Điều gì thay đổi?",
 }
-RIGHT = {"en": "nothing", "vi": "không làm gì cả"}
+RIGHT = {"en": "nothing", "vi": "không gì cả"}
 WRONG = [
-    ({"en": "it removes larger specks", "vi": "xoá các đốm to hơn"}, {"en": "For larger specks you need a larger square, not a second pass.", "vi": "Muốn xoá đốm to hơn thì cần hình vuông lớn hơn, không phải làm thêm lượt."}),
-    ({"en": "it shrinks the objects a little more", "vi": "làm các vật nhỏ thêm một chút"}, {"en": "That happens when you repeat an erosion alone.", "vi": "Điều đó xảy ra khi bạn chỉ lặp lại phép co."}),
-    ({"en": "it brings back what the first removed", "vi": "khôi phục những gì lần đầu đã xoá"}, {"en": "What is gone is gone: nothing is left to grow back.", "vi": "Đã mất là mất: không còn gì để nở lại."}),
+    ({"en": "the corners of the block go", "vi": "khối trắng mất các góc"}, {"en": "The square fits into each corner of the block, so the corners stay.", "vi": "Hình vuông nằm lọt vào từng góc của khối, nên các góc vẫn còn."}),
+    ({"en": "the block shrinks by one layer", "vi": "khối trắng mất một lớp"}, {"en": "That is erosion alone. The dilation after it puts the layer back.", "vi": "Đó là khi chỉ co. Phép giãn theo sau trả lại lớp đó."}),
+    ({"en": "the specks come back", "vi": "các đốm xuất hiện lại"}, {"en": "What is gone is gone: nothing is left to grow back.", "vi": "Đã mất là mất: không còn gì để nở lại."}),
 ]
 WHY = {
-    "en": "After the first opening, every pixel that is left lies in some place where the whole square fits. So the second finds nothing to remove.",
-    "vi": "Sau lần mở đầu tiên, mọi điểm còn lại đều nằm ở chỗ mà cả hình vuông lọt vào được. Nên lần thứ hai không còn gì để xoá.",
+    "en": "After the first opening, every white pixel lies somewhere the whole square fits. So the second one finds nothing to remove.",
+    "vi": "Sau lần mở đầu tiên, điểm ảnh trắng nào cũng nằm ở chỗ mà cả hình vuông lọt vào được. Nên lần thứ hai không còn gì để xoá.",
 }

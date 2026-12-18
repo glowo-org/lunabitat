@@ -4,7 +4,8 @@
 	import { tick, untrack } from 'svelte';
 	import { coming } from '$lib/memory/words';
 	import type { Reason } from '$lib/memory/shorts';
-	import type { ShortCard, ShortResult } from '$lib/types';
+	import type { ShortCard, ShortReason, ShortResult } from '$lib/types';
+	import { widgets } from '$lib/widgets';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -16,8 +17,12 @@
 	let result = $state.raw<ShortResult | null>(null);
 	let busy = $state(false);
 	let trouble = $state('');
-	let flagged = $state<'no' | 'asking' | 'sent'>('no');
+	let reminded = $state(false);
+	/** The reminder was open before the answer: then a right one counts for less. */
+	let hinted = $state(false);
+	let reporting = $state(false);
 	let note = $state('');
+	let notice = $state.raw<{ text: string; problem: ShortResult['review'] } | null>(null);
 	let upcoming: Promise<typeof session> | null = null;
 	let numberBox = $state<HTMLInputElement>();
 	let nextButton = $state<HTMLButtonElement>();
@@ -61,7 +66,8 @@
 		busy = true;
 		trouble = '';
 		try {
-			result = await ask('/shorts/answer', { id: card.id, version: card.version, answer, ms: elapsed() });
+			result = await ask('/shorts/answer', { id: card.id, version: card.version, answer, ms: elapsed(), hinted });
+			if (answer === null) reminded = true; // forgotten: here is what it was about
 			upcoming = ask('/shorts/next');
 			upcoming.catch(() => {}); // asked for again on Next
 			busy = false; // a disabled button takes no focus
@@ -85,14 +91,21 @@
 
 	async function next() {
 		if (busy || !result) return;
+		notice = null;
+		await go(upcoming);
+	}
+
+	/** Show the question that `ready` brings, or the server's next one. */
+	async function go(ready: typeof upcoming) {
 		busy = true;
 		trouble = '';
 		try {
-			session = await (upcoming ?? Promise.reject()).catch(() => ask('/shorts/next'));
+			session = await (ready ?? Promise.reject()).catch(() => ask('/shorts/next'));
+			upcoming = null;
 			picked = [];
 			typed = '';
 			result = null;
-			flagged = 'no';
+			reminded = hinted = reporting = false;
 			note = '';
 			restart();
 			await tick();
@@ -104,21 +117,30 @@
 		}
 	}
 
-	async function flag() {
-		if (!result) return;
+	function remind() {
+		reminded = !reminded;
+		if (reminded && !result) hinted = true;
+	}
+
+	async function report(reason: ShortReason) {
+		if (!card || busy) return;
+		busy = true;
 		try {
-			await ask('/shorts/flag', { answerId: result.answerId, note });
-			flagged = 'sent';
-			upcoming = ask('/shorts/next');
+			const { skill, problem } = await ask('/shorts/report', { id: card.id, version: card.version, reason, note });
+			notice = reason === 'unlearnt'
+				? { text: `${skill} is set aside and counts as not learnt. It comes back once you solve a problem with it${problem ? ':' : '.'}`, problem }
+				: { text: 'Thank you. That question is set aside until it is rewritten, and does not count.', problem: null };
+			await go(null);
 		} catch {
-			trouble = 'The note did not get through. Try again.';
+			trouble = 'The report did not get through. Try again.';
+			busy = false;
 		}
 	}
 
 	function key(e: KeyboardEvent) {
 		if (e.ctrlKey || e.metaKey || e.altKey || !card) return;
 		const at = e.target as HTMLElement;
-		if (at.matches('input, textarea, a, summary')) return;
+		if (at.matches('input, textarea, a, summary') || at.closest('.reminder')) return;
 		const n = Number(e.key);
 		if (!result && card.options && e.key !== ' ' && Number.isInteger(n) && n >= 1 && n <= card.options.length) tap(n - 1);
 		else if (e.key === 'Enter' && !at.matches('button')) result ? next() : check();
@@ -137,9 +159,16 @@
 		if (result.fadesIn === null) return 'One slip does not count. A similar question comes back in a moment.';
 		if (!result.correct && result.fadesIn <= 0) return `${result.skill} has slipped away: it needs a fresh look.`;
 		if (!result.correct) return `${result.skill} still holds: it fades ${coming(Math.floor(result.fadesIn))}.`;
+		if (hinted) return `${result.skill}: with the reminder open this counts for less. It fades ${coming(Math.floor(result.fadesIn))}.`;
 		return result.fadesIn < 0 ? `${result.skill} is coming back: one more will help.` : `${result.skill}: fades ${coming(Math.floor(result.fadesIn))}.`;
 	});
 </script>
+
+{#snippet remindButton(c: ShortCard)}
+	{#if c.reminder.html || c.reminder.problem}
+		<button class="remind" aria-expanded={reminded} onclick={remind}>{reminded ? 'Hide the reminder' : 'Remind me'}</button>
+	{/if}
+{/snippet}
 
 <svelte:head>
 	<title>Shorts · Lunabitat</title>
@@ -158,6 +187,10 @@
 			{/if}
 		</span>
 	</div>
+
+	{#if notice}
+		<p class="notice" role="status">{notice.text}{#if notice.problem}{' '}<a href="/problem/{notice.problem.slug}">{notice.problem.title}</a>.{/if}</p>
+	{/if}
 
 	{#if card}
 		{#key `${card.id}#${card.version}#${session.today.answered}`}
@@ -194,6 +227,7 @@
 					<div class="actions">
 						{#if !tapAnswers}<button onclick={check} disabled={!ready || busy}>Check</button>{/if}
 						<button class="secondary" onclick={() => send(null)} disabled={busy}>I don’t remember</button>
+						{@render remindButton(card)}
 					</div>
 				{:else}
 					<div class={['result', result.correct ? 'good' : 'miss']} role="status">
@@ -209,24 +243,37 @@
 					</div>
 					<div class="actions">
 						<button bind:this={nextButton} onclick={next} disabled={busy}>Next</button>
-						{#if flagged === 'no'}
-							<button class="link" onclick={() => (flagged = 'asking')}>Something wrong with this question?</button>
-						{:else if flagged === 'sent'}
-							<span class="muted small">Noted. You will not see this one again.</span>
-						{/if}
+						{@render remindButton(card)}
 					</div>
-					{#if flagged === 'asking'}
-						<form class="flag" onsubmit={(e) => (e.preventDefault(), flag())}>
-							<input bind:value={note} placeholder="What is wrong? (optional)" aria-label="What is wrong" />
-							<button class="secondary">Send</button>
-						</form>
-					{/if}
 				{/if}
+
+				{#if reminded}
+					<section class="reminder" aria-label="Reminder">
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -- as above -->
+						{#if card.reminder.html}<div {@attach widgets(card.reminder.html)}>{@html card.reminder.html}</div>{/if}
+						{#if card.reminder.problem}<p class="muted small met">You met it in <a href="/problem/{card.reminder.problem.slug}">{card.reminder.problem.title}</a>.</p>{/if}
+					</section>
+				{/if}
+
+				<div class="report">
+					{#if !reporting}
+						<button class="link" onclick={() => (reporting = true)}>Not clear, or something wrong?</button>
+					{:else}
+						<p>What is the matter with this question?</p>
+						<input bind:value={note} maxlength="500" placeholder="Anything to add? (optional)" aria-label="Anything to add" />
+						<div class="reasons">
+							<button class="secondary" onclick={() => report('unclear')} disabled={busy}>I don’t understand it</button>
+							<button class="secondary" onclick={() => report('unlearnt')} disabled={busy}>I never learnt this</button>
+							<button class="secondary" onclick={() => report('wrong')} disabled={busy}>It is wrong</button>
+							<button class="link" onclick={() => (reporting = false)}>Cancel</button>
+						</div>
+					{/if}
+				</div>
 				{#if trouble}<p class="error">{trouble}</p>{/if}
 			</article>
 		{/key}
 		{#if !session.skills.faded && !session.today.answered}
-			<p class="muted small below">Nothing has faded among the {session.skills.asked} skills that have short questions so far.</p>
+			<p class="muted small below">Nothing has faded among the skills with short questions that you have learnt ({session.skills.asked}).</p>
 		{/if}
 	{:else}
 		<article class="panel">
@@ -432,14 +479,54 @@
 	.below {
 		text-align: center;
 	}
-	.flag {
-		display: flex;
-		gap: 0.5rem;
-		margin-top: 0.7rem;
+	.actions .remind {
+		background: #fff;
+		color: var(--accent);
+		border: 1px solid var(--border);
 	}
-	.flag input {
-		flex: 1;
-		min-width: 0;
+	.reminder {
+		margin-top: 1rem;
+		padding: 0.3rem 0.95rem 0.6rem;
+		border: 1px solid #cdd8ef;
+		border-radius: 6px;
+		background: #f7f9fd;
+	}
+	.reminder :global(.figure) {
+		margin: 0.8rem 0 0.4rem;
+	}
+	.reminder :global(ul) {
+		padding-left: 1.2rem;
+	}
+	.reminder :global(li) {
+		margin: 0.25rem 0;
+	}
+	.met {
+		margin: 0.4rem 0 0;
+	}
+	.notice {
+		padding: 0.6rem 0.95rem;
+		border: 1px solid #cdd8ef;
+		border-radius: 6px;
+		background: #f7f9fd;
+	}
+	.report {
+		margin-top: 1.1rem;
+		padding-top: 0.7rem;
+		border-top: 1px solid #eceef1;
+		font-size: 0.9rem;
+	}
+	.report p {
+		margin: 0 0 0.5rem;
+	}
+	.report input {
+		width: 100%;
+	}
+	.reasons {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 0.6rem;
 	}
 	.error {
 		color: var(--bad);

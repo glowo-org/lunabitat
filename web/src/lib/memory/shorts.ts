@@ -15,10 +15,15 @@ export type ShortAnswer = {
 	ms: number;
 	seconds: number;
 	day: number;
+	/** The reminder of the skill was open before the answer. */
+	hinted?: boolean;
 };
 
 /** How much a right or wrong answer says about the memory: less when it can be guessed. A problem is 1. */
 export const WEIGHT: Record<ShortKind, number> = { choice: 0.5, line: 0.5, multi: 0.65, order: 0.65, number: 0.75 };
+/** A right answer with the reminder open is reading, not remembering: it counts for this much of that. */
+const HINTED = 0.4;
+const weightOf = (a: ShortAnswer) => WEIGHT[a.kind] * (a.hinted && a.correct ? HINTED : 1);
 
 /** How the learner's time compares with the author's, on what they got right; 1 until there is enough to tell. */
 export function paceOf(answers: ShortAnswer[]): number {
@@ -45,10 +50,10 @@ export function shortsWork(skill: string, day: number, answers: ShortAnswer[], p
 	const wrong = answers.length - right.length;
 	if (!right.length && wrong < 2) return null;
 	const recovered = answers.at(-1)!.correct;
-	const outcome = !wrong ? (right.filter((a) => slow(a, pace)).length * 2 > right.length ? 'struggled' : 'ok')
+	const outcome = !wrong ? (right.filter((a) => a.hinted || slow(a, pace)).length * 2 > right.length ? 'struggled' : 'ok')
 		: recovered || wrong < 2 || wrong <= right.length ? 'struggled' : 'failed';
 	const counted = outcome === 'failed' ? answers.filter((a) => !a.correct) : right;
-	const weight = 1 - counted.reduce((left, a) => left * (1 - WEIGHT[a.kind]), 1);
+	const weight = 1 - counted.reduce((left, a) => left * (1 - weightOf(a)), 1);
 	return { day, skills: [skill], outcome, learns: false, weight };
 }
 
@@ -91,7 +96,7 @@ export function pickNext(input: {
 	fades: Record<string, number>;
 	answers: ShortAnswer[];
 	today: number;
-	/** Versions not to ask: `id#version` of the flagged ones. */
+	/** Questions not to ask: the ones the learner reported. */
 	skip?: Set<string>;
 	random?: () => number;
 }): Pick | null {
@@ -101,7 +106,7 @@ export function pickNext(input: {
 	const todays = answers.filter((a) => a.day === today);
 	const done = (skill: string) => stuck(todays.filter((a) => a.skills[0] === skill));
 
-	const open = questions.filter((q) => [q.skill, ...q.also].every((s) => s in fades) && !done(q.skill));
+	const open = questions.filter((q) => !skip.has(q.id) && [q.skill, ...q.also].every((s) => s in fades) && !done(q.skill));
 	// Never the question just asked; not a recent one, or the last skill, while there is a choice.
 	// A skill just missed waits for its second question instead of coming up by chance.
 	const waiting = (skill: string) => {
@@ -157,7 +162,7 @@ export function pickNext(input: {
 	}
 	/** A version never seen, else the one seen longest ago. */
 	function finish(q: Candidate, reason: Reason): Pick {
-		const all = Array.from({ length: q.versions }, (_, v) => v).filter((v) => !skip.has(`${q.id}#${v}`));
+		const all = Array.from({ length: q.versions }, (_, v) => v);
 		const last = new Map(answers.map((a, i) => [a.question === q.id ? a.version : -1, i]));
 		const fresh = all.filter((v) => !last.has(v));
 		const version = fresh.length ? fresh[Math.floor(random() * fresh.length)] : all.sort((a, b) => last.get(a)! - last.get(b)!)[0];

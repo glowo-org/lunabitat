@@ -1,36 +1,50 @@
-"""The area of a rectangle after an erosion."""
+"""The area of a white rectangle after an erosion."""
+from draw import bitmap
+
 KIND = "number"
-SECONDS = 20
+SECONDS = 25
 COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
 
 
 def make(rng):
     while True:
-        r = int(rng.choice([1, 2, 3]))
-        w, h = [int(v) for v in rng.integers(2 * r + 2, 2 * r + 12, 2)]
-        answer, half = (w - 2 * r) * (h - 2 * r), (w - r) * (h - r)
-        if w != h and answer <= 60:
-            return {"r": r, "k": 2 * r + 1, "w": w, "h": h, "nw": w - 2 * r, "nh": h - 2 * r, "answer": answer, "half": half}
+        r = int(rng.choice([1, 2]))
+        w, h = int(rng.integers(2 * r + 2, 2 * r + 9)), int(rng.integers(2 * r + 2, 2 * r + 6))
+        answer = (w - 2 * r) * (h - 2 * r)
+        if w != h:
+            return {"r": r, "k": 2 * r + 1, "w": w, "h": h, "nw": w - 2 * r, "nh": h - 2 * r, "answer": answer, "half": (w - r) * (h - r)}
+
+
+def picture(p):
+    """The rectangle two pixels from the border on the left, with room for the square on the right."""
+    rows, cols = p["h"] + 4, p["w"] + p["k"] + 6
+    return [[int(2 <= i < 2 + p["h"] and 2 <= j < 2 + p["w"]) for j in range(cols)] for i in range(rows)]
 
 
 def check(p):
     import numpy as np
 
-    m = np.zeros((40, 40), bool)
-    m[10:10 + p["h"], 10:10 + p["w"]] = True
-    k = p["k"]
-    windows = np.lib.stride_tricks.sliding_window_view(m, (k, k))
+    m = np.array(picture(p), bool)
+    windows = np.lib.stride_tricks.sliding_window_view(m, (p["k"], p["k"]))
     assert windows.all(axis=(2, 3)).sum() == p["answer"]
 
 
+def figures(p, lang):
+    m, r, k = picture(p), p["r"], p["k"]
+    rows, cols = len(m), len(m[0])
+    top = (rows - k) // 2
+    beside = ((top, cols - k - 2), (top + k - 1, cols - 3))
+    gone = {(i, j) for i in range(rows) for j in range(cols) if m[i][j] and not (2 + r <= i < 2 + p["h"] - r and 2 + r <= j < 2 + p["w"] - r)}
+    return {"before": bitmap(m, cell=15, outline=beside), "after": bitmap(m, cell=15, gone=gone, outline=((2, 2), (1 + k, 1 + k)))}
+
+
 ASK = {
-    "en": "A solid rectangle of ${{ w }} \\times {{ h }}$ pixels lies well inside a mask. How many pixels are left after an erosion with a ${{ k }} \\times {{ k }}$ square?",
-    "vi": "Một hình chữ nhật đặc ${{ w }} \\times {{ h }}$ điểm ảnh nằm hẳn bên trong mask. Sau phép co (erosion) với hình vuông ${{ k }} \\times {{ k }}$ còn lại bao nhiêu điểm ảnh?",
+    "en": "![](figure:before)\n\nThe white rectangle is ${{ w }} \\times {{ h }}$ pixels. You apply an **erosion** with the purple ${{ k }} \\times {{ k }}$ square. How many pixels stay white?",
+    "vi": "![](figure:before)\n\nHình chữ nhật trắng có ${{ w }} \\times {{ h }}$ điểm ảnh. Bạn dùng **phép co (erosion)** với hình vuông ${{ k }} \\times {{ k }}$ màu tím. Còn lại bao nhiêu điểm ảnh trắng?",
 }
 ANSWER = "answer"
 SLIPS = [("half", {"en": "It loses {{ r }} on every side, so {{ 2 * r }} in each direction.", "vi": "Nó mất {{ r }} ở mỗi phía, tức là {{ 2 * r }} theo mỗi chiều."})]
 WHY = {
-    "en": "Each side moves in by {{ r }}: ${{ nw }} \\times {{ nh }} = {{ answer }}$.",
-    "vi": "Mỗi cạnh lùi vào {{ r }}: ${{ nw }} \\times {{ nh }} = {{ answer }}$.",
+    "en": "![](figure:after)\n\nThe red pixels go: a square centred there sticks out of the white. Each side moves in by {{ r }}, which leaves ${{ nw }} \\times {{ nh }} = {{ answer }}$.",
+    "vi": "![](figure:after)\n\nCác điểm ảnh đỏ bị mất: hình vuông đặt ở đó thò ra ngoài phần trắng. Mỗi cạnh lùi vào {{ r }}, còn lại ${{ nw }} \\times {{ nh }} = {{ answer }}$.",
 }

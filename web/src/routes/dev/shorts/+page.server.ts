@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { dev } from '$app/environment';
 import { renderMarkdown } from '$lib/server/markdown';
-import { inline, listShorts } from '$lib/server/shorts';
+import { inline, listShorts, reminderHtml } from '$lib/server/shorts';
 import { CONTENT_LANGS, type ContentLang } from '$lib/types';
 import type { PageServerLoad } from './$types';
 
@@ -12,10 +12,12 @@ export const load: PageServerLoad = async ({ url }) => {
 	const at = (k: string, fallback: string) => url.searchParams.get(k) ?? fallback;
 	const lang = (at('lang', 'en') in CONTENT_LANGS ? at('lang', 'en') : 'en') as ContentLang;
 	const [first, count, skill] = [Number(at('v', '0')), Number(at('n', '1')), at('skill', '')];
-	const all = [...(await listShorts()).values()];
+	const bank = await listShorts();
+	const all = [...bank.questions.values()];
 	return {
 		lang,
 		skills: [...new Set(all.map((q) => q.skill))],
+		reminder: reminderHtml(bank, skill.split('/')[0], lang),
 		questions: all.filter((q) => !skill || q.skill === skill || q.id === skill).map(({ versions, ...q }) => ({
 			...q,
 			of: versions.length,

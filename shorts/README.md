@@ -13,6 +13,8 @@ With the dev server up, `/dev/shorts?skill=<skill>&n=3` shows each question with
 
 ## What makes a good one
 
+- **It can be understood by somebody who has forgotten the skill.** That is who gets it. An AC on a problem weeks ago does not mean the idea stuck, so the question says plainly what is there, what is done to it and what is asked. No thing without a name in the picture ("a bar", "a crack"), no operation that the reminder does not explain.
+- **Whatever has a shape has a picture**: pixels, masks, boxes, arrows, kernels, curves. The picture is in `ASK`, and one in `WHY` shows what happened. Binary images are drawn with `draw.bitmap` (white is 1, removed pixels red, added ones green). The learner reads words for a shape and sees nothing (the owner, 2026-12-18, on an opening without a picture).
 - **One idea, one screen.** Read in 5 seconds, answered in 10 to 30, without paper. Arithmetic a person does in the head: small integers, quarters, halves. No scrolling, no chain of steps.
 - **It makes the learner recall or decide**, not recognise a phrase. Prefer "what does this do", "which one cannot be", "what went wrong" to "what is the definition of". If it can be answered without the skill (the longest option, the only one with the right shape, the odd sign), rewrite it.
 - **Every wrong option is a mistake somebody makes**, and its slip says which: "Those are the rows of $A$. The walk goes along its columns." The wrong answers of the problems that train the skill (`problems/*/checkpoints/*/wrong/wa_*.py`) are a ready list of such mistakes. No filler options, no jokes, no "all of the above".
@@ -25,6 +27,10 @@ With the dev server up, `/dev/shorts?skill=<skill>&n=3` shows each question with
 - **Say the convention the key rests on** when a careful reader could take another one ("a class missing from both should get IoU 1").
 - **Figures**: draw bars with `polygon`, not with thick segments (their round ends cover the labels), and give words `upright=True`, or they are set as maths. If you cannot look at a figure, say so when you hand it in.
 - Plain words and short sentences, as in `problems/AUTHORING.md` (Voice). The Vietnamese is natural Vietnamese with the terms the problems use ("tổ hợp", "phần tử", "hàng", "cột", "điểm rơi", "gốc toạ độ", "điểm ảnh", "mask", "ngưỡng", "biểu đồ tần suất (histogram)"), not a word-for-word copy.
+
+## The reminder of a skill
+
+`shorts/<skill>/_remind.py` is what "Remind me" opens, before or after the answer. It starts from zero: what the things are, then each operation in one sentence, then something to try out. Best is a widget (`draw.Widget`, `web/src/lib/widgets/`) in which the learner changes the input and sees the result; a figure at least. `morphology/_remind.py` is the model. It holds what every question of the skill needs, and nothing more. A right answer with the reminder open counts for little.
 
 ## A set for one skill
 
