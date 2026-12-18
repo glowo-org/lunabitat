@@ -13,10 +13,11 @@
 	  readout  what to show under the plane: any of "matrix", "det" (default both)
 	  flip     colour the unit cell red when the map flips the plane (default true; false keeps it
 	           blue, for a problem that does not teach orientation)
-	  labels   { hint, reset } in the page's language (default English)
+	  labels   { hint, reset, plane, matrix } in the page's language (default English); the last two name
+	           the picture and the matrix for a screen reader
 -->
 <script lang="ts">
-	import { COLOURS, SIZE, View, fmt, head, shaftEnd, type Vec } from './plane';
+	import { COLOURS, SIZE, View, fmt, head, hold, shaftEnd, type Vec } from './plane';
 
 	type Config = {
 		matrix?: number[][];
@@ -29,7 +30,7 @@
 		names?: string[];
 		readout?: string[];
 		flip?: boolean;
-		labels?: { hint: string; reset: string };
+		labels?: Record<'hint' | 'reset' | 'plane' | 'matrix', string>;
 	};
 	let { config }: { config: Config } = $props();
 
@@ -84,7 +85,7 @@
 		width={SIZE}
 		height={SIZE}
 		role="img"
-		aria-label="A linear map of the plane"
+		aria-label={config.labels?.plane ?? 'A linear map of the plane'}
 		onpointermove={move}
 		onpointerup={() => (dragging = null)}
 		onpointercancel={() => (dragging = null)}
@@ -114,7 +115,7 @@
 			{@const end = shaftEnd(O, tip)}
 			<line x1={O[0]} y1={O[1]} x2={end[0]} y2={end[1]} stroke={colour} stroke-width="2.6" />
 			<polygon points={head(O, tip)} fill={colour} />
-			<text x={tip[0] + 10} y={tip[1] - 10} class="lbl" fill={colour}>{names[i]}</text>
+			<text x={Math.min(tip[0] + 10, SIZE - 26)} y={Math.max(tip[1] - 10, 14)} class="lbl" fill={colour}>{names[i]}</text>
 			{#if !config.fixed}
 				<circle
 					cx={tip[0]}
@@ -132,13 +133,14 @@
 						(e.currentTarget as Element).setPointerCapture(e.pointerId);
 					}}
 					onkeydown={(e) => key(i, e)}
+					{@attach hold}
 				/>
 			{/if}
 		{/each}
 	</svg>
 
 	<div class="readout">
-		{#if readout.has('matrix')}<span class="matrix" aria-label="The matrix">
+		{#if readout.has('matrix')}<span class="matrix" aria-label={config.labels?.matrix ?? 'The matrix'}>
 			<span class="col" style:color={COLOURS.blue}><span>{fmt(cols[0][0])}</span><span>{fmt(cols[0][1])}</span></span>
 			<span class="col" style:color={COLOURS.orange}><span>{fmt(cols[1][0])}</span><span>{fmt(cols[1][1])}</span></span>
 		</span>{/if}
@@ -171,16 +173,15 @@
 	svg {
 		max-width: 100%;
 		height: auto;
-		touch-action: none;
 		border: 1px solid var(--border);
 		border-radius: 6px;
 		background: #fff;
 	}
 	.handle {
 		cursor: grab;
+		outline: none;
 	}
 	.handle:focus-visible {
-		outline: none;
 		stroke: currentColor;
 		stroke-width: 2;
 	}

@@ -25,7 +25,8 @@
 		{ href: '/', label: 'Problemset' },
 		{ href: '/roadmap', label: 'Roadmap' },
 		{ href: '/shorts', label: 'Shorts' },
-		{ href: '/submissions', label: 'Submissions' }
+		{ href: '/submissions', label: 'Submissions' },
+		{ href: '/stats', label: 'Statistics' }
 	];
 </script>
 
@@ -198,6 +199,8 @@
 			order: 1;
 			flex: 1 0 100%;
 			justify-content: space-between;
+			gap: 0.4rem;
+			font-size: 0.87rem;
 		}
 	}
 </style>

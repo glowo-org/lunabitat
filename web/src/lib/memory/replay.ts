@@ -23,6 +23,8 @@ export type SkillMemory = Memory & {
 	/** The day it was learnt, and the last day it was reviewed itself (not through a harder skill). */
 	learnt: number;
 	reviewed: number;
+	/** Missed in its last review: it waits at once, whatever day it would have faded on. */
+	lapsed: boolean;
 };
 
 /** Skills held in mind by harder ones: a success also reviews what it builds on, half as much per step. */
@@ -30,6 +32,9 @@ const THROUGH = 0.5;
 const STEPS = 2;
 
 type State = Memory & { learnt: number; reviewed: number; from: number; lapsed: boolean };
+
+const memories = (state: Map<string, State>): Map<string, SkillMemory> =>
+	new Map([...state].map(([id, { from, ...s }]) => [id, { ...s, fadesOn: s.lapsed ? s.reviewed : from + s.stability }]));
 
 /** Vietnam time, and a night's work until 4 a.m. still belongs to the day before. */
 const SHIFT_H = 7 - 4;
@@ -59,6 +64,13 @@ function blend(s: State, full: Memory, weight: number, day: number): State {
 
 /** Every learnt skill's memory after `works`. `after` lists what each skill builds on. */
 export function replay(works: Work[], after: Record<string, string[]>): Map<string, SkillMemory> {
+	let last = new Map<string, SkillMemory>();
+	for (const [, m] of replayDays(works, after)) last = m;
+	return last;
+}
+
+/** The same, day by day: what was remembered at the end of each day with work in it, oldest first. */
+export function* replayDays(works: Work[], after: Record<string, string[]>): Generator<[day: number, memories: Map<string, SkillMemory>]> {
 	const state = new Map<string, State>();
 	const days = Map.groupBy(works, (x) => x.day);
 	for (const day of [...days.keys()].sort((a, b) => a - b)) {
@@ -96,10 +108,8 @@ export function replay(works: Work[], after: Record<string, string[]>): Map<stri
 			const s = state.get(id);
 			if (s && !s.lapsed) state.set(id, blend(s, nextReview(s, day - s.from, 3), part, day));
 		}
+		yield [day, memories(state)];
 	}
-	return new Map(
-		[...state].map(([id, { from, lapsed, ...s }]) => [id, { ...s, fadesOn: lapsed ? s.reviewed : from + s.stability }])
-	);
 }
 
 /** Verdicts that say nothing about the skill: not judged, or a crash, often a slip of the keyboard. */

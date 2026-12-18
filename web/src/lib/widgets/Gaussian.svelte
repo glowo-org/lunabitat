@@ -25,7 +25,7 @@
 	<svg viewBox="0 0 {W} {H}" width={W} height={H} role="img" aria-label="sigma {fmt(sigma)}">
 		{#each marks as m (m.d)}
 			<line x1={X(m.d)} y1="24" x2={X(m.d)} y2={BASE} stroke="#ea580c" stroke-opacity="0.5" stroke-dasharray="3 3" />
-			<text x={X(m.d)} y="17" text-anchor="middle" class="mark">{m.d < 0 ? '−' : ''}{m.n > 1 ? m.n : ''}σ</text>
+			<text x={X(m.d)} y="17" text-anchor="middle" class="mark">{#if m.n === 3 || sigma >= 1.5}{m.d < 0 ? '−' : ''}{m.n > 1 ? m.n : ''}σ{/if}</text>
 		{/each}
 		{#each k.taps as w, i (i - k.r)}
 			{@const d = i - k.r}
@@ -36,7 +36,7 @@
 	</svg>
 	<div class="sliders">
 		<b>σ</b>
-		<input type="range" min="0.5" max="4" step="0.1" bind:value={sigma} aria-label="σ" />
+		<input type="range" min="0.8" max="4" step="0.1" bind:value={sigma} aria-label="σ" />
 		<output>{fmt(sigma)}</output>
 	</div>
 	<div class="read">

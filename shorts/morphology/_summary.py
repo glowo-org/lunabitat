@@ -20,23 +20,26 @@ TEXT = {
 ![](figure:try)""",
 }
 
-# two blocks with a narrow gap, a hair and a speck, far enough from each other and from the border
+# A block that 3 x 3 fits into, one that 5 x 5 fits into too, a narrow gap, a hair and a speck; three
+# black pixels all around, so that closing with 5 x 5 does not fill the border.
 MASK = [
-    "................",
-    "................",
-    "..###.####...#..",
-    "..###.####......",
-    "..###.####......",
-    "..###.####......",
-    "..###.#######...",
-    "................",
-    "................",
+    "..................",
+    "..................",
+    "..................",
+    "...###.#####..#...",
+    "...###.#####......",
+    "...###.#####......",
+    "...###.#####......",
+    "...###.########...",
+    "..................",
+    "..................",
+    "..................",
 ]
 LABELS = {
     "en": {"start": "Start", "erosion": "Erosion", "dilation": "Dilation", "opening": "Opening", "closing": "Closing", "gone": "removed", "new": "added",
-           "square": "Square:", "hint": "Pick an operation. Point at a pixel to lay the square over it, click to switch it on or off."},
+           "square": "Square:", "reset": "Reset", "hint": "Pick an operation. Point at a pixel to lay the square over it, click to switch it on or off."},
     "vi": {"start": "Ban đầu", "erosion": "Co", "dilation": "Giãn", "opening": "Mở", "closing": "Đóng", "gone": "bị xoá", "new": "được thêm",
-           "square": "Hình vuông:", "hint": "Chọn một phép. Rê chuột lên một điểm ảnh để đặt hình vuông lên đó, bấm để bật hoặc tắt nó."},
+           "square": "Hình vuông:", "reset": "Làm lại", "hint": "Chọn một phép. Rê chuột lên một điểm ảnh để đặt hình vuông lên đó, bấm để bật hoặc tắt nó."},
 }
 
 

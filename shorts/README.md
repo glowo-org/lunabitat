@@ -42,8 +42,9 @@ Eight to ten questions, at least three kinds, at most half of them `choice`, mos
 
 ## Who writes them
 
-One agent, one job (the owner, 2026-12-18). Each starts fresh, after the one before it has finished:
+One agent, one job (the owner, 2026-12-18). Each starts fresh, after the one before it has finished. The session that talks with the owner plans, briefs them and lands the result; it does not do their work:
 
 1. **The author** writes the questions of a skill, with keys, slips, `WHY` and `check`, and puts its model in `COMPOSER`. It leaves `HINTS` out.
 2. **The hint writer** gets finished questions. It answers each one first, notes what it had to think of and in which order, and turns that into `HINTS`. It changes nothing else; a question it cannot answer from the text goes back to the author.
-3. **The reviewer** answers each question from `ASK` and the options alone, before looking at the key. Then it reads the file, hints and summary included (`REVIEWER`). Where its answer and the key differ, the question is wrong or unclear.
+3. **The summary writer** writes `_summary.py` from the finished questions of a skill and the problems the learner solved with it: what those questions need, in a few lines, and a widget where seeing it move helps.
+4. **The reviewer** answers each question from `ASK` and the options alone, before looking at the key. Then it reads the file, hints and summary included (`REVIEWER`). Where its answer and the key differ, the question is wrong or unclear.

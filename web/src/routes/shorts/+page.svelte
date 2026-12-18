@@ -267,7 +267,8 @@
 						<button class="plain" aria-expanded={why} onclick={() => (why = !why)}>{why ? 'Hide' : 'See why'}</button>
 					</div>
 					{#if why}
-						<section class="summary" aria-label="What you learnt">
+						<!-- takes the focus of a press on a picture inside it, so that keys typed there stay there -->
+						<section class="summary" aria-label="What you learnt" tabindex="-1">
 							<!-- eslint-disable-next-line svelte/no-at-html-tags -- as above -->
 							{#if result.summary.html}<div {@attach widgets(result.summary.html)}>{@html result.summary.html}</div>{/if}
 							{#if result.summary.problems.length}
@@ -522,6 +523,7 @@
 		color: var(--muted);
 	}
 	.summary {
+		outline: none;
 		margin-top: 1rem;
 		padding: 0.3rem 0.95rem 0.6rem;
 		border: 1px solid #cdd8ef;

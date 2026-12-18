@@ -19,10 +19,10 @@ Nó chỉ chép, nên không có giá trị mới nào xuất hiện. Vì vậy 
 }
 
 LABELS = {
-    "en": {"in": "input", "out": "output", "centres": "half-pixel centres", "plain": "", "corners": "", "hint": "Each output pixel takes the colour of the input pixel its centre falls into."},
-    "vi": {"in": "ảnh vào", "out": "ảnh ra", "centres": "tâm lệch nửa điểm ảnh", "plain": "", "corners": "", "hint": "Mỗi điểm ảnh ra lấy màu của điểm ảnh vào mà tâm của nó rơi vào."},
+    "en": {"in": "input", "out": "output", "centres": "half-pixel centres", "plain": "", "corners": "", "hint": "The dots are the centres of the output pixels. Enlarging copies some pixels more than once, shrinking skips some."},
+    "vi": {"in": "ảnh vào", "out": "ảnh ra", "centres": "tâm lệch nửa điểm ảnh", "plain": "", "corners": "", "hint": "Các chấm là tâm của các điểm ảnh ra. Phóng to thì có điểm ảnh được chép nhiều lần, thu nhỏ thì có điểm ảnh bị bỏ qua."},
 }
 
 
 def figures(p, lang):
-    return {"try": Widget("resize", {"n_in": 5, "n_out": 8, "align": "centres", "choose": ["centres"], "labels": LABELS[lang]})}
+    return {"try": Widget("resize", {"n_in": 5, "n_out": 8, "align": "centres", "choose": ["centres"], "edge": True, "labels": LABELS[lang]})}

@@ -25,10 +25,12 @@ Quanh tâm $c$: trừ $c$, nhân ma trận, cộng $c$.
 }
 
 LABELS = {
-    "en": {"hint": "Drag the two arrows: they are the columns. The F goes along.", "reset": "Reset"},
-    "vi": {"hint": "Kéo hai mũi tên: chúng là hai cột của ma trận. Chữ F đi theo.", "reset": "Làm lại"},
+    "en": {"hint": "Drag a₁ and a₂, the two columns: they are where (1, 0) and (0, 1) land. The F goes along.", "reset": "Reset",
+           "plane": "A linear map of the plane", "matrix": "The matrix"},
+    "vi": {"hint": "Kéo a₁ và a₂, hai cột của ma trận: đó là nơi (1, 0) và (0, 1) rơi vào. Chữ F đi theo.", "reset": "Làm lại",
+           "plane": "Một ánh xạ tuyến tính của mặt phẳng", "matrix": "Ma trận"},
 }
 
 
 def figures(p, lang):
-    return {"try": Widget("linear-map", {"matrix": [[0, -1], [1, 0]], "range": 4, "snap": 0.5, "shape": [(0, 0), (0.5, 0), (0.5, 1), (1.2, 1), (1.2, 1.5), (0.5, 1.5), (0.5, 2), (1.6, 2), (1.6, 2.5), (0, 2.5)], "names": ["(1, 0)", "(0, 1)"], "readout": ["matrix"], "flip": False, "labels": LABELS[lang]})}
+    return {"try": Widget("linear-map", {"matrix": [[0, -1], [1, 0]], "range": 4, "snap": 0.5, "shape": [(0, 0), (0.5, 0), (0.5, 1), (1.2, 1), (1.2, 1.5), (0.5, 1.5), (0.5, 2), (1.6, 2), (1.6, 2.5), (0, 2.5)], "names": ["a_1", "a_2"], "readout": ["matrix"], "flip": False, "labels": LABELS[lang]})}

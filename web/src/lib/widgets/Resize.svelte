@@ -1,14 +1,15 @@
 <!--
 	A row of pixels resized by nearest neighbour: where each output centre is read on the input row.
 	Config (judge/draw.py Widget "resize"): n_in, n_out to start from; align centres | plain | corners;
-	choose  the conventions to offer (default all three); labels { in, out, centres, plain, corners, hint }
+	choose  the conventions to offer (default all three); edge true: write the places measured from the
+	        edge of the row, where pixel i covers i to i + 1 (default: as indices, pixel 0 at 0); labels { in, out, centres, plain, corners, hint }
 -->
 <script lang="ts">
 	import { nearest, source, type Align } from './calc';
 	import './controls.css';
 	import { fmt } from './plane';
 
-	type Config = { n_in: number; n_out: number; align?: Align; choose?: Align[]; labels: Record<'in' | 'out' | Align | 'hint', string> };
+	type Config = { n_in: number; n_out: number; align?: Align; choose?: Align[]; edge?: boolean; labels: Record<'in' | 'out' | Align | 'hint', string> };
 	let { config }: { config: Config } = $props();
 	// svelte-ignore state_referenced_locally
 	let nIn = $state(config.n_in);
@@ -20,10 +21,11 @@
 	const W = 420;
 	const L = 12;
 	const span = W - 2 * L;
-	const a = $derived(span / nIn);
-	const b = $derived(span / nOut);
 	const tint = (j: number) => `hsl(${Math.round((j * 360) / nIn)} 62% 74%)`;
 	const reads = $derived(Array.from({ length: nOut }, (_, i) => source(i, nIn, nOut, align)));
+	// i · n_in / n_out can read past the end of the row: both rows shrink until the last dot is in the picture
+	const a = $derived(Math.min(span / nIn, (W - L - 6) / (Math.max(...reads) + 0.5)));
+	const b = $derived((a * nIn) / nOut);
 	/** An input index as a place on the row: pixel 0 has its centre half a pixel from the edge. */
 	const X = (x: number) => L + (x + 0.5) * a;
 </script>
@@ -56,12 +58,18 @@
 			{#each choose as c (c)}<button type="button" class={{ on: align === c }} aria-pressed={align === c} onclick={() => (align = c)}>{config.labels[c]}</button>{/each}
 		</div>
 	{/if}
-	<div class="read"><span>{reads.map((x) => fmt(x)).join(' · ')}</span></div>
+	<div class="read"><span>{#if config.edge}(i + 0.5) · n<sub>in</sub> / n<sub>out</sub>{:else}x<sub>in</sub>{/if} = {reads.map((x) => fmt(config.edge ? x + 0.5 : x)).join(', ')}</span></div>
 	<p class="hint">{config.labels.hint}</p>
 </div>
 
 <style>
 	.num {
 		font-size: 11px;
+	}
+	.read {
+		text-align: center;
+	}
+	sub {
+		line-height: 0;
 	}
 </style>

@@ -7,7 +7,7 @@ export function hsv([r, g, b]: number[]): { h: number; s: number; v: number } {
 	const max = Math.max(r, g, b);
 	const d = max - Math.min(r, g, b);
 	const h = d < 1e-9 ? 0 : 60 * (max === r ? (((g - b) / d) % 6 + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
-	return { h, s: max ? d / max : 0, v: max };
+	return { h, s: d < 1e-9 ? 0 : d / max, v: max };
 }
 
 /** The taps from -r to r, r = ceil(3 sigma), summing to 1. */
