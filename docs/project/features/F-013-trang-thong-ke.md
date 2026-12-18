@@ -24,4 +24,4 @@ Bạn muốn có trang này (2026-12-18).
 - Shorts trong 7 ngày gần nhất;
 - tuần này so với cùng thời điểm tuần trước: Shorts (số câu, thời gian, tỉ lệ đúng), Skills (bị phai, kịp ôn trước khi phai, đã học trên tổng số kỹ năng kho có bài). Hơn tuần trước thì xanh, kém hơn thì vàng.
 
-**Tiếp theo**: bạn chọn một trong bốn kiểu bảng Today, rồi dựng thật.
+**Tiếp theo**: bảng Today là dòng thời gian trong ngày (bạn chọn 2026-12-19), kèm streak từng ngày; bạn chọn một trong ba cách ghép streak, rồi dựng thật.
