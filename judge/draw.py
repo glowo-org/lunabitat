@@ -27,7 +27,8 @@ Helpers that keep figures readable on every variant: `fit(points, room)` picks a
 that hold the points; `tick_step(scale)` a step for the numbers; `Plane.numbers()` writes coordinates
 along the edges; `Plane.place(at, text, avoid)` picks a spot for a label clear of what is drawn and of
 earlier labels (`f.label(at, text, colour, **f.place(at, text, avoid))`); `Plane.walk(runs)` draws a
-combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid two arrows draw;
+combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid two arrows draw (`sheet`, `lattice` and `walk` take `start=`
+for a grid or walk that starts elsewhere, and `walk` fractional runs);
 `Plane.turn_arrow(centre, radius, start, end)` a curved arrow for the sense of a turn;
 `Plane.right_angle(vertex, a, b)` a square mark that shrinks with short legs; `angle(..., clamp=True)`
 keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the frame (a band);
@@ -308,20 +309,22 @@ class Plane(_Drawing):
                     self._line(self.px(seg[0]), self.px(seg[1]), color, 1, layer=0, opacity=opacity)
         return self
 
-    def sheet(self, u, v, color: str = "blue", opacity: float = 0.22, min_gap: float = 5):
-        """The grid two arrows u and v draw across the whole plane (the points a u + b v with a whole a
-        or b); where its lines would be closer than `min_gap` pixels, only every n-th line."""
+    def sheet(self, u, v, color: str = "blue", opacity: float = 0.22, min_gap: float = 5, start=None):
+        """The grid two arrows u and v draw across the whole plane (the points o + a u + b v with a whole
+        a or b, o = `start`, the origin by default); where its lines would be closer than `min_gap`
+        pixels, only every n-th line."""
         det = u[0] * v[1] - u[1] * v[0]
         if abs(det) < 1e-12:
             return self
+        o = (float(start[0]), float(start[1])) if start is not None else (0.0, 0.0)
         gap = abs(det) / max(math.hypot(*u), math.hypot(*v)) * self.s
         n = max(1, math.ceil(min_gap / gap))
         far = 0.0
-        for cx in (self.x0, self.x1):
-            for cy in (self.y0, self.y1):
+        for cx in (self.x0 - o[0], self.x1 - o[0]):
+            for cy in (self.y0 - o[1], self.y1 - o[1]):
                 far = max(far, abs(cx * v[1] - cy * v[0]) / abs(det), abs(u[0] * cy - u[1] * cx) / abs(det))
-        return self.grid_image([[u[0], v[0]], [u[1], v[1]]], step=n, reach=math.ceil(far / n) + 1, color=color,
-                               opacity=opacity)
+        M = [[u[0], v[0]], [u[1], v[1]]] if start is None else [[u[0], v[0], o[0]], [u[1], v[1], o[1]]]
+        return self.grid_image(M, step=n, reach=math.ceil(far / n) + 1, color=color, opacity=opacity)
 
     # ---- shapes, in the problem's coordinates
     def arrow(self, a, b, color: str = "blue", label: str | None = None, width: float = 2.2, dashed=False,
@@ -683,20 +686,24 @@ class Plane(_Drawing):
         boxes.append(best[1])
         return {"offset": best[2], "anchor": best[3]}
 
-    def walk(self, runs, width: float = 1.8, avoid=(), end=None):
-        """A walk from the origin, drawn step by step: each run (n, v, colour, label) is |n| arrows along
-        v, against it when n is negative. A run's label sits beside its middle where there is room;
-        `end` (colour, label) closes the walk with one arrow from the origin and labels its tip.
+    def walk(self, runs, width: float = 1.8, avoid=(), end=None, start=None):
+        """A walk from `start` (the origin by default), drawn step by step: each run (n, v, colour,
+        label) is |n| arrows along v, against it when n is negative; a fractional n ends with a part of
+        an arrow (5/2: two arrows and a half). A run's label sits beside its middle where there is room;
+        `end` (colour, label) closes the walk with one arrow from the start and labels its tip.
         Returns the end point. Works in `Space` too."""
-        stops = [tuple(0.0 for _ in runs[0][1])]
+        stops = [tuple(float(c) for c in start) if start is not None else tuple(0.0 for _ in runs[0][1])]
         for n, v, *_ in runs:
-            stops.append(tuple(s + n * t for s, t in zip(stops[-1], v)))
+            stops.append(tuple(s + float(n) * t for s, t in zip(stops[-1], v)))
         paths = list(zip(stops, stops[1:])) + list(avoid)
         for (n, v, color, _), at in zip(runs, stops):
-            for _ in range(abs(n)):
-                nxt = tuple(a + (t if n > 0 else -t) for a, t in zip(at, v))
+            whole, part, sign = int(abs(n) + 1e-9), abs(n) - int(abs(n) + 1e-9), (1 if n > 0 else -1)
+            for _ in range(whole):
+                nxt = tuple(a + sign * t for a, t in zip(at, v))
                 self.arrow(at, nxt, color=color, width=width)
                 at = nxt
+            if part > 1e-9:
+                self.arrow(at, tuple(a + sign * part * t for a, t in zip(at, v)), color=color, width=width)
         if end:
             paths.append((stops[0], stops[-1]))
             self.arrow(stops[0], stops[-1], color=end[0], width=2.4)
@@ -707,11 +714,14 @@ class Plane(_Drawing):
                 self.label(middle, label, color, **self.place(middle, label, paths, dist=11))
         return stops[-1]
 
-    def lattice(self, m1, m2, i, j, color: str = LATTICE):
-        """The grid drawn by the arrows m1 and m2, only its lines i[0]..i[1] along m1 and j[0]..j[1]
-        along m2 (the cells a walk goes round, where `grid_image` would fill the plane). Returns its corners."""
+    def lattice(self, m1, m2, i, j, color: str = LATTICE, start=None):
+        """The grid drawn by the arrows m1 and m2 from `start` (the origin by default), only its lines
+        i[0]..i[1] along m1 and j[0]..j[1] along m2 (the cells a walk goes round, where `grid_image` would
+        fill the plane). Returns its corners."""
+        o = (float(start[0]), float(start[1])) if start is not None else (0.0, 0.0)
+
         def at(a, b):
-            return (a * m1[0] + b * m2[0], a * m1[1] + b * m2[1])
+            return (o[0] + a * m1[0] + b * m2[0], o[1] + a * m1[1] + b * m2[1])
 
         for a in range(i[0], i[1] + 1):
             self.segment(at(a, j[0]), at(a, j[1]), color, width=1)

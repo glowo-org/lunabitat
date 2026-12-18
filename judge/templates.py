@@ -159,10 +159,13 @@ def num(x) -> str:
 
 
 def tex(value) -> str:
-    """A number, a vector (as a column) or a matrix (a list of rows) in LaTeX."""
+    """A number, a vector (as a column) or a matrix (a list of rows) in LaTeX; rows holding a fraction
+    (an entry written as LaTeX with \\frac or \\tfrac) are set further apart."""
     if isinstance(value, (list, tuple)):
         rows = [list(r) for r in value] if value and isinstance(value[0], (list, tuple)) else [[v] for v in value]
-        body = r" \\ ".join(" & ".join(num(c) for c in r) for r in rows)
+        # stacked fractions need air between the rows, or KaTeX sets them touching
+        tall = any(isinstance(c, str) and "frac" in c for r in rows for c in r)
+        body = (r" \\[0.35em] " if tall else r" \\ ").join(" & ".join(num(c) for c in r) for r in rows)
         return r"\begin{bmatrix} " + body + r" \end{bmatrix}"
     return num(value)
 

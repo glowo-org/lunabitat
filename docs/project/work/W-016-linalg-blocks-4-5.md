@@ -1,0 +1,40 @@
+---
+id: W-016
+kind: work
+title: Linear-algebra blocks 4–5 (orthogonality, least squares)
+summary: Phase 2 of D-019 goes on: practice problems and a gate for block orthogonality and block least-squares, through M-007 (Fable ideas, the owner picks, Fable composes, Opus reviews), with figures, the plainer voice and a Vietnamese translation (D-020, D-021).
+level: tech
+status: blocked
+links: [D-019, F-010, F-011, M-007, D-020, D-021]
+updated: 2026-12-18
+---
+**Goal**: the roadmap shows blocks 4 (orthogonality: basis, change-of-basis, orthogonal-matrix, gram-schmidt) and 5 (least-squares: least-squares, projection-matrix, qr-least-squares, regularized-least-squares) empty. The owner asked to compose them (2026-12-18).
+
+**Plan**:
+1. A Fable 5.2 ideas agent (high) proposes practice problems for each skill and one gate per block (AUTHORING §1). The orchestrator vets them and reports to the owner, who picks.
+2. Branch `claude/linalg-blocks-4-5`. For each picked problem: a Fable 5.2 composer (high) writes it with figures and the voice of AUTHORING §2, then an Opus 5.5 reviewer (high, one at a time) checks it, and a fresh Opus 5.5 agent (high) applies the findings and adds the Vietnamese translation (the owner, 2026-12-18; `coordinates-in-a-basis` had its fixes and translation from the Fable composer, before this was said). At most 3 agents at once.
+3. Verify, walk each through the dev web (`e2e-attempt-refs.mjs`), the gate's checkpoints name their skills, then a PR.
+
+**Picked** (owner, 2026-12-18, 10 of the 12 ideas in the scratchpad's `ideas-blocks-4-5.md`):
+- orthogonality: `coordinates-in-a-basis` 1000, `one-map-two-bases` 1200, `where-the-camera-stands` 1200, `straighten-a-frame` 1300, gate `orthogonality-gate` 1300;
+- least-squares: `best-fit-by-hand` 1100, `what-a-fit-can-reach` 1300, `damped-and-weighted` 1400, `response-curve-fit` 1500 (code), gate `least-squares-gate` 1400.
+Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
+
+**Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`, `straighten-a-frame`, `what-a-fit-can-reach`.
+
+**Waiting for Fable** (owner, 2026-12-18): Fable 5.2 hit its weekly limit, which resets 2026-12-21 06:00 (Asia/Ho_Chi_Minh). The owner chose to wait rather than let Opus compose. Then:
+- `damped-and-weighted`: a Fable composer got far before the limit (`variants.py`, `variants.lock`, `figures.py`, `problem.md` and four checkpoint folders are on disk, untracked). Resume it, or start a new composer that reads what is there; it has not passed verify yet.
+- `orthogonality-gate`: its composer had written nothing. Start it again; all four practice problems of the block are landed.
+- `response-curve-fit` (code) and `least-squares-gate`: not started. The gate comes after `damped-and-weighted`.
+
+Briefs: the scratchpad's `brief-compose-45.md` and `brief-review-45.md`. Nothing is pushed.
+
+**After the batch (draw.py)**: shared helpers the composers had to write themselves:
+- pixel bars and a colour swatch (`columns-of-a-matrix` `_pixel`, `mix-two-colours` `_rgb`, `one-map-two-bases` `_bars`/`_swatch`);
+- a camera pyramid in `Space` (`one-map-two-bases` `_camera`, `where-the-camera-stands` `_pyramid`);
+- `best_view` for arrows from several start points (`where-the-camera-stands` `_view`);
+- a superscript after an italic capital that overlaps it ("P^{-1}").
+
+Then switch the problems to them.
+
+**Traps**: every gate checkpoint names its one skill (`skills: [id]`), or verify fails. Figures must never draw an asked value. Fixed examples must be no variant's values.
