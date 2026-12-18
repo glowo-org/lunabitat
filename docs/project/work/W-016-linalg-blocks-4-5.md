@@ -20,7 +20,7 @@ updated: 2026-12-18
 - least-squares: `best-fit-by-hand` 1100, `what-a-fit-can-reach` 1300, `damped-and-weighted` 1400, `response-curve-fit` 1500 (code), gate `least-squares-gate` 1400.
 Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
-**Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`.
+**Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`.
 
 **In progress when the usage limit stopped the session (2026-12-18)**:
 - `best-fit-by-hand`, composed and verified; its Opus review was stopped part-way, so run it again;
