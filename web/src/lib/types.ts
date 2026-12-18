@@ -59,6 +59,8 @@ export type Problem = {
 	/** The model that wrote the problem, and the one that reviewed it (problems/AUTHORING.md). */
 	composer?: string;
 	reviewer?: string;
+	/** When the problem joined the bank (ISO time), from git; none while it is not committed. */
+	added?: string;
 	libraries: string[];
 	/** What the judging machine must offer, e.g. ['gpu'] (D-010). */
 	needs: string[];
