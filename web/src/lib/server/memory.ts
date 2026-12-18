@@ -1,5 +1,6 @@
 // Each learnt skill's memory (D-017), replayed from the user's graded submissions (lib/memory).
 import { dayOf, outcomeOf, replay, type SkillMemory, type Work } from '$lib/memory/replay';
+import { shortsWorks, type ShortAnswer, type ShortKind } from '$lib/memory/shorts';
 import type { Verdict } from '$lib/types';
 import { db } from './db';
 import { listProblems } from './problems';
@@ -41,15 +42,26 @@ async function worksOf(userId: number): Promise<Work[]> {
 	return works;
 }
 
-export async function memoryOf(userId: number): Promise<Map<string, SkillMemory>> {
-	const [works, topics] = await Promise.all([worksOf(userId), listTopics()]);
+type AnswerRow = { question: string; version: number; kind: ShortKind; skills: string[]; correct: boolean; ms: number; seconds: number; created_at: Date };
+
+/** Every short question the user answered (F-012), oldest first. */
+export async function shortAnswers(userId: number): Promise<ShortAnswer[]> {
+	const rows = await db()<AnswerRow[]>`
+		select question, version, kind, skills, correct, ms, seconds, created_at from short_answers
+		where user_id = ${userId} order by id`;
+	return rows.map(({ created_at, ...r }) => ({ ...r, day: dayOf(created_at) }));
+}
+
+export async function memoryOf(userId: number, answers?: ShortAnswer[]): Promise<Map<string, SkillMemory>> {
+	const [problems, shorts, topics] = await Promise.all([worksOf(userId), answers ?? shortAnswers(userId), listTopics()]);
+	const works = [...problems, ...shortsWorks(shorts)];
 	const after: Record<string, string[]> = {};
 	for (const t of topics) for (const [id, k] of Object.entries(t.skills)) after[id] = k.after;
 	return replay(works, after);
 }
 
 /** Days from today until each learnt skill fades; below 0 it has faded. */
-export async function fadesIn(userId: number): Promise<Record<string, number>> {
+export async function fadesIn(userId: number, answers?: ShortAnswer[]): Promise<Record<string, number>> {
 	const today = dayOf(Date.now());
-	return Object.fromEntries([...(await memoryOf(userId))].map(([id, m]) => [id, m.fadesOn - today]));
+	return Object.fromEntries([...(await memoryOf(userId, answers))].map(([id, m]) => [id, m.fadesOn - today]));
 }

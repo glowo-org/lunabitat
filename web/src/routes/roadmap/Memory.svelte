@@ -2,6 +2,7 @@
 	// The roadmap's memory view (F-005, D-017): which skills fade over the next two weeks. One rule
 	// everywhere: a learnt skill fades on day floor(fades) from today; below 0 it has faded already.
 	// Times are relative and the chances stay out of sight (the owner's call, 2026-12-18).
+	import { coming, past } from '$lib/memory/words';
 	import Rating from '$lib/Rating.svelte';
 	import type { Roadmap } from '$lib/types';
 
@@ -32,13 +33,6 @@
 		const n = day(id);
 		return n < 0 ? 'gone' : n <= horizon ? 'fading' : 'fine';
 	}
-	const coming = (n: number) =>
-		n <= 0 ? 'today' : n === 1 ? 'tomorrow' : n < 7 ? `in ${n} days` : n < 11 ? 'in about a week'
-		: n < 18 ? 'in about 2 weeks' : n < 60 ? `in about ${Math.round(n / 7)} weeks` : 'in months';
-	const past = (x: number) => {
-		const n = Math.ceil(-x);
-		return n <= 1 ? 'yesterday' : n < 7 ? `${n} days ago` : n < 14 ? 'about a week ago' : 'weeks ago';
-	};
 	const skills = (n: number) => (n === 1 ? '1 skill' : `${n} skills`);
 	const when = (id: string) => (!(id in fades) ? 'not learnt' : fades[id] < 0 ? `faded ${past(fades[id])}` : `fades ${coming(day(id))}`);
 
@@ -81,7 +75,10 @@
 			</button>
 		{/each}
 	</div>
-	<div class="muted axis">days from now →</div>
+	<div class="under">
+		<a href="/shorts">Refresh with short questions →</a>
+		<span class="muted axis">days from now →</span>
+	</div>
 </section>
 
 <div class="layout">
@@ -208,8 +205,14 @@
 		font-size: 0.72rem;
 		white-space: nowrap;
 	}
+	.under {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 0.4rem;
+		font-size: 0.9rem;
+	}
 	.axis {
-		text-align: right;
 		font-size: 0.78rem;
 	}
 	.layout {

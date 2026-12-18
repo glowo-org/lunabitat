@@ -94,6 +94,8 @@ export type ProblemSummary = Omit<Problem, 'statement' | 'checkpoints' | 'figure
 	checkpoints?: Omit<Checkpoint, 'statement' | 'after'>[];
 };
 
+import type { Reason, ShortKind } from './memory/shorts';
+
 export type Verdict = 'QUEUED' | 'RUNNING' | 'AC' | 'WA' | 'TLE' | 'RTE' | 'MLE' | 'JUDGE_ERROR';
 
 /** Score of a scored problem (F-009): `correct` of `total` items; AC needs every test to reach `need`. */
@@ -218,4 +220,44 @@ export type Roadmap = {
 	problems: Record<string, { title: string; rating: number; status: 'ac' | 'tried' | 'none' }>;
 	/** Per subject, the skill to show first: where a gate stopped, else one being worked on, else the next to start. */
 	starts: Record<string, string | null>;
+};
+
+/** One version of a short question (F-012) in one language, as `judge.py shorts` renders it. */
+export type ShortPage = {
+	ask: string;
+	why: string;
+	options?: string[];
+	/** Per option what its mistake is, or for a number the wrong values worth naming. */
+	slips?: (string | null)[] | [number, string][];
+	figures?: Record<string, string>;
+};
+export type ShortQuestion = {
+	id: string;
+	skill: string;
+	also: string[];
+	kind: ShortKind;
+	seconds: number;
+	gist: string;
+	composer: string | null;
+	reviewer: string | null;
+	versions: ({ key: number | number[] } & Record<ContentLang, ShortPage>)[];
+};
+
+/** A question on screen: HTML, no key. */
+export type ShortCard = { id: string; version: number; kind: ShortKind; reason: Reason; askHtml: string; options: string[] | null };
+/** What comes back for an answer. */
+export type ShortResult = {
+	answerId: number;
+	correct: boolean;
+	/** The right options (for `order`, in order), or null for a number. */
+	key: number[] | null;
+	/** The right number, as text. */
+	value: string | null;
+	slipHtml: string | null;
+	whyHtml: string;
+	skill: string;
+	/** When the skill fades now, in days; null while the answer counts for nothing yet. */
+	fadesIn: number | null;
+	/** A whole problem to go over, once the skill has been missed too often today. */
+	review: { slug: string; title: string } | null;
 };

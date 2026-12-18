@@ -1,12 +1,11 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import type { AnswerField, Checkpoint, ContentLang, Problem, ProblemSummary, Samples } from '$lib/types';
+import { cached } from './cached';
 import { renderMarkdown } from './markdown';
 import { JUDGE, PYTHON, ROOT } from './paths';
 
 const run = promisify(execFile);
-const TTL_MS = 10_000;
-let cache: { at: number; list: Problem[] } | null = null;
 
 /** When each problem joined the bank: the commit that added its `problem.md`. Without git, no dates. */
 async function addedDates(): Promise<Map<string, string>> {
@@ -26,18 +25,15 @@ async function addedDates(): Promise<Map<string, string>> {
 }
 
 /** Every problem, easiest first. Read through the judge so both sides parse problem files the same way. */
-export async function listProblems(): Promise<Problem[]> {
-	if (cache && Date.now() - cache.at < TTL_MS) return cache.list;
+export const listProblems = cached(10_000, async (): Promise<Problem[]> => {
 	const [{ stdout }, added] = await Promise.all([
 		run(PYTHON, [JUDGE, 'list'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }),
 		addedDates()
 	]);
-	const list = (JSON.parse(stdout) as Problem[])
+	return (JSON.parse(stdout) as Problem[])
 		.map((p) => ({ ...p, added: added.get(p.slug) }))
 		.sort((a, b) => a.rating - b.rating || a.slug.localeCompare(b.slug));
-	cache = { at: Date.now(), list };
-	return list;
-}
+});
 
 export async function getProblem(slug: string): Promise<Problem | undefined> {
 	return (await listProblems()).find((p) => p.slug === slug);

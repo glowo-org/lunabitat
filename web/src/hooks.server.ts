@@ -4,6 +4,9 @@ import { SESSION_COOKIE, clearSessionCookie, setSessionCookie, validateSession }
 import { accessEnabled, verifyAccessToken } from '$lib/server/cfaccess';
 import { closeDb } from '$lib/server/db';
 import { startLocalWorker, stopLocalWorker } from '$lib/server/jobs/local';
+import { listProblems } from '$lib/server/problems';
+import { listShorts } from '$lib/server/shorts';
+import { listTopics } from '$lib/server/syllabus';
 
 export const init: ServerInit = async () => {
 	// adapter-node already handles SIGTERM: it stops accepting requests and closes connections,
@@ -14,6 +17,8 @@ export const init: ServerInit = async () => {
 		await closeDb();
 	});
 	await startLocalWorker();
+	// have the bank at hand before the first visit
+	if (!dev) Promise.all([listProblems(), listTopics(), listShorts()]).catch((e) => console.error('warming up failed', e));
 };
 
 const PUBLIC_PATHS = new Set(['/login']);
