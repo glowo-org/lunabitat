@@ -24,6 +24,7 @@
 	const links = [
 		{ href: '/', label: 'Problemset' },
 		{ href: '/roadmap', label: 'Roadmap' },
+		{ href: '/shorts', label: 'Shorts' },
 		{ href: '/submissions', label: 'Submissions' }
 	];
 </script>
@@ -183,5 +184,20 @@
 	main {
 		padding-top: 1.25rem;
 		padding-bottom: 3rem;
+	}
+	/* a phone: the pages' links get a row of their own */
+	@media (max-width: 640px) {
+		.inner {
+			flex-wrap: wrap;
+			height: auto;
+			gap: 0 1rem;
+			justify-content: space-between;
+			padding-top: 0.5rem;
+		}
+		nav {
+			order: 1;
+			flex: 1 0 100%;
+			justify-content: space-between;
+		}
 	}
 </style>

@@ -10,6 +10,7 @@
 		"preview": "vite preview",
 		"start": "node --env-file=.env build",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "node --test \"src/**/*.test.ts\"",
 		"migrate": "node --env-file=.env scripts/migrate.js",
 		"user:create": "node --env-file=.env scripts/create-user.js",
 		"worker": "node --env-file=.env scripts/worker.js"

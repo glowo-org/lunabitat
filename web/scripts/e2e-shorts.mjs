@@ -1,0 +1,71 @@
+// Walk the short questions (F-012) through a running dev web as the dev test account: right, wrong,
+// "I don't remember" and malformed answers, what each does to the memory, a flag, and the page itself.
+// The account must have learnt a skill that has questions (walk a problem with e2e-attempt-refs.mjs).
+//
+//   node --env-file=web/.env web/scripts/e2e-shorts.mjs [base] [repo] [how many, default 14]
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+
+const [base = 'http://localhost:5173', repo = '.', many = '14'] = process.argv.slice(2);
+const { DEV_TEST_USER: user, DEV_TEST_PASSWORD: pass } = process.env;
+if (!user || !pass) throw new Error('DEV_TEST_USER and DEV_TEST_PASSWORD must be in web/.env');
+const python = path.join(repo, '.venv/bin/python');
+const bank = new Map(JSON.parse(execFileSync(python, [path.join(repo, 'judge/judge.py'), 'shorts'], { encoding: 'utf8', maxBuffer: 1 << 28 })).map((q) => [q.id, q]));
+
+let cookie = '';
+let failed = 0;
+const check = (ok, what) => {
+	console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`);
+	if (!ok) failed++;
+};
+const req = async (url, body, type = 'json') => {
+	const res = await fetch(base + url, {
+		method: body ? 'POST' : 'GET', redirect: 'manual',
+		headers: { cookie, origin: base, ...(body ? { 'content-type': type === 'json' ? 'application/json' : 'application/x-www-form-urlencoded' } : {}) },
+		body: body && (type === 'json' ? JSON.stringify(body) : new URLSearchParams(body))
+	});
+	const set = res.headers.getSetCookie().map((c) => c.split(';')[0]).find((c) => c.startsWith('session='));
+	if (set) cookie = set;
+	const text = await res.text();
+	return { status: res.status, json: res.headers.get('content-type')?.includes('json') ? JSON.parse(text) : null, text };
+};
+
+check((await req('/shorts/next')).status === 303, 'signed out, the questions stay shut');
+await req('/login', { username: user, password: pass }, 'form');
+check(cookie.startsWith('session='), 'log in');
+const page = await req('/shorts');
+check(page.status === 200 && page.text.includes('class="ask'), 'the page opens on a question');
+check(!page.text.includes('katex-error'), 'its formulas render');
+
+const start = (await req('/shorts/next')).json.today.answered;
+let last = null;
+for (let i = 0; i < Number(many); i++) {
+	const { card } = (await req('/shorts/next')).json;
+	if (!card) {
+		console.log('     nothing left to ask today');
+		break;
+	}
+	const q = bank.get(card.id);
+	const v = q.versions[card.version];
+	if (last) check(card.id !== last.id, `${card.id} is not the question just asked`);
+	if (JSON.stringify(card).includes('"key"')) check(false, 'the key stays on the server');
+	// a wrong one every fourth, an honest blank every seventh
+	const mode = i % 7 === 6 ? 'blank' : i % 4 === 1 ? 'wrong' : 'right';
+	let answer = null;
+	if (mode === 'right') answer = q.kind === 'number' ? String(v.key).replace('.', ',') : v.key;
+	if (mode === 'wrong') {
+		const n = v.en.options?.length ?? 0;
+		answer = q.kind === 'number' ? String(v.en.slips[0]?.[0] ?? v.key + 1) : q.kind === 'order' ? [...v.key].reverse() : [[...Array(n).keys()].find((k) => !v.key.includes(k))];
+	}
+	if (i === 0) check((await req('/shorts/answer', { id: card.id, version: card.version, answer: q.kind === 'number' ? 'abc' : [99], ms: 1 })).status === 422, 'a malformed answer is refused and not kept');
+	const r = (await req('/shorts/answer', { id: card.id, version: card.version, answer, ms: q.seconds * 900 })).json;
+	const ok = r.correct === (mode === 'right') && (q.kind === 'number' ? Number(r.value) === v.key : JSON.stringify(r.key) === JSON.stringify(v.key));
+	check(ok && !r.whyHtml.includes('katex-error'), `${card.id}#${card.version} (${card.kind}, ${card.reason}) ${mode}: ${r.correct ? 'right' : 'wrong'}, fades ${r.fadesIn === null ? 'unchanged' : `in ${r.fadesIn.toFixed(1)}`}${r.slipHtml ? ', names the slip' : ''}${r.review ? `, review ${r.review.slug}` : ''}`);
+	last = { id: card.id, answerId: r.answerId };
+}
+const end = (await req('/shorts/next')).json;
+check(end.today.answered > start, `the day counts the answers (${start} → ${end.today.answered}, ${end.today.correct} right)`);
+check((await req('/shorts/flag', { answerId: last.answerId, note: 'e2e' })).status === 204, 'a question can be flagged');
+check((await req('/roadmap?view=memory')).status === 200, 'the memory view still opens');
+console.log(failed ? `${failed} checks failed` : 'all checks passed');
+process.exit(failed ? 1 : 0);

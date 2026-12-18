@@ -15,6 +15,8 @@
     python3 judge/judge.py samples <slug> [--checkpoint N]   draw the sample tests, print their manifest (F-007)
     python3 judge/judge.py verify [slug ...]          reference solutions must AC, wrong/ ones must not;
                                                       problems needing what LUNABITAT_WORKER_CAPS lacks are skipped
+    python3 judge/judge.py shorts [skill…]            the short questions (F-012) as the web asks them, as JSON
+    python3 judge/judge.py verify-shorts [skill…]     only their checks (verify without slugs runs them too)
     python3 judge/judge.py envs [--prune]             build every problem's environment; --prune drops unused ones
     python3 judge/judge.py catalog                    every problem on one line: slug, tier, rating, skills, gist
     python3 judge/judge.py coverage                   problems per skill of the syllabus (problems/syllabus/); gaps (D-013)
@@ -115,6 +117,7 @@ import catalog
 import draw
 import envs
 import grader
+import shorts
 import templates
 import visual
 
@@ -123,6 +126,7 @@ PROBLEMS = Path(os.environ.get("LUNABITAT_PROBLEMS", ROOT / "problems"))
 CACHE = Path(os.environ.get("LUNABITAT_CACHE", ROOT / ".cache" / "judge"))
 RUNNER = Path(__file__).resolve().parent / "runner.py"
 SYLLABUS = PROBLEMS / "syllabus"
+SHORTS = Path(os.environ.get("LUNABITAT_SHORTS", ROOT / "shorts"))  # short questions (F-012)
 
 KINDS = ("code", "predictions", "text", "answer")  # how a checkpoint is submitted (D-011); more come with problems that need them
 VERIFY_TEXT_RUNS = 3  # gradings of each sample answer in verify (D-012)
@@ -1184,7 +1188,7 @@ def main(argv: list[str]) -> int:
         except ImportError:
             print(f"numpy is not installed for {sys.executable}. Run `uv sync` at the repository root.", file=sys.stderr)
             return 3
-    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock"):
+    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock", "shorts", "verify-shorts"):
         print(__doc__)
         return 2
     if argv[0] == "list":
@@ -1200,6 +1204,11 @@ def main(argv: list[str]) -> int:
         topics, _ = catalog.load_syllabus(SYLLABUS)
         print(json.dumps([{k: v for k, v in t.items() if k != "where"} for t in topics], ensure_ascii=False))
         return 0
+    if argv[0] == "shorts":
+        print(json.dumps(shorts.bank(SHORTS, argv[1:]), ensure_ascii=False))
+        return 0
+    if argv[0] == "verify-shorts":
+        return 0 if verify_shorts(argv[1:]) else 1
     if argv[0] == "envs":
         return build_envs("--prune" in argv)
     if argv[0] == "lock":
@@ -1227,7 +1236,16 @@ def main(argv: list[str]) -> int:
         except (envs.EnvError, ValueError) as e:
             print(json.dumps({"verdict": "JUDGE_ERROR", "detail": str(e)}))
         return 0
-    return 0 if verify(argv[1:]) else 1
+    ok = verify(argv[1:])
+    if not argv[1:]:
+        ok &= verify_shorts([])
+    return 0 if ok else 1
+
+
+def verify_shorts(only: list[str]) -> bool:
+    """The short questions: judge/shorts.py says what each must hold to."""
+    topics, _ = catalog.load_syllabus(SYLLABUS)
+    return shorts.verify(SHORTS, {s for t in topics for s in t["skills"]}, only)
 
 
 if __name__ == "__main__":

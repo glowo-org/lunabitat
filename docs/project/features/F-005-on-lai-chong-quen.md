@@ -4,10 +4,10 @@ kind: feature
 title: Gợi ý ôn lại để không quên
 summary: Hệ thống gợi ý bài thuộc chủ đề bạn đã học nhưng lâu chưa làm lại, theo kiểu lặp lại ngắt quãng.
 level: owner
-status: accepted
+status: building
 version: v3
 area: problems
-links: [F-001]
+links: [F-001, F-012, M-009]
 updated: 2026-12-18
 ---
 **Problem**: Chủ đề ít bài, ít gặp lại thì học xong quên nhanh.

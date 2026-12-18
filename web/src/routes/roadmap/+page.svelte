@@ -5,9 +5,17 @@
 	import { subjectName } from '$lib/subjects';
 	import type { SkillState, TopicState } from '$lib/types';
 	import type { PageProps } from './$types';
+	import Memory from './Memory.svelte';
 
 	let { data }: PageProps = $props();
 	let map = $derived(data.roadmap);
+
+	let view = $derived(page.url.searchParams.get('view') === 'memory' ? 'memory' : 'progress');
+	const VIEWS = [
+		{ id: 'progress', label: 'Progress' },
+		{ id: 'memory', label: 'Memory' }
+	];
+	const address = (v: string, s: string) => `?${v === 'memory' ? 'view=memory&' : ''}subject=${s}`;
 
 	// The subject comes from the address (?subject=cv), so a tab can be linked to; the skill shown is
 	// the one the server picked for that subject until the learner picks another (a writable derived).
@@ -46,7 +54,7 @@
 	async function pick(id: string) {
 		const t = map.skills[id]?.topic;
 		const s = map.topics.find((x) => x.id === t)?.subject;
-		if (s && s !== subject) await goto(`?subject=${s}`, { replaceState: true, noScroll: true, keepFocus: true });
+		if (s && s !== subject) await goto(address(view, s), { replaceState: true, noScroll: true, keepFocus: true });
 		chosen = id;
 	}
 
@@ -61,14 +69,22 @@
 
 <div class="head">
 	<h1>Roadmap</h1>
+	<nav class="views" aria-label="View">
+		{#each VIEWS as v (v.id)}
+			<a href={address(v.id, subject)} aria-current={view === v.id ? 'page' : undefined} data-sveltekit-replacestate data-sveltekit-noscroll>{v.label}</a>
+		{/each}
+	</nav>
 	<div class="tabs" role="tablist">
 		{#each map.subjects as s (s)}
-			<a role="tab" aria-selected={subject === s} class={{ on: subject === s }} href="?subject={s}" data-sveltekit-replacestate data-sveltekit-noscroll>{subjectName(s)}</a>
+			<a role="tab" aria-selected={subject === s} class={{ on: subject === s }} href={address(view, s)} data-sveltekit-replacestate data-sveltekit-noscroll>{subjectName(s)}</a>
 		{/each}
 	</div>
-	<span class="muted">{summary}</span>
+	{#if view === 'progress'}<span class="muted">{summary}</span>{/if}
 </div>
 
+{#if view === 'memory'}
+	{#key subject}<Memory {map} {subject} fades={data.fades} />{/key}
+{:else}
 <div class="layout">
 	<section class="panel rows">
 		{#each topics as t, i (t.id)}
@@ -162,8 +178,26 @@
 		</div>
 	</aside>
 </div>
+{/if}
 
 <style>
+	.views {
+		display: inline-flex;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		overflow: hidden;
+		background: var(--panel);
+	}
+	.views a {
+		padding: 0.35rem 0.9rem;
+		color: var(--muted);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.views a[aria-current] {
+		background: var(--text);
+		color: #fff;
+	}
 	.head {
 		display: flex;
 		flex-wrap: wrap;

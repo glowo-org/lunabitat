@@ -7,11 +7,19 @@
 
 	let solved = $derived(new Set(data.solved));
 	let attempted = $derived(new Set(data.attempted));
-	let randomHref = $derived(`/random?${new URLSearchParams(
-		Object.entries({ ...data.filters, status: 'unsolved' })
-			.filter(([, v]) => v !== null && v !== '' && v !== 'all')
-			.map(([k, v]) => [k, String(v)])
-	)}`);
+	const SORTS = [
+		{ id: 'newest', label: 'Newest' },
+		{ id: 'oldest', label: 'Oldest' },
+		{ id: 'easiest', label: 'Easiest' },
+		{ id: 'hardest', label: 'Hardest' }
+	];
+
+	/** A link that keeps the filters in use, leaving out the ones at their default. */
+	const href = (path: string, query: Record<string, string | number | null>) => {
+		const set = Object.entries(query).filter(([k, v]) => v !== null && v !== '' && v !== 'all' && !(k === 'sort' && v === 'newest'));
+		return set.length ? `${path}?${new URLSearchParams(set.map(([k, v]) => [k, String(v)]))}` : path;
+	};
+	let randomHref = $derived(href('/random', { ...data.filters, status: 'unsolved' }));
 </script>
 
 <svelte:head>
@@ -20,6 +28,14 @@
 
 <div class="layout">
 	<section>
+		<div class="top">
+			<span class="muted">{data.problems.length} of {data.total} problems</span>
+			<nav aria-label="Sort by">
+				{#each SORTS as s (s.id)}
+					<a href={href('/', { ...data.filters, sort: s.id })} aria-current={data.sort === s.id ? 'true' : undefined} data-sveltekit-noscroll>{s.label}</a>
+				{/each}
+			</nav>
+		</div>
 		<table class="grid">
 			<thead>
 				<tr>
@@ -38,7 +54,7 @@
 						<td>
 							<a href="/problem/{p.slug}">{p.title}</a>
 							<div class="tags">
-								{#each p.tags as t (t)}<a class="tag" href="/?tag={t}">{t}</a>{/each}
+								{#each p.tags as t (t)}<a class="tag" href={href('/', { tag: t, sort: data.sort })}>{t}</a>{/each}
 							</div>
 						</td>
 						<td class="num">{placeOf(p, true)}</td>
@@ -49,12 +65,12 @@
 				{/each}
 			</tbody>
 		</table>
-		<p class="muted">{data.problems.length} of {data.total} problems</p>
 	</section>
 
 	<aside>
 		<form method="GET" class="panel">
 			<h3>Filter</h3>
+			{#if data.sort !== 'newest'}<input type="hidden" name="sort" value={data.sort} />{/if}
 			<label>
 				Search
 				<input name="q" value={data.filters.q} placeholder="name" />
@@ -108,6 +124,23 @@
 		.layout {
 			grid-template-columns: 1fr;
 		}
+	}
+	.top {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
+		margin-bottom: 0.5rem;
+		font-size: 0.9em;
+	}
+	.top nav {
+		display: flex;
+		gap: 0.9rem;
+	}
+	.top a[aria-current] {
+		color: inherit;
+		font-weight: 700;
+		text-decoration: none;
 	}
 	.status {
 		width: 2rem;

@@ -15,7 +15,7 @@ updated: 2026-12-18
 2. Branch `claude/linalg-blocks-4-5`. For each picked problem: a Fable 5.2 composer (high) writes it with figures and the voice of AUTHORING §2, then an Opus 5.5 reviewer (high, one at a time) checks it, and a fresh Opus 5.5 agent (high) applies the findings and adds the Vietnamese translation (the owner, 2026-12-18; `coordinates-in-a-basis` had its fixes and translation from the Fable composer, before this was said). At most 3 agents at once.
 3. Verify, walk each through the dev web (`e2e-attempt-refs.mjs`), the gate's checkpoints name their skills, then a PR.
 
-**Picked** (owner, 2026-12-18, 10 of the 12 ideas in the scratchpad's `ideas-blocks-4-5.md`):
+**Picked** (owner, 2026-12-18, 10 of the 12 ideas in `ideas-blocks-4-5.md`):
 - orthogonality: `coordinates-in-a-basis` 1000, `one-map-two-bases` 1200, `where-the-camera-stands` 1200, `straighten-a-frame` 1300, gate `orthogonality-gate` 1300;
 - least-squares: `best-fit-by-hand` 1100, `what-a-fit-can-reach` 1300, `damped-and-weighted` 1400, `response-curve-fit` 1500 (code), gate `least-squares-gate` 1400.
 Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
@@ -27,7 +27,7 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 - `orthogonality-gate`: its composer had written nothing. Start it again; all four practice problems of the block are landed.
 - `response-curve-fit` (code) and `least-squares-gate`: not started. The gate comes after `damped-and-weighted`.
 
-Briefs: the scratchpad's `brief-compose-45.md` and `brief-review-45.md`. Nothing is pushed.
+Briefs, ideas and a copy of the partial `damped-and-weighted`: `data/drafts/blocks-4-5/` on the dev machine (git-ignored; a reboot cleared the scratchpad once). The six landed problems are on main (PR #45).
 
 **After the batch (draw.py)**: shared helpers the composers had to write themselves:
 - pixel bars and a colour swatch (`columns-of-a-matrix` `_pixel`, `mix-two-colours` `_rgb`, `one-map-two-bases` `_bars`/`_swatch`);

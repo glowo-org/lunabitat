@@ -1,23 +1,39 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import type { AnswerField, Checkpoint, ContentLang, Problem, ProblemSummary, Samples } from '$lib/types';
+import { cached } from './cached';
 import { renderMarkdown } from './markdown';
 import { JUDGE, PYTHON, ROOT } from './paths';
 
 const run = promisify(execFile);
-const TTL_MS = 10_000;
-let cache: { at: number; list: Problem[] } | null = null;
+
+/** When each problem joined the bank: the commit that added its `problem.md`. Without git, no dates. */
+async function addedDates(): Promise<Map<string, string>> {
+	const args = ['log', '--no-renames', '--diff-filter=A', '--format=@%aI', '--name-only', '--', 'problems/*/problem.md'];
+	const out = new Map<string, string>();
+	try {
+		const { stdout } = await run('git', args, { cwd: ROOT, maxBuffer: 16 * 1024 * 1024 });
+		let at = '';
+		for (const line of stdout.split('\n')) {
+			if (line.startsWith('@')) at = new Date(line.slice(1)).toISOString();
+			else if (line) out.set(line.split('/')[1], at); // newest commit first: the oldest add wins
+		}
+	} catch (e) {
+		console.warn('problem dates: git log failed', e);
+	}
+	return out;
+}
 
 /** Every problem, easiest first. Read through the judge so both sides parse problem files the same way. */
-export async function listProblems(): Promise<Problem[]> {
-	if (cache && Date.now() - cache.at < TTL_MS) return cache.list;
-	const { stdout } = await run(PYTHON, [JUDGE, 'list'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
-	const list = (JSON.parse(stdout) as Problem[]).sort(
-		(a, b) => a.rating - b.rating || a.slug.localeCompare(b.slug)
-	);
-	cache = { at: Date.now(), list };
-	return list;
-}
+export const listProblems = cached(10_000, async (): Promise<Problem[]> => {
+	const [{ stdout }, added] = await Promise.all([
+		run(PYTHON, [JUDGE, 'list'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }),
+		addedDates()
+	]);
+	return (JSON.parse(stdout) as Problem[])
+		.map((p) => ({ ...p, added: added.get(p.slug) }))
+		.sort((a, b) => a.rating - b.rating || a.slug.localeCompare(b.slug));
+});
 
 export async function getProblem(slug: string): Promise<Problem | undefined> {
 	return (await listProblems()).find((p) => p.slug === slug);
@@ -124,6 +140,22 @@ export function deliverable(c: Checkpoint) {
 }
 
 export type Filters = { q: string; tag: string; min: number | null; max: number | null; status: string };
+
+export type Sort = 'newest' | 'oldest' | 'easiest' | 'hardest';
+const SORTS: Sort[] = ['newest', 'oldest', 'easiest', 'hardest'];
+
+export function readSort(params: URLSearchParams): Sort {
+	return SORTS.find((s) => s === params.get('sort')) ?? 'newest';
+}
+
+/** `list` (easiest first, as `listProblems` gives it) in the order asked; problems added together stay easiest first. */
+export function sortProblems(list: Problem[], sort: Sort): Problem[] {
+	if (sort === 'easiest') return list;
+	if (sort === 'hardest') return list.toSorted((a, b) => b.rating - a.rating);
+	const time = (p: Problem) => (p.added ? Date.parse(p.added) : Infinity); // not committed yet: newest of all
+	const sign = sort === 'newest' ? -1 : 1;
+	return list.toSorted((a, b) => (time(a) === time(b) ? 0 : sign * (time(a) < time(b) ? -1 : 1)));
+}
 
 export function readFilters(params: URLSearchParams): Filters {
 	const num = (key: string) => {

@@ -7,7 +7,7 @@ level: owner
 status: shipped
 area: problems
 version: v0
-updated: 2026-11-15
+updated: 2026-12-18
 ---
 **Problem**: Chỗ khó nhất khi tự học CV là không biết hôm nay làm bài gì. Ma sát này làm bỏ luyện.
 
@@ -20,3 +20,4 @@ updated: 2026-11-15
 **Recommendation**: A. Lộ trình có thể thêm sau (I-002) mà không bỏ bộ lọc.
 
 **Owner chọn**: A (2026-11-14).
+**Thứ tự** (bạn muốn 2026-12-18): mặc định bài mới soạn đứng đầu; đổi được sang cũ nhất, dễ nhất, khó nhất.

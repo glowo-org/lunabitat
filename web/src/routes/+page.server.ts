@@ -1,4 +1,4 @@
-import { applyFilters, listProblems, readFilters, summary } from '$lib/server/problems';
+import { applyFilters, listProblems, readFilters, readSort, sortProblems, summary } from '$lib/server/problems';
 import { requireUser } from '$lib/server/guard';
 import { attemptedSlugs, solvedSlugs } from '$lib/server/submissions';
 import type { PageServerLoad } from './$types';
@@ -7,11 +7,13 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 	const user = requireUser(locals);
 	const [all, solved, attempted] = await Promise.all([listProblems(), solvedSlugs(user.id), attemptedSlugs(user.id)]);
 	const filters = readFilters(url.searchParams);
+	const sort = readSort(url.searchParams);
 	return {
-		problems: applyFilters(all, filters, solved).map(summary),
+		problems: sortProblems(applyFilters(all, filters, solved), sort).map(summary),
 		total: all.length,
 		tags: [...new Set(all.flatMap((p) => p.tags))].sort(),
 		filters,
+		sort,
 		solved: [...solved],
 		attempted: [...attempted]
 	};
