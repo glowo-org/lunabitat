@@ -31,3 +31,7 @@ WHY = {
     "en": r"Its centre falls at $({{ i }} + 0.5) \cdot \tfrac{ {{ n_in }} }{ {{ n_out }} } \approx {{ '%.2f' | format(x) }}$ from the left edge, which is inside pixel {{ answer }}.",
     "vi": r"Tâm của nó rơi vào vị trí $({{ i }} + 0.5) \cdot \tfrac{ {{ n_in }} }{ {{ n_out }} } \approx {{ '%.2f' | format(x) }}$ tính từ mép trái, tức là nằm trong điểm ảnh {{ answer }}.",
 }
+HINTS = [
+    {"en": "Start from the centre of the output pixel, $i + 0.5$.", "vi": "Bắt đầu từ tâm của điểm ảnh ra, $i + 0.5$."},
+    {"en": "Multiply by ${{ n_in }} / {{ n_out }}$ and round down.", "vi": "Nhân với ${{ n_in }} / {{ n_out }}$ rồi làm tròn xuống."},
+]

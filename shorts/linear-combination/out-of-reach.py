@@ -38,3 +38,7 @@ WHY = {
     "en": "Both arrows are multiples of $({{ u | join(', ') }})$. They lie on one line, and only multiples of that vector are on it.",
     "vi": "Cả hai mũi tên đều là bội của $({{ u | join(', ') }})$. Chúng nằm trên cùng một đường thẳng, và chỉ các bội của vectơ đó nằm trên nó.",
 }
+HINTS = [
+    {"en": "$a_1$ and $a_2$ are multiples of one shorter vector. Which?", "vi": "$a_1$ và $a_2$ là bội của cùng một vectơ ngắn hơn. Vectơ nào?"},
+    {"en": "You can reach only multiples of it: the ratio of $y$ to $x$ must be the same, sign included.", "vi": "Bạn chỉ tới được các bội của nó: tỉ số của $y$ với $x$ phải giữ nguyên, kể cả dấu."},
+]

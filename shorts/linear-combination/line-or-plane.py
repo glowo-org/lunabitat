@@ -39,3 +39,6 @@ WHY = {
     "en": r"{% if flat %}$a_2 = {{ '-' if k == -1 else k }}\,a_1$, so every step along $a_2$ is also a step along $a_1$: you never leave that line.{% else %}The two point along different lines, so together they reach every point.{% endif %}",
     "vi": r"{% if flat %}$a_2 = {{ '-' if k == -1 else k }}\,a_1$, nên mỗi bước dọc theo $a_2$ cũng là một bước dọc theo $a_1$: bạn không bao giờ rời khỏi đường thẳng đó.{% else %}Hai vectơ nằm trên hai đường thẳng khác nhau, nên cùng nhau chúng tới được mọi điểm.{% endif %}",
 }
+HINTS = [
+    {"en": "Is one of the two a multiple of the other?", "vi": "Có vectơ nào là bội của vectơ kia không?"},
+]

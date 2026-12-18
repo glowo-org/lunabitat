@@ -26,3 +26,7 @@ WHY = {
     "en": r"The columns run from 0 to {{ w - 1 }}, so the middle is $\tfrac{ {{ w - 1 }} }{2} = {{ answer | num }}$. Turn an image about {{ half | num }} instead and it also slides a little.",
     "vi": r"Các cột chạy từ 0 đến {{ w - 1 }}, nên giữa ảnh là $\tfrac{ {{ w - 1 }} }{2} = {{ answer | num }}$. Nếu quay ảnh quanh {{ half | num }} thì nó còn trượt đi một chút.",
 }
+HINTS = [
+    {"en": "The centres run from 0 to the last column. Which number is the last column?", "vi": "Các tâm chạy từ 0 tới cột cuối. Cột cuối là số mấy?"},
+    {"en": "The middle is halfway between the first and the last.", "vi": "Điểm giữa nằm chính giữa cột đầu và cột cuối."},
+]

@@ -36,3 +36,7 @@ WHY = {
     "en": "${{ br }} - {{ tr }} - {{ bl }} + {{ tl }} = {{ answer }}$. Taking off the strip above and the strip on the left removes their common corner twice, so it comes back once.",
     "vi": "${{ br }} - {{ tr }} - {{ bl }} + {{ tl }} = {{ answer }}$. Bỏ dải phía trên và dải bên trái thì góc chung của chúng bị trừ hai lần, nên phải cộng lại một lần.",
 }
+HINTS = [
+    {"en": "Start from the bottom right corner and take off the strip above and the strip on the left.", "vi": "Bắt đầu từ góc dưới bên phải, bỏ dải phía trên và dải bên trái."},
+    {"en": "The block above and to the left went twice. Put it back once.", "vi": "Khối phía trên bên trái bị trừ hai lần. Cộng lại một lần."},
+]

@@ -30,3 +30,7 @@ WHY = {
     "en": "${{ iou }} > {{ t }}$, so the weaker box is taken for a copy. In crowds a fixed threshold loses people or keeps duplicates.",
     "vi": "${{ iou }} > {{ t }}$, nên hộp yếu hơn bị coi là bản trùng. Trong đám đông, ngưỡng cố định sẽ làm mất người hoặc để lại hộp trùng.",
 }
+HINTS = [
+    {"en": "NMS does not know what is in the boxes. It sees scores and overlaps.", "vi": "NMS không biết trong hộp có gì. Nó chỉ thấy điểm số và phần chồng nhau."},
+    {"en": "Is {{ iou }} above the threshold?", "vi": "{{ iou }} có vượt ngưỡng không?"},
+]

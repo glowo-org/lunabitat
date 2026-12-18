@@ -28,3 +28,7 @@ WHY = {
     "en": "Four corners per window, whatever its size: $4 \\cdot {{ queries }} = {{ answer }}$. A window ten times wider costs the same.",
     "vi": "Mỗi cửa sổ cần bốn góc, dù nó to hay nhỏ: $4 \\cdot {{ queries }} = {{ answer }}$. Cửa sổ rộng gấp mười cũng tốn như vậy.",
 }
+HINTS = [
+    {"en": "How many corners does one window need?", "vi": "Mỗi cửa sổ cần bao nhiêu góc?"},
+    {"en": "The size of the window does not matter.", "vi": "Kích thước cửa sổ không quan trọng."},
+]

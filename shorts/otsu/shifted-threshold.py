@@ -41,3 +41,7 @@ WHY = {
     "en": "Adding {{ shift }} to both pixel values and the threshold preserves the split and the gap between the class means. The threshold moves to {{ threshold }}.",
     "vi": "Cộng {{ shift }} vào cả giá trị điểm ảnh lẫn ngưỡng thì cách chia lớp và độ chênh trung bình hai lớp đều giữ nguyên. Ngưỡng mới là {{ threshold }}.",
 }
+HINTS = [
+    {"en": "The same pixels should end up together as before.", "vi": "Các điểm ảnh phải được chia nhóm y như trước."},
+    {"en": "If every pixel moves up, where must the threshold go to stay between the same two values?", "vi": "Nếu mọi điểm ảnh cùng tăng, ngưỡng phải đi đâu để vẫn nằm giữa hai giá trị cũ?"},
+]

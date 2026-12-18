@@ -37,3 +37,7 @@ WHY = {
     "en": "Row {{ label }} counts the pixels of true class {{ label }}, and column {{ label }} those predicted as {{ label }}. Add both sums, then subtract the diagonal entry they share once.",
     "vi": "Hàng {{ label }} đếm các điểm ảnh có nhãn thật {{ label }}, cột {{ label }} đếm các điểm ảnh được đoán là {{ label }}. Cộng hai tổng rồi trừ đi phần tử chung trên đường chéo một lần.",
 }
+HINTS = [
+    {"en": "Pixels of true class {{ label }} are in row {{ label }}, those predicted as {{ label }} in column {{ label }}.", "vi": "Điểm ảnh có nhãn thật {{ label }} nằm ở hàng {{ label }}, điểm ảnh được đoán là {{ label }} nằm ở cột {{ label }}."},
+    {"en": "Add the row and the column. One entry is in both.", "vi": "Cộng hàng và cột lại. Có một phần tử nằm trong cả hai."},
+]

@@ -1,0 +1,18 @@
+"""integral-image, in short: what See why opens."""
+
+TEXT = {
+    "en": r"""$S[y, x]$ is the sum of `image[:y, :x]`, everything above and to the left. An extra first row and column of zeros make the indices fit.
+
+The sum of `image[y0:y1, x0:x1]` takes four lookups, however large the window is:
+
+$$S[y_1, x_1] - S[y_0, x_1] - S[y_1, x_0] + S[y_0, x_0]$$
+
+The last one comes back because it was subtracted twice. Build the table with `cumsum(0).cumsum(1)`, in a dtype that can hold the sum of the whole image.""",
+    "vi": r"""$S[y, x]$ là tổng của `image[:y, :x]`, tức là mọi thứ phía trên và bên trái. Thêm một hàng đầu và một cột đầu toàn số 0 thì chỉ số khớp luôn.
+
+Tổng của `image[y0:y1, x0:x1]` chỉ cần đọc bốn giá trị, dù cửa sổ to đến đâu:
+
+$$S[y_1, x_1] - S[y_0, x_1] - S[y_1, x_0] + S[y_0, x_0]$$
+
+Số cuối được cộng lại vì đã bị trừ hai lần. Dựng bảng bằng `cumsum(0).cumsum(1)`, với dtype chứa nổi tổng của cả ảnh.""",
+}

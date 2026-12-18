@@ -54,3 +54,7 @@ WHY = {
     "en": "Both start at the top left corner of the image, so both contain the block above and to the left of the window. That is why $S[y_0, x_0]$ is added back.",
     "vi": "Cả hai đều bắt đầu từ góc trên bên trái của ảnh, nên đều chứa khối nằm phía trên bên trái cửa sổ. Vì vậy phải cộng $S[y_0, x_0]$ trở lại.",
 }
+HINTS = [
+    {"en": "$S[y_0, x_1]$ covers everything above the window, from the left edge of the image on.", "vi": "$S[y_0, x_1]$ phủ mọi thứ phía trên cửa sổ, tính từ mép trái của ảnh."},
+    {"en": "$S[y_1, x_0]$ covers everything left of it, from the top on. Where do the two meet?", "vi": "$S[y_1, x_0]$ phủ mọi thứ bên trái cửa sổ, tính từ mép trên. Hai phần đó gặp nhau ở đâu?"},
+]

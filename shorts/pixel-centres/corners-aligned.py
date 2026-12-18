@@ -30,3 +30,7 @@ WHY = {
     "en": r"From the first centre to the last it is {{ n_in - 1 }} input pixels, crossed in {{ n_out - 1 }} steps: $\tfrac{ {{ n_in - 1 }} }{ {{ n_out - 1 }} } = {{ answer | num }}$.",
     "vi": r"Từ tâm đầu tới tâm cuối là {{ n_in - 1 }} điểm ảnh của ảnh vào, đi trong {{ n_out - 1 }} bước: $\tfrac{ {{ n_in - 1 }} }{ {{ n_out - 1 }} } = {{ answer | num }}$.",
 }
+HINTS = [
+    {"en": "Count the steps between the centres, not the pixels.", "vi": "Hãy đếm số bước giữa các tâm, không phải số điểm ảnh."},
+    {"en": "{{ n_in }} pixels have ${{ n_in }} - 1$ steps, {{ n_out }} samples have ${{ n_out }} - 1$.", "vi": "{{ n_in }} điểm ảnh có ${{ n_in }} - 1$ bước, {{ n_out }} mẫu có ${{ n_out }} - 1$ bước."},
+]

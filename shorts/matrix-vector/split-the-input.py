@@ -42,3 +42,7 @@ WHY = {
     "en": r"You do not need $A$. It keeps combinations, so the same weights work on the results: ${{ output }}$.",
     "vi": r"Bạn không cần biết $A$. Nó giữ nguyên các tổ hợp, nên dùng đúng các hệ số đó cho kết quả: ${{ output }}$.",
 }
+HINTS = [
+    {"en": "You do not need to know $A$. It keeps combinations.", "vi": "Bạn không cần biết $A$. Nó giữ nguyên các tổ hợp."},
+    {"en": "So use the same weights on $Au$ and $Av$, and look at one entry only.", "vi": "Nên dùng đúng các hệ số đó cho $Au$ và $Av$, và chỉ nhìn một phần tử."},
+]

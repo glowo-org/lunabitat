@@ -54,3 +54,7 @@ WHY = {
     "en": "Walk it: ${{ weights[0][0] }}$ along $a_1$, then ${{ weights[0][1] }}$ along $a_2$. A negative number means walking against the arrow.",
     "vi": "Thử đi: ${{ weights[0][0] }}$ bước dọc theo $a_1$, rồi ${{ weights[0][1] }}$ bước dọc theo $a_2$. Số âm nghĩa là đi ngược chiều mũi tên.",
 }
+HINTS = [
+    {"en": "Try each answer as a walk: so many steps along $a_1$, then so many along $a_2$.", "vi": "Thử từng đáp án như một đường đi: bao nhiêu bước dọc theo $a_1$, rồi bao nhiêu bước dọc theo $a_2$."},
+    {"en": "A minus sign means walking against the arrow.", "vi": "Dấu trừ nghĩa là đi ngược chiều mũi tên."},
+]

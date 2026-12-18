@@ -31,3 +31,7 @@ WHY = {
     "en": r"Row times pixel: ${{ w[0] }} \cdot {{ x[0] }} + {{ w[1] }} \cdot {{ x[1] }} + {{ w[2] }} \cdot {{ x[2] }} = {{ y }}$. Each row of a colour correction matrix makes one output channel.",
     "vi": r"Hàng nhân điểm ảnh: ${{ w[0] }} \cdot {{ x[0] }} + {{ w[1] }} \cdot {{ x[1] }} + {{ w[2] }} \cdot {{ x[2] }} = {{ y }}$. Mỗi hàng của ma trận hiệu chỉnh màu tạo ra một kênh đầu ra.",
 }
+HINTS = [
+    {"en": "Row times column: first with first, second with second, third with third.", "vi": "Hàng nhân cột: số thứ nhất với số thứ nhất, thứ hai với thứ hai, thứ ba với thứ ba."},
+    {"en": "Half of one channel, and a quarter of each of the other two.", "vi": "Một nửa của một kênh, và một phần tư của mỗi kênh còn lại."},
+]

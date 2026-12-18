@@ -35,3 +35,7 @@ WHY = {
     "en": "Red sits where the circle closes, at 0 and at 360. So its range has two pieces, joined by *or*.",
     "vi": "Màu đỏ nằm ở chỗ đường tròn khép lại, tại 0 và tại 360. Nên khoảng của nó gồm hai mảnh, nối bằng *hoặc*.",
 }
+HINTS = [
+    {"en": "Hue is an angle. What comes right after 359?", "vi": "Sắc độ là một góc. Ngay sau 359 là gì?"},
+    {"en": "So there are reds at both ends of the range.", "vi": "Nên màu đỏ có ở cả hai đầu của khoảng."},
+]

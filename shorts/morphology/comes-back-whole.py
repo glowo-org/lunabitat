@@ -55,3 +55,7 @@ WHY = {
     "en": "Slide the square around inside the white shape. The opening keeps exactly the pixels it can cover without sticking out.",
     "vi": "Hãy trượt hình vuông bên trong phần trắng. Phép mở giữ lại đúng những điểm ảnh mà hình vuông phủ được khi không thò ra ngoài.",
 }
+HINTS = [
+    {"en": "Opening keeps the pixels that the square can cover while it stays inside the white.", "vi": "Phép mở giữ lại những điểm ảnh mà hình vuông phủ được khi nó vẫn nằm trong phần trắng."},
+    {"en": "For each shape, look for white pixels in places too narrow for the square.", "vi": "Với mỗi hình, hãy tìm điểm ảnh trắng nằm ở chỗ quá hẹp so với hình vuông."},
+]

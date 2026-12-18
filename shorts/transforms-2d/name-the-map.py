@@ -55,3 +55,7 @@ WHY = {
     "en": "{% if kind == 'turn' %}Its columns are perpendicular, of length 1, and the second is a quarter turn counterclockwise from the first.{% elif kind == 'flip' %}Its columns are perpendicular and of length 1, but the second is a quarter turn *clockwise* from the first: mirrored.{% elif kind == 'shear' %}One unit arrow stays where it was, the other slides parallel to it.{% else %}Each unit arrow keeps its direction and only its length can change, so there is nothing off the diagonal.{% endif %}",
     "vi": "{% if kind == 'turn' %}Hai cột vuông góc, dài 1, và cột thứ hai là cột thứ nhất quay một phần tư vòng ngược chiều kim đồng hồ.{% elif kind == 'flip' %}Hai cột vuông góc và dài 1, nhưng cột thứ hai là cột thứ nhất quay một phần tư vòng *cùng* chiều kim đồng hồ: như soi gương.{% elif kind == 'shear' %}Một vectơ đơn vị đứng yên, vectơ kia trượt song song với nó.{% else %}Mỗi vectơ đơn vị giữ nguyên hướng, chỉ độ dài có thể đổi, nên không có gì ngoài đường chéo.{% endif %}",
 }
+HINTS = [
+    {"en": "Where do $(1, 0)$ and $(0, 1)$ land? Read it off the columns.", "vi": "$(1, 0)$ và $(0, 1)$ rơi vào đâu? Đọc từ các cột."},
+    {"en": "Do they keep their length? Their direction? Does one of them stay in place?", "vi": "Chúng có giữ độ dài không? Giữ hướng không? Có vectơ nào đứng yên không?"},
+]

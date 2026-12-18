@@ -1,23 +1,11 @@
 """Erosion of the white as dilation of the black."""
-from draw import bitmap
-
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
 
-MASK = ["..............", ".############.", ".####..######.", ".####..######.", ".############.", ".############.", ".............."]
-
-
-def figures(p, lang):
-    m = [[int(c == "#") for c in r] for r in MASK]
-    keep = [[int(all(0 <= i + a < 7 and 0 <= j + b < 14 and m[i + a][j + b] for a in (-1, 0, 1) for b in (-1, 0, 1))) for j in range(14)] for i in range(7)]
-    gone = {(i, j) for i in range(7) for j in range(14) if m[i][j] and not keep[i][j]}
-    return {"mask": bitmap(m, cell=18), "after": bitmap(m, cell=18, gone=gone)}
-
-
 ASK = {
-    "en": "![](figure:mask)\n\nYou apply an **erosion** to the white part of this mask. What happens to the black part, the hole included?",
-    "vi": "![](figure:mask)\n\nBạn dùng **phép co (erosion)** cho phần trắng của mask này. Phần đen, kể cả cái lỗ, sẽ thế nào?",
+    "en": "A white object has a black hole in it. You apply an **erosion** to the white. What happens to the black, the hole included?",
+    "vi": "Một vật trắng có một lỗ đen bên trong. Bạn dùng **phép co (erosion)** cho phần trắng. Phần đen, kể cả cái lỗ, sẽ thế nào?",
 }
 RIGHT = {"en": "it grows, as in a dilation", "vi": "nó to ra, như khi dùng phép giãn (dilation)"}
 WRONG = [
@@ -26,6 +14,10 @@ WRONG = [
     ({"en": "the hole fills up", "vi": "cái lỗ được lấp"}, {"en": "The white around the hole loses a layer, so the hole gets larger.", "vi": "Phần trắng quanh lỗ mất một lớp, nên lỗ to ra."}),
 ]
 WHY = {
-    "en": "![](figure:after)\n\nThe red pixels turn black. A pixel turns black as soon as the square around it holds a black one: that is the rule of dilation, read for black.",
-    "vi": "![](figure:after)\n\nCác điểm ảnh đỏ thành đen. Một điểm ảnh thành đen ngay khi hình vuông quanh nó có một điểm đen: đó chính là quy tắc của phép giãn, đọc cho màu đen.",
+    "en": "A pixel turns black as soon as the square around it holds a black one: that is the rule of dilation, read for black.",
+    "vi": "Một điểm ảnh thành đen ngay khi hình vuông quanh nó có một điểm đen: đó chính là quy tắc của phép giãn, đọc cho màu đen.",
 }
+HINTS = [
+    {"en": "Every pixel is either white or black.", "vi": "Điểm ảnh nào cũng hoặc trắng hoặc đen."},
+    {"en": "Erosion takes a layer off the white, also around the hole. What colour do those pixels get?", "vi": "Phép co lấy đi một lớp của phần trắng, kể cả quanh cái lỗ. Các điểm ảnh đó thành màu gì?"},
+]

@@ -44,3 +44,7 @@ WHY = {
     "en": "Use `{{ fixed }}`. The pixel equal to the threshold belongs to class 0.",
     "vi": "Dòng đúng là `{{ fixed }}`. Điểm ảnh có giá trị đúng bằng ngưỡng thuộc lớp 0.",
 }
+HINTS = [
+    {"en": "Class 0 takes the pixels with value at most $t$.", "vi": "Lớp 0 lấy các điểm ảnh có giá trị không lớn hơn $t$."},
+    {"en": "So follow the pixel of value {{ t }}: it must land in exactly one class.", "vi": "Hãy theo dõi điểm ảnh có giá trị {{ t }}: nó phải rơi vào đúng một lớp."},
+]

@@ -36,3 +36,7 @@ WHY = {
     "en": "Adding the same to every channel is mixing in white. The differences stay, so the hue does; the maximum grows, so $V$ rises and $S$ falls.",
     "vi": "Cộng cùng một lượng vào mọi kênh là pha thêm trắng. Các hiệu giữ nguyên nên sắc độ cũng vậy; giá trị lớn nhất tăng nên $V$ tăng và $S$ giảm.",
 }
+HINTS = [
+    {"en": "Take them one at a time: what happens to $\\max$, and to $\\max - \\min$?", "vi": "Xét từng thứ: $\\max$ thay đổi thế nào, còn $\\max - \\min$?"},
+    {"en": "$V = \\max$, $S = (\\max - \\min) / \\max$, and the hue uses only differences.", "vi": "$V = \\max$, $S = (\\max - \\min) / \\max$, còn sắc độ chỉ dùng các hiệu."},
+]

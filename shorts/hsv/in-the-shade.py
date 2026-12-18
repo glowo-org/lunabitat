@@ -18,3 +18,7 @@ WHY = {
     "en": "The maximum is halved, but $H$ and $S$ are ratios, so the factor cancels. That is why a threshold on hue survives changing light.",
     "vi": "Giá trị lớn nhất giảm một nửa, còn $H$ và $S$ là các tỉ số nên hệ số bị triệt tiêu. Vì vậy ngưỡng đặt trên sắc độ chịu được ánh sáng thay đổi.",
 }
+HINTS = [
+    {"en": "$V$ is the maximum. $S$ is $(\\max - \\min) / \\max$.", "vi": "$V$ là giá trị lớn nhất. $S$ là $(\\max - \\min) / \\max$."},
+    {"en": "Put 0.5 in front of every channel and see where it cancels.", "vi": "Đặt 0.5 trước mỗi kênh rồi xem nó bị triệt tiêu ở đâu."},
+]

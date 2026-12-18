@@ -33,3 +33,7 @@ WHY = {
     "en": "A corner is one step across and one step down. The squared distances add in the exponent, so the weights multiply: ${{ side }} \\cdot {{ side }} = {{ answer | num }}$.",
     "vi": "Góc cách tâm một bước ngang và một bước dọc. Bình phương các khoảng cách cộng lại ở số mũ, nên các hệ số nhân với nhau: ${{ side }} \\cdot {{ side }} = {{ answer | num }}$.",
 }
+HINTS = [
+    {"en": "The weight is $e^{-d^2 / 2\\sigma^2}$. What is $d^2$ for a side, and for a corner?", "vi": "Hệ số là $e^{-d^2 / 2\\sigma^2}$. $d^2$ của điểm giữa cạnh là bao nhiêu, của góc là bao nhiêu?"},
+    {"en": "$d^2$ goes from 1 to 2, and doubling an exponent squares the number.", "vi": "$d^2$ tăng từ 1 lên 2, mà gấp đôi số mũ thì con số được bình phương."},
+]

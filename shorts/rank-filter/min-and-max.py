@@ -33,3 +33,6 @@ WHY = {
     "en": "{% if low %}The smallest value is 1 only when all are 1: that is erosion.{% else %}The largest value is 1 as soon as one is 1: that is dilation.{% endif %} The same filter on a gray image is gray-scale morphology.",
     "vi": "{% if low %}Giá trị nhỏ nhất bằng 1 chỉ khi tất cả bằng 1: đó là phép co.{% else %}Giá trị lớn nhất bằng 1 ngay khi có một số 1: đó là phép giãn.{% endif %} Cũng bộ lọc đó trên ảnh xám là hình thái học ảnh xám.",
 }
+HINTS = [
+    {"en": "When is the {{ 'smallest' if low else 'largest' }} value in the window a 1?", "vi": "Khi nào thì giá trị {{ 'nhỏ nhất' if low else 'lớn nhất' }} trong cửa sổ là 1?"},
+]

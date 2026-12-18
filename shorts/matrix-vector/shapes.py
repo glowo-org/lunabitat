@@ -32,3 +32,7 @@ WHY = {
     "en": "$x$ has one weight for each of the {{ n }} columns. $y$ is a mix of columns, so it is as tall as a column: {{ m }}.",
     "vi": "$x$ có một hệ số cho mỗi cột trong {{ n }} cột. $y$ là tổ hợp của các cột, nên nó cao bằng một cột: {{ m }}.",
 }
+HINTS = [
+    {"en": "$x$ holds one weight for each column of $A$.", "vi": "$x$ giữ một hệ số cho mỗi cột của $A$."},
+    {"en": "$y$ is a mix of columns, so it is as tall as one column.", "vi": "$y$ là tổ hợp của các cột, nên nó cao bằng một cột."},
+]

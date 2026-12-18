@@ -22,13 +22,17 @@ PR #46 merged and deployed (2026-12-18). GPT-6.2 Sol then wrote 16 questions on 
 
 **GPT-6.2 Sol against Opus** (small sample): no wrong key from either. Questions that had to be fixed: 3 of 16 for GPT, 14 of 87 for Opus; that should be fixed: about half against a quarter. GPT's typical faults: figures it cannot look at, and keys that stand out without the skill; its ideas are good. The review costs about the same for 16 questions as two thirds of the one for 63, so hand out larger batches.
 
-PR #47 merged. **The owner's first try (2026-12-18)**: a question on opening, without a picture, could not be understood, and the skill felt never learnt although `binary-opening` was solved on 12-05 (its statement defines opening in three lines, no figure). The report button showed only after the answer. So, on branch `claude/shorts-reminders`:
-- "Remind me" on every question: `_remind.py` per skill, with a widget where it can be tried;
-- a question can be reported at any time: not understood, never learnt, wrong (`short_reports`, migration 010);
-- the eight `morphology` questions rewritten with pictures, the reminder with the `morphology` widget. They have no `REVIEWER` yet.
+PR #47 merged. **The owner's first try (2026-12-18)** ended in a new design (F-012), on branch `claude/shorts-reminders`:
+- before the answer, one to three hints (`HINTS`), each giving away more; after it, "See why": a short summary of the skill (`_summary.py`) and the problems it was learnt with;
+- a right answer is rated: knew it, not quite sure, lucky guess (a guess counts as a miss);
+- a question can be reported at any time: not understood, never learnt, wrong (`short_reports`);
+- order questions are boxes to drag;
+- pictures only where words are not enough (the morphology questions are rewritten by that rule).
+Migrations 010 and 011. One agent, one job (the owner): questions, hints and review by different agents (`shorts/README.md`).
 
 **Next**:
-1. The owner looks at the morphology reminder and questions. If the style is right: the same for the other 12 skills, every question with a shape gets a picture, then an independent review.
-2. PR (asks first). Migration 010 runs with the deploy.
+1. A hint writer (Opus, fresh) takes over the hints of all 98; the ones in the files are the orchestrator's draft.
+2. A reviewer: the eight rewritten morphology questions, all hints, the thirteen summaries.
+3. PR (asks first).
 
 **Pilot skills** (owner, 2026-12-18: skills already learnt): the three above, then `integral-image`, `gaussian-kernel`, `nms`, `morphology`, `rank-filter`, `hsv`, `pixel-centres` with `nearest-interpolation` (Opus writes them), `segmentation-metrics` and `otsu` (written by GPT-6.2 Sol, as a trial against Claude's; the owner keeps GPT-6.3 Astra for ideas).

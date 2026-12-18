@@ -58,16 +58,21 @@ for (let i = 0; i < Number(many); i++) {
 		answer = q.kind === 'number' ? String(v.en.slips[0]?.[0] ?? v.key + 1) : q.kind === 'order' ? [...v.key].reverse() : [[...Array(n).keys()].find((k) => !v.key.includes(k))];
 	}
 	if (i === 0) check((await req('/shorts/answer', { id: card.id, version: card.version, answer: q.kind === 'number' ? 'abc' : [99], ms: 1 })).status === 422, 'a malformed answer is refused and not kept');
-	const r = (await req('/shorts/answer', { id: card.id, version: card.version, answer, ms: q.seconds * 900 })).json;
+	const r = (await req('/shorts/answer', { id: card.id, version: card.version, answer, ms: q.seconds * 900, hints: i % 3 === 2 ? 1 : 0 })).json;
 	const ok = r.correct === (mode === 'right') && (q.kind === 'number' ? Number(r.value) === v.key : JSON.stringify(r.key) === JSON.stringify(v.key));
 	check(ok && !r.whyHtml.includes('katex-error'), `${card.id}#${card.version} (${card.kind}, ${card.reason}) ${mode}: ${r.correct ? 'right' : 'wrong'}, fades ${r.fadesIn === null ? 'unchanged' : `in ${r.fadesIn.toFixed(1)}`}${r.slipHtml ? ', names the slip' : ''}${r.review ? `, review ${r.review.slug}` : ''}`);
+	check(!!r.summary.problems.length && !!r.summary.html, `${q.skill}: See why has a summary, and ${r.summary.problems.map((p) => p.slug).join(', ')}`);
+	if (r.correct && i % 5 === 0) {
+		const rated = await req('/shorts/next', { answerId: r.answerId, sure: 'guess' });
+		check(rated.status === 200 && !!rated.json.today, 'a right answer can be called a lucky guess');
+	}
 	last = { id: card.id };
 }
 const end = (await req('/shorts/next')).json;
 check(end.today.answered > start, `the day counts the answers (${start} → ${end.today.answered}, ${end.today.correct} right)`);
 const { card } = end;
 if (card) {
-	check(!!(card.reminder.html || card.reminder.problem), 'a question comes with a reminder or the problem it was met in');
+	check(card.hints.length >= 1 && !card.hints.some((h) => h.includes('{{')), 'a question comes with hints');
 	check((await req('/shorts/report', { id: card.id, version: card.version, reason: 'bored' })).status === 400, 'a report needs a known reason');
 	check((await req('/shorts/report', { id: card.id, version: card.version, reason: 'unclear', note: 'e2e' })).status === 200, `${card.id} can be reported before it is answered`);
 	const after = [];

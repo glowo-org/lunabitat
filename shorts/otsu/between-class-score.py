@@ -38,3 +38,7 @@ WHY = {
     "en": "Multiply the two class fractions and the squared gap between the means: $\\tfrac{ {{ low }} }{ {{ total }} } \\cdot \\tfrac{ {{ total - low }} }{ {{ total }} } \\cdot {{ gap }}^2 = {{ score | num }}$.",
     "vi": "Nhân tỉ lệ của hai lớp với bình phương độ chênh giữa hai trung bình: $\\tfrac{ {{ low }} }{ {{ total }} } \\cdot \\tfrac{ {{ total - low }} }{ {{ total }} } \\cdot {{ gap }}^2 = {{ score | num }}$.",
 }
+HINTS = [
+    {"en": "The score is $\\omega_0 \\cdot \\omega_1 \\cdot (\\mu_0 - \\mu_1)^2$.", "vi": "Điểm là $\\omega_0 \\cdot \\omega_1 \\cdot (\\mu_0 - \\mu_1)^2$."},
+    {"en": "The fractions are {{ low }} of {{ total }}, and the rest of {{ total }}. Simplify them before you multiply.", "vi": "Hai tỉ lệ là {{ low }} trên {{ total }}, và phần còn lại trên {{ total }}. Hãy rút gọn trước khi nhân."},
+]

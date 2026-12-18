@@ -39,3 +39,7 @@ WHY = {
     "en": "{{ {'R': 'Red (0)', 'G': 'Green (120)', 'B': 'Blue (240)'}[top] }} is the largest, so start there. Here $\\max - \\min = 1$, so add $60\\,({{ pair }}) = {{ bare }}$ degrees{% if wrap %}, then 360 to leave the negative side{% endif %}: {{ answer }}.",
     "vi": "{{ {'R': 'Đỏ (0)', 'G': 'Xanh lục (120)', 'B': 'Xanh lam (240)'}[top] }} lớn nhất, nên bắt đầu từ đó. Ở đây $\\max - \\min = 1$, nên cộng $60\\,({{ pair }}) = {{ bare }}$ độ{% if wrap %}, rồi cộng 360 để ra khỏi phía âm{% endif %}: {{ answer }}.",
 }
+HINTS = [
+    {"en": "Which channel is the largest? Red sits at 0, green at 120, blue at 240.", "vi": "Kênh nào lớn nhất? Đỏ ở 0, xanh lục ở 120, xanh lam ở 240."},
+    {"en": "From there move by $60\\,({{ pair }})$ degrees.", "vi": "Từ đó dịch đi $60\\,({{ pair }})$ độ."},
+]

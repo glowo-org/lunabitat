@@ -21,3 +21,6 @@ WHY = {
     "en": "Nearest neighbour only copies. That is why it is blocky on photos, and the right choice where in-between values make no sense.",
     "vi": "Nearest chỉ chép lại. Vì vậy ảnh chụp bị vỡ khối, nhưng nó đúng là lựa chọn cho những nơi mà giá trị ở giữa không có nghĩa.",
 }
+HINTS = [
+    {"en": "It only copies pixels. It never computes a new value.", "vi": "Nó chỉ chép điểm ảnh. Nó không bao giờ tính ra giá trị mới."},
+]

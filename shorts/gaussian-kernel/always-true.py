@@ -21,3 +21,7 @@ WHY = {
     "en": "The weights sum to 1, and each depends only on the distance to the centre. The first keeps flat areas, the second makes all directions equal.",
     "vi": "Các hệ số cộng lại bằng 1, và mỗi hệ số chỉ phụ thuộc khoảng cách tới tâm. Điều đầu giữ nguyên vùng phẳng, điều sau làm mọi hướng như nhau.",
 }
+HINTS = [
+    {"en": "A Gaussian weight depends on one thing only: the distance from the centre.", "vi": "Hệ số Gauss chỉ phụ thuộc một thứ: khoảng cách tới tâm."},
+    {"en": "And the weights add up to 1, and $e$ to any power is positive.", "vi": "Các hệ số cộng lại bằng 1, và $e$ mũ bao nhiêu cũng là số dương."},
+]

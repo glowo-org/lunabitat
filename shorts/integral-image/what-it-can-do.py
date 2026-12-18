@@ -21,3 +21,7 @@ WHY = {
     "en": "Whatever is made of sums works. The variance is the mean of the squares minus the squared mean, so it needs one more table, of the squared image.",
     "vi": "Cái gì dựng từ các tổng thì làm được. Phương sai là trung bình của bình phương trừ bình phương của trung bình, nên chỉ cần thêm một bảng của ảnh bình phương.",
 }
+HINTS = [
+    {"en": "The table can only add and subtract. Which of these are made of sums?", "vi": "Bảng chỉ biết cộng và trừ. Đại lượng nào dựng được từ các tổng?"},
+    {"en": "You may also sum the squares of the pixels, or 0s and 1s.", "vi": "Bạn cũng được cộng bình phương các điểm ảnh, hoặc cộng các số 0 và 1."},
+]

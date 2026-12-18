@@ -18,3 +18,7 @@ WHY = {
     "en": "Pick any $c_3$ you like. The other two arrows still reach what is left, in one way. Every choice of $c_3$ gives a different recipe.",
     "vi": "Chọn $c_3$ tuỳ ý. Hai mũi tên kia vẫn tới được phần còn lại, theo đúng một cách. Mỗi $c_3$ cho một cách viết khác.",
 }
+HINTS = [
+    {"en": "Two arrows that are not on one line already reach every point.", "vi": "Hai mũi tên không cùng nằm trên một đường thẳng đã tới được mọi điểm."},
+    {"en": "So choose $c_3$ freely. Can the other two still make up the rest?", "vi": "Vậy cứ chọn $c_3$ tuỳ ý. Hai mũi tên kia có bù được phần còn lại không?"},
+]

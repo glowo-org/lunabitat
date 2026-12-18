@@ -43,3 +43,7 @@ WHY = {
     "en": "$R$ turns about the origin. So first bring $c$ there, turn, and put $c$ back. The zoom comes last, because it is measured from the origin.",
     "vi": "$R$ quay quanh gốc toạ độ. Nên trước hết đưa $c$ về đó, quay, rồi đưa $c$ về chỗ cũ. Phép phóng to làm sau cùng, vì nó tính từ gốc toạ độ.",
 }
+HINTS = [
+    {"en": "$R$ only turns about the origin. So the centre has to go there first.", "vi": "$R$ chỉ quay quanh gốc toạ độ. Nên phải đưa tâm về đó trước."},
+    {"en": "And the zoom is measured from the origin, when everything is back in its place.", "vi": "Còn phép phóng to tính từ gốc toạ độ, khi mọi thứ đã về lại chỗ cũ."},
+]

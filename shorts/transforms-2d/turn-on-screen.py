@@ -35,3 +35,7 @@ WHY = {
     "en": "$(1, 0)$ goes to the first column, whose $y$ is {% if clockwise %}positive: down on the screen{% else %}negative: up on the screen{% endif %}. From right towards {% if clockwise %}down is clockwise{% else %}up is counterclockwise{% endif %}.",
     "vi": "$(1, 0)$ tới cột thứ nhất, có $y$ {% if clockwise %}dương: đi xuống trên màn hình{% else %}âm: đi lên trên màn hình{% endif %}. Từ bên phải {% if clockwise %}đi xuống là cùng chiều{% else %}đi lên là ngược chiều{% endif %} kim đồng hồ.",
 }
+HINTS = [
+    {"en": "Follow the arrow that points right, $(1, 0)$. It lands on the first column.", "vi": "Theo dõi mũi tên chỉ sang phải, $(1, 0)$. Nó rơi vào cột thứ nhất."},
+    {"en": "On the screen, a positive $y$ is further down.", "vi": "Trên màn hình, $y$ dương là đi xuống."},
+]

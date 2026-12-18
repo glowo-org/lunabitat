@@ -30,3 +30,7 @@ WHY = {
     "en": r"The difference is $0.5 \cdot {{ s }} - 0.5 = {{ answer | num }}$, the same for every pixel. So the whole image shifts, and more the more you shrink.",
     "vi": r"Hiệu là $0.5 \cdot {{ s }} - 0.5 = {{ answer | num }}$, như nhau với mọi điểm ảnh. Nên cả ảnh bị dịch đi, và thu nhỏ càng nhiều thì dịch càng xa.",
 }
+HINTS = [
+    {"en": "Subtract one formula from the other. The $i$ cancels.", "vi": "Lấy công thức này trừ công thức kia. $i$ triệt tiêu."},
+    {"en": "What is left is $0.5 \\cdot {{ s }} - 0.5$.", "vi": "Còn lại là $0.5 \\cdot {{ s }} - 0.5$."},
+]

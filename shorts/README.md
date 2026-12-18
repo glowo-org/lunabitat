@@ -13,8 +13,8 @@ With the dev server up, `/dev/shorts?skill=<skill>&n=3` shows each question with
 
 ## What makes a good one
 
-- **It can be understood by somebody who has forgotten the skill.** That is who gets it. An AC on a problem weeks ago does not mean the idea stuck, so the question says plainly what is there, what is done to it and what is asked. No thing without a name in the picture ("a bar", "a crack"), no operation that the reminder does not explain.
-- **Whatever has a shape has a picture**: pixels, masks, boxes, arrows, kernels, curves. The picture is in `ASK`, and one in `WHY` shows what happened. Binary images are drawn with `draw.bitmap` (white is 1, removed pixels red, added ones green). The learner reads words for a shape and sees nothing (the owner, 2026-12-18, on an opening without a picture).
+- **It can be understood by somebody who has forgotten the skill.** That is who gets it. An AC on a problem weeks ago does not mean the idea stuck, so the question says plainly what is there, what is done to it and what is asked. No loose names ("a bar crosses the image": which bar, made of what?).
+- **A picture only where words are not enough** to say what the situation is (the owner, 2026-12-18): which of four masks, where two arrows end. Where a plain sentence does it, the sentence is better: name the thing, where it is and how large it is. Binary images are drawn with `draw.bitmap` (white is 1).
 - **One idea, one screen.** Read in 5 seconds, answered in 10 to 30, without paper. Arithmetic a person does in the head: small integers, quarters, halves. No scrolling, no chain of steps.
 - **It makes the learner recall or decide**, not recognise a phrase. Prefer "what does this do", "which one cannot be", "what went wrong" to "what is the definition of". If it can be answered without the skill (the longest option, the only one with the right shape, the odd sign), rewrite it.
 - **Every wrong option is a mistake somebody makes**, and its slip says which: "Those are the rows of $A$. The walk goes along its columns." The wrong answers of the problems that train the skill (`problems/*/checkpoints/*/wrong/wa_*.py`) are a ready list of such mistakes. No filler options, no jokes, no "all of the above".
@@ -28,9 +28,13 @@ With the dev server up, `/dev/shorts?skill=<skill>&n=3` shows each question with
 - **Figures**: draw bars with `polygon`, not with thick segments (their round ends cover the labels), and give words `upright=True`, or they are set as maths. If you cannot look at a figure, say so when you hand it in.
 - Plain words and short sentences, as in `problems/AUTHORING.md` (Voice). The Vietnamese is natural Vietnamese with the terms the problems use ("tổ hợp", "phần tử", "hàng", "cột", "điểm rơi", "gốc toạ độ", "điểm ảnh", "mask", "ngưỡng", "biểu đồ tần suất (histogram)"), not a word-for-word copy.
 
-## The reminder of a skill
+## Hints
 
-`shorts/<skill>/_remind.py` is what "Remind me" opens, before or after the answer. It starts from zero: what the things are, then each operation in one sentence, then something to try out. Best is a widget (`draw.Widget`, `web/src/lib/widgets/`) in which the learner changes the input and sees the result; a figure at least. `morphology/_remind.py` is the model. It holds what every question of the skill needs, and nothing more. A right answer with the reminder open counts for little.
+`HINTS` holds one to three, opened one by one before the answer. The first points at the idea ("Ask whether the square fits into the stripe"), the next ones give away more, up to the last step. None gives the answer. One hint is enough where there is one idea; a question with two steps has two. Each one opened makes a right answer count for less.
+
+## The summary of a skill
+
+`shorts/<skill>/_summary.py` is what "See why" opens after the answer, next to links to the problems the learner solved. It is a summary for somebody who learnt this once: read one time, it comes back. So a few lines, no lesson: what the thing is, the one or two formulas or rules, the trap. Whoever does not follow it has forgotten the skill altogether, and solves the old problem again.
 
 ## A set for one skill
 
@@ -38,4 +42,8 @@ Eight to ten questions, at least three kinds, at most half of them `choice`, mos
 
 ## Who writes them
 
-The author puts its model in `COMPOSER`. Another model checks them before they land (`REVIEWER`): it answers each question from `ASK` and the options alone, before looking at the key, then reads the file. Where its answer and the key differ, the question is wrong or unclear.
+One agent, one job (the owner, 2026-12-18). Each starts fresh, after the one before it has finished:
+
+1. **The author** writes the questions of a skill, with keys, slips, `WHY` and `check`, and puts its model in `COMPOSER`. It leaves `HINTS` out.
+2. **The hint writer** gets finished questions. It answers each one first, notes what it had to think of and in which order, and turns that into `HINTS`. It changes nothing else; a question it cannot answer from the text goes back to the author.
+3. **The reviewer** answers each question from `ASK` and the options alone, before looking at the key. Then it reads the file, hints and summary included (`REVIEWER`). Where its answer and the key differ, the question is wrong or unclear.

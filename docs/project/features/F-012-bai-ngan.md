@@ -24,3 +24,5 @@ updated: 2026-12-18
 **Recommendation**: A. Lỗi thiết kế lộ ra khi sửa còn rẻ, và có thứ để ôn sớm nhất.
 
 **Owner chọn**: A (2026-12-18). Thí điểm trên kỹ năng bạn đã học (3 đại số tuyến tính, 9 CV đang phai) thay vì 12 kỹ năng đại số, vì bài ngắn chỉ hỏi thứ đã học.
+
+**Sau lần dùng thử đầu** (bạn chọn 2026-12-18): hình chỉ khi chữ không đủ tả tình huống. Trước khi trả lời có gợi ý, một hoặc nhiều nấc. Trả lời xong có "See why": tóm tắt ngắn phần đã học, kèm bài đã giải; vẫn không hiểu thì giải lại bài đó. Trả lời đúng thì chọn mức chắc chắn; đoán mò không tính là nhớ. Câu sắp xếp thì kéo thả.

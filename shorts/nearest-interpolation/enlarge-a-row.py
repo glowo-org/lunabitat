@@ -44,3 +44,7 @@ WHY = {
     "en": "Centres are symmetric, so the copies are shared out the same way from both ends of the row.",
     "vi": "Các tâm nằm đối xứng, nên các bản sao được chia đều như nhau từ hai đầu của hàng.",
 }
+HINTS = [
+    {"en": "The copies are shared out evenly, the same from the left and from the right.", "vi": "Các bản sao được chia đều, từ trái hay từ phải đều như nhau."},
+    {"en": "Output pixel $i$ copies input pixel $\\lfloor (i + 0.5) \\cdot {{ row | length }} / {{ n_out }} \\rfloor$.", "vi": "Điểm ảnh ra $i$ chép điểm ảnh vào $\\lfloor (i + 0.5) \\cdot {{ row | length }} / {{ n_out }} \\rfloor$."},
+]

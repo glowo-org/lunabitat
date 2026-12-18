@@ -34,3 +34,7 @@ WHY = {
     "en": "{% if left %}$(1, 0)$ goes to $(0, 1)$ and $(0, 1)$ to $(-1, 0)$, so $(x, y)$ goes to $(-y, x)${% else %}$(1, 0)$ goes to $(0, -1)$ and $(0, 1)$ to $(1, 0)$, so $(x, y)$ goes to $(y, -x)${% endif %}: here $({{ land | join(', ') }})$.",
     "vi": "{% if left %}$(1, 0)$ tới $(0, 1)$ và $(0, 1)$ tới $(-1, 0)$, nên $(x, y)$ tới $(-y, x)${% else %}$(1, 0)$ tới $(0, -1)$ và $(0, 1)$ tới $(1, 0)$, nên $(x, y)$ tới $(y, -x)${% endif %}: ở đây là $({{ land | join(', ') }})$.",
 }
+HINTS = [
+    {"en": "Turn the two unit arrows first: where do $(1, 0)$ and $(0, 1)$ go?", "vi": "Hãy quay hai vectơ đơn vị trước: $(1, 0)$ và $(0, 1)$ đi đâu?"},
+    {"en": "In a quarter turn the two coordinates change places, and one of them changes sign.", "vi": "Khi quay một phần tư vòng, hai toạ độ đổi chỗ và một trong hai đổi dấu."},
+]

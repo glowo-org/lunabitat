@@ -34,3 +34,7 @@ WHY = {
     "en": "The first is kept and removes the second. The third is then free, is kept, and removes the fourth. Every other box stays: {{ answer }} of {{ n }}.",
     "vi": "Hộp thứ nhất được giữ và loại hộp thứ hai. Hộp thứ ba khi đó được giữ và loại hộp thứ tư. Cứ cách một hộp thì giữ một: {{ answer }} trong {{ n }}.",
 }
+HINTS = [
+    {"en": "Go through them one by one: keep the first, then see whom it removes.", "vi": "Đi qua từng hộp: giữ hộp đầu, rồi xem nó loại hộp nào."},
+    {"en": "A removed box removes nothing. So what happens to the third?", "vi": "Hộp đã bị loại thì không loại được ai. Vậy hộp thứ ba ra sao?"},
+]

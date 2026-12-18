@@ -36,3 +36,7 @@ WHY = {
     "en": "$S[{{ y }}, {{ x }}]$ adds up the first {{ y }} row{{ 's' if y > 1 }} and the first {{ x }} column{{ 's' if x > 1 }}: `image[:{{ y }}, :{{ x }}]`.",
     "vi": "$S[{{ y }}, {{ x }}]$ cộng {{ y }} hàng đầu và {{ x }} cột đầu: `image[:{{ y }}, :{{ x }}]`.",
 }
+HINTS = [
+    {"en": "$S[y, x]$ stops before row $y$ and before column $x$.", "vi": "$S[y, x]$ dừng trước hàng $y$ và trước cột $x$."},
+    {"en": "Add up the first {{ y }} row{{ 's' if y > 1 }}, only the first {{ x }} column{{ 's' if x > 1 }}.", "vi": "Cộng {{ y }} hàng đầu, chỉ lấy {{ x }} cột đầu."},
+]

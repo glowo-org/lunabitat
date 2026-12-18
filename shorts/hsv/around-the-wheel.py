@@ -30,3 +30,7 @@ WHY = {
     "en": "Red 0, green 120, blue 240, and between each two the mix of both: yellow 60, cyan 180, magenta 300. Here: ${{ deg | join(', ') }}$.",
     "vi": "Đỏ 0, xanh lục 120, xanh lam 240, và giữa mỗi hai màu là màu pha của chúng: vàng 60, xanh lơ 180, hồng tím 300. Ở đây: ${{ deg | join(', ') }}$.",
 }
+HINTS = [
+    {"en": "Red is 0, green 120, blue 240.", "vi": "Đỏ là 0, xanh lục 120, xanh lam 240."},
+    {"en": "A mix of two lies halfway between them: yellow is red with green.", "vi": "Màu pha của hai màu nằm giữa chúng: vàng là đỏ với xanh lục."},
+]

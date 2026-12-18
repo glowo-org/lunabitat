@@ -33,3 +33,7 @@ WHY = {
     "en": "In a flat area the result is the pixel value times the sum of the kernel: {{ total }} times as bright. A blur should leave flat areas alone, so the sum must be 1.",
     "vi": "Ở vùng phẳng, kết quả là giá trị điểm ảnh nhân với tổng của kernel: độ sáng bị nhân với {{ total }}. Phép làm mờ phải giữ nguyên vùng phẳng, nên tổng phải bằng 1.",
 }
+HINTS = [
+    {"en": "Think of a flat area where every pixel has the same value.", "vi": "Hãy nghĩ tới một vùng phẳng, nơi mọi điểm ảnh có cùng giá trị."},
+    {"en": "There, the result is that value times the sum of the kernel.", "vi": "Ở đó, kết quả bằng giá trị ấy nhân với tổng của kernel."},
+]

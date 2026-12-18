@@ -50,3 +50,7 @@ WHY = {
     "en": "Split {{ right }} has the larger product of class fractions because its class sizes are closer. The squared mean gap is the same.",
     "vi": "Cách chia {{ right }} có số điểm ảnh hai lớp gần nhau hơn nên tích hai tỉ lệ lớn hơn. Bình phương độ chênh giữa hai trung bình vẫn như nhau.",
 }
+HINTS = [
+    {"en": "The score is $\\omega_0 \\cdot \\omega_1 \\cdot (\\mu_0 - \\mu_1)^2$. Which part differs here?", "vi": "Điểm là $\\omega_0 \\cdot \\omega_1 \\cdot (\\mu_0 - \\mu_1)^2$. Ở đây phần nào khác nhau?"},
+    {"en": "The total is the same, so just compare the products of the two sizes.", "vi": "Tổng số điểm ảnh như nhau, nên chỉ cần so tích của hai số lượng."},
+]

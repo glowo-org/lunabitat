@@ -39,3 +39,7 @@ WHY = {
     "en": r"$a_2$ starts with 0, so the first entry is all $a_1$: $c_1 = {{ c1 }}$. That puts ${{ part }}$ into the second entry, and $a_2$ makes up the rest.",
     "vi": r"$a_2$ bắt đầu bằng 0, nên phần tử thứ nhất hoàn toàn do $a_1$: $c_1 = {{ c1 }}$. Nó góp ${{ part }}$ vào phần tử thứ hai, và $a_2$ bù phần còn lại.",
 }
+HINTS = [
+    {"en": "Look at the first entries. $a_2$ has a 0 there.", "vi": "Nhìn vào các phần tử thứ nhất. $a_2$ có số 0 ở đó."},
+    {"en": "So the first entry gives $c_1$. Take $c_1 a_1$ away from the second entry, and see what $a_2$ must add.", "vi": "Nên phần tử thứ nhất cho $c_1$. Trừ $c_1 a_1$ khỏi phần tử thứ hai, rồi xem $a_2$ phải góp bao nhiêu."},
+]

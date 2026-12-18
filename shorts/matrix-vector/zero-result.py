@@ -35,3 +35,7 @@ WHY = {
     "en": r"$Ax$ is $({{ x[0] }})\,a_1 + ({{ x[1] }})\,a_2 = 0$. Move the term with $-1$ across and you get $a_{{ big }} = {{ k }}\,a_{{ small }}$: the columns are parallel.",
     "vi": r"$Ax$ là $({{ x[0] }})\,a_1 + ({{ x[1] }})\,a_2 = 0$. Chuyển vế số hạng có $-1$, bạn được $a_{{ big }} = {{ k }}\,a_{{ small }}$: hai cột song song.",
 }
+HINTS = [
+    {"en": "Write $Ax$ as a mix of the two columns.", "vi": "Viết $Ax$ thành tổ hợp của hai cột."},
+    {"en": "That mix is zero. Move one of the two terms to the other side.", "vi": "Tổ hợp đó bằng không. Chuyển một trong hai số hạng sang vế kia."},
+]

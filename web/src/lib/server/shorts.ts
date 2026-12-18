@@ -4,7 +4,7 @@ import { readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { dayOf } from '$lib/memory/replay';
-import { pickNext, stuck, type Reason } from '$lib/memory/shorts';
+import { pickNext, stuck, type Reason, type Sure } from '$lib/memory/shorts';
 import type { ContentLang, ShortCard, ShortPage, ShortQuestion, ShortReason, ShortResult } from '$lib/types';
 import { db } from './db';
 import { renderMarkdown } from './markdown';
@@ -15,8 +15,8 @@ import { solvedSlugs } from './submissions';
 
 const run = promisify(execFile);
 const DIR = path.join(ROOT, 'shorts');
-type Reminder = Record<ContentLang, { text: string; figures: Record<string, string> }>;
-export type ShortBank = { questions: Map<string, ShortQuestion>; reminders: Record<string, Reminder> };
+type Summary = Record<ContentLang, { text: string; figures: Record<string, string> }>;
+export type ShortBank = { questions: Map<string, ShortQuestion>; summaries: Record<string, Summary> };
 let cache: { stamp: string; bank: Promise<ShortBank> } | null = null;
 
 /** Changes when a question file does, so an edit shows without a restart and nothing else re-renders. */
@@ -31,8 +31,8 @@ export async function listShorts(): Promise<ShortBank> {
 	if (cache?.stamp === stamp) return cache.bank;
 	const bank = run(PYTHON, [JUDGE, 'shorts'], { cwd: ROOT, maxBuffer: 256 * 1024 * 1024 }).then(({ stdout, stderr }) => {
 		if (stderr.trim()) console.warn(stderr.trim());
-		const { questions, reminders } = JSON.parse(stdout) as { questions: ShortQuestion[]; reminders: Record<string, Reminder> };
-		return { questions: new Map(questions.map((q) => [q.id, q])), reminders };
+		const { questions, summaries } = JSON.parse(stdout) as { questions: ShortQuestion[]; summaries: Record<string, Summary> };
+		return { questions: new Map(questions.map((q) => [q.id, q])), summaries };
 	});
 	cache = { stamp, bank };
 	bank.catch(() => (cache = null));
@@ -42,8 +42,8 @@ export async function listShorts(): Promise<ShortBank> {
 /** A one-paragraph text without the paragraph around it. */
 export const inline = (text: string, page: ShortPage) => renderMarkdown(text, page.figures).trim().replace(/^<p>([\s\S]*)<\/p>$/, '$1');
 
-export function reminderHtml(bank: ShortBank, skill: string, lang: ContentLang): string | null {
-	const r = bank.reminders[skill]?.[lang];
+export function summaryHtml(bank: ShortBank, skill: string, lang: ContentLang): string | null {
+	const r = bank.summaries[skill]?.[lang];
 	return r ? renderMarkdown(r.text, r.figures) : null;
 }
 
@@ -75,7 +75,7 @@ export async function nextShort(userId: number, lang: ContentLang): Promise<Sess
 			id: q.id, version: picked.version, kind: q.kind, reason: picked.reason,
 			askHtml: renderMarkdown(page.ask, page.figures),
 			options: page.options?.map((o) => inline(o, page)) ?? null,
-			reminder: { html: reminderHtml(bank, q.skill, lang), problem: await problemFor(userId, q.skill) }
+			hints: page.hints.map((h) => inline(h, page))
 		};
 	}
 	return {
@@ -100,9 +100,10 @@ const same = (a: number[], b: number[]) => a.length === b.length && a.every((x, 
 export async function answerShort(
 	userId: number,
 	lang: ContentLang,
-	sent: { id: string; version: number; answer: number[] | string | null; ms: number; hinted: boolean }
+	sent: { id: string; version: number; answer: number[] | string | null; ms: number; hints: number }
 ): Promise<ShortResult | { refused: string }> {
-	const q = (await listShorts()).questions.get(sent.id);
+	const bank = await listShorts();
+	const q = bank.questions.get(sent.id);
 	const version = q?.versions[sent.version];
 	if (!q || !version) return { refused: 'This question has changed. Load the next one.' };
 	const page = version[lang];
@@ -133,8 +134,8 @@ export async function answerShort(
 	const skills = [q.skill, ...q.also];
 	const ms = Math.round(Math.min(Math.max(0, sent.ms || 0), 3_600_000));
 	const [row] = await db()<{ id: number }[]>`
-		insert into short_answers (user_id, question, version, kind, skills, answer, correct, ms, seconds, hinted)
-		values (${userId}, ${q.id}, ${sent.version}, ${q.kind}, ${skills}, ${kept === null ? null : db().json(kept)}, ${correct}, ${ms}, ${q.seconds}, ${sent.hinted})
+		insert into short_answers (user_id, question, version, kind, skills, answer, correct, ms, seconds, hints)
+		values (${userId}, ${q.id}, ${sent.version}, ${q.kind}, ${skills}, ${kept === null ? null : db().json(kept)}, ${correct}, ${ms}, ${q.seconds}, ${Math.min(Math.max(0, Math.round(sent.hints) || 0), page.hints.length)})
 		returning id`;
 
 	const answers = await shortAnswers(userId);
@@ -151,16 +152,22 @@ export async function answerShort(
 		whyHtml: renderMarkdown(page.why, page.figures),
 		skill: q.skill,
 		fadesIn: counts ? ((await fadesIn(userId, answers))[q.skill] ?? null) : null,
-		review: !correct && stuck(mine) ? await problemFor(userId, q.skill) : null
+		summary: { html: summaryHtml(bank, q.skill, lang), ...(await problemsFor(userId, q.skill)) },
+		enough: !correct && stuck(mine)
 	};
 }
 
-/** A problem to go over a skill with: the easiest the user solved, else the easiest. */
-async function problemFor(userId: number, skill: string): Promise<ShortResult['review']> {
+/** How sure the learner was of a right answer, said as they go on to the next question. */
+export async function rateShort(userId: number, answerId: number, sure: Sure): Promise<void> {
+	await db()`update short_answers set sure = ${sure} where id = ${answerId} and user_id = ${userId} and correct`;
+}
+
+/** The problems the user learnt a skill with, easiest first; those it could be learnt with when there is none. */
+async function problemsFor(userId: number, skill: string): Promise<{ problems: { slug: string; title: string }[]; solved: boolean }> {
 	const [all, solved] = await Promise.all([listProblems(), solvedSlugs(userId)]);
 	const ps = all.filter((p) => p.skills?.includes(skill));
-	const p = ps.find((x) => solved.has(x.slug)) ?? ps[0];
-	return p ? { slug: p.slug, title: p.title } : null;
+	const mine = ps.filter((p) => solved.has(p.slug));
+	return { problems: (mine.length ? mine : ps).slice(0, 3).map((p) => ({ slug: p.slug, title: p.title })), solved: mine.length > 0 };
 }
 
 /**
@@ -171,7 +178,7 @@ async function problemFor(userId: number, skill: string): Promise<ShortResult['r
 export async function reportShort(
 	userId: number,
 	sent: { id: string; version: number; reason: ShortReason; note: string }
-): Promise<{ skill: string; problem: ShortResult['review'] } | null> {
+): Promise<{ skill: string; problem: { slug: string; title: string } | null } | null> {
 	const q = (await listShorts()).questions.get(sent.id);
 	if (!q || !q.versions[sent.version]) return null;
 	const sql = db();
@@ -183,5 +190,5 @@ export async function reportShort(
 			update short_answers set void = true
 			where user_id = ${userId} and question = ${q.id} and version = ${sent.version} and created_at > now() - interval '1 hour'`;
 	});
-	return { skill: q.skill, problem: sent.reason === 'unlearnt' ? await problemFor(userId, q.skill) : null };
+	return { skill: q.skill, problem: sent.reason === 'unlearnt' ? ((await problemsFor(userId, q.skill)).problems[0] ?? null) : null };
 }

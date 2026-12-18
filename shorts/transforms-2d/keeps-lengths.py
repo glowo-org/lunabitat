@@ -21,3 +21,7 @@ WHY = {
     "en": "Rotations and reflections do. You can see it in the columns: each has length 1 and they are perpendicular.",
     "vi": "Phép quay và phép đối xứng thì giữ. Bạn thấy điều đó ở các cột: mỗi cột dài 1 và chúng vuông góc với nhau.",
 }
+HINTS = [
+    {"en": "Look at the columns: they are where the two unit arrows land.", "vi": "Nhìn vào các cột: chúng là điểm rơi của hai vectơ đơn vị."},
+    {"en": "Both must still have length 1 and be perpendicular.", "vi": "Cả hai vẫn phải dài 1 và vuông góc với nhau."},
+]

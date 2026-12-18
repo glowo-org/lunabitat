@@ -43,3 +43,7 @@ WHY = {
     "en": "Each absent class has IoU 1, giving $({{ a }} + {{ b }} + 1 + 1)/4 = {{ mean }}$.",
     "vi": "Mỗi lớp vắng mặt có IoU bằng 1, nên trung bình là $({{ a }} + {{ b }} + 1 + 1)/4 = {{ mean }}$.",
 }
+HINTS = [
+    {"en": "A class that appears in neither map has nothing to get wrong.", "vi": "Lớp không xuất hiện ở bản đồ nào thì không có gì để sai."},
+    {"en": "So its IoU is 1, and it counts in the mean.", "vi": "Nên IoU của nó bằng 1, và nó vẫn được tính vào trung bình."},
+]

@@ -19,3 +19,7 @@ WHY = {
     "en": "A kernel gives each place in the window a fixed weight. The median gives all the weight to one pixel, and which one depends on the values.",
     "vi": "Kernel cho mỗi vị trí trong cửa sổ một hệ số cố định. Trung vị dồn hết cho một điểm, và điểm nào thì tuỳ vào các giá trị.",
 }
+HINTS = [
+    {"en": "A kernel gives every place in the window a fixed weight, whatever the values are.", "vi": "Kernel cho mỗi vị trí trong cửa sổ một hệ số cố định, dù giá trị là gì."},
+    {"en": "Try to write down the weights for each of the four.", "vi": "Thử viết ra các hệ số cho từng phép trong bốn phép."},
+]

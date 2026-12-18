@@ -17,3 +17,7 @@ WHY = {
     "en": "The weights always add up to 1. With a wider bell, more of that goes to the neighbours and less to the centre. That is a stronger blur.",
     "vi": "Các hệ số luôn cộng lại bằng 1. Chuông rộng hơn thì các điểm lân cận nhận nhiều hơn và tâm nhận ít đi. Đó là mờ mạnh hơn.",
 }
+HINTS = [
+    {"en": "The weights must still add up to 1.", "vi": "Các hệ số vẫn phải cộng lại bằng 1."},
+    {"en": "A wider bell gives more to the neighbours. Where does that come from?", "vi": "Chuông rộng hơn thì các điểm lân cận được nhiều hơn. Phần đó lấy từ đâu ra?"},
+]

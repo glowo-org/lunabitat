@@ -1,0 +1,20 @@
+"""transforms-2d, in short: what See why opens."""
+
+TEXT = {
+    "en": r"""The columns of the matrix say where $(1, 0)$ and $(0, 1)$ land. Everything else follows from that.
+
+- **Rotation**: $\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$. With $y$ up it turns counterclockwise, on a screen ($y$ down) clockwise. To undo it, take the transpose.
+- **Reflection**: keeps lengths too, but mirrors.
+- **Shear**: one unit arrow stays, the other slides.
+- **Scaling**: numbers only on the diagonal.
+
+About a centre $c$: subtract $c$, apply the matrix, add $c$.""",
+    "vi": r"""Các cột của ma trận cho biết $(1, 0)$ và $(0, 1)$ rơi vào đâu. Mọi thứ khác suy ra từ đó.
+
+- **Phép quay**: $\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$. Khi $y$ hướng lên, nó quay ngược chiều kim đồng hồ; trên màn hình ($y$ hướng xuống) thì cùng chiều. Muốn quay lại, lấy ma trận chuyển vị.
+- **Phép đối xứng**: cũng giữ độ dài, nhưng soi gương.
+- **Phép trượt**: một vectơ đơn vị đứng yên, vectơ kia trượt.
+- **Phép co giãn**: chỉ có số trên đường chéo.
+
+Quanh tâm $c$: trừ $c$, nhân ma trận, cộng $c$.""",
+}

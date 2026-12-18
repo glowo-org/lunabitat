@@ -37,3 +37,7 @@ WHY = {
     "en": "Each entry of $x$ is the weight of one column. Put {{ j }} in place {{ k }} and 0 elsewhere.",
     "vi": "Mỗi phần tử của $x$ là hệ số của một cột. Đặt {{ j }} ở vị trí {{ k }} và 0 ở các vị trí khác.",
 }
+HINTS = [
+    {"en": "$Ax$ is a mix of the columns, and the entries of $x$ are the weights.", "vi": "$Ax$ là tổ hợp của các cột, và các phần tử của $x$ là hệ số."},
+    {"en": "You want no part at all of two of the columns.", "vi": "Bạn không muốn lấy chút nào của hai cột còn lại."},
+]

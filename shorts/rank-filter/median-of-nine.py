@@ -32,3 +32,7 @@ WHY = {
     "en": "Sorted: ${{ sorted | join(', ') }}$. The fifth of nine is {{ answer }}. A 0 or a 99 from the noise lands at an end of the row, where it does no harm.",
     "vi": "Sắp xếp lại: ${{ sorted | join(', ') }}$. Số thứ năm trong chín số là {{ answer }}. Số 0 hay 99 do nhiễu đều bị dồn về một đầu của dãy, nên không gây hại.",
 }
+HINTS = [
+    {"en": "Sort the nine values and take the one in the middle.", "vi": "Sắp xếp chín giá trị rồi lấy số đứng giữa."},
+    {"en": "Cross out the smallest and the largest, four times.", "vi": "Gạch bỏ số nhỏ nhất và số lớn nhất, làm bốn lần."},
+]

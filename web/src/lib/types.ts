@@ -226,6 +226,8 @@ export type Roadmap = {
 export type ShortPage = {
 	ask: string;
 	why: string;
+	/** Opened one by one before the answer, each giving away more. */
+	hints: string[];
 	options?: string[];
 	/** Per option what its mistake is, or for a number the wrong values worth naming. */
 	slips?: (string | null)[] | [number, string][];
@@ -253,8 +255,7 @@ export type ShortCard = {
 	reason: Reason;
 	askHtml: string;
 	options: string[] | null;
-	/** What the skill is about, for somebody who has forgotten, and the problem it was met in. */
-	reminder: { html: string | null; problem: { slug: string; title: string } | null };
+	hints: string[];
 };
 export type ShortReason = 'unclear' | 'unlearnt' | 'wrong';
 /** What comes back for an answer. */
@@ -270,6 +271,8 @@ export type ShortResult = {
 	skill: string;
 	/** When the skill fades now, in days; null while the answer counts for nothing yet. */
 	fadesIn: number | null;
-	/** A whole problem to go over, once the skill has been missed too often today. */
-	review: { slug: string; title: string } | null;
+	/** What See why opens: the skill in short, and the problems it was learnt with (or could be). */
+	summary: { html: string | null; problems: { slug: string; title: string }[]; solved: boolean };
+	/** The skill has been missed too often today to ask more of it. */
+	enough: boolean;
 };

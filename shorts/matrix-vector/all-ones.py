@@ -30,3 +30,7 @@ WHY = {
     "en": "With ones as weights, $Ax$ is the first column plus the second. So each entry is the sum of one row.",
     "vi": "Với các hệ số bằng 1, $Ax$ là cột thứ nhất cộng cột thứ hai. Nên mỗi phần tử là tổng của một hàng.",
 }
+HINTS = [
+    {"en": "$Ax$ is a mix of the columns, and here both weights are 1.", "vi": "$Ax$ là tổ hợp của các cột, và ở đây cả hai hệ số đều bằng 1."},
+    {"en": "So add the two columns.", "vi": "Vậy hãy cộng hai cột lại."},
+]

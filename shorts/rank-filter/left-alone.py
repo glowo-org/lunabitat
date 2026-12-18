@@ -21,3 +21,7 @@ WHY = {
     "en": "Ask for each white pixel whether at least 5 of the 9 pixels around it are white. On a straight edge it is 6.",
     "vi": "Với mỗi điểm trắng, hãy hỏi trong 9 điểm quanh nó có ít nhất 5 điểm trắng không. Trên cạnh thẳng là 6.",
 }
+HINTS = [
+    {"en": "With only black and white, the median is a majority vote: 5 of 9.", "vi": "Khi chỉ có đen và trắng, trung vị là bỏ phiếu theo đa số: 5 trên 9."},
+    {"en": "Put the window on a white pixel of each shape and count the white ones.", "vi": "Đặt cửa sổ lên một điểm trắng của mỗi hình rồi đếm số điểm trắng."},
+]

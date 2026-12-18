@@ -18,3 +18,7 @@ WHY = {
     "en": "On the segment, the weights add up to 1 and none is negative. This is also how linear interpolation mixes two pixels.",
     "vi": "Trên đoạn thẳng, các hệ số cộng lại bằng 1 và không hệ số nào âm. Nội suy tuyến tính cũng trộn hai điểm ảnh theo cách này.",
 }
+HINTS = [
+    {"en": "On the segment, the two weights share a whole: add them up.", "vi": "Trên đoạn thẳng, hai hệ số chia nhau một đơn vị: thử cộng chúng lại."},
+    {"en": "They add up to 1, and neither is negative.", "vi": "Chúng cộng lại bằng 1, và không hệ số nào âm."},
+]

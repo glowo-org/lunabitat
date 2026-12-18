@@ -37,3 +37,7 @@ WHY = {
     "en": r"Row {{ i }} of $A$ meets $x$: $({{ row[0] }})({{ x[0] }}) + ({{ row[1] }})({{ x[1] }}) = {{ y }}$.",
     "vi": r"Hàng {{ i }} của $A$ gặp $x$: $({{ row[0] }})({{ x[0] }}) + ({{ row[1] }})({{ x[1] }}) = {{ y }}$.",
 }
+HINTS = [
+    {"en": "One entry of $Ax$ uses one row of $A$.", "vi": "Mỗi phần tử của $Ax$ dùng một hàng của $A$."},
+    {"en": "Row {{ i }} of $A$: multiply it with $x$ entry by entry, then add.", "vi": "Hàng {{ i }} của $A$: nhân từng phần tử với $x$, rồi cộng lại."},
+]

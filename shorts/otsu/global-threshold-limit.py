@@ -43,3 +43,7 @@ WHY = {
     "en": "The threshold must be at least {{ top }} to keep all the background in class 0. Then the object pixels of value {{ dark }} land in class 0 too.",
     "vi": "Ngưỡng phải từ {{ top }} trở lên thì cả nền mới nằm trong lớp 0. Khi đó các điểm ảnh của vật có giá trị {{ dark }} cũng rơi vào lớp 0.",
 }
+HINTS = [
+    {"en": "The threshold must be at least as high as the brightest background pixel.", "vi": "Ngưỡng phải ít nhất bằng điểm ảnh nền sáng nhất."},
+    {"en": "So every object pixel must be brighter than {{ top }}.", "vi": "Nên mọi điểm ảnh của vật phải sáng hơn {{ top }}."},
+]

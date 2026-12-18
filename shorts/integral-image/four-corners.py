@@ -39,3 +39,7 @@ WHY = {
     "en": "$S[y, x]$ is the sum of `image[:y, :x]`. So the bounds of a half-open slice go into $S$ as they are, with no $\\pm 1$.",
     "vi": "$S[y, x]$ là tổng của `image[:y, :x]`. Nên hai đầu của một lát cắt nửa mở được đưa thẳng vào $S$, không cần $\\pm 1$.",
 }
+HINTS = [
+    {"en": "$S[y, x]$ is the sum of `image[:y, :x]`, so the slice bounds are the indices.", "vi": "$S[y, x]$ là tổng của `image[:y, :x]`, nên hai đầu của lát cắt chính là chỉ số."},
+    {"en": "Bottom right, minus top right, minus bottom left, plus top left. Rows come first.", "vi": "Góc dưới phải, trừ trên phải, trừ dưới trái, cộng trên trái. Hàng đứng trước."},
+]

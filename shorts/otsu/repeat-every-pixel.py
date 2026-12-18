@@ -41,3 +41,7 @@ WHY = {
     "en": "Every class gains pixels in the same proportion, and its mean stays the same. The weights and the mean gap are unchanged.",
     "vi": "Số điểm ảnh mỗi lớp tăng theo cùng một hệ số, còn trung bình mỗi lớp giữ nguyên. Vì vậy trọng số và độ chênh trung bình đều không đổi.",
 }
+HINTS = [
+    {"en": "The score uses the fraction of pixels in each class, not their number.", "vi": "Điểm dùng tỉ lệ điểm ảnh của mỗi lớp, không dùng số lượng."},
+    {"en": "Do the fractions or the means change?", "vi": "Các tỉ lệ hay các trung bình có thay đổi không?"},
+]

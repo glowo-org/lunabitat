@@ -37,3 +37,7 @@ WHY = {
     "en": r"$S = \tfrac{\max - \min}{\max} = \tfrac{ {{ mx | num }} - {{ mn | num }} }{ {{ mx | num }} } = {{ answer | num }}$. The middle channel does not matter.",
     "vi": r"$S = \tfrac{\max - \min}{\max} = \tfrac{ {{ mx | num }} - {{ mn | num }} }{ {{ mx | num }} } = {{ answer | num }}$. Kênh ở giữa không ảnh hưởng.",
 }
+HINTS = [
+    {"en": "You need only the largest and the smallest channel.", "vi": "Bạn chỉ cần kênh lớn nhất và kênh nhỏ nhất."},
+    {"en": "Their difference, divided by the largest.", "vi": "Lấy hiệu của chúng chia cho kênh lớn nhất."},
+]

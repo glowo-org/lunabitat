@@ -17,6 +17,8 @@ docstring says in one line what it asks. It sets:
 
     ASK = {"en": "…", "vi": "…"}  the question
     WHY = {"en": "…", "vi": "…"}  one or two sentences shown after the answer
+    HINTS = [text, …]             one to three, opened one by one before the answer: the first says where
+                                  to look, each next one gives away more, none gives the answer
 
 and what its kind needs:
 
@@ -28,9 +30,8 @@ and what its kind needs:
 
 `from shorts import mix` writes a combination such as `2 a_1 - a_2`.
 
-`shorts/<skill>/_remind.py` reminds somebody who has forgotten the skill, before or after they answer:
-`TEXT = {"en": "…", "vi": "…"}`, a few sentences from the idea up, and `figures(p, lang)` (p is {}), at best
-with a widget to try it out. It assumes nothing but the skills listed before this one in the syllabus.
+`shorts/<skill>/_summary.py` is what "See why" opens after the answer: `TEXT = {"en": "…", "vi": "…"}`, the
+skill in a few lines for somebody who learnt it once, and `figures(p, lang)` (p is {}) if it has any.
 
 A text is a string, or {"en": …, "vi": …} when it has words. Texts are Jinja2 templates over the
 parameters, with the filters of judge/templates.py (`{{ a | tex }}`). A slip is what to tell whoever
@@ -51,8 +52,8 @@ import templates
 KINDS = ("choice", "multi", "number", "order", "line")
 LANGS = ("en", "vi")
 COUNT = 12
-MAX_WORDS = {"ASK": 45, "WHY": 50, "option": 18, "slip": 35, "reminder": 130}
-REMINDER = "_remind.py"
+MAX_WORDS = {"ASK": 45, "WHY": 50, "option": 18, "slip": 35, "hint": 35, "summary": 90}
+SUMMARY = "_summary.py"
 FIGURE = re.compile(r"!\[[^\]]*\]\(figure:([\w-]+)\)")
 
 
@@ -143,7 +144,7 @@ def _version(path: Path, mod, index: int, p: dict) -> dict:
         key = float(p[mod.ANSWER])
     out = {"key": key}
     for lang in LANGS:
-        page = {"ask": _in(mod.ASK, lang, p), "why": _in(mod.WHY, lang, p)}
+        page = {"ask": _in(mod.ASK, lang, p), "why": _in(mod.WHY, lang, p), "hints": [_in(h, lang, p) for h in getattr(mod, "HINTS", [])]}
         if kind == "number":
             page["slips"] = [[float(p[n]), _in(t, lang, p)] for n, t in getattr(mod, "SLIPS", [])]
         else:
@@ -174,9 +175,9 @@ def load(path: Path) -> dict:
     }
 
 
-def remind(folder: Path) -> dict | None:
-    """The reminder of a skill in each language, with its figures."""
-    path = folder / REMINDER
+def summary(folder: Path) -> dict | None:
+    """The summary of a skill in each language, with its figures."""
+    path = folder / SUMMARY
     if not path.is_file():
         return None
     mod = _module(path)
@@ -187,31 +188,33 @@ def remind(folder: Path) -> dict | None:
 
 
 def bank(root: Path, only: list[str] = []) -> dict:
-    """Every question as the web asks it, and the skills' reminders. One that fails to load is left
+    """Every question as the web asks it, and the skills' summaries. One that fails to load is left
     out, so it cannot take the page down; verify reports it."""
     import sys
 
-    questions, reminders = [], {}
+    questions, summaries = [], {}
     for f in files(root, only):
         try:
             questions.append(load(f))
-            if f.parent.name not in reminders:
-                reminders[f.parent.name] = remind(f.parent)
+            if f.parent.name not in summaries:
+                summaries[f.parent.name] = summary(f.parent)
         except Exception as e:  # noqa: BLE001
             print(f"shorts: {name(f)}: {type(e).__name__}: {e}", file=sys.stderr)
-    return {"questions": questions, "reminders": {k: r for k, r in reminders.items() if r}}
+    return {"questions": questions, "summaries": {k: r for k, r in summaries.items() if r}}
 
 
-def reminder_errors(folder: Path) -> list[str]:
+def summary_errors(folder: Path) -> list[str]:
     try:
-        r = remind(folder)
+        r = summary(folder)
     except Exception as e:  # noqa: BLE001
-        return [f"{folder.name}/{REMINDER}: {type(e).__name__}: {e}"]
+        return [f"{folder.name}/{SUMMARY}: {type(e).__name__}: {e}"]
+    if r is None:
+        return [f"{folder.name}: no {SUMMARY}, which See why opens"]
     out = []
-    for lang, page in (r or {}).items():
-        if words(page["text"]) > MAX_WORDS["reminder"] * (1.4 if lang == "vi" else 1):
-            out.append(f"{folder.name}/{REMINDER} ({lang}): {words(page['text'])} words, more than {MAX_WORDS['reminder']}")
-        out += [f"{folder.name}/{REMINDER} ({lang}): no figure {n}" for n in FIGURE.findall(page["text"]) if n not in page["figures"]]
+    for lang, page in r.items():
+        if words(page["text"]) > MAX_WORDS["summary"] * (1.4 if lang == "vi" else 1):
+            out.append(f"{folder.name}/{SUMMARY} ({lang}): {words(page['text'])} words, more than {MAX_WORDS['summary']}")
+        out += [f"{folder.name}/{SUMMARY} ({lang}): no figure {n}" for n in FIGURE.findall(page["text"]) if n not in page["figures"]]
     return out
 
 
@@ -242,6 +245,8 @@ def errors(path: Path, skills: set[str]) -> list[str]:
         say("no COMPOSER (the model that wrote it)")
     if not 5 <= q["seconds"] <= 45:
         say(f"SECONDS is {q['seconds']}: these take 10 to 30")
+    if not 1 <= len(getattr(mod, "HINTS", [])) <= 3:
+        say("HINTS holds one to three hints")
     if hasattr(mod, "make") and not hasattr(mod, "check"):
         say("has make but no check(p), the second way to the answer")
     if len(q["versions"]) < (6 if hasattr(mod, "make") else 1):
@@ -251,8 +256,8 @@ def errors(path: Path, skills: set[str]) -> list[str]:
         at = f"version {i}"
         for lang in LANGS:
             page = v[lang]
-            shown = [page["ask"], page["why"], *page.get("options", []), *(s for s in page.get("slips", []) if isinstance(s, str))]
-            for text, limit in [(page["ask"], "ASK"), (page["why"], "WHY"), *((o, "option") for o in page.get("options", [])),
+            shown = [page["ask"], page["why"], *page["hints"], *page.get("options", []), *(s for s in page.get("slips", []) if isinstance(s, str))]
+            for text, limit in [(page["ask"], "ASK"), (page["why"], "WHY"), *((h, "hint") for h in page["hints"]), *((o, "option") for o in page.get("options", [])),
                                 *((s if isinstance(s, str) else s[1], "slip") for s in page.get("slips", []) if s)]:
                 if not text:
                     say(f"{at} ({lang}): an empty {limit}")
@@ -276,6 +281,10 @@ def errors(path: Path, skills: set[str]) -> list[str]:
                 if not (4 if q["kind"] == "multi" else 3) <= len(opts) <= 6:
                     say(f"{at}: {len(opts)} options")
         if q["kind"] == "number":
+            told = re.compile(r"(?<![\d._])" + re.escape(templates.num(v["key"])) + r"(?![\d.]*\d)")
+            for lang in LANGS:
+                if any(told.search(h) for h in v[lang]["hints"]) and not told.search(v[lang]["ask"]):
+                    say(f"{at} ({lang}): a hint gives the answer, {templates.num(v['key'])}")
             if not math.isfinite(v["key"]):
                 say(f"{at}: the answer is {v['key']}")
             if len(templates.num(v["key"])) > 6 or abs(float(templates.num(v["key"])) - v["key"]) > 1e-9:
@@ -298,10 +307,7 @@ def errors(path: Path, skills: set[str]) -> list[str]:
 def verify(root: Path, skills: set[str], only: list[str] = []) -> bool:
     found = files(root, only)
     folders = sorted({f.parent for f in found})
-    bad = [e for f in found for e in errors(f, skills)] + [e for d in folders for e in reminder_errors(d)]
-    without = [d.name for d in folders if not (d / REMINDER).is_file()]
-    if without:
-        print(f"note: no reminder yet for {', '.join(without)}")
+    bad = [e for f in found for e in errors(f, skills)] + [e for d in folders for e in summary_errors(d)]
     for e in bad:
         print(f"shorts: {e}")
     print(f"shorts: {len(found)} questions, {len(bad)} errors")

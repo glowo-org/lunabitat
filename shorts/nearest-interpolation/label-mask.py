@@ -32,3 +32,6 @@ WHY = {
     "en": "$({{ lo }} + {{ hi }}) / 2 = {{ mid }}$: {{ en[1] }} where there is none. Nearest neighbour only copies, so it never invents a class.",
     "vi": "$({{ lo }} + {{ hi }}) / 2 = {{ mid }}$: có {{ vi[1] }} ở nơi không hề có. Nearest chỉ chép, nên không bao giờ bịa ra một lớp.",
 }
+HINTS = [
+    {"en": "What is the average of {{ lo }} and {{ hi }}?", "vi": "Trung bình của {{ lo }} và {{ hi }} là bao nhiêu?"},
+]

@@ -36,3 +36,7 @@ WHY = {
     "en": "The threshold says how much overlap is allowed. {% if up %}Allow more, and near-copies of a kept box survive.{% else %}Allow less, and a real object next to another one is taken for a copy.{% endif %}",
     "vi": "Ngưỡng cho biết được phép chồng nhau bao nhiêu. {% if up %}Cho phép nhiều hơn thì các bản gần trùng với hộp đã giữ sống sót.{% else %}Cho phép ít hơn thì một vật thật đứng cạnh vật khác bị coi là bản trùng.{% endif %}",
 }
+HINTS = [
+    {"en": "A box goes when its IoU with a kept one is above the threshold.", "vi": "Một hộp bị loại khi IoU của nó với hộp đã giữ vượt ngưỡng."},
+    {"en": "With {{ b }} instead of {{ a }}, do more boxes go, or fewer?", "vi": "Với {{ b }} thay vì {{ a }}, sẽ có nhiều hộp bị loại hơn hay ít hơn?"},
+]

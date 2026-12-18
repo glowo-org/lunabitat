@@ -33,3 +33,7 @@ WHY = {
     "en": "{{ n }} along the row and {{ n }} along the column make ${{ answer }}$, instead of ${{ n }}^2 = {{ square }}$.",
     "vi": "{{ n }} phép theo hàng và {{ n }} phép theo cột, tất cả ${{ answer }}$, thay vì ${{ n }}^2 = {{ square }}$.",
 }
+HINTS = [
+    {"en": "Each pass uses a 1D kernel. How long is it?", "vi": "Mỗi lượt dùng một kernel 1D. Nó dài bao nhiêu?"},
+    {"en": "One pass along the row, one along the column: add the two.", "vi": "Một lượt theo hàng, một lượt theo cột: cộng hai lượt lại."},
+]

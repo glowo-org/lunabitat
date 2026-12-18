@@ -46,3 +46,7 @@ ASK = {
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[3] }}`"]
 BAD = "bad"
 WHY = {"en": "{{ en }} It should be `{{ fixed }}`.", "vi": "{{ vi }} Dòng đúng là `{{ fixed }}`."}
+HINTS = [
+    {"en": "Output pixel $i$ has its centre at $i + 0.5$. Follow output pixel 0 through the lines.", "vi": "Điểm ảnh ra $i$ có tâm tại $i + 0.5$. Hãy theo điểm ảnh ra số 0 qua từng dòng."},
+    {"en": "A point at 1.7 from the left edge lies in pixel 1. Which way do you round?", "vi": "Một điểm cách mép trái 1.7 thì nằm trong điểm ảnh 1. Vậy làm tròn về phía nào?"},
+]

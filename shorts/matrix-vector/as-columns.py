@@ -42,3 +42,7 @@ WHY = {
     "en": "Two ways to read the same product: a walk along the columns, $x_1 a_1 + x_2 a_2$, or each row of $A$ meeting $x$.",
     "vi": "Hai cách đọc cùng một phép nhân: đi dọc theo các cột, $x_1 a_1 + x_2 a_2$, hoặc từng hàng của $A$ gặp $x$.",
 }
+HINTS = [
+    {"en": "There are two ways to read the product: by columns, or by rows.", "vi": "Có hai cách đọc phép nhân: theo cột, hoặc theo hàng."},
+    {"en": "By columns: $x_1$ times the first column plus $x_2$ times the second. By rows: each row of $A$ meets $x$.", "vi": "Theo cột: $x_1$ lần cột thứ nhất cộng $x_2$ lần cột thứ hai. Theo hàng: mỗi hàng của $A$ gặp $x$."},
+]

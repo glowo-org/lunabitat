@@ -31,3 +31,7 @@ WHY = {
     "en": "The first column is where $(1, 0)$ lands, the second is where $(0, 1)$ lands: ${{ [[e1[0], e2[0]], [e1[1], e2[1]]] | tex }}$.",
     "vi": "Cột thứ nhất là điểm rơi của $(1, 0)$, cột thứ hai là điểm rơi của $(0, 1)$: ${{ [[e1[0], e2[0]], [e1[1], e2[1]]] | tex }}$.",
 }
+HINTS = [
+    {"en": "The columns of the matrix are the two landing points.", "vi": "Các cột của ma trận là hai điểm rơi."},
+    {"en": "Column {{ column }} is where {{ '$(1, 0)$' if column == 1 else '$(0, 1)$' }} lands.", "vi": "Cột {{ column }} là điểm rơi của {{ '$(1, 0)$' if column == 1 else '$(0, 1)$' }}."},
+]

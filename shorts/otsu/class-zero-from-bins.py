@@ -54,3 +54,7 @@ WHY = {
     "en": "The threshold is the last value in bin {{ last }}. Counts from bin 0 through bin {{ last }} all go into class 0.",
     "vi": "Ngưỡng trùng với giá trị cuối của ô {{ last }}. Mọi điểm ảnh từ ô 0 đến hết ô {{ last }} đều thuộc lớp 0.",
 }
+HINTS = [
+    {"en": "Class 0 holds every pixel whose value is at most the threshold.", "vi": "Lớp 0 gồm mọi điểm ảnh có giá trị không lớn hơn ngưỡng."},
+    {"en": "Each bin is 64 values wide: 0 to 63, 64 to 127, and so on.", "vi": "Mỗi ô rộng 64 giá trị: 0 đến 63, 64 đến 127, và cứ thế."},
+]

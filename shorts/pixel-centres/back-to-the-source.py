@@ -33,3 +33,7 @@ WHY = {
     "en": r"$({{ i }} + 0.5) \cdot {{ scale | num }} - 0.5 = {{ answer | num }}$: to the centre, scale, and back from the centre.",
     "vi": r"$({{ i }} + 0.5) \cdot {{ scale | num }} - 0.5 = {{ answer | num }}$: ra tới tâm, nhân tỉ lệ, rồi lùi từ tâm về.",
 }
+HINTS = [
+    {"en": "Pixel $i$ has its centre half a pixel after its left edge.", "vi": "Tâm của điểm ảnh $i$ nằm sau mép trái của nó nửa điểm ảnh."},
+    {"en": "Add 0.5, multiply by ${{ n_in }} / {{ n_out }}$, then take 0.5 off again.", "vi": "Cộng 0.5, nhân với ${{ n_in }} / {{ n_out }}$, rồi lại trừ 0.5."},
+]

@@ -31,3 +31,7 @@ WHY = {
     "en": "The padding repeats {{ a }} four times and {{ b }} and {{ c }} twice each; {{ d }} comes once. Sorted: ${{ sorted | join(', ') }}$, and the fifth is {{ answer }}.",
     "vi": "Phần đệm lặp {{ a }} bốn lần, {{ b }} và {{ c }} mỗi số hai lần; {{ d }} có một lần. Sắp xếp lại: ${{ sorted | join(', ') }}$, số thứ năm là {{ answer }}.",
 }
+HINTS = [
+    {"en": "Write out the nine values: outside the image, the nearest border pixel is repeated.", "vi": "Viết ra chín giá trị: ở ngoài ảnh, điểm ảnh biên gần nhất được lặp lại."},
+    {"en": "The corner comes four times, its two neighbours twice each. Sort, and take the fifth.", "vi": "Điểm ở góc có mặt bốn lần, hai điểm kề nó mỗi điểm hai lần. Sắp xếp rồi lấy số thứ năm."},
+]

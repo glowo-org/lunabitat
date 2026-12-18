@@ -17,3 +17,6 @@ WHY = {
     "en": "When all channels are equal, $\\max - \\min = 0$ and there is no direction on the colour circle. Code returns 0, which is also red: so check the saturation before you trust a hue.",
     "vi": "Khi mọi kênh bằng nhau, $\\max - \\min = 0$ và không có hướng nào trên vòng màu. Code trả về 0, mà 0 cũng là đỏ: nên xem độ bão hoà trước khi tin sắc độ.",
 }
+HINTS = [
+    {"en": "The hue comes from the differences between the channels.", "vi": "Sắc độ tính từ hiệu giữa các kênh."},
+]

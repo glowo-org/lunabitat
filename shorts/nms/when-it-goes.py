@@ -33,3 +33,7 @@ WHY = {
     "en": r"They share {{ shared }} of the width and together cover ${{ w }} + {{ s }}$. So the IoU is $\tfrac{ {{ shared }} }{ {{ w + s }} } = {{ answer | num }}$, and it goes when that is above the threshold.",
     "vi": r"Chúng chung nhau {{ shared }} bề rộng và cùng phủ ${{ w }} + {{ s }}$. Nên IoU là $\tfrac{ {{ shared }} }{ {{ w + s }} } = {{ answer | num }}$, và nó bị loại khi số đó vượt ngưỡng.",
 }
+HINTS = [
+    {"en": "It goes when their IoU is above the threshold. So compute the IoU.", "vi": "Nó bị loại khi IoU của hai hộp vượt ngưỡng. Vậy hãy tính IoU."},
+    {"en": "The heights cancel. The shared width is ${{ w }} - {{ s }}$, and together they cover ${{ w }} + {{ s }}$.", "vi": "Chiều cao triệt tiêu. Phần rộng chung là ${{ w }} - {{ s }}$, và cả hai cùng phủ ${{ w }} + {{ s }}$."},
+]

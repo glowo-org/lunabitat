@@ -59,3 +59,7 @@ WHY = {
     "en": "Use `{{ fixed }}`. {% if bad == 0 %}The intersection needs a pixel in both masks.{% elif bad == 1 %}The union includes a pixel in either mask, including in both.{% else %}IoU divides the overlap by the union and is 1 when the union is empty.{% endif %}",
     "vi": "Dòng đúng là `{{ fixed }}`. {% if bad == 0 %}Phần giao chỉ gồm các điểm ảnh có mặt trong cả hai mask.{% elif bad == 1 %}Phần hợp gồm các điểm ảnh có mặt trong ít nhất một mask.{% else %}IoU lấy phần giao chia cho phần hợp và bằng 1 khi phần hợp rỗng.{% endif %}",
 }
+HINTS = [
+    {"en": "IoU is the overlap divided by the union.", "vi": "IoU là phần giao chia cho phần hợp."},
+    {"en": "For masks, the overlap is `&` and the union is `|`. Then check the empty case.", "vi": "Với mask, phần giao là `&` và phần hợp là `|`. Rồi kiểm tra trường hợp rỗng."},
+]

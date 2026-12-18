@@ -66,3 +66,7 @@ WHY = {
     "en": "A is kept first. {% if b_gone %}It removes B, and a removed box removes nothing: C only has to clear A.{% else %}B overlaps A, but not over the threshold, so it stays. C has to clear both.{% endif %}",
     "vi": "A được giữ trước. {% if b_gone %}Nó loại B, và hộp đã bị loại thì không loại được ai: C chỉ cần không chồng quá nhiều lên A.{% else %}B chồng lên A nhưng không quá ngưỡng, nên ở lại. C phải không chồng quá nhiều lên cả hai.{% endif %}",
 }
+HINTS = [
+    {"en": "A has the best score, so it is kept. Which boxes does it remove?", "vi": "A có điểm cao nhất nên được giữ. Nó loại những hộp nào?"},
+    {"en": "Then the next box that is left. A box already removed cannot remove another.", "vi": "Rồi tới hộp kế tiếp còn lại. Hộp đã bị loại thì không loại được hộp khác."},
+]

@@ -36,3 +36,7 @@ WHY = {
     "en": "The union is ${{ pred }} + {{ truth }} - {{ common }} = {{ union }}$, so the IoU is ${{ common }} / {{ union }} = {{ iou | num }}$.",
     "vi": "Phần hợp là ${{ pred }} + {{ truth }} - {{ common }} = {{ union }}$, nên IoU là ${{ common }} / {{ union }} = {{ iou | num }}$.",
 }
+HINTS = [
+    {"en": "The IoU is the shared pixels divided by the union. How large is the union?", "vi": "IoU là số điểm ảnh chung chia cho phần hợp. Phần hợp có bao nhiêu?"},
+    {"en": "Adding the two sizes counts the shared pixels twice.", "vi": "Cộng hai kích thước thì các điểm ảnh chung bị đếm hai lần."},
+]

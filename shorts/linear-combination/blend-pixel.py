@@ -28,3 +28,7 @@ WHY = {
     "en": r"${{ wa }} \cdot {{ a }} + {{ wb }} \cdot {{ b }} = {{ answer | num }}$. Both weights are positive and add up to 1, so the result lies between the two values.",
     "vi": r"${{ wa }} \cdot {{ a }} + {{ wb }} \cdot {{ b }} = {{ answer | num }}$. Hai hệ số đều dương và cộng lại bằng 1, nên kết quả nằm giữa hai giá trị.",
 }
+HINTS = [
+    {"en": "Each photo's value times its own weight, then add.", "vi": "Giá trị của mỗi ảnh nhân hệ số của chính nó, rồi cộng lại."},
+    {"en": "A quarter is easy: halve twice. Three quarters is what is left.", "vi": "Một phần tư thì dễ: chia đôi hai lần. Ba phần tư là phần còn lại."},
+]

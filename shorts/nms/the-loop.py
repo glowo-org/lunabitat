@@ -15,3 +15,7 @@ WHY = {
     "en": "The sort happens once. After it, the first box left is always the best one nobody has removed.",
     "vi": "Chỉ xếp một lần. Sau đó, hộp đầu tiên còn lại luôn là hộp tốt nhất chưa bị ai loại.",
 }
+HINTS = [
+    {"en": "One step happens only once, before everything else.", "vi": "Có một bước chỉ làm một lần, trước mọi bước khác."},
+    {"en": "You can only compare with a box after you have kept it.", "vi": "Chỉ so được với một hộp sau khi đã giữ nó."},
+]

@@ -37,3 +37,7 @@ WHY = {
     "en": "Every threshold from {{ low }} to {{ high - 1 }} puts the {{ low }}s in class 0 and the {{ high }}s in class 1. The split is the same, so the score is too.",
     "vi": "Mọi ngưỡng từ {{ low }} đến {{ high - 1 }} đều đưa các điểm ảnh {{ low }} vào lớp 0 và các điểm ảnh {{ high }} vào lớp 1. Cách chia như nhau nên điểm cũng như nhau.",
 }
+HINTS = [
+    {"en": "A pixel goes into class 0 when its value is at most the threshold.", "vi": "Điểm ảnh vào lớp 0 khi giá trị của nó không lớn hơn ngưỡng."},
+    {"en": "Which thresholds put the {{ low }}s on one side and the {{ high }}s on the other?", "vi": "Ngưỡng nào đặt các điểm {{ low }} về một bên và các điểm {{ high }} về bên kia?"},
+]

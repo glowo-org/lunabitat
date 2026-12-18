@@ -18,3 +18,7 @@ WHY = {
     "en": "The bad pixels are extreme values. Sorting sends them to the ends, so the middle value is almost always a good one, and edges stay sharp.",
     "vi": "Các điểm hỏng là giá trị cực trị. Sắp xếp đẩy chúng về hai đầu, nên giá trị đứng giữa gần như luôn là điểm tốt, và các cạnh vẫn sắc.",
 }
+HINTS = [
+    {"en": "The bad pixels are extreme, and there are few of them.", "vi": "Các điểm hỏng có giá trị cực trị, và chúng không nhiều."},
+    {"en": "Averaging lets each of them leak into its neighbours.", "vi": "Lấy trung bình thì mỗi điểm hỏng lại lan sang các điểm lân cận."},
+]

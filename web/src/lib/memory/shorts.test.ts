@@ -39,11 +39,18 @@ test('slow is measured against the learner, and being away is not slow', () => {
 	assert.equal(day10(600_000), 'ok');
 });
 
-test('with the reminder open a right answer counts for little, and a reported question is not asked', () => {
-	const plain = only([answer('a', true)])!;
-	const hinted = only([answer('a', true, { hinted: true })])!;
-	assert.equal(hinted.outcome, 'struggled');
-	assert.ok(hinted.weight < plain.weight / 2);
+test('hints and doubt make a right answer count for less, and a lucky guess is a miss', () => {
+	const w = (more: Partial<ShortAnswer>) => only([answer('a', true, more)])!;
+	assert.equal(w({ sure: 'sure' }).outcome, 'ok');
+	assert.equal(w({ hints: 1 }).outcome, 'struggled');
+	assert.equal(w({ sure: 'unsure' }).outcome, 'struggled');
+	const weights = [w({}), w({ hints: 1 }), w({ hints: 2 }), w({ hints: 3 }), w({ hints: 3, sure: 'unsure' })].map((x) => x.weight);
+	assert.deepEqual(weights, weights.toSorted((a, b) => b - a));
+	assert.equal(only([answer('a', true, { sure: 'guess' })]), null);
+	assert.equal(only([answer('a', false), answer('a', true, { sure: 'guess' })])!.outcome, 'failed');
+});
+
+test('a reported question is not asked', () => {
 	const questions = [1, 2].map((n) => ({ id: `a/${n}`, skill: 'a', also: [], kind: 'choice' as const, versions: 3 }));
 	const ask = (skip: string[]) => pickNext({ questions, fades: { a: -1 }, answers: [], today: 10, skip: new Set(skip) });
 	assert.equal(ask(['a/1'])!.id, 'a/2');

@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { dev } from '$app/environment';
 import { renderMarkdown } from '$lib/server/markdown';
-import { inline, listShorts, reminderHtml } from '$lib/server/shorts';
+import { inline, listShorts, summaryHtml } from '$lib/server/shorts';
 import { CONTENT_LANGS, type ContentLang } from '$lib/types';
 import type { PageServerLoad } from './$types';
 
@@ -17,7 +17,7 @@ export const load: PageServerLoad = async ({ url }) => {
 	return {
 		lang,
 		skills: [...new Set(all.map((q) => q.skill))],
-		reminder: reminderHtml(bank, skill.split('/')[0], lang),
+		summary: summaryHtml(bank, skill.split('/')[0], lang),
 		questions: all.filter((q) => !skill || q.skill === skill || q.id === skill).map(({ versions, ...q }) => ({
 			...q,
 			of: versions.length,
@@ -28,6 +28,7 @@ export const load: PageServerLoad = async ({ url }) => {
 					index: first + i,
 					askHtml: renderMarkdown(page.ask, page.figures),
 					whyHtml: html(page.why),
+					hints: page.hints.map(html),
 					key: v.key,
 					options: page.options?.map((o, k) => ({ html: html(o), slip: typeof page.slips?.[k] === 'string' ? html(page.slips[k] as string) : null })) ?? null,
 					slips: q.kind === 'number' ? (page.slips as [number, string][]).map(([x, t]) => ({ x, html: html(t) })) : []

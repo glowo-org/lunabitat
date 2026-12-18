@@ -42,3 +42,7 @@ WHY = {
     "en": r"{% if bad == 0 %}${{ c }}$ multiplies both entries, not only the first.{% elif bad == 1 %}Taking away ${{ v[1] }}$ is adding ${{ -v[1] }}$.{% else %}The sign of the first entry flipped.{% endif %} The right answer is $({{ answer | join(', ') }})$.",
     "vi": r"{% if bad == 0 %}${{ c }}$ nhân vào cả hai phần tử, không chỉ phần tử đầu.{% elif bad == 1 %}Trừ đi ${{ v[1] }}$ là cộng thêm ${{ -v[1] }}$.{% else %}Phần tử thứ nhất bị lật dấu.{% endif %} Kết quả đúng là $({{ answer | join(', ') }})$.",
 }
+HINTS = [
+    {"en": "Work it out yourself, one line at a time, and compare.", "vi": "Hãy tự tính từng dòng rồi so sánh."},
+    {"en": "Two things go wrong easily: the factor must reach both entries, and taking away a negative number adds.", "vi": "Hai chỗ dễ sai: thừa số phải nhân cả hai phần tử, và trừ một số âm là cộng."},
+]

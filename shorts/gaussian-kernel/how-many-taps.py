@@ -34,3 +34,7 @@ WHY = {
     "en": r"$r = \lceil 3 \cdot {{ sigma }} \rceil = {{ r }}$, and the kernel runs from $-r$ to $r$: $2 \cdot {{ r }} + 1 = {{ answer }}$ taps.",
     "vi": r"$r = \lceil 3 \cdot {{ sigma }} \rceil = {{ r }}$, và kernel chạy từ $-r$ tới $r$: $2 \cdot {{ r }} + 1 = {{ answer }}$ hệ số.",
 }
+HINTS = [
+    {"en": "First the radius: $3\\sigma$, rounded up.", "vi": "Trước hết là bán kính: $3\\sigma$, làm tròn lên."},
+    {"en": "The kernel runs from $-r$ to $r$, and the centre counts too.", "vi": "Kernel chạy từ $-r$ tới $r$, và tâm cũng được tính."},
+]

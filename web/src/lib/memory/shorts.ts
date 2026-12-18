@@ -15,19 +15,29 @@ export type ShortAnswer = {
 	ms: number;
 	seconds: number;
 	day: number;
-	/** The reminder of the skill was open before the answer. */
-	hinted?: boolean;
+	/** Hints opened before the answer. */
+	hints?: number;
+	/** What the learner said of a right answer; null or missing when they did not say. */
+	sure?: Sure | null;
 };
+export type Sure = 'sure' | 'unsure' | 'guess';
+
+/** Right, and not by luck: the only kind of answer that shows the skill is still there. */
+const knew = (a: ShortAnswer) => a.correct && a.sure !== 'guess';
 
 /** How much a right or wrong answer says about the memory: less when it can be guessed. A problem is 1. */
 export const WEIGHT: Record<ShortKind, number> = { choice: 0.5, line: 0.5, multi: 0.65, order: 0.65, number: 0.75 };
-/** A right answer with the reminder open is reading, not remembering: it counts for this much of that. */
-const HINTED = 0.4;
-const weightOf = (a: ShortAnswer) => WEIGHT[a.kind] * (a.hinted && a.correct ? HINTED : 1);
+/** What a right answer is worth after no hint, one, two or three: the more was told, the less was remembered. */
+const AFTER_HINTS = [1, 0.6, 0.4, 0.25];
+const UNSURE = 0.6;
+const weightOf = (a: ShortAnswer) =>
+	WEIGHT[a.kind] * (knew(a) ? AFTER_HINTS[Math.min(a.hints ?? 0, AFTER_HINTS.length - 1)] * (a.sure === 'unsure' ? UNSURE : 1) : 1);
+/** Right, but with an effort: slowly, with a hint, or without being sure. */
+const laboured = (a: ShortAnswer, pace: number) => !!a.hints || a.sure === 'unsure' || slow(a, pace);
 
 /** How the learner's time compares with the author's, on what they got right; 1 until there is enough to tell. */
 export function paceOf(answers: ShortAnswer[]): number {
-	const ratios = answers.filter((a) => a.correct).slice(-50).map((a) => a.ms / 1000 / a.seconds).sort((a, b) => a - b);
+	const ratios = answers.filter(knew).slice(-50).map((a) => a.ms / 1000 / a.seconds).sort((a, b) => a - b);
 	return ratios.length < 10 ? 1 : ratios[Math.floor(ratios.length / 2)];
 }
 
@@ -38,21 +48,21 @@ function slow(a: ShortAnswer, pace: number): boolean {
 }
 
 /** A right answer reviews every skill it needed; a wrong one is put down to the skill it is about. */
-const about = (a: ShortAnswer) => (a.correct ? a.skills : a.skills.slice(0, 1));
+const about = (a: ShortAnswer) => (knew(a) ? a.skills : a.skills.slice(0, 1));
 
 /**
  * One day's answers on one skill as a piece of work, or null when they say nothing yet: a single wrong
- * answer may be a slip, so it only brings a second question. Forgotten is wrong more often than right,
+ * answer may be a slip, so it only brings a second question. A lucky guess is as good as a wrong one. Forgotten is wrong more often than right,
  * with no right answer to end on.
  */
 export function shortsWork(skill: string, day: number, answers: ShortAnswer[], pace: number): Work | null {
-	const right = answers.filter((a) => a.correct);
+	const right = answers.filter(knew);
 	const wrong = answers.length - right.length;
 	if (!right.length && wrong < 2) return null;
-	const recovered = answers.at(-1)!.correct;
-	const outcome = !wrong ? (right.filter((a) => a.hinted || slow(a, pace)).length * 2 > right.length ? 'struggled' : 'ok')
+	const recovered = knew(answers.at(-1)!);
+	const outcome = !wrong ? (right.filter((a) => laboured(a, pace)).length * 2 > right.length ? 'struggled' : 'ok')
 		: recovered || wrong < 2 || wrong <= right.length ? 'struggled' : 'failed';
-	const counted = outcome === 'failed' ? answers.filter((a) => !a.correct) : right;
+	const counted = outcome === 'failed' ? answers.filter((a) => !knew(a)) : right;
 	const weight = 1 - counted.reduce((left, a) => left * (1 - weightOf(a)), 1);
 	return { day, skills: [skill], outcome, learns: false, weight };
 }
@@ -82,7 +92,7 @@ const REST = 6;
 /** A skill missed this often in a day, and more often than not, is left for tomorrow or a whole problem. */
 export const ENOUGH = 3;
 export function stuck(todaysOnSkill: ShortAnswer[]): boolean {
-	const misses = todaysOnSkill.filter((a) => !a.correct).length;
+	const misses = todaysOnSkill.filter((a) => !knew(a)).length;
 	return misses >= ENOUGH && misses * 2 > todaysOnSkill.length;
 }
 
@@ -111,7 +121,7 @@ export function pickNext(input: {
 	// A skill just missed waits for its second question instead of coming up by chance.
 	const waiting = (skill: string) => {
 		const i = todays.findLastIndex((a) => a.skills[0] === skill);
-		return i >= 0 && !todays[i].correct && todays.length - 1 - i < GAP;
+		return i >= 0 && !knew(todays[i]) && todays.length - 1 - i < GAP;
 	};
 	const tiers = [
 		(q: Candidate) => !recent.includes(q.id) && q.skill !== lastSkill && !waiting(q.skill),
@@ -125,7 +135,7 @@ export function pickNext(input: {
 	// a skill whose last answer today was wrong, a few questions ago
 	const missed = [...new Set(todays.map((a) => a.skills[0]))].filter((skill) => {
 		const i = todays.findLastIndex((a) => a.skills[0] === skill);
-		return !todays[i].correct && todays.length - 1 - i >= GAP && !done(skill);
+		return !knew(todays[i]) && todays.length - 1 - i >= GAP && !done(skill);
 	});
 	for (const skill of missed) {
 		const q = fewestAsked(open.filter((x) => x.skill === skill && !recent.slice(-GAP - 1).includes(x.id)));

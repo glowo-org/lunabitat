@@ -46,3 +46,7 @@ WHY = {
     "en": "It should be `{{ fixed }}`. {% if bad == 1 %}Add up down each column first, then add up that result along each row.{% elif bad == 2 %}With the extra zeros in front, the slice bounds are the indices.{% else %}The common corner was taken off twice, so it is added once.{% endif %}",
     "vi": "Dòng đúng là `{{ fixed }}`. {% if bad == 1 %}Cộng dồn dọc theo từng cột trước, rồi cộng dồn kết quả đó dọc theo từng hàng.{% elif bad == 2 %}Nhờ hàng và cột 0 ở đầu, hai đầu của lát cắt chính là chỉ số.{% else %}Góc chung bị trừ hai lần, nên phải cộng lại một lần.{% endif %}",
 }
+HINTS = [
+    {"en": "$S[y, x]$ should be the sum of `image[:y, :x]`. Check each line against that.", "vi": "$S[y, x]$ phải là tổng của `image[:y, :x]`. Đối chiếu từng dòng với điều đó."},
+    {"en": "And the sum you want is: corner, minus two strips, plus what went twice.", "vi": "Còn tổng cần tìm là: góc dưới, trừ hai dải, cộng lại phần bị trừ hai lần."},
+]

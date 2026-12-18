@@ -30,3 +30,7 @@ WHY = {
     "en": "The window has {{ n }} pixels. The middle one stays gray as long as gray is the majority: {{ answer }} white against {{ over }} gray.",
     "vi": "Cửa sổ có {{ n }} điểm ảnh. Giá trị đứng giữa vẫn xám khi xám còn chiếm đa số: {{ answer }} trắng và {{ over }} xám.",
 }
+HINTS = [
+    {"en": "The median is the value in the middle of the sorted list.", "vi": "Trung vị là giá trị đứng giữa dãy đã sắp xếp."},
+    {"en": "The window holds ${{ h }} \\times {{ w }}$ pixels. Gray must stay the majority.", "vi": "Cửa sổ chứa ${{ h }} \\times {{ w }}$ điểm ảnh. Xám phải luôn chiếm đa số."},
+]

@@ -31,3 +31,7 @@ WHY = {
     "en": "From {{ a }} it is {{ to_top }} up to 360, which is 0 again{% if b %}, and {{ b }} more: {{ answer }}{% endif %}. Two hues are never more than 180 apart.",
     "vi": "Từ {{ a }} đi {{ to_top }} nữa là tới 360, tức là lại về 0{% if b %}, rồi thêm {{ b }}: {{ answer }}{% endif %}. Hai sắc độ không bao giờ cách nhau quá 180.",
 }
+HINTS = [
+    {"en": "Hues lie on a circle, so there are two ways round. Take the shorter.", "vi": "Sắc độ nằm trên đường tròn, nên có hai đường đi. Lấy đường ngắn hơn."},
+    {"en": "From {{ a }} go up to 360, then on from 0 to {{ b }}.", "vi": "Từ {{ a }} đi lên 360, rồi đi tiếp từ 0 tới {{ b }}."},
+]

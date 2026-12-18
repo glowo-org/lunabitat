@@ -45,3 +45,7 @@ WHY = {
     "en": "All background pixels are right, so accuracy is high. The model misses every foreground pixel, so the foreground IoU is zero.",
     "vi": "Mô hình đoán đúng mọi điểm ảnh nền nên độ chính xác cao. Nó bỏ sót toàn bộ tiền cảnh nên IoU của lớp này bằng 0.",
 }
+HINTS = [
+    {"en": "Accuracy counts all pixels that are right, background too.", "vi": "Độ chính xác đếm mọi điểm ảnh đoán đúng, kể cả nền."},
+    {"en": "For the IoU: how many foreground pixels did the model find?", "vi": "Với IoU: mô hình tìm được bao nhiêu điểm ảnh tiền cảnh?"},
+]

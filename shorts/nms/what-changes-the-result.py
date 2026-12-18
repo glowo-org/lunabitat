@@ -21,3 +21,7 @@ WHY = {
     "en": "NMS sees two things only: the order of the scores, and which pairs overlap by more than the threshold.",
     "vi": "NMS chỉ nhìn hai thứ: thứ tự của các điểm số, và những cặp nào chồng nhau quá ngưỡng.",
 }
+HINTS = [
+    {"en": "NMS looks at two things: the order of the scores, and which pairs overlap too much.", "vi": "NMS nhìn hai thứ: thứ tự của điểm số, và những cặp nào chồng nhau quá nhiều."},
+    {"en": "For each change, ask whether one of these two really changes.", "vi": "Với mỗi việc, hãy hỏi một trong hai thứ đó có thật sự thay đổi không."},
+]

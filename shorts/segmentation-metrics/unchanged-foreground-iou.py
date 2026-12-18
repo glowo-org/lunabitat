@@ -74,3 +74,7 @@ WHY = {
     "en": "IoU is the overlap divided by the union. It stays the same when neither of them changes, or when both grow by the same factor.",
     "vi": "IoU là phần giao chia cho phần hợp. Nó giữ nguyên khi cả hai không đổi, hoặc khi cả hai cùng tăng một số lần như nhau.",
 }
+HINTS = [
+    {"en": "For each change ask: what happens to the overlap, and what to the union?", "vi": "Với mỗi thay đổi, hãy hỏi: phần giao ra sao, phần hợp ra sao?"},
+    {"en": "Pixels that are background in both maps are in neither.", "vi": "Điểm ảnh là nền ở cả hai bản đồ thì không thuộc phần nào."},
+]

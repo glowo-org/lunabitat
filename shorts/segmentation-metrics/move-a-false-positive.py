@@ -49,3 +49,7 @@ WHY = {
     "en": "The error leaves the union for {{ old }} and enters the union for {{ new }}. Both intersections stay the same.",
     "vi": "Điểm ảnh bị đoán nhầm rời phần hợp của lớp {{ old }} và đi vào phần hợp của lớp {{ new }}. Phần giao của cả hai lớp giữ nguyên.",
 }
+HINTS = [
+    {"en": "The prediction was wrong before and is wrong now. So no overlap changes.", "vi": "Dự đoán trước đó sai và giờ vẫn sai. Nên không phần giao nào thay đổi."},
+    {"en": "Which union loses this pixel, and which one gains it?", "vi": "Phần hợp của lớp nào mất điểm ảnh này, và của lớp nào nhận thêm nó?"},
+]
