@@ -17,7 +17,8 @@ Lunabitat là kho bài luyện Computer Vision kiểu Codeforces; từ v3 có th
 - PR: không bật Auto-fix và không đề nghị bật; CI đỏ thì bạn tự báo (bạn nhắc 2026-12-11).
 - Claude (Opus 5.5) chủ yếu làm việc trực tiếp với bạn để xây Lunabitat (bạn nhắc 2026-12-08). Mở rộng kho đề: một subagent Fable 5.2 (effort high) đề xuất ý tưởng, Claude xem lại rồi báo bạn, bạn chọn thì mới soạn: Fable 5.2 (high) soạn, Opus 5.5 (high) soát, rồi một agent Opus 5.5 (high) sửa theo soát và dịch tiếng Việt (bạn nhắc 2026-12-18); quy trình ở M-007.
 - Bạn có ChatGPT Plus, tự tạo nhánh trên repo GitHub được; Claude soạn sẵn lời giao để bạn chuyển (bạn nói 2026-12-18). GPT-6.3 Astra: ý tưởng, góp ý và việc trọng điểm, như vai Fable. GPT-6.2 Sol: việc soạn nhiều, như câu hỏi ngắn.
-- Câu hỏi ngắn (Shorts): mỗi agent một việc (bạn nhắc 2026-12-18). Một agent viết câu hỏi, một agent khác viết gợi ý (hints), một agent khác nữa soát. Quy trình ở `shorts/README.md`.
+- **Phiên trao đổi với bạn** (bạn nhắc 2026-12-18): Claude tập trung lập kế hoạch, ý tưởng, chiến lược, xây phần lõi và trao đổi với bạn. Việc lặp đi lặp lại (soạn câu hỏi, gợi ý, tóm tắt "See why", hình bấm thử, dịch…) thì giao subagent: một agent làm, một agent khác soát; Claude không làm tay.
+- Mỗi agent một việc (bạn nhắc 2026-12-18). Với Shorts: một agent viết câu hỏi, một agent viết gợi ý, một agent viết tóm tắt, một agent soát. Quy trình ở `shorts/README.md`.
 - Ít agent chạy cùng lúc (bạn nhắc 2026-11-27): nhiều agent dễ mất kiểm soát, khó fallback, nhanh cạn usage, và Fable đắt. Mặc định tối đa 3 agent cùng lúc; cần nhiều hơn thì hỏi trước. Agent soát chạy lần lượt, không bao giờ 2 agent soát cùng lúc (dễ conflict).
 
 ## Thư mục này
