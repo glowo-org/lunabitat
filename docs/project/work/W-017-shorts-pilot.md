@@ -14,10 +14,10 @@ updated: 2026-12-18
 
 **Done** (2026-12-18): PRs #46 (memory view, shorts, newest-first list), #47 (GPT-6.2 Sol's 16 questions) and #48 (hints, See why with widgets, how sure, dragging, reports; migrations 010 and 011) are merged. All are live on the Pi.
 
-**Running when this was written**: a reviewer agent (Opus, high) on See why, the thirteen summaries and ten widgets. It reports as a message and leaves a patch in the scratchpad, `review-why/fix.diff`. It uses the dev server `web-dev` (port 5173): stop that when it is done. If it was lost: start it again; the checks are correctness in odd states, the conventions of the text and the problems, the first glance, mouse, touch and keyboard, labels in both languages, length.
+**Running when this was written**: the review of See why is in (18 findings, no wrong number in the summaries; the patch is `data/drafts/shorts/review-why.diff`). A fresh agent (Opus, high) applies it in the working tree and checks what the reviewer could not: problem pages with the same widgets, the page after a right answer. It does not commit. If it was lost: `git diff` shows how far it got; start again from the patch.
 
 **Next**:
-1. Read its findings, hand them to a **fresh agent** to apply (the owner: one makes, another checks; this session plans, it does not do the repeated work), check, commit.
+1. Look at its diff and report, run the checks, commit; stop the dev server `web-dev` (port 5173).
 2. Branch `claude/working-rule` (from main, not pushed) holds the working rule and these notes; the fixes go on it. Ask before pushing.
 3. The owner tries the new Shorts for some days. Then decide how to widen: more skills they have learnt, larger batches (40 to 60 questions) to GPT-6.2 Sol, always with a review.
 
