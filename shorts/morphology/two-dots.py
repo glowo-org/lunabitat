@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 30
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -21,8 +22,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A black image has two white pixels in one row, {% if gap %}with {{ gap }} black pixel{{ 's' if gap > 1 }} between them{% else %}side by side{% endif %}. You apply a **dilation** with a ${{ k }} \\times {{ k }}$ square. How many pixels are white afterwards?",
-    "vi": "Ảnh đen có hai điểm ảnh trắng trên cùng một hàng, {% if gap %}cách nhau {{ gap }} điểm ảnh đen{% else %}sát cạnh nhau{% endif %}. Bạn dùng **phép giãn (dilation)** với hình vuông ${{ k }} \\times {{ k }}$. Sau đó có bao nhiêu điểm ảnh trắng?",
+    "en": "Near the middle of a large black image, two white pixels lie in one row, {% if gap %}with {{ gap }} black pixel{{ 's' if gap > 1 }} between them{% else %}side by side{% endif %}. You apply a **dilation** with a ${{ k }} \\times {{ k }}$ square. How many pixels are white afterwards?",
+    "vi": "Gần giữa một ảnh đen lớn có hai điểm ảnh trắng trên cùng một hàng, {% if gap %}cách nhau {{ gap }} điểm ảnh đen{% else %}sát cạnh nhau{% endif %}. Bạn dùng **phép giãn (dilation)** với hình vuông ${{ k }} \\times {{ k }}$. Sau đó có bao nhiêu điểm ảnh trắng?",
 }
 ANSWER = "answer"
 SLIPS = [("double", {"en": "{% if shared %}The two squares overlap: count the shared part once.{% else %}That is one square. There are two, and they do not overlap.{% endif %}", "vi": "{% if shared %}Hai hình vuông chồng lên nhau: phần chung chỉ đếm một lần.{% else %}Đó là một hình vuông. Có hai hình, và chúng không chồng lên nhau.{% endif %}"})]

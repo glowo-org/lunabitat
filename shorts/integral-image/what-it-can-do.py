@@ -5,8 +5,8 @@ COMPOSER = "Opus 5.5"
 REVIEWER = "Opus 5.5"
 
 ASK = {
-    "en": "The pixels are real numbers. For each of these you may build up to two integral images, of any values computed pixel by pixel. Which can you then read for any window in constant time? Tick all.",
-    "vi": "Các điểm ảnh là số thực. Với mỗi đại lượng, bạn được dựng tối đa hai ảnh tích phân, của giá trị nào tính theo từng điểm ảnh cũng được. Đại lượng nào khi đó đọc được trong thời gian không đổi với mọi cửa sổ? Chọn tất cả.",
+    "en": "The pixels are real numbers. For each quantity you may build up to two integral images. Each adds up the pixels, or some value computed from each pixel on its own. Which quantities can you then read in constant time, for any window? Tick all.",
+    "vi": "Các điểm ảnh là số thực. Với mỗi đại lượng, bạn được dựng tối đa hai ảnh tích phân. Mỗi ảnh cộng các điểm ảnh, hoặc một giá trị tính từ riêng từng điểm ảnh. Khi đó đại lượng nào đọc được trong thời gian không đổi, với mọi cửa sổ? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "the mean", "vi": "trung bình"},

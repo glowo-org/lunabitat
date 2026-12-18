@@ -44,6 +44,6 @@ WHY = {
     "vi": "Mỗi lớp vắng mặt có IoU bằng 1, nên trung bình là $({{ a }} + {{ b }} + 1 + 1)/4 = {{ mean }}$.",
 }
 HINTS = [
-    {"en": "A class that is in neither map: did the model get anything wrong there? Which IoU should it have?", "vi": "Với lớp không có ở bản đồ nào, mô hình có đoán sai gì không? Vậy lớp đó nên có IoU bao nhiêu?"},
+    {"en": "An IoU runs from 0, nothing right, to 1, nothing wrong. Which one suits a class where there is nothing to get wrong?", "vi": "IoU đi từ 0, không đúng chỗ nào, đến 1, không sai chỗ nào. Lớp không có gì để sai thì hợp với số nào?"},
     {"en": "The absent classes count in the mean like the others. Add four IoUs, then divide by 4.", "vi": "Các lớp vắng mặt cũng được tính vào trung bình như các lớp khác. Cộng bốn IoU rồi chia cho 4."},
 ]

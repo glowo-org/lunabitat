@@ -4,6 +4,7 @@ from draw import bitmap
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ROWS, COLS = 11, 13
 

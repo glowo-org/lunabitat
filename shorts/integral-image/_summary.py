@@ -7,12 +7,16 @@ The sum of `image[y0:y1, x0:x1]` takes four lookups, however large the window is
 
 $$S[y_1, x_1] - S[y_0, x_1] - S[y_1, x_0] + S[y_0, x_0]$$
 
-The last one comes back because it was subtracted twice. Build the table with `cumsum(0).cumsum(1)`, in a dtype that can hold the sum of the whole image.""",
+The last one comes back because it was subtracted twice. Build the table with `cumsum(0).cumsum(1)`, in a dtype that can hold the sum of the whole image.
+
+Means, counts and, with a second table of the squares, variances come from such sums. A maximum or a median does not.""",
     "vi": r"""$S[y, x]$ là tổng của `image[:y, :x]`, tức là mọi thứ phía trên và bên trái. Thêm một hàng đầu và một cột đầu toàn số 0 thì chỉ số khớp luôn.
 
 Tổng của `image[y0:y1, x0:x1]` chỉ cần đọc bốn giá trị, dù cửa sổ to đến đâu:
 
 $$S[y_1, x_1] - S[y_0, x_1] - S[y_1, x_0] + S[y_0, x_0]$$
 
-Số cuối được cộng lại vì đã bị trừ hai lần. Dựng bảng bằng `cumsum(0).cumsum(1)`, với dtype chứa nổi tổng của cả ảnh.""",
+Số cuối được cộng lại vì đã bị trừ hai lần. Dựng bảng bằng `cumsum(0).cumsum(1)`, với dtype chứa nổi tổng của cả ảnh.
+
+Cái gì dựng từ các tổng đều đọc được như vậy: trung bình, số đếm, và phương sai nếu có thêm bảng của các bình phương. Giá trị lớn nhất và trung vị thì không.""",
 }

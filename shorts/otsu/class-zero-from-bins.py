@@ -48,7 +48,7 @@ ASK = {
 ANSWER = "low"
 SLIPS = [
     ("high", {"en": "Those are the pixels above the threshold, in class 1.", "vi": "Đó là các điểm ảnh lớn hơn ngưỡng, thuộc lớp 1."}),
-    ("one_bin", {"en": "Class 0 also includes every bin to the left of the cutoff bin.", "vi": "Lớp 0 còn gồm tất cả các ô nằm trước ô chứa ngưỡng."}),
+    ("one_bin", {"en": "Class 0 also includes every bin to the left of the one with the threshold.", "vi": "Lớp 0 còn gồm tất cả các ô nằm trước ô chứa ngưỡng."}),
 ]
 WHY = {
     "en": "The threshold is the last value in bin {{ last }}. Counts from bin 0 through bin {{ last }} all go into class 0.",

@@ -30,9 +30,10 @@ PR #47 merged. **The owner's first try (2026-12-18)** ended in a new design (F-0
 - pictures only where words are not enough (the morphology questions are rewritten by that rule).
 Migrations 010 and 011. One agent, one job (the owner): questions, hints and review by different agents (`shorts/README.md`).
 
+The hints of all 98 were then written by a hint writer, who found five questions resting on a rule their text did not give, and reviewed with the summaries and the changed questions by a third agent (30 blind entries, no wrong key); all applied (2026-12-18).
+
 **Next**:
-1. A hint writer (Opus, fresh) takes over the hints of all 98; the ones in the files are the orchestrator's draft.
-2. A reviewer: the eight rewritten morphology questions, all hints, the thirteen summaries.
-3. PR (asks first).
+1. PR (asks first). Migrations 010 and 011 run with the deploy.
+2. The owner tries it again; then decide how to widen (F-012).
 
 **Pilot skills** (owner, 2026-12-18: skills already learnt): the three above, then `integral-image`, `gaussian-kernel`, `nms`, `morphology`, `rank-filter`, `hsv`, `pixel-centres` with `nearest-interpolation` (Opus writes them), `segmentation-metrics` and `otsu` (written by GPT-6.2 Sol, as a trial against Claude's; the owner keeps GPT-6.3 Astra for ideas).

@@ -39,5 +39,5 @@ WHY = {
 }
 HINTS = [
     {"en": "The score depends only on which pixels go into which class. How does each threshold split the {{ low }}s and the {{ high }}s?", "vi": "Điểm Otsu chỉ phụ thuộc vào việc điểm ảnh nào vào lớp nào. Mỗi ngưỡng chia các điểm ảnh {{ low }} và {{ high }} ra sao?"},
-    {"en": "Class 0 takes every value up to the threshold, the threshold included. If one class is empty, the score is 0.", "vi": "Lớp 0 gồm mọi giá trị từ ngưỡng trở xuống, kể cả giá trị bằng ngưỡng. Nếu có một lớp rỗng thì điểm bằng 0."},
+    {"en": "If one class is empty, the score is 0. Which of these thresholds put both values into the same class?", "vi": "Nếu có một lớp rỗng thì điểm bằng 0. Những ngưỡng nào dồn cả hai mức xám vào cùng một lớp?"},
 ]

@@ -1,12 +1,12 @@
 """nearest-interpolation, in short: what See why opens."""
 
 TEXT = {
-    "en": r"""Every output pixel copies the input pixel its centre falls into:
+    "en": r"""Output pixel $i$ copies the input pixel its centre falls into:
 
 $$\lfloor (i + 0.5) \cdot \tfrac{n_{in}}{n_{out}} \rfloor$$
 
 It only copies, so no new value appears. That makes photos blocky, and it is what label masks need: the average of class 1 and class 3 would be class 2, which is not there.""",
-    "vi": r"""Mỗi điểm ảnh ra chép điểm ảnh vào mà tâm của nó rơi vào:
+    "vi": r"""Điểm ảnh ra số $i$ chép điểm ảnh vào mà tâm của nó rơi vào:
 
 $$\lfloor (i + 0.5) \cdot \tfrac{n_{in}}{n_{out}} \rfloor$$
 

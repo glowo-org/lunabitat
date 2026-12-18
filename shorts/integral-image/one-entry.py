@@ -33,10 +33,10 @@ SLIPS = [
     ("pixel", {"en": "That is one pixel. $S$ holds the sum of everything above and to the left.", "vi": "Đó là một điểm ảnh. $S$ giữ tổng của mọi thứ ở phía trên và bên trái."}),
 ]
 WHY = {
-    "en": "$S[{{ y }}, {{ x }}]$ adds up the first {{ y }} row{{ 's' if y > 1 }} and the first {{ x }} column{{ 's' if x > 1 }}: `image[:{{ y }}, :{{ x }}]`.",
+    "en": "$S[{{ y }}, {{ x }}]$ adds up the first {{ y ~ ' rows' if y > 1 else 'row' }} and the first {{ x ~ ' columns' if x > 1 else 'column' }}: `image[:{{ y }}, :{{ x }}]`.",
     "vi": "$S[{{ y }}, {{ x }}]$ cộng {{ y }} hàng đầu và {{ x }} cột đầu: `image[:{{ y }}, :{{ x }}]`.",
 }
 HINTS = [
-    {"en": "Row 0 and column 0 of $S$ stand for no pixels at all. So how many rows and columns of the image are inside $S[{{ y }}, {{ x }}]$?", "vi": "Hàng 0 và cột 0 của $S$ ứng với chưa có điểm ảnh nào. Vậy $S[{{ y }}, {{ x }}]$ gồm bao nhiêu hàng và bao nhiêu cột của ảnh?"},
+    {"en": "Row 0 and column 0 of $S$ stand for no pixels at all. So how many rows and columns of the image are inside $S[{{ y }}, {{ x }}]$?", "vi": "Hàng 0 và cột 0 của $S$ chưa gồm điểm ảnh nào. Vậy $S[{{ y }}, {{ x }}]$ gồm bao nhiêu hàng và bao nhiêu cột của ảnh?"},
     {"en": "Mark the first {{ y ~ ' rows' if y > 1 else 'row' }} and the first {{ x ~ ' columns' if x > 1 else 'column' }} of the image. Add up the pixels that lie in both.", "vi": "Đánh dấu {{ y ~ ' hàng đầu' if y > 1 else 'hàng đầu tiên' }} và {{ x ~ ' cột đầu' if x > 1 else 'cột đầu tiên' }} của ảnh. Cộng các điểm ảnh nằm trong cả hai phần đó."},
 ]

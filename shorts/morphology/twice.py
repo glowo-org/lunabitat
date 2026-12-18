@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "You apply an **opening** to a mask with a $3 \\times 3$ square, and the white specks are gone. You apply the same opening again to the result. What changes?",

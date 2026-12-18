@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 COUNT = 6
 # two black pixels along the border, where a closing sees less; the mask as it should be ("#" white), and the flaw: white pixels too many, or black ones where white belongs
 BLOCK = ["..................", "..................", "...########.......", "...########.......", "...########.......", "...########.......", "...########.......", "...########.......", "..................", ".................."]
@@ -10,7 +11,7 @@ LINE = ["..................", "..................", "..................", "..###
 FLAWS = [
     ("small white specks in the background", "các đốm trắng nhỏ trên nền", "white", BLOCK, [(1, 14), (4, 15), (7, 13), (8, 16)]),
     ("small black holes in the object", "các lỗ đen nhỏ bên trong vật", "black", BLOCK, [(3, 5), (4, 8), (6, 6)]),
-    ("thin white hairs on the object", "các sợi trắng mảnh mọc ra từ vật", "white", BLOCK, [(3, 11), (3, 12), (3, 13), (3, 14), (6, 11), (6, 12), (6, 13)]),
+    ("thin white hairs that stick out of the object", "các sợi trắng mảnh mọc ra từ vật", "white", BLOCK, [(3, 11), (3, 12), (3, 13), (3, 14), (6, 11), (6, 12), (6, 13)]),
     ("a thin black crack through the object", "một vết nứt đen mảnh chạy qua vật", "black", BLOCK, [(i, 6) for i in range(2, 8)]),
     ("a thin white bridge between two objects", "một cầu trắng mảnh nối hai vật", "white", PAIR, [(4, j) for j in range(7, 11)]),
     ("thin black gaps that break a line", "các khe đen mảnh làm đứt một đường", "black", LINE, [(i, j) for i in range(3, 6) for j in (5, 11)]),

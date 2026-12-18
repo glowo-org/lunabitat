@@ -12,7 +12,7 @@ About a centre $c$: subtract $c$, apply the matrix, add $c$.""",
     "vi": r"""Các cột của ma trận cho biết $(1, 0)$ và $(0, 1)$ rơi vào đâu. Mọi thứ khác suy ra từ đó.
 
 - **Phép quay**: $\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$. Khi $y$ hướng lên, nó quay ngược chiều kim đồng hồ; trên màn hình ($y$ hướng xuống) thì cùng chiều. Muốn quay lại, lấy ma trận chuyển vị.
-- **Phép đối xứng**: cũng giữ độ dài, nhưng soi gương.
+- **Phép đối xứng**: cũng giữ độ dài, nhưng lật hình như soi gương.
 - **Phép trượt**: một vectơ đơn vị đứng yên, vectơ kia trượt.
 - **Phép co giãn**: chỉ có số trên đường chéo.
 

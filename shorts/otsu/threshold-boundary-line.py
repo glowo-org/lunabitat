@@ -46,5 +46,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Follow the pixel with value {{ t }}, exactly at the threshold. Does it end up in exactly one class, and in the right one?", "vi": "Theo dõi điểm ảnh có giá trị {{ t }}, đúng bằng ngưỡng. Nó có vào đúng một lớp không, và có phải lớp đúng không?"},
-    {"en": "In Otsu's split, a pixel equal to the threshold goes with the darker ones, into class 0.", "vi": "Theo cách chia của Otsu, điểm ảnh bằng đúng ngưỡng đi cùng các điểm tối hơn, vào lớp 0."},
+    {"en": "Put {{ t }} into both comparisons. It should pass the one for `low` and fail the one for `high`.", "vi": "Thay {{ t }} vào cả hai phép so sánh. Nó phải thoả phép so sánh của `low` và không thoả phép so sánh của `high`."},
 ]
