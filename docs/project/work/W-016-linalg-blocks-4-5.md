@@ -4,7 +4,7 @@ kind: work
 title: Linear-algebra blocks 4–5 (orthogonality, least squares)
 summary: Phase 2 of D-019 goes on: practice problems and a gate for block orthogonality and block least-squares, through M-007 (Fable ideas, the owner picks, Fable composes, Opus reviews), with figures, the plainer voice and a Vietnamese translation (D-020, D-021).
 level: tech
-status: blocked
+status: active
 links: [D-019, F-010, F-011, M-007, D-020, D-021]
 updated: 2026-12-18
 ---
@@ -12,7 +12,7 @@ updated: 2026-12-18
 
 **Plan**:
 1. A Fable 5.2 ideas agent (high) proposes practice problems for each skill and one gate per block (AUTHORING §1). The orchestrator vets them and reports to the owner, who picks.
-2. Branch `claude/linalg-blocks-4-5`. For each picked problem: a Fable 5.2 composer (high) writes it with figures and the voice of AUTHORING §2, then an Opus 5.5 reviewer (high, one at a time) checks it, the composer applies the findings and adds the Vietnamese translation. At most 3 agents at once.
+2. Branch `claude/linalg-blocks-4-5`. For each picked problem: a Fable 5.2 composer (high) writes it with figures and the voice of AUTHORING §2, then an Opus 5.5 reviewer (high, one at a time) checks it, and a fresh Opus 5.5 agent (high) applies the findings and adds the Vietnamese translation (the owner, 2026-12-18; `coordinates-in-a-basis` had its fixes and translation from the Fable composer, before this was said). At most 3 agents at once.
 3. Verify, walk each through the dev web (`e2e-attempt-refs.mjs`), the gate's checkpoints name their skills, then a PR.
 
 **Picked** (owner, 2026-12-18, 10 of the 12 ideas in the scratchpad's `ideas-blocks-4-5.md`):
