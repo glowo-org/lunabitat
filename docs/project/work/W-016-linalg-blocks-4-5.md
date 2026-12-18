@@ -20,7 +20,7 @@ updated: 2026-12-18
 - least-squares: `best-fit-by-hand` 1100, `what-a-fit-can-reach` 1300, `damped-and-weighted` 1400, `response-curve-fit` 1500 (code), gate `least-squares-gate` 1400.
 Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
-**Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`.
+**Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`.
 
 **In progress when the usage limit stopped the session (2026-12-18)**:
 - `best-fit-by-hand`, composed and verified; its Opus review was stopped part-way, so run it again;
@@ -29,5 +29,13 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 - not started: `what-a-fit-can-reach`, `damped-and-weighted`, `response-curve-fit`, and the two gates.
 
 Briefs: the scratchpad's `brief-compose-45.md` and `brief-review-45.md`. Nothing is pushed.
+
+**After the batch (draw.py)**: shared helpers the composers had to write themselves:
+- pixel bars and a colour swatch (`columns-of-a-matrix` `_pixel`, `mix-two-colours` `_rgb`, `one-map-two-bases` `_bars`/`_swatch`);
+- a camera pyramid in `Space` (`one-map-two-bases` `_camera`, `where-the-camera-stands` `_pyramid`);
+- `best_view` for arrows from several start points (`where-the-camera-stands` `_view`);
+- a superscript after an italic capital that overlaps it ("P^{-1}").
+
+Then switch the problems to them.
 
 **Traps**: every gate checkpoint names its one skill (`skills: [id]`), or verify fails. Figures must never draw an asked value. Fixed examples must be no variant's values.
