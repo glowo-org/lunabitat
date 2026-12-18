@@ -1,17 +1,19 @@
-"""A shared gray level prevents a perfect global threshold."""
+"""An object pixel no brighter than the background prevents a perfect global threshold."""
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
     top = int(rng.integers(12, 230))
-    background = [top - 2, top]
-    candidates = [[top, top + 4], [top + 1, top + 4], [top + 2, top + 9]]
+    background = [top - 4, top]
+    dark = top - int(rng.integers(0, 4))  # as bright as the brightest background pixel, or darker
+    candidates = [[dark, top + 6], [top + 1, top + 4], [top + 2, top + 9]]
     impossible, possible = [], []
     for pair in candidates:
         (impossible if min(pair) <= max(background) else possible).append(pair)
-    return {"background": background, "right": impossible[0], "wrong": possible, "shared": top}
+    return {"background": background, "right": impossible[0], "wrong": possible, "dark": dark, "top": top}
 
 
 def check(p):
@@ -25,8 +27,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The only background values are {{ background | join(' and ') }}. Object pixel values must be above the threshold. Which pair of object values makes a perfect split impossible?",
-    "vi": "Nền chỉ có hai mức xám {{ background | join(' và ') }}. Điểm ảnh của vật phải lớn hơn ngưỡng. Với cặp giá trị nào của vật thì không thể tách đúng hoàn toàn?",
+    "en": "The background has only the values {{ background | join(' and ') }}. Object pixels must be above the threshold, background pixels must not. For which object values does no threshold work?",
+    "vi": "Nền chỉ có hai mức xám {{ background | join(' và ') }}. Điểm ảnh của vật phải lớn hơn ngưỡng, điểm ảnh nền thì không. Với cặp giá trị nào của vật thì không ngưỡng nào tách đúng?",
 }
 RIGHT = "{{ right | join(', ') }}"
 WRONG = [
@@ -38,6 +40,6 @@ WRONG = [
       "vi": "Vật có thể có nhiều mức xám, miễn là điểm ảnh tối nhất của vật vẫn sáng hơn mọi điểm ảnh nền."}),
 ]
 WHY = {
-    "en": "The background and the object both have a pixel of value {{ shared }}. One global threshold puts equal values into the same class.",
-    "vi": "Cả nền lẫn vật đều có điểm ảnh mang giá trị {{ shared }}. Một ngưỡng chung sẽ xếp các điểm ảnh có cùng giá trị vào cùng một lớp.",
+    "en": "The threshold must be at least {{ top }} to keep all the background in class 0. Then the object pixels of value {{ dark }} land in class 0 too.",
+    "vi": "Ngưỡng phải từ {{ top }} trở lên thì cả nền mới nằm trong lớp 0. Khi đó các điểm ảnh của vật có giá trị {{ dark }} cũng rơi vào lớp 0.",
 }

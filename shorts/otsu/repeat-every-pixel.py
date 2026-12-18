@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 10
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):

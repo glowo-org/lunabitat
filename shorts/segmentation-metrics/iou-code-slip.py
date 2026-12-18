@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 COUNT = 6
 
 CORRECT = [
@@ -49,12 +50,12 @@ def check(p):
 
 
 ASK = {
-    "en": "These Boolean masks mark one class. Which line breaks the IoU calculation?",
-    "vi": "Hai mặt nạ Boolean đánh dấu cùng một lớp. Dòng nào làm phép tính IoU bị sai?",
+    "en": "`pred` and `truth` are Boolean masks of one class. A class missing from both should get IoU 1. Which line makes the IoU wrong?",
+    "vi": "`pred` và `truth` là hai mask Boolean của cùng một lớp. Lớp vắng mặt ở cả hai mask phải có IoU bằng 1. Dòng nào làm IoU bị sai?",
 }
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
 BAD = "bad"
 WHY = {
     "en": "Use `{{ fixed }}`. {% if bad == 0 %}The intersection needs a pixel in both masks.{% elif bad == 1 %}The union includes a pixel in either mask, including in both.{% else %}IoU divides the overlap by the union and is 1 when the union is empty.{% endif %}",
-    "vi": "Dòng đúng là `{{ fixed }}`. {% if bad == 0 %}Phần giao chỉ gồm các điểm ảnh có mặt trong cả hai mặt nạ.{% elif bad == 1 %}Phần hợp gồm các điểm ảnh có mặt trong ít nhất một mặt nạ.{% else %}IoU lấy phần giao chia cho phần hợp và bằng 1 khi phần hợp rỗng.{% endif %}",
+    "vi": "Dòng đúng là `{{ fixed }}`. {% if bad == 0 %}Phần giao chỉ gồm các điểm ảnh có mặt trong cả hai mask.{% elif bad == 1 %}Phần hợp gồm các điểm ảnh có mặt trong ít nhất một mask.{% else %}IoU lấy phần giao chia cho phần hợp và bằng 1 khi phần hợp rỗng.{% endif %}",
 }

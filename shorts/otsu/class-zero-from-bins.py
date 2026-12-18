@@ -4,6 +4,7 @@ from draw import canvas
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 ALSO = ["histogram"]
 
 
@@ -12,7 +13,7 @@ def make(rng):
         counts = [int(n) for n in rng.integers(1, 6, size=4)]
         last = int(rng.choice([1, 2]))
         low, high = sum(counts[:last + 1]), sum(counts[last + 1:])
-        if low != high:
+        if len({low, high, counts[last]}) == 3:  # a slip each, and none is the answer
             return {"counts": counts, "last": last, "threshold": 64 * (last + 1) - 1,
                     "low": low, "high": high, "one_bin": counts[last]}
 
@@ -26,7 +27,7 @@ def check(p):
                              for i, count in enumerate(p["counts"])])
     assert np.bincount(pixels * 4 // 256, minlength=4).tolist() == p["counts"]
     assert np.count_nonzero(pixels <= p["threshold"]) == p["low"]
-    assert p["low"] not in (p["high"], p["one_bin"])
+    assert len({p["low"], p["high"], p["one_bin"]}) == 3
 
 
 def figures(p, lang):
@@ -34,15 +35,15 @@ def figures(p, lang):
     figure.segment((14, 78), (206, 78))
     for i, n in enumerate(p["counts"]):
         x, top = 35 + 50 * i, 78 - 9 * n
-        figure.segment((x, 77), (x, top), color="blue", width=26)
+        figure.polygon([(x - 16, 78), (x - 16, top), (x + 16, top), (x + 16, 78)], opacity=0.3)
         figure.label((x, top - 11), str(n))
-        figure.label((x, 94), f"Bin {i}" if lang == "en" else f"Ô {i}")
+        figure.label((x, 94), f"Bin {i}" if lang == "en" else f"Ô {i}", upright=True)
     return {"hist": figure}
 
 
 ASK = {
-    "en": "![Red channel histogram. Counts in bins 0 to 3: {{ counts | join(', ') }}.](figure:hist)\n\nThe red channel histogram has four equal-width bins. At threshold {{ threshold }}, how many pixels does Otsu put in class 0?",
-    "vi": "![Biểu đồ tần số của kênh đỏ. Số điểm ảnh từ ô 0 đến ô 3: {{ counts | join(', ') }}.](figure:hist)\n\nBiểu đồ của kênh đỏ có bốn ô rộng bằng nhau. Với ngưỡng {{ threshold }}, lớp 0 của Otsu có bao nhiêu điểm ảnh?",
+    "en": "![Histogram of one channel. Counts in bins 0 to 3: {{ counts | join(', ') }}.](figure:hist)\n\nThis histogram splits the values 0 to 255 into four equal bins. At threshold {{ threshold }}, how many pixels are in Otsu's class 0?",
+    "vi": "![Biểu đồ tần suất (histogram) của một kênh. Số điểm ảnh từ ô 0 đến ô 3: {{ counts | join(', ') }}.](figure:hist)\n\nHistogram này chia các giá trị từ 0 đến 255 thành bốn ô (bin) bằng nhau. Với ngưỡng {{ threshold }}, lớp 0 của Otsu có bao nhiêu điểm ảnh?",
 }
 ANSWER = "low"
 SLIPS = [

@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -34,6 +35,6 @@ SLIPS = [
     ("no_weights", {"en": "The squared gap is weighted by the product of the two class fractions.", "vi": "Bình phương độ chênh còn phải nhân với tích tỉ lệ của hai lớp."}),
 ]
 WHY = {
-    "en": "Multiply the product of the two class fractions, {{ weight_product }}, by the square of {{ gap }}, the gap between the class means.",
-    "vi": "Tích tỉ lệ của hai lớp là {{ weight_product }}. Nhân tích đó với bình phương của {{ gap }}, tức độ chênh giữa hai trung bình.",
+    "en": "Multiply the two class fractions and the squared gap between the means: $\\tfrac{ {{ low }} }{ {{ total }} } \\cdot \\tfrac{ {{ total - low }} }{ {{ total }} } \\cdot {{ gap }}^2 = {{ score | num }}$.",
+    "vi": "Nhân tỉ lệ của hai lớp với bình phương độ chênh giữa hai trung bình: $\\tfrac{ {{ low }} }{ {{ total }} } \\cdot \\tfrac{ {{ total - low }} }{ {{ total }} } \\cdot {{ gap }}^2 = {{ score | num }}$.",
 }

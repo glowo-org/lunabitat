@@ -21,7 +21,10 @@ With the dev server up, `/dev/shorts?skill=<skill>&n=3` shows each question with
 - **Numbers come from `make`**, the key is computed, and `check(p)` gets to it another way (the definition, numpy, brute force over the options). Never type a key by hand where code can work it out.
 - **Only what the skill and its prerequisites cover.** A question that needs another skill lists it in `ALSO`, and is then asked only to somebody who has learnt both. These mixed questions are valuable: aim for one or two per skill.
 - **Tie it to vision where it comes naturally**: a pixel, a blend, an image that turns on a screen.
-- Plain words and short sentences, as in `problems/AUTHORING.md` (Voice). The Vietnamese is natural Vietnamese with the terms the problems use ("tổ hợp", "phần tử", "hàng", "cột", "điểm rơi", "gốc toạ độ"), not a word-for-word copy.
+- **The key must not stand out** without the skill: not the only even split, not the only option that repeats a number from the question, not the same two options in every version.
+- **Say the convention the key rests on** when a careful reader could take another one ("a class missing from both should get IoU 1").
+- **Figures**: draw bars with `polygon`, not with thick segments (their round ends cover the labels), and give words `upright=True`, or they are set as maths. If you cannot look at a figure, say so when you hand it in.
+- Plain words and short sentences, as in `problems/AUTHORING.md` (Voice). The Vietnamese is natural Vietnamese with the terms the problems use ("tổ hợp", "phần tử", "hàng", "cột", "điểm rơi", "gốc toạ độ", "điểm ảnh", "mask", "ngưỡng", "biểu đồ tần suất (histogram)"), not a word-for-word copy.
 
 ## A set for one skill
 

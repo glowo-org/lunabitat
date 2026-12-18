@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 ALSO = ["confusion-matrix"]
 
 
@@ -29,10 +30,10 @@ ASK = {
 }
 ANSWER = "union"
 SLIPS = [
-    ("twice", {"en": "The class diagonal was counted twice when adding the row and column.", "vi": "Cộng hàng và cột thì ô đường chéo của lớp bị tính hai lần."}),
-    ("intersection", {"en": "The diagonal entry alone counts only the intersection.", "vi": "Riêng ô đường chéo chỉ đếm phần giao."}),
+    ("twice", {"en": "The class diagonal was counted twice when adding the row and column.", "vi": "Cộng hàng và cột thì phần tử đường chéo của lớp bị tính hai lần."}),
+    ("intersection", {"en": "The diagonal entry alone counts only the intersection.", "vi": "Riêng phần tử đường chéo chỉ đếm phần giao."}),
 ]
 WHY = {
-    "en": "The row counts true class {{ label }} and the column counts predicted class {{ label }}. Add them and subtract their shared diagonal entry once.",
-    "vi": "Hàng đếm nhãn thật là {{ label }}, cột đếm nhãn dự đoán là {{ label }}. Cộng hai tổng rồi trừ đi ô đường chéo chung một lần.",
+    "en": "Row {{ label }} counts the pixels of true class {{ label }}, and column {{ label }} those predicted as {{ label }}. Add both sums, then subtract the diagonal entry they share once.",
+    "vi": "Hàng {{ label }} đếm các điểm ảnh có nhãn thật {{ label }}, cột {{ label }} đếm các điểm ảnh được đoán là {{ label }}. Cộng hai tổng rồi trừ đi phần tử chung trên đường chéo một lần.",
 }

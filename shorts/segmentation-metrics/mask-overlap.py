@@ -4,6 +4,7 @@ from draw import canvas
 KIND = "number"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -30,7 +31,7 @@ def figures(p, lang):
     names = ("Prediction", "Ground truth") if lang == "en" else ("Dự đoán", "Nhãn thật")
     figure = canvas(264, 86)
     for x, label, mask in zip((10, 142), names, (p["pred"], p["truth"])):
-        figure.label((x + 52, 14), label)
+        figure.label((x + 52, 14), label, upright=True)
         fills = {(i // 4, i % 4): "blue" for i, value in enumerate(mask) if value}
         figure.matrix([mask[:4], mask[4:]], at=(x, 28), cell=26, brackets=False, fills=fills)
     return {"maps": figure}
@@ -42,10 +43,10 @@ ASK = {
 }
 ANSWER = "iou"
 SLIPS = [
-    ("accuracy", {"en": "Pixel accuracy counts the matching zeros, too.", "vi": "Độ chính xác theo điểm ảnh tính cả các ô cùng mang nhãn 0."}),
-    ("double_count", {"en": "Adding the two class sizes counts the overlap twice.", "vi": "Cộng số ô lớp 1 của hai bản đồ thì phần giao bị tính hai lần."}),
+    ("accuracy", {"en": "Pixel accuracy counts the matching zeros, too.", "vi": "Độ chính xác theo điểm ảnh tính cả các điểm ảnh cùng mang nhãn 0."}),
+    ("double_count", {"en": "Adding the two class sizes counts the overlap twice.", "vi": "Cộng số điểm ảnh lớp 1 của hai bản đồ thì phần giao bị tính hai lần."}),
 ]
 WHY = {
-    "en": "Both maps say 1 at {{ common }} pixels, and at least one says 1 at {{ union }} pixels. Divide {{ common }} by {{ union }}.",
-    "vi": "Có {{ common }} ô mang nhãn 1 ở cả hai bản đồ và {{ union }} ô mang nhãn 1 ở ít nhất một bản đồ. Lấy {{ common }} chia cho {{ union }}.",
+    "en": "Both maps say 1 at {{ common }} pixel{% if common != 1 %}s{% endif %}, and at least one says 1 at {{ union }} pixels. Divide {{ common }} by {{ union }}.",
+    "vi": "Có {{ common }} điểm ảnh mang nhãn 1 ở cả hai bản đồ và {{ union }} điểm ảnh mang nhãn 1 ở ít nhất một bản đồ. Lấy {{ common }} chia cho {{ union }}.",
 }

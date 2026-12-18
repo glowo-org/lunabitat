@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -24,15 +25,15 @@ def check(p):
 
 
 ASK = {
-    "en": "An image contains only values {{ low }} and {{ high }}, both present. Which of these are valid Otsu thresholds? Tick all.",
-    "vi": "Ảnh chỉ có hai mức xám {{ low }} và {{ high }}, cả hai đều xuất hiện. Trong các ngưỡng sau, ngưỡng nào hợp lệ với Otsu? Chọn tất cả.",
+    "en": "An image contains only values {{ low }} and {{ high }}, both present. Which of these thresholds give the highest Otsu score? Tick all.",
+    "vi": "Ảnh chỉ có hai mức xám {{ low }} và {{ high }}, cả hai đều xuất hiện. Những ngưỡng nào cho điểm Otsu cao nhất? Chọn tất cả.",
 }
 RIGHT = ["{{ right[%d] }}" % i for i in range(3)]
 WRONG = [
-    ("{{ wrong[0] }}", {"en": "Below the lowest value, the low class is empty.", "vi": "Ngưỡng thấp hơn mức xám nhỏ nhất làm lớp 0 rỗng."}),
-    ("{{ wrong[1] }}", {"en": "At the highest value, even the brightest pixels go into the low class.", "vi": "Ở ngưỡng bằng mức xám lớn nhất, cả các điểm ảnh sáng nhất cũng rơi vào lớp 0."}),
+    ("{{ wrong[0] }}", {"en": "Below the lowest value, class 0 is empty and the score is 0.", "vi": "Ngưỡng thấp hơn mức xám nhỏ nhất làm lớp 0 rỗng, nên điểm bằng 0."}),
+    ("{{ wrong[1] }}", {"en": "At the highest value, every pixel goes into class 0. Class 1 is empty and the score is 0.", "vi": "Ở ngưỡng bằng mức xám lớn nhất, mọi điểm ảnh đều vào lớp 0. Lớp 1 rỗng nên điểm bằng 0."}),
 ]
 WHY = {
-    "en": "Every integer threshold from {{ low }} up to {{ high }} exclusive makes the same two nonempty classes and ties for the best score.",
-    "vi": "Mọi ngưỡng nguyên từ {{ low }} đến ngay trước {{ high }} đều chia ảnh thành cùng hai lớp khác rỗng, nên cùng đạt điểm cao nhất.",
+    "en": "Every threshold from {{ low }} to {{ high - 1 }} puts the {{ low }}s in class 0 and the {{ high }}s in class 1. The split is the same, so the score is too.",
+    "vi": "Mọi ngưỡng từ {{ low }} đến {{ high - 1 }} đều đưa các điểm ảnh {{ low }} vào lớp 0 và các điểm ảnh {{ high }} vào lớp 1. Cách chia như nhau nên điểm cũng như nhau.",
 }

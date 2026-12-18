@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 
 SPLIT = ["low = pixels[pixels <= t]", "high = pixels[pixels > t]"]
 
@@ -34,7 +35,7 @@ def check(p):
 
 
 ASK = {
-    "en": "The pixels are {{ pixels | join(', ') }}. This should split them into Otsu's two classes at threshold {{ t }}. Which line is wrong?",
+    "en": "The pixels are {{ pixels | join(', ') }}. This code should split them into Otsu's two classes at threshold {{ t }}. Which line is wrong?",
     "vi": "Ba điểm ảnh có giá trị {{ pixels | join(', ') }}. Đoạn mã này cần chia chúng thành hai lớp của Otsu ở ngưỡng {{ t }}. Dòng nào sai?",
 }
 LINES = ["`t = {{ t }}`", "`{{ lines[0] }}`", "`{{ lines[1] }}`"]

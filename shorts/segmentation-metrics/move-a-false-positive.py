@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 COUNT = 6
 
 
@@ -39,12 +40,12 @@ RIGHT = {"en": "{{ up }} rises, {{ down }} falls", "vi": "{{ up }} tăng, {{ dow
 WRONG = [
     ({"en": "{{ swapped[0] }} rises, {{ swapped[1] }} falls", "vi": "{{ swapped[0] }} tăng, {{ swapped[1] }} giảm"},
      {"en": "The new prediction adds an error to {{ new }}, which makes its union larger.",
-      "vi": "Dự đoán mới làm lớp {{ new }} có thêm một ô bị đoán nhầm, nên phần hợp của lớp này lớn hơn."}),
+      "vi": "Dự đoán mới làm lớp {{ new }} có thêm một điểm ảnh bị đoán nhầm, nên phần hợp của lớp này lớn hơn."}),
     ({"en": "{{ true_class[0] }} rises, {{ true_class[1] }} falls", "vi": "{{ true_class[0] }} tăng, {{ true_class[1] }} giảm"},
      {"en": "The pixel was missed for {{ truth }} both times, so its IoU stays the same.",
       "vi": "Cả hai lần đều bỏ sót cùng một điểm ảnh của lớp {{ truth }}, nên IoU lớp này giữ nguyên."}),
 ]
 WHY = {
     "en": "The error leaves the union for {{ old }} and enters the union for {{ new }}. Both intersections stay the same.",
-    "vi": "Ô bị đoán nhầm rời phần hợp của lớp {{ old }} và đi vào phần hợp của lớp {{ new }}. Phần giao của cả hai lớp giữ nguyên.",
+    "vi": "Điểm ảnh bị đoán nhầm rời phần hợp của lớp {{ old }} và đi vào phần hợp của lớp {{ new }}. Phần giao của cả hai lớp giữ nguyên.",
 }

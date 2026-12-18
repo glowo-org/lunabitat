@@ -2,17 +2,18 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
-    middle = int(rng.integers(1, 5))
-    small = int(rng.integers(1, 4))
-    counts = [middle + small, middle, small]
-    if rng.integers(2):
-        counts.reverse()
-    a, b, c = counts
-    split_sizes = [(a, b + c), (a + b, c)]
-    products = [left * right for left, right in split_sizes]
+    # Pixels at three gray levels, split after the first or after the second: for any counts, the
+    # levels below give both splits the same mean gap. Neither split is even, or it would stand out.
+    while True:
+        counts = a, b, c = [int(n) for n in rng.integers(1, 7, size=3)]
+        split_sizes = [(a, b + c), (a + b, c)]
+        products = [left * right for left, right in split_sizes]
+        if products[0] != products[1] and all(left != right for left, right in split_sizes):
+            break
     better = max(range(2), key=products.__getitem__)
     return {"a": split_sizes[0], "b": split_sizes[1], "counts": counts,
             "levels": [0, a + b, a + 2 * b + c],
@@ -35,13 +36,13 @@ def check(p):
 
 
 ASK = {
-    "en": "Two thresholds give the same gap between class means. Split A has {{ a[0] }} and {{ a[1] }} pixels. Split B has {{ b[0] }} and {{ b[1] }}. Which has the higher Otsu score?",
-    "vi": "Hai ngưỡng cho cùng độ chênh giữa trung bình hai lớp. Cách chia A có {{ a[0] }} và {{ a[1] }} điểm ảnh, còn B có {{ b[0] }} và {{ b[1] }}. Cách chia nào có điểm Otsu cao hơn?",
+    "en": "Two thresholds on one image give the same gap between the class means. Split A has {{ a[0] }} and {{ a[1] }} pixels. Split B has {{ b[0] }} and {{ b[1] }}. Which has the higher Otsu score?",
+    "vi": "Trên cùng một ảnh, hai ngưỡng cho cùng độ chênh giữa trung bình hai lớp. Cách chia A có {{ a[0] }} và {{ a[1] }} điểm ảnh, còn B có {{ b[0] }} và {{ b[1] }}. Cách chia nào có điểm Otsu cao hơn?",
 }
 RIGHT = "{{ right }}"
 WRONG = [
-    ("{{ wrong }}", {"en": "With the same mean gap, isolating the smaller group lowers the product of the class fractions.",
-                     "vi": "Khi độ chênh trung bình bằng nhau, tách riêng nhóm nhỏ hơn sẽ làm tích tỉ lệ của hai lớp giảm."}),
+    ("{{ wrong }}", {"en": "Its class sizes are further apart, so the product of the class fractions is smaller.",
+                     "vi": "Số điểm ảnh hai lớp của cách này lệch nhau hơn, nên tích tỉ lệ của hai lớp nhỏ hơn."}),
     ({"en": "They tie", "vi": "Hai cách bằng nhau"},
      {"en": "The mean gap alone misses the effect of class sizes.", "vi": "Chỉ nhìn độ chênh trung bình thì bỏ qua số điểm ảnh mỗi lớp."}),
 ]

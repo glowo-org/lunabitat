@@ -2,29 +2,32 @@
 KIND = "number"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 COUNT = 9
 
 
 def make(rng):
-    diagonal = [int(rng.choice([2, 6, 18])) for _ in range(2)]
-    a, b = [n / (n + 6) for n in diagonal]
-    return {"a": a, "b": b, "diagonal": diagonal, "mean": (a + b + 2) / 4,
-            "omit": (a + b) / 2, "zero": (a + b) / 4}
+    # Right pixels of the two classes; 12 more are confused between them: IoU 0.2, 0.4, 0.6, 0.8.
+    diagonal = [int(n) for n in rng.choice([3, 8, 18, 48], size=2, replace=False)]
+    a, b = [n / (n + 12) for n in diagonal]
+    return {"a": a, "b": b, "diagonal": diagonal, "mean": round((a + b + 2) / 4, 4),
+            "omit": round((a + b) / 2, 4), "zero": round((a + b) / 4, 4)}
 
 
 def check(p):
+    from math import isclose
     from statistics import mean
 
     a, b = p["diagonal"]
-    gt = [0] * a + [1] * b + [0, 1] * 3
-    pred = [0] * a + [1] * b + [1, 0] * 3
+    gt = [0] * a + [1] * b + [0, 1] * 6
+    pred = [0] * a + [1] * b + [1, 0] * 6
     scores = []
     for c in range(4):
         g = {i for i, label in enumerate(gt) if label == c}
         s = {i for i, label in enumerate(pred) if label == c}
         scores.append(len(g & s) / len(g | s) if g or s else 1)
     assert scores[:2] == [p["a"], p["b"]]
-    assert mean(scores) == p["mean"] and p["mean"] not in (p["omit"], p["zero"])
+    assert isclose(mean(scores), p["mean"]) and p["mean"] not in (p["omit"], p["zero"])
 
 
 ASK = {

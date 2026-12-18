@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.5"
 COUNT = 8
 
 
@@ -25,8 +26,8 @@ def check(p):
 
 
 ASK = {
-    "en": "{{ foreground }} of {{ total }} pixels are foreground. The model predicts background everywhere. Which scores are right? Tick all.",
-    "vi": "Trong {{ total }} điểm ảnh có {{ foreground }} điểm ảnh tiền cảnh. Mô hình đoán tất cả là nền. Điểm nào đúng? Chọn tất cả.",
+    "en": "An image has {{ total }} pixels, and only {{ foreground }} of them {{ 'is' if foreground == 1 else 'are' }} foreground. The model predicts background everywhere. Which statements are true? Tick all.",
+    "vi": "Trong {{ total }} điểm ảnh có {{ foreground }} điểm ảnh tiền cảnh. Mô hình đoán tất cả là nền. Những câu nào đúng? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "Pixel accuracy is {{ accuracy }}%.", "vi": "Độ chính xác theo điểm ảnh là {{ accuracy }}%."},
