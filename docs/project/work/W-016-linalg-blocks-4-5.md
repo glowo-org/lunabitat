@@ -4,7 +4,7 @@ kind: work
 title: Linear-algebra blocks 4–5 (orthogonality, least squares)
 summary: Phase 2 of D-019 goes on: practice problems and a gate for block orthogonality and block least-squares, through M-007 (Fable ideas, the owner picks, Fable composes, Opus reviews), with figures, the plainer voice and a Vietnamese translation (D-020, D-021).
 level: tech
-status: active
+status: blocked
 links: [D-019, F-010, F-011, M-007, D-020, D-021]
 updated: 2026-12-18
 ---
@@ -22,11 +22,10 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
 **Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`, `straighten-a-frame`, `what-a-fit-can-reach`.
 
-**In progress when the usage limit stopped the session (2026-12-18)**:
-- `best-fit-by-hand`, composed and verified; its Opus review was stopped part-way, so run it again;
-- `one-map-two-bases`, composed and verified, waiting for review;
-- `where-the-camera-stands` and `straighten-a-frame`, Fable composers stopped part-way: check their folders, then resume or restart;
-- not started: `what-a-fit-can-reach`, `damped-and-weighted`, `response-curve-fit`, and the two gates.
+**Waiting for Fable** (owner, 2026-12-18): Fable 5.2 hit its weekly limit, which resets 2026-12-21 06:00 (Asia/Ho_Chi_Minh). The owner chose to wait rather than let Opus compose. Then:
+- `damped-and-weighted`: a Fable composer got far before the limit (`variants.py`, `variants.lock`, `figures.py`, `problem.md` and four checkpoint folders are on disk, untracked). Resume it, or start a new composer that reads what is there; it has not passed verify yet.
+- `orthogonality-gate`: its composer had written nothing. Start it again; all four practice problems of the block are landed.
+- `response-curve-fit` (code) and `least-squares-gate`: not started. The gate comes after `damped-and-weighted`.
 
 Briefs: the scratchpad's `brief-compose-45.md` and `brief-review-45.md`. Nothing is pushed.
 
