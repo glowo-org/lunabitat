@@ -20,6 +20,6 @@ updated: 2026-12-18
 
 Reviewed (2026-12-18): an Opus reviewer answered 82 entries blind, all as the keys; its findings are applied. Five questions became another kind in doing so and go with the next review (no `REVIEWER` yet): `find-the-weights`, `split-the-input`, `as-columns`, `quarter-turn`, `matrix-from-images`.
 
-**Next**: ask the owner to push and open the PR (branches `claude/newest-first`, `claude/skill-memory`, `claude/shorts` are stacked; one PR from the last). Migration 009 runs with the deploy. Then fill the pilot to about 100, with the brief for GPT-6.3 Astra on one or two skills.
+**Next**: ask the owner to push and open the PR (branches `claude/newest-first`, `claude/skill-memory`, `claude/shorts` are stacked; one PR from the last). Migration 009 runs with the deploy. Then fill the pilot to about 100, with a brief for GPT-6.2 Sol on two skills.
 
-**Open with the owner**: on production they have learnt only 3 of the 12 planned linear-algebra skills; most fading skills are CV. Ask whether the pilot should take the skills they have learnt instead.
+**Pilot skills** (owner, 2026-12-18: skills already learnt): the three above, then `integral-image`, `gaussian-kernel`, `nms`, `morphology`, `rank-filter`, `hsv`, `pixel-centres` with `nearest-interpolation` (Opus writes them), `segmentation-metrics` and `otsu` (kept for GPT-6.2 Sol, as a trial against Claude's; the owner keeps GPT-6.3 Astra for ideas).

@@ -23,4 +23,4 @@ updated: 2026-12-18
 
 **Recommendation**: A. Lỗi thiết kế lộ ra khi sửa còn rẻ, và có thứ để ôn sớm nhất.
 
-**Owner chọn**: A (2026-12-18).
+**Owner chọn**: A (2026-12-18). Thí điểm trên kỹ năng bạn đã học (3 đại số tuyến tính, 9 CV đang phai) thay vì 12 kỹ năng đại số, vì bài ngắn chỉ hỏi thứ đã học.
