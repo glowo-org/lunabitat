@@ -18,9 +18,12 @@ updated: 2026-12-18
 
 **Done**: memory model and view; bank, checks, page, picker and memory feed; `web/scripts/e2e-shorts.mjs`; 82 questions on 11 skills, all written by Opus and reviewed by another Opus that answered them blind first (82 and 106 entries, no wrong key); the findings are applied. A simulated first session on the owner's production history: 8 faded skills, none left after 25 questions, about 9 minutes.
 
-**Next**:
-1. The owner's OK to push and open the PR (branches `claude/newest-first`, `claude/skill-memory`, `claude/shorts` are stacked; one PR from the last). Migration 009 runs with the deploy.
-2. Once it is on main, the owner sends `data/drafts/shorts/brief-gpt-6.2-sol.md` to GPT-6.2 Sol: 16 questions on `segmentation-metrics` and `otsu`, on branch `gpt/shorts-metrics-otsu`. Read its files before running them, then the same blind review.
-3. The owner tries it for a week or two; then decide how to widen (F-012).
+PR #46 merged and deployed (2026-12-18). GPT-6.2 Sol then wrote 16 questions on `segmentation-metrics` and `otsu` from a brief, checked and reviewed the same way (48 entries blind, no wrong key), on branch `claude/shorts-metrics-otsu`: 98 questions on 13 skills.
 
-**Pilot skills** (owner, 2026-12-18: skills already learnt): the three above, then `integral-image`, `gaussian-kernel`, `nms`, `morphology`, `rank-filter`, `hsv`, `pixel-centres` with `nearest-interpolation` (Opus writes them), `segmentation-metrics` and `otsu` (kept for GPT-6.2 Sol, as a trial against Claude's; the owner keeps GPT-6.3 Astra for ideas).
+**GPT-6.2 Sol against Opus** (small sample): no wrong key from either. Questions that had to be fixed: 3 of 16 for GPT, 14 of 87 for Opus; that should be fixed: about half against a quarter. GPT's typical faults: figures it cannot look at, and keys that stand out without the skill; its ideas are good. The review costs about the same for 16 questions as two thirds of the one for 63, so hand out larger batches.
+
+**Next**:
+1. The owner's OK to push and open the PR for the 16.
+2. The owner tries Shorts for a week or two; then decide how to widen (F-012).
+
+**Pilot skills** (owner, 2026-12-18: skills already learnt): the three above, then `integral-image`, `gaussian-kernel`, `nms`, `morphology`, `rank-filter`, `hsv`, `pixel-centres` with `nearest-interpolation` (Opus writes them), `segmentation-metrics` and `otsu` (written by GPT-6.2 Sol, as a trial against Claude's; the owner keeps GPT-6.3 Astra for ideas).

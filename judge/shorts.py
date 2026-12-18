@@ -248,6 +248,8 @@ def errors(path: Path, skills: set[str]) -> list[str]:
                 say(f"{at}: {v['key']} is long to type")
             if any(abs(s[0] - v["key"]) < 1e-9 for s in v["en"]["slips"]):
                 say(f"{at}: a slip gives the right answer")
+            if len({round(s[0], 9) for s in v["en"]["slips"]}) < len(v["en"]["slips"]):
+                say(f"{at}: two slips are the same number, so one is never shown")
         elif q["kind"] == "line" and not 0 <= v["key"][0] < len(v["en"]["options"]):
             say(f"{at}: BAD is not a line")
         look = json.dumps([v["en"]["ask"], sorted(v["en"].get("options", [])), v["en"].get("figures")], sort_keys=True)

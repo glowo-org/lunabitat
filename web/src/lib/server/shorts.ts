@@ -101,7 +101,9 @@ export async function answerShort(
 			if (x === null) return { refused: 'Type a number, such as -3, 2.5 or 1/2.' };
 			kept = x;
 			correct = Math.abs(x - (version.key as number)) < 1e-6;
-			slip = (page.slips as [number, string][] | undefined)?.find(([v]) => Math.abs(v - x) < 1e-6)?.[1] ?? null;
+			// a wrong value is recognised when it is typed rounded, to two decimals or more
+			const near = Number.isInteger(x) ? 1e-6 : 0.0051;
+			if (!correct) slip = (page.slips as [number, string][] | undefined)?.find(([v]) => Math.abs(v - x) < near)?.[1] ?? null;
 		}
 	} else if (sent.answer !== null) {
 		const key = version.key as number[];
