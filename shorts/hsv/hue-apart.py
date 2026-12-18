@@ -32,6 +32,6 @@ WHY = {
     "vi": "Từ {{ a }} đi {{ to_top }} nữa là tới 360, tức là lại về 0{% if b %}, rồi thêm {{ b }}: {{ answer }}{% endif %}. Hai sắc độ không bao giờ cách nhau quá 180.",
 }
 HINTS = [
-    {"en": "Hues lie on a circle, so there are two ways round. Take the shorter.", "vi": "Sắc độ nằm trên đường tròn, nên có hai đường đi. Lấy đường ngắn hơn."},
-    {"en": "From {{ a }} go up to 360, then on from 0 to {{ b }}.", "vi": "Từ {{ a }} đi lên 360, rồi đi tiếp từ 0 tới {{ b }}."},
+    {"en": "The hue is an angle on a circle. Going from one to the other, there are two ways round. Which one is shorter?", "vi": "Sắc độ là một góc trên đường tròn. Từ màu này sang màu kia có hai đường đi. Đường nào ngắn hơn?"},
+    {"en": "Go up from {{ a }} to 360, which is the same place as 0.{% if b %} Then go on to {{ b }}.{% endif %} How far was that?", "vi": "Đi từ {{ a }} lên 360, cũng chính là 0.{% if b %} Rồi đi tiếp tới {{ b }}.{% endif %} Đoạn đường đó dài bao nhiêu?"},
 ]

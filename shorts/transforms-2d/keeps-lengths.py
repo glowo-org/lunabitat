@@ -22,6 +22,6 @@ WHY = {
     "vi": "Phép quay và phép đối xứng thì giữ. Bạn thấy điều đó ở các cột: mỗi cột dài 1 và chúng vuông góc với nhau.",
 }
 HINTS = [
-    {"en": "Look at the columns: they are where the two unit arrows land.", "vi": "Nhìn vào các cột: chúng là điểm rơi của hai vectơ đơn vị."},
-    {"en": "Both must still have length 1 and be perpendicular.", "vi": "Cả hai vẫn phải dài 1 và vuông góc với nhau."},
+    {"en": "The columns show where the arrows $(1, 0)$ and $(0, 1)$ land. How long are they afterwards?", "vi": "Các cột cho biết hai mũi tên $(1, 0)$ và $(0, 1)$ rơi vào đâu. Sau đó chúng dài bao nhiêu?"},
+    {"en": "Both columns need length 1. But that is not enough for every arrow: they must also stay perpendicular.", "vi": "Cả hai cột phải dài 1. Nhưng để đúng với mọi mũi tên thì chưa đủ: chúng còn phải vuông góc với nhau."},
 ]

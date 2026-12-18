@@ -37,6 +37,6 @@ WHY = {
     "vi": "$S[{{ y }}, {{ x }}]$ cộng {{ y }} hàng đầu và {{ x }} cột đầu: `image[:{{ y }}, :{{ x }}]`.",
 }
 HINTS = [
-    {"en": "$S[y, x]$ stops before row $y$ and before column $x$.", "vi": "$S[y, x]$ dừng trước hàng $y$ và trước cột $x$."},
-    {"en": "Add up the first {{ y }} row{{ 's' if y > 1 }}, only the first {{ x }} column{{ 's' if x > 1 }}.", "vi": "Cộng {{ y }} hàng đầu, chỉ lấy {{ x }} cột đầu."},
+    {"en": "Row 0 and column 0 of $S$ stand for no pixels at all. So how many rows and columns of the image are inside $S[{{ y }}, {{ x }}]$?", "vi": "Hàng 0 và cột 0 của $S$ ứng với chưa có điểm ảnh nào. Vậy $S[{{ y }}, {{ x }}]$ gồm bao nhiêu hàng và bao nhiêu cột của ảnh?"},
+    {"en": "Mark the first {{ y ~ ' rows' if y > 1 else 'row' }} and the first {{ x ~ ' columns' if x > 1 else 'column' }} of the image. Add up the pixels that lie in both.", "vi": "Đánh dấu {{ y ~ ' hàng đầu' if y > 1 else 'hàng đầu tiên' }} và {{ x ~ ' cột đầu' if x > 1 else 'cột đầu tiên' }} của ảnh. Cộng các điểm ảnh nằm trong cả hai phần đó."},
 ]

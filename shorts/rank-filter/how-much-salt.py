@@ -31,6 +31,6 @@ WHY = {
     "vi": "Cửa sổ có {{ n }} điểm ảnh. Giá trị đứng giữa vẫn xám khi xám còn chiếm đa số: {{ answer }} trắng và {{ over }} xám.",
 }
 HINTS = [
-    {"en": "The median is the value in the middle of the sorted list.", "vi": "Trung vị là giá trị đứng giữa dãy đã sắp xếp."},
-    {"en": "The window holds ${{ h }} \\times {{ w }}$ pixels. Gray must stay the majority.", "vi": "Cửa sổ chứa ${{ h }} \\times {{ w }}$ điểm ảnh. Xám phải luôn chiếm đa số."},
+    {"en": "Sort the values of the window: first the gray ones, then the white ones. Where does the median stand?", "vi": "Sắp xếp các giá trị trong cửa sổ: xám trước, trắng sau. Trung vị đứng ở chỗ nào?"},
+    {"en": "The window has {{ n }} pixels. The middle one is gray only while there is more gray than white.", "vi": "Cửa sổ có {{ n }} điểm ảnh. Giá trị đứng giữa chỉ là xám khi xám còn nhiều hơn trắng."},
 ]

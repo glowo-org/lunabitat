@@ -18,6 +18,5 @@ WHY = {
     "vi": "Các hệ số luôn cộng lại bằng 1. Chuông rộng hơn thì các điểm lân cận nhận nhiều hơn và tâm nhận ít đi. Đó là mờ mạnh hơn.",
 }
 HINTS = [
-    {"en": "The weights must still add up to 1.", "vi": "Các hệ số vẫn phải cộng lại bằng 1."},
-    {"en": "A wider bell gives more to the neighbours. Where does that come from?", "vi": "Chuông rộng hơn thì các điểm lân cận được nhiều hơn. Phần đó lấy từ đâu ra?"},
+    {"en": "The bell gets wider, but its weights must still add up to 1. How is that total shared out now?", "vi": "Quả chuông rộng ra, nhưng các hệ số vẫn phải cộng lại bằng 1. Bây giờ tổng đó được chia ra thế nào?"},
 ]

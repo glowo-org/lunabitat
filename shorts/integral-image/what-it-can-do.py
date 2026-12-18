@@ -5,8 +5,8 @@ COMPOSER = "Opus 5.5"
 REVIEWER = "Opus 5.5"
 
 ASK = {
-    "en": "The pixels are real numbers. You may build two integral images, of any values computed pixel by pixel. Which of these can you then read for any window in constant time? Tick all.",
-    "vi": "Các điểm ảnh là số thực. Bạn được dựng hai ảnh tích phân, của giá trị nào tính theo từng điểm ảnh cũng được. Sau đó, đại lượng nào đọc được trong thời gian không đổi với mọi cửa sổ? Chọn tất cả.",
+    "en": "The pixels are real numbers. For each of these you may build up to two integral images, of any values computed pixel by pixel. Which can you then read for any window in constant time? Tick all.",
+    "vi": "Các điểm ảnh là số thực. Với mỗi đại lượng, bạn được dựng tối đa hai ảnh tích phân, của giá trị nào tính theo từng điểm ảnh cũng được. Đại lượng nào khi đó đọc được trong thời gian không đổi với mọi cửa sổ? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "the mean", "vi": "trung bình"},
@@ -22,6 +22,6 @@ WHY = {
     "vi": "Cái gì dựng từ các tổng thì làm được. Phương sai là trung bình của bình phương trừ bình phương của trung bình, nên chỉ cần thêm một bảng của ảnh bình phương.",
 }
 HINTS = [
-    {"en": "The table can only add and subtract. Which of these are made of sums?", "vi": "Bảng chỉ biết cộng và trừ. Đại lượng nào dựng được từ các tổng?"},
-    {"en": "You may also sum the squares of the pixels, or 0s and 1s.", "vi": "Bạn cũng được cộng bình phương các điểm ảnh, hoặc cộng các số 0 và 1."},
+    {"en": "An integral image gives you one thing only: the sum over a window. Which of these can be worked out from sums?", "vi": "Ảnh tích phân chỉ cho bạn một thứ: tổng trong một cửa sổ. Đại lượng nào tính được từ các tổng?"},
+    {"en": "You choose what to sum. It may be the pixel itself, its square, or a 1 where some condition holds and 0 elsewhere.", "vi": "Bạn được chọn cộng cái gì: chính điểm ảnh, bình phương của nó, hoặc số 1 ở nơi thoả một điều kiện và số 0 ở nơi khác."},
 ]

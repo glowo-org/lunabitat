@@ -75,6 +75,6 @@ WHY = {
     "vi": "IoU là phần giao chia cho phần hợp. Nó giữ nguyên khi cả hai không đổi, hoặc khi cả hai cùng tăng một số lần như nhau.",
 }
 HINTS = [
-    {"en": "For each change ask: what happens to the overlap, and what to the union?", "vi": "Với mỗi thay đổi, hãy hỏi: phần giao ra sao, phần hợp ra sao?"},
-    {"en": "Pixels that are background in both maps are in neither.", "vi": "Điểm ảnh là nền ở cả hai bản đồ thì không thuộc phần nào."},
+    {"en": "IoU is the overlap divided by the union. For each change, ask what happens to the overlap, and what to the union.", "vi": "IoU là phần giao chia cho phần hợp. Với mỗi thay đổi, hãy hỏi phần giao thế nào và phần hợp thế nào."},
+    {"en": "Now the overlap is {{ common }} and the union is ${{ common }} + {{ missed }} + {{ wrong }}$. Write down the new fraction after each change.", "vi": "Hiện giờ phần giao là {{ common }} và phần hợp là ${{ common }} + {{ missed }} + {{ wrong }}$. Hãy viết phân số mới sau mỗi thay đổi."},
 ]

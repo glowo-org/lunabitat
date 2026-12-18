@@ -35,8 +35,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The pixels are {{ pixels | join(', ') }}. This code should split them into Otsu's two classes at threshold {{ t }}. Which line is wrong?",
-    "vi": "Ba điểm ảnh có giá trị {{ pixels | join(', ') }}. Đoạn mã này cần chia chúng thành hai lớp của Otsu ở ngưỡng {{ t }}. Dòng nào sai?",
+    "en": "The pixels are {{ pixels | join(', ') }}. This code should split them at threshold {{ t }}: class 0 (`low`) takes the values up to and including {{ t }}. Which line is wrong?",
+    "vi": "Ba điểm ảnh có giá trị {{ pixels | join(', ') }}. Đoạn mã này cần chia chúng ở ngưỡng {{ t }}: lớp 0 (`low`) lấy các giá trị không lớn hơn {{ t }}. Dòng nào sai?",
 }
 LINES = ["`t = {{ t }}`", "`{{ lines[0] }}`", "`{{ lines[1] }}`"]
 BAD = "bad"
@@ -45,6 +45,6 @@ WHY = {
     "vi": "Dòng đúng là `{{ fixed }}`. Điểm ảnh có giá trị đúng bằng ngưỡng thuộc lớp 0.",
 }
 HINTS = [
-    {"en": "Class 0 takes the pixels with value at most $t$.", "vi": "Lớp 0 lấy các điểm ảnh có giá trị không lớn hơn $t$."},
-    {"en": "So follow the pixel of value {{ t }}: it must land in exactly one class.", "vi": "Hãy theo dõi điểm ảnh có giá trị {{ t }}: nó phải rơi vào đúng một lớp."},
+    {"en": "Follow the pixel with value {{ t }}, exactly at the threshold. Does it end up in exactly one class, and in the right one?", "vi": "Theo dõi điểm ảnh có giá trị {{ t }}, đúng bằng ngưỡng. Nó có vào đúng một lớp không, và có phải lớp đúng không?"},
+    {"en": "In Otsu's split, a pixel equal to the threshold goes with the darker ones, into class 0.", "vi": "Theo cách chia của Otsu, điểm ảnh bằng đúng ngưỡng đi cùng các điểm tối hơn, vào lớp 0."},
 ]

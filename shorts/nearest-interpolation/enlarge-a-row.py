@@ -45,6 +45,6 @@ WHY = {
     "vi": "Các tâm nằm đối xứng, nên các bản sao được chia đều như nhau từ hai đầu của hàng.",
 }
 HINTS = [
-    {"en": "The copies are shared out evenly, the same from the left and from the right.", "vi": "Các bản sao được chia đều, từ trái hay từ phải đều như nhau."},
-    {"en": "Output pixel $i$ copies input pixel $\\lfloor (i + 0.5) \\cdot {{ row | length }} / {{ n_out }} \\rfloor$.", "vi": "Điểm ảnh ra $i$ chép điểm ảnh vào $\\lfloor (i + 0.5) \\cdot {{ row | length }} / {{ n_out }} \\rfloor$."},
+    {"en": "Lay the {{ n_out }} output pixels over the {{ row | length }} input pixels, both rows equally long. Which input pixel lies under the centre of each output pixel?", "vi": "Đặt {{ n_out }} điểm ảnh ra chồng lên {{ row | length }} điểm ảnh vào, hai hàng dài bằng nhau. Dưới tâm của mỗi điểm ảnh ra là điểm ảnh vào nào?"},
+    {"en": "Count from 0. The centre of output pixel $i$ is $(i + 0.5) \\cdot \\tfrac{ {{ row | length }} }{ {{ n_out }} }$ from the left edge. Round down to get the input pixel.", "vi": "Đếm từ 0. Tâm của điểm ảnh ra số $i$ cách mép trái $(i + 0.5) \\cdot \\tfrac{ {{ row | length }} }{ {{ n_out }} }$. Làm tròn xuống thì được số của điểm ảnh vào."},
 ]

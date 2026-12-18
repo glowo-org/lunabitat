@@ -31,6 +31,5 @@ WHY = {
     "vi": "Với các hệ số bằng 1, $Ax$ là cột thứ nhất cộng cột thứ hai. Nên mỗi phần tử là tổng của một hàng.",
 }
 HINTS = [
-    {"en": "$Ax$ is a mix of the columns, and here both weights are 1.", "vi": "$Ax$ là tổ hợp của các cột, và ở đây cả hai hệ số đều bằng 1."},
-    {"en": "So add the two columns.", "vi": "Vậy hãy cộng hai cột lại."},
+    {"en": "The entries of $x$ are the weights of the columns of $A$. What does it mean that both are 1?", "vi": "Các phần tử của $x$ là hệ số của các cột của $A$. Cả hai bằng 1 thì nghĩa là gì?"},
 ]

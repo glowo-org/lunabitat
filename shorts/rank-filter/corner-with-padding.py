@@ -32,6 +32,6 @@ WHY = {
     "vi": "Phần đệm lặp {{ a }} bốn lần, {{ b }} và {{ c }} mỗi số hai lần; {{ d }} có một lần. Sắp xếp lại: ${{ sorted | join(', ') }}$, số thứ năm là {{ answer }}.",
 }
 HINTS = [
-    {"en": "Write out the nine values: outside the image, the nearest border pixel is repeated.", "vi": "Viết ra chín giá trị: ở ngoài ảnh, điểm ảnh biên gần nhất được lặp lại."},
-    {"en": "The corner comes four times, its two neighbours twice each. Sort, and take the fifth.", "vi": "Điểm ở góc có mặt bốn lần, hai điểm kề nó mỗi điểm hai lần. Sắp xếp rồi lấy số thứ năm."},
+    {"en": "Part of the window hangs over the edge of the image. Replicate padding puts the nearest image pixel there. Which nine values are in the window?", "vi": "Một phần cửa sổ nằm ra ngoài ảnh. Đệm lặp biên điền vào đó điểm ảnh gần nhất của ảnh. Chín giá trị trong cửa sổ là gì?"},
+    {"en": "The window holds {{ a }} four times, {{ b }} and {{ c }} twice each, and {{ d }} once. Sort them and take the fifth.", "vi": "Cửa sổ có {{ a }} bốn lần, {{ b }} và {{ c }} mỗi số hai lần, và {{ d }} một lần. Sắp xếp lại rồi lấy số thứ năm."},
 ]

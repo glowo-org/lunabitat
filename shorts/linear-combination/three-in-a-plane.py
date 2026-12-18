@@ -19,6 +19,6 @@ WHY = {
     "vi": "Chọn $c_3$ tuỳ ý. Hai mũi tên kia vẫn tới được phần còn lại, theo đúng một cách. Mỗi $c_3$ cho một cách viết khác.",
 }
 HINTS = [
-    {"en": "Two arrows that are not on one line already reach every point.", "vi": "Hai mũi tên không cùng nằm trên một đường thẳng đã tới được mọi điểm."},
-    {"en": "So choose $c_3$ freely. Can the other two still make up the rest?", "vi": "Vậy cứ chọn $c_3$ tuỳ ý. Hai mũi tên kia có bù được phần còn lại không?"},
+    {"en": "How many ways are there with only two of the arrows? What can you do with the third one?", "vi": "Nếu chỉ dùng hai mũi tên thì có bao nhiêu cách? Mũi tên thứ ba cho bạn làm thêm được gì?"},
+    {"en": "Choose some number for $c_3$ first. Can the other two arrows still make up the rest of $b$? Then try another $c_3$.", "vi": "Hãy chọn trước một số cho $c_3$. Hai mũi tên kia có bù được phần còn lại của $b$ không? Rồi thử một $c_3$ khác."},
 ]

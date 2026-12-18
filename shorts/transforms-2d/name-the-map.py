@@ -56,6 +56,6 @@ WHY = {
     "vi": "{% if kind == 'turn' %}Hai cột vuông góc, dài 1, và cột thứ hai là cột thứ nhất quay một phần tư vòng ngược chiều kim đồng hồ.{% elif kind == 'flip' %}Hai cột vuông góc và dài 1, nhưng cột thứ hai là cột thứ nhất quay một phần tư vòng *cùng* chiều kim đồng hồ: như soi gương.{% elif kind == 'shear' %}Một vectơ đơn vị đứng yên, vectơ kia trượt song song với nó.{% else %}Mỗi vectơ đơn vị giữ nguyên hướng, chỉ độ dài có thể đổi, nên không có gì ngoài đường chéo.{% endif %}",
 }
 HINTS = [
-    {"en": "Where do $(1, 0)$ and $(0, 1)$ land? Read it off the columns.", "vi": "$(1, 0)$ và $(0, 1)$ rơi vào đâu? Đọc từ các cột."},
-    {"en": "Do they keep their length? Their direction? Does one of them stay in place?", "vi": "Chúng có giữ độ dài không? Giữ hướng không? Có vectơ nào đứng yên không?"},
+    {"en": "The columns show where $(1, 0)$ and $(0, 1)$ land. Draw both arrows in your head, before and after.", "vi": "Các cột cho biết $(1, 0)$ và $(0, 1)$ rơi vào đâu. Hãy vẽ trong đầu hai mũi tên, trước và sau."},
+    {"en": "Did a length change? Are the arrows still perpendicular? If both are as before, check whether the second is still counterclockwise from the first.", "vi": "Có độ dài nào đổi không? Hai mũi tên còn vuông góc không? Nếu cả hai vẫn như cũ, hãy xem mũi tên thứ hai còn nằm ngược chiều kim đồng hồ so với mũi tên thứ nhất không."},
 ]

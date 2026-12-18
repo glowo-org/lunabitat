@@ -20,6 +20,5 @@ WHY = {
     "vi": "Kernel cho mỗi vị trí trong cửa sổ một hệ số cố định. Trung vị dồn hết cho một điểm, và điểm nào thì tuỳ vào các giá trị.",
 }
 HINTS = [
-    {"en": "A kernel gives every place in the window a fixed weight, whatever the values are.", "vi": "Kernel cho mỗi vị trí trong cửa sổ một hệ số cố định, dù giá trị là gì."},
-    {"en": "Try to write down the weights for each of the four.", "vi": "Thử viết ra các hệ số cho từng phép trong bốn phép."},
+    {"en": "A kernel gives each place in the window a weight that never changes, whatever the pixels are. Try to write down these weights for each option.", "vi": "Kernel cho mỗi vị trí trong cửa sổ một hệ số không bao giờ đổi, dù các điểm ảnh là gì. Hãy thử viết các hệ số đó cho từng phép."},
 ]

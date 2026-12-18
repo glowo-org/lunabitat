@@ -25,8 +25,8 @@ def check(p):
 
 
 ASK = {
-    "en": "An image contains only values {{ low }} and {{ high }}, both present. Which of these thresholds give the highest Otsu score? Tick all.",
-    "vi": "Ảnh chỉ có hai mức xám {{ low }} và {{ high }}, cả hai đều xuất hiện. Những ngưỡng nào cho điểm Otsu cao nhất? Chọn tất cả.",
+    "en": "An image contains only values {{ low }} and {{ high }}, both present. Class 0 takes the values up to and including the threshold. Which of these thresholds give the highest Otsu score? Tick all.",
+    "vi": "Ảnh chỉ có hai mức xám {{ low }} và {{ high }}, cả hai đều xuất hiện. Lớp 0 gồm các giá trị không lớn hơn ngưỡng. Những ngưỡng nào cho điểm Otsu cao nhất? Chọn tất cả.",
 }
 RIGHT = ["{{ right[%d] }}" % i for i in range(3)]
 WRONG = [
@@ -38,6 +38,6 @@ WHY = {
     "vi": "Mọi ngưỡng từ {{ low }} đến {{ high - 1 }} đều đưa các điểm ảnh {{ low }} vào lớp 0 và các điểm ảnh {{ high }} vào lớp 1. Cách chia như nhau nên điểm cũng như nhau.",
 }
 HINTS = [
-    {"en": "A pixel goes into class 0 when its value is at most the threshold.", "vi": "Điểm ảnh vào lớp 0 khi giá trị của nó không lớn hơn ngưỡng."},
-    {"en": "Which thresholds put the {{ low }}s on one side and the {{ high }}s on the other?", "vi": "Ngưỡng nào đặt các điểm {{ low }} về một bên và các điểm {{ high }} về bên kia?"},
+    {"en": "The score depends only on which pixels go into which class. How does each threshold split the {{ low }}s and the {{ high }}s?", "vi": "Điểm Otsu chỉ phụ thuộc vào việc điểm ảnh nào vào lớp nào. Mỗi ngưỡng chia các điểm ảnh {{ low }} và {{ high }} ra sao?"},
+    {"en": "Class 0 takes every value up to the threshold, the threshold included. If one class is empty, the score is 0.", "vi": "Lớp 0 gồm mọi giá trị từ ngưỡng trở xuống, kể cả giá trị bằng ngưỡng. Nếu có một lớp rỗng thì điểm bằng 0."},
 ]

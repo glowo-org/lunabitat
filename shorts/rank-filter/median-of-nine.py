@@ -33,6 +33,6 @@ WHY = {
     "vi": "Sắp xếp lại: ${{ sorted | join(', ') }}$. Số thứ năm trong chín số là {{ answer }}. Số 0 hay 99 do nhiễu đều bị dồn về một đầu của dãy, nên không gây hại.",
 }
 HINTS = [
-    {"en": "Sort the nine values and take the one in the middle.", "vi": "Sắp xếp chín giá trị rồi lấy số đứng giữa."},
-    {"en": "Cross out the smallest and the largest, four times.", "vi": "Gạch bỏ số nhỏ nhất và số lớn nhất, làm bốn lần."},
+    {"en": "The median is the middle value of a list, not the middle of the window. What do you have to do with the nine values first?", "vi": "Trung vị là giá trị đứng giữa của một dãy, không phải ở giữa cửa sổ. Trước hết phải làm gì với chín giá trị?"},
+    {"en": "Count up from the smallest value, equal ones too. Stop at the fifth: it has four before it and four after it.", "vi": "Đếm từ giá trị nhỏ nhất lên, các giá trị bằng nhau cũng đếm đủ. Dừng ở số thứ năm: trước nó có bốn số, sau nó có bốn số."},
 ]

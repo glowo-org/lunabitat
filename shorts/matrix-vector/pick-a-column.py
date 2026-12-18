@@ -38,6 +38,5 @@ WHY = {
     "vi": "Mỗi phần tử của $x$ là hệ số của một cột. Đặt {{ j }} ở vị trí {{ k }} và 0 ở các vị trí khác.",
 }
 HINTS = [
-    {"en": "$Ax$ is a mix of the columns, and the entries of $x$ are the weights.", "vi": "$Ax$ là tổ hợp của các cột, và các phần tử của $x$ là hệ số."},
-    {"en": "You want no part at all of two of the columns.", "vi": "Bạn không muốn lấy chút nào của hai cột còn lại."},
+    {"en": "Each entry of $x$ is the weight of one column of $A$. Which weight do the columns get that you do not want?", "vi": "Mỗi phần tử của $x$ là hệ số của một cột của $A$. Những cột bạn không muốn lấy thì có hệ số bao nhiêu?"},
 ]

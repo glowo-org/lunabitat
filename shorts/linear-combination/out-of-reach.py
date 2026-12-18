@@ -39,6 +39,6 @@ WHY = {
     "vi": "Cả hai mũi tên đều là bội của $({{ u | join(', ') }})$. Chúng nằm trên cùng một đường thẳng, và chỉ các bội của vectơ đó nằm trên nó.",
 }
 HINTS = [
-    {"en": "$a_1$ and $a_2$ are multiples of one shorter vector. Which?", "vi": "$a_1$ và $a_2$ là bội của cùng một vectơ ngắn hơn. Vectơ nào?"},
-    {"en": "You can reach only multiples of it: the ratio of $y$ to $x$ must be the same, sign included.", "vi": "Bạn chỉ tới được các bội của nó: tỉ số của $y$ với $x$ phải giữ nguyên, kể cả dấu."},
+    {"en": "Look at the two arrows first. Do they really point along two different lines?", "vi": "Trước hết hãy nhìn hai mũi tên. Chúng có thật sự nằm trên hai đường thẳng khác nhau không?"},
+    {"en": "Both are multiples of $({{ u | join(', ') }})$. So every walk ends at a multiple of it, too.", "vi": "Cả hai đều là bội của $({{ u | join(', ') }})$. Nên đi kiểu gì cũng dừng ở một bội của nó."},
 ]

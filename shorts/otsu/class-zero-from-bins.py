@@ -42,8 +42,8 @@ def figures(p, lang):
 
 
 ASK = {
-    "en": "![Histogram of one channel. Counts in bins 0 to 3: {{ counts | join(', ') }}.](figure:hist)\n\nThis histogram splits the values 0 to 255 into four equal bins. At threshold {{ threshold }}, how many pixels are in Otsu's class 0?",
-    "vi": "![Biểu đồ tần suất (histogram) của một kênh. Số điểm ảnh từ ô 0 đến ô 3: {{ counts | join(', ') }}.](figure:hist)\n\nHistogram này chia các giá trị từ 0 đến 255 thành bốn ô (bin) bằng nhau. Với ngưỡng {{ threshold }}, lớp 0 của Otsu có bao nhiêu điểm ảnh?",
+    "en": "![Histogram of one channel. Counts in bins 0 to 3: {{ counts | join(', ') }}.](figure:hist)\n\nThis histogram splits the values 0 to 255 into four equal bins. At threshold {{ threshold }}, how many pixels are in Otsu's class 0 (values up to and including the threshold)?",
+    "vi": "![Biểu đồ tần suất (histogram) của một kênh. Số điểm ảnh từ ô 0 đến ô 3: {{ counts | join(', ') }}.](figure:hist)\n\nHistogram này chia các giá trị từ 0 đến 255 thành bốn ô (bin) bằng nhau. Với ngưỡng {{ threshold }}, lớp 0 của Otsu (các giá trị không lớn hơn ngưỡng) có bao nhiêu điểm ảnh?",
 }
 ANSWER = "low"
 SLIPS = [
@@ -55,6 +55,6 @@ WHY = {
     "vi": "Ngưỡng trùng với giá trị cuối của ô {{ last }}. Mọi điểm ảnh từ ô 0 đến hết ô {{ last }} đều thuộc lớp 0.",
 }
 HINTS = [
-    {"en": "Class 0 holds every pixel whose value is at most the threshold.", "vi": "Lớp 0 gồm mọi điểm ảnh có giá trị không lớn hơn ngưỡng."},
-    {"en": "Each bin is 64 values wide: 0 to 63, 64 to 127, and so on.", "vi": "Mỗi ô rộng 64 giá trị: 0 đến 63, 64 đến 127, và cứ thế."},
+    {"en": "Each bin is 64 values wide. In which bin does {{ threshold }} lie, and is it at the start or at the end of that bin?", "vi": "Mỗi ô rộng 64 giá trị. Giá trị {{ threshold }} nằm trong ô nào, và nằm ở đầu hay ở cuối ô đó?"},
+    {"en": "Class 0 holds all the values up to {{ threshold }}, so it is made of whole bins. Add up their counts.", "vi": "Lớp 0 gồm mọi giá trị từ {{ threshold }} trở xuống, nên nó gồm trọn vẹn một số ô. Cộng số điểm ảnh của các ô đó."},
 ]

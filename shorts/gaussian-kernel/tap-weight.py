@@ -34,6 +34,6 @@ WHY = {
     "vi": r"Khoảng cách là ${{ k if k > 1 }}\sigma$, nên hệ số là $e^{-{{ k }}^2/2} \approx {{ right }}$. Tại $3\sigma$ gần như không còn gì, nên người ta cắt kernel ở đó.",
 }
 HINTS = [
-    {"en": "Measure the distance in sigmas first.", "vi": "Trước hết hãy đo khoảng cách bằng $\\sigma$."},
-    {"en": "At $k$ sigmas the weight is $e^{-k^2/2}$. For $k = 1$ that is about 0.6, and it falls fast.", "vi": "Cách $k$ lần $\\sigma$ thì hệ số là $e^{-k^2/2}$. Với $k = 1$ nó khoảng 0.6, rồi giảm rất nhanh."},
+    {"en": "What counts is the distance measured in $\\sigma$. How many $\\sigma$ is a distance of {{ d }}?", "vi": "Quan trọng là khoảng cách tính theo $\\sigma$. Khoảng cách {{ d }} bằng mấy lần $\\sigma$?"},
+    {"en": "At a distance of $t$ times $\\sigma$, the weight is $e^{-t^2/2}$ of the centre weight. Use $e \\approx 2.7$.", "vi": "Ở khoảng cách $t$ lần $\\sigma$, hệ số bằng $e^{-t^2/2}$ lần hệ số ở tâm. Lấy $e \\approx 2.7$."},
 ]

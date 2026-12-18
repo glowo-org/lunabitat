@@ -38,6 +38,6 @@ WHY = {
     "vi": "Quay trở lại là quay góc ngược lại: cosin giữ nguyên, sin đổi dấu. Với phép quay, đó chính là ma trận chuyển vị $R^\\top$.",
 }
 HINTS = [
-    {"en": "Turning back is a turn by the opposite angle.", "vi": "Quay trở lại là quay một góc ngược lại."},
-    {"en": "Then the cosine stays the same and the sine changes its sign.", "vi": "Khi đó cosin giữ nguyên còn sin đổi dấu."},
+    {"en": "Turning back means the same angle the other way. What happens to the cosine and to the sine of an angle when its sign changes?", "vi": "Quay trở lại là quay đúng góc đó theo chiều ngược lại. Khi một góc đổi dấu thì cosin và sin của nó thế nào?"},
+    {"en": "In $R$ the cosine stands on the diagonal, twice. The sine stands in the two other places, once with a minus.", "vi": "Trong $R$, cosin nằm ở hai chỗ trên đường chéo. Sin nằm ở hai chỗ còn lại, một chỗ có dấu trừ."},
 ]

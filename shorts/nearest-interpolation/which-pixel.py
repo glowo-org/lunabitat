@@ -32,6 +32,6 @@ WHY = {
     "vi": r"Tâm của nó rơi vào vị trí $({{ i }} + 0.5) \cdot \tfrac{ {{ n_in }} }{ {{ n_out }} } \approx {{ '%.2f' | format(x) }}$ tính từ mép trái, tức là nằm trong điểm ảnh {{ answer }}.",
 }
 HINTS = [
-    {"en": "Start from the centre of the output pixel, $i + 0.5$.", "vi": "Bắt đầu từ tâm của điểm ảnh ra, $i + 0.5$."},
-    {"en": "Multiply by ${{ n_in }} / {{ n_out }}$ and round down.", "vi": "Nhân với ${{ n_in }} / {{ n_out }}$ rồi làm tròn xuống."},
+    {"en": "Measure from the left edge of the row. How wide is one output pixel, in input pixels, and where is the centre of output pixel {{ i }}?", "vi": "Hãy đo từ mép trái của hàng. Một điểm ảnh ra rộng bằng bao nhiêu điểm ảnh vào, và tâm của điểm ảnh ra số {{ i }} nằm ở đâu?"},
+    {"en": "The centre lies $({{ i }} + 0.5) \\cdot \\tfrac{ {{ n_in }} }{ {{ n_out }} }$ input pixels from the left edge. Which input pixel covers that place, counting from 0?", "vi": "Tâm đó cách mép trái $({{ i }} + 0.5) \\cdot \\tfrac{ {{ n_in }} }{ {{ n_out }} }$ điểm ảnh vào. Điểm ảnh vào nào phủ vị trí đó, đếm từ 0?"},
 ]

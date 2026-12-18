@@ -37,6 +37,6 @@ WHY = {
     "vi": "Phần hợp là ${{ pred }} + {{ truth }} - {{ common }} = {{ union }}$, nên IoU là ${{ common }} / {{ union }} = {{ iou | num }}$.",
 }
 HINTS = [
-    {"en": "The IoU is the shared pixels divided by the union. How large is the union?", "vi": "IoU là số điểm ảnh chung chia cho phần hợp. Phần hợp có bao nhiêu?"},
-    {"en": "Adding the two sizes counts the shared pixels twice.", "vi": "Cộng hai kích thước thì các điểm ảnh chung bị đếm hai lần."},
+    {"en": "IoU divides the shared pixels by all the pixels that are in at least one of the masks. How many are those?", "vi": "IoU lấy số điểm ảnh chung chia cho số điểm ảnh có ở ít nhất một mask. Có bao nhiêu điểm ảnh như vậy?"},
+    {"en": "${{ pred }} + {{ truth }}$ counts the {{ common }} shared pixel{{ 's' if common > 1 }} twice. Correct that, then divide.", "vi": "${{ pred }} + {{ truth }}$ đếm {{ common }} điểm ảnh chung tới hai lần. Sửa lại chỗ đó rồi chia."},
 ]

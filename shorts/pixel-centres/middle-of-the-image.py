@@ -27,6 +27,6 @@ WHY = {
     "vi": r"Các cột chạy từ 0 đến {{ w - 1 }}, nên giữa ảnh là $\tfrac{ {{ w - 1 }} }{2} = {{ answer | num }}$. Nếu quay ảnh quanh {{ half | num }} thì nó còn trượt đi một chút.",
 }
 HINTS = [
-    {"en": "The centres run from 0 to the last column. Which number is the last column?", "vi": "Các tâm chạy từ 0 tới cột cuối. Cột cuối là số mấy?"},
-    {"en": "The middle is halfway between the first and the last.", "vi": "Điểm giữa nằm chính giữa cột đầu và cột cuối."},
+    {"en": "Column 0 has its centre at 0. Where does the last column have its centre?", "vi": "Cột 0 có tâm tại 0. Cột cuối cùng có tâm ở đâu?"},
+    {"en": "The last centre is at ${{ w }} - 1$. The middle of the image is halfway between the first centre and the last.", "vi": "Tâm cuối cùng nằm ở ${{ w }} - 1$. Giữa ảnh nằm chính giữa tâm đầu và tâm cuối."},
 ]

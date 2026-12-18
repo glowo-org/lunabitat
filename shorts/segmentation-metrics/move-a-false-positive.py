@@ -50,6 +50,6 @@ WHY = {
     "vi": "Điểm ảnh bị đoán nhầm rời phần hợp của lớp {{ old }} và đi vào phần hợp của lớp {{ new }}. Phần giao của cả hai lớp giữ nguyên.",
 }
 HINTS = [
-    {"en": "The prediction was wrong before and is wrong now. So no overlap changes.", "vi": "Dự đoán trước đó sai và giờ vẫn sai. Nên không phần giao nào thay đổi."},
-    {"en": "Which union loses this pixel, and which one gains it?", "vi": "Phần hợp của lớp nào mất điểm ảnh này, và của lớp nào nhận thêm nó?"},
+    {"en": "The prediction is wrong before and after, so no intersection changes. For which classes does the union change?", "vi": "Dự đoán sai cả trước lẫn sau, nên không phần giao nào thay đổi. Phần hợp của những lớp nào thay đổi?"},
+    {"en": "A pixel wrongly predicted as a class makes the union of that class larger. Which class gets rid of this pixel, and which one gets it?", "vi": "Một điểm ảnh bị đoán nhầm thành lớp nào thì phần hợp của lớp đó to thêm. Lớp nào bớt được điểm ảnh này, và lớp nào phải nhận nó?"},
 ]

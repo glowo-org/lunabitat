@@ -18,5 +18,5 @@ WHY = {
     "vi": "Khi mọi kênh bằng nhau, $\\max - \\min = 0$ và không có hướng nào trên vòng màu. Code trả về 0, mà 0 cũng là đỏ: nên xem độ bão hoà trước khi tin sắc độ.",
 }
 HINTS = [
-    {"en": "The hue comes from the differences between the channels.", "vi": "Sắc độ tính từ hiệu giữa các kênh."},
+    {"en": "The hue says which channels are stronger than the others, and nothing about how bright or pale the pixel is. When can it not say anything?", "vi": "Sắc độ cho biết kênh nào mạnh hơn các kênh khác, không nói gì về sáng tối hay đậm nhạt. Khi nào thì nó không nói được gì?"},
 ]

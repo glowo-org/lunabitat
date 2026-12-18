@@ -55,6 +55,6 @@ WHY = {
     "vi": "Cả hai đều bắt đầu từ góc trên bên trái của ảnh, nên đều chứa khối nằm phía trên bên trái cửa sổ. Vì vậy phải cộng $S[y_0, x_0]$ trở lại.",
 }
 HINTS = [
-    {"en": "$S[y_0, x_1]$ covers everything above the window, from the left edge of the image on.", "vi": "$S[y_0, x_1]$ phủ mọi thứ phía trên cửa sổ, tính từ mép trái của ảnh."},
-    {"en": "$S[y_1, x_0]$ covers everything left of it, from the top on. Where do the two meet?", "vi": "$S[y_1, x_0]$ phủ mọi thứ bên trái cửa sổ, tính từ mép trên. Hai phần đó gặp nhau ở đâu?"},
+    {"en": "Every $S[y, x]$ starts at the top left corner of the image. Draw the two blocks you subtract, each from that corner.", "vi": "Mọi $S[y, x]$ đều bắt đầu từ góc trên bên trái của ảnh. Hãy vẽ hai khối bị trừ, mỗi khối đi từ góc đó."},
+    {"en": "$S[y_0, x_1]$ holds all that is above the window, up to its right edge. $S[y_1, x_0]$ holds all that is left of it, down to its bottom edge. Where do they overlap?", "vi": "$S[y_0, x_1]$ gồm mọi thứ phía trên cửa sổ, tới mép phải của nó. $S[y_1, x_0]$ gồm mọi thứ bên trái, tới mép dưới. Hai khối chồng lên nhau ở đâu?"},
 ]

@@ -38,6 +38,6 @@ WHY = {
     "vi": r"Hàng {{ i }} của $A$ gặp $x$: $({{ row[0] }})({{ x[0] }}) + ({{ row[1] }})({{ x[1] }}) = {{ y }}$.",
 }
 HINTS = [
-    {"en": "One entry of $Ax$ uses one row of $A$.", "vi": "Mỗi phần tử của $Ax$ dùng một hàng của $A$."},
-    {"en": "Row {{ i }} of $A$: multiply it with $x$ entry by entry, then add.", "vi": "Hàng {{ i }} của $A$: nhân từng phần tử với $x$, rồi cộng lại."},
+    {"en": "Which part of $A$ makes the {{ 'first' if i == 1 else 'second' }} entry of $Ax$: a row or a column?", "vi": "Phần nào của $A$ tạo ra phần tử thứ {{ 'nhất' if i == 1 else 'hai' }} của $Ax$: một hàng hay một cột?"},
+    {"en": "Put the row $({{ row | join(', ') }})$ next to $x$. Multiply first by first and second by second, then add.", "vi": "Đặt hàng $({{ row | join(', ') }})$ cạnh $x$. Nhân số đầu với số đầu, số sau với số sau, rồi cộng lại."},
 ]

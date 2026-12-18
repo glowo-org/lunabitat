@@ -22,6 +22,6 @@ WHY = {
     "vi": "Với mỗi điểm trắng, hãy hỏi trong 9 điểm quanh nó có ít nhất 5 điểm trắng không. Trên cạnh thẳng là 6.",
 }
 HINTS = [
-    {"en": "With only black and white, the median is a majority vote: 5 of 9.", "vi": "Khi chỉ có đen và trắng, trung vị là bỏ phiếu theo đa số: 5 trên 9."},
-    {"en": "Put the window on a white pixel of each shape and count the white ones.", "vi": "Đặt cửa sổ lên một điểm trắng của mỗi hình rồi đếm số điểm trắng."},
+    {"en": "With only two colours the median is a vote: the colour that fills more of the nine places wins.", "vi": "Khi chỉ có hai màu, trung vị là một cuộc bỏ phiếu: màu nào chiếm nhiều chỗ hơn trong chín chỗ thì thắng."},
+    {"en": "Centre the window on a white pixel at the border of each shape and count the white places. White needs five of nine to stay.", "vi": "Đặt tâm cửa sổ vào một điểm trắng ở rìa của từng hình rồi đếm số chỗ trắng. Trắng cần năm trong chín chỗ để ở lại."},
 ]

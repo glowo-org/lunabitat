@@ -35,6 +35,6 @@ WHY = {
     "vi": "{% if left %}$(1, 0)$ tới $(0, 1)$ và $(0, 1)$ tới $(-1, 0)$, nên $(x, y)$ tới $(-y, x)${% else %}$(1, 0)$ tới $(0, -1)$ và $(0, 1)$ tới $(1, 0)$, nên $(x, y)$ tới $(y, -x)${% endif %}: ở đây là $({{ land | join(', ') }})$.",
 }
 HINTS = [
-    {"en": "Turn the two unit arrows first: where do $(1, 0)$ and $(0, 1)$ go?", "vi": "Hãy quay hai vectơ đơn vị trước: $(1, 0)$ và $(0, 1)$ đi đâu?"},
-    {"en": "In a quarter turn the two coordinates change places, and one of them changes sign.", "vi": "Khi quay một phần tư vòng, hai toạ độ đổi chỗ và một trong hai đổi dấu."},
+    {"en": "Try the turn on easy points first. Where do $(1, 0)$ and $(0, 1)$ land?", "vi": "Hãy thử phép quay với các điểm dễ trước. $(1, 0)$ và $(0, 1)$ rơi vào đâu?"},
+    {"en": "In a quarter turn the two coordinates change places, and one of them changes its sign. A quick sketch shows which one.", "vi": "Khi quay một phần tư vòng, hai toạ độ đổi chỗ cho nhau, và một trong hai đổi dấu. Vẽ nhanh ra là thấy số nào."},
 ]

@@ -31,6 +31,6 @@ WHY = {
     "vi": "${{ iou }} > {{ t }}$, nên hộp yếu hơn bị coi là bản trùng. Trong đám đông, ngưỡng cố định sẽ làm mất người hoặc để lại hộp trùng.",
 }
 HINTS = [
-    {"en": "NMS does not know what is in the boxes. It sees scores and overlaps.", "vi": "NMS không biết trong hộp có gì. Nó chỉ thấy điểm số và phần chồng nhau."},
-    {"en": "Is {{ iou }} above the threshold?", "vi": "{{ iou }} có vượt ngưỡng không?"},
+    {"en": "What does NMS know about the two boxes? Does it know that they show two people?", "vi": "NMS biết gì về hai hộp đó? Nó có biết đó là hai người không?"},
+    {"en": "Compare the IoU {{ iou }} with the threshold {{ t }}. What does NMS then do with the box that has the lower score?", "vi": "So IoU {{ iou }} với ngưỡng {{ t }}. Khi đó NMS làm gì với hộp có điểm thấp hơn?"},
 ]

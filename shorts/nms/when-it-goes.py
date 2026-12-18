@@ -34,6 +34,6 @@ WHY = {
     "vi": r"Chúng chung nhau {{ shared }} bề rộng và cùng phủ ${{ w }} + {{ s }}$. Nên IoU là $\tfrac{ {{ shared }} }{ {{ w + s }} } = {{ answer | num }}$, và nó bị loại khi số đó vượt ngưỡng.",
 }
 HINTS = [
-    {"en": "It goes when their IoU is above the threshold. So compute the IoU.", "vi": "Nó bị loại khi IoU của hai hộp vượt ngưỡng. Vậy hãy tính IoU."},
-    {"en": "The heights cancel. The shared width is ${{ w }} - {{ s }}$, and together they cover ${{ w }} + {{ s }}$.", "vi": "Chiều cao triệt tiêu. Phần rộng chung là ${{ w }} - {{ s }}$, và cả hai cùng phủ ${{ w }} + {{ s }}$."},
+    {"en": "NMS compares the IoU of the two boxes with the threshold. What do the boxes share, and what do they cover together?", "vi": "NMS so IoU của hai hộp với ngưỡng. Hai hộp có chung phần nào, và cùng nhau phủ phần nào?"},
+    {"en": "They are equally high, so only widths count. They share ${{ w }} - {{ s }}$, and together they cover ${{ w }} + {{ s }}$.", "vi": "Hai hộp cao bằng nhau nên chỉ cần xét bề rộng. Chúng chung nhau ${{ w }} - {{ s }}$, và cùng nhau phủ ${{ w }} + {{ s }}$."},
 ]

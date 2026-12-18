@@ -40,6 +40,6 @@ WHY = {
     "vi": r"$a_2$ bắt đầu bằng 0, nên phần tử thứ nhất hoàn toàn do $a_1$: $c_1 = {{ c1 }}$. Nó góp ${{ part }}$ vào phần tử thứ hai, và $a_2$ bù phần còn lại.",
 }
 HINTS = [
-    {"en": "Look at the first entries. $a_2$ has a 0 there.", "vi": "Nhìn vào các phần tử thứ nhất. $a_2$ có số 0 ở đó."},
-    {"en": "So the first entry gives $c_1$. Take $c_1 a_1$ away from the second entry, and see what $a_2$ must add.", "vi": "Nên phần tử thứ nhất cho $c_1$. Trừ $c_1 a_1$ khỏi phần tử thứ hai, rồi xem $a_2$ phải góp bao nhiêu."},
+    {"en": "Look only at the first entries. Which of the two vectors adds nothing there?", "vi": "Chỉ nhìn các phần tử thứ nhất. Vectơ nào trong hai vectơ không góp gì ở đó?"},
+    {"en": "So the first entries alone give $c_1$. Then see how much $c_1 a_1$ leaves missing in the second entry.", "vi": "Vậy chỉ riêng các phần tử thứ nhất đã cho $c_1$. Rồi xem $c_1 a_1$ còn để thiếu bao nhiêu ở phần tử thứ hai."},
 ]

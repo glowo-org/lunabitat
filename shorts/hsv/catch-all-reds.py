@@ -36,6 +36,6 @@ WHY = {
     "vi": "Màu đỏ nằm ở chỗ đường tròn khép lại, tại 0 và tại 360. Nên khoảng của nó gồm hai mảnh, nối bằng *hoặc*.",
 }
 HINTS = [
-    {"en": "Hue is an angle. What comes right after 359?", "vi": "Sắc độ là một góc. Ngay sau 359 là gì?"},
-    {"en": "So there are reds at both ends of the range.", "vi": "Nên màu đỏ có ở cả hai đầu của khoảng."},
+    {"en": "The hue is a circle, and pure red is at 0. Which hues lie just before it?", "vi": "Sắc độ là một đường tròn, và đỏ thuần nằm ở 0. Những sắc độ nào nằm ngay trước nó?"},
+    {"en": "Test each rule with two reds, $H = 5$ and $H = 355$. A good rule takes both.", "vi": "Hãy thử từng quy tắc với hai màu đỏ, $H = 5$ và $H = 355$. Quy tắc đúng phải lấy được cả hai."},
 ]

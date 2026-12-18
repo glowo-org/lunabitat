@@ -31,6 +31,6 @@ WHY = {
     "vi": r"Từ tâm đầu tới tâm cuối là {{ n_in - 1 }} điểm ảnh của ảnh vào, đi trong {{ n_out - 1 }} bước: $\tfrac{ {{ n_in - 1 }} }{ {{ n_out - 1 }} } = {{ answer | num }}$.",
 }
 HINTS = [
-    {"en": "Count the steps between the centres, not the pixels.", "vi": "Hãy đếm số bước giữa các tâm, không phải số điểm ảnh."},
-    {"en": "{{ n_in }} pixels have ${{ n_in }} - 1$ steps, {{ n_out }} samples have ${{ n_out }} - 1$.", "vi": "{{ n_in }} điểm ảnh có ${{ n_in }} - 1$ bước, {{ n_out }} mẫu có ${{ n_out }} - 1$ bước."},
+    {"en": "The samples run from the first input centre to the last one. How far is that, in input pixels? It is not {{ n_in }}.", "vi": "Các mẫu chạy từ tâm đầu tới tâm cuối của ảnh vào. Quãng đó dài bao nhiêu điểm ảnh vào? Không phải {{ n_in }}."},
+    {"en": "Between the first and the last of $n$ points there are $n - 1$ steps. Count them in the input and in the output, then divide.", "vi": "Từ điểm đầu tới điểm cuối của $n$ điểm có $n - 1$ bước. Đếm số bước ở ảnh vào và ở ảnh ra, rồi chia."},
 ]

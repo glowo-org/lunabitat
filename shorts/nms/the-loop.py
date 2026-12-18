@@ -16,6 +16,6 @@ WHY = {
     "vi": "Chỉ xếp một lần. Sau đó, hộp đầu tiên còn lại luôn là hộp tốt nhất chưa bị ai loại.",
 }
 HINTS = [
-    {"en": "One step happens only once, before everything else.", "vi": "Có một bước chỉ làm một lần, trước mọi bước khác."},
-    {"en": "You can only compare with a box after you have kept it.", "vi": "Chỉ so được với một hộp sau khi đã giữ nó."},
+    {"en": "One step is done only once, before the loop starts. Which one?", "vi": "Có một bước chỉ làm một lần, trước khi vào vòng lặp. Đó là bước nào?"},
+    {"en": "In the loop, an IoU needs a box to compare with. And no box can be removed before its IoU is known.", "vi": "Trong vòng lặp, muốn tính IoU phải có sẵn một hộp để so. Và chưa biết IoU thì chưa thể bỏ hộp nào."},
 ]

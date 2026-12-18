@@ -47,6 +47,6 @@ LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[
 BAD = "bad"
 WHY = {"en": "{{ en }} It should be `{{ fixed }}`.", "vi": "{{ vi }} Dòng đúng là `{{ fixed }}`."}
 HINTS = [
-    {"en": "Output pixel $i$ has its centre at $i + 0.5$. Follow output pixel 0 through the lines.", "vi": "Điểm ảnh ra $i$ có tâm tại $i + 0.5$. Hãy theo điểm ảnh ra số 0 qua từng dòng."},
-    {"en": "A point at 1.7 from the left edge lies in pixel 1. Which way do you round?", "vi": "Một điểm cách mép trái 1.7 thì nằm trong điểm ảnh 1. Vậy làm tròn về phía nào?"},
+    {"en": "Follow output pixel 0 through the code. Where should its centre fall on the input, and which input pixel is that?", "vi": "Theo dõi điểm ảnh ra số 0 qua từng dòng. Tâm của nó phải rơi vào đâu trên ảnh vào, và đó là điểm ảnh vào nào?"},
+    {"en": "Its centre is $0.5 \\cdot \\tfrac{ {{ a }} }{ {{ b }} }$ from the left edge. Measured from there, input pixel $k$ covers $k$ to $k + 1$.", "vi": "Tâm của nó cách mép trái $0.5 \\cdot \\tfrac{ {{ a }} }{ {{ b }} }$. Tính từ mép đó, điểm ảnh vào số $k$ phủ từ $k$ đến $k + 1$."},
 ]

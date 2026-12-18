@@ -42,6 +42,6 @@ WHY = {
     "vi": "Hãy hỏi: hình vuông có lọt vào {{ 'khe' if closing else 'dải' }} không? Nó cần {{ k }} điểm ảnh. Với {{ answer }} điểm ảnh trở xuống thì không lọt, và {{ 'khe bị lấp' if closing else 'dải bị xoá' }}.",
 }
 HINTS = [
-    {"en": "{% if closing %}Closing fills every black part that the square does not fit into.{% else %}Opening removes every white part that the square does not fit into.{% endif %}", "vi": "{% if closing %}Phép đóng lấp mọi phần đen mà hình vuông không lọt vào được.{% else %}Phép mở xoá mọi phần trắng mà hình vuông không lọt vào được.{% endif %}"},
-    {"en": "The square just fits when $d$ is as wide as the square. Go one lower.", "vi": "Hình vuông vừa lọt khi $d$ rộng đúng bằng nó. Lùi xuống một."},
+    {"en": "Does the ${{ k }} \\times {{ k }}$ square fit into the {{ 'black gap' if closing else 'white stripe' }}? That decides whether the {{ 'gap' if closing else 'stripe' }} stays.", "vi": "Hình vuông ${{ k }} \\times {{ k }}$ có lọt vào {{ 'khe đen' if closing else 'dải trắng' }} không? Điều đó quyết định {{ 'khe' if closing else 'dải' }} có còn lại hay không."},
+    {"en": "At which width does the square just fit in? You want the widest {{ 'gap' if closing else 'stripe' }} where it still does not.", "vi": "Rộng bao nhiêu thì hình vuông vừa lọt vào? Bạn cần {{ 'khe' if closing else 'dải' }} rộng nhất mà nó vẫn chưa lọt."},
 ]

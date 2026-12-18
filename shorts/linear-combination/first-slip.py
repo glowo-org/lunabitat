@@ -43,6 +43,6 @@ WHY = {
     "vi": r"{% if bad == 0 %}${{ c }}$ nhân vào cả hai phần tử, không chỉ phần tử đầu.{% elif bad == 1 %}Trừ đi ${{ v[1] }}$ là cộng thêm ${{ -v[1] }}$.{% else %}Phần tử thứ nhất bị lật dấu.{% endif %} Kết quả đúng là $({{ answer | join(', ') }})$.",
 }
 HINTS = [
-    {"en": "Work it out yourself, one line at a time, and compare.", "vi": "Hãy tự tính từng dòng rồi so sánh."},
-    {"en": "Two things go wrong easily: the factor must reach both entries, and taking away a negative number adds.", "vi": "Hai chỗ dễ sai: thừa số phải nhân cả hai phần tử, và trừ một số âm là cộng."},
+    {"en": "Compare each line with the one before it, one entry at a time. Watch the factor and the signs.", "vi": "So từng dòng với dòng ngay trước nó, mỗi lần một phần tử. Để ý hệ số nhân và các dấu."},
+    {"en": "Do it yourself: the first entry is ${{ c }} \\cdot {{ u[0] }} - {{ v[0] }}$, the second is ${{ c }} \\cdot {{ u[1] }} - ({{ v[1] }})$. Where does the work stop agreeing?", "vi": "Tự tính thử: phần tử thứ nhất là ${{ c }} \\cdot {{ u[0] }} - {{ v[0] }}$, phần tử thứ hai là ${{ c }} \\cdot {{ u[1] }} - ({{ v[1] }})$. Từ dòng nào thì bài làm không còn khớp?"},
 ]

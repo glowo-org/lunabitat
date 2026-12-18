@@ -33,6 +33,6 @@ WHY = {
     "vi": "Điểm ảnh gần mép bị mất, vì hình vuông quanh nó thò ra ngoài phần trắng. Mỗi cạnh lùi vào {{ r }}, còn lại ${{ nw }} \\times {{ nh }} = {{ answer }}$.",
 }
 HINTS = [
-    {"en": "A pixel stays only if the whole square around it is white.", "vi": "Một điểm ảnh chỉ ở lại nếu cả hình vuông quanh nó đều trắng."},
-    {"en": "So every side moves in by half the square, rounded down. Each direction loses that twice.", "vi": "Nên mỗi cạnh lùi vào nửa hình vuông, làm tròn xuống. Mỗi chiều mất hai lần như vậy."},
+    {"en": "A pixel stays white only if the whole ${{ k }} \\times {{ k }}$ square around it is white. Which pixels of the rectangle fail?", "vi": "Một điểm ảnh chỉ còn trắng nếu cả hình vuông ${{ k }} \\times {{ k }}$ quanh nó đều trắng. Những điểm nào của hình chữ nhật không đạt?"},
+    {"en": "The square reaches {{ r }} pixel{{ 's' if r > 1 }} out from its centre, so every side of the rectangle moves in by that much. Find the new width and height.", "vi": "Từ tâm, hình vuông vươn ra {{ r }} điểm ảnh, nên mỗi cạnh của hình chữ nhật lùi vào chừng đó. Hãy tìm chiều rộng và chiều cao mới."},
 ]

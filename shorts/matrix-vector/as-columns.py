@@ -43,6 +43,6 @@ WHY = {
     "vi": "Hai cách đọc cùng một phép nhân: đi dọc theo các cột, $x_1 a_1 + x_2 a_2$, hoặc từng hàng của $A$ gặp $x$.",
 }
 HINTS = [
-    {"en": "There are two ways to read the product: by columns, or by rows.", "vi": "Có hai cách đọc phép nhân: theo cột, hoặc theo hàng."},
-    {"en": "By columns: $x_1$ times the first column plus $x_2$ times the second. By rows: each row of $A$ meets $x$.", "vi": "Theo cột: $x_1$ lần cột thứ nhất cộng $x_2$ lần cột thứ hai. Theo hàng: mỗi hàng của $A$ gặp $x$."},
+    {"en": "There are two kinds of options: some mix two vectors, others work out each entry. In each one, do the numbers come from rows or from columns of $A$?", "vi": "Có hai kiểu biểu thức: kiểu trộn hai vectơ, và kiểu tính từng phần tử. Trong mỗi biểu thức, các số được lấy theo hàng hay theo cột của $A$?"},
+    {"en": "A mix takes the columns of $A$, with the first entry of $x$ on the first column. A single entry takes one row of $A$ and the whole $x$.", "vi": "Kiểu trộn lấy các cột của $A$, phần tử thứ nhất của $x$ đi với cột thứ nhất. Kiểu tính từng phần tử lấy một hàng của $A$ và cả $x$."},
 ]

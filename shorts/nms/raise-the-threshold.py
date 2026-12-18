@@ -37,6 +37,6 @@ WHY = {
     "vi": "Ngưỡng cho biết được phép chồng nhau bao nhiêu. {% if up %}Cho phép nhiều hơn thì các bản gần trùng với hộp đã giữ sống sót.{% else %}Cho phép ít hơn thì một vật thật đứng cạnh vật khác bị coi là bản trùng.{% endif %}",
 }
 HINTS = [
-    {"en": "A box goes when its IoU with a kept one is above the threshold.", "vi": "Một hộp bị loại khi IoU của nó với hộp đã giữ vượt ngưỡng."},
-    {"en": "With {{ b }} instead of {{ a }}, do more boxes go, or fewer?", "vi": "Với {{ b }} thay vì {{ a }}, sẽ có nhiều hộp bị loại hơn hay ít hơn?"},
+    {"en": "What does NMS do with a box whose IoU with a kept box is above the threshold?", "vi": "NMS làm gì với một hộp có IoU với một hộp đã giữ cao hơn ngưỡng?"},
+    {"en": "Take two boxes with IoU 0.6. What happens to the weaker one at threshold {{ a }}, and what at {{ b }}?", "vi": "Lấy hai hộp có IoU 0.6. Hộp yếu hơn sẽ thế nào với ngưỡng {{ a }}, và thế nào với ngưỡng {{ b }}?"},
 ]

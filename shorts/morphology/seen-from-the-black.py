@@ -18,6 +18,5 @@ WHY = {
     "vi": "Một điểm ảnh thành đen ngay khi hình vuông quanh nó có một điểm đen: đó chính là quy tắc của phép giãn, đọc cho màu đen.",
 }
 HINTS = [
-    {"en": "Every pixel is either white or black.", "vi": "Điểm ảnh nào cũng hoặc trắng hoặc đen."},
-    {"en": "Erosion takes a layer off the white, also around the hole. What colour do those pixels get?", "vi": "Phép co lấy đi một lớp của phần trắng, kể cả quanh cái lỗ. Các điểm ảnh đó thành màu gì?"},
+    {"en": "Every pixel is either white or black. Erosion takes a layer off the white, also around the hole. What colour do those pixels get?", "vi": "Điểm ảnh nào cũng hoặc trắng hoặc đen. Phép co lấy đi một lớp trắng, kể cả quanh cái lỗ. Các điểm ảnh đó thành màu gì?"},
 ]

@@ -38,6 +38,6 @@ WHY = {
     "vi": r"$S = \tfrac{\max - \min}{\max} = \tfrac{ {{ mx | num }} - {{ mn | num }} }{ {{ mx | num }} } = {{ answer | num }}$. Kênh ở giữa không ảnh hưởng.",
 }
 HINTS = [
-    {"en": "You need only the largest and the smallest channel.", "vi": "Bạn chỉ cần kênh lớn nhất và kênh nhỏ nhất."},
-    {"en": "Their difference, divided by the largest.", "vi": "Lấy hiệu của chúng chia cho kênh lớn nhất."},
+    {"en": "The saturation compares the largest channel with the smallest. Which two numbers are they here?", "vi": "Độ bão hoà so kênh lớn nhất với kênh nhỏ nhất. Ở đây đó là hai số nào?"},
+    {"en": "Take the difference of {{ mx | num }} and {{ mn | num }}. What fraction of the largest channel is that?", "vi": "Lấy hiệu của {{ mx | num }} và {{ mn | num }}. Hiệu đó bằng bao nhiêu phần của kênh lớn nhất?"},
 ]

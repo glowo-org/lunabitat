@@ -67,6 +67,6 @@ WHY = {
     "vi": "A được giữ trước. {% if b_gone %}Nó loại B, và hộp đã bị loại thì không loại được ai: C chỉ cần không chồng quá nhiều lên A.{% else %}B chồng lên A nhưng không quá ngưỡng, nên ở lại. C phải không chồng quá nhiều lên cả hai.{% endif %}",
 }
 HINTS = [
-    {"en": "A has the best score, so it is kept. Which boxes does it remove?", "vi": "A có điểm cao nhất nên được giữ. Nó loại những hộp nào?"},
-    {"en": "Then the next box that is left. A box already removed cannot remove another.", "vi": "Rồi tới hộp kế tiếp còn lại. Hộp đã bị loại thì không loại được hộp khác."},
+    {"en": "Go in the order of the scores. A is kept. Does A remove B?", "vi": "Đi theo thứ tự điểm số. A được giữ. A có loại B không?"},
+    {"en": "Now C. Compare it only with the boxes that were kept: a box that is already removed removes nothing.", "vi": "Giờ tới C. Chỉ so nó với các hộp đã được giữ: hộp đã bị loại thì không loại được ai."},
 ]

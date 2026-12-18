@@ -31,6 +31,6 @@ WHY = {
     "vi": "Mỗi điểm ảnh nở thành một hình vuông ${{ k }} \\times {{ k }}$. {% if shared %}Gộp lại chúng rộng {{ width }} và cao {{ k }}: {{ answer }}.{% else %}Chúng không chồng lên nhau: $2 \\cdot {{ k * k }} = {{ answer }}$.{% endif %}",
 }
 HINTS = [
-    {"en": "A dilation turns each white pixel into a square of ${{ k }} \\times {{ k }}$.", "vi": "Phép giãn biến mỗi điểm ảnh trắng thành một hình vuông ${{ k }} \\times {{ k }}$."},
-    {"en": "Do the two squares overlap? Count shared pixels once.", "vi": "Hai hình vuông có chồng lên nhau không? Phần chung chỉ đếm một lần."},
+    {"en": "What does a single white pixel turn into under this dilation?", "vi": "Dưới phép giãn này, một điểm trắng đơn lẻ biến thành hình gì?"},
+    {"en": "Each one becomes a ${{ k }} \\times {{ k }}$ square around itself, and the two centres are {{ d }} column{{ 's' if d > 1 }} apart. Do the squares overlap?", "vi": "Mỗi điểm thành một hình vuông ${{ k }} \\times {{ k }}$ quanh nó, và hai tâm cách nhau {{ d }} cột. Hai hình vuông có chồng lên nhau không?"},
 ]

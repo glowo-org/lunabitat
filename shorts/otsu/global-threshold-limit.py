@@ -44,6 +44,6 @@ WHY = {
     "vi": "Ngưỡng phải từ {{ top }} trở lên thì cả nền mới nằm trong lớp 0. Khi đó các điểm ảnh của vật có giá trị {{ dark }} cũng rơi vào lớp 0.",
 }
 HINTS = [
-    {"en": "The threshold must be at least as high as the brightest background pixel.", "vi": "Ngưỡng phải ít nhất bằng điểm ảnh nền sáng nhất."},
-    {"en": "So every object pixel must be brighter than {{ top }}.", "vi": "Nên mọi điểm ảnh của vật phải sáng hơn {{ top }}."},
+    {"en": "First think of the background only. What is the lowest threshold that keeps all of it in the lower class?", "vi": "Trước hết chỉ xét nền. Ngưỡng thấp nhất giữ được cả nền ở lớp dưới là bao nhiêu?"},
+    {"en": "The threshold has to be {{ top }} or more. Now every object value must be above it, also the darkest one.", "vi": "Ngưỡng phải từ {{ top }} trở lên. Giờ mọi giá trị của vật phải lớn hơn ngưỡng, kể cả giá trị tối nhất."},
 ]

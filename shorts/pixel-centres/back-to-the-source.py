@@ -34,6 +34,6 @@ WHY = {
     "vi": r"$({{ i }} + 0.5) \cdot {{ scale | num }} - 0.5 = {{ answer | num }}$: ra tới tâm, nhân tỉ lệ, rồi lùi từ tâm về.",
 }
 HINTS = [
-    {"en": "Pixel $i$ has its centre half a pixel after its left edge.", "vi": "Tâm của điểm ảnh $i$ nằm sau mép trái của nó nửa điểm ảnh."},
-    {"en": "Add 0.5, multiply by ${{ n_in }} / {{ n_out }}$, then take 0.5 off again.", "vi": "Cộng 0.5, nhân với ${{ n_in }} / {{ n_out }}$, rồi lại trừ 0.5."},
+    {"en": "Both rows are equally long. Measure from their left edge: how many input pixels away is the centre of output pixel {{ i }}?", "vi": "Hai hàng dài bằng nhau. Hãy đo từ mép trái: tâm của điểm ảnh ra số {{ i }} cách mép bao nhiêu điểm ảnh vào?"},
+    {"en": "It is $({{ i }} + 0.5) \\cdot {{ scale | num }}$ from the left edge. But coordinate 0 is not the edge, it is the centre of input pixel 0.", "vi": "Nó cách mép trái $({{ i }} + 0.5) \\cdot {{ scale | num }}$. Nhưng toạ độ 0 không phải là mép, mà là tâm của điểm ảnh vào số 0."},
 ]
