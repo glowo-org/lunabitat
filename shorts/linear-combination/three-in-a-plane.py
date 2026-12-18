@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "Three arrows in the plane, no two on the same line. In how many ways can you write a given $b$ as $c_1 a_1 + c_2 a_2 + c_3 a_3$?",
@@ -10,7 +11,7 @@ ASK = {
 RIGHT = {"en": "infinitely many", "vi": "vô số cách"}
 WRONG = [
     ({"en": "exactly one", "vi": "đúng một cách"}, {"en": "That is true for two arrows. The third one adds freedom.", "vi": "Điều đó đúng với hai mũi tên. Mũi tên thứ ba cho thêm tự do."}),
-    ({"en": "exactly three", "vi": "đúng ba cách"}, {"en": "Those are the ways that leave one arrow out. There are many in between.", "vi": "Đó là các cách bỏ hẳn một mũi tên. Còn rất nhiều cách ở giữa."}),
+    ({"en": "exactly three", "vi": "đúng ba cách"}, {"en": "You can leave one arrow out, but you can also mix all three, in endlessly many ways.", "vi": "Bạn có thể bỏ một mũi tên, nhưng cũng có thể trộn cả ba, theo vô số cách."}),
     ({"en": "none, for most $b$", "vi": "không cách nào, với hầu hết $b$"}, {"en": "Two of them already reach the whole plane.", "vi": "Chỉ hai trong số chúng đã tới được cả mặt phẳng."}),
 ]
 WHY = {

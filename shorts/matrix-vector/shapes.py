@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 COUNT = 8
 
 
@@ -24,8 +25,8 @@ RIGHT = {"en": "$x$ has {{ n }}, $y$ has {{ m }}", "vi": "$x$ có {{ n }}, $y$ c
 WRONG = [
     ({"en": "$x$ has {{ m }}, $y$ has {{ n }}", "vi": "$x$ có {{ m }}, $y$ có {{ n }}"},
      {"en": "The other way round: $x$ needs one entry per column.", "vi": "Ngược lại: $x$ cần một phần tử cho mỗi cột."}),
-    ({"en": "both have {{ n }}", "vi": "cả hai có {{ n }}"}, {"en": "$y$ is built from columns, and a column has {{ m }} entries.", "vi": "$y$ dựng từ các cột, và mỗi cột có {{ m }} phần tử."}),
-    ({"en": "both have {{ m }}", "vi": "cả hai có {{ m }}"}, {"en": "$x$ needs one entry per column, and there are {{ n }}.", "vi": "$x$ cần một phần tử cho mỗi cột, và có {{ n }} cột."}),
+    ({"en": "both have {{ n }}", "vi": "cả hai đều có {{ n }}"}, {"en": "$y$ is built from columns, and a column has {{ m }} entries.", "vi": "$y$ dựng từ các cột, và mỗi cột có {{ m }} phần tử."}),
+    ({"en": "both have {{ m }}", "vi": "cả hai đều có {{ m }}"}, {"en": "$x$ needs one entry per column, and there are {{ n }}.", "vi": "$x$ cần một phần tử cho mỗi cột, và có {{ n }} cột."}),
 ]
 WHY = {
     "en": "$x$ has one weight for each of the {{ n }} columns. $y$ is a mix of columns, so it is as tall as a column: {{ m }}.",

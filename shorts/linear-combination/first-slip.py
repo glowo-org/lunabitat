@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -28,8 +29,8 @@ def check(p):
 
 
 ASK = {
-    "en": r"Someone works out ${{ c }}{{ u | tex }} - {{ v | tex }}$. Which line has the mistake?",
-    "vi": r"Một người tính ${{ c }}{{ u | tex }} - {{ v | tex }}$. Dòng nào bị sai?",
+    "en": r"Someone works out ${{ c }}{{ u | tex }} - {{ v | tex }}$. Which line makes the mistake?",
+    "vi": r"Một người tính ${{ c }}{{ u | tex }} - {{ v | tex }}$. Lỗi nằm ở dòng nào?",
 }
 LINES = [
     r"$= {{ scaled | tex }} - {{ v | tex }}$",

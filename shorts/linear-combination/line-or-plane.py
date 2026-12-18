@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 COUNT = 10
 
 
@@ -31,10 +32,10 @@ WRONG = [
     ({lang: "{% if flat %}" + PLANE[lang] + "{% else %}" + LINE[lang] + "{% endif %}" for lang in LINE},
      {"en": "{% if flat %}Look again: one is a multiple of the other.{% else %}Look again: neither is a multiple of the other.{% endif %}",
       "vi": "{% if flat %}Nhìn lại: vectơ này là bội của vectơ kia.{% else %}Nhìn lại: không vectơ nào là bội của vectơ kia.{% endif %}"}),
-    ({"en": "the triangle between the two arrows", "vi": "tam giác nằm giữa hai mũi tên"},
+    ({"en": "only the part between the two arrows", "vi": "chỉ phần nằm giữa hai mũi tên"},
      {"en": "The weights may be negative or large, so nothing stops at the arrow tips.", "vi": "Hệ số có thể âm hoặc rất lớn, nên không có gì dừng lại ở đầu mũi tên."}),
 ]
 WHY = {
-    "en": r"{% if flat %}$a_2 = {{ k }}\,a_1$, so every step along $a_2$ is also a step along $a_1$: you never leave that line.{% else %}The two point along different lines, so together they reach every point.{% endif %}",
-    "vi": r"{% if flat %}$a_2 = {{ k }}\,a_1$, nên mỗi bước dọc theo $a_2$ cũng là một bước dọc theo $a_1$: bạn không bao giờ rời khỏi đường thẳng đó.{% else %}Hai vectơ nằm trên hai đường thẳng khác nhau, nên cùng nhau chúng tới được mọi điểm.{% endif %}",
+    "en": r"{% if flat %}$a_2 = {{ '-' if k == -1 else k }}\,a_1$, so every step along $a_2$ is also a step along $a_1$: you never leave that line.{% else %}The two point along different lines, so together they reach every point.{% endif %}",
+    "vi": r"{% if flat %}$a_2 = {{ '-' if k == -1 else k }}\,a_1$, nên mỗi bước dọc theo $a_2$ cũng là một bước dọc theo $a_1$: bạn không bao giờ rời khỏi đường thẳng đó.{% else %}Hai vectơ nằm trên hai đường thẳng khác nhau, nên cùng nhau chúng tới được mọi điểm.{% endif %}",
 }

@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -9,9 +10,9 @@ def make(rng):
         w = [[0.25, 0.5, 0.25], [0.5, 0.25, 0.25], [0.25, 0.25, 0.5]][int(rng.integers(3))]
         x = [int(v) for v in rng.choice([20, 40, 60, 80, 100, 120, 160, 200], 3, replace=False)]
         y = sum(a * b for a, b in zip(w, x))
-        mean, last = sum(x) / 3, sum(a * b for a, b in zip(w[::-1], x))
+        mean, last = sum(x) / 3, sum(a * b for a, b in zip(w[1:] + w[:1], x))
         if y == int(y) and abs(mean - y) > 1 and last != y:
-            return {"w": w, "x": x, "y": int(y), "flipped": last}
+            return {"w": w, "x": x, "y": int(y), "shifted": last}
 
 
 def check(p):
@@ -21,12 +22,12 @@ def check(p):
 
 
 ASK = {
-    "en": r"A row of a colour matrix is $({{ w | join(', ') }})$. The pixel is $(R, G, B) = ({{ x | join(', ') }})$. What does this row give?",
-    "vi": r"Một hàng của ma trận đổi màu là $({{ w | join(', ') }})$. Pixel là $(R, G, B) = ({{ x | join(', ') }})$. Hàng này cho giá trị nào?",
+    "en": r"One row of a colour correction matrix is $({{ w | join(', ') }})$. The pixel is $(R, G, B) = ({{ x | join(', ') }})$. What output value does this row give?",
+    "vi": r"Một hàng của ma trận hiệu chỉnh màu là $({{ w | join(', ') }})$. Điểm ảnh có $(R, G, B) = ({{ x | join(', ') }})$. Hàng này cho giá trị đầu ra bao nhiêu?",
 }
 ANSWER = "y"
-SLIPS = [("flipped", {"en": "The weights went in from the wrong end: the first one belongs to $R$.", "vi": "Các hệ số bị lấy ngược: hệ số đầu tiên là của $R$."})]
+SLIPS = [("shifted", {"en": "The weights went to the wrong channels: the first belongs to $R$, the second to $G$, the third to $B$.", "vi": "Các hệ số bị gán nhầm kênh: hệ số đầu là của $R$, thứ hai của $G$, thứ ba của $B$."})]
 WHY = {
-    "en": r"Row times pixel: ${{ w[0] }} \cdot {{ x[0] }} + {{ w[1] }} \cdot {{ x[1] }} + {{ w[2] }} \cdot {{ x[2] }} = {{ y }}$. Each row of a colour matrix makes one output channel.",
-    "vi": r"Hàng nhân pixel: ${{ w[0] }} \cdot {{ x[0] }} + {{ w[1] }} \cdot {{ x[1] }} + {{ w[2] }} \cdot {{ x[2] }} = {{ y }}$. Mỗi hàng của ma trận đổi màu tạo ra một kênh đầu ra.",
+    "en": r"Row times pixel: ${{ w[0] }} \cdot {{ x[0] }} + {{ w[1] }} \cdot {{ x[1] }} + {{ w[2] }} \cdot {{ x[2] }} = {{ y }}$. Each row of a colour correction matrix makes one output channel.",
+    "vi": r"Hàng nhân điểm ảnh: ${{ w[0] }} \cdot {{ x[0] }} + {{ w[1] }} \cdot {{ x[1] }} + {{ w[2] }} \cdot {{ x[2] }} = {{ y }}$. Mỗi hàng của ma trận hiệu chỉnh màu tạo ra một kênh đầu ra.",
 }

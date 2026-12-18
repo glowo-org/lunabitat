@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "Which of these maps keep the length of every arrow? Tick all.",
@@ -14,7 +15,7 @@ RIGHT = [
 WRONG = [
     (r"$\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$", {"en": "The shear keeps areas, but it stretches $(0, 1)$ to $(1, 1)$.", "vi": "Phép trượt giữ diện tích, nhưng nó kéo $(0, 1)$ thành $(1, 1)$."}),
     (r"$\begin{bmatrix} 2 & 0 \\ 0 & \tfrac{1}{2} \end{bmatrix}$", {"en": "Twice as wide and half as tall keeps areas, not lengths.", "vi": "Rộng gấp đôi và cao một nửa thì giữ diện tích, không giữ độ dài."}),
-    (r"$\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}$", {"en": "It does turn by $45^\\circ$, but its columns have length $\\sqrt{2}$: it also enlarges.", "vi": "Nó có quay $45^\\circ$, nhưng các cột của nó dài $\\sqrt{2}$: nó còn phóng to."}),
+    (r"$\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}$", {"en": "The one with columns $(1, 1)$ and $(-1, 1)$ does turn by $45^\\circ$, but those columns have length $\\sqrt{2}$: it also enlarges.", "vi": "Ma trận có hai cột $(1, 1)$ và $(-1, 1)$ có quay $45^\\circ$, nhưng hai cột đó dài $\\sqrt{2}$: nó còn phóng to."}),
 ]
 WHY = {
     "en": "Rotations and reflections do. You can see it in the columns: each has length 1 and they are perpendicular.",

@@ -2,7 +2,7 @@
 
 Questions that take 10 to 30 seconds (F-012). They keep a skill alive that the learner got by solving a whole problem: the web picks one by what is about to fade, the learner answers, and the answer updates the memory of that skill (M-009). They do not teach and do not prove mastery; problems and block gates do.
 
-One question is one Python file, `shorts/<skill>/<name>.py`, where `<skill>` is an id from `problems/syllabus/`. `judge/shorts.py` documents every field. The shortest way in is to read `matrix-vector/one-entry.py` (number), `linear-combination/line-or-plane.py` (choice), `transforms-2d/which-picture.py` (pictures), `transforms-2d/turn-about-a-point.py` (order), `linear-combination/first-slip.py` (line) and `transforms-2d/keeps-lengths.py` (multi).
+One question is one Python file, `shorts/<skill>/<name>.py`, where `<skill>` is an id from `problems/syllabus/`. `judge/shorts.py` documents every field. The shortest way in is to read `matrix-vector/one-entry.py` (number), `linear-combination/line-or-plane.py` (choice, with words that change with the version), `transforms-2d/which-picture.py` (pictures), `transforms-2d/turn-about-a-point.py` (order), `linear-combination/first-slip.py` (line) and `transforms-2d/keeps-lengths.py` (multi).
 
 ```bash
 uv run judge/judge.py verify-shorts [skill…]   # the checks; CI runs them on all
@@ -25,7 +25,7 @@ With the dev server up, `/dev/shorts?skill=<skill>&n=3` shows each question with
 
 ## A set for one skill
 
-Eight to ten questions, at least three kinds, at most half of them `choice`, most with a `make`, one or two with `ALSO`, one with a figure when the skill can be drawn. No two that ask the same thing in other words.
+Eight to ten questions, at least three kinds, at most half of them `choice`, most with a `make`, one or two with `ALSO` when there is a neighbouring skill to mix in (not a prerequisite: those are learnt anyway), one with a figure when the skill can be drawn. No two that ask the same thing in other words.
 
 ## Who writes them
 

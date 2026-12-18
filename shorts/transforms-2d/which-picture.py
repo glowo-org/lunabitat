@@ -4,6 +4,7 @@ from draw import Plane
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 COUNT = 9
 
 F = [(0, 0), (0.5, 0), (0.5, 1), (1.2, 1), (1.2, 1.5), (0.5, 1.5), (0.5, 2), (1.6, 2), (1.6, 2.5), (0, 2.5)]
@@ -32,7 +33,12 @@ def make(rng):
 
 
 def check(p):
-    assert p["maps"][0] == p["M"] and len({str(m) for m in p["maps"]}) == 4
+    import numpy as np
+
+    # where the tip of the top arm and the foot of the stem land, as drawn
+    tip, M = np.array([1.6, 2.5]), np.array(p["M"])
+    land = [tuple(np.round([m[0][0] * tip[0] + m[0][1] * tip[1], m[1][0] * tip[0] + m[1][1] * tip[1]], 6)) for m in p["maps"]]
+    assert land[0] == tuple(np.round(M @ tip, 6)) and len(set(land)) == 4
 
 
 def figures(p, lang):
@@ -52,7 +58,12 @@ ASK = {
     "vi": r"Chữ F nét đứt đi qua ${{ M | tex }}$, với $y$ hướng lên. Hình nào cho thấy kết quả?",
 }
 RIGHT = "![](figure:right)"
-WRONG = ["![](figure:wrong0)", "![](figure:wrong1)", "![](figure:wrong2)"]
+WRONG = [
+    ("![](figure:wrong%d)" % (k - 1),
+     {"en": "In that picture the arms point along $({{ maps[%d][0][0] }}, {{ maps[%d][1][0] }})$ and the stem along $({{ maps[%d][0][1] }}, {{ maps[%d][1][1] }})$." % (k, k, k, k),
+      "vi": "Trong hình đó, các nét ngang hướng theo $({{ maps[%d][0][0] }}, {{ maps[%d][1][0] }})$ và nét đứng hướng theo $({{ maps[%d][0][1] }}, {{ maps[%d][1][1] }})$." % (k, k, k, k)})
+    for k in (1, 2, 3)
+]
 WHY = {
     "en": "Follow two directions. The arms of the F point along $(1, 0)$, so now they point along the first column, $({{ M[0][0] }}, {{ M[1][0] }})$. Its stem points along the second, $({{ M[0][1] }}, {{ M[1][1] }})$.",
     "vi": "Theo dõi hai hướng. Các nét ngang của chữ F nằm theo $(1, 0)$, nên giờ chúng nằm theo cột thứ nhất, $({{ M[0][0] }}, {{ M[1][0] }})$. Nét đứng nằm theo cột thứ hai, $({{ M[0][1] }}, {{ M[1][1] }})$.",

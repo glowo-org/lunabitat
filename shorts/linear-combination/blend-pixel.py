@@ -1,7 +1,8 @@
 """One pixel of a weighted blend of two images."""
 KIND = "number"
-SECONDS = 15
+SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -19,11 +20,11 @@ def check(p):
 
 ASK = {
     "en": r"Two photos are blended as ${{ wa }}\,A + {{ wb }}\,B$. At one pixel, $A = {{ a }}$ and $B = {{ b }}$. What is the blended value?",
-    "vi": r"Hai ảnh được trộn theo ${{ wa }}\,A + {{ wb }}\,B$. Tại một pixel, $A = {{ a }}$ và $B = {{ b }}$. Giá trị sau khi trộn là bao nhiêu?",
+    "vi": r"Hai ảnh được trộn theo ${{ wa }}\,A + {{ wb }}\,B$. Tại một điểm ảnh, $A = {{ a }}$ và $B = {{ b }}$. Giá trị sau khi trộn là bao nhiêu?",
 }
 ANSWER = "answer"
 SLIPS = [("swapped", {"en": "The two weights changed places: $A$ goes with ${{ wa }}$.", "vi": "Hai hệ số bị đổi chỗ: $A$ đi với ${{ wa }}$."})]
 WHY = {
-    "en": r"${{ wa }} \cdot {{ a }} + {{ wb }} \cdot {{ b }} = {{ answer | num }}$. The weights add up to 1, so the result always lies between the two values.",
-    "vi": r"${{ wa }} \cdot {{ a }} + {{ wb }} \cdot {{ b }} = {{ answer | num }}$. Hai hệ số cộng lại bằng 1, nên kết quả luôn nằm giữa hai giá trị.",
+    "en": r"${{ wa }} \cdot {{ a }} + {{ wb }} \cdot {{ b }} = {{ answer | num }}$. Both weights are positive and add up to 1, so the result lies between the two values.",
+    "vi": r"${{ wa }} \cdot {{ a }} + {{ wb }} \cdot {{ b }} = {{ answer | num }}$. Hai hệ số đều dương và cộng lại bằng 1, nên kết quả nằm giữa hai giá trị.",
 }

@@ -18,6 +18,8 @@ updated: 2026-12-18
 
 **Done**: memory model and view (94b36b6); bank, checks, page, picker and memory feed; 24 questions on `linear-combination`, `matrix-vector`, `transforms-2d`; `web/scripts/e2e-shorts.mjs`.
 
-**Next**: an independent review of the 24 (Opus, answering blind first), apply it, then ask before pushing. `DEPLOY`: migration 009 runs with the deploy. After that, fill the pilot to about 100.
+Reviewed (2026-12-18): an Opus reviewer answered 82 entries blind, all as the keys; its findings are applied. Five questions became another kind in doing so and go with the next review (no `REVIEWER` yet): `find-the-weights`, `split-the-input`, `as-columns`, `quarter-turn`, `matrix-from-images`.
+
+**Next**: ask the owner to push and open the PR (branches `claude/newest-first`, `claude/skill-memory`, `claude/shorts` are stacked; one PR from the last). Migration 009 runs with the deploy. Then fill the pilot to about 100, with the brief for GPT-6.3 Astra on one or two skills.
 
 **Open with the owner**: on production they have learnt only 3 of the 12 planned linear-algebra skills; most fading skills are CV. Ask whether the pilot should take the skills they have learnt instead.

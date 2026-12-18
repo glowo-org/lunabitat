@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 12
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -21,13 +22,13 @@ def check(p):
 
 
 ASK = {
-    "en": "$A$ has three columns. Which $x$ makes $Ax$ exactly {{ j }} times column {{ k }}?",
-    "vi": "$A$ có ba cột. Với $x$ nào thì $Ax$ đúng bằng {{ j }} lần cột {{ k }}?",
+    "en": "$A$ has three columns. Which $x$ makes $Ax$ equal to {{ j }} times column {{ k }}, whatever $A$ is?",
+    "vi": "$A$ có ba cột. Với $x$ nào thì $Ax$ luôn bằng {{ j }} lần cột {{ k }}, dù $A$ là ma trận nào?",
 }
 RIGHT = "${{ right | tex }}$"
 WRONG = [
     ("${{ wrong[0] | tex }}$", {"en": "That picks a different column.", "vi": "Cách đó lấy ra một cột khác."}),
-    ("${{ wrong[1] | tex }}$", {"en": "That adds up all three columns.", "vi": "Cách đó cộng cả ba cột lại."}),
+    ("${{ wrong[1] | tex }}$", {"en": "That is {{ j }} times the sum of all three columns.", "vi": "Đó là {{ j }} lần tổng của cả ba cột."}),
     ("${{ wrong[2] | tex }}$",
      {"en": "{% if swapped %}The place of the entry names the column; its size says how many times.{% else %}That gives the column once, not {{ j }} times.{% endif %}",
       "vi": "{% if swapped %}Vị trí của phần tử chỉ ra cột; độ lớn của nó cho biết bao nhiêu lần.{% else %}Cách đó cho cột đó một lần, không phải {{ j }} lần.{% endif %}"}),

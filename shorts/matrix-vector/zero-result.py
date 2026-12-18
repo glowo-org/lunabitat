@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 COUNT = 8
 
 
@@ -28,7 +29,7 @@ RIGHT = "$a_{{ big }} = {{ k }}\\,a_{{ small }}$"
 WRONG = [
     ("$a_{{ small }} = {{ k }}\\,a_{{ big }}$", {"en": "Write the combination out and move one term across: it is the other one that is longer.", "vi": "Viết tổ hợp ra rồi chuyển vế một số hạng: cột kia mới là cột dài hơn."}),
     ({"en": "they are perpendicular", "vi": "chúng vuông góc"}, {"en": "Perpendicular arrows never cancel each other.", "vi": "Hai mũi tên vuông góc không bao giờ triệt tiêu nhau."}),
-    ({"en": "nothing: some $x$ always gives zero", "vi": "không gì cả: luôn có $x$ cho kết quả không"}, {"en": "Only $x = 0$ always does. A nonzero $x$ that does is special.", "vi": "Chỉ $x = 0$ là luôn như vậy. Một $x$ khác không mà làm được là chuyện đặc biệt."}),
+    ({"en": "nothing: some $x$ always gives zero", "vi": "không gì cả: lúc nào cũng có $x$ cho kết quả $0$"}, {"en": "Only $x = 0$ always does. A nonzero $x$ that does is special.", "vi": "Chỉ $x = 0$ mới luôn cho kết quả $0$. Có $x$ khác $0$ làm được thì đó là điều đặc biệt."}),
 ]
 WHY = {
     "en": r"$Ax$ is $({{ x[0] }})\,a_1 + ({{ x[1] }})\,a_2 = 0$. Move the term with $-1$ across and you get $a_{{ big }} = {{ k }}\,a_{{ small }}$: the columns are parallel.",

@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 ASK = {
     "en": "$P$ and $Q$ are two different points. Which combinations always lie on the segment between them? Tick all.",
@@ -15,5 +16,5 @@ WRONG = [
 ]
 WHY = {
     "en": "On the segment, the weights add up to 1 and none is negative. This is also how linear interpolation mixes two pixels.",
-    "vi": "Trên đoạn thẳng, các hệ số cộng lại bằng 1 và không hệ số nào âm. Nội suy tuyến tính cũng trộn hai pixel theo cách này.",
+    "vi": "Trên đoạn thẳng, các hệ số cộng lại bằng 1 và không hệ số nào âm. Nội suy tuyến tính cũng trộn hai điểm ảnh theo cách này.",
 }

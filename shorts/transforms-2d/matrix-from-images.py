@@ -1,36 +1,32 @@
-"""A matrix written from where it sends the two unit arrows."""
-KIND = "choice"
+"""An entry of a matrix, from where the map sends the two unit arrows."""
+KIND = "number"
 SECONDS = 15
 COMPOSER = "Opus 5.5"
 
 
 def make(rng):
     while True:
-        a, b, c, d = [int(v) for v in rng.integers(-3, 4, 4)]
-        M = [[a, b], [c, d]]
-        options = [M, [[a, c], [b, d]], [[b, a], [d, c]], [[c, d], [a, b]]]
-        if a * d != b * c and len({str(o) for o in options}) == 4:
-            return {"e1": [a, c], "e2": [b, d], "options": options}
+        a, b, c, d = [int(v) for v in rng.integers(-5, 6, 4)]
+        if len({a, b, c, d}) == 4 and a * d != b * c:
+            top = bool(rng.integers(2))  # the entry off the diagonal, where rows and columns differ
+            return {"e1": [a, c], "e2": [b, d], "row": 1 if top else 2, "column": 2 if top else 1, "answer": b if top else c, "flipped": c if top else b}
 
 
 def check(p):
     import numpy as np
 
-    hits = [(np.array(M) @ [1, 0]).tolist() == p["e1"] and (np.array(M) @ [0, 1]).tolist() == p["e2"] for M in p["options"]]
-    assert hits == [True, False, False, False]
+    M = np.array([p["e1"], p["e2"]]).T
+    assert (M @ [1, 0]).tolist() == p["e1"] and (M @ [0, 1]).tolist() == p["e2"]
+    assert M[p["row"] - 1, p["column"] - 1] == p["answer"]
 
 
 ASK = {
-    "en": "A linear map sends $(1, 0)$ to $({{ e1 | join(', ') }})$ and $(0, 1)$ to $({{ e2 | join(', ') }})$. What is its matrix?",
-    "vi": "Một ánh xạ tuyến tính đưa $(1, 0)$ tới $({{ e1 | join(', ') }})$ và $(0, 1)$ tới $({{ e2 | join(', ') }})$. Ma trận của nó là gì?",
+    "en": "A linear map sends $(1, 0)$ to $({{ e1 | join(', ') }})$ and $(0, 1)$ to $({{ e2 | join(', ') }})$. In its matrix, what is the entry in row {{ row }}, column {{ column }}?",
+    "vi": "Một ánh xạ tuyến tính đưa $(1, 0)$ tới $({{ e1 | join(', ') }})$ và $(0, 1)$ tới $({{ e2 | join(', ') }})$. Trong ma trận của nó, phần tử ở hàng {{ row }}, cột {{ column }} là bao nhiêu?",
 }
-RIGHT = "${{ options[0] | tex }}$"
-WRONG = [
-    ("${{ options[1] | tex }}$", {"en": "The landing points went in as rows. They are columns.", "vi": "Các điểm rơi bị viết thành hàng. Chúng là các cột."}),
-    ("${{ options[2] | tex }}$", {"en": "The two columns changed places.", "vi": "Hai cột bị đổi chỗ."}),
-    ("${{ options[3] | tex }}$", {"en": "The $x$ and $y$ of each landing point changed places.", "vi": "Toạ độ $x$ và $y$ của mỗi điểm rơi bị đổi chỗ."}),
-]
+ANSWER = "answer"
+SLIPS = [("flipped", {"en": "The landing points went in as rows. They are the columns.", "vi": "Các điểm rơi bị viết thành hàng. Chúng là các cột."})]
 WHY = {
-    "en": "The first column is where $(1, 0)$ lands, the second is where $(0, 1)$ lands.",
-    "vi": "Cột thứ nhất là điểm rơi của $(1, 0)$, cột thứ hai là điểm rơi của $(0, 1)$.",
+    "en": "The first column is where $(1, 0)$ lands, the second is where $(0, 1)$ lands: ${{ [[e1[0], e2[0]], [e1[1], e2[1]]] | tex }}$.",
+    "vi": "Cột thứ nhất là điểm rơi của $(1, 0)$, cột thứ hai là điểm rơi của $(0, 1)$: ${{ [[e1[0], e2[0]], [e1[1], e2[1]]] | tex }}$.",
 }

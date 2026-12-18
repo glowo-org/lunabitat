@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -24,14 +25,14 @@ def check(p):
 
 
 ASK = {
-    "en": r"Walk only along $a_1 = {{ a1 | tex }}$ and $a_2 = {{ a2 | tex }}$, as far as you like. Which point can you reach?",
-    "vi": r"Chỉ đi dọc theo $a_1 = {{ a1 | tex }}$ và $a_2 = {{ a2 | tex }}$, xa bao nhiêu tuỳ ý. Bạn tới được điểm nào?",
+    "en": r"Walk only along $a_1 = {{ a1 | tex }}$ and $a_2 = {{ a2 | tex }}$, forwards or backwards, as far as you like. Which point can you reach?",
+    "vi": r"Chỉ đi dọc theo $a_1 = {{ a1 | tex }}$ và $a_2 = {{ a2 | tex }}$, xuôi hay ngược, xa bao nhiêu tuỳ ý. Bạn tới được điểm nào?",
 }
 RIGHT = "$({{ right | join(', ') }})$"
 WRONG = [
     ("$({{ wrong[0] | join(', ') }})$", {"en": "The two coordinates changed places.", "vi": "Hai toạ độ bị đổi chỗ."}),
     ("$({{ wrong[1] | join(', ') }})$", {"en": "One sign is off, and that leaves the line.", "vi": "Sai một dấu, và thế là ra khỏi đường thẳng."}),
-    ("$({{ wrong[2] | join(', ') }})$", {"en": "Close to the line, but not on it.", "vi": "Gần đường thẳng, nhưng không nằm trên nó."}),
+    ("$({{ wrong[2] | join(', ') }})$", {"en": "Close, but it is not a multiple of $({{ u | join(', ') }})$.", "vi": "Gần, nhưng nó không phải là bội của $({{ u | join(', ') }})$."}),
 ]
 WHY = {
     "en": "Both arrows are multiples of $({{ u | join(', ') }})$. They lie on one line, and only multiples of that vector are on it.",

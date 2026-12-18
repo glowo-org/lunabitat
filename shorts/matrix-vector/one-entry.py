@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -18,9 +19,9 @@ def make(rng):
 
 
 def check(p):
-    # the entry of the combination of the columns
-    a1, a2 = [r[0] for r in p["A"]], [r[1] for r in p["A"]]
-    assert (p["x"][0] * a1[p["i"] - 1] + p["x"][1] * a2[p["i"] - 1]) == p["y"]
+    import numpy as np
+
+    assert (np.array(p["A"]) @ p["x"])[p["i"] - 1] == p["y"]
 
 
 ASK = {
