@@ -3,31 +3,38 @@
 	// fading, grades, and keeps the key until the answer is in.
 	import { tick, untrack } from 'svelte';
 	import { coming } from '$lib/memory/words';
-	import type { Reason } from '$lib/memory/shorts';
-	import type { ShortCard, ShortResult } from '$lib/types';
+	import type { Reason, Sure } from '$lib/memory/shorts';
+	import type { ShortCard, ShortReason, ShortResult } from '$lib/types';
+	import { widgets } from '$lib/widgets';
 	import type { PageProps } from './$types';
+	import OrderBoxes from './OrderBoxes.svelte';
 
 	let { data }: PageProps = $props();
 
 	// The page's own first question; later ones come from /shorts/next, so going on never reloads.
 	let session = $state.raw(untrack(() => data.session));
-	let picked = $state<number[]>([]);
+	const unsorted = (c: ShortCard | null) => (c?.kind === 'order' ? c.options!.map((_, i) => i) : []);
+	let picked = $state<number[]>(untrack(() => unsorted(data.session.card)));
 	let typed = $state('');
 	let result = $state.raw<ShortResult | null>(null);
 	let busy = $state(false);
 	let trouble = $state('');
-	let flagged = $state<'no' | 'asking' | 'sent'>('no');
+	/** How many hints are open; each makes a right answer count for less. */
+	let hints = $state(0);
+	let why = $state(false);
+	let reporting = $state(false);
 	let note = $state('');
+	let notice = $state.raw<{ text: string; problem: { slug: string; title: string } | null } | null>(null);
 	let upcoming: Promise<typeof session> | null = null;
+	/** Something was answered, not "I don't remember". */
+	let answered = $state(false);
 	let numberBox = $state<HTMLInputElement>();
 	let nextButton = $state<HTMLButtonElement>();
 
 	let card = $derived<ShortCard | null>(session.card);
 	// one tap answers; the others gather picks first
 	let tapAnswers = $derived(card?.kind === 'choice' || card?.kind === 'line');
-	let ready = $derived(
-		card?.kind === 'number' ? !!typed.trim() : card?.kind === 'order' ? picked.length === card.options?.length : picked.length > 0
-	);
+	let ready = $derived(card?.kind === 'number' ? !!typed.trim() : picked.length > 0);
 
 	const REASON: Record<Reason, string> = {
 		again: 'Once more, after the miss',
@@ -35,7 +42,7 @@
 		soon: 'About to fade',
 		extra: 'Nothing urgent: keeping sharp'
 	};
-	const HOW = { choice: '', line: 'Tap the line.', multi: '', order: 'Tap the steps from first to last.', number: '' };
+	const HOW = { choice: '', line: 'Tap the line.', multi: '', order: 'Drag the boxes into order, first on top.', number: '' };
 
 	// Time with the question in view: a hidden tab does not count.
 	let spent = 0;
@@ -60,10 +67,12 @@
 		if (!card || busy || result) return;
 		busy = true;
 		trouble = '';
+		answered = answer !== null;
 		try {
-			result = await ask('/shorts/answer', { id: card.id, version: card.version, answer, ms: elapsed() });
-			upcoming = ask('/shorts/next');
-			upcoming.catch(() => {}); // asked for again on Next
+			result = await ask('/shorts/answer', { id: card.id, version: card.version, answer, ms: elapsed(), hints });
+			// a right answer is rated first, which can change what comes next
+			upcoming = result?.correct ? null : ask('/shorts/next');
+			upcoming?.catch(() => {}); // asked for again on Next
 			busy = false; // a disabled button takes no focus
 			await tick();
 			nextButton?.focus(); // and into view, under four pictures
@@ -79,20 +88,29 @@
 		if (tapAnswers) {
 			picked = [i];
 			send([i]);
-		} else picked = picked.includes(i) ? (card.kind === 'order' ? picked.slice(0, picked.indexOf(i)) : picked.filter((x) => x !== i)) : [...picked, i];
+		} else picked = picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i];
 	}
 	const check = () => ready && send(card?.kind === 'number' ? typed : $state.snapshot(picked));
 
-	async function next() {
+	/** On to the next question, after a right answer with how sure one was. */
+	async function next(sure?: Sure) {
 		if (busy || !result) return;
+		notice = null;
+		await go(sure ? ask('/shorts/next', { answerId: result.answerId, sure }) : upcoming);
+	}
+
+	/** Show the question that `ready` brings, or the server's next one. */
+	async function go(ready: typeof upcoming) {
 		busy = true;
 		trouble = '';
 		try {
-			session = await (upcoming ?? Promise.reject()).catch(() => ask('/shorts/next'));
-			picked = [];
+			session = await (ready ?? Promise.reject()).catch(() => ask('/shorts/next'));
+			upcoming = null;
+			picked = unsorted(session.card);
 			typed = '';
 			result = null;
-			flagged = 'no';
+			why = reporting = false;
+			hints = 0;
 			note = '';
 			restart();
 			await tick();
@@ -104,24 +122,38 @@
 		}
 	}
 
-	async function flag() {
-		if (!result) return;
+	async function report(reason: ShortReason) {
+		if (!card || busy) return;
+		busy = true;
 		try {
-			await ask('/shorts/flag', { answerId: result.answerId, note });
-			flagged = 'sent';
-			upcoming = ask('/shorts/next');
+			const { skill, problem } = await ask('/shorts/report', { id: card.id, version: card.version, reason, note });
+			notice = reason === 'unlearnt'
+				? { text: `${skill} is set aside and counts as not learnt. It comes back once you solve a problem with it${problem ? ':' : '.'}`, problem }
+				: { text: 'Thank you. That question is set aside until it is rewritten, and does not count.', problem: null };
+			await go(null);
 		} catch {
-			trouble = 'The note did not get through. Try again.';
+			trouble = 'The report did not get through. Try again.';
+			busy = false;
 		}
 	}
+
+	const SURE: { id: Sure; label: string }[] = [
+		{ id: 'sure', label: 'I knew it' },
+		{ id: 'unsure', label: 'Not quite sure' },
+		{ id: 'guess', label: 'Lucky guess' }
+	];
 
 	function key(e: KeyboardEvent) {
 		if (e.ctrlKey || e.metaKey || e.altKey || !card) return;
 		const at = e.target as HTMLElement;
-		if (at.matches('input, textarea, a, summary')) return;
-		const n = Number(e.key);
-		if (!result && card.options && e.key !== ' ' && Number.isInteger(n) && n >= 1 && n <= card.options.length) tap(n - 1);
-		else if (e.key === 'Enter' && !at.matches('button')) result ? next() : check();
+		if (at.matches('input, textarea, a') || at.closest('.summary')) return;
+		const n = /^[1-9]$/.test(e.key) ? Number(e.key) : 0;
+		if (result) {
+			if (result.correct && n && n <= SURE.length) next(SURE[n - 1].id);
+			else if (e.key === 'Enter' && !at.matches('button')) next(result.correct ? 'sure' : undefined);
+			else return;
+		} else if (n && card.options && card.kind !== 'order' && n <= card.options.length) tap(n - 1);
+		else if (e.key === 'Enter' && !at.matches('button')) check();
 		else return;
 		e.preventDefault();
 	}
@@ -129,15 +161,13 @@
 	/** How an option looks once the answer is in. */
 	function mark(i: number): string {
 		if (!result?.key) return picked.includes(i) ? 'picked' : '';
-		if (card?.kind === 'order') return picked.indexOf(i) === result.key.indexOf(i) ? 'right' : 'wrong';
 		return result.key.includes(i) ? 'right' : picked.includes(i) ? 'wrong' : 'other';
 	}
+	/** What a miss does to the memory; a right answer is rated by the learner instead. */
 	let memory = $derived.by(() => {
-		if (!result) return '';
+		if (!result || result.correct) return '';
 		if (result.fadesIn === null) return 'One slip does not count. A similar question comes back in a moment.';
-		if (!result.correct && result.fadesIn <= 0) return `${result.skill} has slipped away: it needs a fresh look.`;
-		if (!result.correct) return `${result.skill} still holds: it fades ${coming(Math.floor(result.fadesIn))}.`;
-		return result.fadesIn < 0 ? `${result.skill} is coming back: one more will help.` : `${result.skill}: fades ${coming(Math.floor(result.fadesIn))}.`;
+		return result.fadesIn <= 0 ? `${result.skill} has slipped away: it needs a fresh look.` : `${result.skill} still holds: it fades ${coming(Math.floor(result.fadesIn))}.`;
 	});
 </script>
 
@@ -159,6 +189,10 @@
 		</span>
 	</div>
 
+	{#if notice}
+		<p class="notice" role="status">{notice.text}{#if notice.problem}{' '}<a href="/problem/{notice.problem.slug}">{notice.problem.title}</a>.{/if}</p>
+	{/if}
+
 	{#if card}
 		{#key `${card.id}#${card.version}#${session.today.answered}`}
 			<article class="panel">
@@ -168,20 +202,20 @@
 
 				{#if card.options}
 					{#if HOW[card.kind] && !result}<p class="muted how">{HOW[card.kind]}</p>{/if}
-					<div class={['options', card.kind, { pictures: card.options[0].includes('<figure') }]}>
-						{#each card.options as html, i (i)}
-							<button class={['option', mark(i)]} disabled={busy || !!result} aria-pressed={picked.includes(i)} onclick={() => tap(i)}>
-								<span class="n">
-									{#if card.kind === 'order'}{result?.key ? result.key.indexOf(i) + 1 : picked.includes(i) ? picked.indexOf(i) + 1 : '·'}
-									{:else if card.kind === 'multi'}{picked.includes(i) ? '☑' : '☐'}
-									{:else}{i + 1}{/if}
-								</span>
-								<!-- eslint-disable-next-line svelte/no-at-html-tags -- as above -->
-								<span class="text">{@html html}</span>
-								{#if result}<span class="sign">{mark(i) === 'right' ? '✓' : mark(i) === 'wrong' ? '✗' : ''}</span>{/if}
-							</button>
-						{/each}
-					</div>
+					{#if card.kind === 'order'}
+						<OrderBoxes options={card.options} bind:order={picked} right={result?.key} disabled={busy || !!result} />
+					{:else}
+						<div class={['options', card.kind, { pictures: card.options[0].includes('<figure') }]}>
+							{#each card.options as html, i (i)}
+								<button class={['option', mark(i)]} disabled={busy || !!result} aria-pressed={picked.includes(i)} onclick={() => tap(i)}>
+									<span class="n">{card.kind === 'multi' ? (picked.includes(i) ? '☑' : '☐') : i + 1}</span>
+									<!-- eslint-disable-next-line svelte/no-at-html-tags -- as above -->
+									<span class="text">{@html html}</span>
+									{#if result}<span class="sign">{mark(i) === 'right' ? '✓' : mark(i) === 'wrong' ? '✗' : ''}</span>{/if}
+								</button>
+							{/each}
+						</div>
+					{/if}
 				{:else}
 					<form class="number" onsubmit={(e) => (e.preventDefault(), check())}>
 						<!-- svelte-ignore a11y_autofocus -->
@@ -190,43 +224,82 @@
 					</form>
 				{/if}
 
+				{#if hints}
+					<ol class="hints">
+						{#each card.hints.slice(0, hints) as html, k (k)}
+							<!-- eslint-disable-next-line svelte/no-at-html-tags -- as above -->
+							<li>{@html html}</li>
+						{/each}
+					</ol>
+				{/if}
+
 				{#if !result}
 					<div class="actions">
 						{#if !tapAnswers}<button onclick={check} disabled={!ready || busy}>Check</button>{/if}
+						{#if hints < card.hints.length}
+							<button class="plain" onclick={() => hints++} disabled={busy}>{hints ? 'Another hint' : 'Hint'}{card.hints.length > 1 ? ` (${hints + 1}/${card.hints.length})` : ''}</button>
+						{/if}
 						<button class="secondary" onclick={() => send(null)} disabled={busy}>I don’t remember</button>
 					</div>
 				{:else}
 					<div class={['result', result.correct ? 'good' : 'miss']} role="status">
-						<p class="verdict">{result.correct ? 'Right' : picked.length || typed ? 'Not quite' : 'Here it is'}</p>
+						<p class="verdict">{result.correct ? 'Right' : answered ? 'Not quite' : 'Here it is'}</p>
 						<!-- eslint-disable svelte/no-at-html-tags -- as above -->
 						{#if result.slipHtml}<p class="slip">{@html result.slipHtml}</p>{/if}
 						<div class="why">{@html result.whyHtml}</div>
 						<!-- eslint-enable svelte/no-at-html-tags -->
-						<p class="muted small">{memory}</p>
-						{#if result.review}
-							<p class="small">That is enough of it for today. Go over it with <a href="/problem/{result.review.slug}">{result.review.title}</a>.</p>
-						{/if}
+						{#if memory}<p class="muted small">{memory}</p>{/if}
+						{#if result.enough}<p class="small">That is enough of it for today.</p>{/if}
 					</div>
+					{#if result.correct}<p class="rate">How sure were you?</p>{/if}
 					<div class="actions">
-						<button bind:this={nextButton} onclick={next} disabled={busy}>Next</button>
-						{#if flagged === 'no'}
-							<button class="link" onclick={() => (flagged = 'asking')}>Something wrong with this question?</button>
-						{:else if flagged === 'sent'}
-							<span class="muted small">Noted. You will not see this one again.</span>
+						{#if result.correct}
+							{#each SURE as s, k (s.id)}
+								{#if k === 0}
+									<button bind:this={nextButton} onclick={() => next(s.id)} disabled={busy}>{s.label}</button>
+								{:else}
+									<button class="secondary" onclick={() => next(s.id)} disabled={busy}>{s.label}</button>
+								{/if}
+							{/each}
+						{:else}
+							<button bind:this={nextButton} onclick={() => next()} disabled={busy}>Next</button>
 						{/if}
+						<button class="plain" aria-expanded={why} onclick={() => (why = !why)}>{why ? 'Hide' : 'See why'}</button>
 					</div>
-					{#if flagged === 'asking'}
-						<form class="flag" onsubmit={(e) => (e.preventDefault(), flag())}>
-							<input bind:value={note} placeholder="What is wrong? (optional)" aria-label="What is wrong" />
-							<button class="secondary">Send</button>
-						</form>
+					{#if why}
+						<section class="summary" aria-label="What you learnt">
+							<!-- eslint-disable-next-line svelte/no-at-html-tags -- as above -->
+							{#if result.summary.html}<div {@attach widgets(result.summary.html)}>{@html result.summary.html}</div>{/if}
+							{#if result.summary.problems.length}
+								<p class="muted small met">
+									{result.summary.solved ? 'You learnt it with' : 'Learn it with'}
+									{#each result.summary.problems as p, i (p.slug)}{i ? ', ' : ''}<a href="/problem/{p.slug}">{p.title}</a>{/each}.
+									{#if result.summary.solved}Still not clear? Solve it once more.{/if}
+								</p>
+							{/if}
+						</section>
 					{/if}
 				{/if}
+
+				<div class="report">
+					{#if !reporting}
+						<button class="link" onclick={() => (reporting = true)}>Not clear, or something wrong?</button>
+					{:else}
+						<p>What is the matter with this question?</p>
+						<input bind:value={note} maxlength="500" placeholder="Anything to add? (optional)" aria-label="Anything to add" />
+						<div class="reasons">
+							<button class="secondary" onclick={() => report('unclear')} disabled={busy}>I don’t understand it</button>
+							<button class="secondary" onclick={() => report('unlearnt')} disabled={busy}>I never learnt this</button>
+							<button class="secondary" onclick={() => report('wrong')} disabled={busy}>It is wrong</button>
+							<button class="link" onclick={() => (reporting = false)}>Cancel</button>
+						</div>
+					{/if}
+				</div>
 				{#if trouble}<p class="error">{trouble}</p>{/if}
 			</article>
 		{/key}
 		{#if !session.skills.faded && !session.today.answered}
-			<p class="muted small below">Nothing has faded among the {session.skills.asked} skills that have short questions so far.</p>
+			<p class="muted small below">Nothing has faded among the skills with short questions that you have learnt ({session.skills.asked}).</p>
 		{/if}
 	{:else}
 		<article class="panel">
@@ -337,10 +410,6 @@
 		color: var(--muted);
 		font-size: 0.9rem;
 	}
-	.order .n {
-		font-weight: 700;
-		color: var(--accent);
-	}
 	.text {
 		flex: 1;
 		min-width: 0;
@@ -432,14 +501,73 @@
 	.below {
 		text-align: center;
 	}
-	.flag {
-		display: flex;
-		gap: 0.5rem;
-		margin-top: 0.7rem;
+	.actions .plain {
+		background: #fff;
+		color: var(--accent);
+		border: 1px solid var(--border);
 	}
-	.flag input {
-		flex: 1;
-		min-width: 0;
+	.hints {
+		margin: 1rem 0 0;
+		padding: 0.55rem 0.95rem 0.55rem 2.2rem;
+		border-left: 4px solid #cdd8ef;
+		border-radius: 6px;
+		background: #f7f9fd;
+	}
+	.hints li {
+		margin: 0.2rem 0;
+	}
+	.rate {
+		margin: 1rem 0 -0.5rem;
+		font-size: 0.9rem;
+		color: var(--muted);
+	}
+	.summary {
+		margin-top: 1rem;
+		padding: 0.3rem 0.95rem 0.6rem;
+		border: 1px solid #cdd8ef;
+		border-radius: 6px;
+		background: #f7f9fd;
+	}
+	.summary :global(.figure) {
+		margin: 0.8rem 0 0.4rem;
+	}
+	.summary :global(.katex-display) {
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
+	.summary :global(ul) {
+		padding-left: 1.2rem;
+	}
+	.summary :global(li) {
+		margin: 0.25rem 0;
+	}
+	.met {
+		margin: 0.4rem 0 0;
+	}
+	.notice {
+		padding: 0.6rem 0.95rem;
+		border: 1px solid #cdd8ef;
+		border-radius: 6px;
+		background: #f7f9fd;
+	}
+	.report {
+		margin-top: 1.1rem;
+		padding-top: 0.7rem;
+		border-top: 1px solid #eceef1;
+		font-size: 0.9rem;
+	}
+	.report p {
+		margin: 0 0 0.5rem;
+	}
+	.report input {
+		width: 100%;
+	}
+	.reasons {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 0.6rem;
 	}
 	.error {
 		color: var(--bad);

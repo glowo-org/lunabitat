@@ -26,3 +26,7 @@ WHY = {
     "en": r"The columns run from 0 to {{ w - 1 }}, so the middle is $\tfrac{ {{ w - 1 }} }{2} = {{ answer | num }}$. Turn an image about {{ half | num }} instead and it also slides a little.",
     "vi": r"Các cột chạy từ 0 đến {{ w - 1 }}, nên giữa ảnh là $\tfrac{ {{ w - 1 }} }{2} = {{ answer | num }}$. Nếu quay ảnh quanh {{ half | num }} thì nó còn trượt đi một chút.",
 }
+HINTS = [
+    {"en": "Column 0 has its centre at 0. Where does the last column have its centre?", "vi": "Cột 0 có tâm tại 0. Cột cuối cùng có tâm ở đâu?"},
+    {"en": "The last centre is at ${{ w }} - 1$. The middle of the image is halfway between the first centre and the last.", "vi": "Tâm cuối cùng nằm ở ${{ w }} - 1$. Giữa ảnh nằm chính giữa tâm đầu và tâm cuối."},
+]

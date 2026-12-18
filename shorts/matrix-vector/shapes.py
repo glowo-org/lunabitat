@@ -32,3 +32,7 @@ WHY = {
     "en": "$x$ has one weight for each of the {{ n }} columns. $y$ is a mix of columns, so it is as tall as a column: {{ m }}.",
     "vi": "$x$ có một hệ số cho mỗi cột trong {{ n }} cột. $y$ là tổ hợp của các cột, nên nó cao bằng một cột: {{ m }}.",
 }
+HINTS = [
+    {"en": "$Ax$ is a mix of the columns of $A$, and the entries of $x$ are the weights. How many weights do you need?", "vi": "$Ax$ là một tổ hợp của các cột của $A$, và các phần tử của $x$ là hệ số. Cần bao nhiêu hệ số?"},
+    {"en": "A mix of columns is as tall as one column. How tall is a column when $A$ has {{ m }} rows?", "vi": "Tổ hợp của các cột thì cao bằng một cột. Một cột cao bao nhiêu khi $A$ có {{ m }} hàng?"},
+]

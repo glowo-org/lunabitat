@@ -35,8 +35,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The pixels are {{ pixels | join(', ') }}. This code should split them into Otsu's two classes at threshold {{ t }}. Which line is wrong?",
-    "vi": "Ba điểm ảnh có giá trị {{ pixels | join(', ') }}. Đoạn mã này cần chia chúng thành hai lớp của Otsu ở ngưỡng {{ t }}. Dòng nào sai?",
+    "en": "The pixels are {{ pixels | join(', ') }}. This code should split them at threshold {{ t }}: class 0 (`low`) takes the values up to and including {{ t }}. Which line is wrong?",
+    "vi": "Ba điểm ảnh có giá trị {{ pixels | join(', ') }}. Đoạn mã này cần chia chúng ở ngưỡng {{ t }}: lớp 0 (`low`) lấy các giá trị không lớn hơn {{ t }}. Dòng nào sai?",
 }
 LINES = ["`t = {{ t }}`", "`{{ lines[0] }}`", "`{{ lines[1] }}`"]
 BAD = "bad"
@@ -44,3 +44,7 @@ WHY = {
     "en": "Use `{{ fixed }}`. The pixel equal to the threshold belongs to class 0.",
     "vi": "Dòng đúng là `{{ fixed }}`. Điểm ảnh có giá trị đúng bằng ngưỡng thuộc lớp 0.",
 }
+HINTS = [
+    {"en": "Follow the pixel with value {{ t }}, exactly at the threshold. Does it end up in exactly one class, and in the right one?", "vi": "Theo dõi điểm ảnh có giá trị {{ t }}, đúng bằng ngưỡng. Nó có vào đúng một lớp không, và có phải lớp đúng không?"},
+    {"en": "Put {{ t }} into both comparisons. It should pass the one for `low` and fail the one for `high`.", "vi": "Thay {{ t }} vào cả hai phép so sánh. Nó phải thoả phép so sánh của `low` và không thoả phép so sánh của `high`."},
+]

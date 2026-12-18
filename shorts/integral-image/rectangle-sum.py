@@ -36,3 +36,7 @@ WHY = {
     "en": "${{ br }} - {{ tr }} - {{ bl }} + {{ tl }} = {{ answer }}$. Taking off the strip above and the strip on the left removes their common corner twice, so it comes back once.",
     "vi": "${{ br }} - {{ tr }} - {{ bl }} + {{ tl }} = {{ answer }}$. Bỏ dải phía trên và dải bên trái thì góc chung của chúng bị trừ hai lần, nên phải cộng lại một lần.",
 }
+HINTS = [
+    {"en": "{{ br }} is the sum of everything from the top left corner of the image to the end of the window. Which parts do not belong to the window?", "vi": "{{ br }} là tổng của mọi thứ từ góc trên bên trái của ảnh tới hết cửa sổ. Những phần nào không thuộc cửa sổ?"},
+    {"en": "Take off {{ tr }}, the part above, and {{ bl }}, the part on the left. Which piece has now gone twice?", "vi": "Trừ {{ tr }}, phần phía trên, và {{ bl }}, phần bên trái. Mảnh nào vừa bị trừ hai lần?"},
+]

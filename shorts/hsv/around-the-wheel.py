@@ -30,3 +30,7 @@ WHY = {
     "en": "Red 0, green 120, blue 240, and between each two the mix of both: yellow 60, cyan 180, magenta 300. Here: ${{ deg | join(', ') }}$.",
     "vi": "Đỏ 0, xanh lục 120, xanh lam 240, và giữa mỗi hai màu là màu pha của chúng: vàng 60, xanh lơ 180, hồng tím 300. Ở đây: ${{ deg | join(', ') }}$.",
 }
+HINTS = [
+    {"en": "Red, green and blue come in that order, a third of the circle apart. The other colours are mixes: which two does each one mix?", "vi": "Đỏ, xanh lục, xanh lam nằm theo thứ tự đó, cách nhau một phần ba vòng. Các màu khác là màu pha: mỗi màu pha từ hai màu nào?"},
+    {"en": "Yellow mixes red and green, cyan mixes green and blue, magenta mixes blue and red.{% if 'orange' in en %} Orange lies between red and yellow.{% endif %} Each mix lies between its two colours.", "vi": "Vàng là đỏ pha xanh lục, xanh lơ là xanh lục pha xanh lam, hồng tím là xanh lam pha đỏ.{% if 'orange' in en %} Cam nằm giữa đỏ và vàng.{% endif %} Màu pha nằm giữa hai màu của nó."},
+]

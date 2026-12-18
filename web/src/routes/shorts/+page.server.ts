@@ -6,5 +6,5 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ locals, cookies }) => {
 	const user = requireUser(locals);
 	const [session, bank] = await Promise.all([nextShort(user.id, contentLang(cookies)), listShorts()]);
-	return { session, covered: [...new Set([...bank.values()].map((q) => q.skill))] };
+	return { session, covered: [...new Set([...bank.questions.values()].map((q) => q.skill))] };
 };

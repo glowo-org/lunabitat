@@ -32,3 +32,6 @@ WHY = {
     "en": "$({{ lo }} + {{ hi }}) / 2 = {{ mid }}$: {{ en[1] }} where there is none. Nearest neighbour only copies, so it never invents a class.",
     "vi": "$({{ lo }} + {{ hi }}) / 2 = {{ mid }}$: có {{ vi[1] }} ở nơi không hề có. Nearest chỉ chép, nên không bao giờ bịa ra một lớp.",
 }
+HINTS = [
+    {"en": "The resize only sees numbers. Which number comes out where half of the pixels are {{ lo }} and the other half are {{ hi }}?", "vi": "Phép đổi cỡ chỉ nhìn thấy các con số. Chỗ nào một nửa điểm ảnh là {{ lo }} và nửa kia là {{ hi }} thì ra số mấy?"},
+]

@@ -1015,11 +1015,34 @@ def matrix(values, cell=44, title: str | None = None, **kw) -> Plane:
     return f
 
 
+def bitmap(mask, cell=18, outline=None, gone=(), new=(), title: str | None = None) -> Plane:
+    """A binary image as one sees it: white pixels are 1, black ones 0. `outline` ((i0, j0), (i1, j1))
+    draws a purple box around cells, corners included (a structuring element); `gone` cells are drawn
+    as just removed (red), `new` ones as just added (green)."""
+    rows, cols = len(mask), len(mask[0])
+    f = canvas(cols * cell + 8, rows * cell + 8, title)
+    f._rect(4, 4, 4 + cols * cell, 4 + rows * cell, "ink", 0.9, layer=0)
+    for i in range(rows):
+        for j in range(cols):
+            x, y = 4 + j * cell, 4 + i * cell
+            colour = "red" if (i, j) in gone else "green" if (i, j) in new else None
+            if mask[i][j] or colour:
+                f._rect(x + 0.6, y + 0.6, x + cell - 0.6, y + cell - 0.6, "#ffffff", 1, layer=1)
+            else:
+                f._rect(x, y, x + cell, y + cell, "ink", 0, "#4b5563", 0.5, layer=1)
+            if colour:
+                f._rect(x + 0.6, y + 0.6, x + cell - 0.6, y + cell - 0.6, colour, 0.55, layer=1)
+    if outline:
+        (i0, j0), (i1, j1) = outline
+        f._rect(4 + j0 * cell, 4 + i0 * cell, 4 + (j1 + 1) * cell, 4 + (i1 + 1) * cell, "purple", 0.12, "purple", 2.4, 3)
+    return f
+
+
 class Widget:
     """An interactive component of the web (`web/src/lib/widgets/`), its settings, and a drawing to
     show until it starts (and where scripts do not run)."""
 
-    KINDS = {"linear-map", "vectors"}
+    KINDS = {"gaussian", "hsv", "integral-image", "linear-map", "mix", "morphology", "otsu", "resize", "vectors"}
 
     def __init__(self, kind: str, config: dict, fallback=None):
         if kind not in self.KINDS:

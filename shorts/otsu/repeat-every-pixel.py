@@ -41,3 +41,6 @@ WHY = {
     "en": "Every class gains pixels in the same proportion, and its mean stays the same. The weights and the mean gap are unchanged.",
     "vi": "Số điểm ảnh mỗi lớp tăng theo cùng một hệ số, còn trung bình mỗi lớp giữ nguyên. Vì vậy trọng số và độ chênh trung bình đều không đổi.",
 }
+HINTS = [
+    {"en": "The score is made of the fraction of pixels in each class and the mean of each class. Which of these change when all pixels are copied?", "vi": "Điểm Otsu dựng từ tỉ lệ điểm ảnh của mỗi lớp và trung bình của mỗi lớp. Cái nào thay đổi khi mọi điểm ảnh đều được chép thêm?"},
+]

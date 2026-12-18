@@ -37,3 +37,7 @@ WHY = {
     "en": "Row {{ label }} counts the pixels of true class {{ label }}, and column {{ label }} those predicted as {{ label }}. Add both sums, then subtract the diagonal entry they share once.",
     "vi": "Hàng {{ label }} đếm các điểm ảnh có nhãn thật {{ label }}, cột {{ label }} đếm các điểm ảnh được đoán là {{ label }}. Cộng hai tổng rồi trừ đi phần tử chung trên đường chéo một lần.",
 }
+HINTS = [
+    {"en": "The union holds every pixel whose true label is {{ label }} or whose prediction is {{ label }}. Where in $M$ are they?", "vi": "Phần hợp gồm mọi điểm ảnh có nhãn thật là {{ label }} hoặc được đoán là {{ label }}. Chúng nằm ở đâu trong $M$?"},
+    {"en": "Counting from 0, take row {{ label }} and column {{ label }}. Which entry lies in both? Count it only once.", "vi": "Đếm từ 0, lấy hàng {{ label }} và cột {{ label }}. Phần tử nào nằm trong cả hai? Chỉ tính nó một lần."},
+]

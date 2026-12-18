@@ -50,3 +50,7 @@ WHY = {
     "en": "Both maps say 1 at {{ common }} pixel{% if common != 1 %}s{% endif %}, and at least one says 1 at {{ union }} pixels. Divide {{ common }} by {{ union }}.",
     "vi": "Có {{ common }} điểm ảnh mang nhãn 1 ở cả hai bản đồ và {{ union }} điểm ảnh mang nhãn 1 ở ít nhất một bản đồ. Lấy {{ common }} chia cho {{ union }}.",
 }
+HINTS = [
+    {"en": "Only the 1s matter. At how many places do both maps have a 1?", "vi": "Chỉ các số 1 là quan trọng. Có bao nhiêu chỗ mà cả hai bản đồ đều là 1?"},
+    {"en": "Now count the places where at least one map has a 1, each place once. Divide the first count by this one.", "vi": "Giờ đếm những chỗ mà ít nhất một bản đồ là 1, mỗi chỗ một lần. Lấy số đếm trước chia cho số này."},
+]

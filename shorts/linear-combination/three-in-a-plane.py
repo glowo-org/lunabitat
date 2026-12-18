@@ -18,3 +18,7 @@ WHY = {
     "en": "Pick any $c_3$ you like. The other two arrows still reach what is left, in one way. Every choice of $c_3$ gives a different recipe.",
     "vi": "Chọn $c_3$ tuỳ ý. Hai mũi tên kia vẫn tới được phần còn lại, theo đúng một cách. Mỗi $c_3$ cho một cách viết khác.",
 }
+HINTS = [
+    {"en": "How many ways are there with only two of the arrows? What can you do with the third one?", "vi": "Nếu chỉ dùng hai mũi tên thì có bao nhiêu cách? Mũi tên thứ ba cho bạn làm thêm được gì?"},
+    {"en": "Choose some number for $c_3$ first. Can the other two arrows still make up the rest of $b$? Then try another $c_3$.", "vi": "Hãy chọn trước một số cho $c_3$. Hai mũi tên kia có bù được phần còn lại của $b$ không? Rồi thử một $c_3$ khác."},
+]

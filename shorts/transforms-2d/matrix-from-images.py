@@ -31,3 +31,7 @@ WHY = {
     "en": "The first column is where $(1, 0)$ lands, the second is where $(0, 1)$ lands: ${{ [[e1[0], e2[0]], [e1[1], e2[1]]] | tex }}$.",
     "vi": "Cột thứ nhất là điểm rơi của $(1, 0)$, cột thứ hai là điểm rơi của $(0, 1)$: ${{ [[e1[0], e2[0]], [e1[1], e2[1]]] | tex }}$.",
 }
+HINTS = [
+    {"en": "Multiply any matrix by $(1, 0)$. Which part of the matrix do you get?", "vi": "Nhân một ma trận bất kỳ với $(1, 0)$. Bạn được phần nào của ma trận?"},
+    {"en": "Where $(1, 0)$ lands is the first column, where $(0, 1)$ lands is the second. Write the matrix down and read off the entry.", "vi": "Điểm rơi của $(1, 0)$ là cột thứ nhất, điểm rơi của $(0, 1)$ là cột thứ hai. Hãy viết ma trận ra rồi đọc phần tử đó."},
+]

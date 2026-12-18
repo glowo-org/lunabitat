@@ -30,3 +30,7 @@ WHY = {
     "en": r"$\tfrac{1}{4}({{ row[0] }} + 2 \cdot {{ row[1] }} + {{ row[2] }}) = {{ answer }}$. Dividing by the sum of the weights keeps the brightness.",
     "vi": r"$\tfrac{1}{4}({{ row[0] }} + 2 \cdot {{ row[1] }} + {{ row[2] }}) = {{ answer }}$. Chia cho tổng các hệ số thì độ sáng được giữ nguyên.",
 }
+HINTS = [
+    {"en": "Normalised means that the weights add up to 1. By what do you have to divide $(1, 2, 1)$?", "vi": "Đã chuẩn hoá nghĩa là các hệ số cộng lại bằng 1. Phải chia $(1, 2, 1)$ cho bao nhiêu?"},
+    {"en": "Take the left and the right pixel once and the middle one twice. Add up, then divide by the sum of the weights.", "vi": "Lấy điểm bên trái và bên phải mỗi điểm một lần, điểm ở giữa hai lần. Cộng lại, rồi chia cho tổng các hệ số."},
+]

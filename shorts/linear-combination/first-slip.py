@@ -42,3 +42,7 @@ WHY = {
     "en": r"{% if bad == 0 %}${{ c }}$ multiplies both entries, not only the first.{% elif bad == 1 %}Taking away ${{ v[1] }}$ is adding ${{ -v[1] }}$.{% else %}The sign of the first entry flipped.{% endif %} The right answer is $({{ answer | join(', ') }})$.",
     "vi": r"{% if bad == 0 %}${{ c }}$ nhân vào cả hai phần tử, không chỉ phần tử đầu.{% elif bad == 1 %}Trừ đi ${{ v[1] }}$ là cộng thêm ${{ -v[1] }}$.{% else %}Phần tử thứ nhất bị lật dấu.{% endif %} Kết quả đúng là $({{ answer | join(', ') }})$.",
 }
+HINTS = [
+    {"en": "Compare each line with the one before it, one entry at a time. Watch the factor and the signs.", "vi": "So từng dòng với dòng ngay trước nó, mỗi lần một phần tử. Để ý hệ số nhân và các dấu."},
+    {"en": "Do it yourself: the first entry is ${{ c }} \\cdot {{ u[0] }} - {{ v[0] }}$, the second is ${{ c }} \\cdot {{ u[1] }} - ({{ v[1] }})$. Where does the work stop agreeing?", "vi": "Tự tính thử: phần tử thứ nhất là ${{ c }} \\cdot {{ u[0] }} - {{ v[0] }}$, phần tử thứ hai là ${{ c }} \\cdot {{ u[1] }} - ({{ v[1] }})$. Từ dòng nào thì bài làm không còn khớp?"},
+]

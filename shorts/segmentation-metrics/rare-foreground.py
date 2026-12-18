@@ -45,3 +45,7 @@ WHY = {
     "en": "All background pixels are right, so accuracy is high. The model misses every foreground pixel, so the foreground IoU is zero.",
     "vi": "Mô hình đoán đúng mọi điểm ảnh nền nên độ chính xác cao. Nó bỏ sót toàn bộ tiền cảnh nên IoU của lớp này bằng 0.",
 }
+HINTS = [
+    {"en": "Pixel accuracy counts the correct pixels of both classes. Foreground IoU counts only the foreground. What did the model get right in each case?", "vi": "Độ chính xác theo điểm ảnh đếm các điểm đúng của cả hai lớp. IoU của tiền cảnh chỉ xét tiền cảnh. Mỗi trường hợp mô hình đoán đúng được gì?"},
+    {"en": "All {{ total - foreground }} background pixels are right, out of {{ total }}. And how many pixels are foreground in both maps?", "vi": "Cả {{ total - foreground }} điểm ảnh nền đều đúng, trên tổng số {{ total }}. Còn bao nhiêu điểm ảnh là tiền cảnh ở cả hai bản đồ?"},
+]

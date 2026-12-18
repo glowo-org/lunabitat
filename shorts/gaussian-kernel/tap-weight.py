@@ -33,3 +33,7 @@ WHY = {
     "en": r"The distance is ${{ k if k > 1 }}\sigma$, so the weight is $e^{-{{ k }}^2/2} \approx {{ right }}$. At $3\sigma$ almost nothing is left, which is why kernels are cut there.",
     "vi": r"Khoảng cách là ${{ k if k > 1 }}\sigma$, nên hệ số là $e^{-{{ k }}^2/2} \approx {{ right }}$. Tại $3\sigma$ gần như không còn gì, nên người ta cắt kernel ở đó.",
 }
+HINTS = [
+    {"en": "What counts is the distance measured in $\\sigma$. How many $\\sigma$ is a distance of {{ d }}?", "vi": "Quan trọng là khoảng cách tính theo $\\sigma$. Khoảng cách {{ d }} bằng mấy lần $\\sigma$?"},
+    {"en": "At a distance of $t$ times $\\sigma$, the weight is $e^{-t^2/2}$ of the centre weight. Use $e \\approx 2.7$.", "vi": "Ở khoảng cách $t$ lần $\\sigma$, hệ số bằng $e^{-t^2/2}$ lần hệ số ở tâm. Lấy $e \\approx 2.7$."},
+]

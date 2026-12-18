@@ -1,20 +1,23 @@
 """Erosion of the white as dilation of the black."""
 KIND = "choice"
-SECONDS = 12
+SECONDS = 15
 COMPOSER = "Opus 5.5"
 REVIEWER = "Opus 5.5"
 
 ASK = {
-    "en": "You erode the white pixels of a mask with a square. What happens to the black ones?",
-    "vi": "Bạn co (erosion) các điểm trắng của một mask bằng một hình vuông. Các điểm đen thì sao?",
+    "en": "A white object has a black hole in it. You apply an **erosion** to the white. What happens to the black, the hole included?",
+    "vi": "Một vật trắng có một lỗ đen bên trong. Bạn dùng **phép co (erosion)** cho phần trắng. Phần đen, kể cả cái lỗ, sẽ thế nào?",
 }
-RIGHT = {"en": "they are dilated", "vi": "chúng được giãn (dilation)"}
+RIGHT = {"en": "it grows", "vi": "nó to ra"}
 WRONG = [
-    ({"en": "they are eroded too", "vi": "chúng cũng bị co"}, {"en": "Both cannot shrink: every pixel is either white or black.", "vi": "Không thể cả hai cùng nhỏ đi: điểm nào cũng hoặc trắng hoặc đen."}),
-    ({"en": "nothing", "vi": "không có gì"}, {"en": "The white that is lost turns black.", "vi": "Phần trắng mất đi trở thành đen."}),
-    ({"en": "they are opened", "vi": "chúng được mở (opening)"}, {"en": "Opening takes two steps. This is one.", "vi": "Phép mở gồm hai bước. Đây chỉ là một bước."}),
+    ({"en": "it shrinks too", "vi": "nó cũng nhỏ đi"}, {"en": "Both cannot shrink: every pixel is either white or black.", "vi": "Không thể cả hai cùng nhỏ đi: điểm ảnh nào cũng hoặc trắng hoặc đen."}),
+    ({"en": "it stays as it is", "vi": "nó giữ nguyên"}, {"en": "The white that is lost turns black.", "vi": "Phần trắng mất đi trở thành đen."}),
+    ({"en": "the hole fills up", "vi": "cái lỗ được lấp"}, {"en": "The white around the hole loses a layer, so the hole gets larger.", "vi": "Phần trắng quanh lỗ mất một lớp, nên lỗ to ra."}),
 ]
 WHY = {
-    "en": "A pixel turns black as soon as one pixel in its window is black. That is the rule of dilation, read for black. So one function and two inversions give you the other.",
-    "vi": "Một điểm thành đen ngay khi trong cửa sổ của nó có một điểm đen. Đó chính là quy tắc của phép giãn, đọc cho màu đen. Nên có một hàm và hai lần đảo màu là có hàm kia.",
+    "en": "A pixel turns black as soon as the square around it holds a black one: that is the rule of dilation, applied to black.",
+    "vi": "Một điểm ảnh thành đen ngay khi hình vuông quanh nó có một điểm đen: đó chính là quy tắc của phép giãn (dilation), áp dụng cho màu đen.",
 }
+HINTS = [
+    {"en": "Every pixel is either white or black. Erosion takes a layer off the white, also around the hole. What colour do those pixels get?", "vi": "Điểm ảnh nào cũng hoặc trắng hoặc đen. Phép co lấy đi một lớp trắng, kể cả quanh cái lỗ. Các điểm ảnh đó thành màu gì?"},
+]

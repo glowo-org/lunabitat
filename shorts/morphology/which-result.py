@@ -1,5 +1,5 @@
 """The result of an erosion, dilation, opening or closing, as pictures."""
-from draw import matrix
+from draw import bitmap
 
 KIND = "choice"
 SECONDS = 30
@@ -53,18 +53,21 @@ def check(p):
 
 
 def figures(p, lang):
-    show = lambda m, size: matrix([[""] * W for _ in range(H)], cell=size, brackets=False, shade=1.0, fills={(i, j): "ink" if m[i][j] else "light" for i in range(H) for j in range(W)})  # noqa: E731
-    return {"mask": show(p["mask"], 18), **{f"r{k}": show(m, 14) for k, m in enumerate(p["pictures"])}}
+    return {"mask": bitmap(p["mask"], cell=18), **{f"r{k}": bitmap(m, cell=14) for k, m in enumerate(p["pictures"])}}
 
 
 ASK = {
-    "en": "![The mask; dark pixels are on.](figure:mask)\n\nWhich picture is its {{ name }} with a $3 \\times 3$ square?",
-    "vi": "![Mask; các điểm ảnh đậm đang bật.](figure:mask)\n\nHình nào là kết quả của {{ names_vi[name] }} với hình vuông $3 \\times 3$?",
+    "en": "![](figure:mask)\n\nWhich picture is the **{{ name }}** of this mask with a $3 \\times 3$ square?",
+    "vi": "![](figure:mask)\n\nHình nào là kết quả của **{{ names_vi[name] }}** trên mask này, với hình vuông $3 \\times 3$?",
 }
 ASK["vi"] = ASK["vi"].replace("{{ names_vi[name] }}", "".join("{%% if name == '%s' %%}%s{%% endif %%}" % kv for kv in NAMES.items()))
 RIGHT = "![](figure:r0)"
 WRONG = [("![](figure:r%d)" % k, {"en": "That is the {{ others[%d] }}." % (k - 1), "vi": "Đó là " + "".join("{%% if others[%d] == '%s' %%}%s{%% endif %%}" % (k - 1, a, b) for a, b in NAMES.items()) + "."}) for k in (1, 2, 3)]
 WHY = {
-    "en": "{% if name == 'erosion' %}A pixel stays only if its whole window is on, so everything loses its outer layer.{% elif name == 'dilation' %}A pixel comes on if any pixel of its window is, so everything gains a layer.{% elif name == 'opening' %}Erosion kills the speck, then dilation gives the block its size back.{% else %}Dilation fills the hole, then erosion takes the extra layer off again. The speck stays.{% endif %}",
-    "vi": "{% if name == 'erosion' %}Một điểm chỉ ở lại khi cả cửa sổ của nó đều bật, nên mọi thứ mất lớp ngoài cùng.{% elif name == 'dilation' %}Một điểm bật lên khi có điểm nào trong cửa sổ bật, nên mọi thứ dày thêm một lớp.{% elif name == 'opening' %}Phép co xoá cái đốm, rồi phép giãn trả lại kích thước cho khối.{% else %}Phép giãn lấp cái lỗ, rồi phép co bỏ lớp thừa đi. Cái đốm vẫn còn.{% endif %}",
+    "en": "{% if name == 'erosion' %}A pixel stays white only if the whole square around it is white, so everything loses its outer layer.{% elif name == 'dilation' %}A pixel turns white if anything in the square around it is white, so everything gains a layer.{% elif name == 'opening' %}Erosion kills the speck, then dilation gives the block its size back.{% else %}Dilation fills the hole, then erosion takes the extra layer off again. The speck stays.{% endif %}",
+    "vi": "{% if name == 'erosion' %}Một điểm ảnh chỉ còn trắng khi cả hình vuông quanh nó đều trắng, nên mọi thứ mất lớp ngoài cùng.{% elif name == 'dilation' %}Một điểm ảnh thành trắng khi hình vuông quanh nó có chỗ nào trắng, nên mọi thứ dày thêm một lớp.{% elif name == 'opening' %}Phép co xoá cái đốm, rồi phép giãn trả lại kích thước cho khối.{% else %}Phép giãn lấp cái lỗ, rồi phép co bỏ lớp thừa đi. Cái đốm vẫn còn.{% endif %}",
 }
+HINTS = [
+    {"en": "{% if name == 'erosion' %}A pixel stays white only if the whole square around it is white. What happens to the single pixel?{% elif name == 'dilation' %}A pixel turns white if the square around it holds any white. What happens to the single pixel?{% elif name == 'opening' %}An opening is an erosion, then a dilation. What does the erosion do to the single pixel?{% else %}A closing is a dilation, then an erosion. What does the dilation do to the hole?{% endif %}", "vi": "{% if name == 'erosion' %}Một điểm ảnh chỉ còn trắng nếu cả hình vuông quanh nó đều trắng. Điểm trắng đơn lẻ sẽ thế nào?{% elif name == 'dilation' %}Một điểm ảnh thành trắng nếu hình vuông quanh nó có chỗ trắng. Điểm trắng đơn lẻ sẽ thế nào?{% elif name == 'opening' %}Phép mở là co rồi giãn. Phép co làm gì với điểm trắng đơn lẻ?{% else %}Phép đóng là giãn rồi co. Phép giãn làm gì với cái lỗ?{% endif %}"},
+    {"en": "{% if name == 'erosion' %}Now look at the large block. It loses one layer of pixels on every side.{% elif name == 'dilation' %}Now look at the large block. It gains one layer of pixels on every side.{% elif name == 'opening' %}Now the second step, the dilation. Which size does it give the large block, and can it bring back a pixel that is gone?{% else %}Now the second step, the erosion. Which size does it give the large block and the single pixel?{% endif %}", "vi": "{% if name == 'erosion' %}Giờ nhìn khối lớn. Nó mất một lớp điểm ảnh ở mỗi phía.{% elif name == 'dilation' %}Giờ nhìn khối lớn. Nó dày thêm một lớp điểm ảnh ở mỗi phía.{% elif name == 'opening' %}Giờ tới bước hai, phép giãn. Khối lớn có kích thước bao nhiêu sau bước này, và điểm đã mất có trở lại được không?{% else %}Giờ tới bước hai, phép co. Sau bước này khối lớn và điểm trắng đơn lẻ có kích thước bao nhiêu?{% endif %}"},
+]

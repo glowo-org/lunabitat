@@ -21,3 +21,7 @@ WHY = {
     "en": "Nearest neighbour only copies. That is why it is blocky on photos, and the right choice where in-between values make no sense.",
     "vi": "Nearest chỉ chép lại. Vì vậy ảnh chụp bị vỡ khối, nhưng nó đúng là lựa chọn cho những nơi mà giá trị ở giữa không có nghĩa.",
 }
+HINTS = [
+    {"en": "Each output pixel copies the one input pixel nearest to its centre. What can copying create, and what can it not?", "vi": "Mỗi điểm ảnh ra chép một điểm ảnh vào gần tâm của nó nhất. Việc chép tạo ra được gì, và không tạo ra được gì?"},
+    {"en": "Picture a slanted black and white edge, with every pixel copied into a small block. Then ask of each sentence: does copying the nearest pixel need this, or cause it?", "vi": "Hình dung một cạnh chéo đen trắng, mỗi điểm ảnh được chép thành một khối nhỏ. Rồi với từng câu, hãy hỏi: việc chép điểm gần nhất có đòi hỏi hay tạo ra điều đó không?"},
+]

@@ -21,3 +21,7 @@ WHY = {
     "en": "NMS sees two things only: the order of the scores, and which pairs overlap by more than the threshold.",
     "vi": "NMS chỉ nhìn hai thứ: thứ tự của các điểm số, và những cặp nào chồng nhau quá ngưỡng.",
 }
+HINTS = [
+    {"en": "What does NMS use the scores for? And what does it use the positions of the boxes for?", "vi": "NMS dùng các điểm số để làm gì? Và nó dùng vị trí của các hộp để làm gì?"},
+    {"en": "Scores only decide who comes first. Positions only decide which pairs have an IoU above the threshold. Check each change against these two.", "vi": "Điểm số chỉ quyết định hộp nào đứng trước. Vị trí chỉ quyết định cặp nào có IoU vượt ngưỡng. Hãy xét từng việc theo hai điều này."},
+]

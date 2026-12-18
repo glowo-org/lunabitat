@@ -15,5 +15,7 @@ updated: 2026-12-18
 - **Không tính**: lỗi chạy (thường do gõ nhầm), một lần sai lẻ, và những lần nộp sau khi đã AC.
 - Bài khó hơn giữ hộ một phần kỹ năng nền đã học; nó không dạy thay kỹ năng nền.
 - Bài có nhiều kỹ năng mà trượt thì mỗi kỹ năng chỉ chịu một phần, vì không biết sai ở đâu.
+- **Bài ngắn**: các câu trong ngày của một kỹ năng gộp thành một lần ôn. Sai một câu chưa tính là quên. Mở gợi ý, hoặc đúng mà không chắc, thì tính nhẹ hơn; đoán trúng thì tính như sai.
+- **"I never learnt this"**: kỹ năng quay về chưa học, cho tới khi bạn giải lại một bài luyện nó. Câu bị báo khó hiểu hoặc sai thì không hỏi lại tới khi được viết lại, và câu trả lời vừa rồi không tính.
 
 Tính ở `web/src/lib/memory/`, đọc dữ liệu ở `web/src/lib/server/memory.ts`.

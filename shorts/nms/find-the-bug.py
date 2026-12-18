@@ -42,3 +42,7 @@ ASK = {"en": "This should be greedy NMS. Which line has the bug?", "vi": "Đoạ
 LINES = ["`{{ lines[%d] | replace('    ', '\u00a0' * 4) }}`" % k for k in range(5)]
 BAD = "bad"
 WHY = {"en": "{{ en }} It should be `{{ fixed }}`.", "vi": "{{ vi }} Dòng đúng là `{{ fixed }}`."}
+HINTS = [
+    {"en": "Say the loop in your own words: sort, keep the best box, drop what overlaps it too much. Does each line do its part?", "vi": "Hãy tự kể lại vòng lặp: xếp thứ tự, giữ hộp tốt nhất, bỏ các hộp chồng lên nó quá nhiều. Từng dòng có làm đúng phần việc của mình không?"},
+    {"en": "Ask three things: which score comes first after `argsort`, which box is kept, and which boxes go on to the next round.", "vi": "Hãy hỏi ba điều: sau `argsort` thì điểm nào đứng đầu, hộp nào được giữ, và những hộp nào được đi tiếp sang vòng sau."},
+]

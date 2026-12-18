@@ -5,16 +5,19 @@ COMPOSER = "Opus 5.5"
 REVIEWER = "Opus 5.5"
 
 ASK = {
-    "en": "You open a mask with a square, then open the result again with the same square. What does the second opening do?",
-    "vi": "Bạn mở (opening) một mask bằng một hình vuông, rồi mở kết quả lần nữa bằng chính hình vuông đó. Lần thứ hai làm gì?",
+    "en": "You apply an **opening** to a mask with a $3 \\times 3$ square, and the white specks are gone. You apply the same opening again to the result. What changes?",
+    "vi": "Bạn dùng **phép mở (opening)** với hình vuông $3 \\times 3$ cho một mask, và các đốm trắng biến mất. Bạn dùng đúng phép đó thêm lần nữa cho kết quả. Điều gì thay đổi?",
 }
-RIGHT = {"en": "nothing", "vi": "không làm gì cả"}
+RIGHT = {"en": "nothing", "vi": "không gì cả"}
 WRONG = [
-    ({"en": "it removes larger specks", "vi": "xoá các đốm to hơn"}, {"en": "For larger specks you need a larger square, not a second pass.", "vi": "Muốn xoá đốm to hơn thì cần hình vuông lớn hơn, không phải làm thêm lượt."}),
-    ({"en": "it shrinks the objects a little more", "vi": "làm các vật nhỏ thêm một chút"}, {"en": "That happens when you repeat an erosion alone.", "vi": "Điều đó xảy ra khi bạn chỉ lặp lại phép co."}),
-    ({"en": "it brings back what the first removed", "vi": "khôi phục những gì lần đầu đã xoá"}, {"en": "What is gone is gone: nothing is left to grow back.", "vi": "Đã mất là mất: không còn gì để nở lại."}),
+    ({"en": "the objects lose their corners", "vi": "các vật mất góc"}, {"en": "Corners that the square does not fit into went the first time. Those left stay.", "vi": "Góc nào hình vuông không lọt vào thì đã mất từ lần đầu. Góc còn lại thì giữ nguyên."}),
+    ({"en": "the objects shrink by one layer", "vi": "các vật mất một lớp"}, {"en": "That is erosion alone. The dilation after it puts the layer back.", "vi": "Đó là khi chỉ co. Phép giãn theo sau trả lại lớp đó."}),
+    ({"en": "the specks come back", "vi": "các đốm xuất hiện lại"}, {"en": "What is gone is gone: nothing is left to grow back.", "vi": "Đã mất là mất: không còn gì để nở lại."}),
 ]
 WHY = {
-    "en": "After the first opening, every pixel that is left lies in some place where the whole square fits. So the second finds nothing to remove.",
-    "vi": "Sau lần mở đầu tiên, mọi điểm còn lại đều nằm ở chỗ mà cả hình vuông lọt vào được. Nên lần thứ hai không còn gì để xoá.",
+    "en": "After the first opening, every white pixel lies somewhere the whole square fits. So the second one finds nothing to remove.",
+    "vi": "Sau lần mở đầu tiên, điểm ảnh trắng nào cũng nằm ở chỗ mà cả hình vuông lọt vào được. Nên lần thứ hai không còn gì để xoá.",
 }
+HINTS = [
+    {"en": "An opening removes the white pixels that the square cannot cover from inside the white. Which white pixels are left after the first one?", "vi": "Phép mở xoá những điểm trắng mà hình vuông không phủ được khi nằm trong phần trắng. Sau lần đầu, còn lại những điểm trắng nào?"},
+]

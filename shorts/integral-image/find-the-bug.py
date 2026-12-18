@@ -46,3 +46,7 @@ WHY = {
     "en": "It should be `{{ fixed }}`. {% if bad == 1 %}Add up down each column first, then add up that result along each row.{% elif bad == 2 %}With the extra zeros in front, the slice bounds are the indices.{% else %}The common corner was taken off twice, so it is added once.{% endif %}",
     "vi": "Dòng đúng là `{{ fixed }}`. {% if bad == 1 %}Cộng dồn dọc theo từng cột trước, rồi cộng dồn kết quả đó dọc theo từng hàng.{% elif bad == 2 %}Nhờ hàng và cột 0 ở đầu, hai đầu của lát cắt chính là chỉ số.{% else %}Góc chung bị trừ hai lần, nên phải cộng lại một lần.{% endif %}",
 }
+HINTS = [
+    {"en": "`S[y, x]` should be the sum of `image[:y, :x]`. Does the code build such a table, and does it then read the right corners?", "vi": "`S[y, x]` phải là tổng của `image[:y, :x]`. Đoạn mã có dựng đúng bảng như vậy không, và sau đó có đọc đúng các góc không?"},
+    {"en": "The table needs a running sum down the columns, and then along the rows of that result. The window needs four corners: two with plus, two with minus.", "vi": "Bảng cần cộng dồn dọc theo các cột, rồi cộng dồn kết quả đó dọc theo các hàng. Cửa sổ cần bốn góc: hai góc dấu cộng, hai góc dấu trừ."},
+]

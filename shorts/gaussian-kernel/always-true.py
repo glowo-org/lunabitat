@@ -21,3 +21,7 @@ WHY = {
     "en": "The weights sum to 1, and each depends only on the distance to the centre. The first keeps flat areas, the second makes all directions equal.",
     "vi": "Các hệ số cộng lại bằng 1, và mỗi hệ số chỉ phụ thuộc khoảng cách tới tâm. Điều đầu giữ nguyên vùng phẳng, điều sau làm mọi hướng như nhau.",
 }
+HINTS = [
+    {"en": "Picture the kernel as a round bell. What do its weights add up to, and what does one weight depend on?", "vi": "Hãy hình dung kernel như một quả chuông tròn. Các hệ số cộng lại bằng bao nhiêu, và mỗi hệ số phụ thuộc vào cái gì?"},
+    {"en": "Can $e^{-d^2/(2\\sigma^2)}$ be negative? Then blur two images in your head: one where all pixels are equal, one with a single white pixel on black.", "vi": "$e^{-d^2/(2\\sigma^2)}$ có âm được không? Rồi thử làm mờ hai ảnh trong đầu: một ảnh mọi điểm ảnh bằng nhau, một ảnh chỉ có một điểm trắng trên nền đen."},
+]

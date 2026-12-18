@@ -33,3 +33,7 @@ WHY = {
     "en": r"They share {{ shared }} of the width and together cover ${{ w }} + {{ s }}$. So the IoU is $\tfrac{ {{ shared }} }{ {{ w + s }} } = {{ answer | num }}$, and it goes when that is above the threshold.",
     "vi": r"Chúng chung nhau {{ shared }} bề rộng và cùng phủ ${{ w }} + {{ s }}$. Nên IoU là $\tfrac{ {{ shared }} }{ {{ w + s }} } = {{ answer | num }}$, và nó bị loại khi số đó vượt ngưỡng.",
 }
+HINTS = [
+    {"en": "NMS compares the IoU of the two boxes with the threshold. What do the boxes share, and what do they cover together?", "vi": "NMS so IoU của hai hộp với ngưỡng. Hai hộp có chung phần nào, và cùng nhau phủ phần nào?"},
+    {"en": "They are equally high, so only widths count. They share ${{ w }} - {{ s }}$, and together they cover ${{ w }} + {{ s }}$.", "vi": "Hai hộp cao bằng nhau nên chỉ cần xét bề rộng. Chúng chung nhau ${{ w }} - {{ s }}$, và cùng nhau phủ ${{ w }} + {{ s }}$."},
+]

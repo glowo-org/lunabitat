@@ -38,3 +38,7 @@ WHY = {
     "en": "Both arrows are multiples of $({{ u | join(', ') }})$. They lie on one line, and only multiples of that vector are on it.",
     "vi": "Cả hai mũi tên đều là bội của $({{ u | join(', ') }})$. Chúng nằm trên cùng một đường thẳng, và chỉ các bội của vectơ đó nằm trên nó.",
 }
+HINTS = [
+    {"en": "Look at the two arrows first. Do they really point along two different lines?", "vi": "Trước hết hãy nhìn hai mũi tên. Chúng có thật sự nằm trên hai đường thẳng khác nhau không?"},
+    {"en": "Both are multiples of $({{ u | join(', ') }})$. So every walk ends at a multiple of it, too.", "vi": "Cả hai đều là bội của $({{ u | join(', ') }})$. Nên đi kiểu gì cũng dừng ở một bội của nó."},
+]

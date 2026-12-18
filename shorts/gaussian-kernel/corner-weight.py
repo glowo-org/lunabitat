@@ -33,3 +33,7 @@ WHY = {
     "en": "A corner is one step across and one step down. The squared distances add in the exponent, so the weights multiply: ${{ side }} \\cdot {{ side }} = {{ answer | num }}$.",
     "vi": "Góc cách tâm một bước ngang và một bước dọc. Bình phương các khoảng cách cộng lại ở số mũ, nên các hệ số nhân với nhau: ${{ side }} \\cdot {{ side }} = {{ answer | num }}$.",
 }
+HINTS = [
+    {"en": "You get to a corner with one step across and one step down. What does one step do to the weight?", "vi": "Muốn tới góc thì đi một bước ngang và một bước dọc. Mỗi bước làm gì với hệ số?"},
+    {"en": "The step across multiplies the 1 by {{ side }}. The step down multiplies by the same factor once more.", "vi": "Bước ngang nhân số 1 với {{ side }}. Bước dọc lại nhân thêm một lần nữa với đúng số đó."},
+]

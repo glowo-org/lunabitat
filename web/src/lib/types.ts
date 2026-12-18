@@ -226,6 +226,8 @@ export type Roadmap = {
 export type ShortPage = {
 	ask: string;
 	why: string;
+	/** Opened one by one before the answer, each giving away more. */
+	hints: string[];
 	options?: string[];
 	/** Per option what its mistake is, or for a number the wrong values worth naming. */
 	slips?: (string | null)[] | [number, string][];
@@ -233,6 +235,8 @@ export type ShortPage = {
 };
 export type ShortQuestion = {
 	id: string;
+	/** Changes with its file: a reported question comes back once it was rewritten. */
+	rev: string;
 	skill: string;
 	also: string[];
 	kind: ShortKind;
@@ -244,7 +248,16 @@ export type ShortQuestion = {
 };
 
 /** A question on screen: HTML, no key. */
-export type ShortCard = { id: string; version: number; kind: ShortKind; reason: Reason; askHtml: string; options: string[] | null };
+export type ShortCard = {
+	id: string;
+	version: number;
+	kind: ShortKind;
+	reason: Reason;
+	askHtml: string;
+	options: string[] | null;
+	hints: string[];
+};
+export type ShortReason = 'unclear' | 'unlearnt' | 'wrong';
 /** What comes back for an answer. */
 export type ShortResult = {
 	answerId: number;
@@ -258,6 +271,8 @@ export type ShortResult = {
 	skill: string;
 	/** When the skill fades now, in days; null while the answer counts for nothing yet. */
 	fadesIn: number | null;
-	/** A whole problem to go over, once the skill has been missed too often today. */
-	review: { slug: string; title: string } | null;
+	/** What See why opens: the skill in short, and the problems it was learnt with (or could be). */
+	summary: { html: string | null; problems: { slug: string; title: string }[]; solved: boolean };
+	/** The skill has been missed too often today to ask more of it. */
+	enough: boolean;
 };

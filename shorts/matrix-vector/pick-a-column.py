@@ -37,3 +37,6 @@ WHY = {
     "en": "Each entry of $x$ is the weight of one column. Put {{ j }} in place {{ k }} and 0 elsewhere.",
     "vi": "Mỗi phần tử của $x$ là hệ số của một cột. Đặt {{ j }} ở vị trí {{ k }} và 0 ở các vị trí khác.",
 }
+HINTS = [
+    {"en": "Each entry of $x$ is the weight of one column of $A$. Which weight do the columns get that you do not want?", "vi": "Mỗi phần tử của $x$ là hệ số của một cột của $A$. Những cột bạn không muốn lấy thì có hệ số bao nhiêu?"},
+]

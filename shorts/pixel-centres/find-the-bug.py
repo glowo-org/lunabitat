@@ -46,3 +46,7 @@ ASK = {
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[3] }}`"]
 BAD = "bad"
 WHY = {"en": "{{ en }} It should be `{{ fixed }}`.", "vi": "{{ vi }} Dòng đúng là `{{ fixed }}`."}
+HINTS = [
+    {"en": "Follow output pixel 0 through the code. Where should its centre fall on the input, and which input pixel is that?", "vi": "Theo dõi điểm ảnh ra số 0 qua từng dòng. Tâm của nó phải rơi vào đâu trên ảnh vào, và đó là điểm ảnh vào nào?"},
+    {"en": "Its centre is $0.5 \\cdot \\tfrac{ {{ a }} }{ {{ b }} }$ from the left edge. Measured from there, input pixel $k$ covers $k$ to $k + 1$.", "vi": "Tâm của nó cách mép trái $0.5 \\cdot \\tfrac{ {{ a }} }{ {{ b }} }$. Tính từ mép đó, điểm ảnh vào số $k$ phủ từ $k$ đến $k + 1$."},
+]
