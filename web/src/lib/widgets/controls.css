@@ -54,6 +54,10 @@
 	font-size: 0.85rem;
 	font-weight: 600;
 }
+.wd button[aria-disabled='true'] {
+	opacity: 0.45;
+	cursor: default;
+}
 .wd button.on {
 	background: var(--accent);
 	border-color: var(--accent);

@@ -6,11 +6,11 @@
 	  mask    rows of "#" (white, 1) and "." (black, 0)
 	  op      the operation shown first: start, erosion, dilation, opening or closing (default opening)
 	  size    the side of the square, odd (default 3)
-	  labels  { start, erosion, dilation, opening, closing, gone, new, hint, square } in the page's language
+	  labels  { start, erosion, dilation, opening, closing, gone, new, hint, square, reset } in the page's language
 -->
 <script lang="ts">
 	type Op = 'start' | 'erosion' | 'dilation' | 'opening' | 'closing';
-	type Config = { mask: string[]; op?: Op; size?: number; labels: Record<Op | 'gone' | 'new' | 'hint' | 'square', string> };
+	type Config = { mask: string[]; op?: Op; size?: number; labels: Record<Op | 'gone' | 'new' | 'hint' | 'square' | 'reset', string> };
 	let { config }: { config: Config } = $props();
 
 	const OPS: Op[] = ['start', 'erosion', 'dilation', 'opening', 'closing'];
@@ -75,7 +75,7 @@
 		<span>{config.labels.square}
 			{#each [3, 5] as k (k)}<button type="button" class={['small', { on: size === k }]} aria-pressed={size === k} onclick={() => (size = k)}>{k}×{k}</button>{/each}
 		</span>
-		<button type="button" class="small" onclick={() => (mask = start())}>↺</button>
+		<button type="button" class="small" title={config.labels.reset} aria-label={config.labels.reset} onclick={() => (mask = start())}>↺</button>
 	</div>
 	<p class="muted hint">{config.labels.hint}</p>
 </div>

@@ -20,15 +20,16 @@
 	const best = $derived(Math.max(...scores));
 	const now = $derived(split(config.counts, t));
 	const X = (v: number) => 10 + v * bar;
-	const Y = (s: number) => 74 - (s / best) * 56;
+	const Y = (s: number) => 84 - (s / best) * 56;
 </script>
 
 <div class="wd">
-	<svg viewBox="0 0 {W} 214" width={W} height="214" role="img" aria-label="t = {t}">
+	<svg viewBox="0 0 {W} 226" width={W} height="226" role="img" aria-label="t = {t}">
 		<polyline points={scores.map((s, i) => `${X(i + 1)},${Y(s)}`).join(' ')} fill="none" stroke="#16a34a" stroke-width="2" />
 		<circle cx={X(t + 1)} cy={Y(now.score)} r="5" fill="#16a34a" />
 		<text x="12" y="16" style:fill="#15803d">{config.labels.score}</text>
 		{#each config.counts as c, v (v)}
+			<text x={X(v + 0.5)} y="218" text-anchor="middle" class="level">{v}</text>
 			<rect x={X(v) + 1} y={192 - (c / top) * 92} width={bar - 2} height={(c / top) * 92} fill={v <= t ? '#1f2937' : '#9ca3af'} />
 		{/each}
 		<line x1="10" y1="192" x2={W - 10} y2="192" stroke="#6b7280" />
@@ -50,3 +51,10 @@
 	<div class="row"><button type="button" onclick={() => (t = scores.indexOf(best))}>{config.labels.jump}</button></div>
 	<p class="hint">{config.labels.hint}</p>
 </div>
+
+<style>
+	.level {
+		font-size: 11px;
+		fill: #6b7280;
+	}
+</style>

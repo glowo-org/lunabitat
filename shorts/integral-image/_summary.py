@@ -27,8 +27,8 @@ Cái gì dựng từ các tổng đều đọc được như vậy: trung bình,
 }
 
 LABELS = {
-    "en": {"window": "the window", "once": "subtracted once", "twice": "subtracted twice, so added back", "hint": "Drag over the pixels to choose another window."},
-    "vi": {"window": "cửa sổ", "once": "bị trừ một lần", "twice": "bị trừ hai lần nên được cộng lại", "hint": "Kéo trên các điểm ảnh để chọn cửa sổ khác."},
+    "en": {"window": "the window", "once": "subtracted once", "twice": "subtracted twice", "hint": "Drag over the pixels to choose another window."},
+    "vi": {"window": "cửa sổ", "once": "bị trừ một lần", "twice": "bị trừ hai lần", "hint": "Kéo trên các điểm ảnh để chọn cửa sổ khác."},
 }
 
 

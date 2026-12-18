@@ -18,8 +18,12 @@
 	const at = (h: number, r: number) => [C + r * Math.cos((h * Math.PI) / 180), C - r * Math.sin((h * Math.PI) / 180)];
 	const dot = $derived(at(now.h, now.s * R));
 	const css = $derived(`rgb(${rgb.map((x) => Math.round(x * 255)).join(' ')})`);
-	const round = (x: number) => Math.round(x * 100) / 100;
-	const change = (f: (x: number) => number) => (rgb = rgb.map((x) => round(Math.min(1, f(x)))));
+	// not rounded and never cut off at 1: either would move the hue
+	const change = (f: (x: number) => number) => (rgb = rgb.map((x) => Math.min(1, f(x))));
+	// Off when a step would cut a channel at 1, or leave next to nothing to see. Not `disabled`: that drops
+	// the focus, and the next key would go to the page around the widget.
+	const dark = $derived(now.v < 0.1);
+	const full = $derived(now.v > 0.9 + 1e-9);
 	const NAMES = [['R', '#dc2626'], ['G', '#16a34a'], ['B', '#2563eb']];
 	const TICKS = [0, 60, 120, 180, 240, 300];
 </script>
@@ -51,8 +55,8 @@
 		{/each}
 	</div>
 	<div class="row">
-		<button type="button" onclick={() => change((x) => x / 2)}>{config.labels.shade}</button>
-		<button type="button" onclick={() => change((x) => x + 0.1)}>{config.labels.white}</button>
+		<button type="button" aria-disabled={dark} onclick={() => dark || change((x) => x / 2)}>{config.labels.shade}</button>
+		<button type="button" aria-disabled={full} onclick={() => full || change((x) => x + 0.1)}>{config.labels.white}</button>
 		<button type="button" onclick={() => (rgb = [...config.rgb])}>{config.labels.reset}</button>
 	</div>
 	<p class="hint">{config.labels.hint}</p>

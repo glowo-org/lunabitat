@@ -29,4 +29,4 @@ LABELS = {
 
 
 def figures(p, lang):
-    return {"try": Widget("hsv", {"rgb": [0.9, 0.5, 0.2], "labels": LABELS[lang]})}
+    return {"try": Widget("hsv", {"rgb": [0.8, 0.5, 0.2], "labels": LABELS[lang]})}

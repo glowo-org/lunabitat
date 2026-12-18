@@ -19,10 +19,10 @@ Số $-0.5$ ở cuối đưa về chỉ số: điểm ảnh 0 có tâm tại 0, 
 }
 
 LABELS = {
-    "en": {"in": "input", "out": "output", "centres": "half-pixel centres", "plain": "i · n_in / n_out", "corners": "align corners", "hint": "Each dot shows where an output pixel is read. Compare the three conventions."},
-    "vi": {"in": "ảnh vào", "out": "ảnh ra", "centres": "tâm lệch nửa điểm ảnh", "plain": "i · n_in / n_out", "corners": "align corners", "hint": "Mỗi chấm là chỗ một điểm ảnh ra được đọc. So sánh ba quy ước."},
+    "en": {"in": "input", "out": "output", "centres": "half-pixel centres", "plain": "i · n_in / n_out", "corners": "align corners", "hint": "Each dot is where the input is read for one output pixel. Compare the three conventions."},
+    "vi": {"in": "ảnh vào", "out": "ảnh ra", "centres": "tâm lệch nửa điểm ảnh", "plain": "i · n_in / n_out", "corners": "align corners", "hint": "Mỗi chấm là chỗ trên ảnh vào mà một điểm ảnh ra lấy giá trị. So sánh ba quy ước."},
 }
 
 
 def figures(p, lang):
-    return {"try": Widget("resize", {"n_in": 8, "n_out": 4, "align": "centres", "labels": LABELS[lang]})}
+    return {"try": Widget("resize", {"n_in": 9, "n_out": 3, "align": "centres", "labels": LABELS[lang]})}

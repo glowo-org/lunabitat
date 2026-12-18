@@ -1,6 +1,8 @@
 // Shared by the widgets (D-020): the plane from -range to range on both axes, drawn in a square of
 // SIZE pixels, with y up (paper) or down (screen). Colours match judge/draw.py.
 
+import { on } from 'svelte/events';
+
 export const SIZE = 340;
 export const COLOURS = {
 	blue: '#2563eb',
@@ -94,6 +96,10 @@ export function head(from: Vec, to: Vec, size = 11): string {
 	const w = s * 0.42;
 	return `${to[0]},${to[1]} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`;
 }
+
+/** On the part of an SVG that is dragged: a finger there does not scroll the page. `touch-action` has no
+ * effect on parts of an SVG, and on the whole SVG it would stop scrolling everywhere on the picture. */
+export const hold = (node: Element) => on(node as HTMLElement, 'touchstart', (e) => e.preventDefault(), { passive: false });
 
 /** The end of a shaft that stops where the arrowhead starts. */
 export function shaftEnd(from: Vec, to: Vec, size = 11): Vec {

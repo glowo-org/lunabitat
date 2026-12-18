@@ -19,6 +19,7 @@ test('a shadow changes only the value, added white leaves the hue', () => {
 	const shade = hsv([0.4, 0.2, 0.1]);
 	near(c.h, shade.h);
 	near(c.s, shade.s);
+	assert.equal(hsv([0.2 + 0.1, 0.3, 0.3]).s, 0); // gray, whatever the last bit says
 	const pale = hsv([0.9, 0.5, 0.3]);
 	near(c.h, pale.h);
 	assert.ok(pale.s < c.s);
