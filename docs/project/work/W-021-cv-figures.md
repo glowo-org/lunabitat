@@ -2,9 +2,9 @@
 id: W-021
 kind: work
 title: Figures, a plainer voice and Vietnamese for the CV problems, with the briefs of PR 42
-summary: The 59 CV problems that lack what PRs 41 and 42 gave linear algebra (D-020, D-021), in batches of five, with the same briefs and the same process; batch 1 under way.
+summary: The 59 CV problems that lack what PRs 41 and 42 gave linear algebra (D-020, D-021), in batches of five, with the same briefs and the same process; the first ten are done and wait for the owner.
 level: tech
-status: active
+status: blocked
 links: [D-020, D-021, M-007]
 updated: 2026-12-19
 ---
@@ -20,4 +20,6 @@ updated: 2026-12-19
 1. `contrast-stretch`, `sobel-magnitude`, `laplacian-sharpness`, `camera-projection`, `kmeans-colors`
 2. `histogram-equalization`, `template-ssd`, `convex-hull`, `count-coins`, `count-text-lines`
 
-After these two, stop and ask the owner before the next.
+**Done** (2026-12-19): both batches, each page reviewed, corrected and translated by the agent that wrote it, and walked through the dev web; branch `claude/cv-figures`, not pushed. `gen.py`, `ref.py`, `wrong/` and `judge/` are as on `main`.
+
+**Waits for the owner**: do the ten pass? Then the PR, and what to do with PR #51. Points to settle with them: `data/drafts/briefs-pr42/for-the-owner.md`. Next would be batch 3: `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`.
