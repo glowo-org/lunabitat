@@ -48,7 +48,7 @@ Colour as data: `rgb(values, full)` and `grey(v, full)` a fill from numbers, `Pl
 and `bar_scale(x, y)` the scale that panels in one row share.
 Images and charts: `image(values, full=..., numbers=..., signed=..., pad=..., windows=...)` an image as squares of
 grey or colour, or what a filter answers, with its padding and the place of a kernel (`Plane.image` puts several on one
-`canvas`; `bitmap` is for black and white masks); `Chart(x, y, xticks=..., names=...)` axes with a scale each, with
+`canvas`; `bitmap` is for black and white masks; `Plane.photo` a large image as a picture, to draw over); `Chart(x, y, xticks=..., names=...)` axes with a scale each, with
 `columns` (a histogram), `curve` (a function or points) and `mark` (a dashed line at an x).
 Matrices as grids of cells: `matrix(M, fills=..., dim=..., outline=...)` one on its own drawing,
 `Plane.matrix(M, at=...)` several on one `canvas(width, height)` (pixels, y down), with one look for
@@ -61,11 +61,14 @@ area); `Plane.visible(a, b)` / `visible_abc(l)` the piece of a line inside the f
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import html
 import json
 import math
 import re
+import struct
+import zlib
 
 PALETTE = {
     "blue": "#2563eb", "orange": "#ea580c", "green": "#16a34a", "purple": "#9333ea", "red": "#dc2626",
@@ -679,6 +682,26 @@ class Plane(_Drawing):
             for i in range(m - 2 * pad):
                 self._label((X - 7, Y + (i + pad + 0.5) * cell), str(i), "gray", "end", size=12)
         return X, Y, X + n * cell, Y + m * cell
+
+    def photo(self, values, at=(0, 0), cell: float = 1, full: float = 1):
+        """A large image (a noisy scene, a page) as a picture instead of a square per pixel, its top left
+        corner at the point `at`, `cell` pixels of the drawing to one of the image. `values` as in `image`,
+        a numpy array too. Keep it small, about 200 by 200: noise does not compress, and the page carries
+        it. Returns the box in pixels (x0, y0, x1, y1), to draw over it: on a `canvas`, the centre of image pixel (x, y)
+        is (x0 + (x + 0.5) * cell, y0 + (y + 0.5) * cell)."""
+        rows = values.tolist() if hasattr(values, "tolist") else values
+        byte = lambda v: round(255 * min(1.0, max(0.0, float(v) / full)))
+        colour_image = hasattr(rows[0][0], "__len__")
+        data = b"".join(b"\0" + bytes([byte(c) for v in r for c in v] if colour_image else [byte(v) for v in r]) for r in rows)
+        chunk = lambda kind, body: struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+        head = struct.pack(">IIBBBBB", len(rows[0]), len(rows), 8, 2 if colour_image else 0, 0, 0, 0)
+        png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", head) + chunk(b"IDAT", zlib.compress(data, 9)) + chunk(b"IEND", b"")
+        X, Y = self.px(at)
+        W, H = len(rows[0]) * cell, len(rows) * cell
+        self._add(0, f'<image x="{_n(X)}" y="{_n(Y)}" width="{_n(W)}" height="{_n(H)}" preserveAspectRatio="none" '
+                     f'style="image-rendering:pixelated" href="data:image/png;base64,{base64.b64encode(png).decode()}"/>')
+        self._rect(X, Y, X + W, Y + H, "ink", 0, "gray", 1, layer=2)
+        return X, Y, X + W, Y + H
 
     def _entry(self, at, v, color, stack, edge=True):
         """One entry of a matrix, centred on the pixel `at`."""
