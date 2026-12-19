@@ -19,7 +19,10 @@ Lunabitat là kho bài luyện Computer Vision kiểu Codeforces; từ v3 có th
 - Bạn có ChatGPT Plus, tự tạo nhánh trên repo GitHub được; Claude soạn sẵn lời giao để bạn chuyển (bạn nói 2026-12-18). GPT-6.3 Astra: ý tưởng, góp ý và việc trọng điểm, như vai Fable. GPT-6.2 Sol: việc soạn nhiều, như câu hỏi ngắn.
 - **Phiên trao đổi với bạn** (bạn nhắc 2026-12-18): Claude tập trung lập kế hoạch, ý tưởng, chiến lược, xây phần lõi và trao đổi với bạn. Việc lặp đi lặp lại (soạn câu hỏi, gợi ý, tóm tắt "See why", hình bấm thử, dịch…) thì giao subagent: một agent làm, một agent khác soát; Claude không làm tay.
 - Mỗi agent một việc (bạn nhắc 2026-12-18). Với Shorts: một agent viết câu hỏi, một agent viết gợi ý, một agent viết tóm tắt, một agent soát. Quy trình ở `shorts/README.md`.
-- **Lời giao cho agent mà bạn đã duyệt thì dùng lại nguyên văn** (bạn nhắc 2026-12-19): chỉ thay tên bài, nhánh, đường dẫn. Muốn đổi điều gì thì đề xuất trước và chờ bạn đồng ý. Làm hàng loạt trên kho đề cũng vậy: nói rõ dùng lời giao nào trước khi chạy.
+- **Nhất quán trước hết** (bạn nhắc 2026-12-19): kết quả bạn đã duyệt là chuẩn cho đợt sau.
+  - Trước mỗi việc làm hàng loạt, tìm đợt tương tự đã được duyệt và dùng lại nguyên văn lời giao cùng quy trình của nó (`problems/briefs/`); chỉ thay tên bài, nhánh, đường dẫn. Báo bạn sẽ dùng lời giao nào trước khi chạy.
+  - Thấy cần đổi thì đề xuất kèm lý do và chờ bạn đồng ý; làm thử một đợt nhỏ cho bạn duyệt rồi mới áp dụng rộng.
+  - Lời giao mới được duyệt thì lưu vào `problems/briefs/` ngay, không để ở thư mục tạm.
 - Bạn chủ yếu dùng máy tính, ít khi dùng điện thoại (bạn nhắc 2026-12-19): trên điện thoại trang chỉ cần đọc và bấm được, bớt phần không cần thiết, không tốn công làm đẹp.
 - Ít agent chạy cùng lúc (bạn nhắc 2026-11-27): nhiều agent dễ mất kiểm soát, khó fallback, nhanh cạn usage, và Fable đắt. Mặc định tối đa 3 agent cùng lúc; cần nhiều hơn thì hỏi trước. Agent soát chạy lần lượt, không bao giờ 2 agent soát cùng lúc (dễ conflict).
 

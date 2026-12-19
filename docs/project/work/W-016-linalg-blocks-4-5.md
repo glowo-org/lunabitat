@@ -27,7 +27,7 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 - `orthogonality-gate`: its composer had written nothing. Start it again; all four practice problems of the block are landed.
 - `response-curve-fit` (code) and `least-squares-gate`: not started. The gate comes after `damped-and-weighted`.
 
-Briefs, ideas and a copy of the partial `damped-and-weighted`: `data/drafts/blocks-4-5/` on the dev machine (git-ignored; a reboot cleared the scratchpad once). The six landed problems are on main (PR #45).
+**The briefs to use, word for word**: `problems/briefs/compose.md` and `compose-review.md`. Ideas and a copy of the partial `damped-and-weighted`: `data/drafts/blocks-4-5/` on the dev machine (git-ignored; a reboot cleared the scratchpad once). The six landed problems are on main (PR #45).
 
 **Open question to the owner** (asked 2026-12-18, no answer): should Opus check the Vietnamese of `coordinates-in-a-basis`, the one translation Fable made?
 
