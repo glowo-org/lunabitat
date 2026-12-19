@@ -12,29 +12,40 @@ tables: [centers]
 samples: [0, 17]
 tl_factor: 30
 ---
-A photo holds tens of thousands of different colours, yet a handful of them is often enough to tell its regions apart. **K-means** finds such a palette: $K$ colours, each one the mean of the pixels that are nearer to it than to any other. Painting every pixel with its palette colour is **colour quantisation**, the way a GIF gets down to 256 colours. The map of which pixel took which colour is the simplest segmentation there is: where `otsu-threshold` cuts a grey histogram in two, k-means cuts a cloud of colours in $K$.
+A photo has tens of thousands of different colours, but a few are often enough to tell its regions apart. **K-means** finds such a palette of $K$ colours. Paint every pixel with its palette colour and you have **colour quantisation**, the way a GIF gets down to 256 colours. It is also a simple **segmentation**, a split of the image into regions.
 
-The pixels are $N = H \cdot W$ points $x_i$ of RGB space, and the palette starts as the given centres $c_0, \dots, c_{K-1}$. One **iteration** of Lloyd's algorithm has two steps.
+![Each pixel on the left, such as $x_i$, is one point in the middle: red to the right, green up (blue is the same everywhere here). The points form three groups. K-means puts a **centre** (ring) in the middle of each, and every pixel is painted with the colour of its centre.](figure:pixels_as_points)
 
-**Assign.** Every pixel joins its nearest centre, by squared Euclidean distance over the three channels:
+So pixel $i$ is a point $x_i$ with three coordinates, its red, green and blue, and the image is a cloud of $N = H \cdot W$ points. The palette is $K$ more points, the centres $c_0, \dots, c_{K-1}$. You are given where they start.
 
-$$\ell_i = \arg\min_k \lVert x_i - c_k \rVert^2$$
+## One iteration, two steps
 
-If several centres are equally near, the pixel joins the one with the **smallest index** $k$.
+Look at four pixels (squares) and two centres (rings) over two iterations:
 
-**Update.** Every centre moves to the mean colour of the pixels that have just joined it. With $S_k$ the set of pixels whose label is $k$:
+![A thin line joins each pixel to its centre. The dashed line is equally far from both centres: each pixel joins the centre on its own side. Then each centre moves (arrow) from its old place (dashed ring) to the middle of its pixels. In iteration 2, $x_1$ changes from $c_1$ to $c_0$, because $c_1$ has moved away.](figure:two_iterations)
 
-$$c_k = \frac{1}{|S_k|} \sum_{i \in S_k} x_i$$
+**Assign.** Every pixel joins its nearest centre. Its **label** $\ell_i$ is the index of that centre, the $k$ that makes the distance smallest ($\arg\min$):
 
-A centre that no pixel joined **stays where it is**: at its current position, which need not be the initial one. It is neither dropped nor moved elsewhere, and it may win pixels in a later iteration.
+$$
+\ell_i = \arg\min_k \lVert x_i - c_k \rVert^2
+$$
 
-Run exactly `iters` iterations, then **paint**: output pixel $i$ is the centre $c_k$ of its label $k = \ell_i$, with the labels of the last assign step and the centres of the last update step. So every pixel gets the mean colour of the cluster it ended in. No assign step follows the last update.
+Here $\lVert x_i - c_k \rVert^2$ is the squared distance: the squared differences in red, green and blue, added up.
 
-**Why these two steps.** Both work on the same cost, the total squared error of painting each pixel with its centre:
+**Update.** Every centre moves to the mean of the pixels that have just joined it. With $S_k$ the pixels whose label is $k$ (the **cluster** of $c_k$) and $|S_k|$ their number:
 
-$$J = \sum_i \lVert x_i - c_k \rVert^2 \quad \text{with } k = \ell_i$$
+$$
+c_k = \frac{1}{|S_k|} \sum_{i \in S_k} x_i
+$$
 
-With the centres fixed, the nearest centre is the best label for a pixel. With the labels fixed, the mean is the point with the smallest sum of squared distances to a set. Neither step can raise $J$, and there are finitely many ways to label the pixels, so the labels stop changing after some iteration. From then on nothing moves: stopping early at that point gives the same answer as running all `iters` iterations.
+## The rules that fix the answer
+
+- **Tie**: when several centres are equally near, the pixel joins the one with the **smallest index** $k$.
+- **Empty centre**: a centre that no pixel joined **stays where it is now**, which may not be where it started. It may win pixels later.
+- **Length**: run exactly `iters` iterations, each one assign, then one update.
+- **Paint**: output pixel $i$ is the centre $c_k$ with $k = \ell_i$. Use the labels of the **last assign** and the centres of the **last update**, with no new assign after it.
+
+![No pixel joined $c_2$, so its mean would be 0 divided by 0. Left: it stays. Right: a common way around the division is to divide by 1 instead. Then $c_2$ becomes $(0, 0, 0)$, black, and in the next assign it takes a dark pixel from $c_0$.](figure:empty_centre)
 
 ## Task
 
@@ -43,7 +54,7 @@ def solve(image: np.ndarray, centers: np.ndarray, iters: int) -> np.ndarray
 ```
 
 - `image` has shape `(H, W, 3)`, dtype `uint8`, $1 \le H, W \le 1024$.
-- `centers` has shape `(K, 3)`, dtype `float64`, $1 \le K \le 256$: the initial centres. Their values are whole numbers in `[0, 255]`. They are often colours of the image, but need not be, and two of them may be equal.
+- `centers` has shape `(K, 3)`, dtype `float64`, $1 \le K \le 256$: the initial centres. Their values are whole numbers in `[0, 255]`. They need not be colours of the image, and two of them may be equal.
 - $1 \le$ `iters` $\le 10$, and $H \cdot W \cdot K \le 2.3 \cdot 10^7$.
 - Return the painted image: shape `(H, W, 3)`, dtype `float64`, not rounded. Do all the arithmetic in `float64`.
 
@@ -51,7 +62,7 @@ def solve(image: np.ndarray, centers: np.ndarray, iters: int) -> np.ndarray
 
 Every value must be within $10^{-6} \cdot \max(1, |v|)$ of the reference value $v$.
 
-Rounding never decides an assignment in the tests, so the formula above and any rearrangement of it give the same labels in `float64`. Whenever centres are exactly equally near a pixel, their coordinates are whole numbers, and `float64` computes such distances exactly: the tie is a real tie, and the smallest index wins. In every other case the nearest centre beats the second nearest by more than $10^{-4}$ in squared distance, while rounding errors here stay below $10^{-9}$.
+In `float64`, rounding never decides a label in the tests: a tie is an exact tie, and otherwise the nearest centre wins by more than $10^{-4}$ in squared distance. So any rearrangement of the distance formula gives the same labels.
 
 ## Example
 
@@ -62,17 +73,14 @@ solve(image, centers, 2)
 # [[[10, 20, 0], [10, 20, 0], [80, 160, 0], [80, 160, 0]]]
 ```
 
-Iteration 1: only pixel 0 is nearest to centre 0, so the labels are `[0, 1, 1, 1]` and the centres move to `(0, 0, 0)` and `(60, 120, 0)`.
+These are the pixels and centres of the four panels above. In iteration 1 the labels are `[0, 1, 1, 1]`. In iteration 2, $x_1$ is at squared distance $20^2 + 40^2 = 2000$ from $c_0$ and $40^2 + 80^2 = 8000$ from $c_1$, so it changes sides: the labels are `[0, 0, 1, 1]`, and the new centres are the colours of the output.
 
-Iteration 2: pixel 1 is now at squared distance `20² + 40² = 2000` from centre 0 and `40² + 80² = 8000` from centre 1, and changes sides. The labels are `[0, 0, 1, 1]` and the centres move to `(10, 20, 0)` and `(80, 160, 0)`, the colours of the output.
-
-With `iters = 1` the answer would be `[[[0, 0, 0], [60, 120, 0], [60, 120, 0], [60, 120, 0]]]`.
+With `iters = 1` the answer would be `[[[0, 0, 0], [60, 120, 0], [60, 120, 0], [60, 120, 0]]]`: $x_1$ keeps the label of the last assign, although $c_0$ is nearer by then.
 
 ## Note
 
-- A Python loop over the pixels is far too slow: the tests reach a million pixels assigned ten times, and about 90 000 pixels against 256 centres. Compute the distances from all pixels to all centres at once, an `(N, K)` matrix, as `box-iou` does for boxes.
-- Mind the memory. Broadcasting pixels against centres channel by channel builds an `(N, K, 3)` array of differences: 24 bytes per pixel and centre, 526 MB at the largest $H \cdot W \cdot K$, and their squares take as much again. The memory limit is 1024 MB. The `(N, K)` matrix of distances is three times smaller: each `(N, K)` array of `float64` takes up to 175 MB, so keep no more than five of them alive at once. The square expands into terms that never need the third axis: $\lVert x - c \rVert^2 = \lVert x \rVert^2 - 2 x \cdot c + \lVert c \rVert^2$. The middle term, for all pairs at once, is one matrix product. Look at what the other two depend on. This is how libraries compute pairwise distances, as much for speed as for memory.
-- The time limit is generous (30 times the reference), so a memory-safe detour can pass too: the pixels in blocks, or one centre at a time while keeping a running minimum. Filling an `(N, K)` matrix one column per centre is 15 to 20 times slower than the matrix product with 256 centres, close to the limit.
-- The expanded form subtracts large numbers that nearly cancel, so it is less accurate than the direct one, and it can even come out slightly negative for a pixel that sits on a centre. In `float64` the error is far below the gaps of these tests. In `float32` it is not, and a cluster's sum over a million pixel values does not fit in the 24 bits of a `float32` either.
-- An empty cluster has no mean. Dividing by its count of zero gives NaN. Clamping the count to 1 avoids the NaN and silently sends the centre to black, `(0, 0, 0)`, where it starts stealing dark pixels. Libraries usually re-seed an empty centre on some far pixel; here it stays put, so that the answer is unique.
-- K-means only finds a local minimum of $J$, and which one depends on the initial centres. That is why they are given here; in practice they are drawn at random with care (k-means++), often several times over.
+- **Speed.** The tests reach a million pixels assigned ten times, and about 90 000 pixels against 256 centres: far too many for a Python loop over the pixels. Compute all distances at once, an `(N, K)` matrix, as *IoU of Two Box Sets* does for pairs of boxes.
+- **Memory.** The limit is 1024 MB. Broadcasting pixels against centres builds an `(N, K, 3)` array of up to 526 MB, and its squares take as much again. An `(N, K)` array takes up to 175 MB.
+- **No third axis.** Expand the square: $\lVert x - c \rVert^2 = \lVert x \rVert^2 - 2\, x \cdot c + \lVert c \rVert^2$. The middle term, for all pairs at once, is one matrix product. Look at what each of the other two depends on. Stay in `float64`: the large terms nearly cancel, and `float32` loses the digits that decide a label.
+- **Other ways.** The time limit is 30 times the reference's time, so the pixels in blocks, or one centre at a time with a running minimum, can pass too.
+- **Why it settles.** Each step can only lower the total squared error of painting each pixel with its centre, or leave it as it is. So at some point the labels stop changing, and from then on nothing moves: you may stop early there. Where it settles depends on the starting centres, so libraries choose them with care (k-means++) and try several times.

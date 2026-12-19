@@ -27,10 +27,27 @@ def page(rng, h, w):
     return np.clip(img, 0, 1), n
 
 
+def short_line_pages(rng, count, h, w):
+    """Pages with a line of one short word beside a full one: its bar is under a tenth of the longest, yet
+    longer than a few specks side by side. Random pages hardly have one."""
+    out = []
+    while len(out) < count:
+        img, n = page(rng, h, w)
+        ink = (img < 0.5).sum(axis=1)
+        runs = np.split(ink, np.nonzero(np.diff(ink >= 5))[0] + 1)
+        bars = [r.max() for r in runs if r[0] >= 5 and len(r) >= 6]
+        if len(bars) == n and 8 <= min(bars) < 0.1 * max(bars):
+            out.append((img, n))
+    return out
+
+
 def tests():
     rng = np.random.default_rng(66)
     t = []
     for b, h, w in [(3, 300, 200), (10, 400, 300), (20, 600, 450), (30, 800, 600)]:
         pages, counts = zip(*(page(rng, h, w) for _ in range(b)))
         t.append({"pages": np.stack(pages), "_counts": np.array(counts)})
+    # few pages, so every one counts: a rule that measures a bar against the longest loses the short line
+    pages, counts = zip(*short_line_pages(rng, 12, 300, 200))
+    t.append({"pages": np.stack(pages), "_counts": np.array(counts)})
     return t
