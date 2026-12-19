@@ -17,7 +17,10 @@ judge draws every figure a page names and hands the SVG to the web with the page
 `judge.py list`); verify draws each one on every variant.
 
 A function may also return a `Widget`: an interactive component of the web (D-018 A), with its
-settings and a drawing to show until it starts. Drawings are plain SVG, one line, no scripts.
+settings and a drawing to show until it starts. Its function is `name(p, lang="en")` and passes `lang` on,
+`Widget(kind, config, fallback, lang)`, or a Vietnamese page gets English words; a kind that
+`Widget.VIETNAMESE` has no words for needs its `labels` in the config, in that language. Drawings are plain
+SVG, one line, no scripts.
 
 Coordinates are those of the problem: `Plane(y_down=True)` draws a screen, with y growing downwards.
 Labels are written like LaTeX lite: `a_1`, `x'`, `e_{12}`, `\\theta`; letters come out in italics.
@@ -35,16 +38,22 @@ keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the fram
 `Plane.line_abc((a, b, c))` the line a x + b y + c = 0; `Plane.sheet(u, v)` the grid two arrows draw across the whole plane, thinned where it would hatch;
 `Space(..., fit=points)` cuts the frame to what is drawn; `Space.box_edges(o, a, b, c)` a box with its
 hidden edges dashed; `Space.best_view(vectors, faces=[n])` a (turn, tilt) that shows arrows apart and off the axes, and
-faces open; in `Space`, `place(..., axes=True)` keeps a label off the axes and their names; `Space.line`
+faces open, also for arrows in groups that start at several points, `best_view([[a, b], [c, d]])`, and with a
+`score` of your own over a `View`; `Camera(at, axes, size)` the pyramid of what a camera sees, its points and edges there
+before the drawing, and `Space.camera(cam)` draws it; in `Space`, `place(..., axes=True)` keeps a label off the axes and their names; `Space.line`
 a whole line of space within the box; `Space.project` where a point falls; `row(between=["+", "="])`
 a sign per gap. Labels take `\\hat{q}`, `\\bar{x}`, `\\tilde{x}`, `\\vec{v}`.
+Colour as data: `rgb(values, full)` and `grey(v, full)` a fill from numbers, `Plane.swatch(at, size, fill)` a square of it,
+`bars(values, title, scale)` a few numbers as bars (R, G, B, or others by `names` and `colors`), with a swatch if asked,
+and `bar_scale(x, y)` the scale that panels in one row share.
 Matrices as grids of cells: `matrix(M, fills=..., dim=..., outline=...)` one on its own drawing,
 `Plane.matrix(M, at=...)` several on one `canvas(width, height)` (pixels, y down), with one look for
 one role on every page (a pivot `strong`, a finished part `dim`, a block `outline`, a right-hand side
 after `bar`). `Plane.cycle(points)` a shape with arrows along its edges in corner order (a signed
 area); `Plane.visible(a, b)` / `visible_abc(l)` the piece of a line inside the frame, for `avoid`;
 `place(..., inside=[corners])` keeps a label out of a shape.
-`problems/columns-of-a-matrix/figures.py` uses them all.
+`problems/columns-of-a-matrix/figures.py` uses most of them, `problems/where-the-camera-stands/figures.py` a
+`Camera` and views in groups.
 """
 from __future__ import annotations
 
@@ -70,8 +79,28 @@ SYMBOLS = {"top": "⊤", "circ": "°", "cdot": "·", "times": "×", "pm": "±", 
            "ge": "≥", "ne": "≠"}  # set upright
 
 
+# how far the top of an italic letter leans out past its width, in em (KaTeX's italic correction): a
+# superscript moves right by that much, a subscript does not. Letters not listed lean too little to matter.
+LEAN = {"B": 0.05, "C": 0.07, "E": 0.06, "F": 0.14, "H": 0.08, "I": 0.08, "J": 0.10, "K": 0.07, "M": 0.11, "N": 0.11,
+        "P": 0.14, "S": 0.06, "T": 0.14, "U": 0.11, "V": 0.22, "W": 0.14, "X": 0.08, "Y": 0.22, "Z": 0.07, "f": 0.11,
+        "j": 0.06, "β": 0.05, "γ": 0.06, "τ": 0.11, "Σ": 0.06, "Ω": 0.05}
+
+
 def colour(c: str) -> str:
     return PALETTE.get(c, c)
+
+
+def rgb(values, full: float = 1) -> str:
+    """Three numbers as a colour for the screen, to fill a shape with: 0 and below is no light, `full`
+    is all the light a channel has."""
+    return "rgb(" + ",".join(str(round(255 * min(1.0, max(0.0, float(v) / full)))) for v in values) + ")"
+
+
+def grey(v: float, full: float = 1, dark: int = 105) -> str:
+    """A brightness as a grey on which a number in ink stays readable: from `dark` (0 and below), not
+    from black, to white (`full`)."""
+    level = round(dark + (255 - dark) * min(1.0, max(0.0, float(v) / full)))
+    return f"rgb({level},{level},{level})"
 
 
 def _n(v: float) -> str:
@@ -84,8 +113,18 @@ def _math(text: str) -> str:
     """A label in LaTeX lite as SVG tspans: letters in italics, digits and signs upright,
     `_x` or `_{..}` as a subscript, `^x` or `^{..}` as a superscript, `\\name` for a Greek letter."""
     out, i = [], 0
+    last = ""  # the italic letter just written, if the text so far ends in one
+
+    def aside(size: float) -> str:
+        """The step to the right of a superscript of this size, after a letter that leans into it."""
+        lean = LEAN.get(last, 0)
+        return f' dx="{(lean + 0.02) / size:.2f}em"' if lean else ""  # 0.02: for the white edge of the text
 
     def piece(s: str, shift: str | None = None) -> str:
+        nonlocal last
+        step = aside(0.72) if shift == "super" else ""
+        if shift:
+            last = ""
         parts = []
         s = re.sub(r"\\(hat|bar|tilde|vec)\{(\w)\}", lambda m: m.group(2) + ACCENTS[m.group(1)], s)
         s = s.replace("\\,", "\u2009").replace("\\;", "\u2005").replace("\\!", "").replace("\\quad", "\u2003")
@@ -101,12 +140,15 @@ def _math(text: str) -> str:
             style = f' font-family="{MATH}"' if italic else ""
             for k, chunk in enumerate(word.split("'")):
                 if k:  # a prime is a small superscript, as LaTeX sets it
-                    parts.append('<tspan baseline-shift="super" font-size="70%">′</tspan>')
+                    parts.append(f'<tspan baseline-shift="super" font-size="70%"{aside(0.7)}>′</tspan>')
+                    last = ""
                 if chunk:
                     parts.append(f"<tspan{style}>{html.escape(chunk)}</tspan>")
+                    last = chunk[-1] if italic else ""
         body = "".join(parts)
         if shift:
-            body = f'<tspan baseline-shift="{shift}" font-size="72%">{body}</tspan>'
+            body = f'<tspan baseline-shift="{shift}" font-size="72%"{step}>{body}</tspan>'
+            last = ""
         return body
 
     while i < len(text):
@@ -494,6 +536,19 @@ class Plane(_Drawing):
         self._label((X + offset[0], Y + offset[1]), text, color, anchor, size=12, upright=True)
         return self
 
+    def swatch(self, at, size: float, fill: str | None = None):
+        """A square of colour with a thin frame, `size` units wide, from its corner `at` towards larger x
+        and y (its top left corner on a `canvas`); `fill` is a colour of `rgb` or `grey`. Without a
+        fill, a dashed square with a question mark: a colour that is not known yet."""
+        (x, y), known = at, fill is not None
+        corners = [(x, y), (x + size, y), (x + size, y + size), (x, y + size)]
+        if known:
+            self.polygon(corners, fill, opacity=1, stroke=False)
+        self.polygon(corners, "gray", opacity=0, width=1, dashed=not known)
+        if not known:
+            self.label((x + size / 2, y + size / 2), "?", "gray", upright=True)
+        return self
+
     def cycle(self, points, color: str = "blue", opacity: float = 0.16, stroke: str = "ink", width: float = 1.4):
         """A shape filled, with an arrow head halfway along each edge in the order of its corners (the
         sense of a signed area). Returns its edges, for `place(avoid=...)`."""
@@ -745,6 +800,78 @@ class Plane(_Drawing):
         return (x, y)
 
 
+def _unit(v) -> tuple:
+    size = math.sqrt(sum(float(c) ** 2 for c in v)) or 1.0
+    return tuple(float(c) / size for c in v)
+
+
+class View:
+    """What a scene in space looks like from one side, for a `score` of `Space.best_view`. `groups` are
+    lists of arrows (their directions), each list the arrows that start at one point; `best_view` leaves out
+    arrows of length 0 and the groups they leave empty.
+
+    - `seen`: for each arrow, the part of its length it is drawn with (0 end-on, 1 at full length);
+    - `gaps`: for each two arrows of one group, the angle between them on the page, in radians; empty when no
+      group has two arrows, so give `min` a `default`;
+    - `off_axes`: for each arrow, the angle on the page to the nearest axis, either half, in radians;
+    - `opens`: for each flat shape, given by its normal in `faces`, 0 from its edge to 1 from straight above;
+    - `page(q)`: where a point of space falls on the page, in units;
+    - `turn`, `tilt`: the side itself, in degrees."""
+
+    def __init__(self, turn: float, tilt: float, groups=(), faces=()):
+        self.turn, self.tilt = turn, tilt
+        a, e = math.radians(turn), math.radians(tilt)
+        self._r = ca, sa, se, ce = (math.cos(a), math.sin(a), math.sin(e), math.cos(e))
+        axes = [self._heading(q) for q in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
+        self.seen, self.gaps, self.off_axes = [], [], []
+        for group in groups:
+            headings = [self._heading(v) for v in group]
+            self.seen += [math.hypot(*self.page(v)) / (math.sqrt(sum(float(c) ** 2 for c in v)) or 1.0) for v in group]
+            for i, h in enumerate(headings):
+                turns = [abs(h - other) % (2 * math.pi) for other in headings[i + 1:]]
+                self.gaps += [min(d, 2 * math.pi - d) for d in turns]
+                self.off_axes.append(min(min(d, math.pi - d) for d in (abs(h - t) % math.pi for t in axes)))
+        sight = (-sa * ce, -ca * ce, se)
+        self.opens = [abs(sum(x * y for x, y in zip(_unit(n), sight))) for n in faces]
+
+    def page(self, q) -> tuple[float, float]:
+        ca, sa, se, ce = self._r
+        x, y, z = (float(v) for v in q)
+        u = ca * x - sa * y                    # across the page, to the right
+        depth = sa * x + ca * y                # into the page
+        return (u, ce * z + se * depth)        # up the page: seen from above, what is further away sits higher
+
+    def _heading(self, v) -> float:
+        u, w = self.page(v)
+        return math.atan2(w, u)
+
+
+class Camera:
+    """A camera as the pyramid of what it sees, in points of space, so that they are there before the
+    drawing: for `Space(fit=...)`, for a view and for labels. `Space.camera` draws it.
+
+    `at` is the camera, the tip of the pyramid; `axes` its x, y and z axes (right, down and forward in the
+    image) as unit vectors of the drawing: the rows of R when the drawing is in world coordinates. The
+    image is `size` in front of the tip, with a small triangle (`mark`) over its top edge.
+
+    `corners` are those of the image, `points` all that is drawn, `edges` its lines for
+    `place(avoid=...)`, `faces` its sides for `place(inside=...)`."""
+
+    def __init__(self, at, axes, size: float = 1):
+        right, down, forward = axes
+
+        def spot(x, y):
+            return tuple(at[k] + size * (forward[k] + x * right[k] + y * down[k]) for k in range(3))
+
+        self.at = tuple(at)
+        self.corners = [spot(-0.6, -0.42), spot(0.6, -0.42), spot(0.6, 0.42), spot(-0.6, 0.42)]
+        self.mark = [spot(-0.2, -0.42), spot(0.2, -0.42), spot(0, -0.66)]
+        self.points = [self.at] + self.corners + self.mark
+        sides = list(zip(self.corners, self.corners[1:] + self.corners[:1]))
+        self.edges = [(self.at, q) for q in self.corners] + sides + list(zip(self.mark, self.mark[1:] + self.mark[:1]))
+        self.faces = [self.corners] + [[self.at, p, q] for p, q in sides]
+
+
 class Space(Plane):
     """Space seen from a direction, drawn without perspective: turned `turn` degrees about the z axis,
     looked at from `tilt` degrees above the horizon. Shapes take points (x, y, z). By default x comes
@@ -756,19 +883,14 @@ class Space(Plane):
         """`fit`: points of space whose drawing the frame is cut to, instead of the whole box (a flat or
         slanted shape in a tall box leaves wide empty bands otherwise)."""
         self.box = (x, y, z)
-        a, e = math.radians(turn), math.radians(tilt)
-        self._r = (math.cos(a), math.sin(a), math.sin(e), math.cos(e))
+        self._view = View(turn, tilt)
+        self._r = self._view._r
         corners = [self._project(q) for q in fit] if fit else [self._project((cx, cy, cz)) for cx in x for cy in y for cz in z]
         us, vs = [u for u, _ in corners], [v for _, v in corners]
         super().__init__((min(us), max(us)), (min(vs), max(vs)), scale=scale, pad=pad, title=title)
 
     def _project(self, p):
-        ca, sa, se, ce = self._r
-        x, y, z = (float(v) for v in p)
-        u = ca * x - sa * y                    # across the page, to the right
-        depth = sa * x + ca * y                # into the page
-        v = ce * z + se * depth                # up the page: seen from above, what is further away sits higher
-        return (u, v)
+        return self._view.page(p)
 
     def px(self, p):
         return Plane.px(self, self._project(p)) if len(p) == 3 else Plane.px(self, p)
@@ -779,16 +901,42 @@ class Space(Plane):
 
     @staticmethod
     def best_view(vectors, turns=range(-160, -64, 5), tilts=(12, 18, 24, 30, 36), axes: bool = True, faces=(),
-                  min_seen: float = 0.6, axis_lines: bool = False):
+                  min_seen: float = 0.6, axis_lines: bool = False, score=None):
         """The (turn, tilt) that shows `vectors` best: each drawn at least `min_seen` of its length (when
         some view allows it), none lying on another or on an axis, the axes apart. The default turns keep
         the textbook view, x towards you. Pass it on: `Space(..., turn=t, tilt=e)` with
         `t, e = Space.best_view([u, v])`. `faces` are normals of flat shapes to show open, never edge-on. `axis_lines=True` keeps arrows off
-        the negative halves of the axes too."""
-        vs = [tuple(float(c) for c in v) for v in vectors if any(v)]
+        the negative halves of the axes too.
+
+        When the arrows start at several points, or are drawn in several pictures seen from one side, give
+        them in groups, `best_view([[a, b], [c, d]])`: only arrows of one group are kept apart.
+
+        A scene with wishes of its own gives a `score`: a function of a `View`, which holds what each
+        side shows, that returns a number (or a tuple) to make as large as possible, or None for a side
+        that will not do. The first of equal sides wins. It takes the place of every rule above; they
+        choose only if it refuses every side.
+
+            Space.best_view([[a, b], [c, d]], score=lambda v: min(min(v.gaps, default=2), 2 * min(v.seen)))
+        """
+        items = [list(v) for v in vectors]
+        groups = items if any(hasattr(c, "__len__") for v in items for c in v[:1]) else [items]
+        groups = [[tuple(float(c) for c in v) for v in group] for group in groups]
+        groups = [kept for group in groups if (kept := [v for v in group if any(v)])]
+        faces = [tuple(float(c) for c in n) for n in faces]
+        if score:
+            best = None
+            for turn in turns:
+                for tilt in tilts:
+                    value = score(View(turn, tilt, groups, faces))
+                    if value is not None and (best is None or value > best[0]):
+                        best = (value, (turn, tilt))
+            if best:
+                return best[1]
+        grouped = [(k, v) for k, group in enumerate(groups) for v in group]
+        vs, of = [v for _, v in grouped], [k for k, _ in grouped]
         vs_axes = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)] if axes else []
 
-        def score(t: float, e: float, floor: float) -> float | None:
+        def rate(t: float, e: float, floor: float) -> float | None:
             a, el = math.radians(t), math.radians(e)
             ca, sa, se, ce = math.cos(a), math.sin(a), math.sin(el), math.cos(el)
             if faces:  # how squarely each face is seen: its normal against the line of sight
@@ -805,6 +953,8 @@ class Space(Plane):
             gap = math.pi
             for i in range(len(shown)):
                 for j in range(i + 1, len(shown)):
+                    if j < len(vs) and of[i] != of[j]:
+                        continue  # they start at different points
                     d = abs(math.atan2(shown[i][1], shown[i][0]) - math.atan2(shown[j][1], shown[j][0])) % (2 * math.pi)
                     d = min(d, 2 * math.pi - d)
                     if axis_lines and (i >= len(vs) or j >= len(vs)):
@@ -813,7 +963,7 @@ class Space(Plane):
             return min(min(seen[:len(vs)] or [1.0]), 1.0) + gap + (min(min(opens), 0.8) if faces else 0)
 
         for floor in (min_seen, 0.0):  # without the floor only if no view reached it
-            scored = [(sc, (t, e)) for t in turns for e in tilts if (sc := score(t, e, floor)) is not None]
+            scored = [(sc, (t, e)) for t in turns for e in tilts if (sc := rate(t, e, floor)) is not None]
             if scored:
                 return max(scored)[1]
         return (-115, 22)
@@ -888,6 +1038,19 @@ class Space(Plane):
                     dashed = hidden in (key, other)
                     self._line(self.px(p), self.px(corner[other]), "light" if dashed else color, width, dashed=dashed)
         return self
+
+    def camera(self, camera: Camera, color: str = "gray"):
+        """Draws a `Camera`: its pyramid, the image a little darker, the mark over its top edge. Returns its
+        edges, for `place(avoid=...)`.
+
+            cam = Camera(C, R, size=1.2)
+            f = Space(x, y, z, fit=[*points, *cam.points]); lines = f.camera(cam, "blue")
+        """
+        self.polygon(camera.corners, color, opacity=0.12, width=1.2)
+        for q in camera.corners:
+            self.segment(camera.at, q, color, width=1.1)
+        self.polygon(camera.mark, color, opacity=0.4, width=1.0)
+        return camera.edges
 
     def drop(self, p, color: str = "light", axes: bool = True):
         """Dashed guides from a point to the floor (z = 0), above or below it, and from there across to
@@ -1015,6 +1178,87 @@ def matrix(values, cell=44, title: str | None = None, **kw) -> Plane:
     return f
 
 
+def bar_scale(*lists) -> tuple[float, float]:
+    """The scale of a row of `bars` panels that are compared: (the largest size among the numbers, at
+    least 1; how far the lowest one is below 0). Give it every list of the row."""
+    flat = [float(v) for values in lists for v in values if not isinstance(v, str)] or [0.0]
+    return max(max(map(abs, flat)), 1.0), max(0.0, -min(flat))
+
+
+def bars(values, title: str, scale=None, names=("R", "G", "B"), colors=("red", "green", "blue"),
+         swatch: bool = False, white: float | None = None, level=None) -> Plane:
+    """A few numbers as bars with the numbers on them and a title over them; a negative one hangs under
+    the line. An entry that is a letter ("t") is an unknown: its name, and no bar. Panels that stand in
+    one row share `scale=bar_scale(x, y, …)`, so their heights compare and their base lines meet.
+
+    By default the numbers are a colour, R, G and B. `swatch=True` shows that colour beside the bars, at
+    full brightness (its largest channel fills the screen's), so swatches compare by hue; with `white`,
+    the number shown as full light, they compare by brightness too. For other numbers give `names`,
+    written under the bars, and `colors`, one for all or a list. `level` (value, text) is a dashed line
+    across the bars; in a row with a shared scale give its value to `bar_scale` too, `bar_scale(x, y, [value])`.
+    Other than three numbers need both `names` and `colors` (two make do with R and G). Numbers are written with
+    at most two decimals. Words come out as in `note`; a title or a name that is all maths ("$c_1$") is larger.
+
+        s = bar_scale(x, c)
+        row(bars(x, "RGB", s, swatch=True), bars(c, "$P^{-1}x$", s, names=("$c_1$", "$c_2$", "$c_3$"), colors="gray"))
+    """
+    full, below = scale or bar_scale(values, [level[0]] if level else [])
+    colors = [colors] * len(values) if isinstance(colors, str) else colors
+    if min(len(names), len(colors)) < len(values):
+        raise ValueError(f"bars: {len(values)} numbers, but {len(names)} names and {len(colors)} colors; give one of each per number")
+    if level and not -below - 1e-9 <= float(level[0]) <= full + 1e-9:
+        raise ValueError(f"bars: the level {level[0]} is outside the scale ({-below:g} to {full:g}); give it to bar_scale too")
+    tall, wide, gap = 84.0, 30.0, 12.0
+    under = below / full * tall
+    base = 30 + under + (16 if round(below, 2) else 0)  # room for the number under a bar
+    top = base + tall + 20
+    left = 90 if swatch else 14
+    right = left + len(values) * (wide + gap) - gap
+    width = right + (22 if swatch else 14)
+
+    def size(text):
+        return 15 if re.fullmatch(r"\$[^$]+\$", text) else 12
+
+    def write(at, text, color):
+        f._label(f.px(at), text, color, size=size(text), upright=True)
+
+    aside = max(0.0, _text_width(title, size(title)) + 8 - width) / 2  # a title wider than the bars: room on both sides
+    left, right, width = left + aside, right + aside, width + 2 * aside
+    beside = max(width + 44, right + 12 + _text_width(level[1], 12)) if level else width
+    f = Plane(x=(0, beside), y=(0, top + 25), scale=1, pad=0)
+    write((width / 2, top + 13), title, "ink")  # clear of the tallest number, also with a subscript
+    if swatch:
+        known = not any(isinstance(v, str) for v in values)
+        f.swatch((aside + 8, base + 8), 60, rgb(values, white or max(max(values), 1)) if known else None)
+    f.segment((left - 6, base), (right + 6, base), "gray", width=1.2)
+    spots = []  # the middle of each bar and the height of its number
+    for k, (v, name, color) in enumerate(zip(values, names, colors)):
+        x0 = left + k * (wide + gap)
+        if isinstance(v, str):
+            spots.append((x0 + wide / 2, base + 12))
+            f.label(spots[-1], v, "ink")
+        else:
+            h, shown = float(v) / full * tall, round(float(v), 2)
+            if v:
+                f.polygon([(x0, base), (x0 + wide, base), (x0 + wide, base + h), (x0, base + h)], color, opacity=0.8,
+                          stroke=False)
+            spots.append((x0 + wide / 2, base + h + (11 if shown >= 0 else -11)))
+            f.label(spots[-1], _fmt(shown), "ink", upright=True)
+        write((x0 + wide / 2, 10), name, color if color != "gray" else "ink")
+    if level:  # broken at a bar whose number it would cross: a dash beside a number reads as a minus
+        y = base + float(level[0]) / full * tall
+        ends = [left - 8]
+        for x, at in spots:
+            if abs(at - y) < 12:
+                ends += [x - wide / 2 - 3, x + wide / 2 + 3]
+        ends.append(right + 8)
+        for a, b in zip(ends[::2], ends[1::2]):
+            if b - a >= 14 or b == ends[-1]:  # a stub reads as a minus too; the last leads to the text
+                f.segment((a, y), (b, y), "ink", width=1.1, dashed=True)
+        f.note((right + 12, y), level[1], "ink", anchor="start")
+    return f
+
+
 def bitmap(mask, cell=18, outline=None, gone=(), new=(), title: str | None = None) -> Plane:
     """A binary image as one sees it: white pixels are 1, black ones 0. `outline` ((i0, j0), (i1, j1))
     draws a purple box around cells, corners included (a structuring element); `gone` cells are drawn
@@ -1044,9 +1288,22 @@ class Widget:
 
     KINDS = {"gaussian", "hsv", "integral-image", "linear-map", "mix", "morphology", "otsu", "resize", "vectors"}
 
-    def __init__(self, kind: str, config: dict, fallback=None):
+    # The words of the widgets that have English of their own, for a Vietnamese page (`lang="vi"`).
+    _ARROWS = {"hint": "Kéo đầu hai mũi tên (hoặc chọn một đầu rồi dùng các phím mũi tên).", "reset": "Làm lại"}
+    VIETNAMESE = {
+        "linear-map": {**_ARROWS, "areas": "diện tích", "flipped": "lật hình",
+                       "flat": "mọi thứ rơi vào một đường thẳng (hoặc một điểm)",
+                       "plane": "Một ánh xạ tuyến tính của mặt phẳng", "matrix": "Ma trận"},
+        "vectors": {**_ARROWS, "angle": "góc", "shadow": "bóng của {b} trên {a}: dài {n}", "plane": "Hai vectơ"},
+    }
+
+    def __init__(self, kind: str, config: dict, fallback=None, lang: str = "en"):
+        """`lang` is the page's language: the words the config does not give itself (its `labels`) are
+        then in it."""
         if kind not in self.KINDS:
             raise ValueError(f"no widget {kind!r}; there are {sorted(self.KINDS)}")
+        if lang == "vi" and kind in self.VIETNAMESE:
+            config = {**config, "labels": {**self.VIETNAMESE[kind], **config.get("labels", {})}}
         self.kind, self.config, self.fallback = kind, config, fallback
 
     def html(self) -> str:

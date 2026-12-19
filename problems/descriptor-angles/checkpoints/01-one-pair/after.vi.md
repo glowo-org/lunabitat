@@ -32,7 +32,7 @@ Hãy nhìn ${{ times }}c_1 = ({{ scaled | join(", ") }})$, một ứng viên ch�
 
 ## Thử xem
 
-Đây là hai mũi tên $q$ và $c$ trong mặt phẳng để bạn kéo. Bên dưới hình, bạn đọc được tích vô hướng của chúng (dòng `q · c`) và góc giữa chúng (dòng `angle`).
+Đây là hai mũi tên $q$ và $c$ trong mặt phẳng để bạn kéo. Bên dưới hình, bạn đọc được tích vô hướng của chúng (dòng `q · c`) và góc giữa chúng (dòng `góc`).
 
 ![Kéo đầu mũi tên $c$ ra xa dọc theo chính đường thẳng của nó: tích vô hướng tăng, góc giữ nguyên. Rồi xoay $c$ cho tới khi nó vuông góc với $q$: tích vô hướng bằng $0$, dù các mũi tên dài bao nhiêu.](figure:drag_pair)
 

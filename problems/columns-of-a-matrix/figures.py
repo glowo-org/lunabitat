@@ -10,7 +10,7 @@ after pages.
 """
 import math
 
-from draw import Plane, Space, Widget, fit, row, tick_step
+from draw import Plane, Space, Widget, bar_scale, bars, fit, row, tick_step
 
 EXAMPLE = [[2, 1], [-1, 3]]  # the worked example of checkpoint 1 (variants.py keeps it out of A)
 EXAMPLE_X = [3, -2]
@@ -153,7 +153,7 @@ def same_recipe(p):
     return _before_after(p["x"], [p["a1"], p["a2"]], ("a_1", "a_2"), "x", "Ax")
 
 
-def drag_the_map(p):
+def drag_the_map(p, lang="en"):
     """The variant's A as a map of the plane to hold: drag where e_1 and e_2 land. The plane is as wide
     as the parallelogram of the two columns needs, so that the letter and the names stay inside."""
     a1, a2 = p["a1"], p["a2"]
@@ -165,7 +165,7 @@ def drag_the_map(p):
     f.polygon([_apply(p["A"], q) for q in F_SHAPE], "purple", opacity=0.18)
     f.vector(a1, "blue", width=2.6).vector(a2, "orange", width=2.6)
     return Widget("linear-map", {"matrix": p["A"], "range": reach, "snap": 1, "shape": F_SHAPE,
-                                 "names": ["a_1", "a_2"], "readout": ["matrix"]}, f)
+                                 "names": ["a_1", "a_2"], "readout": ["matrix"]}, f, lang)
 
 
 # ---- checkpoint 2: from a map to its matrix
@@ -269,42 +269,10 @@ def sensor_bands(p, lang="en"):
     return f
 
 
-def _rgb(values, full):
-    """A colour for the screen: 0 and below is no light, `full` is all the light a channel has."""
-    return "rgb(" + ",".join(str(round(255 * min(1.0, max(0.0, v / full)))) for v in values) + ")"
-
-
-def _pixel(values, title, full=None, white=None):
-    """A colour as a swatch and as three bars with its numbers; a bar under the line is negative.
-    Drawn in pixels: `full` is the value of the tallest bar. The swatch is shown at full brightness
-    (its largest channel fills the screen's), so two swatches compare by hue, not by exposure; with
-    `white`, that value is the screen's full brightness instead (a grey then stays grey)."""
-    full = full or max(max(map(abs, values)), 1)
-    tall, width, gap = 84.0, 30.0, 12.0
-    below = max(0.0, -min(values)) / full * tall
-    base = 30 + below + (16 if below else 0)
-    top = base + tall + 20
-    f = Plane(x=(0, 226), y=(0, top + 22), scale=1, pad=0)
-    f.note((113, top + 10), title, "ink")
-    f.polygon([(8, base + 8), (68, base + 8), (68, base + 68), (8, base + 68)],
-              _rgb(values, white or max(max(values), 1)), opacity=1, stroke=False)
-    f.polygon([(8, base + 8), (68, base + 8), (68, base + 68), (8, base + 68)], "gray", opacity=0, width=1)
-    f.segment((84, base), (84 + 3 * width + 3 * gap, base), "gray", width=1.2)
-    for k, (v, name) in enumerate(zip(values, CHANNELS)):
-        x0 = 90 + k * (width + gap)
-        h = v / full * tall
-        if v:
-            f.polygon([(x0, base), (x0 + width, base), (x0 + width, base + h), (x0, base + h)], name, opacity=0.8,
-                      stroke=False)
-        f.label((x0 + width / 2, base + h + (11 if v >= 0 else -11)), str(v).replace("-", "−"), "ink", upright=True)
-        f.note((x0 + width / 2, 10), name[0].upper(), name)
-    return f
-
-
 def your_pixels(p, lang="en"):
     """The two raw pixels of the task (givens), as colours and as numbers."""
     w = WORDS[lang]
-    return row(_pixel(p["pure"], w["pure"].format(w[p["colour"]])), _pixel(p["raw"], w["your raw"]), gap=36)
+    return row(bars(p["pure"], w["pure"].format(w[p["colour"]]), swatch=True), bars(p["raw"], w["your raw"], swatch=True), gap=36)
 
 
 def _wires(p, fan_out, lang="en"):
@@ -341,7 +309,7 @@ def _wires(p, fan_out, lang="en"):
 def column_fan(p, lang="en"):
     """Where raw `colour` goes: column j on its three wires, and the colour that comes out."""
     w = WORDS[lang]
-    return row(_wires(p, True, lang), _pixel(p["column"], w["pure corrected"].format(w[p["colour"]])), gap=20)
+    return row(_wires(p, True, lang), bars(p["column"], w["pure corrected"].format(w[p["colour"]]), swatch=True), gap=20)
 
 
 def row_fan(p, lang="en"):
@@ -352,14 +320,15 @@ def row_fan(p, lang="en"):
 def grey_stays(p, lang="en"):
     """A grey pixel through M: every row sums to 1, so it comes out as it went in."""
     grey, w = [5, 5, 5], WORDS[lang]
-    return row(_pixel(grey, w["grey raw"], 9, white=9), _pixel(_apply(p["M"], grey), w["grey corrected"], 9, white=9),
-               between="→", gap=44)
+    return row(bars(grey, w["grey raw"], (9, 0), swatch=True, white=9),
+               bars(_apply(p["M"], grey), w["grey corrected"], (9, 0), swatch=True, white=9), between="→", gap=44)
 
 
 def corrected_pixel(p, lang="en"):
     """The raw pixel and M times it, bars and swatches on one scale."""
-    full, w = max(p["raw"] + p["M_raw"]), WORDS[lang]
-    return row(_pixel(p["raw"], w["raw"], full), _pixel(p["M_raw"], w["corrected"], full), between="→", gap=44)
+    scale, w = bar_scale(p["raw"], p["M_raw"]), WORDS[lang]
+    return row(bars(p["raw"], w["raw"], scale, swatch=True), bars(p["M_raw"], w["corrected"], scale, swatch=True),
+               between="→", gap=44)
 
 
 # ---- checkpoint 4: from space to paper

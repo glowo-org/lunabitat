@@ -38,8 +38,13 @@ export class View {
 		const Y = ((e.clientY - r.top) / r.height) * SIZE;
 		const x = (X - SIZE / 2) / this.scale;
 		const y = ((this.yDown ? 1 : -1) * (Y - SIZE / 2)) / this.scale;
-		const round = (v: number) => Math.max(-this.range, Math.min(this.range, Math.round(v / snap) * snap));
-		return [round(x), round(y)];
+		return this.keep([Math.round(x / snap) * snap, Math.round(y / snap) * snap]);
+	}
+
+	/** The point itself, or the nearest one inside the plane. */
+	keep(p: Vec): Vec {
+		const inside = (v: number) => Math.max(-this.range, Math.min(this.range, v));
+		return [inside(p[0]), inside(p[1])];
 	}
 
 	/** The grid drawn by the columns c1, c2 of a map: the lines that cross the view, thinned to every
@@ -81,6 +86,11 @@ export function fmt(v: number): string {
 	const r = Math.round(v * 100) / 100;
 	return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−');
 }
+
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+
+/** The name of an arrow as it is shown: `a_1` becomes a₁. */
+export const subscript = (name: string) => name.replace(/_(\d)/g, (_, d: string) => SUB[Number(d)]);
 
 /** An arrowhead at `to` for a line from `from`, as SVG polygon points. */
 export function head(from: Vec, to: Vec, size = 11): string {

@@ -15,7 +15,7 @@ rotation, nor where the basis vectors or the point of checkpoint 4 land.
 import math
 from fractions import Fraction
 
-from draw import Plane, Space, canvas, fit, matrix, row, tick_step
+from draw import Camera, Plane, Space, bar_scale, bars, canvas, fit, matrix, rgb, row, tick_step
 
 # fixed example numbers, none of them a variant's (variants.py keeps them out)
 YCOCG = [[1, 1, -1], [1, 0, 1], [1, -1, -1]]     # the worked example of checkpoint 1: its basis as columns
@@ -25,7 +25,6 @@ EX_FACTORS = (0, 0.25, 0.75, 1, 1.5)             # none of the variants' 1/2, 2,
 OVERVIEW_A = [[3, -2], [-1, 2]]                  # the map of the overview and of checkpoint 4's example
 OVERVIEW_U, OVERVIEW_V = (1, 1), (-2, 1)         # its own basis: A u = u, A v = 4 v
 OVERVIEW_D = [[1, 0], [0, 4]]                    # so this is its matrix in that basis
-CHANNELS = ("red", "green", "blue")
 
 # the axes x, y, z of each camera convention, as (right, up, forward) of the camera
 AXES = {
@@ -81,65 +80,6 @@ def _num(v) -> str:
 
 def _pair(v) -> str:
     return "(" + ", ".join(_num(t) for t in v) + ")"
-
-
-def _rgb(values, full) -> str:
-    """A colour for the screen: 0 and below is no light, `full` is all the light a channel has."""
-    return "rgb(" + ",".join(str(round(255 * min(1.0, max(0.0, float(v) / full)))) for v in values) + ")"
-
-
-def _swatch(f, x0, y0, size, fill):
-    """A square of colour with a thin frame, its lower left corner at (x0, y0) on a y-up drawing in pixels
-    (its upper left corner on a canvas)."""
-    corners = [(x0, y0), (x0 + size, y0), (x0 + size, y0 + size), (x0, y0 + size)]
-    f.polygon(corners, fill, opacity=1, stroke=False)
-    f.polygon(corners, "gray", opacity=0, width=1)
-
-
-def _bars(values, title, full, below=0.0, names=("R", "G", "B"), colours=CHANNELS, swatch=None, level=None):
-    """Three numbers as bars, with a title over them; a bar under the line is negative. Drawn in
-    pixels: `full` is the value of the tallest bar a row of panels has, `below` the lowest value under
-    the line, so that the panels of a row share one scale and one base line. `swatch` (values, white)
-    adds the colour as a square, where `white` is the value shown as full light; `level` (value, text)
-    a dashed line across the bars."""
-    tall, width, gap = 84.0, 28.0, 10.0
-    under = below / full * tall
-    base = 28 + under + (16 if under else 0)
-    top = base + tall + 20
-    left = 74 if swatch else 14
-    span = 3 * width + 2 * gap
-    f = Plane(x=(0, left + span + 14 + (52 if level else 0)), y=(0, top + 24), scale=1, pad=0)
-    f.label((left + span / 2 if not swatch else (left + span) / 2 + 4, top + 11), title, "ink", upright=True)
-    if swatch:
-        _swatch(f, 8, base + 10, 52, _rgb(swatch[0], swatch[1]))
-    f.segment((left - 6, base), (left + span + 6, base), "gray", width=1.2)
-    for k, v in enumerate(values):
-        x0 = left + k * (width + gap)
-        h = float(v) / full * tall
-        if v:
-            f.polygon([(x0, base), (x0 + width, base), (x0 + width, base + h), (x0, base + h)], colours[k], opacity=0.8,
-                      stroke=False)
-        f.label((x0 + width / 2, base + h + (11 if v >= 0 else -11)), _num(v), "ink", upright=True)
-        f.label((x0 + width / 2, 10), names[k], colours[k] if colours[k] != "gray" else "ink")
-    if level:  # the line stops short of a bar whose number it would cross (dashes beside a number read as a minus)
-        y = base + float(level[0]) / full * tall
-        cuts = [left - 8]
-        for k, v in enumerate(values):
-            at = base + float(v) / full * tall + (11 if v >= 0 else -11)
-            if abs(at - y) < 12:
-                x0 = left + k * (width + gap)
-                cuts += [x0 - 3, x0 + width + 3]
-        cuts.append(left + span + 8)
-        for a, b in zip(cuts[::2], cuts[1::2]):
-            f.segment((a, y), (b, y), "ink", width=1.1, dashed=True)
-        f.note((left + span + 12, y), level[1], "ink", anchor="start")
-    return f
-
-
-def _scale(*lists):
-    """`full` and `below` for a row of bar panels that share one scale."""
-    flat = [float(v) for values in lists for v in values]
-    return max(max(map(abs, flat)), 1.0), max(0.0, -min(flat))
 
 
 def _cell(u, v, D=None):
@@ -200,7 +140,7 @@ def _axis_strips(P, lang="en"):
                 colour = [0.5 + 0.4 * t] * 3
             else:
                 colour = [0.5 + t * c / (2 * reach) for c in col]
-            _swatch(f, left + n * (size + gap), y, size, _rgb(colour, 1))
+            f.swatch((left + n * (size + gap), y), size, rgb(colour))
         x0, x1 = left, left + 5 * (size + gap) - gap
         f.arrow((x0, y + size + 9), (x1 + 14, y + size + 9), "gray", width=1.2)
         f.note((x0 - 6, y + size + 9), w["less"], "gray", anchor="end")
@@ -218,21 +158,22 @@ def your_axes(p, lang="en"):
     return _axis_strips(p["colour"]["P"], lang)
 
 
+def _coordinates(c, title, scale):
+    """The coordinates of a pixel in another basis: gray bars, for they are no colours of light."""
+    return bars(c, title, scale, names=("$c_1$", "$c_2$", "$c_3$"), colors="gray")
+
+
 def your_pixel(p, lang="en"):
     """The pixel of checkpoint 1 (given), as a colour and as its three numbers."""
-    x = p["colour"]["x"]
-    full, below = _scale(x)
-    return _bars(x, WORDS[lang]["pixel_x"], full, below, swatch=(x, max(x)))
+    return bars(p["colour"]["x"], WORDS[lang]["pixel_x"], swatch=True)
 
 
 def two_lists(p, lang="en"):
     """The same pixel as RGB numbers and as coordinates in the variant's basis."""
     w = WORDS[lang]
     x, c = p["colour"]["x"], p["colour"]["show"]["c"]
-    full, below = _scale(x, c)
-    return row(_bars(x, w["rgb"], full, below, swatch=(x, max(x))),
-               _bars(c, w["coordinates"], full, below, names=("c_1", "c_2", "c_3"), colours=("gray",) * 3),
-               between="=", gap=40)
+    scale = bar_scale(x, c)
+    return row(bars(x, w["rgb"], scale, swatch=True), _coordinates(c, w["coordinates"], scale), between="=", gap=40)
 
 
 def recipe(p, lang="en"):
@@ -241,14 +182,13 @@ def recipe(p, lang="en"):
     x, c = p["colour"]["x"], sh["c"]
     cols = _T(P)
     parts = [[c[k] * t for t in cols[k]] for k in range(3)]
-    full, below = _scale(x, *parts)
+    scale = bar_scale(x, *parts)
 
     def title(k):
         size = "" if abs(c[k]) == 1 else str(abs(c[k])) + r"\,"
         return f"${'−' if c[k] < 0 else ''}{size}p_{k + 1}$"
 
-    return row(_bars(parts[0], title(0), full, below), _bars(parts[1], title(1), full, below),
-               _bars(parts[2], title(2), full, below), _bars(x, "$x$", full, below, swatch=(x, max(x))),
+    return row(*[bars(part, title(k), scale) for k, part in enumerate(parts)], bars(x, "$x$", scale, swatch=True),
                between=["+", "+", "="], gap=30)
 
 
@@ -262,16 +202,14 @@ def saturation_strip(p, lang="en"):
     for n, s in enumerate(EX_FACTORS):
         colour = [s * v + (1 - s) * luma for v in EX_PIXEL]
         x0 = 8 + n * (size + gap)
-        _swatch(f, x0, 4, size, _rgb(colour, 1))
+        f.swatch((x0, 4), size, rgb(colour))
         f.note((x0 + size / 2, size + 20), f"$s = {s:g}$", "ink")
     return f
 
 
 def second_pixel(p, lang="en"):
     """The pixel of checkpoint 2 (given)."""
-    y = p["colour"]["y"]
-    full, below = _scale(y)
-    return _bars(y, WORDS[lang]["pixel_y"], full, below, swatch=(y, max(y)))
+    return bars(p["colour"]["y"], WORDS[lang]["pixel_y"], swatch=True)
 
 
 def in_act_back(p, lang="en"):
@@ -283,15 +221,11 @@ def in_act_back(p, lang="en"):
     cy = sh["cy"]
     dcy = [cy[0], s * cy[1], s * cy[2]]
     out = sh["out"]
-    full, below = _scale(y, cy, dcy, out)
-    white = max(y + out)
-    names, gray = ("c_1", "c_2", "c_3"), ("gray",) * 3
-    return row(_bars(y, "$y$", full, below, swatch=(y, white)),
-               _bars(cy, "$P\\,^{-1}y$", full, below, names=names, colours=gray),
-               _bars(dcy, "$D\\,P\\,^{-1}y$", full, below, names=names, colours=gray),
-               _bars(out, "$P\\,D\\,P\\,^{-1}y$", full, below, swatch=(out, white)),
+    scale, white = bar_scale(y, cy, dcy, out), max(y + out)
+    return row(bars(y, "$y$", scale, swatch=True, white=white), _coordinates(cy, "$P^{-1}y$", scale),
+               _coordinates(dcy, "$D\\,P^{-1}y$", scale), bars(out, "$P\\,D\\,P^{-1}y$", scale, swatch=True, white=white),
                captions=[w["in_rgb"], w["in_basis"], w["scaled"].format(s=_num(s)), w["back"]],
-               between="→", gap=34)
+               between="→", gap=26)
 
 
 def before_after(p, lang="en"):
@@ -300,11 +234,10 @@ def before_after(p, lang="en"):
     w = WORDS[lang]
     sh, y = p["colour"]["show"], p["colour"]["y"]
     out, luma = sh["out"], sh["luma_y"]
-    full, below = _scale(y, out)
-    white = max(y + out)
+    scale, white = bar_scale(y, out), max(y + out)
     level = (luma, w["luma"].format(v=_num(luma)))
-    return row(_bars(y, w["before"], full, below, swatch=(y, white), level=level),
-               _bars(out, w["after"], full, below, swatch=(out, white), level=level), between="→", gap=40)
+    return row(bars(y, w["before"], scale, swatch=True, white=white, level=level),
+               bars(out, w["after"], scale, swatch=True, white=white, level=level), between="→", gap=40)
 
 
 # ---- checkpoint 3: two camera conventions
@@ -324,21 +257,15 @@ def _camera(frame, arrow=None):
     of the image), with the three axes of a convention at its tip. `arrow` (a direction in (right, up,
     forward)) adds one more arrow from the tip, in purple and a little longer than the axes."""
     reach = 1.7
-    corners = [(sx * 0.62, sy * 0.45, 1.25) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]  # (right, up, forward)
+    camera = Camera((0, 0, 0), [_space(v) for v in ((1, 0, 0), (0, -1, 0), (0, 0, 1))], size=1.1)
     ends = [tuple(reach * t for t in axis) for axis in AXES[frame]]
-    drawn = [_space(q) for q in corners + ends + [(0, 0, 0), (0, 0.8, 1.25)]]
+    drawn = camera.points + [_space(e) for e in ends]
     if arrow:
         size = math.sqrt(sum(t * t for t in arrow))
         tip = tuple(2.2 * t / size for t in arrow)
         drawn.append(_space(tip))
     f = Space((-2.4, 2.4), (-2.4, 2.4), (-2.4, 2.4), **VIEW, scale=70, pad=30, fit=drawn)
-    base = [_space(q) for q in corners]
-    f.polygon(base, "gray", opacity=0.1, width=1.2)
-    for q in base:
-        f.segment((0, 0, 0), q, "gray", width=1.1)
-    f.polygon([_space((-0.22, 0.45, 1.25)), _space((0.22, 0.45, 1.25)), _space((0, 0.72, 1.25))], "gray", opacity=0.35,
-              width=1.0)
-    lines = [((0, 0, 0), _space(e)) for e in ends] + [((0, 0, 0), q) for q in base]
+    lines = f.camera(camera) + [((0, 0, 0), _space(e)) for e in ends]
     if arrow:
         lines.append(((0, 0, 0), _space(tip)))
     for end, colour, name in zip(ends, AXIS_COLOURS, "xyz"):

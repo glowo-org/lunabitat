@@ -6,12 +6,32 @@
 	  snap     the step a dragged tip moves by (default 0.5)
 	  y_down   a screen, y growing downwards (default false)
 	  show     which of "sum", "projection", "angle", "dot" to draw and read out (default all)
-	  names    labels of the two vectors (default ["a", "b"])
+	  names    labels of the two vectors (default ["a", "b"]; `_1` becomes a subscript)
+	  labels   { hint, reset, angle, shadow, plane } in the page's language (each one English by default,
+	           draw.py has the Vietnamese). In `shadow`, {a} and {b} are the two names and {n} the length;
+	           `plane` names the picture for a screen reader
 -->
 <script lang="ts">
-	import { COLOURS, SIZE, View, fmt, head, shaftEnd, type Vec } from './plane';
+	import { COLOURS, SIZE, View, fmt, head, hold, shaftEnd, subscript, type Vec } from './plane';
 
-	type Config = { a?: number[]; b?: number[]; range?: number; snap?: number; y_down?: boolean; show?: string[]; names?: string[] };
+	const ENGLISH = {
+		hint: 'Drag the tips of the two arrows (or focus one and use the arrow keys).',
+		reset: 'Reset',
+		angle: 'angle',
+		shadow: 'shadow of {b} on {a}: {n} long',
+		plane: 'Two vectors'
+	};
+
+	type Config = {
+		a?: number[];
+		b?: number[];
+		range?: number;
+		snap?: number;
+		y_down?: boolean;
+		show?: string[];
+		names?: string[];
+		labels?: Partial<typeof ENGLISH>;
+	};
 	let { config }: { config: Config } = $props();
 
 	function start(): [Vec, Vec] {
@@ -25,13 +45,18 @@
 	const view = $derived(new View(config.range ?? 5, !!config.y_down));
 	const snap = $derived(config.snap ?? 0.5);
 	const show = $derived(new Set(config.show ?? ['sum', 'projection', 'angle', 'dot']));
-	const names = $derived(config.names ?? ['a', 'b']);
+	const labels = $derived({ ...ENGLISH, ...config.labels });
+	const names = $derived((config.names ?? ['a', 'b']).map(subscript));
 	const [a, b] = $derived(vs);
 	const dot = $derived(a[0] * b[0] + a[1] * b[1]);
 	const la = $derived(Math.hypot(a[0], a[1]));
 	const lb = $derived(Math.hypot(b[0], b[1]));
 	const angle = $derived(la && lb ? (Math.acos(Math.max(-1, Math.min(1, dot / (la * lb)))) * 180) / Math.PI : NaN);
 	const foot = $derived(la ? ([(dot / (la * la)) * a[0], (dot / (la * la)) * a[1]] as Vec) : ([0, 0] as Vec));
+	const shadow = $derived.by(() => {
+		const words: Record<string, string> = { a: names[0], b: names[1], n: la ? fmt(dot / la) : '0' };
+		return labels.shadow.replace(/\{([abn])\}/g, (_, k: string) => words[k]);
+	});
 	const O = $derived(view.px([0, 0]));
 
 	/** The arc of the angle between a and b at the origin, in pixels. */
@@ -59,7 +84,7 @@
 		if (!d) return;
 		e.preventDefault();
 		const up = view.yDown ? -1 : 1;
-		vs[i] = [vs[i][0] + d[0] * snap, vs[i][1] + d[1] * snap * up];
+		vs[i] = view.keep([vs[i][0] + d[0] * snap, vs[i][1] + d[1] * snap * up]);
 	}
 </script>
 
@@ -77,8 +102,8 @@
 		viewBox="0 0 {SIZE} {SIZE}"
 		width={SIZE}
 		height={SIZE}
-		role="img"
-		aria-label="Two vectors"
+		role="group"
+		aria-label={labels.plane}
 		onpointermove={move}
 		onpointerup={() => (dragging = null)}
 		onpointercancel={() => (dragging = null)}
@@ -94,7 +119,9 @@
 			{@render arrow(b, [a[0] + b[0], a[1] + b[1]], COLOURS.blue, 1.6, true)}
 			{@render arrow([0, 0], [a[0] + b[0], a[1] + b[1]], COLOURS.green, 2.2)}
 			{@const S = view.px([a[0] + b[0], a[1] + b[1]])}
-			<text x={S[0] + 9} y={S[1] - 9} class="lbl" fill={COLOURS.green}>{names[0]} + {names[1]}</text>
+			{#if S[0] >= 0 && S[0] <= SIZE && S[1] >= 0 && S[1] <= SIZE}
+				<text x={Math.min(S[0] + 9, SIZE - 56)} y={Math.max(S[1] - 9, 14)} class="lbl" fill={COLOURS.green}>{names[0]} + {names[1]}</text>
+			{/if}
 		{/if}
 		{#if show.has('projection') && la}
 			{@const B = view.px(b)}
@@ -110,7 +137,7 @@
 			{@const colour = i === 0 ? COLOURS.blue : COLOURS.orange}
 			{@const T = view.px(vs[i])}
 			{@render arrow([0, 0], vs[i], colour)}
-			<text x={T[0] + 10} y={T[1] - 10} class="lbl" fill={colour}>{names[i]}</text>
+			<text x={Math.min(T[0] + 10, SIZE - 26)} y={Math.max(T[1] - 10, 14)} class="lbl" fill={colour}>{names[i]}</text>
 			<circle
 				cx={T[0]}
 				cy={T[1]}
@@ -120,13 +147,17 @@
 				class="handle"
 				role="slider"
 				tabindex="0"
-				aria-label="{names[i]} = ({fmt(vs[i][0])}, {fmt(vs[i][1])})"
+				aria-label={names[i]}
+				aria-valuemin={-view.range}
+				aria-valuemax={view.range}
 				aria-valuenow={vs[i][0]}
+				aria-valuetext="({fmt(vs[i][0])}, {fmt(vs[i][1])})"
 				onpointerdown={(e) => {
 					dragging = i;
 					(e.currentTarget as Element).setPointerCapture(e.pointerId);
 				}}
 				onkeydown={(e) => key(i, e)}
+				{@attach hold}
 			/>
 		{/each}
 	</svg>
@@ -135,11 +166,12 @@
 		<span>{names[0]} = ({fmt(a[0])}, {fmt(a[1])})</span>
 		<span>{names[1]} = ({fmt(b[0])}, {fmt(b[1])})</span>
 		{#if show.has('dot')}<span>{names[0]} · {names[1]} = {fmt(dot)}</span>{/if}
-		{#if show.has('angle') && !Number.isNaN(angle)}<span>angle = {fmt(angle)}°</span>{/if}
-		{#if show.has('projection') && la}<span style:color={COLOURS.purple}>shadow of {names[1]} on {names[0]}: {fmt(dot / la)} long</span>{/if}
-		<button type="button" onclick={() => (vs = start())}>Reset</button>
+		<!-- no angle or shadow with an arrow of length 0: hidden, its place kept, so that nothing moves -->
+		{#if show.has('angle')}<span style:visibility={Number.isNaN(angle) ? 'hidden' : null}>{labels.angle} = {Number.isNaN(angle) ? 0 : fmt(angle)}°</span>{/if}
+		{#if show.has('projection')}<span style:color={COLOURS.purple} style:visibility={la ? null : 'hidden'}>{shadow}</span>{/if}
+		<button type="button" onclick={() => (vs = start())}>{labels.reset}</button>
 	</div>
-	<p class="muted hint">Drag the tips of the two arrows (or focus one and use the arrow keys).</p>
+	<p class="muted hint">{labels.hint}</p>
 </div>
 
 <style>
@@ -152,16 +184,19 @@
 	svg {
 		max-width: 100%;
 		height: auto;
-		touch-action: none;
 		border: 1px solid var(--border);
 		border-radius: 6px;
 		background: #fff;
 	}
+	/* a name or an arrow drawn over the other handle must not take its press */
+	svg > :not(.handle) {
+		pointer-events: none;
+	}
 	.handle {
 		cursor: grab;
+		outline: none;
 	}
 	.handle:focus-visible {
-		outline: none;
 		stroke: currentColor;
 		stroke-width: 2;
 	}

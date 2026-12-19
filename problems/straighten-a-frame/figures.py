@@ -172,58 +172,21 @@ def _circle_panel(first, second, line=None, names=("q_1", "q_2"), size=92, rays=
     return f
 
 
-def _page(view, v):
-    """Where a vector of space falls on the page when seen from `view` (as `Space` projects it)."""
-    a, e = math.radians(view[0]), math.radians(view[1])
-    x, y, z = _fl(v)
-    return (math.cos(a) * x - math.sin(a) * y, math.cos(e) * z + math.sin(e) * (math.sin(a) * x + math.cos(a) * y))
-
-
-def _view_marks(view, groups, normal):
-    """How good a view is: how open the plane with that normal looks (0 from its edge, 1 from above),
-    the smallest part of its length that an arrow is drawn with, the smallest angle on the page
-    between two arrows of one group (the arrows that one drawing shows together), and the smallest
-    angle on the page between an arrow and the line of an axis (an arrow drawn over an axis, or the
-    axis's name on it), in radians."""
-    a, e = math.radians(view[0]), math.radians(view[1])
-    sight = (-math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))
-    axes = [math.atan2(*reversed(_page(view, v))) for v in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
-    seen, gap, off = 1.0, math.pi, math.pi
-    for group in groups:
-        shown = [_page(view, v) for v in group]
-        seen = min([seen] + [math.hypot(*q) / math.sqrt(_dot(_fl(v), _fl(v))) for q, v in zip(shown, group)])
-        for i in range(len(shown)):
-            for k in range(i + 1, len(shown)):
-                d = abs(math.atan2(shown[i][1], shown[i][0]) - math.atan2(shown[k][1], shown[k][0])) % (2 * math.pi)
-                gap = min(gap, d, 2 * math.pi - d)
-            for t in axes:
-                d = abs(math.atan2(shown[i][1], shown[i][0]) - t) % math.pi
-                off = min(off, d, math.pi - d)
-    return abs(_dot(_unit(normal), sight)), seen, gap, off
-
-
 def _view(groups, normal):
     """The side from which a scene with a plane is seen. `groups` are the arrows that each drawing
-    shows together, `normal` the normal of the plane. `Space.best_view` keeps arrows apart, off the
-    axes and not end-on, but it only asks that a plane is not seen from its edge: a plane that lies
-    nearly flat is then drawn as a sliver, and it counts every pair of arrows, also two that no
-    drawing shows together. So every view of the textbook range that shows the plane open is scored
-    here, and the one that balances the four marks of `_view_marks` wins. Never from straight in
-    front of the x axis, which would be drawn on the z axis."""
-    groups = [[_fl(v) for v in group] for group in groups]
-    vs = list(dict.fromkeys(v for group in groups for v in group))
-    turns = [t for t in range(-160, -64, 5) if abs(t + 90) > 12]
-    best = None
-    for tilt in range(12, 49, 3):
-        for turn in turns:
-            view = (turn, tilt)
-            opened, seen, gap, off = _view_marks(view, groups, normal)
-            if opened < 0.35:  # the plane seen too nearly from its edge
-                continue
-            score = min(opened, 0.6) + min(seen, 0.6) + min(gap, 0.5) + 4 * min(off, 0.15)
-            if best is None or score > best[0] + 1e-9:
-                best = (score, view)
-    return best[1] if best else Space.best_view(vs, turns=turns, faces=[_fl(normal)])
+    shows together, `normal` the normal of the plane. On its own `Space.best_view` only asks that a
+    plane is not seen from its edge, and one that lies nearly flat is then drawn as a sliver: here how
+    open the plane looks counts as much as the arrows do. Never from straight in front of the x axis,
+    which would be drawn on the z axis."""
+    def score(view):
+        opened = view.opens[0]
+        if opened < 0.35:  # the plane seen too nearly from its edge
+            return None
+        balance = min(opened, 0.6) + min(*view.seen, 0.6) + min(*view.gaps, 0.5) + 4 * min(*view.off_axes, 0.15)
+        return round(balance, 9), -view.tilt, -view.turn  # of equal views the lowest
+
+    return Space.best_view([[_fl(v) for v in group] for group in groups], faces=[_fl(normal)], tilts=range(12, 49, 3),
+                           turns=[t for t in range(-160, -64, 5) if abs(t + 90) > 12], score=score)
 
 
 def _scene(points, view, room=340, cap=48.0, margin=0.6, least=1.4, step=None, also=()):
@@ -416,7 +379,7 @@ def drag_plane(p, lang="en"):
     fallback.vector(shadow, "purple", width=4.5)
     fallback.vector(a1, "blue", width=2.6).vector(a2, "orange", width=2.6)
     return Widget("vectors", {"a": a1, "b": a2, "range": reach, "snap": 1, "show": ["projection"],
-                              "names": ["a₁", "a₂"]}, fallback)
+                              "names": ["a₁", "a₂"]}, fallback, lang)
 
 
 def other_order(p, lang="en"):
