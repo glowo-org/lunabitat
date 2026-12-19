@@ -34,6 +34,7 @@ House style, from the existing bank:
 
 A fresh agent, Agent tool with `model: "opus"`, `effort: "high"`, given the slug and this checklist. It reads and runs but does not edit, and reports findings by severity with the file and line.
 
+- **Solve it first**: from the page alone, before opening `ref.py`, following its own hints as the learner would, and submit it. A hint that leads to a WA without warning is a finding; so is a wrong way the page warns of that the tests accept (try it), with the input that would catch it.
 - **Duplicate**: compare with the catalog lines that share a skill and with the nearest problems. The new problem must train something they do not: a new skill, or a clearly harder use of one.
 - **Answer leaks**: hidden data (`_` keys, predictions labels) unreachable from the solution and absent from `inputs.npz`; samples and examples that do not hand over the answer to the hidden tests; a Note that hints without giving the algorithm in code; no shortcut that passes without the skill (a constant output, the answer recoverable from input order, dtype or seed).
 - **Statement against code**: every formula and convention matches ref.py; constraints match gen.py; the example's output is what ref.py returns (run it).
