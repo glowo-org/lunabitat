@@ -17,4 +17,7 @@ def tests():
     # illustrative sample (F-007)
     g = demo.gray()
     t.append({"image": g, "template": g[40:64, 20:50].copy()})
+    # a template half the size of the image: 4.3 billion squares, so every direct sum is too slow
+    img = rng.uniform(0, 1, (512, 512))
+    t.append({"image": img, "template": img[100:356, 60:316] + rng.normal(0, 0.01, (256, 256))})
     return t
