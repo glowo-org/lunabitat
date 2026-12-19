@@ -11,7 +11,7 @@ Vậy ảnh nét có một số đáp ứng nằm xa 0, còn ở ảnh mờ thì
 **Đáp ứng.** Cộng bốn pixel kề của một pixel (trên, dưới, trái, phải), rồi trừ đi chính pixel ở giữa bốn lần:
 
 $$
-r = \text{up} + \text{down} + \text{left} + \text{right} - 4 \cdot \text{centre}
+r = \text{trên} + \text{dưới} + \text{trái} + \text{phải} - 4 \cdot \text{giữa}
 $$
 
 Cũng phép tính đó, viết thành một kernel 3×3, gọi là **kernel Laplacian**, với số $-4$ đặt lên pixel đang xét:
