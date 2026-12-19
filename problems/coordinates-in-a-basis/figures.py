@@ -16,7 +16,7 @@ draw.py's `sheet`, `lattice` and `walk` with `start=o`, and a part of a step is 
 import math
 from fractions import Fraction
 
-from draw import Plane, Space, Widget, fit, matrix, row, tick_step
+from draw import Plane, Space, Widget, fit, grey, matrix, row, tick_step
 
 IMAGE = (24, 18)  # the image of the board, in pixels (variants.py keeps every pixel of a page inside it)
 EX_O, EX_B1, EX_B2, EX_B3 = (12, 9), (2, 1), (-2, 2), (-2, 5)  # the example board, and b3 = b1 + 2 b2
@@ -365,7 +365,7 @@ def _carried(p):
     return [Fraction(v) for v in a], "a", max(abs(t) for t in _comb(a, [b1, b2])) + 1
 
 
-def drag_the_board(p):
+def drag_the_board(p, lang="en"):
     """After checkpoint 1: b1 and b2 to drag, with the grid of the board; a point keeps its board
     coordinates. The origin of the board is the centre of the view."""
     b1, b2 = p["b1"], p["b2"]
@@ -382,7 +382,7 @@ def drag_the_board(p):
     f.label(b2, "b_2", "orange", **f.place(b2, "b_2", arrows))
     return Widget("linear-map", {"matrix": [[b1[0], b2[0]], [b1[1], b2[1]]], "range": reach, "snap": 1, "y_down": True,
                                  "flip": False, "points": [{"at": [float(v) for v in c], "label": name}],
-                                 "names": ["b_1", "b_2"], "readout": ["matrix"]}, f)
+                                 "names": ["b_1", "b_2"], "readout": ["matrix"]}, f, lang)
 
 
 def your_loop(p):
@@ -412,13 +412,8 @@ def two_recipes(p):
 # ---- checkpoint 3: lamps and photos
 
 def _photo(values, size: float = 46) -> Plane:
-    """A photo of two rows of two pixels as grey squares with their numbers. The greys run from a middle
-    grey (0) to white (FULL), not from black: a number stays readable on its pixel."""
-    fills = {}
-    for i, r in enumerate(values):
-        for j, v in enumerate(r):
-            level = round(105 + 150 * min(1.0, max(0.0, float(v) / FULL)))
-            fills[(i, j)] = f"rgb({level},{level},{level})"
+    """A photo of two rows of two pixels as grey squares with their numbers."""
+    fills = {(i, j): grey(v, FULL) for i, r in enumerate(values) for j, v in enumerate(r)}
     return matrix(values, cell=size, fills=fills, shade=1.0, brackets=False)
 
 

@@ -339,7 +339,7 @@ def swapped(p):
 WIDGET_3D = {"a": [2.5, 1], "b": [1, 3]}  # the widget's start for a 3D variant: it draws the plane only
 
 
-def drag_widget(p):
+def drag_widget(p, lang="en"):
     """d and v to drag, and the shadow of v on d with its length: the variant's own in 2D."""
     if p["dim"] == 2:
         a, b = p["d"], p["v"]
@@ -353,7 +353,7 @@ def drag_widget(p):
     fallback.vector(shadow, "purple", width=4.5)
     fallback.vector(a, "blue", width=2.6).vector(b, "orange", width=2.6)
     return Widget("vectors", {"a": a, "b": b, "range": reach, "snap": 0.5, "show": ["projection"],
-                              "names": ["d", "v"]}, fallback)
+                              "names": ["d", "v"]}, fallback, lang)
 
 
 # ---- checkpoint 2: what is left, and a point's distance from a line

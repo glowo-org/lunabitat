@@ -323,7 +323,7 @@ def doubled(p):
     return row(*panels, gap=30)
 
 
-def drag_pair(p):
+def drag_pair(p, lang="en"):
     """Two arrows to drag, with their dot product and angle: other numbers than the variant's (2D)."""
     q, c = (4, 1), (1, 2)
     f = Plane(x=(-6, 6), y=(-6, 6), scale=26, pad=4)
@@ -331,7 +331,7 @@ def drag_pair(p):
     _arc(f, q, c)
     f.vector(q, "blue", "q", width=2.6).vector(c, "orange", "c", width=2.6)
     return Widget("vectors", {"a": list(q), "b": list(c), "range": 6, "snap": 0.5, "show": ["angle", "dot"],
-                              "names": ["q", "c"]}, f)
+                              "names": ["q", "c"]}, f, lang)
 
 
 # ---- checkpoint 2: three candidates

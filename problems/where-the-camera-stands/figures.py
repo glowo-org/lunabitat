@@ -17,7 +17,7 @@ frame a field of checkpoint 2 asks for, never a coordinate of the patch.
 import math
 from fractions import Fraction
 
-from draw import Plane, Space, canvas, matrix, row
+from draw import Camera, Plane, Space, canvas, grey, matrix, row
 
 # fixed example numbers, none of them a variant's (variants.py keeps them out)
 EX_Q = ((0.8, 0.6), (-0.6, 0.8))      # the exact rotation of the overview and of checkpoint 1's example
@@ -413,25 +413,6 @@ def _unit(v):
     return tuple(float(t) / n for t in v)
 
 
-def _pyramid_points(tip, right, down, forward, size):
-    def at(sx, sy, depth=1.0):
-        return tuple(tip[k] + size * (depth * forward[k] + sx * right[k] + sy * down[k]) for k in range(3))
-    base = [at(-0.6, -0.42), at(0.6, -0.42), at(0.6, 0.42), at(-0.6, 0.42)]
-    mark = [at(-0.2, -0.42), at(0.2, -0.42), at(0, -0.66)]
-    return base, mark
-
-
-def _pyramid(f, tip, right, down, forward, size, colour="gray"):
-    """A camera at `tip` (points of the drawing): the pyramid of what it sees, and a small triangle
-    over the top edge of its image. Returns its edges, for `place(avoid=...)`."""
-    base, mark = _pyramid_points(tip, right, down, forward, size)
-    f.polygon(base, colour, opacity=0.12, width=1.2)
-    for q in base:
-        f.segment(tip, q, colour, width=1.1)
-    f.polygon(mark, colour, opacity=0.4, width=1.0)
-    return [(tip, q) for q in base] + list(zip(base, base[1:] + base[:1]))
-
-
 def _seg_gap(a, b, c, d) -> float:
     """The distance between the segments ab and cd of the page: 0 when they cross."""
     def cross(o, p, q):
@@ -450,8 +431,7 @@ def _seg_gap(a, b, c, d) -> float:
 
 def _view(groups, turns, tilts, apart=(), long=()):
     """The (turn, tilt) from which the arrows of every group stand apart on the page and none is seen
-    end-on. A group holds the directions of arrows that start at one point. (Space.best_view takes all
-    its vectors as starting at one point, which asks for more than a scene with two frames needs.)
+    end-on. A group holds the directions of arrows that start at one point.
 
     `apart` holds pairs of lists of segments of space (two frames, each with what starts from it),
     each with a weight. With it, a view is first judged by its flaws, weighed: an arrow seen at under
@@ -462,43 +442,24 @@ def _view(groups, turns, tilts, apart=(), long=()):
     same with 55 per cent, 15 degrees and 5 per cent. Among the views with the fewest of both the best
     worst case wins, as without `apart`. (The worst case alone is often a flaw no view mends, such as
     a camera's axis close to the line between the two frames, and leaves the rest to chance.)"""
-    best = None
-    for turn in turns:
-        for tilt in tilts:
-            a, e = math.radians(turn), math.radians(tilt)
-            ca, sa, se, ce = math.cos(a), math.sin(a), math.sin(e), math.cos(e)
-            score, flaws, blemishes = math.pi, 0, 0
-            for group in groups:
-                shown = []
-                for x, y, z in group:
-                    u, v = ca * x - sa * y, ce * z + se * (sa * x + ca * y)
-                    size = math.sqrt(x * x + y * y + z * z) or 1.0
-                    score = min(score, 2.2 * math.hypot(u, v) / size)  # an arrow seen at under half its length costs
-                    flaws += 2 * (math.hypot(u, v) / size < 0.45)
-                    blemishes += 2 * (math.hypot(u, v) / size < 0.55)
-                    shown.append(math.atan2(v, u))
-                for i in range(len(shown)):
-                    for j in range(i + 1, len(shown)):
-                        gap = abs(shown[i] - shown[j]) % (2 * math.pi)
-                        score = min(score, gap, 2 * math.pi - gap)
-                        flaws += min(gap, 2 * math.pi - gap) < math.radians(12)
-                        blemishes += min(gap, 2 * math.pi - gap) < math.radians(15)
-            if apart:
-                page = lambda q: (ca * q[0] - sa * q[1], ce * q[2] + se * (sa * q[0] + ca * q[1]))
-                flat = [([(page(s), page(t)) for s, t in one], [(page(s), page(t)) for s, t in other], weight)
-                        for one, other, weight in apart]
-                us = [q[0] for one, other, _ in flat for seg in one + other for q in seg]
-                vs = [q[1] for one, other, _ in flat for seg in one + other for q in seg]
-                size = max(max(us) - min(us), max(vs) - min(vs)) or 1.0
-                gaps = [(_seg_gap(*s, *t) / size, weight) for one, other, weight in flat for s in one for t in other]
-                flaws += sum(weight for g, weight in gaps if g < 0.03)
-                for x, y, z in long:
-                    flaws += 2 * (math.hypot(ca * x - sa * y, ce * z + se * (sa * x + ca * y)) < 0.7 * math.sqrt(x * x + y * y + z * z))
-                blemishes += sum(weight for g, weight in gaps if g < 0.05)
-            key = (-flaws, -blemishes, score) if apart else (score,)
-            if best is None or key > best[0]:
-                best = (key, turn, tilt)
-    return best[1], best[2]
+    def score(view):
+        worst = min(2.2 * min(view.seen), *view.gaps)  # an arrow seen at under half its length costs
+        if not apart:
+            return worst
+        flat = [([(view.page(s), view.page(t)) for s, t in one], [(view.page(s), view.page(t)) for s, t in other], weight)
+                for one, other, weight in apart]
+        ends = [q for one, other, _ in flat for seg in one + other for q in seg]
+        size = max(max(q[k] for q in ends) - min(q[k] for q in ends) for k in (0, 1)) or 1.0
+        crossings = [(_seg_gap(*s, *t) / size, weight) for one, other, weight in flat for s in one for t in other]
+
+        def count(short, narrow, close):
+            return (sum(2 for s in view.seen if s < short) + sum(1 for g in view.gaps if g < math.radians(narrow))
+                    + sum(weight for g, weight in crossings if g < close))
+
+        hidden = sum(2 for v in long if math.hypot(*view.page(v)) < 0.7 * math.hypot(*v))
+        return -count(0.45, 12, 0.03) - hidden, -count(0.55, 15, 0.05), worst
+
+    return Space.best_view(groups, turns=turns, tilts=tilts, score=score)
 
 
 def _space(points, groups, room=430.0, cap=60.0, turns=None, tilts=(14, 20, 26, 32, 38), apart=(), long=()):
@@ -528,17 +489,17 @@ def _two_frames(ref, cols, at, link, ray, ray_name, room=430.0):
     world_at, world_axes = (P, other_axes) if ref == "cam" else (O, ref_axes)
     ray_dir = _unit(to_page(ray))
     ray_tip = _along(cam_at, ray_dir, 1.9 * L)
-    base, mark = _pyramid_points(cam_at, *cam_axes, 0.38 * L)
+    camera = Camera(cam_at, cam_axes, 0.38 * L)
     ground = [world_at, _along(world_at, world_axes[0], L), _along(_along(world_at, world_axes[0], L), world_axes[1], L),
               _along(world_at, world_axes[1], L)]
     ends_ref = [_along(O, a, 1.25 * L) for a in ref_axes]
     ends_other = [_along(P, a, 1.25 * L) for a in other_axes]
-    points = [O, P, ray_tip] + base + mark + ground + ends_ref + ends_other
+    points = [O, P, ray_tip] + camera.points + ground + ends_ref + ends_other
     points += [_along(q, a, 0.28 * L) for q, a in zip(ends_ref + ends_other, ref_axes + other_axes)]  # room for the names
     back = tuple(-t for t in P)  # the dashed arrow, as it leaves the far frame
     here, there = ref_axes + [P], other_axes + [back]
     (here if ref == "cam" else there).append(ray_dir)
-    cam_segs = [(cam_at, ray_tip)] + [(cam_at, q) for q in base] + list(zip(base, base[1:] + base[:1]))
+    cam_segs = [(cam_at, ray_tip)] + camera.edges
     near = [(O, e) for e in ends_ref] + (cam_segs if ref == "cam" else [])
     far = [(P, e) for e in ends_other] + (cam_segs if ref == "world" else [])
     apart = [(near, far, 1)]
@@ -546,8 +507,7 @@ def _two_frames(ref, cols, at, link, ray, ray_name, room=430.0):
                apart=apart, long=[cam_axes[2]])
 
     f.polygon(ground, "gray", opacity=0.13, stroke=False)
-    lines = _pyramid(f, cam_at, *cam_axes, 0.38 * L)
-    lines += [(O, e) for e in ends_ref] + [(P, e) for e in ends_other] + [(O, P), (cam_at, ray_tip)]
+    lines = f.camera(camera) + [(O, e) for e in ends_ref] + [(P, e) for e in ends_other] + [(O, P), (cam_at, ray_tip)]
     lines += list(zip(ground, ground[1:] + ground[:1]))
     sub_ref, sub_other = ("c", "w") if ref == "cam" else ("w", "c")
     f.arrow(O, P, "ink", width=1.3, dashed=True)
@@ -652,11 +612,9 @@ def _rig(p, lang, ref):
     axes2 = [to_page(r) for r in axes2]
     ref_axes = [to_page(e) for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
     ends = [_along(here, a, 1.5 * L) for a in ref_axes]
-    shapes = [_pyramid_points(A, *axes1, 0.7 * L), _pyramid_points(B, *axes2, 0.7 * L)]
-    points = [A, B, Q, here] + ends + [_along(e, a, 0.3 * L) for e, a in zip(ends, ref_axes)]
+    camera1, camera2 = Camera(A, axes1, 0.7 * L), Camera(B, axes2, 0.7 * L)
+    points = [A, B, Q, here] + camera1.points + camera2.points + ends + [_along(e, a, 0.3 * L) for e, a in zip(ends, ref_axes)]
     points += [_along(A, axes1[2], -0.8 * L), _along(B, axes2[2], -0.8 * L)]  # room behind each camera, for its name
-    for base, mark in shapes:
-        points += base + mark
     floor = min(q[2] for q in points) - 0.4 * L if ref == 0 else None
     drops = [(q, (q[0], q[1], floor)) for q in (A, B, Q)] if ref == 0 else []
     if drops:
@@ -687,8 +645,7 @@ def _rig(p, lang, ref):
     if ref:
         f.segment(A, B, "purple", width=1.8)
         lines.append((A, B))
-    lines += _pyramid(f, A, *axes1, 0.7 * L, "blue")
-    lines += _pyramid(f, B, *axes2, 0.7 * L, "orange")
+    lines += f.camera(camera1, "blue") + f.camera(camera2, "orange")
     f.segment(A, Q, "blue", width=1.1, dashed=True)
     f.segment(B, Q, "orange", width=1.1, dashed=True)
     lines += [(A, Q), (B, Q)]
@@ -700,8 +657,7 @@ def _rig(p, lang, ref):
     for end, name in zip(ends, names):
         f.label(end, name, "gray", **f.place(end, name, lines, dist=11))
     f.label(Q, "P", "green", **f.place(Q, "P", lines))
-    solids = [base + [tip] for (base, _), tip in zip(shapes, (A, B))]
-    inside = [s[:4] for s in solids] + [[s[4], s[k], s[(k + 1) % 4]] for s in solids for k in range(4)]
+    inside = camera1.faces + camera2.faces
     for at, forward, text, colour in ((A, axes1[2], w["camera1"], "blue"), (B, axes2[2], w["camera2"], "orange")):
         # behind the camera, away from its pyramid: the name is looked for around points behind the
         # tip, then around the tip further out, and takes the first spot that is clear
@@ -755,14 +711,9 @@ def seen_from_one(p, lang="en"):
 
 # ---- checkpoint 4: patches
 
-def _grey(values, size: float = 46):
-    """A patch of two rows of two pixels as grey squares with their numbers. The greys run from a middle
-    grey (0) to white (FULL), not from black: a number stays readable on its pixel."""
-    fills = {}
-    for i, r in enumerate(values):
-        for j, v in enumerate(r):
-            level = round(105 + 150 * min(1.0, max(0.0, float(v) / FULL)))
-            fills[(i, j)] = f"rgb({level},{level},{level})"
+def _photo(values, size: float = 46):
+    """A patch of two rows of two pixels as grey squares with their numbers."""
+    fills = {(i, j): grey(v, FULL) for i, r in enumerate(values) for j, v in enumerate(r)}
     return matrix(values, cell=size, fills=fills, shade=1.0, brackets=False)
 
 
@@ -792,7 +743,7 @@ def _recipe(x, c):
     """c1 h1 + c2 h2 + c3 h3 + c4 h4 = the patch, each term as a patch of numbers."""
     terms = [_signed(_square(_nums([c[k] * v for v in PATTERNS[k]]))) for k in range(4)]  # halves as decimals: 10.5
     captions = [f"${_combo([c[k]], [f'h_{k + 1}'])}$" for k in range(4)]
-    return row(*terms, _grey(_square(x)), captions=captions + ["$x$"], between=["+", "+", "+", "="], gap=34)
+    return row(*terms, _photo(_square(x)), captions=captions + ["$x$"], between=["+", "+", "+", "="], gap=34)
 
 
 def example_recipe(p, lang="en"):
@@ -803,7 +754,7 @@ def example_recipe(p, lang="en"):
 
 def your_patch(p, lang="en"):
     """Checkpoint 4's brief: the variant's patch (given)."""
-    return _grey(p["patch"]["x"], size=52)
+    return _photo(p["patch"]["x"], size=52)
 
 
 def your_recipe(p, lang="en"):
@@ -817,7 +768,7 @@ def kept_and_left_out(p, lang="en"):
     is the patch."""
     w = WORDS[lang]
     x, c, order, built, rest = _patch(p)
-    return row(_grey(_square(_nums(built)), size=52), _signed(_square(_nums(rest)), size=52), _grey(_square(x), size=52),
+    return row(_photo(_square(_nums(built)), size=52), _signed(_square(_nums(rest)), size=52), _photo(_square(x), size=52),
                captions=[w["built"], w["left_out"], w["patch"]], between=["+", "="], gap=40)
 
 

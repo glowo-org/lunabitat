@@ -11,7 +11,7 @@ has four), the line of the example three points (a variant's has four).
 import math
 from fractions import Fraction
 
-from draw import Plane, Widget, canvas, fit, matrix, row, tick_step
+from draw import Plane, Widget, canvas, fit, grey, matrix, row, tick_step
 
 EXAMPLE_A, EXAMPLE_B = (2, 1), (5, 5)             # the two-pixel patch of checkpoint 1: g = 3, no variant's gain
 EXAMPLE_POINTS = [(0, 1), (1, 1), (2, 4)]          # the three points of checkpoints 2 and 3: y = 3/2 x + 1/2
@@ -193,12 +193,6 @@ def nobody_on_it(p, lang="en"):
 
 # ---- checkpoint 1: one unknown
 
-def _grey(v, full) -> str:
-    """A brightness as a gray light enough for the number written on it; `full` is the brightest."""
-    level = round(185 + 65 * v / full)
-    return f"rgb({level},{level},{level})"
-
-
 def two_patches(p, lang="en"):
     """The patch in photo 1 and in photo 2: 2x2 cells, each with its brightness and its number."""
     w, cell, gap, left, top = WORDS[lang], 62, 70, 12, 30
@@ -210,9 +204,7 @@ def two_patches(p, lang="en"):
         for i in range(2):
             for j in range(2):
                 x, y = x0 + j * cell, top + i * cell
-                box = [(x, y), (x + cell, y), (x + cell, y + cell), (x, y + cell)]
-                f.polygon(box, _grey(patch[i][j], full), opacity=1, stroke=False)
-                f.polygon(box, "gray", opacity=0, width=1)
+                f.swatch((x, y), cell, grey(patch[i][j], full, dark=185))
                 f.label((x + cell / 2, y + cell / 2 + 3), str(patch[i][j]), "ink", upright=True)
                 f.note((x + 10, y + 12), str(2 * i + j + 1), "ink")
     return f
@@ -297,7 +289,7 @@ def drag_the_patch(p, lang="en"):
     fallback.vector(shadow, "purple", width=4.5)
     fallback.vector(a, "blue", width=2.6).vector(b, "orange", width=2.6)
     return Widget("vectors", {"a": a, "b": b, "range": reach, "snap": 0.5, "show": ["projection"],
-                              "names": ["a", "b"]}, fallback)
+                              "names": ["a", "b"]}, fallback, lang)
 
 
 def sum_of_squares(p, lang="en"):

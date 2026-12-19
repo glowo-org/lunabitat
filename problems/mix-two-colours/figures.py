@@ -9,7 +9,7 @@ Briefs draw the givens only: what a field asks for is drawn on after pages.
 import math
 from fractions import Fraction
 
-from draw import Plane, Space, Widget, fit, row, tick_step
+from draw import Plane, Space, Widget, bar_scale, bars, fit, rgb, row, tick_step
 
 EXAMPLE_U, EXAMPLE_V = [2, 1], [1, -3]   # the worked examples of checkpoints 1 and 2 (variants.py keeps them out)
 EXAMPLE_W = [9, 8]                       # 5u - v, the example of checkpoint 2 (no variant has a = 5)
@@ -51,56 +51,17 @@ def _add(*vs, k=None):
     return [sum(c * v[i] for c, v in zip(k, vs)) for i in range(len(vs[0]))]
 
 
-def _rgb(values, full):
-    """A colour for the screen: 0 is no light, `full` all the light a channel has."""
-    return "rgb(" + ",".join(str(round(255 * min(1.0, max(0.0, v / full)))) for v in values) + ")"
-
-
 def _frame(f, step=None):
     f.grid(step or 1).axes()
     f.numbers(step or tick_step(f.s))
     return f
 
 
-# ---- colour panels: a swatch and three bars, drawn in pixels
-
-TALL, BAR, GAP, PANEL, HIGH = 92.0, 30.0, 12.0, 226.0, 172.0
-BASE = 30.0
-
-
-def _panel(values, full, title, white=None, unknown=None):
-    """A reading as a swatch, at full brightness (its largest channel fills the screen's; with `white`,
-    that value does), and three bars with their numbers on one scale, `full` the tallest. `unknown`: a
-    channel whose reading is not given, drawn as no bar but the name t, and then no swatch either."""
-    f = Plane(x=(0, PANEL), y=(0, HIGH), scale=1, pad=0)
-    top = BASE + TALL + 22
-    f.note((PANEL / 2, top + 10), title, "ink")
-    square = [(8, BASE + 10), (68, BASE + 10), (68, BASE + 70), (8, BASE + 70)]
-    if unknown is None:
-        f.polygon(square, _rgb(values, white or max(max(values), 1)), opacity=1, stroke=False)
-        f.polygon(square, "gray", opacity=0, width=1)
-    else:
-        f.polygon(square, "gray", opacity=0, width=1, dashed=True)
-        f.label((38, BASE + 40), "?", "gray", upright=True)
-    f.segment((84, BASE), (84 + 3 * BAR + 3 * GAP, BASE), "gray", width=1.2)
-    for k, name in enumerate(CHANNELS):
-        x0 = 90 + k * (BAR + GAP)
-        if k == unknown:
-            f.label((x0 + BAR / 2, BASE + 12), "t", "ink")
-        else:
-            h = values[k] / full * TALL
-            f.polygon([(x0, BASE), (x0 + BAR, BASE), (x0 + BAR, BASE + h), (x0, BASE + h)], name, opacity=0.8,
-                      stroke=False)
-            f.label((x0 + BAR / 2, BASE + h + 11), _num(values[k]), "ink", upright=True)
-        f.note((x0 + BAR / 2, 10), name[0].upper(), name)
-    return f
-
-
-def _strip(panels, signs=None, full=None):
-    """Readings side by side on one scale, with a sign per gap ("+", "=") or none."""
-    full = full or max(max(t for t in v if t is not None) for v, *_ in panels)
-    drawn = [_panel(values, full, title, unknown=rest[0] if rest else None) for values, title, *rest in panels]
-    return row(*drawn, between=signs, gap=34)
+def _strip(panels, signs=None):
+    """Readings [(values, title)] side by side on one scale, each as a swatch at full brightness and
+    three bars, with a sign per gap ("+", "=") or none."""
+    scale = bar_scale(*(values for values, _ in panels))
+    return row(*[bars(values, title, scale, swatch=True) for values, title in panels], between=signs, gap=34)
 
 
 # ---- the overview
@@ -265,7 +226,7 @@ def _carried(p):
     return (sign(a), sign(b)), "q", max(abs(t) for t in q) + 1
 
 
-def drag_the_arrows(p):
+def drag_the_arrows(p, lang="en"):
     """u and v to drag, with their slanted grid; a point (w, or q when w is too far out) keeps its
     address on it. The view is sized for u and v, so that their tips are far enough apart to hold."""
     u, v = p["u"], p["v"]
@@ -281,7 +242,7 @@ def drag_the_arrows(p):
     f.label(u, "u", "blue", **f.place(u, "u", arrows))
     f.label(v, "v", "orange", **f.place(v, "v", arrows))
     return Widget("linear-map", {"matrix": [[u[0], v[0]], [u[1], v[1]]], "range": reach, "snap": 1, "flip": False,
-                                 "points": [{"at": [ca, cb], "label": name}], "names": ["u", "v"], "readout": []}, f)
+                                 "points": [{"at": [ca, cb], "label": name}], "names": ["u", "v"], "readout": []}, f, lang)
 
 
 def no_division(p):
@@ -325,11 +286,10 @@ def _frac(k: Fraction) -> str:
 def your_lamps(p, lang="en"):
     """The two lamps at power 1, and the two readings asked of the wall (the third, t, is not given)."""
     words = WORDS[lang]
-    want = [None, None, None]
+    want = ["t", "t", "t"]
     for c, t in zip(p["known"], p["target"]):
         want[c] = t
-    full = max(p["lu"] + p["lv"] + p["target"])
-    return _strip([(p["lu"], words["lamp U"]), (p["lv"], words["lamp V"]), (want, words["want"], p["k"])], full=full)
+    return _strip([(p["lu"], words["lamp U"]), (p["lv"], words["lamp V"]), (want, words["want"])])
 
 
 def the_mix(p, lang="en"):
@@ -394,9 +354,9 @@ def colour_plane(p, lang="en"):
     f.segment((0, 0, 0), foot, "light", width=1, dashed=True)
     f.point(foot, color="gray", r=3)
     f.arrow((0, 0, 0), at(lu), "ink", width=2.2).arrow((0, 0, 0), at(lv), "ink", width=2.2)
-    _dot(f, at(lu), _rgb(lu, max(lu)), 4.5)
-    _dot(f, at(lv), _rgb(lv, max(lv)), 4.5)
-    _dot(f, at(wf), _rgb(wf, max(wf)), 6.5)
+    _dot(f, at(lu), rgb(lu, max(lu)), 4.5)
+    _dot(f, at(lv), rgb(lv, max(lv)), 4.5)
+    _dot(f, at(wf), rgb(wf, max(wf)), 6.5)
     avoid = axes + [((0, 0, 0), at(lu)), ((0, 0, 0), at(lv)), (foot, top), ((0, 0, 0), foot)] + \
         [(wedge[n], wedge[(n + 1) % 4]) for n in range(4)] + [(piece[n], piece[(n + 1) % 4]) for n in range(4)]
     for c, name in ((wf, "w"), (lu, "u"), (lv, "v")):
@@ -432,9 +392,9 @@ def _open_view(wedge, foot):
     return {"turn": best[1], "tilt": best[2]}
 
 
-def _dot(f, at, rgb, r=6.5):
+def _dot(f, at, fill, r=6.5):
     f.point(at, color="ink", r=r + 1.2, hollow=True)
-    f.point(at, color=rgb, r=r)
+    f.point(at, color=fill, r=r)
 
 
 def matting(p, lang="en"):
@@ -446,7 +406,7 @@ def matting(p, lang="en"):
         al = n / (steps - 1)
         c = [al * h + (1 - al) * b for h, b in zip(HAIR, WALL)]
         x0 = 20 + n * 48
-        f.polygon([(x0, 30), (x0 + 44, 30), (x0 + 44, 74), (x0, 74)], _rgb(c, 1), opacity=1, stroke=False)
+        f.polygon([(x0, 30), (x0 + 44, 30), (x0 + 44, 74), (x0, 74)], rgb(c, 1), opacity=1, stroke=False)
         if n % 2 == 0:
             f.note((x0 + 22, 14), f"{al:g}")
     f.label((14, 52), "B", "ink", anchor="end")

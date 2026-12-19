@@ -307,7 +307,7 @@ def triangle_before_after(p, lang="en"):
                captions=[w["before_area"].format(v=_num(tri)), w["after_area"].format(v=_num(area))])
 
 
-def drag_your_warp(p):
+def drag_your_warp(p, lang="en"):
     """The variant's A as a map to hold, with its determinant read out: drag the columns and watch
     the unit square turn red when the map flips the plane."""
     A = p["warp"]["A"]
@@ -320,7 +320,7 @@ def drag_your_warp(p):
     f.polygon([_apply(A, q) for q in F_SHAPE], "purple", opacity=0.18)
     f.vector(a1, "blue", width=2.6).vector(a2, "orange", width=2.6)
     return Widget("linear-map", {"matrix": A, "range": reach, "snap": 1, "shape": F_SHAPE,
-                                 "names": ["a_1", "a_2"], "readout": ["matrix", "det"]}, f)
+                                 "names": ["a_1", "a_2"], "readout": ["matrix", "det"]}, f, lang)
 
 
 def pivots(p):

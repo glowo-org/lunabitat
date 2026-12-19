@@ -13,11 +13,23 @@
 	  readout  what to show under the plane: any of "matrix", "det" (default both)
 	  flip     colour the unit cell red when the map flips the plane (default true; false keeps it
 	           blue, for a problem that does not teach orientation)
-	  labels   { hint, reset, plane, matrix } in the page's language (default English); the last two name
-	           the picture and the matrix for a screen reader
+	  labels   { hint, reset, areas, flipped, flat, plane, matrix } in the page's language (each one
+	           English by default, draw.py has the Vietnamese). The readout of the determinant says
+	           "areas × 2, flipped", or `flat` when it is 0; `plane` and `matrix` name the picture
+	           and the matrix for a screen reader
 -->
 <script lang="ts">
-	import { COLOURS, SIZE, View, fmt, head, hold, shaftEnd, type Vec } from './plane';
+	import { COLOURS, SIZE, View, fmt, head, hold, shaftEnd, subscript, type Vec } from './plane';
+
+	const ENGLISH = {
+		hint: 'Drag the tips of the two arrows (or focus one and use the arrow keys).',
+		reset: 'Reset',
+		areas: 'areas',
+		flipped: 'flipped',
+		flat: 'everything lands on a line (or a point)',
+		plane: 'A linear map of the plane',
+		matrix: 'The matrix'
+	};
 
 	type Config = {
 		matrix?: number[][];
@@ -30,7 +42,7 @@
 		names?: string[];
 		readout?: string[];
 		flip?: boolean;
-		labels?: Record<'hint' | 'reset' | 'plane' | 'matrix', string>;
+		labels?: Partial<typeof ENGLISH>;
 	};
 	let { config }: { config: Config } = $props();
 
@@ -56,8 +68,8 @@
 	const square = $derived([[0, 0], cols[0], [cols[0][0] + cols[1][0], cols[0][1] + cols[1][1]], cols[1]] as Vec[]);
 	const shape = $derived((config.shape ?? []).map((p) => map(p as Vec)));
 	const O = $derived(view.px([0, 0]));
-	const SUB: Record<string, string> = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
-	const names = $derived((config.names ?? ['Ae_1', 'Ae_2']).map((n) => n.replace(/_(\d)/g, (_, d: string) => SUB[d])));
+	const labels = $derived({ ...ENGLISH, ...config.labels });
+	const names = $derived((config.names ?? ['Ae_1', 'Ae_2']).map(subscript));
 	const readout = $derived(new Set(config.readout ?? ['matrix', 'det']));
 
 	const poly = (pts: Vec[]) => pts.map((p) => view.px(p).join(',')).join(' ');
@@ -85,7 +97,7 @@
 		width={SIZE}
 		height={SIZE}
 		role="img"
-		aria-label={config.labels?.plane ?? 'A linear map of the plane'}
+		aria-label={labels.plane}
 		onpointermove={move}
 		onpointerup={() => (dragging = null)}
 		onpointercancel={() => (dragging = null)}
@@ -140,26 +152,26 @@
 	</svg>
 
 	<div class="readout">
-		{#if readout.has('matrix')}<span class="matrix" aria-label={config.labels?.matrix ?? 'The matrix'}>
+		{#if readout.has('matrix')}<span class="matrix" aria-label={labels.matrix}>
 			<span class="col" style:color={COLOURS.blue}><span>{fmt(cols[0][0])}</span><span>{fmt(cols[0][1])}</span></span>
 			<span class="col" style:color={COLOURS.orange}><span>{fmt(cols[1][0])}</span><span>{fmt(cols[1][1])}</span></span>
 		</span>{/if}
-		{#if readout.has('det')}<span>
+		{#if readout.has('det')}<span class="det">
 			det = {fmt(det)}
 			<span class="muted">
 				{#if det === 0}
-					· everything lands on a line (or a point)
+					· {labels.flat}
 				{:else}
-					· areas × {fmt(Math.abs(det))}{det < 0 ? ', flipped' : ''}
+					· {labels.areas} × {fmt(Math.abs(det))}{det < 0 ? `, ${labels.flipped}` : ''}
 				{/if}
 			</span>
 		</span>{/if}
 		{#if !config.fixed}
-			<button type="button" onclick={() => (cols = start())}>{config.labels?.reset ?? 'Reset'}</button>
+			<button type="button" onclick={() => (cols = start())}>{labels.reset}</button>
 		{/if}
 	</div>
 	{#if !config.fixed}
-		<p class="muted hint">{config.labels?.hint ?? 'Drag the tips of the two arrows (or focus one and use the arrow keys).'}</p>
+		<p class="muted hint">{labels.hint}</p>
 	{/if}
 </div>
 
@@ -176,6 +188,10 @@
 		border: 1px solid var(--border);
 		border-radius: 6px;
 		background: #fff;
+	}
+	/* a name or an arrow drawn over the other handle must not take its press */
+	svg > :not(.handle) {
+		pointer-events: none;
 	}
 	.handle {
 		cursor: grab;
@@ -212,6 +228,15 @@
 		display: grid;
 		text-align: right;
 		min-width: 1.8rem;
+	}
+	/* on a phone its longest words take two lines: room for them from the start, so that nothing below moves */
+	@media (max-width: 480px) {
+		.det {
+			order: 1;
+			flex-basis: 100%;
+			min-height: 3.2em;
+			text-align: center;
+		}
 	}
 	.hint {
 		margin: 0;

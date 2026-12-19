@@ -23,6 +23,8 @@ updated: 2026-12-19
 
 **Check**: `data/drafts/tools/figures-dump.py` writes every figure of every variant in both languages; `data/drafts/draw-helpers/before/` is how they were before this work (17086 figures). `diff -rq` must show only the changes meant.
 
-**Done**: the baseline.
+**Done** (2026-12-19): the baseline; step 1 (`rgb`, `grey`, `Plane.swatch`, `bars`, `bar_scale`, `Camera`, `Space.camera`, groups and `score=` in `Space.best_view`, superscripts clear of leaning letters); step 2. The figures that differ from the baseline are the ones meant: panels and cameras of `mix-two-colours` and `one-map-two-bases`, `two_patches` in `best-fit-by-hand`, superscripts in three problems, and the Vietnamese words of the widgets.
+
+**Next**: the review, then a fresh agent applies it.
 
 **Trap**: `problems/damped-and-weighted/` is W-016's unfinished problem, untracked: leave it alone, and tell its next composer about the new helpers.

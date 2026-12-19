@@ -82,6 +82,11 @@ export function fmt(v: number): string {
 	return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−');
 }
 
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+
+/** The name of an arrow as it is shown: `a_1` becomes a₁. */
+export const subscript = (name: string) => name.replace(/_(\d)/g, (_, d: string) => SUB[Number(d)]);
+
 /** An arrowhead at `to` for a line from `from`, as SVG polygon points. */
 export function head(from: Vec, to: Vec, size = 11): string {
 	const dx = to[0] - from[0];

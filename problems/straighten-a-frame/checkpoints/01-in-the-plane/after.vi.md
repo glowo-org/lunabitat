@@ -40,7 +40,7 @@ Hãy nhìn đường tròn ở hình bên phải. Chỉ có hai mũi tên dài 1
 
 Gram–Schmidt lấy mũi tên ở phía của $a_2$. Bước 2 chỉ bỏ khỏi $a_2$ một thứ nằm dọc theo đường thẳng của $a_1$, nên $u_2$ vẫn ở phía của đường thẳng đó nơi $a_2$ nằm. {% if k1.left %}$a_2$ của bạn nằm bên trái $a_1$, nên $q_2$ của bạn là $q_1$ quay sang trái.{% else %}$a_2$ của bạn nằm bên phải $a_1$, nên $q_2$ của bạn là $q_1$ quay sang phải: mũi tên ngược với ${{ k1.turned }}$.{% endif %}
 
-Hãy thử ở bên dưới. {% if k1.shorter %}Lúc đầu, công cụ kéo thả có $a_2$ của bạn, và có ${{ k1.along }}$ thay cho $a_1$: nó chỉ cùng hướng với $a_1$ và ngắn hơn, nên $q_1$ và phần của $a_2$ dọc theo nó vẫn như cũ.{% else %}Lúc đầu, công cụ kéo thả có $a_1$ và $a_2$ của bạn.{% endif %} Mũi tên tím là phần của $a_2$ dọc theo $a_1$, và đoạn nét đứt từ đầu của nó tới đầu của $a_2$ là $u_2$. Dòng chữ tím bên dưới công cụ, "shadow of a₂ on a₁", cho con số $q_1 \cdot a_2$.
+Hãy thử ở bên dưới. {% if k1.shorter %}Lúc đầu, công cụ kéo thả có $a_2$ của bạn, và có ${{ k1.along }}$ thay cho $a_1$: nó chỉ cùng hướng với $a_1$ và ngắn hơn, nên $q_1$ và phần của $a_2$ dọc theo nó vẫn như cũ.{% else %}Lúc đầu, công cụ kéo thả có $a_1$ và $a_2$ của bạn.{% endif %} Mũi tên tím là phần của $a_2$ dọc theo $a_1$, và đoạn nét đứt từ đầu của nó tới đầu của $a_2$ là $u_2$. Dòng chữ tím bên dưới công cụ, "bóng của a₂ trên a₁", cho con số $q_1 \cdot a_2$.
 
 - Đưa đầu của $a_2$ tới ${{ k1.target }}$. Đó là dịch thêm một đoạn cùng hướng hoặc ngược hướng với $a_1$, nên đầu mũi tên vẫn ở trên một đường thẳng song song với $a_1$. Mũi tên tím dài ra hoặc ngắn lại, còn đoạn nét đứt giữ nguyên độ dài và hướng: $q_2$ không đổi.
 - Kéo đầu của $a_2$ sang bên kia đường thẳng của $a_1$. Đoạn nét đứt đổi phía, và $q_2$ đổi theo.

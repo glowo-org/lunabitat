@@ -400,7 +400,7 @@ def point_mirrored(p):
     return f
 
 
-def flip_widget(p):
+def flip_widget(p, lang="en"):
     """The variant's M as a map to hold, with the letter F on it."""
     m = p["mirror"]
     M = _mirror(m["show"]["s"])
@@ -408,7 +408,7 @@ def flip_widget(p):
     fallback = _letter_panel(m["frame"], M, ("Me_1", "Me_2"))
     return Widget("linear-map", {"matrix": entries, "range": 2, "snap": 0.5, "y_down": _down(m["frame"]),
                                  "shape": _letter(m["frame"]), "names": ["Me_1", "Me_2"], "readout": ["matrix"]},
-                  fallback)
+                  fallback, lang)
 
 
 # ---- checkpoint 3: reading a matrix
@@ -679,7 +679,7 @@ def shear_or_turn(p, lang="en"):
     return row(*panels, gap=48, captions=[WORDS[lang]["shear"], WORDS[lang]["turn"]])
 
 
-def deskew_widget(p):
+def deskew_widget(p, lang="en"):
     """The variant's shear as a map to hold, on one slanted bar of the writing, scaled to the widget."""
     sl = p["slant"]
     T = sl["tip"]
@@ -698,7 +698,7 @@ def deskew_widget(p):
     f.polygon([_apply(S, q) for q in bar], "purple", opacity=0.22)
     _arrows(f, [(_apply(S, (1, 0)), "blue", "Se_1"), (_apply(S, (0, 1)), "orange", "Se_2")])
     return Widget("linear-map", {"matrix": entries, "range": 2, "snap": 0.1, "y_down": _down(sl["frame"]),
-                                 "shape": bar, "names": ["Se_1", "Se_2"], "readout": ["matrix"]}, f)
+                                 "shape": bar, "names": ["Se_1", "Se_2"], "readout": ["matrix"]}, f, lang)
 
 
 # ---- words the pages need that the variant does not hold (judge.py page_values)
