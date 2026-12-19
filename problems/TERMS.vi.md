@@ -56,6 +56,15 @@
 | convolution theorem | định lý tích chập (convolution theorem) |
 | complex conjugate | liên hợp phức (complex conjugate) |
 | to wrap around | cuộn vòng (wrap around) |
+| foreground; foreground pixel | tiền cảnh (foreground); điểm ảnh tiền cảnh |
+| mask | mặt nạ (mask) |
+| convex hull; vertex | bao lồi (convex hull); đỉnh (vertex) |
+| solidity | độ đặc (solidity) |
+| clockwise; counter-clockwise; to turn (on a walk) | theo chiều kim đồng hồ; ngược chiều kim đồng hồ; rẽ |
+| outline | đường viền |
+| stack; to pop | ngăn xếp (stack); bỏ ra |
+| gift wrapping; monotone chain | thuật toán bọc quà (gift wrapping); thuật toán chuỗi đơn điệu (monotone chain) |
+| tolerance | ngưỡng sai số (tolerance) |
 | Task / Judging / Example / Note | Nhiệm vụ / Cách chấm / Ví dụ / Ghi chú |
 
 Add a term when a page settles it; a page that needs another word for the same thing changes this list, not only itself. The older linear-algebra pages do not follow it everywhere yet ("xanh lục", "có shape").
