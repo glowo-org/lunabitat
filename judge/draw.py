@@ -46,6 +46,10 @@ a sign per gap. Labels take `\\hat{q}`, `\\bar{x}`, `\\tilde{x}`, `\\vec{v}`.
 Colour as data: `rgb(values, full)` and `grey(v, full)` a fill from numbers, `Plane.swatch(at, size, fill)` a square of it,
 `bars(values, title, scale)` a few numbers as bars (R, G, B, or others by `names` and `colors`), with a swatch if asked,
 and `bar_scale(x, y)` the scale that panels in one row share.
+Images and charts: `image(values, full=..., numbers=..., signed=..., pad=..., windows=...)` an image as squares of
+grey or colour, or what a filter answers, with its padding and the place of a kernel (`Plane.image` puts several on one
+`canvas`; `bitmap` is for black and white masks); `Chart(x, y, xticks=..., names=...)` axes with a scale each, with
+`columns` (a histogram), `curve` (a function or points) and `mark` (a dashed line at an x).
 Matrices as grids of cells: `matrix(M, fills=..., dim=..., outline=...)` one on its own drawing,
 `Plane.matrix(M, at=...)` several on one `canvas(width, height)` (pixels, y down), with one look for
 one role on every page (a pivot `strong`, a finished part `dim`, a block `outline`, a right-hand side
@@ -253,6 +257,10 @@ class Plane(_Drawing):
         Y = self.pad + ((y - self.y0) if self.y_down else (self.y1 - y)) * self.s
         return X, Y
 
+    def _inner(self):
+        """The frame without its margins, in pixels (x0, y0, x1, y1)."""
+        return self.pad, self.pad, self.width - self.pad, self.height - self.pad
+
     def visible(self, a, b):
         """The part of the whole line through a and b inside the frame, as two points, or None: what
         `line` draws, for `place(avoid=[...])`. `visible_abc(l)` the same for a x + b y + c = 0."""
@@ -428,8 +436,7 @@ class Plane(_Drawing):
         shape = (f'<polygon points="{" ".join(f"{_n(x)},{_n(y)}" for x, y in pts)}" fill="{colour(color)}" '
                  f'fill-opacity="{opacity}"{s}{dash} stroke-linejoin="round"/>')
         if clip:
-            x0, y0 = self.pad, self.pad
-            x1, y1 = self.width - self.pad, self.height - self.pad
+            x0, y0, x1, y1 = self._inner()
             key = hashlib.sha1(f"{shape}{x0}{y0}{x1}{y1}".encode()).hexdigest()[:10]  # stable: same figure, same id
             shape = (f'<clipPath id="c{key}"><rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}"/>'
                      f'</clipPath><g clip-path="url(#c{key})">{shape}</g>')
@@ -626,6 +633,50 @@ class Plane(_Drawing):
                 c = colors.get((i, j), "#9ca3af" if (i, j) in dim else "ink")
                 self._entry((X + (j + 0.5) * cw, Y + (i + 0.5) * ch), v, c, ch >= 38)
         return X, Y, X + W, Y + H
+
+    def image(self, values, at=(0, 0), cell: float = 34, full: float = 1, numbers: bool = True, signed: bool = False,
+              pad: int = 0, windows=(), index: bool = False, colors=None):
+        """An image as one sees it, a square per pixel, its top left corner at the point `at`; `cell` in
+        pixels. `values` are rows of numbers, 0 black and `full` white, or rows of (R, G, B).
+
+        With `numbers` every pixel carries its value, and the greys start at a middle grey so that it can
+        be read (an RGB image carries none); without, black is black. `signed` is for what a filter
+        answers: 0 is white, positive orange and negative blue, strongest at `full` in size. The outer `pad`
+        rings of `values` are not pixels but what a border rule puts around the image: pale, outside the
+        image's frame. `windows` are boxes ((i0, j0), (i1, j1)[, colour]) around cells, corners included,
+        purple by default (where a kernel lies). `index` writes the row and column numbers, from 0 at the
+        first pixel inside the padding; they need 16 px above and left. `colors` {(i, j): colour} colours a number.
+        Cells are counted from 0 in `values`, padding included. Returns the box in pixels (x0, y0, x1, y1).
+
+            f = canvas(230, 200); f.image([[0, 9], [4, 9]], at=(20, 20), full=9, windows=[((0, 0), (1, 1))])
+        """
+        m, n = len(values), len(values[0])
+        X, Y = self.px(at)
+        for i, line in enumerate(values):
+            for j, v in enumerate(line):
+                x, y = X + j * cell, Y + i * cell
+                if hasattr(v, "__len__"):
+                    fill = rgb(v, full)
+                elif signed:
+                    t = 0.6 * min(1.0, abs(float(v)) / full)
+                    fill = rgb([1 + t * (c / 255 - 1) for c in ((234, 88, 12) if v > 0 else (37, 99, 235))])
+                else:
+                    fill = grey(v, full) if numbers else rgb([v] * 3, full)
+                outside = not (pad <= i < m - pad and pad <= j < n - pad)
+                self._rect(x, y, x + cell, y + cell, fill, 0.45 if outside else 1, "light", 0.8, layer=1)
+                if numbers and not hasattr(v, "__len__"):
+                    self._entry((x + cell / 2, y + cell / 2), v, (colors or {}).get((i, j), "gray" if outside else "ink"), False)
+        inner = (X + pad * cell, Y + pad * cell, X + (n - pad) * cell, Y + (m - pad) * cell)
+        self._rect(*inner, "ink", 0, "ink" if pad else "gray", 1.6 if pad else 1, layer=2)
+        for (i0, j0), (i1, j1), *c in windows:
+            self._rect(X + j0 * cell, Y + i0 * cell, X + (j1 + 1) * cell, Y + (i1 + 1) * cell, "purple", 0,
+                       c[0] if c else "purple", 2.6, layer=3)
+        if index:
+            for j in range(n - 2 * pad):
+                self._label((X + (j + pad + 0.5) * cell, Y - 9), str(j), "gray", size=12)
+            for i in range(m - 2 * pad):
+                self._label((X - 7, Y + (i + pad + 0.5) * cell), str(i), "gray", "end", size=12)
+        return X, Y, X + n * cell, Y + m * cell
 
     def _entry(self, at, v, color, stack):
         """One entry of a matrix, centred on the pixel `at`."""
@@ -1063,6 +1114,85 @@ class Space(Plane):
         return self
 
 
+class Chart(Plane):
+    """A chart: x and y each with a scale of its own, so that both sides fill the drawing (a histogram, a
+    curve of grey levels, an error against a parameter). `x` and `y` are the ranges, `width` and `height`
+    the size of the area inside the axes, in pixels. `xticks`, `yticks` are the numbers to write along the
+    axes, each a value or (value, text); `names` what the axes measure, as in `note`.
+
+    Everything takes points in the units of the axes, also `segment`, `point`, `polygon`, `note`, `label` and
+    `place` of `Plane` (but nothing that needs true angles or lengths).
+
+        f = Chart((0, 255), (0, 40), xticks=(0, 128, 255), names=("grey level", "pixels"))
+        f.columns(counts, start=0, colors={t: "orange"}); f.mark(t + 0.5, "$t$", "purple")
+    """
+
+    def __init__(self, x, y, *, width: float = 320, height: float = 160, xticks=(), yticks=(), names=("", ""),
+                 title: str | None = None):
+        self._margins = left, top, right, bottom = 44, 30, 24, 46 if names[0] else 30
+        super().__init__(x, y, scale=1, pad=left)
+        _Drawing.__init__(self, width + left + right, height + top + bottom, title)
+        self._sx, self._sy = width / (self.x1 - self.x0), height / (self.y1 - self.y0)
+        self.numbered = True
+        x0, y0, x1, y1 = self._inner()
+        floor = self.px((self.x0, min(max(0, self.y0), self.y1)))[1]  # the x axis lies at 0 when 0 is in view
+        self._line((x0, floor), (x1, floor), "gray", 1.2)
+        self._line((x0, y0), (x0, y1), "gray", 1.2)
+        tick = lambda t: t if isinstance(t, tuple) else (t, _fmt(round(t, 6)))
+        for v, text in map(tick, xticks):
+            X = self.px((v, self.y0))[0]
+            self._line((X, floor), (X, floor + 4), "gray", 1.2)
+            self._label((X, y1 + 13), text, "gray", size=12, upright=True)
+        for v, text in map(tick, yticks):
+            Y = self.px((self.x0, v))[1]
+            self._line((x0 - 4, Y), (x0, Y), "gray", 1.2)
+            self._label((x0 - 8, Y), text, "gray", "end", size=12, upright=True)
+        self._label((x1, y1 + 32), names[0], "gray", "end", size=12, upright=True)
+        self._label((x0 - 30, y0 - 18), names[1], "gray", "start", size=12, upright=True)
+
+    def px(self, p) -> tuple[float, float]:
+        left, top, *_ = self._margins
+        return left + (float(p[0]) - self.x0) * self._sx, top + (self.y1 - float(p[1])) * self._sy
+
+    def _inner(self):
+        left, top, right, bottom = self._margins
+        return left, top, self.width - right, self.height - bottom
+
+    def place(self, at, text: str, avoid=(), dist: float = 13, axes: bool | None = False, inside=()) -> dict:
+        return super().place(at, text, avoid, dist, axes, inside)
+
+    def columns(self, heights, start: float = 0, wide: float = 1, color: str = "gray", colors=None, opacity: float = 0.55):
+        """A column per number, standing on 0: the k-th covers `start + k * wide` to the next one (start
+        half a step earlier to centre whole values on their tick). `colors` {k: colour} picks some out."""
+        gap = 0.06 * wide if wide * self._sx > 6 else 0
+        for k, h in enumerate(heights):
+            if h:
+                a, b = self.px((start + k * wide + gap, h)), self.px((start + (k + 1) * wide - gap, 0))
+                self._rect(a[0], min(a[1], b[1]), b[0], max(a[1], b[1]), (colors or {}).get(k, color), opacity, layer=1)
+        return self
+
+    def curve(self, f, color: str = "blue", width: float = 2, lo: float | None = None, hi: float | None = None, dashed=False):
+        """A curve: a function of x drawn from `lo` to `hi` (the whole axis by default), or a list of points
+        joined in order. What leaves the chart is cut off."""
+        if callable(f):
+            lo, hi = self.x0 if lo is None else lo, self.x1 if hi is None else hi
+            f = [(lo + (hi - lo) * k / 240, f(lo + (hi - lo) * k / 240)) for k in range(241)]
+        x0, y0, x1, y1 = self._inner()
+        points = " ".join(f"{_n(X)},{_n(Y)}" for X, Y in map(self.px, f))
+        key = hashlib.sha1(f"{points}{color}{width}{self.width}{self.height}".encode()).hexdigest()[:10]
+        dash = ' stroke-dasharray="5 4"' if dashed else ""
+        self._add(3, f'<clipPath id="c{key}"><rect x="{_n(x0)}" y="{_n(y0 - 2)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0 + 4)}"/>'
+                     f'</clipPath><polyline clip-path="url(#c{key})" points="{points}" fill="none" stroke="{colour(color)}" '
+                     f'stroke-width="{width}"{dash} stroke-linejoin="round"/>')
+        return self
+
+    def mark(self, x: float, text: str = "", color: str = "purple"):
+        """A dashed line up the chart at x, with words over it."""
+        self._line(self.px((x, self.y0)), self.px((x, self.y1)), color, 1.5, dashed=True, layer=3)
+        self._label((self.px((x, self.y1))[0], self._margins[1] - 10), text, color, size=12, upright=True)
+        return self
+
+
 def fit(points, room: float, high: float = 30.0, low: float = 8.0, margin: float = 1, clear: float = 0):
     """A whole-number frame around the points, and the scale at which its longer side takes `room`
     pixels (between `low` and `high`): `Plane(*fit(...)[:2], scale=fit(...)[2])`. `margin` is in units;
@@ -1175,6 +1305,15 @@ def matrix(values, cell=44, title: str | None = None, **kw) -> Plane:
     top = 8 + (22 if kw.get("heads") else 0)
     f = canvas(left + n * cw + 10, top + m * ch + 8, title)
     f.matrix(values, at=(left, top), cell=cell, **kw)
+    return f
+
+
+def image(values, cell: float = 34, title: str | None = None, **kw) -> Plane:
+    """One image on a drawing of its own, just large enough; the options are those of `Plane.image`. Put
+    several in a row: `row(image(I), image(response, signed=True, full=4), between="→")`."""
+    edge = 20 if kw.get("index") else 4
+    f = canvas(edge + len(values[0]) * cell + 4, edge + len(values) * cell + 4, title)
+    f.image(values, at=(edge, edge), cell=cell, **kw)
     return f
 
 
