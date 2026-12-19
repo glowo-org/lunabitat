@@ -2,7 +2,7 @@
 id: W-020
 kind: work
 title: Figures, a plainer voice and Vietnamese for the CV problems
-summary: What PRs 41 and 42 did for linear algebra (D-020, D-021), for the 59 CV problems that still lack it, in batches of about five; batch 1 under way.
+summary: What PRs 41 and 42 did for linear algebra (D-020, D-021), for the 59 CV problems that still lack it, in batches of about five; batch 1 is done, the owner tries it before batch 2.
 level: tech
 status: active
 links: [D-020, D-021, M-007]
@@ -21,4 +21,12 @@ updated: 2026-12-19
 
 **Must not change**: the `solve` signature, constraints, conventions, `## Judging`, the Example's numbers, `gen.py`, `ref.py`, `wrong/`.
 
-**Now**: `draw.py` gets an image as cells and a chart with two scales, so that the composers do not each write one; then five agents revise batch 1.
+**Done**: batch 1, the five above (2026-12-19): three or four figures each, reviewed, Vietnamese, walked through the dev web. `draw.py` gained `image`, `Plane.image`, `Chart`, and `Camera(image=...)`.
+
+**Next**: the owner tries one or two of them; then batch 2, the next five by rating: `convex-hull`, `histogram-equalization`, `template-ssd` (1300), `count-coins`, `count-text-lines` (tier 2, 1300).
+
+**How** (dev machine, git-ignored): `data/drafts/cv-style/` holds the three briefs (`brief-revise.md`, `brief-review.md`, `brief-finish.md`) and the reviews. Five agents revise at once; one reviewer takes the problems one by one, resumed with a message each time; a fresh agent per problem applies the review and translates, with the words of `problems/TERMS.vi.md`. The orchestrator adds `reviewer:`, verifies and commits each problem.
+
+**Learnt**:
+- Pages come out at 2.5 to 3.5 times the old length, not twice: the old ones leaned on what the reader knew. The reviewers would not cut further. The owner's trial decides.
+- The reviewer solving the problem from the page alone found what checks do not: an Example that cannot catch the classic mistake, a claim about speed that was not true.
