@@ -15,4 +15,6 @@ def tests():
     img = 0.4 + 0.2 * demo.gray()
     img[::37, ::41] = 5.0
     t.append({"image": img, "p": 2.0})
+    # lo = hi although the image is not constant: one hot pixel among equal ones
+    t.append({"image": np.array([[5.0] * 40 + [1000.0]]), "p": 5.0})
     return t

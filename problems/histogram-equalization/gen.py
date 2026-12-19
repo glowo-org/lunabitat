@@ -16,4 +16,6 @@ def tests():
         t.append({"image": np.clip(img, lo, hi - 1).astype(np.uint8)})
     # illustrative sample (F-007)
     t.append({"image": (60 + demo.gray_u8() // 4).astype(np.uint8)})
+    # an output of exactly 42.5, which rounds up to 43 (np.round: 42)
+    t.append({"image": np.array([[10, 20, 30, 30, 30, 30, 30]], np.uint8)})
     return t
