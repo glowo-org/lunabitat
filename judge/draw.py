@@ -234,11 +234,12 @@ class _Drawing:
         self._add(layer, f'<rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}" '
                          f'fill="{colour(color)}" fill-opacity="{opacity}"{edge}/>')
 
-    def _label(self, at, text, color="ink", anchor="middle", size=15, upright=False):
+    def _label(self, at, text, color="ink", anchor="middle", size=15, upright=False, edge=True):
+        """`edge`: a white rim, which keeps a label readable where it crosses a line."""
         content = _mixed(text) if upright else _math(text)
+        rim = ' paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"' if edge else ""
         self._add(5, f'<text x="{_n(at[0])}" y="{_n(at[1])}" text-anchor="{anchor}" dominant-baseline="central" '
-                     f'fill="{colour(color)}" font-size="{size}" paint-order="stroke" stroke="#fff" '
-                     f'stroke-width="3" stroke-linejoin="round">{content}</text>')
+                     f'fill="{colour(color)}" font-size="{size}"{rim}>{content}</text>')
 
 
 class Plane(_Drawing):
@@ -639,8 +640,7 @@ class Plane(_Drawing):
         """An image as one sees it, a square per pixel, its top left corner at the point `at`; `cell` in
         pixels. `values` are rows of numbers, 0 black and `full` white, or rows of (R, G, B).
 
-        With `numbers` every pixel carries its value, and the greys start at a middle grey so that it can
-        be read (an RGB image carries none); without, black is black. `signed` is for what a filter
+        With `numbers` every pixel carries its value, light on dark pixels (an RGB image carries none). `signed` is for what a filter
         answers: 0 is white, positive orange and negative blue, strongest at `full` in size. The outer `pad`
         rings of `values` are not pixels but what a border rule puts around the image: pale, outside the
         image's frame. `windows` are boxes ((i0, j0), (i1, j1)[, colour]) around cells, corners included,
@@ -661,11 +661,13 @@ class Plane(_Drawing):
                     t = 0.6 * min(1.0, abs(float(v)) / full)
                     fill = rgb([1 + t * (c / 255 - 1) for c in ((234, 88, 12) if v > 0 else (37, 99, 235))])
                 else:
-                    fill = grey(v, full) if numbers else rgb([v] * 3, full)
+                    fill = rgb([v] * 3, full)
                 outside = not (pad <= i < m - pad and pad <= j < n - pad)
                 self._rect(x, y, x + cell, y + cell, fill, 0.45 if outside else 1, "light", 0.8, layer=1)
                 if numbers and not hasattr(v, "__len__"):
-                    self._entry((x + cell / 2, y + cell / 2), v, (colors or {}).get((i, j), "gray" if outside else "ink"), False)
+                    light = 1 if signed else min(1.0, max(0.0, float(v) / full))
+                    ink = "#ffffff" if (1 - 0.45 * (1 - light) if outside else light) < 0.56 else "#4b5563" if outside else "ink"
+                    self._entry((x + cell / 2, y + cell / 2), v, (colors or {}).get((i, j), ink), False, edge=False)
         inner = (X + pad * cell, Y + pad * cell, X + (n - pad) * cell, Y + (m - pad) * cell)
         self._rect(*inner, "ink", 0, "ink" if pad else "gray", 1.6 if pad else 1, layer=2)
         for (i0, j0), (i1, j1), *c in windows:
@@ -678,19 +680,19 @@ class Plane(_Drawing):
                 self._label((X - 7, Y + (i + pad + 0.5) * cell), str(i), "gray", "end", size=12)
         return X, Y, X + n * cell, Y + m * cell
 
-    def _entry(self, at, v, color, stack):
+    def _entry(self, at, v, color, stack, edge=True):
         """One entry of a matrix, centred on the pixel `at`."""
         from fractions import Fraction
         if isinstance(v, str):
-            return self._label(at, v, color)
+            return self._label(at, v, color, edge=edge)
         if isinstance(v, float) and not v.is_integer():
-            return self._label(at, f"{v:g}", color)
+            return self._label(at, f"{v:g}", color, edge=edge)
         v = Fraction(v)
         if v.denominator == 1:
-            return self._label(at, str(v.numerator), color)
+            return self._label(at, str(v.numerator), color, edge=edge)
         num, den = str(abs(v.numerator)), str(v.denominator)
         if not stack:
-            return self._label(at, f"{'-' if v < 0 else ''}{num}/{den}", color)
+            return self._label(at, f"{'-' if v < 0 else ''}{num}/{den}", color, edge=edge)
         half = 3.6 * max(len(num), len(den)) + 1.5
         self._label((at[0], at[1] - 8.5), num, color, size=12, upright=True)
         self._label((at[0], at[1] + 8.5), den, color, size=12, upright=True)
@@ -903,20 +905,23 @@ class Camera:
 
     `at` is the camera, the tip of the pyramid; `axes` its x, y and z axes (right, down and forward in the
     image) as unit vectors of the drawing: the rows of R when the drawing is in world coordinates. The
-    image is `size` in front of the tip, with a small triangle (`mark`) over its top edge.
+    image is `size` in front of the tip, with a small triangle (`mark`) over its top edge. `image` are the
+    x and the y of its sides at distance 1; for a ray to cross it at the pixel of a given K, take
+    ((-cx / fx, (W - cx) / fx), (-cy / fy, (H - cy) / fy)).
 
     `corners` are those of the image, `points` all that is drawn, `edges` its lines for
     `place(avoid=...)`, `faces` its sides for `place(inside=...)`."""
 
-    def __init__(self, at, axes, size: float = 1):
+    def __init__(self, at, axes, size: float = 1, image=((-0.6, 0.6), (-0.42, 0.42))):
         right, down, forward = axes
+        (x0, x1), (y0, y1) = image
 
         def spot(x, y):
             return tuple(at[k] + size * (forward[k] + x * right[k] + y * down[k]) for k in range(3))
 
         self.at = tuple(at)
-        self.corners = [spot(-0.6, -0.42), spot(0.6, -0.42), spot(0.6, 0.42), spot(-0.6, 0.42)]
-        self.mark = [spot(-0.2, -0.42), spot(0.2, -0.42), spot(0, -0.66)]
+        self.corners = [spot(x0, y0), spot(x1, y0), spot(x1, y1), spot(x0, y1)]
+        self.mark = [spot(-0.2, y0), spot(0.2, y0), spot(0, y0 - 0.24)]
         self.points = [self.at] + self.corners + self.mark
         sides = list(zip(self.corners, self.corners[1:] + self.corners[:1]))
         self.edges = [(self.at, q) for q in self.corners] + sides + list(zip(self.mark, self.mark[1:] + self.mark[:1]))
@@ -1129,7 +1134,7 @@ class Chart(Plane):
 
     def __init__(self, x, y, *, width: float = 320, height: float = 160, xticks=(), yticks=(), names=("", ""),
                  title: str | None = None):
-        self._margins = left, top, right, bottom = 44, 30, 24, 46 if names[0] else 30
+        self._margins = left, top, right, bottom = 44, 40 if names[1] else 26, 24, 46 if names[0] else 30
         super().__init__(x, y, scale=1, pad=left)
         _Drawing.__init__(self, width + left + right, height + top + bottom, title)
         self._sx, self._sy = width / (self.x1 - self.x0), height / (self.y1 - self.y0)
@@ -1148,7 +1153,7 @@ class Chart(Plane):
             self._line((x0 - 4, Y), (x0, Y), "gray", 1.2)
             self._label((x0 - 8, Y), text, "gray", "end", size=12, upright=True)
         self._label((x1, y1 + 32), names[0], "gray", "end", size=12, upright=True)
-        self._label((x0 - 30, y0 - 18), names[1], "gray", "start", size=12, upright=True)
+        self._label((x0 - 30, y0 - 29), names[1], "gray", "start", size=12, upright=True)
 
     def px(self, p) -> tuple[float, float]:
         left, top, *_ = self._margins
