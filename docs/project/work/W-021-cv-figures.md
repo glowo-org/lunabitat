@@ -19,5 +19,3 @@ updated: 2026-12-19
 2. `histogram-equalization`, `template-ssd`, `convex-hull`, `count-coins`, `count-text-lines`
 
 After these two, stop and ask the owner before the next.
-
-**Set aside** (the owner, 2026-12-19): PR #51, a first attempt with other briefs. It stays out of this checkout, and agents are not told about it.
