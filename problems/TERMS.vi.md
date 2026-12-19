@@ -44,6 +44,9 @@
 | centre (k-means); cluster; label | tâm (centre); cụm (cluster); nhãn (label) |
 | assign; update; iteration | gán (assign); cập nhật (update); lần lặp (iteration; "vòng lặp" is a loop in code) |
 | empty centre | tâm trống |
+| histogram; histogram equalization | histogram (biểu đồ tần suất); cân bằng histogram (histogram equalization) |
+| cumulative distribution function (CDF) | hàm phân phối tích luỹ (cumulative distribution function, CDF) |
+| lookup table | bảng tra (lookup table) |
 | Task / Judging / Example / Note | Nhiệm vụ / Cách chấm / Ví dụ / Ghi chú |
 
 Add a term when a page settles it; a page that needs another word for the same thing changes this list, not only itself. The older linear-algebra pages do not follow it everywhere yet ("xanh lục", "có shape").
