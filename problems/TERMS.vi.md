@@ -65,6 +65,11 @@
 | stack; to pop | ngăn xếp (stack); bỏ ra |
 | gift wrapping; monotone chain | thuật toán bọc quà (gift wrapping); thuật toán chuỗi đơn điệu (monotone chain) |
 | tolerance | ngưỡng sai số (tolerance) |
+| threshold; to threshold | ngưỡng (threshold); lấy ngưỡng |
+| connected component; to label them | thành phần liên thông (connected component); đánh nhãn |
+| piece (of a mask) | mảnh |
+| uneven light | ánh sáng không đều |
+| coin; crumb; table | đồng xu; vụn bánh; mặt bàn |
 | Task / Judging / Example / Note | Nhiệm vụ / Cách chấm / Ví dụ / Ghi chú |
 
 Add a term when a page settles it; a page that needs another word for the same thing changes this list, not only itself. The older linear-algebra pages do not follow it everywhere yet ("xanh lục", "có shape").
