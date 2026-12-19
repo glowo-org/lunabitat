@@ -70,6 +70,11 @@
 | piece (of a mask) | mảnh |
 | uneven light | ánh sáng không đều |
 | coin; crumb; table | đồng xu; vụn bánh; mặt bàn |
+| horizontal projection profile | biểu đồ chiếu ngang (horizontal projection profile) |
+| bump (of a profile); gap | chỗ nhô; khoảng trống |
+| line of text; row of pixels | dòng chữ; hàng (never "dòng") |
+| speck (of dirt); ink | đốm bẩn; lượng mực |
+| to smooth (a curve, a list) | làm mượt |
 | Task / Judging / Example / Note | Nhiệm vụ / Cách chấm / Ví dụ / Ghi chú |
 
 Add a term when a page settles it; a page that needs another word for the same thing changes this list, not only itself. The older linear-algebra pages do not follow it everywhere yet ("xanh lục", "có shape").
