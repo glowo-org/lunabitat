@@ -1251,10 +1251,10 @@ class Row:
             top = (height - cap_h - d.height) / 2
             parts.append(f'<g transform="translate({_n(x)} {_n(top)})">{d.body()}</g>')
             if self.captions and i < len(self.captions) and self.captions[i]:
-                first = height - cap_h + 16
-                for k, line in enumerate(lines[i]):
+                first = height - cap_h + 11.5
+                for k, line in enumerate(lines[i]):  # central, as labels are: a subscript hangs as low as in a label
                     parts.append(f'<text x="{_n(x + d.width / 2)}" y="{_n(first + 16 * k)}" text-anchor="middle" '
-                                 f'font-size="13" fill="{PALETTE["gray"]}">{_mixed(line)}</text>')
+                                 f'dominant-baseline="central" font-size="13" fill="{PALETTE["gray"]}">{_mixed(line)}</text>')
             x += d.width + self.gap
         width = x - self.gap
         label = f' aria-label="{html.escape(self.title)}"' if self.title else ""
