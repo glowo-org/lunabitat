@@ -84,7 +84,7 @@
 		if (!d) return;
 		e.preventDefault();
 		const up = view.yDown ? -1 : 1;
-		vs[i] = [vs[i][0] + d[0] * snap, vs[i][1] + d[1] * snap * up];
+		vs[i] = view.keep([vs[i][0] + d[0] * snap, vs[i][1] + d[1] * snap * up]);
 	}
 </script>
 
@@ -102,7 +102,7 @@
 		viewBox="0 0 {SIZE} {SIZE}"
 		width={SIZE}
 		height={SIZE}
-		role="img"
+		role="group"
 		aria-label={labels.plane}
 		onpointermove={move}
 		onpointerup={() => (dragging = null)}
@@ -147,8 +147,11 @@
 				class="handle"
 				role="slider"
 				tabindex="0"
-				aria-label="{names[i]} = ({fmt(vs[i][0])}, {fmt(vs[i][1])})"
+				aria-label={names[i]}
+				aria-valuemin={-view.range}
+				aria-valuemax={view.range}
 				aria-valuenow={vs[i][0]}
+				aria-valuetext="({fmt(vs[i][0])}, {fmt(vs[i][1])})"
 				onpointerdown={(e) => {
 					dragging = i;
 					(e.currentTarget as Element).setPointerCapture(e.pointerId);

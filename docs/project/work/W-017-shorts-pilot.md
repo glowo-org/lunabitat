@@ -2,7 +2,7 @@
 id: W-017
 kind: work
 title: Short questions pilot (F-012)
-summary: The 10-30 second questions of F-012 are built and live with 98 questions on 13 skills; left are two widgets (W-019), the owner's second try, and then how to widen.
+summary: The 10-30 second questions of F-012 are built and live with 98 questions on 13 skills; left are the owner's second try, and then how to widen.
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021]
@@ -14,11 +14,9 @@ updated: 2026-12-19
 
 **Done** (2026-12-18): PRs #46 (memory view, shorts, newest-first list), #47 (GPT-6.2 Sol's 16 questions) and #48 (hints, See why with widgets, how sure, dragging, reports; migrations 010 and 011) are merged. PR #49 brought the See why fixes and the statistics page (F-013). All are live on the Pi.
 
-**See why, second reader** (2026-12-18): an Opus reviewer found 18 things in the widgets (six real faults, no wrong number in the texts) and a fresh Opus agent applied them, checking the problem pages with LinearMap and the page after a right answer too.
+**See why, second reader** (2026-12-18): an Opus reviewer found 18 things in the widgets (six real faults, no wrong number in the texts) and a fresh Opus agent applied them, checking the problem pages with LinearMap and the page after a right answer too. The two widgets it had left, Vectors and LinearMap, are finished (2026-12-19, branch `claude/draw-helpers`).
 
-**Next**:
-1. The two widgets left from that review (Vectors, LinearMap): W-019.
-2. The owner tries the new Shorts for some days. Then decide how to widen: more skills they have learnt, larger batches (40 to 60 questions) to GPT-6.2 Sol, always with a review.
+**Next**: the owner tries the new Shorts for some days. Then decide how to widen: more skills they have learnt, larger batches (40 to 60 questions) to GPT-6.2 Sol, always with a review.
 
 **What was learnt**:
 - A second reader pays for code as well as for text: the widgets looked right at rest, and the faults came after two or three presses, at the end of a slider, or with a finger. A fix can bring a fault back (`disabled` drops the focus), so the one who applies walks the page again.

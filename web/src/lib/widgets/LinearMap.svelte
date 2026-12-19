@@ -86,7 +86,7 @@
 		if (!d) return;
 		e.preventDefault();
 		const up = view.yDown ? -1 : 1;
-		cols[i] = [cols[i][0] + d[0] * snap, cols[i][1] + d[1] * snap * up];
+		cols[i] = view.keep([cols[i][0] + d[0] * snap, cols[i][1] + d[1] * snap * up]);
 	}
 </script>
 
@@ -96,7 +96,7 @@
 		viewBox="0 0 {SIZE} {SIZE}"
 		width={SIZE}
 		height={SIZE}
-		role="img"
+		role="group"
 		aria-label={labels.plane}
 		onpointermove={move}
 		onpointerup={() => (dragging = null)}
@@ -138,8 +138,11 @@
 					class="handle"
 					role="slider"
 					tabindex="0"
-					aria-label="{names[i]}: ({fmt(cols[i][0])}, {fmt(cols[i][1])})"
+					aria-label={names[i]}
+					aria-valuemin={-view.range}
+					aria-valuemax={view.range}
 					aria-valuenow={cols[i][0]}
+					aria-valuetext="({fmt(cols[i][0])}, {fmt(cols[i][1])})"
 					onpointerdown={(e) => {
 						dragging = i;
 						(e.currentTarget as Element).setPointerCapture(e.pointerId);
@@ -229,8 +232,9 @@
 		text-align: right;
 		min-width: 1.8rem;
 	}
-	/* on a phone its longest words take two lines: room for them from the start, so that nothing below moves */
-	@media (max-width: 480px) {
+	/* on a narrow page its longest words take a line of their own, two on a phone: room for them from the
+	   start, so that nothing below moves */
+	@media (max-width: 680px) {
 		.det {
 			order: 1;
 			flex-basis: 100%;

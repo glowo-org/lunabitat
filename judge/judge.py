@@ -969,7 +969,8 @@ def _template_errors(slug: str) -> list[str]:
 
 def _translation_errors(slug: str) -> list[str]:
     """Each translation (`*.vi.md`, D-021) sits beside an English file, keeps its page breaks, overrides
-    only `title` and the labels of fields that exist, and renders on every variant with its figures."""
+    only `title` and the labels of fields that exist, and renders on every variant with its figures,
+    widgets with their words in its language (the English ones are built into the web)."""
     import xml.etree.ElementTree as ET
 
     folder = PROBLEMS / slug
@@ -1001,12 +1002,19 @@ def _translation_errors(slug: str) -> list[str]:
         except Exception as e:
             errors.append(f"{slug} ({lang}): {type(e).__name__}: {e}")
             continue
+        english = set()
         for figs in drawn:
             for name, svg in figs.items():
                 try:
-                    ET.fromstring(svg)
+                    root = ET.fromstring(svg)
                 except ET.ParseError as e:
                     errors.append(f"{slug} ({lang}): figure {name} is not well-formed: {e}")
+                    continue
+                if root.get("data-widget") and not json.loads(root.get("data-config")).get("labels"):
+                    english.add((name, root.get("data-widget")))
+        errors += [f"{slug} ({lang}): the widget of figure {name} has English words: write `{name.replace('-', '_')}(p, lang=\"en\")` "
+                   f"and pass `lang=lang` to `Widget({kind!r}, …)`; a kind without words in `Widget.VIETNAMESE` (judge/draw.py) "
+                   "needs `labels` in its config, in that language" for name, kind in sorted(english)]
     return errors[:8]
 
 

@@ -31,6 +31,6 @@ Briefs, ideas and a copy of the partial `damped-and-weighted`: `data/drafts/bloc
 
 **Open question to the owner** (asked 2026-12-18, no answer): should Opus check the Vietnamese of `coordinates-in-a-basis`, the one translation Fable made?
 
-**Before Fable starts again**: the helpers the composers had to write themselves go into `draw.py` (W-019). Tell the composers about them; `damped-and-weighted` too.
+**New in `draw.py` since the six landed** (2026-12-19, branch `claude/draw-helpers`): `rgb`, `grey`, `Plane.swatch`, `bars` with `bar_scale`, `Camera` with `Space.camera`, groups and `score=` in `Space.best_view`; a superscript keeps clear of a leaning letter, so `P^{-1}` needs no workaround; `Widget(..., lang)` brings the Vietnamese words, and verify fails a Vietnamese page without them. Tell the composers, and the one who resumes `damped-and-weighted`: its `figures.py` is older than these. `data/drafts/tools/figures-dump.py` writes every figure of every variant, to compare before and after a change in `draw.py`.
 
 **Traps**: every gate checkpoint names its one skill (`skills: [id]`), or verify fails. Figures must never draw an asked value. Fixed examples must be no variant's values.

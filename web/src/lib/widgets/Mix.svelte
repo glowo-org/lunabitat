@@ -105,6 +105,10 @@
 </div>
 
 <style>
+	/* a name or an arrow drawn over the other handle must not take its press */
+	svg > :not(.grip) {
+		pointer-events: none;
+	}
 	.grip {
 		cursor: grab;
 		outline: none;

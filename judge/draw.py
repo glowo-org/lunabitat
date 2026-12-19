@@ -17,7 +17,10 @@ judge draws every figure a page names and hands the SVG to the web with the page
 `judge.py list`); verify draws each one on every variant.
 
 A function may also return a `Widget`: an interactive component of the web (D-018 A), with its
-settings and a drawing to show until it starts. Drawings are plain SVG, one line, no scripts.
+settings and a drawing to show until it starts. Its function is `name(p, lang="en")` and passes `lang` on,
+`Widget(kind, config, fallback, lang)`, or a Vietnamese page gets English words; a kind that
+`Widget.VIETNAMESE` has no words for needs its `labels` in the config, in that language. Drawings are plain
+SVG, one line, no scripts.
 
 Coordinates are those of the problem: `Plane(y_down=True)` draws a screen, with y growing downwards.
 Labels are written like LaTeX lite: `a_1`, `x'`, `e_{12}`, `\\theta`; letters come out in italics.
@@ -49,7 +52,8 @@ one role on every page (a pivot `strong`, a finished part `dim`, a block `outlin
 after `bar`). `Plane.cycle(points)` a shape with arrows along its edges in corner order (a signed
 area); `Plane.visible(a, b)` / `visible_abc(l)` the piece of a line inside the frame, for `avoid`;
 `place(..., inside=[corners])` keeps a label out of a shape.
-`problems/columns-of-a-matrix/figures.py` uses them all.
+`problems/columns-of-a-matrix/figures.py` uses most of them, `problems/where-the-camera-stands/figures.py` a
+`Camera` and views in groups.
 """
 from __future__ import annotations
 
@@ -803,10 +807,12 @@ def _unit(v) -> tuple:
 
 class View:
     """What a scene in space looks like from one side, for a `score` of `Space.best_view`. `groups` are
-    lists of arrows (their directions), each list the arrows that start at one point.
+    lists of arrows (their directions), each list the arrows that start at one point; `best_view` leaves out
+    arrows of length 0 and the groups they leave empty.
 
     - `seen`: for each arrow, the part of its length it is drawn with (0 end-on, 1 at full length);
-    - `gaps`: for each two arrows of one group, the angle between them on the page, in radians;
+    - `gaps`: for each two arrows of one group, the angle between them on the page, in radians; empty when no
+      group has two arrows, so give `min` a `default`;
     - `off_axes`: for each arrow, the angle on the page to the nearest axis, either half, in radians;
     - `opens`: for each flat shape, given by its normal in `faces`, 0 from its edge to 1 from straight above;
     - `page(q)`: where a point of space falls on the page, in units;
@@ -862,7 +868,7 @@ class Camera:
         self.mark = [spot(-0.2, -0.42), spot(0.2, -0.42), spot(0, -0.66)]
         self.points = [self.at] + self.corners + self.mark
         sides = list(zip(self.corners, self.corners[1:] + self.corners[:1]))
-        self.edges = [(self.at, q) for q in self.corners] + sides
+        self.edges = [(self.at, q) for q in self.corners] + sides + list(zip(self.mark, self.mark[1:] + self.mark[:1]))
         self.faces = [self.corners] + [[self.at, p, q] for p, q in sides]
 
 
@@ -910,10 +916,13 @@ class Space(Plane):
         that will not do. The first of equal sides wins. It takes the place of every rule above; they
         choose only if it refuses every side.
 
-            Space.best_view([[a, b], [c, d]], score=lambda v: min(min(v.gaps), 2 * min(v.seen)))
+            Space.best_view([[a, b], [c, d]], score=lambda v: min(min(v.gaps, default=2), 2 * min(v.seen)))
         """
-        vectors = list(vectors)
-        groups = vectors if any(len(v) and isinstance(v[0], (list, tuple)) for v in vectors) else [vectors]
+        items = [list(v) for v in vectors]
+        groups = items if any(hasattr(c, "__len__") for v in items for c in v[:1]) else [items]
+        groups = [[tuple(float(c) for c in v) for v in group] for group in groups]
+        groups = [kept for group in groups if (kept := [v for v in group if any(v)])]
+        faces = [tuple(float(c) for c in n) for n in faces]
         if score:
             best = None
             for turn in turns:
@@ -923,7 +932,7 @@ class Space(Plane):
                         best = (value, (turn, tilt))
             if best:
                 return best[1]
-        grouped = [(k, tuple(float(c) for c in v)) for k, group in enumerate(groups) for v in group if any(v)]
+        grouped = [(k, v) for k, group in enumerate(groups) for v in group]
         vs, of = [v for _, v in grouped], [k for k, _ in grouped]
         vs_axes = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)] if axes else []
 
@@ -1186,29 +1195,41 @@ def bars(values, title: str, scale=None, names=("R", "G", "B"), colors=("red", "
     full brightness (its largest channel fills the screen's), so swatches compare by hue; with `white`,
     the number shown as full light, they compare by brightness too. For other numbers give `names`,
     written under the bars, and `colors`, one for all or a list. `level` (value, text) is a dashed line
-    across the bars. Words come out as in `note`; a title or a name that is all maths ("$c_1$") is larger.
+    across the bars; in a row with a shared scale give its value to `bar_scale` too, `bar_scale(x, y, [value])`.
+    Other than three numbers need both `names` and `colors` (two make do with R and G). Numbers are written with
+    at most two decimals. Words come out as in `note`; a title or a name that is all maths ("$c_1$") is larger.
 
         s = bar_scale(x, c)
         row(bars(x, "RGB", s, swatch=True), bars(c, "$P^{-1}x$", s, names=("$c_1$", "$c_2$", "$c_3$"), colors="gray"))
     """
-    full, below = scale or bar_scale(values)
+    full, below = scale or bar_scale(values, [level[0]] if level else [])
     colors = [colors] * len(values) if isinstance(colors, str) else colors
+    if min(len(names), len(colors)) < len(values):
+        raise ValueError(f"bars: {len(values)} numbers, but {len(names)} names and {len(colors)} colors; give one of each per number")
+    if level and not -below - 1e-9 <= float(level[0]) <= full + 1e-9:
+        raise ValueError(f"bars: the level {level[0]} is outside the scale ({-below:g} to {full:g}); give it to bar_scale too")
     tall, wide, gap = 84.0, 30.0, 12.0
     under = below / full * tall
-    base = 30 + under + (16 if under else 0)  # room for the number under a bar
+    base = 30 + under + (16 if round(below, 2) else 0)  # room for the number under a bar
     top = base + tall + 20
     left = 90 if swatch else 14
     right = left + len(values) * (wide + gap) - gap
     width = right + (22 if swatch else 14)
-    f = Plane(x=(0, width + (44 if level else 0)), y=(0, top + 22), scale=1, pad=0)
+
+    def size(text):
+        return 15 if re.fullmatch(r"\$[^$]+\$", text) else 12
 
     def write(at, text, color):
-        f._label(f.px(at), text, color, size=15 if re.fullmatch(r"\$[^$]+\$", text) else 12, upright=True)
+        f._label(f.px(at), text, color, size=size(text), upright=True)
 
-    write((width / 2, top + 10), title, "ink")
+    aside = max(0.0, _text_width(title, size(title)) + 8 - width) / 2  # a title wider than the bars: room on both sides
+    left, right, width = left + aside, right + aside, width + 2 * aside
+    beside = max(width + 44, right + 12 + _text_width(level[1], 12)) if level else width
+    f = Plane(x=(0, beside), y=(0, top + 25), scale=1, pad=0)
+    write((width / 2, top + 13), title, "ink")  # clear of the tallest number, also with a subscript
     if swatch:
         known = not any(isinstance(v, str) for v in values)
-        f.swatch((8, base + 8), 60, rgb(values, white or max(max(values), 1)) if known else None)
+        f.swatch((aside + 8, base + 8), 60, rgb(values, white or max(max(values), 1)) if known else None)
     f.segment((left - 6, base), (right + 6, base), "gray", width=1.2)
     spots = []  # the middle of each bar and the height of its number
     for k, (v, name, color) in enumerate(zip(values, names, colors)):
@@ -1217,12 +1238,12 @@ def bars(values, title: str, scale=None, names=("R", "G", "B"), colors=("red", "
             spots.append((x0 + wide / 2, base + 12))
             f.label(spots[-1], v, "ink")
         else:
-            h = float(v) / full * tall
+            h, shown = float(v) / full * tall, round(float(v), 2)
             if v:
                 f.polygon([(x0, base), (x0 + wide, base), (x0 + wide, base + h), (x0, base + h)], color, opacity=0.8,
                           stroke=False)
-            spots.append((x0 + wide / 2, base + h + (11 if v >= 0 else -11)))
-            f.label(spots[-1], _fmt(float(v)), "ink", upright=True)
+            spots.append((x0 + wide / 2, base + h + (11 if shown >= 0 else -11)))
+            f.label(spots[-1], _fmt(shown), "ink", upright=True)
         write((x0 + wide / 2, 10), name, color if color != "gray" else "ink")
     if level:  # broken at a bar whose number it would cross: a dash beside a number reads as a minus
         y = base + float(level[0]) / full * tall
@@ -1232,7 +1253,8 @@ def bars(values, title: str, scale=None, names=("R", "G", "B"), colors=("red", "
                 ends += [x - wide / 2 - 3, x + wide / 2 + 3]
         ends.append(right + 8)
         for a, b in zip(ends[::2], ends[1::2]):
-            f.segment((a, y), (b, y), "ink", width=1.1, dashed=True)
+            if b - a >= 14 or b == ends[-1]:  # a stub reads as a minus too; the last leads to the text
+                f.segment((a, y), (b, y), "ink", width=1.1, dashed=True)
         f.note((right + 12, y), level[1], "ink", anchor="start")
     return f
 
