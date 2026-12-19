@@ -47,6 +47,15 @@
 | histogram; histogram equalization | histogram (biểu đồ tần suất); cân bằng histogram (histogram equalization) |
 | cumulative distribution function (CDF) | hàm phân phối tích luỹ (cumulative distribution function, CDF) |
 | lookup table | bảng tra (lookup table) |
+| template; template matching | ảnh mẫu (template); so khớp mẫu (template matching) |
+| score (of a fit) | điểm số |
+| place (of a template) | vị trí |
+| sum of squared differences (SSD) | tổng bình phương sai lệch (sum of squared differences, SSD) |
+| integral image | ảnh tích phân (integral image) |
+| spectrum | phổ (spectrum) |
+| convolution theorem | định lý tích chập (convolution theorem) |
+| complex conjugate | liên hợp phức (complex conjugate) |
+| to wrap around | cuộn vòng (wrap around) |
 | Task / Judging / Example / Note | Nhiệm vụ / Cách chấm / Ví dụ / Ghi chú |
 
 Add a term when a page settles it; a page that needs another word for the same thing changes this list, not only itself. The older linear-algebra pages do not follow it everywhere yet ("xanh lục", "có shape").
