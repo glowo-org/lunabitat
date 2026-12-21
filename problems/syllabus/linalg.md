@@ -52,6 +52,7 @@ gate: orthogonality-gate
 
 goal: fit an overdetermined system in the least-squares sense, see the answer as a projection, and solve it stably.
 read: VMLS "Least squares", "Least squares data fitting", "Multi-objective least squares"; 18.06 lectures 15–16.
+gate: least-squares-gate
 
 - least-squares: ordinary least squares and the normal equations · after: rank-nullspace, transpose
 - projection-matrix: projection onto a column space; the residual is orthogonal to the columns · after: least-squares, vector-projection
