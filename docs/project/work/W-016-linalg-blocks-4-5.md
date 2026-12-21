@@ -23,8 +23,8 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 **Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`, `straighten-a-frame`, `what-a-fit-can-reach`.
 
 **The last four** (the owner said go, 2026-12-21; at most 3 agents at once). Agents work in the checkout of `claude/cv-figures`, where the folders stay untracked. A finished problem is copied to the branch **`claude/linalg-last-four`** (from `main`, a worktree in the scratchpad, not pushed) and committed there, with its `gate:` line of `problems/syllabus/linalg.md`.
-- `orthogonality-gate`, `damped-and-weighted`: **done**, committed on that branch.
-- `response-curve-fit` (code): composed and reviewed (nothing blocking); fixed and translated; the page is being cut from 2,877 words to about 2,300 by the same agent (the longest one-page problem in the bank has 1,840). `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched (the owner was told, 2026-12-21). The reviewer would rate it 1400, the owner picked 1500: asked 2026-12-21.
+- `orthogonality-gate`, `damped-and-weighted`, `response-curve-fit`: **done**, committed on that branch.
+- `response-curve-fit`: `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched (the owner was told, 2026-12-21). Rated 1500, as the owner picked; the reviewer and the orchestrator would say 1400: asked 2026-12-21. The page has 2,686 words, the longest one-page problem.
 - `least-squares-gate`: a Fable composer is on it. It may name the two problems above: check its references when they are done.
 - When all four are in: the counts in `PROJECT.md` (81 problems, 21 of linear algebra), then ask the owner before pushing.
 
