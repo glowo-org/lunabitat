@@ -25,7 +25,7 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 **The last four** (the owner said go, 2026-12-21; at most 3 agents at once). Agents work in the checkout of `claude/cv-figures`, where the folders stay untracked. A finished problem is copied to the branch **`claude/linalg-last-four`** (from `main`, a worktree in the scratchpad, not pushed) and committed there, with its `gate:` line of `problems/syllabus/linalg.md`.
 - `orthogonality-gate`, `damped-and-weighted`, `response-curve-fit`: **done**, committed on that branch.
 - `response-curve-fit`: `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched (the owner was told, 2026-12-21). Rated 1500, as the owner picked; the reviewer and the orchestrator would say 1400: asked 2026-12-21. The page has 2,686 words, the longest one-page problem.
-- `least-squares-gate`: a Fable composer is on it. It may name the two problems above: check its references when they are done.
+- `least-squares-gate`: composed; an Opus reviewer is on it. Its `gate:` line is in the working tree. Then fix and translate.
 - When all four are in: the counts in `PROJECT.md` (81 problems, 21 of linear algebra), then ask the owner before pushing.
 
 A 5-hour usage limit cut two agents off on 2026-12-21; `SendMessage` to the same agent goes on from where it stopped.
