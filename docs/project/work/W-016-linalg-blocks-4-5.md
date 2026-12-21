@@ -4,7 +4,7 @@ kind: work
 title: Linear-algebra blocks 4–5 (orthogonality, least squares)
 summary: Phase 2 of D-019 goes on: practice problems and a gate for block orthogonality and block least-squares, through M-007 (Fable ideas, the owner picks, Fable composes, Opus reviews), with figures, the plainer voice and a Vietnamese translation (D-020, D-021).
 level: tech
-status: active
+status: blocked
 links: [D-019, F-010, F-011, M-007, D-020, D-021]
 updated: 2026-12-21
 ---
@@ -22,11 +22,10 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
 **Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`, `straighten-a-frame`, `what-a-fit-can-reach`.
 
-**The last four** (the owner said go, 2026-12-21; at most 3 agents at once). Agents work in the checkout of `claude/cv-figures`, where the folders stay untracked. A finished problem is copied to the branch **`claude/linalg-last-four`** (from `main`, a worktree in the scratchpad, not pushed) and committed there, with its `gate:` line of `problems/syllabus/linalg.md`.
-- `orthogonality-gate`, `damped-and-weighted`, `response-curve-fit`: **done**, committed on that branch.
+**The last four are done** (2026-12-21): `orthogonality-gate`, `damped-and-weighted`, `response-curve-fit`, `least-squares-gate`, composed by Fable, reviewed, fixed and translated by Opus, on the branch **`claude/linalg-last-four`** (from `main`, a worktree in the scratchpad, **not pushed**) with the two `gate:` lines of `problems/syllabus/linalg.md` and the counts in `PROJECT.md`. All four pass verify and a web walk; not tried on a phone, Firefox or Safari.
+
+**Waits for the owner**: a yes to push and open a PR; the rating of `response-curve-fit`. After the merge: delete this item, and the untracked copies of the four folders and the syllabus change in the checkout of `claude/cv-figures`.
 - `response-curve-fit`: `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched (the owner was told, 2026-12-21). Rated 1500, as the owner picked; the reviewer and the orchestrator would say 1400: asked 2026-12-21. The page has 2,686 words, the longest one-page problem.
-- `least-squares-gate`: composed and reviewed; an Opus agent applies the findings and translates. Its `gate:` line is in the working tree.
-- When all four are in: the counts in `PROJECT.md` (81 problems, 21 of linear algebra), then ask the owner before pushing.
 
 A 5-hour usage limit cut two agents off on 2026-12-21; `SendMessage` to the same agent goes on from where it stopped.
 
