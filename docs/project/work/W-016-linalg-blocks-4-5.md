@@ -4,7 +4,7 @@ kind: work
 title: Linear-algebra blocks 4–5 (orthogonality, least squares)
 summary: Phase 2 of D-019 goes on: practice problems and a gate for block orthogonality and block least-squares, through M-007 (Fable ideas, the owner picks, Fable composes, Opus reviews), with figures, the plainer voice and a Vietnamese translation (D-020, D-021).
 level: tech
-status: blocked
+status: active
 links: [D-019, F-010, F-011, M-007, D-020, D-021]
 updated: 2026-12-21
 ---
@@ -22,12 +22,12 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
 **Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`, `straighten-a-frame`, `what-a-fit-can-reach`.
 
-**Fable is available again** (its weekly limit reset 2026-12-21 06:00; the owner had chosen to wait for it rather than let Opus compose). Tell the owner before starting, with the briefs below. Left to do:
+**Fable is available again** (its weekly limit reset 2026-12-21 06:00; the owner had chosen to wait for it rather than let Opus compose). The owner said go (2026-12-21); at most 3 agents at once. Composed in the checkout of `claude/cv-figures`, to be committed on a branch of their own from `main`. Left to do:
 - `damped-and-weighted`: a Fable composer got far before the limit (`variants.py`, `variants.lock`, `figures.py`, `problem.md` and four checkpoint folders are on disk, untracked). Resume it, or start a new composer that reads what is there; it has not passed verify yet.
 - `orthogonality-gate`: its composer had written nothing. Start it again; all four practice problems of the block are landed.
 - `response-curve-fit` (code) and `least-squares-gate`: not started. The gate comes after `damped-and-weighted`.
 
-**The briefs to use, word for word**: `problems/briefs/compose.md` and `compose-review.md`. Ideas and a copy of the partial `damped-and-weighted`: `data/drafts/blocks-4-5/` on the dev machine (git-ignored; a reboot cleared the scratchpad once). The six landed problems are on main (PR #45).
+**The briefs to use, word for word**: `problems/briefs/compose.md`, `compose-review.md` and `compose-prompts.md`. Ideas and a copy of the partial `damped-and-weighted`: `data/drafts/blocks-4-5/` on the dev machine (git-ignored; a reboot cleared the scratchpad once). The six landed problems are on main (PR #45).
 
 **Open question to the owner** (asked 2026-12-18, no answer): should Opus check the Vietnamese of `coordinates-in-a-basis`, the one translation Fable made?
 

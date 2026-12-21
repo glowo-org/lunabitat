@@ -5,7 +5,7 @@ The text given to agents, word for word, for work whose result the owner approve
 | Work | Briefs | Approved by its result | Process |
 |---|---|---|---|
 | Revise a problem: figures, a plainer voice, Vietnamese (D-020, D-021) | `revise.md`, `revise-review.md`, and per problem `revise-prompts.md` | PRs 41 and 42, 13 linear-algebra problems | Opus, effort high. One agent revises (phase 1); a fresh one reviews, one reviewer at a time; the agent that revised applies the review and translates (phase 2; the owner, 2026-12-19) |
-| Compose a new problem (M-007) | `compose.md`, `compose-review.md` | PR 45, 6 problems of blocks 4 and 5 | Fable composes, Opus reviews, a fresh Opus agent applies the review and translates (the owner, 2026-12-18) |
+| Compose a new problem (M-007) | `compose.md`, `compose-review.md`, and per problem `compose-prompts.md` | PR 45, 6 problems of blocks 4 and 5 | Fable composes, Opus reviews, a fresh Opus agent applies the review and translates (the owner, 2026-12-18) |
 | Shorts (F-012) | `shorts/README.md` | PRs 46 to 48 | One agent per job, as that file says |
 
 Before work on many problems: find the row it belongs to and say to the owner which brief will be used. No row: write the brief, try it on a few problems, and let the owner approve the result before going on; then save it here, not in a scratchpad.
