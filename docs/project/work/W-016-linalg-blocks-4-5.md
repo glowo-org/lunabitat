@@ -23,9 +23,12 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 **Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`, `straighten-a-frame`, `what-a-fit-can-reach`.
 
 **Fable is available again** (its weekly limit reset 2026-12-21 06:00; the owner had chosen to wait for it rather than let Opus compose). The owner said go (2026-12-21); at most 3 agents at once. Composed in the checkout of `claude/cv-figures`, to be committed on a branch of their own from `main`. Left to do:
-- `damped-and-weighted`: a Fable composer got far before the limit (`variants.py`, `variants.lock`, `figures.py`, `problem.md` and four checkpoint folders are on disk, untracked). It passes verify as it was left; a new Fable composer finishes it (2026-12-21).
-- `orthogonality-gate`: its composer had written nothing. Start it again; all four practice problems of the block are landed.
-- `response-curve-fit` (code) and `least-squares-gate`: not started. The gate comes after `damped-and-weighted`.
+- `damped-and-weighted`: composed (2026-12-21), verify and the web walk pass; an Opus reviewer is on it. Then fix and translate.
+- `response-curve-fit` (code): composed, verify and the web walk pass; waits for its reviewer (reviewers go one at a time). `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched: tell the owner about this choice.
+- `orthogonality-gate`: being composed.
+- `least-squares-gate`: being composed. It may name the two problems above, whose text can still change: check its references when they are done.
+
+Review findings go to `review-findings-<slug>.md` in the scratchpad, for the agent that fixes and translates.
 
 **The briefs to use, word for word**: `problems/briefs/compose.md`, `compose-review.md` and `compose-prompts.md`. Ideas and a copy of the partial `damped-and-weighted`: `data/drafts/blocks-4-5/` on the dev machine (git-ignored; a reboot cleared the scratchpad once). The six landed problems are on main (PR #45).
 
