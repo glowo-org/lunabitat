@@ -23,7 +23,7 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 **Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`, `straighten-a-frame`, `what-a-fit-can-reach`.
 
 **Fable is available again** (its weekly limit reset 2026-12-21 06:00; the owner had chosen to wait for it rather than let Opus compose). The owner said go (2026-12-21); at most 3 agents at once. Composed in the checkout of `claude/cv-figures`, to be committed on a branch of their own from `main`. Left to do:
-- `damped-and-weighted`: a Fable composer got far before the limit (`variants.py`, `variants.lock`, `figures.py`, `problem.md` and four checkpoint folders are on disk, untracked). Resume it, or start a new composer that reads what is there; it has not passed verify yet.
+- `damped-and-weighted`: a Fable composer got far before the limit (`variants.py`, `variants.lock`, `figures.py`, `problem.md` and four checkpoint folders are on disk, untracked). It passes verify as it was left; a new Fable composer finishes it (2026-12-21).
 - `orthogonality-gate`: its composer had written nothing. Start it again; all four practice problems of the block are landed.
 - `response-curve-fit` (code) and `least-squares-gate`: not started. The gate comes after `damped-and-weighted`.
 
