@@ -23,7 +23,7 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 **Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`, `straighten-a-frame`, `what-a-fit-can-reach`.
 
 **Fable is available again** (its weekly limit reset 2026-12-21 06:00; the owner had chosen to wait for it rather than let Opus compose). The owner said go (2026-12-21); at most 3 agents at once. Composed in the checkout of `claude/cv-figures`, to be committed on a branch of their own from `main`. Left to do:
-- `damped-and-weighted`: composed (2026-12-21), verify and the web walk pass; an Opus reviewer is on it. Then fix and translate.
+- `damped-and-weighted`: composed and reviewed (2026-12-21); an Opus agent applies the findings and translates.
 - `response-curve-fit` (code): composed, verify and the web walk pass; waits for its reviewer (reviewers go one at a time). `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched: tell the owner about this choice.
 - `orthogonality-gate`: being composed.
 - `least-squares-gate`: being composed. It may name the two problems above, whose text can still change: check its references when they are done.
