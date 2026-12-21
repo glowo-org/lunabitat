@@ -41,6 +41,7 @@ gate: linear-systems-gate
 
 goal: express vectors and maps in another basis, recognise orthogonal matrices, and orthogonalise a set of vectors.
 read: 3Blue1Brown "Change of basis"; VMLS "Linear independence"; 18.06 lectures 9, 14, 17.
+gate: orthogonality-gate
 
 - basis: linear independence, basis, dimension and coordinates in a basis · after: rank-nullspace
 - change-of-basis: changing coordinates; similar matrices P⁻¹AP as one map seen in two bases · after: basis, matrix-inverse
