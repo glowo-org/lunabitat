@@ -24,8 +24,8 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
 **Fable is available again** (its weekly limit reset 2026-12-21 06:00; the owner had chosen to wait for it rather than let Opus compose). The owner said go (2026-12-21); at most 3 agents at once. Composed in the checkout of `claude/cv-figures`, to be committed on a branch of their own from `main`. Left to do:
 - `damped-and-weighted`: composed and reviewed (2026-12-21); an Opus agent applies the findings and translates.
-- `response-curve-fit` (code): composed; an Opus reviewer is on it. `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched (the owner was told, 2026-12-21).
-- `orthogonality-gate`: composed; waits for its reviewer. Its `gate:` line in `problems/syllabus/linalg.md` is in the working tree and goes on the branch of these problems.
+- `response-curve-fit` (code): composed and reviewed (nothing blocking); waits for a free slot to be fixed and translated. The reviewer would rate it 1400, the owner picked 1500: the owner's call. `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched (the owner was told, 2026-12-21).
+- `orthogonality-gate`: composed; an Opus reviewer is on it. Its `gate:` line in `problems/syllabus/linalg.md` is in the working tree and goes on the branch of these problems.
 - `least-squares-gate`: being composed. It may name the two problems above, whose text can still change: check its references when they are done.
 
 Review findings go to `review-findings-<slug>.md` in the scratchpad, for the agent that fixes and translates.
