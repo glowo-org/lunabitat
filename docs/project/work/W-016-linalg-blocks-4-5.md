@@ -22,11 +22,14 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
 **Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`, `straighten-a-frame`, `what-a-fit-can-reach`.
 
-**Fable is available again** (its weekly limit reset 2026-12-21 06:00; the owner had chosen to wait for it rather than let Opus compose). The owner said go (2026-12-21); at most 3 agents at once. Composed in the checkout of `claude/cv-figures`, to be committed on a branch of their own from `main`. Left to do:
-- `damped-and-weighted`: composed and reviewed (2026-12-21); an Opus agent applies the findings and translates.
-- `response-curve-fit` (code): composed and reviewed (nothing blocking); waits for a free slot to be fixed and translated. The reviewer would rate it 1400, the owner picked 1500: the owner's call. `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched (the owner was told, 2026-12-21).
-- `orthogonality-gate`: composed and reviewed; an Opus agent applies the findings and translates. Its `gate:` line in `problems/syllabus/linalg.md` is in the working tree and goes on the branch of these problems.
-- `least-squares-gate`: being composed. It may name the two problems above, whose text can still change: check its references when they are done.
+**The last four** (the owner said go, 2026-12-21; at most 3 agents at once). Agents work in the checkout of `claude/cv-figures`, where the folders stay untracked. A finished problem is copied to the branch **`claude/linalg-last-four`** (from `main`, a worktree in the scratchpad, not pushed) and committed there, with its `gate:` line of `problems/syllabus/linalg.md`.
+- `orthogonality-gate`: **done**, committed on that branch.
+- `damped-and-weighted`: composed and reviewed; an Opus agent applies the findings and translates.
+- `response-curve-fit` (code): composed and reviewed (nothing blocking); an Opus agent applies the findings and translates. `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched (the owner was told, 2026-12-21). The reviewer would rate it 1400, the owner picked 1500: asked 2026-12-21.
+- `least-squares-gate`: a Fable composer is on it. It may name the two problems above: check its references when they are done.
+- When all four are in: the counts in `PROJECT.md` (81 problems, 21 of linear algebra), then ask the owner before pushing.
+
+A 5-hour usage limit cut two agents off on 2026-12-21; `SendMessage` to the same agent goes on from where it stopped.
 
 Review findings go to `review-findings-<slug>.md` in the scratchpad, for the agent that fixes and translates.
 
