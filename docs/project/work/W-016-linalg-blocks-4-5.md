@@ -6,7 +6,7 @@ summary: Phase 2 of D-019 goes on: practice problems and a gate for block orthog
 level: tech
 status: blocked
 links: [D-019, F-010, F-011, M-007, D-020, D-021]
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 **Goal**: the roadmap shows blocks 4 (orthogonality: basis, change-of-basis, orthogonal-matrix, gram-schmidt) and 5 (least-squares: least-squares, projection-matrix, qr-least-squares, regularized-least-squares) empty. The owner asked to compose them (2026-12-18).
 
@@ -22,7 +22,7 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
 **Done** (composed, reviewed, fixed, translated, committed): `coordinates-in-a-basis`, `best-fit-by-hand`, `one-map-two-bases`, `where-the-camera-stands`, `straighten-a-frame`, `what-a-fit-can-reach`.
 
-**Waiting for Fable** (owner, 2026-12-18): Fable 5.2 hit its weekly limit, which resets 2026-12-21 06:00 (Asia/Ho_Chi_Minh). The owner chose to wait rather than let Opus compose. Then:
+**Fable is available again** (its weekly limit reset 2026-12-21 06:00; the owner had chosen to wait for it rather than let Opus compose). Tell the owner before starting, with the briefs below. Left to do:
 - `damped-and-weighted`: a Fable composer got far before the limit (`variants.py`, `variants.lock`, `figures.py`, `problem.md` and four checkpoint folders are on disk, untracked). Resume it, or start a new composer that reads what is there; it has not passed verify yet.
 - `orthogonality-gate`: its composer had written nothing. Start it again; all four practice problems of the block are landed.
 - `response-curve-fit` (code) and `least-squares-gate`: not started. The gate comes after `damped-and-weighted`.
@@ -31,6 +31,6 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
 **Open question to the owner** (asked 2026-12-18, no answer): should Opus check the Vietnamese of `coordinates-in-a-basis`, the one translation Fable made?
 
-**New in `draw.py` since the six landed** (2026-12-19, branch `claude/draw-helpers`): `rgb`, `grey`, `Plane.swatch`, `bars` with `bar_scale`, `Camera` with `Space.camera`, groups and `score=` in `Space.best_view`; a superscript keeps clear of a leaning letter, so `P^{-1}` needs no workaround; `Widget(..., lang)` brings the Vietnamese words, and verify fails a Vietnamese page without them. Tell the composers, and the one who resumes `damped-and-weighted`: its `figures.py` is older than these. `data/drafts/tools/figures-dump.py` writes every figure of every variant, to compare before and after a change in `draw.py`.
+**New in `draw.py` since the six landed** (on `main` since PR #50): `rgb`, `grey`, `Plane.swatch`, `bars` with `bar_scale`, `Camera` with `Space.camera`, groups and `score=` in `Space.best_view`; a superscript keeps clear of a leaning letter, so `P^{-1}` needs no workaround; `Widget(..., lang)` brings the Vietnamese words, and verify fails a Vietnamese page without them. Tell the composers, and the one who resumes `damped-and-weighted`: its `figures.py` is older than these. `data/drafts/tools/figures-dump.py` writes every figure of every variant, to compare before and after a change in `draw.py`.
 
 **Traps**: every gate checkpoint names its one skill (`skills: [id]`), or verify fails. Figures must never draw an asked value. Fixed examples must be no variant's values.
