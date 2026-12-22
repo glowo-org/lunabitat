@@ -42,7 +42,7 @@ $$
 
 In *Undoing a Warp* an inverse cost a determinant and a division, and in *Same Map, Other Axes* a whole elimination. For an orthogonal matrix it costs nothing: you write the rows as columns. And since $Q^\top$ is the inverse, the other order is the identity too, $Q\,Q^\top = I$: the rows of an orthogonal matrix are orthonormal as well.
 
-There is a second thing the test gives. *Points as Rows* had the rule $(Ax) \cdot (Ay) = x \cdot (A^\top A\,y)$. With $Q^\top Q = I$ it says
+There is a second thing the test gives. *Points as Rows* had the rule $(Ax) \cdot y = x \cdot (A^\top y)$. Put $Ay$ in the place of $y$, and it reads $(Ax) \cdot (Ay) = x \cdot (A^\top A\,y)$. With $Q^\top Q = I$ it says
 
 $$
 (Qx) \cdot (Qy) = x \cdot y
