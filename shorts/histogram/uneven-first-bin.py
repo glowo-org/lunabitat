@@ -1,0 +1,30 @@
+"""Count how many integer values fall into the first uneven bin."""
+KIND = "number"
+SECONDS = 20
+COMPOSER = "GPT-6.2 Sol"
+
+
+def make(rng):
+    bins = int(rng.choice([3, 5, 6, 7, 9, 10, 12, 15]))
+    width, remainder = divmod(256, bins)
+    return {"bins": bins, "width": width, "remainder": remainder,
+            "answer": width + int(remainder > 0)}
+
+
+def check(p):
+    counts = [0] * p["bins"]
+    for value in range(256):
+        counts[value * p["bins"] // 256] += 1
+    assert counts[0] == p["answer"]
+    assert p["width"] * p["bins"] + p["remainder"] == 256
+
+
+ASK = {
+    "en": "Use bin index `v * {{ bins }} // 256` for integer values from 0 to 255. Dividing 256 by {{ bins }} gives {{ width }} remainder {{ remainder }}. How many distinct values fall in bin 0?",
+    "vi": "Dùng chỉ số khoảng (bin) `v * {{ bins }} // 256` cho các giá trị nguyên từ 0 đến 255. Chia 256 cho {{ bins }} được {{ width }} dư {{ remainder }}. Khoảng 0 chứa bao nhiêu giá trị khác nhau?",
+}
+ANSWER = "answer"
+WHY = {
+    "en": "Bin 0 includes zero and every integer below 256 divided by {{ bins }}. That includes {{ width }}, because the division has a remainder.",
+    "vi": "Khoảng 0 gồm số 0 và mọi số nguyên nhỏ hơn 256 chia cho {{ bins }}. Vì phép chia có dư nên {{ width }} vẫn thuộc khoảng 0.",
+}

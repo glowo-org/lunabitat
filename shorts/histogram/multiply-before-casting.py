@@ -1,0 +1,44 @@
+"""Find the bin-index multiplication that wraps an unsigned byte."""
+KIND = "line"
+SECONDS = 20
+COMPOSER = "GPT-6.2 Sol"
+
+
+def make(rng):
+    bins = int(rng.choice([2, 3, 4, 5, 6, 8, 10]))
+    value = int(rng.integers(130, 250))
+    lines = [f"pixels = np.array([{value}], dtype=np.uint8)", f"scaled = (pixels * {bins}).astype(int)",
+             "idx = scaled // 256", f"counts = np.bincount(idx, minlength={bins})"]
+    bad = next(i for i, line in enumerate(lines) if ".astype" in line)
+    return {"bins": bins, "v": value, "lines": lines, "bad": bad}
+
+
+def check(p):
+    import numpy as np
+
+    expected, _ = np.histogram([p["v"]], np.linspace(0, 256, p["bins"] + 1))
+    scope = {"np": np}
+    exec("\n".join(p["lines"]), scope)
+    assert not np.array_equal(scope["counts"], expected)
+    for i in range(len(p["lines"])):
+        lines = p["lines"].copy()
+        lines[i] = lines[i].replace(f"(pixels * {p['bins']}).astype(int)", f"pixels.astype(int) * {p['bins']}")
+        exec("\n".join(lines), scope)
+        assert np.array_equal(scope["counts"], expected) == (i == p["bad"])
+
+
+ASK = {
+    "en": "The histogram should use `v * {{ bins }} // 256` for each pixel. Which line overflows before the bin index is computed?",
+    "vi": "Biểu đồ tần suất dùng công thức `v * {{ bins }} // 256` cho mỗi điểm ảnh. Dòng nào làm tràn số trước khi tính chỉ số khoảng (bin)?",
+}
+LINES = [
+    "`{{ lines[0] }}`",
+    "`{{ lines[1] }}`",
+    "`{{ lines[2] }}`",
+    "`{{ lines[3] }}`",
+]
+BAD = "bad"
+WHY = {
+    "en": "Convert the pixels to a wider integer type before multiplying. Converting the product leaves the already wrapped value unchanged.",
+    "vi": "Đổi điểm ảnh sang kiểu số nguyên rộng hơn trước khi nhân. Nếu đổi kiểu sau khi nhân thì giá trị đã bị tràn.",
+}
