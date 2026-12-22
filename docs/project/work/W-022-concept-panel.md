@@ -18,4 +18,6 @@ Branch `claude/cv-figures` (it holds D-022 and the pages being replaced); nothin
 
 **Traps**: `data-sveltekit-preload-data="hover"` runs loads on hover, so opening a problem is recorded by a POST, not in a load. The page's width is now the width of the middle column: container queries, not media queries.
 
-**Done**: nothing yet.
+**Done**: 1 and 2 (917e6ef), looked at in a browser on every page, at 1536, 1000 and 390 px; `web-dev-lan` in `.claude/launch.json` (not committed) serves the LAN on the owner's request. Migration 012 is applied to `lunabitat_dev`.
+
+**Now**: 3. The filled briefs are in the session's scratchpad, `pilot/brief.md` and `pilot/review.md`. Phase 1 runs with three Opus agents (six concepts; contrast-stretch; convex-hull), then one reviewer, then phase 2 by the same agents.
