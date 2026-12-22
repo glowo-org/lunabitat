@@ -2,10 +2,11 @@
 	// One concept: in the panel (F-014), and on the proof sheets.
 	import { widgets } from '$lib/widgets';
 
-	let { title, html }: { title: string; html: string } = $props();
+	/** `title` only where nothing above it says it. */
+	let { title, html }: { title?: string; html: string } = $props();
 </script>
 
-<h2>{title}</h2>
+{#if title}<h2>{title}</h2>{/if}
 <div class="text" {@attach widgets(html)}>
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- rendered server-side from our own concept files -->
 	{@html html}

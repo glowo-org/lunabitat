@@ -15,6 +15,10 @@
 	const knowledge = setKnowledge(new Knowledge());
 	let open = $derived<OpenProblem[]>(data.open); // the server's list, or a newer one from /open
 
+	let marked = $derived(
+		`:is(${knowledge.cards.filter((c) => c.open).map((c) => `.concept[data-concept="${c.id}"]`).join()}){background:#e0e8f7;border-bottom-style:solid}`
+	);
+
 	let told = '';
 	afterNavigate(({ type }) => {
 		const slug = page.params.slug ?? null;
@@ -44,6 +48,10 @@
 
 <svelte:head>
 	<title>Lunabitat</title>
+	<!-- the words on the page whose card is open; the pages themselves are plain HTML from the server -->
+	{#if knowledge.shown}
+		<svelte:element this={'style'}>{marked}</svelte:element>
+	{/if}
 </svelte:head>
 
 <svelte:document {onclick} {onkeydown} />
@@ -57,7 +65,7 @@
 			{@render children()}
 		</div>
 	</main>
-	{#if knowledge.tabs.length}<KnowledgePanel />{/if}
+	{#if knowledge.cards.length}<KnowledgePanel />{/if}
 </div>
 
 <style>

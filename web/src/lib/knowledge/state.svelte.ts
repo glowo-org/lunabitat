@@ -1,87 +1,100 @@
-// What is open in the panel beside the page (F-014): concepts, each a tab, under the one it was opened from.
+// What is open in the panel beside the page (F-014): concepts, each a card of its own.
 import { createContext } from 'svelte';
 import type { ConceptView } from '$lib/types';
 
-/** `depth`: how many concepts lie between the page and this one. `view` is null while it loads. */
-export type Tab = { id: string; depth: number; view: ConceptView | null; failed: boolean };
+/** `open`: unfolded. `view` is null while it loads. */
+export type Card = { id: string; open: boolean; view: ConceptView | null; failed: boolean };
 
-const KEPT = 'knowledge';
+const KEPT = 'knowledge-cards';
 
 export class Knowledge {
-	tabs = $state.raw<Tab[]>([]);
-	active = $state<string | null>(null);
-	shown = $derived(this.tabs.find((t) => t.id === this.active) ?? null);
+	cards = $state.raw<Card[]>([]);
+	/** Put aside with its cards; a button brings it back. */
+	hidden = $state(false);
+	shown = $derived(this.cards.length > 0 && !this.hidden);
+	/** The card last asked for: the panel moves to it. A new object each time, so asking again counts. */
+	asked = $state.raw<{ id: string } | null>(null);
 	/** What the page is about: another problem starts with an empty panel. */
 	#scope = '';
 	#query = '';
 
 	/** The page on screen. `problem` is the one being solved, whose solution must stay shut; `lang` is a
-	 * proof sheet's own. Tabs stay while the learner is at the same thing, and come back after a reload. */
+	 * proof sheet's own. Cards stay while the learner is at the same thing, and come back after a reload. */
 	at(scope: string, problem: string | null, lang: string | null, fresh: boolean) {
 		this.#query = new URLSearchParams({ ...(problem && { from: problem }), ...(lang && { lang }) }).toString();
 		if (scope === this.#scope) return;
 		this.#scope = scope;
-		this.tabs = [];
-		this.active = null;
+		this.cards = [];
+		this.asked = null;
+		this.hidden = false;
 		if (!fresh) return this.#keep();
 		try {
 			const kept = JSON.parse(sessionStorage.getItem(KEPT) ?? 'null');
 			if (kept?.scope !== scope) return;
-			this.tabs = kept.tabs.map(([id, depth]: [string, number]) => ({ id, depth, view: null, failed: false }));
-			this.active = kept.active;
-			for (const t of this.tabs) this.#load(t.id);
+			this.cards = kept.cards.map(([id, open]: [string, boolean]) => ({ id, open, view: null, failed: false }));
+			this.hidden = kept.hidden;
+			for (const c of this.cards) this.#load(c.id);
 		} catch {
 			// nothing kept, or not ours
 		}
 	}
 
-	/** Open a concept, from another one or from the page: one already open is only shown. */
+	/** Open a concept: a new card, right under the one it was pressed in, else at the end. One already
+	 * there is unfolded and moved to. */
 	open(id: string, from: string | null = null) {
-		const tab = this.tabs.find((t) => t.id === id);
-		if (!tab) {
-			const i = this.tabs.findIndex((t) => t.id === from);
-			const depth = i < 0 ? 0 : this.tabs[i].depth + 1;
-			let at = i < 0 ? this.tabs.length : i + 1;
-			while (at < this.tabs.length && this.tabs[at].depth >= depth) at += 1; // after its siblings
-			this.tabs = this.tabs.toSpliced(at, 0, { id, depth, view: null, failed: false });
+		const card = this.cards.find((c) => c.id === id);
+		if (!card) {
+			const i = this.cards.findIndex((c) => c.id === from);
+			this.cards = this.cards.toSpliced(i < 0 ? this.cards.length : i + 1, 0, { id, open: true, view: null, failed: false });
 			this.#load(id);
-		} else if (tab.failed || tab.view?.html === null) this.#load(id); // the problem may be solved by now
-		this.active = id;
+		} else {
+			if (!card.open) this.#put(id, { open: true });
+			if (card.failed || card.view?.html === null) this.#load(id); // the problem may be solved by now
+		}
+		this.hidden = false;
+		this.asked = { id };
 		this.#keep();
 	}
 
-	/** Close a tab; the one above it shows, else the next. */
+	fold(id: string) {
+		this.#put(id, { open: !this.cards.find((c) => c.id === id)?.open });
+		this.#keep();
+	}
+
+	/** The panel goes with its last card. */
 	close(id: string) {
-		const i = this.tabs.findIndex((t) => t.id === id);
-		if (i < 0) return;
-		// what was opened from it moves up a step
-		let end = i + 1;
-		while (end < this.tabs.length && this.tabs[end].depth > this.tabs[i].depth) end += 1;
-		this.tabs = this.tabs.flatMap((t, k) => (k === i ? [] : k > i && k < end ? [{ ...t, depth: t.depth - 1 }] : [t]));
-		if (this.active === id) this.active = (this.tabs[i - 1] ?? this.tabs[i])?.id ?? null;
+		this.cards = this.cards.filter((c) => c.id !== id);
+		this.#keep();
+	}
+
+	hide(hidden: boolean) {
+		this.hidden = hidden;
+		this.asked = null;
 		this.#keep();
 	}
 
 	clear() {
-		this.tabs = [];
-		this.active = null;
+		this.cards = [];
 		this.#keep();
 	}
 
+	#put(id: string, change: Partial<Card>) {
+		this.cards = this.cards.map((c) => (c.id === id ? { ...c, ...change } : c));
+	}
+
 	async #load(id: string) {
-		const put = (change: Partial<Tab>) => (this.tabs = this.tabs.map((t) => (t.id === id ? { ...t, ...change } : t)));
-		put({ failed: false });
+		this.#put(id, { failed: false });
 		try {
 			const res = await fetch(`/concepts/${id}?${this.#query}`);
 			if (!res.ok || !res.headers.get('content-type')?.includes('json')) throw new Error(String(res.status));
-			put({ view: await res.json() });
+			this.#put(id, { view: await res.json() });
 		} catch {
-			put({ failed: true });
+			this.#put(id, { failed: true });
 		}
 	}
 
 	#keep() {
-		sessionStorage.setItem(KEPT, JSON.stringify({ scope: this.#scope, active: this.active, tabs: this.tabs.map((t) => [t.id, t.depth]) }));
+		sessionStorage.setItem(KEPT, JSON.stringify({ scope: this.#scope, hidden: this.hidden, cards: this.cards.map((c) => [c.id, c.open]) }));
 	}
 }
 
