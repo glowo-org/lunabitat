@@ -9,13 +9,13 @@ ALSO = ["inner product", "scalar product", "cosine similarity", "angle between v
         "np.dot"]
 
 TEXT = {
-    "en": r"""The **dot product** of two vectors is one number: multiply them entry by entry, then add the products.
+    "en": r"""The **dot product** of two vectors is one number: multiply them entry by entry, then add.
 
 $$
 a \cdot b = a_1 b_1 + a_2 b_2 + \dots + a_n b_n
 $$
 
-For example, $(3, 1) \cdot (1, 3) = 3 \cdot 1 + 1 \cdot 3 = 6$. In numpy: `a @ b` (`a * b` only multiplies, and gives an array).
+For example, $(3, 1) \cdot (1, 3) = 3 \cdot 1 + 1 \cdot 3 = 6$. In numpy: `a @ b` (`a * b` only multiplies, giving an array).
 
 For two arrows at an angle $\theta$,
 
@@ -31,7 +31,7 @@ where $\lVert a \rVert$ is the length (**norm**) of $a$. So the sign of $a \cdot
 - **0**: a right angle (**orthogonal**, or perpendicular);
 - **negative**: more than a right angle.
 
-With $b = a$ the angle is 0, so $a \cdot a = \lVert a \rVert^2$, the squared length: here $3^2 + 1^2 = 10$.
+With $b = a$ the angle is 0, so $a \cdot a = \lVert a \rVert^2$, the squared length: here $3^2 + 1^2 = 10$. So the squared distance is $\lVert a - b \rVert^2 = a \cdot a - 2\, a \cdot b + b \cdot b$.
 
 **The trap.** A large dot product does not mean a small angle: make $b$ twice as long and it doubles, at the same angle. To compare angles, divide by both lengths. This is $\cos\theta$, the **cosine similarity**, from $-1$ to $1$: here $6 / (\sqrt{10} \cdot \sqrt{10}) = 0.6$.""",
     "vi": r"""**Tích vô hướng (dot product)** của hai vectơ là một số: nhân từng cặp phần tử tương ứng, rồi cộng các tích lại.
@@ -56,9 +56,9 @@ trong đó $\lVert a \rVert$ là **độ dài (norm)** của $a$. Vì thế dấ
 - **0**: góc vuông, hai mũi tên **vuông góc (orthogonal)** với nhau;
 - **âm**: góc lớn hơn góc vuông.
 
-Khi $b = a$, góc bằng 0, nên $a \cdot a = \lVert a \rVert^2$, tức là bình phương độ dài: ở đây là $3^2 + 1^2 = 10$.
+Khi $b = a$, góc bằng 0, nên $a \cdot a = \lVert a \rVert^2$, tức là bình phương độ dài: ở đây là $3^2 + 1^2 = 10$. Vì thế bình phương khoảng cách là $\lVert a - b \rVert^2 = a \cdot a - 2\, a \cdot b + b \cdot b$.
 
-**Chỗ dễ sai.** Tích vô hướng lớn không có nghĩa là góc nhỏ: kéo $b$ dài gấp đôi thì tích cũng gấp đôi, mà góc vẫn thế. Muốn so sánh các góc, hãy chia cho cả hai độ dài. Kết quả là $\cos\theta$, gọi là **độ tương đồng cosine (cosine similarity)**, từ $-1$ đến $1$: ở đây là $6 / (\sqrt{10} \cdot \sqrt{10}) = 0.6$.""",
+**Chỗ dễ sai.** Tích vô hướng lớn không có nghĩa là góc nhỏ: kéo $b$ dài gấp đôi thì tích cũng gấp đôi, mà góc vẫn thế. Muốn so sánh các góc, hãy chia cho cả hai độ dài. Kết quả là $\cos\theta$, gọi là **độ tương đồng cosin (cosine similarity)**, từ $-1$ đến $1$: ở đây là $6 / (\sqrt{10} \cdot \sqrt{10}) = 0.6$.""",
 }
 
 A = (3, 1)

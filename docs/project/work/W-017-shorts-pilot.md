@@ -2,7 +2,7 @@
 id: W-017
 kind: work
 title: Short questions pilot (F-012)
-summary: The 10-30 second questions of F-012 are built and live with 98 questions on 13 skills; a second batch of 32 on four more skills is done, in a PR.
+summary: The 10-30 second questions of F-012 are built and live with 98 questions on 13 skills; a second batch of 32 on four more skills is live (PR 56), a third of 32 on linear algebra is done, in a PR.
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021]
@@ -19,10 +19,11 @@ updated: 2026-12-23
 **See why, second reader** (2026-12-18): an Opus reviewer found 18 things in the widgets (six real faults, no wrong number in the texts) and a fresh Opus agent applied them, checking the problem pages with LinearMap and the page after a right answer too. The two widgets it had left, Vectors and LinearMap, are finished (PR #50).
 
 **Next: widen the bank** (the owner, 2026-12-22): (1) a prompt for GPT-6.2 Sol, which the owner sends; (2) then an Opus agent for more. The skills of the two must not overlap; always review (`shorts/README.md`: one agent, one job).
-- **The second batch is done** (2026-12-23), on the branch `claude/shorts-borders-counting-iou`, pushed with a PR on the owner's word: 32 questions on `border-handling`, `scatter-add`, `histogram`, `iou` (28 by GPT-6.2 Sol, 4 rewritten or replaced by Opus 5.6), hints, three summaries, a widget with two boxes. GPT's branch is `gpt/shorts-borders-counting-iou` on GitHub: delete it after the merge.
-- Agents, one after the other: hints, summaries, review, one replacement question, a second reader for the 14 changed questions. The prompts are in `data/drafts/shorts/prompts-2026-12-23/` (hints and reviews are those of 2026-12-18 with names, numbers and paths changed; `summary.md` and `one-question.md` are new), GPT's in `data/drafts/shorts/brief-gpt-6.2-sol-2.md`. Once the owner approves the result, save them in `problems/briefs/`. For the next author's prompt: ask for `SLIPS` in every `number` question, answers that differ between versions, and a wrong line that does not stand out.
-- Proposed for Opus after that: `separable-filter`, `sliding-windows`, `cross-correlation`, `image-moments` (learnt, and some want figures); then `dot-product`, `vector-projection`, `matrix-product`, `transpose` as the owner solves their problems.
-- Trained but without questions, linear algebra (the owner is learning `matrix-product`): `dot-product`, `vector-projection`, `cross-product`, `matrix-product`, `transpose`, `elimination`, `rank-nullspace`, `matrix-inverse`, `determinant`, then blocks 4 and 5. In CV about sixty; most problems train `border-handling`, `cnn-training`, `homogeneous-coordinates`, `cross-correlation`, `scatter-add`, `image-gradient`, `histogram`, `iou`. Thin: `nearest-interpolation` 4, `pixel-centres` 6; the others have 8. Ask the owner which first.
+- **The second batch is done** (2026-12-23), merged with PR 56: 32 questions on `border-handling`, `scatter-add`, `histogram`, `iou` (28 by GPT-6.2 Sol, 4 rewritten or replaced by Opus 5.6), hints, three summaries, a widget with two boxes. GPT's branch is `gpt/shorts-borders-counting-iou` on GitHub: it can go now, on the owner's word.
+- Its prompts are saved in `problems/briefs/shorts-*.md` (the owner merged the result), with the author's prompt for an agent here, which asks for figures and leaves the rest as GPT had it.
+- **The third batch is done** (the owner chose linear algebra, 2026-12-23), on the branch `claude/shorts-linalg`, pushed with a PR on the owner's word: 32 questions on `dot-product`, `vector-projection`, `matrix-product`, `transpose`, all by Opus 5.6, hints by Sonnet 5.6, three summaries, the squared distance in the concept `dot-product`. Models (the owner, 2026-12-23): author and summaries Opus 5.6, effort high; the one who answers first and writes the hints Sonnet 5.6, high; every reviewer, the second reader too, Opus 5.6, xhigh. Two blind reads, 124 of 124 and 24 of 24; nothing false in the questions as written, four changed because the answer kept one shape or the text was unclear. Sonnet's hints: 32 of 32 answered right, none had to be replaced. Filled-in prompts: `data/drafts/shorts/prompts-linalg/`.
+- After that, proposed: `separable-filter`, `sliding-windows`, `cross-correlation`, `image-moments` (learnt, and some want figures).
+- Trained but without questions, linear algebra: `cross-product`, `elimination`, `rank-nullspace`, `matrix-inverse`, `determinant`, then blocks 4 and 5. In CV about sixty; most problems train `border-handling`, `cnn-training`, `homogeneous-coordinates`, `cross-correlation`, `scatter-add`, `image-gradient`, `histogram`, `iou`. Thin: `nearest-interpolation` 4, `pixel-centres` 6; the others have 8. Ask the owner which first.
 - A skill that has a concept of its name in `concepts/` needs no `_summary.py` (settled 2026-12-23): `broadcasting`, `connected-components`, `convolution-theorem`, `cross-correlation`, `dot-product`, `histogram`, `homogeneous-coordinates`, `least-squares`.
 - New since the last brief: `ALSO` in a summary; everything written for agents is in English; a gate no longer makes a skill learnt (F-010), so fewer skills may be asked than before.
 
@@ -30,6 +31,7 @@ updated: 2026-12-23
 - A second reader pays for code as well as for text: the widgets looked right at rest, and the faults came after two or three presses, at the end of a slider, or with a finger. A fix can bring a fault back (`disabled` drops the focus), so the one who applies walks the page again.
 - An AC weeks ago does not mean the idea stuck: the owner had forgotten opening, and the question did not say plainly what was there.
 - GPT-6.2 Sol against Opus (small sample): no wrong key from either; questions that had to be fixed 3 of 16 against 14 of 87. GPT is weaker at figures, which it cannot see, and at keys that stand out. A review of 16 questions costs two thirds of one of 63.
+- A `check` that measures what each option says, by its text, catches a key that was swapped; one that tests a fixed list does not. In Vietnamese, "nằm ngay trên" reads as touching.
 - GPT's 32 questions of the second batch: again no wrong key in 128 blind answers. Weak were wrong lines that stood out, answers that were the same on every version, and 15 of 18 numbers without a slip.
 - A hint writer who answers first finds questions that rest on an unstated rule, which two reviews had missed.
 

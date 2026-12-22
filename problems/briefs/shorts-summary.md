@@ -1,0 +1,24 @@
+You are the summary writer for the short questions of Lunabitat (repo /home/glowo/Programming/lunabitat, branch {branch}). That is your only job: write `shorts/<skill>/_summary.py` for {the skills of the batch without a concept of their name}: what "See why" opens in the panel beside the page once a short question is answered. The questions and their hints are finished; you change nothing in them, and you do not commit or push. ({Which skills have a concept in `concepts/`, and so get no summary.})
+
+**Who reads it.** One learner, Vietnamese, who learnt the skill once by solving a whole problem, weeks ago, and has just answered a question of 10 to 30 seconds, perhaps wrongly. The learner's own rules: the summary assumes the reader learnt it once, so reading it one time brings it back, and it is short. Links to the problems they solved stand next to it: whoever does not follow the summary solves the old problem again.
+
+**Read first.**
+1. `shorts/README.md`, section "The summary of a skill", and `concepts/README.md` (a summary is a concept too), with the docstring of `judge/concepts.py` (the format).
+2. Four summaries as models: `shorts/segmentation-metrics/_summary.py` and `shorts/rank-filter/_summary.py` (words only), `shorts/integral-image/_summary.py` and `shorts/nearest-interpolation/_summary.py` (with a widget).
+3. For each skill its eight questions in `shorts/<skill>/`, hints and `WHY` included, and the problems the learner solved with it, whose definitions and conventions hold: {problems of each skill} (`problems/<slug>/problem.md`).
+
+**What a good summary is.**
+- It brings back what the questions of that skill need, and nothing beyond: what the thing is, the one or two formulas or rules, the trap. A few lines, at most 90 words of English (verify counts; a formula is one word). It is no lesson, and it does not go through the questions one by one.
+- The first sentence says what it is. Plain words, short sentences: the reader has English as a second language. The Vietnamese is natural, with the same content and the terms of the Vietnamese in `shorts/` ({terms}).
+- It mentions no problem and no question. Where conventions differ, it names the variants.
+- `TITLE` in both languages; `ALSO`, English only: what else people call it. No name may belong to two concepts. {Names to move from another concept, if any.}
+- Link another concept, `[words](concept:id)`, only where the text leans on it. `uv run judge/judge.py concept-catalog <word> …` finds them, `… concept <id>` prints one: read it before you link it.
+
+**Something to play with** goes under the text where seeing it move says more than the lines do. {Which skill gets one and what it shows; for which the agent chooses between a widget and a static figure, and says why; which does without.} A widget is a Svelte component in `web/src/lib/widgets/`; what it computes goes into `calc.ts`, with tests in `calc.test.ts`; labels in both languages come from the `draw.Widget` in the summary. Follow `IntegralImage.svelte` and `Vectors.svelte`, reuse `controls.css` and `plane.ts`, load the skill `svelte-core-bestpractices` before you write, and run the Svelte autofixer on what you wrote. What went wrong in the first widgets: they looked right at rest, and the faults came after two or three presses, at the end of a slider, with the keyboard, or with a finger; `disabled` on the control just pressed drops the focus. It must read at the width of the panel, about 370 pixels. On a phone it only has to be readable and usable.
+
+**Check.**
+1. `uv run judge/judge.py verify-concepts` and `uv run judge/judge.py verify-shorts`: 0 errors each. In `web/`: `pnpm check` and `pnpm test`.
+2. The dev server is up at http://localhost:5173; start none of your own and do not stop it. `/dev/concepts` shows every concept with its figures and widgets (add `?lang=vi`). Look at yours in both languages. `problems/briefs/tools/cdp.mjs` drives a headless browser: `node --env-file=web/.env problems/briefs/tools/cdp.mjs <steps.mjs>` (`ANON=1` for signed out; read the file for what a step can do; write your steps and pictures into {scratchpad}). Move it through every case named above and to the ends of its range, press each control several times, use the keyboard, and read the numbers against the definition.
+3. `git status` must show only your summaries, the `ALSO` lines named above, and your widget files. (`.claude/launch.json`, `problems/syllabus/linalg.md` and four untracked folders in `problems/` were there before you, leave them; the same for changes in the question files.)
+
+Final message: what verify and the tests said, the number of English words of each summary, what you tried on each widget and what you did not, what a question needs that you left out and why, and anything in a question, a hint or in a concept that stands in for a summary that looked wrong to you on the way (you do not change it). No text of the summaries.
