@@ -25,8 +25,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A gray-level histogram has two pixels at {{ low }}, three at {{ high }}, and zeros elsewhere. Which is the full range of best integer Otsu thresholds?",
-    "vi": "Biểu đồ tần suất có hai điểm ảnh ở mức xám {{ low }}, ba ở mức {{ high }}, các mức khác không có. Toàn bộ các ngưỡng nguyên tốt nhất theo Otsu nằm trong khoảng nào?",
+    "en": "A gray-level histogram has two pixels at {{ low }}, three at {{ high }}, and zeros elsewhere. Class 0 holds the pixels at or below the threshold. Which is the full range of best integer Otsu thresholds?",
+    "vi": "Biểu đồ tần suất có hai điểm ảnh ở mức xám {{ low }}, ba ở mức {{ high }}, các mức khác không có. Lớp 0 gồm các điểm ảnh từ ngưỡng trở xuống. Toàn bộ các ngưỡng nguyên tốt nhất theo Otsu nằm trong khoảng nào?",
 }
 RIGHT = {
     "en": "{{ low }} through {{ last }}, inclusive.",

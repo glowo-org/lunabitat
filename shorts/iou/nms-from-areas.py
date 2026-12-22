@@ -30,8 +30,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Box A scores higher than B. Their intersection area is {{ share }} and their union area is {{ union }}. With an IoU threshold of {{ t }}, which boxes does NMS keep, in order?",
-    "vi": "Hộp A có điểm cao hơn B. Diện tích phần giao là {{ share }}, phần hợp là {{ union }}. Với ngưỡng IoU {{ t }}, NMS giữ các hộp nào, theo thứ tự nào?",
+    "en": "Box A scores higher than B. Their intersection area is {{ share }} and their union area is {{ union }}. NMS removes a box only when its IoU is above {{ t }}. Which boxes does it keep, in order?",
+    "vi": "Hộp A có điểm cao hơn B. Diện tích phần giao là {{ share }}, phần hợp là {{ union }}. NMS chỉ loại một hộp khi IoU lớn hơn {{ t }}. Nó giữ các hộp nào, theo thứ tự nào?",
 }
 RIGHT = "{{ right }}"
 WRONG = [

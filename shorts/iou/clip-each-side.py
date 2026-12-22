@@ -41,8 +41,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Two boxes have a gap of {{ gap }} on the {{ 'horizontal' if axis == 0 else 'vertical' }} axis and overlap on the other axis. Which line makes their intersection area negative?",
-    "vi": "Hai hộp cách nhau {{ gap }} đơn vị theo chiều {{ 'ngang' if axis == 0 else 'dọc' }} và chồng nhau theo chiều còn lại. Dòng nào làm diện tích phần giao bị âm?",
+    "en": "Two boxes have a gap of {{ gap }} on the {{ 'horizontal' if axis == 0 else 'vertical' }} axis and overlap on the other axis. Which line has the mistake that makes their intersection area negative?",
+    "vi": "Hai hộp cách nhau {{ gap }} đơn vị theo chiều {{ 'ngang' if axis == 0 else 'dọc' }} và chồng nhau theo chiều còn lại. Dòng nào có lỗi khiến diện tích phần giao bị âm?",
 }
 LINES = [
     "`{{ lines[0] }}`",
