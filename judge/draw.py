@@ -1286,7 +1286,7 @@ class Widget:
     """An interactive component of the web (`web/src/lib/widgets/`), its settings, and a drawing to
     show until it starts (and where scripts do not run)."""
 
-    KINDS = {"gaussian", "hsv", "integral-image", "linear-map", "mix", "morphology", "otsu", "resize", "vectors"}
+    KINDS = {"box-iou", "gaussian", "hsv", "integral-image", "linear-map", "mix", "morphology", "otsu", "resize", "vectors"}
 
     # The words of the widgets that have English of their own, for a Vietnamese page (`lang="vi"`).
     _ARROWS = {"hint": "Kéo đầu hai mũi tên (hoặc chọn một đầu rồi dùng các phím mũi tên).", "reset": "Làm lại"}

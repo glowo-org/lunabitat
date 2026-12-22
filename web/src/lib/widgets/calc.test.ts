@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { gaussian, hsv, nearest, source, split, table } from './calc.ts';
+import { type Box, gaussian, hsv, nearest, overlap, place, source, split, table } from './calc.ts';
 
 const near = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
 
@@ -64,4 +64,40 @@ test('resizing reads the same pixel as nearest-resize, and each convention start
 	near(source(0, 8, 2, 'centres'), 1.5);
 	near(source(1, 8, 2, 'plain'), 4);
 	near(source(4, 3, 5, 'corners'), 2);
+});
+
+test('the overlap of two boxes, at every place on a grid, counted cell by cell', () => {
+	const cells = ([x1, y1, x2, y2]: Box) => {
+		const out = new Set<string>();
+		for (let y = y1; y < y2; y++) for (let x = x1; x < x2; x++) out.add(`${x},${y}`);
+		return out;
+	};
+	const a: Box = [2, 2, 6, 5];
+	for (const size of [[2, 2], [4, 3], [5, 1]]) for (let x = 0; x <= 8; x++) for (let y = 0; y <= 8; y++) {
+		const b: Box = [x, y, x + size[0], y + size[1]];
+		const A = cells(a), B = cells(b);
+		const inter = [...A].filter((c) => B.has(c)).length;
+		const o = overlap(a, b);
+		assert.equal(o.inter, inter);
+		assert.equal(o.union, new Set([...A, ...B]).size);
+		near(o.iou, inter / o.union);
+		assert.deepEqual(overlap(b, a), o);
+	}
+});
+
+test('boxes that touch, are apart, lie inside or on each other, or have no area', () => {
+	const a: Box = [0, 0, 4, 4];
+	assert.deepEqual(overlap(a, [4, 1, 6, 3]), { w: 0, h: 2, inter: 0, union: 20, iou: 0 });
+	assert.deepEqual(overlap(a, [6, 7, 8, 9]), { w: -2, h: -3, inter: 0, union: 20, iou: 0 }); // two gaps: not 6
+	assert.equal(overlap(a, [1, 1, 3, 3]).iou, 0.25);
+	assert.equal(overlap(a, a).iou, 1);
+	assert.equal(overlap([1, 1, 1, 1], [1, 1, 1, 1]).iou, 0);
+	near(overlap([0, 0, 2, 2], [1, 1, 3, 3]).iou, 1 / 7); // the example of box-iou
+});
+
+test('a moved box keeps its size and stays inside', () => {
+	const b: Box = [4, 3, 7, 6];
+	assert.deepEqual(place(b, 2, 1, 11, 7), [2, 1, 5, 4]);
+	assert.deepEqual(place(b, -5, -1, 11, 7), [0, 0, 3, 3]);
+	assert.deepEqual(place(b, 99, 99, 11, 7), [8, 4, 11, 7]);
 });
