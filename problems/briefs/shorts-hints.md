@@ -12,7 +12,7 @@ You are the hint writer for the short questions of Lunabitat (repo /home/glowo/P
 
 **How to work.**
 1. Read shorts/README.md (sections "Hints" and "Who writes them") and the docstring of judge/shorts.py (the fields, the templates).
-2. Go skill by skill. For each question, first answer it yourself from {scratchpad}/hint-sheet.md (one or two versions, no keys), and notice what you had to recall and in which order, and where somebody could get stuck. Only then open its file, and write the hints out of that. If the text did not let you answer, or your answer differs from the key, do not paper over it with a hint: note it for your report.
+2. Go skill by skill. For each question, first answer it yourself from {scratchpad}/hint-sheet.md (one or two versions, no keys; the pictures of questions with figures are in {scratchpad}/pictures/, `<skill>--<name>-<version>-<lang>.png`, without keys too), and notice what you had to recall and in which order, and where somebody could get stuck. Only then open its file, and write the hints out of that. If the text did not let you answer, or your answer differs from the key, do not paper over it with a hint: note it for your report.
 3. Append to the file, at its end, in this form (raw strings or doubled backslashes for LaTeX, as elsewhere in the file):
 ```python
 HINTS = [
@@ -22,6 +22,6 @@ HINTS = [
 ```
 4. `uv run judge/judge.py verify-shorts <skill>` after each skill; its only error left may be `no _summary.py, which See why opens`, which waits for another agent (it refuses a missing or too long hint, and a number question whose hint contains the answer while the question does not). At the end run it on the four skills: "{n} questions, {m} errors", those of the missing `_summary.py`.
 5. Read your hints once more as the learner, rendered: `uv run judge/judge.py shorts <skill>` prints every version with `hints` in both languages. Look at several versions of each, above all where you used templates.
-6. `git diff --stat` must show only files of those four folders, and `git diff` only added HINTS blocks.
+6. `git diff --stat` must show only files of those four folders, and `git diff` only added HINTS blocks. ({What was changed or untracked before the agent came}: not yours, leave them.)
 
 Final message: the result of verify, how many questions have one, two and three hints, the questions you could not answer from their text or found unclear (id, what is unclear, your proposal), and anything you are not sure about. No list of the hints themselves.
