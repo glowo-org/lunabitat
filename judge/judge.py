@@ -34,7 +34,8 @@ A problem lives in problems/<slug>/:
                  reviewed it, once a review was applied), shown on the problem page. What the page
                  assumes is linked, `[words](concept:id)`, to a text of concepts/ (judge/concepts.py,
                  D-022); `after_ac: [id, ...]` lists the linked ones that would give the solution
-                 away, which open once the problem is accepted
+                 away, which open once the problem is accepted; `assumes: [id, ...]` lists the linked ones
+                 that are in its `skills` but that another problem teaches: it only uses them, they are open
     gen.py       tests() -> list of dicts of keyword arguments (numpy arrays or scalars), seeded;
                  keys starting with "_" are hidden ground truth: passed to check.py, never to the solution
     ref.py       the reference solution
@@ -269,7 +270,7 @@ def list_problems() -> list[dict]:
                 # load_problem merged checkpoint 0 into p: the problem's own title and gist win,
                 # and its skills are its own plus every checkpoint's
                 own, _ = parse_frontmatter((folder / "problem.md").read_text(encoding="utf8"))
-                p.update({k: own[k] for k in ("title", "gist", "after_ac") if k in own})
+                p.update({k: own[k] for k in ("title", "gist", "after_ac", "assumes") if k in own})
                 p["skills"] = sorted({*catalog.skills_of(own), *(s for c in steps for s in catalog.skills_of(c))})
                 p["libraries"] = sorted({g for c in steps for g in c["libraries"]})
             texts = [p["statement"]]
@@ -1027,6 +1028,13 @@ def _translation_errors(slug: str) -> list[str]:
     return errors[:8]
 
 
+def _taught_elsewhere(skill: str, slug: str) -> bool:
+    """Whether another problem declares the skill, in its overview or in a checkpoint."""
+    return any(skill in catalog.skills_of(parse_frontmatter(f.read_text(encoding="utf8"))[0])
+               for d in PROBLEMS.iterdir() if d.name != slug and (d / "problem.md").is_file()
+               for f in _pages(d.name) if f.name != "after.md")
+
+
 def _pages(slug: str) -> list[Path]:
     """The files a problem's pages come from, in English: the overview, then each checkpoint's brief and after."""
     folder = PROBLEMS / slug
@@ -1035,11 +1043,12 @@ def _pages(slug: str) -> list[Path]:
 
 def _concept_errors(slug: str) -> list[str]:
     """The concepts the pages link (D-022): each exists and is linked once per page, a translation links
-    the same ones, and one that is a skill of the problem, or gives its solution away, is in `after_ac`."""
+    the same ones. One that is a skill of the problem is in `assumes` when another problem teaches it and
+    this one only uses it, else in `after_ac`, like one that gives the solution away."""
     folder = PROBLEMS / slug
     known = {i for i, _ in concepts.files(CONCEPTS, SHORTS)}
     own, _ = parse_frontmatter((folder / "problem.md").read_text(encoding="utf8"))
-    shut = own.get("after_ac") or []
+    shut, used = own.get("after_ac") or [], own.get("assumes") or []
     errors, linked = [], set()
     skills = set(catalog.skills_of(own))
     for f in _pages(slug):
@@ -1053,7 +1062,11 @@ def _concept_errors(slug: str) -> list[str]:
             t = translated(f, lang)
             if t != f and sorted(concepts.links(parse_frontmatter(t.read_text(encoding="utf8"))[1])) != sorted(found):
                 errors.append(f"{t.relative_to(PROBLEMS)}: links other concepts than {f.name}")
-    errors += [f"{slug}: links {i}, a skill it trains itself: leave the link out, or name it in `after_ac`" for i in sorted((linked & skills) - set(shut))]
+    errors += [f"{slug}: links {i}, one of its own skills: in `assumes` if another problem teaches it and this one only uses it; "
+               "if this one teaches it, leave the link out, or name it in `after_ac`" for i in sorted((linked & skills) - {*shut, *used})]
+    errors += [f"{slug}: assumes {i}, but {why}" for i in used for why in [
+        "no page links it" if i not in linked else "it is not in its `skills`: a link is enough" if i not in skills
+        else "it is in `after_ac` too" if i in shut else "no other problem teaches it" if not _taught_elsewhere(i, slug) else None] if why]
     errors += [f"{slug}: after_ac names {i}, which no page links" for i in sorted(set(shut) - linked)]
     return errors
 

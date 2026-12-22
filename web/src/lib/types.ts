@@ -71,6 +71,8 @@ export type Problem = {
 	variants?: number;
 	/** Concepts its pages name that would give its solution away: they open once it is solved (D-022). */
 	after_ac?: string[];
+	/** Skills of the problem that it only uses and another one teaches: their concepts are open (D-022). */
+	assumes?: string[];
 	/** Drawings its pages name, `![caption](figure:name)` → SVG or widget HTML (D-020): from `judge.py
 	 * list` for the overview and the pages of a problem without variants, from `judge.py page` for a variant. */
 	figures?: Record<string, string>;

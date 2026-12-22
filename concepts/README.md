@@ -24,4 +24,4 @@ Before you write one, read the list: `uv run judge/judge.py concept-catalog` pri
 
 ## A concept that would give a solution away
 
-A problem names the algorithm that solves it, and lists it in `after_ac:` of its `problem.md`: the link shows with a lock and opens once the problem is accepted. The skills of a problem are shut the same way. The concept itself is written as any other: elsewhere it is a plain prerequisite.
+A problem names the algorithm that solves it, and lists it in `after_ac:` of its `problem.md`: the link shows with a lock and opens once the problem is accepted. The skills a problem teaches are shut the same way. A skill it only uses, and another problem teaches, is a prerequisite: link it, and list it in `assumes:` of the `problem.md`, which opens it (`sobel-magnitude` teaches the gradient and assumes `cross-correlation`, which `conv2d-same` teaches). The concept itself is written as any other: elsewhere it is a plain prerequisite.

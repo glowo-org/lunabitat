@@ -36,11 +36,11 @@ export async function listConcepts(): Promise<Map<string, Concept>> {
 }
 
 /**
- * The concepts that stay shut while a problem is unsolved: the skills it trains, and those it names in
- * `after_ac` because they give its solution away.
+ * The concepts that stay shut while a problem is unsolved: the skills it teaches, and those it names in
+ * `after_ac` because they give its solution away. A skill it only uses (`assumes`) is open.
  */
-export function shutBy(p: Pick<Problem, 'skills' | 'after_ac'>, solved: boolean): Set<string> {
-	return new Set(solved ? [] : [...(p.skills ?? []), ...(p.after_ac ?? [])]);
+export function shutBy(p: Pick<Problem, 'skills' | 'after_ac' | 'assumes'>, solved: boolean): Set<string> {
+	return new Set(solved ? [] : [...(p.skills ?? []).filter((s) => !p.assumes?.includes(s)), ...(p.after_ac ?? [])]);
 }
 
 /** One concept as the panel shows it, opened from the problem `from` or from elsewhere. */

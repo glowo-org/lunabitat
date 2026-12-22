@@ -14,7 +14,8 @@ The summary of a skill, `shorts/<skill>/_summary.py`, is a concept too: its id i
 A page links a concept with `[the words it uses](concept:id)`, once, where the concept first appears; a
 concept links others the same way. The words need not be the concept's title.
 
-A problem never links a concept it teaches or tests: its own skills stay shut until it is solved. What
+A problem never links a concept it teaches or tests: its own skills stay shut until it is solved, except
+those it only uses, which another problem teaches: `assumes: [id, …]` in its problem.md opens them. What
 would give its solution away (an algorithm that solves it) may be named, and goes into `after_ac: [id, …]`
 of its problem.md: the link shows, and opens once the problem is accepted.
 
