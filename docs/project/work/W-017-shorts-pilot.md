@@ -6,7 +6,7 @@ summary: The 10-30 second questions of F-012 are built and live with 98 question
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021]
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 **Goal**: F-012 option A. Serves F-005.
 
@@ -19,11 +19,11 @@ updated: 2026-12-22
 **See why, second reader** (2026-12-18): an Opus reviewer found 18 things in the widgets (six real faults, no wrong number in the texts) and a fresh Opus agent applied them, checking the problem pages with LinearMap and the page after a right answer too. The two widgets it had left, Vectors and LinearMap, are finished (PR #50).
 
 **Next: widen the bank** (the owner, 2026-12-22): (1) a prompt for GPT-6.2 Sol, which the owner sends; (2) then an Opus agent for more. The skills of the two must not overlap; always review (`shorts/README.md`: one agent, one job).
-- **The prompt is written, the owner has not sent it yet**: `data/drafts/shorts/brief-gpt-6.2-sol-2.md`, 32 questions on `border-handling`, `scatter-add`, `histogram`, `iou`, on branch `gpt/shorts-borders-counting-iou`. Skills the owner learnt first (November) that need no figure. It is the old brief with only these changes: four skills and a commit for each; no figures; only what the problems teach (last time one question was on Dice, which none does); the questions not to repeat; what the check prints without hints and summaries, `32 questions, 36 errors`. All it reads is on `main`. Once the owner approves it, save it in the repository.
-- When GPT hands in: a hint writer, a summary writer (not for `histogram`, see below), a reviewer, one after the other.
+- **GPT-6.2 Sol handed in its 32 questions** (2026-12-23) on `border-handling`, `scatter-add`, `histogram`, `iou`; its commits are on the local branch `claude/shorts-borders-counting-iou`, the machine checks pass. Prompt: `data/drafts/shorts/brief-gpt-6.2-sol-2.md`.
+- **Under way**, one agent after the other, with the prompts of 2026-12-18 word for word but for names, numbers and paths: (1) hints; (2) summaries of `border-handling`, `scatter-add`, `iou` (no earlier prompt: a new one after that of the concepts); (3) one review of questions, hints and summaries, with the concept `histogram`; then the review is applied. Once the owner approves the result, save these prompts in `problems/briefs/`.
 - Proposed for Opus after that: `separable-filter`, `sliding-windows`, `cross-correlation`, `image-moments` (learnt, and some want figures); then `dot-product`, `vector-projection`, `matrix-product`, `transpose` as the owner solves their problems.
 - Trained but without questions, linear algebra (the owner is learning `matrix-product`): `dot-product`, `vector-projection`, `cross-product`, `matrix-product`, `transpose`, `elimination`, `rank-nullspace`, `matrix-inverse`, `determinant`, then blocks 4 and 5. In CV about sixty; most problems train `border-handling`, `cnn-training`, `homogeneous-coordinates`, `cross-correlation`, `scatter-add`, `image-gradient`, `histogram`, `iou`. Thin: `nearest-interpolation` 4, `pixel-centres` 6; the others have 8. Ask the owner which first.
-- **Settle before the new questions land** (it does not touch GPT's part): a skill's `_summary.py` is a concept with the skill as its id, and verify refuses the same id in `concepts/` and `shorts/`. These skills have a concept already: `broadcasting`, `connected-components`, `convolution-theorem`, `cross-correlation`, `dot-product`, `histogram`, `homogeneous-coordinates`, `least-squares`. [Let "See why" open the one in `concepts/`, and ask for no `_summary.py` where it exists; no second text.]
+- A skill that has a concept of its name in `concepts/` needs no `_summary.py` (settled 2026-12-23): `broadcasting`, `connected-components`, `convolution-theorem`, `cross-correlation`, `dot-product`, `histogram`, `homogeneous-coordinates`, `least-squares`.
 - New since the last brief: `ALSO` in a summary; everything written for agents is in English; a gate no longer makes a skill learnt (F-010), so fewer skills may be asked than before.
 
 **What was learnt**:

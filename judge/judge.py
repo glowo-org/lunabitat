@@ -1354,7 +1354,7 @@ def look_up_concepts(command: str, args: list[str]) -> int:
 def verify_shorts(only: list[str]) -> bool:
     """The short questions: judge/shorts.py says what each must hold to."""
     topics, _ = catalog.load_syllabus(SYLLABUS)
-    return shorts.verify(SHORTS, {s for t in topics for s in t["skills"]}, only)
+    return shorts.verify(SHORTS, {s for t in topics for s in t["skills"]}, CONCEPTS, only)
 
 
 if __name__ == "__main__":
