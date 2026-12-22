@@ -136,6 +136,11 @@ def wrapped_signature(statement: str, entry: str, name: str) -> list[str]:
     return out
 
 
+def gates_of(topics: list[dict]) -> set[str]:
+    """The problems that check a whole block (F-010): they count for the block, not as practice of its skills."""
+    return {t["gate"] for t in topics if t["gate"]}
+
+
 def check(problems: list[dict], syllabus: Path, all_slugs: set[str] | None = None) -> list[str]:
     """Why each problem does not fit the catalog (no gist, no skills, a skill not in the syllabus),
     and what is wrong with the syllabus itself, including a block's gate that is no problem."""
@@ -191,10 +196,13 @@ def catalog(problems: list[dict]) -> str:
 
 def coverage(problems: list[dict], syllabus: Path) -> str:
     """Per subject and topic of the syllabus, each skill with the problems that train it; a skill
-    with none is a gap. A block shows its gate, or that it has none yet."""
+    with none is a gap. A block shows its gate, or that it has none yet; a gate trains no skill (F-010)."""
     topics, _ = load_syllabus(syllabus)
+    gates = gates_of(topics)
     by_skill: dict[str, list[dict]] = {}
     for p in problems:
+        if p["slug"] in gates:
+            continue
         for s in skills_of(p):
             by_skill.setdefault(s, []).append(p)
     known = all_skills(topics)

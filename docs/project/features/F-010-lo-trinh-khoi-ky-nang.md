@@ -8,14 +8,16 @@ status: building
 version: v3
 area: problems
 links: [I-002, D-013, D-014, D-016, F-001]
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 **Problem**: Bạn "không biết học gì tiếp" (I-002), và không biết đã vững một chủ đề chưa.
 
 **Story**: "không biết học gì tiếp", "thấy rõ mình tiến bộ".
 
-**Cách làm**: Kỹ năng ghi kỹ năng cần học trước. Khối gom 3–6 kỹ năng gần nhau, có mục tiêu, link đọc thêm (không bài giảng), bài luyện dễ đến khó (bài đầu dẫn từng bước), và một bài chốt: lượt làm nhiều nấc, mỗi nấc một kỹ năng, với biến thể chưa gặp (F-011). Qua thì khối "vững"; trượt thì biết trượt ở kỹ năng nào, luyện rồi thi lại với biến thể khác. Làm thẳng bài chốt để bỏ qua khối đã biết. Khoá mềm: khối chưa đủ nền vẫn mở, chỉ bị đánh dấu. Lộ trình đi qua bản đồ kỹ năng chung (D-016).
+**Cách làm**: Kỹ năng ghi kỹ năng cần học trước. Khối gom 3–6 kỹ năng gần nhau, có mục tiêu, link đọc thêm (không bài giảng), bài luyện dễ đến khó (bài đầu dẫn từng bước), và một bài chốt: lượt làm nhiều nấc, mỗi nấc một kỹ năng, với biến thể chưa gặp (F-011). Qua thì khối được đánh dấu đã học; trượt thì biết trượt ở kỹ năng nào, luyện rồi thi lại với biến thể khác. Làm thẳng bài chốt để bỏ qua khối đã biết. Khoá mềm: khối chưa đủ nền vẫn mở, chỉ bị đánh dấu. Lộ trình đi qua bản đồ kỹ năng chung (D-016).
 
 **Owner chọn**: A (2026-12-10), thay vì khoá cứng (B) hay đếm số bài AC (C).
+
+**Bạn đổi** (2026-12-22): bài chốt chỉ đánh dấu khối là đã học, không gắn với kỹ năng: không nằm trong danh sách bài luyện, không đổi màu kỹ năng, không tính vào trí nhớ (M-009). Nếu bài chốt làm mọi kỹ năng thành vững thì người học dễ lười ôn.
 
 **Giao diện** (bạn chọn 2026-12-18): lưới kỹ năng tô màu theo tiến độ.

@@ -12,6 +12,6 @@ Parsed by `judge/catalog.py`. The subject id is the file name.
 - A block's own lines, before its skills:
   - `goal: …` (required for a block): what the learner can do once the block is done.
   - `read: …`: where to read about it; Lunabitat has no lectures.
-  - `gate: <slug>`: the problem that checks the whole block, once it is written.
+  - `gate: <slug>`: the problem that checks the whole block, once it is written. It marks the block as learnt and counts for nothing else: it is no practice of the skills it checks (`coverage` leaves it out), and says nothing about their memory.
 - `- id: what it is` is a skill. It may end with `· after: a, b`: the skills to learn first, from any subject. Verify checks that every id exists and that the prerequisites have no cycle.
 - Other lines are free text.

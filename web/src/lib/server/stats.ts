@@ -9,7 +9,7 @@ export async function statsFor(userId: number, now = Date.now()): Promise<Stats>
 	const [history, answers, topics, after] = await Promise.all([historyOf(userId), shortAnswers(userId), listTopics(), buildsOn()]);
 	const problems = [...history.problems.values()];
 	const subjects = Object.fromEntries(topics.flatMap((t) => Object.keys(t.skills).map((id) => [id, t.subject])));
-	const trained = new Set(problems.flatMap((p) => [...(p.skills ?? []), ...(p.checkpoints ?? []).flatMap((c) => c.skills ?? [])]));
+	const trained = new Set(problems.filter((p) => !history.gates.has(p.slug)).flatMap((p) => [...(p.skills ?? []), ...(p.checkpoints ?? []).flatMap((c) => c.skills ?? [])]));
 	return statistics({
 		now,
 		runs: history.rows,

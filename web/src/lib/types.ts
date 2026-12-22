@@ -198,8 +198,10 @@ export type Entry = { kind: 'submission'; at: string; submission: Submission } |
 
 // ---- the roadmap (F-010): built by lib/server/roadmap.ts
 
-export type SkillState = 'solid' | 'practised' | 'tried' | 'failed' | 'open' | 'gap';
-export type TopicState = 'solid' | 'progress' | 'ready' | 'waiting' | 'coming';
+/** What the practice problems of a skill say; a block's gate says nothing about it. */
+export type SkillState = 'practised' | 'tried' | 'open' | 'gap';
+/** learnt: its gate is passed. */
+export type TopicState = 'learnt' | 'progress' | 'ready' | 'waiting' | 'coming';
 
 export type RoadmapSkill = {
 	id: string;
@@ -209,7 +211,7 @@ export type RoadmapSkill = {
 	/** Skills that list this one in their `after`: what it opens the way to. */
 	usedBy: string[];
 	state: SkillState;
-	/** Problems that train it, easiest first. */
+	/** Problems that train it, easiest first; the gate of its block is not one. */
 	problems: string[];
 };
 
@@ -223,7 +225,7 @@ export type RoadmapTopic = {
 	/** passed, or stopped at a skill (the latest attempt has a wrong answer it has not mended) */
 	gateResult: { passed: true } | { passed: false; skill: string | null } | null;
 	state: TopicState;
-	/** The blocks of the same subject it builds on directly that are not solid yet (a soft lock: it stays open). */
+	/** The blocks of the same subject it builds on directly that are not learnt yet (a soft lock: it stays open). */
 	waitsOn: string[];
 	/** Topics of other subjects it builds on (a CV topic on linear algebra). */
 	uses: string[];

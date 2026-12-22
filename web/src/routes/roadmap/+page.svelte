@@ -26,15 +26,13 @@
 	let chosen = $derived(data.roadmap.starts[subject] ?? null);
 
 	const STATE: Record<SkillState, string> = {
-		solid: 'Solid: its block’s gate is passed',
 		practised: 'Practised: a problem with it is solved',
 		tried: 'Tried, not solved yet',
-		failed: 'The gate stopped here',
 		open: 'Not started',
 		gap: 'No problem trains it yet'
 	};
 	const TOPIC: Record<TopicState, string> = {
-		solid: 'Solid',
+		learnt: 'Learnt',
 		progress: 'In progress',
 		ready: 'Ready',
 		waiting: 'Not started',
@@ -47,7 +45,7 @@
 	let after = $derived(new Set(skill?.usedBy ?? []));
 	let all = $derived(topics.flatMap((t) => t.skills.map((id) => map.skills[id])));
 	let summary = $derived(
-		`${all.filter((k) => k.state === 'solid' || k.state === 'practised').length} of ${all.length} skills practised · ` +
+		`${all.filter((k) => k.state === 'practised').length} of ${all.length} skills practised · ` +
 			`${all.filter((k) => k.state === 'gap').length} without a problem yet`
 	);
 
@@ -59,7 +57,7 @@
 	}
 
 	function practised(ids: string[]) {
-		return ids.filter((id) => ['solid', 'practised'].includes(map.skills[id].state)).length;
+		return ids.filter((id) => map.skills[id].state === 'practised').length;
 	}
 </script>
 
@@ -107,7 +105,7 @@
 						</div>
 					{/if}
 					{#if t.waitsOn.length}
-						<div class="small muted">Builds on {t.waitsOn.join(', ')}, not solid yet</div>
+						<div class="small muted">Builds on {t.waitsOn.join(', ')}, not learnt yet</div>
 					{:else if t.uses.length}
 						<div class="small muted">Uses: {t.uses.join(', ')}</div>
 					{/if}
@@ -266,14 +264,13 @@
 		font-weight: 600;
 		color: var(--muted);
 	}
-	.kicker.state-solid {
+	.kicker.state-learnt {
 		color: var(--ok);
 	}
 	.kicker.state-progress,
 	.kicker.state-ready {
 		color: var(--accent);
 	}
-	.kicker.state-failed,
 	.kicker.state-tried {
 		color: var(--warn);
 	}
@@ -324,12 +321,6 @@
 		font-size: 0.7rem;
 		opacity: 0.85;
 	}
-	.tile.solid,
-	.swatch.solid {
-		background: var(--ok);
-		border-color: var(--ok);
-		color: #fff;
-	}
 	.tile.practised,
 	.swatch.practised {
 		background: #dcf1dc;
@@ -341,12 +332,6 @@
 		background: #fdf0dc;
 		border-color: #f0c27a;
 		color: #7a4300;
-	}
-	.tile.failed,
-	.swatch.failed {
-		background: #fdecec;
-		border-color: var(--bad);
-		color: #9b1c1c;
 	}
 	.tile.gap,
 	.swatch.gap {
