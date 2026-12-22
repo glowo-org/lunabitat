@@ -93,7 +93,7 @@ def _product(A, B, i, j, names):
     of B are shaded, and the entry they make; under it, that entry written out. The other entries
     are dim."""
     cw, ch = CELL
-    gap, left, top = 18, 46, 8
+    gap, left, top = 24, 46, 8
     C = _mul(A, B)
     xa, ya = left, top + len(B) * ch + gap
     xb = xa + len(A[0]) * cw + gap
@@ -109,8 +109,8 @@ def _product(A, B, i, j, names):
              dim=[q for q in _cells(C) if q != (i, j)])
     # guides from the row and the column to the entry they make
     yc, xc = ya + (i + 0.5) * ch, xb + (j + 0.5) * cw
-    f.segment((xa + len(A[0]) * cw + 6, yc), (xb - 6, yc), row_c, width=1.1, dashed=True)
-    f.segment((xc, top + len(B) * ch + 4), (xc, ya - 4), col_c, width=1.1, dashed=True)
+    f.segment((xa + len(A[0]) * cw + 6, yc), (xb - 6, yc), row_c, width=1.6)
+    f.segment((xc, top + len(B) * ch + 4), (xc, ya - 4), col_c, width=1.6)
     f.label((xa - 12, ya + len(A) * ch / 2), names[0], "ink", anchor="end")
     f.label((xb - 12, top + len(B) * ch / 2), names[1], "ink", anchor="end")
     f.label((xb + len(B[0]) * cw + 12, ya + len(A) * ch / 2), names[2], "ink", anchor="start")
