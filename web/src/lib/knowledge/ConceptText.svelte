@@ -41,7 +41,7 @@
 			text-align: left;
 		}
 		.katex-display {
-			margin: 0.7rem 0;
+			margin: calc(0.7rem - 10px) 0;
 		}
 	}
 </style>

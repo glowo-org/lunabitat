@@ -164,6 +164,9 @@ textarea {
 /* a long formula scrolls by itself, not the page */
 .katex-display {
 	overflow: auto hidden;
+	/* a column of fractions is taller than its line: room for it, taken from the margin */
+	padding-block: 10px;
+	margin-block: calc(1em - 10px);
 }
 /* A concept a page names (F-014): a press opens it in the panel beside the page. */
 .concept {
