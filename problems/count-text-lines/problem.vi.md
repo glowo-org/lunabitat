@@ -1,10 +1,8 @@
-Trước khi một công cụ OCR (chương trình biến ảnh chụp chữ thành ký tự) đọc được một trang giấy, cần tìm ra các dòng chữ trên trang đó. Bạn làm phần đầu tiên: nhìn một trang đã scan và cho biết nó có bao nhiêu dòng.
+Trước khi một công cụ OCR chuyển được trang giấy đã scan thành ký tự, bước phân tích bố cục (layout) phải tách trang đó thành từng dòng. Bạn làm phần đầu tiên: đếm số dòng chữ trên mỗi trang. Mấu chốt là cộng lượng mực trong từng hàng điểm ảnh. Nhờ vậy, trang giấy trở thành một tín hiệu một chiều, gọi là **biên dạng chiếu ngang** (horizontal projection profile), trong đó mỗi dòng chữ là một đỉnh: đếm dòng trở thành đếm đỉnh.
 
-![Một trang nhỏ, vẽ không có nhiễu. Trang này có năm dòng chữ. Dòng cuối chỉ có một từ, và nó vẫn được tính. Hai đốm (khoanh đỏ) là vết bẩn, không phải chữ.](figure:what_counts)
+![Hãy nhìn ngang, từng hàng một: hàng càng nhiều mực thì thanh của nó càng dài. Trang này có hai đốm tối và năm dòng chữ, dòng cuối chỉ có một từ.](figure:page_and_profile)
 
-**Trang giấy.** Giấy thì sáng, chữ thì tối. Một dòng là một dãy "từ" nằm ngang: các khối tối cao bằng nhau, có khoảng hở ở giữa. Có dòng dài, có dòng ngắn. Chiều cao dòng và khoảng cách giữa các dòng thay đổi theo từng trang. Trong cùng một trang, các dòng cao bằng nhau, nhưng khoảng cách giữa chúng vẫn xê dịch một chút.
-
-**Bản scan.** Máy scan gây thêm vài rắc rối. Pixel nào cũng có một ít nhiễu, độ sáng không đều trên trang, và có thể có những đốm tối nằm rải rác. Trang cũng có thể bị xoay tối đa nửa độ, nên đầu dòng có thể cao hơn hoặc thấp hơn cuối dòng vài hàng pixel.
+Trang giấy có nền sáng và chữ tối. Mỗi dòng là một dãy "từ" nằm ngang (các khối tối cao bằng nhau, có khoảng hở ở giữa), dài ngắn khác nhau; chỉ một từ đứng riêng cũng là một dòng. Chiều cao dòng và khoảng cách giữa các dòng thay đổi theo từng trang; trong cùng một trang, khoảng cách này cũng xê dịch một chút. Bản scan có thêm nhiễu, độ sáng không đều và những đốm tối rải rác (không phải chữ); trang cũng có thể bị xoay tối đa nửa độ.
 
 ## Nhiệm vụ
 
@@ -21,14 +19,4 @@ Một test đạt nếu số đếm đúng hoàn toàn trên ít nhất 95% số
 
 ## Ghi chú
 
-Cách nào đếm đúng cũng được. Một cách kinh điển là **biên dạng chiếu ngang** (horizontal projection profile): với mỗi hàng pixel của trang, hãy đo xem hàng đó có bao nhiêu mực. Bạn được mỗi hàng một con số. Mỗi dòng chữ tạo ra một đỉnh, còn phần giấy giữa hai dòng tạo ra một khoảng trống. Giờ bạn đếm đỉnh thay vì đếm dòng. Trước đó, bạn phải quyết định pixel nào là mực. Hãy nhớ đến nhiễu và độ sáng không đều.
-
-![Vẫn trang đó, bỏ các đốm đi. Hãy nhìn ngang, từng hàng một: hàng càng nhiều mực thì thanh của nó càng dài. Năm dòng, năm đỉnh.](figure:page_and_profile)
-
-Trên bản scan thật, các đỉnh không gọn gàng như vậy. Hãy nhìn xem một đốm làm gì: các hàng của nó cũng có mực, nên nó tạo ra một đỉnh tí hon của riêng mình. Một dòng ngắn cũng tạo ra một đỉnh nhỏ, nhưng đỉnh đó thì phải tính. Làm sao phân biệt đỉnh của một đốm với đỉnh của một dòng ngắn?
-
-![Phần dưới của trang, có cả các đốm. Hai đỉnh đỏ không được tính; đỉnh cam thì phải tính.](figure:speck_and_short_line)
-
-Xoay một chút cũng có ảnh hưởng. Khi trang bị xoay, hai đầu của một dòng nằm ở những hàng khác nhau, nên đỉnh của nó trải ra nhiều hàng hơn và có hai sườn dốc, còn khoảng trống tới dòng kế tiếp thì hẹp lại.
-
-![Hai dòng chạy ngang một trang rộng (phía trên) và biên dạng của chúng, với các hàng được vẽ to hơn (phía dưới). Nhìn trang thì khó thấy nửa độ, nhưng nó làm số hàng trống giữa hai đỉnh ít đi.](figure:half_degree)
+Cách nào đếm đúng cũng được. Nếu dùng biên dạng chiếu, trước hết hãy quyết định điểm ảnh nào là mực, rồi đếm các đỉnh; nhưng hãy nghĩ xem một đốm tối, một dòng ngắn hay một góc xoay nhỏ làm các đỉnh đó thay đổi thế nào.
