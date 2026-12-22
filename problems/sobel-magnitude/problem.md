@@ -5,13 +5,14 @@ rating: 900
 tags: [filtering, edges, gradient]
 similar: [conv2d-same]
 skills: [image-gradient, cross-correlation, border-handling]
+assumes: [cross-correlation]
 gist: Sobel gradient magnitude with replicate padding.
 composer: Opus 5.5
 reviewer: Opus 5.5
 tolerance: 1e-6
 samples: [0, 8]
 ---
-Edges are where brightness changes quickly, and many vision methods start by finding them. The **Sobel** operator measures the change around each pixel with two $3 \times 3$ kernels:
+Edges are where brightness changes quickly, and many vision methods start by finding them. The **Sobel** operator measures the change around each pixel with two $3 \times 3$ [kernels](concept:cross-correlation):
 
 $$
 G_x = \begin{bmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{bmatrix} \qquad G_y = \begin{bmatrix} -1 & -2 & -1 \\ 0 & 0 & 0 \\ 1 & 2 & 1 \end{bmatrix}

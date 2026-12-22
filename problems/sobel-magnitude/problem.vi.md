@@ -1,4 +1,4 @@
-Cạnh (edge) là nơi độ sáng thay đổi nhanh, và nhiều phương pháp thị giác máy tính bắt đầu bằng việc tìm cạnh. Toán tử **Sobel** đo mức thay đổi quanh mỗi điểm ảnh bằng hai kernel $3 \times 3$:
+Cạnh (edge) là nơi độ sáng thay đổi nhanh, và nhiều phương pháp thị giác máy tính bắt đầu bằng việc tìm cạnh. Toán tử **Sobel** đo mức thay đổi quanh mỗi điểm ảnh bằng hai [kernel](concept:cross-correlation) $3 \times 3$:
 
 $$
 G_x = \begin{bmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{bmatrix} \qquad G_y = \begin{bmatrix} -1 & -2 & -1 \\ 0 & 0 & 0 \\ 1 & 2 & 1 \end{bmatrix}
