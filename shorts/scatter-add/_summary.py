@@ -1,6 +1,7 @@
 """scatter-add, in short: what See why opens."""
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Scatter-add", "vi": "Cộng dồn theo chỉ số (scatter-add)"}
 ALSO = ["scatter", "np.add.at", "index_add", "unbuffered add"]

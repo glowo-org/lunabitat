@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -32,7 +33,7 @@ def check(p):
 
 ASK = {
     "en": "`idx` holds the bin indices of two pixels, {{ idx[0] }} and {{ idx[1] }}. `counts` must have {{ bins }} entries, one for each bin, even the empty ones. Which line makes it too short?",
-    "vi": "`idx` chứa chỉ số khoảng (bin) của hai điểm ảnh, {{ idx[0] }} và {{ idx[1] }}. `counts` phải có {{ bins }} phần tử, mỗi khoảng một phần tử, kể cả khoảng trống. Dòng nào làm nó bị thiếu?",
+    "vi": "`idx` chứa chỉ số khoảng (bin) của hai điểm ảnh, {{ idx[0] }} và {{ idx[1] }}. `counts` phải có {{ bins }} phần tử, mỗi khoảng một phần tử, kể cả khoảng trống. Dòng nào làm `counts` thiếu phần tử?",
 }
 LINES = [
     "`{{ lines[0] }}`",

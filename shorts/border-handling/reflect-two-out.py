@@ -29,7 +29,7 @@ SLIPS = [
     ("edge", {"en": "That is replicate padding, which copies the edge pixel to every position outside.", "vi": "Đó là đệm lặp biên, chép điểm biên ra mọi vị trí bên ngoài."}),
 ]
 WHY = {
-    "en": "The first outside value mirrors the first pixel in from the edge. The second mirrors the next pixel in.",
+    "en": "The first position outside takes the value of the pixel next to the edge pixel. The second takes the value one pixel further in.",
     "vi": "Vị trí thứ nhất ngoài mép lấy giá trị của điểm ảnh kề điểm biên, ở phía trong ảnh. Vị trí thứ hai lấy giá trị của điểm ảnh tiếp theo vào phía trong.",
 }
 HINTS = [

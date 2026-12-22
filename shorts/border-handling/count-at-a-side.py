@@ -20,8 +20,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A {{ k }} by {{ k }} window is centred on a pixel in the top row. It sticks out of the image only at the top. How many of its positions are inside the image?",
-    "vi": "Cửa sổ {{ k }} × {{ k }} có tâm ở một điểm ảnh trên hàng đầu và chỉ thò ra ngoài ảnh ở phía trên. Có bao nhiêu vị trí của cửa sổ nằm trong ảnh?",
+    "en": "{{ 'An' if k == 11 else 'A' }} {{ k }} by {{ k }} window is centred on a pixel in the top row. It sticks out of the image only at the top. How many of its positions are inside the image?",
+    "vi": "Cửa sổ {{ k }} × {{ k }} có tâm ở một điểm ảnh trên hàng đầu và chỉ thò ra ngoài ảnh ở phía trên. Có bao nhiêu vị trí trong cửa sổ nằm trong ảnh?",
 }
 ANSWER = "answer"
 SLIPS = [

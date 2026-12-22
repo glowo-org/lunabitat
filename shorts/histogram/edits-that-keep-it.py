@@ -1,7 +1,8 @@
 """Edits of an image that leave its gray-level histogram as it was."""
 KIND = "multi"
-SECONDS = 25
+SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 # The edits on offer: the text of each and, where it can change the histogram, its slip.
 EDITS = {

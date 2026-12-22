@@ -46,6 +46,6 @@ WHY = {
 }
 HINTS = [
     {"en": "Start with the shared part. From which x to which x do both boxes reach? And from which y to which y?", "vi": "Bắt đầu từ phần giao. Cả hai hộp cùng phủ từ x nào đến x nào? Và từ y nào đến y nào?"},
-    {"en": "They share x from {{ x[0] }} to {{ x[1] }}, and y from {{ y[0] }} to {{ y[1] }}. That gives the shared area. What is the area of each box?", "vi": "Hai hộp chung nhau x từ {{ x[0] }} đến {{ x[1] }}, và y từ {{ y[0] }} đến {{ y[1] }}. Từ đó có diện tích phần giao. Diện tích từng hộp là bao nhiêu?"},
+    {"en": "They share x from {{ x[0] }} to {{ x[1] }}, and y from {{ y[0] }} to {{ y[1] }}. That gives the shared area. What is the area of each box?", "vi": "Phần giao có x từ {{ x[0] }} đến {{ x[1] }}, và y từ {{ y[0] }} đến {{ y[1] }}. Từ đó tính được diện tích phần giao. Diện tích từng hộp là bao nhiêu?"},
     {"en": "For the union, add the areas of A and B and take the shared area away once. Then divide the shared area by the union.", "vi": "Để có phần hợp, cộng diện tích A và B rồi trừ đi diện tích phần giao một lần. Sau đó lấy phần giao chia cho phần hợp."},
 ]

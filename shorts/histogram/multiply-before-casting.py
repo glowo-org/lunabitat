@@ -32,8 +32,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The histogram should use `v * {{ bins }} // 256` for each pixel. Which line overflows before the bin index is computed?",
-    "vi": "Biểu đồ tần suất dùng công thức `v * {{ bins }} // 256` cho mỗi điểm ảnh. Dòng nào làm tràn số trước khi tính chỉ số khoảng (bin)?",
+    "en": "Image pixels come as `uint8`. This code should count them with the bin index `v * {{ bins }} // 256`. Which line has the mistake?",
+    "vi": "Điểm ảnh của ảnh vốn có kiểu `uint8`. Đoạn mã này phải đếm chúng theo chỉ số khoảng (bin) `v * {{ bins }} // 256`. Dòng nào sai?",
 }
 LINES = [
     "`{{ lines[0] }}`",

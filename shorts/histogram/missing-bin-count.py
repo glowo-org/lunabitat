@@ -33,7 +33,7 @@ ASK = {
 }
 ANSWER = "answer"
 SLIPS = [
-    ("known", {"en": "That is the sum of the three known counts. The missing one is what they lack to reach the number of pixels.", "vi": "Đó là tổng ba số đếm đã biết. Số còn thiếu là phần chúng còn cách số điểm ảnh của ảnh."}),
+    ("known", {"en": "That is the sum of the three known counts. The missing one is what they lack to reach the number of pixels.", "vi": "Đó là tổng ba số đếm đã biết. Số còn thiếu là phần phải thêm vào để đủ số điểm ảnh của ảnh."}),
 ]
 WHY = {
     "en": "Each pixel falls into exactly one bin, so the four counts add up to the number of pixels, {{ rows }} times {{ columns }}.",

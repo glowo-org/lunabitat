@@ -2,6 +2,7 @@
 from draw import Widget
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "IoU of two boxes", "vi": "IoU của hai hộp"}
 ALSO = ["intersection over union", "Jaccard index", "box overlap"]

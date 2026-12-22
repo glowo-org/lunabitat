@@ -9,7 +9,8 @@ def make(rng):
     target = int(rng.integers(1, 4))
     edge = 64 * target
     below, last, inside = [(1, 1, 1), (1, 1, 2), (1, 2, 1), (1, 2, 2), (1, 3, 1), (2, 1, 1), (2, 1, 2), (2, 2, 1)][int(rng.integers(8))]
-    pixels = [edge - 2] * below + [edge - 1] * last + [edge + 1] * inside
+    low = [edge - 2, *(edge - rng.integers(3, 9, below - 1)).tolist()]
+    pixels = low + [edge - 1] * last + (edge + rng.integers(0, 10, inside)).tolist()
     pixels = rng.permutation(pixels).tolist()
     return {"pixels": pixels, "target": target, "answer": last + inside, "before": inside, "all": len(pixels)}
 
@@ -28,7 +29,7 @@ ASK = {
 }
 ANSWER = "answer"
 SLIPS = [
-    ("before", {"en": "That is the count before the 1 is added.", "vi": "Đó là số đếm trước khi cộng 1."}),
+    ("before", {"en": "That leaves out the pixels of value {{ 64 * target - 1 }}. Adding 1 makes them {{ 64 * target }}, the first value of bin {{ target }}.", "vi": "Như vậy là bỏ sót các điểm ảnh có giá trị {{ 64 * target - 1 }}. Cộng 1 thì chúng thành {{ 64 * target }}, giá trị đầu tiên của khoảng {{ target }}."}),
     ("all", {"en": "Not every pixel gets there: {{ 64 * target - 2 }} plus 1 is still below {{ 64 * target }}.", "vi": "Không phải điểm ảnh nào cũng tới được đó: {{ 64 * target - 2 }} cộng 1 vẫn nhỏ hơn {{ 64 * target }}."}),
 ]
 WHY = {

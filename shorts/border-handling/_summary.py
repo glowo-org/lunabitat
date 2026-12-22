@@ -2,6 +2,7 @@
 from draw import canvas
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Borders of an image", "vi": "Xử lý biên ảnh"}
 ALSO = ["padding", "border mode", "edge handling", "boundary conditions"]

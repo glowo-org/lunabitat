@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 RIGHT_LINES = ["start = max(0, x - {r})", "stop = min(W, x + {r} + 1)", "total = row[start:stop].sum()", "mean = total / (stop - start)"]
 SLIPPED = {"start": (0, "start = x - {r}"), "stop": (1, "stop = x + {r} + 1"), "last": (1, "stop = min(W, x + {r})"), "whole": (3, "mean = total / {k}")}
@@ -53,5 +54,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Try the first pixel of the row, one in the middle and the last one. Which pixels should count at each place? Do the lines take exactly those?", "vi": "Thử điểm ảnh đầu hàng, một điểm ở giữa và điểm cuối hàng. Ở mỗi chỗ, những điểm ảnh nào phải được tính? Các dòng có lấy đúng những điểm đó không?"},
-    {"en": "Both bounds must stay inside the row, and `stop` is one past the last pixel. The sum is divided by how many pixels were added. Which line breaks one of these?", "vi": "Hai biên phải nằm trong hàng, và `stop` đứng ngay sau điểm ảnh cuối cùng. Tổng được chia cho số điểm ảnh đã cộng. Dòng nào phạm một trong các điều này?"},
+    {"en": "Both bounds must stay inside the row, and `stop` is one past the last pixel to add. The sum is divided by how many pixels were added. Which line breaks one of these?", "vi": "Hai biên phải nằm trong hàng, và `stop` đứng ngay sau điểm ảnh cuối cùng cần cộng. Tổng được chia cho số điểm ảnh đã cộng. Dòng nào phạm một trong các điều này?"},
 ]
