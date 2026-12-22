@@ -17,7 +17,7 @@ Read `{scratchpad}/brief.md` first: it is your brief. You write the **concepts**
 
 Each file sets `TITLE`, `TEXT`, `COMPOSER = "Opus 5.6"` and, where it has one, `figures(p, lang)`. In phase 1 the `"vi"` texts must exist for the checks: copy the English there with a comment `# phase 2`. Look at every concept at the panel's width with the helper of the brief before you report.
 
-## To the agent that shortens a statement (phase 1)
+## To the agent that shortens a statement (phase 1): `convex-hull`
 
 Read `{scratchpad}/brief.md` first: it is your brief. Do **phase 1** on **`problems/convex-hull/`** ("Convex Hull of a Shape", 1300, tier 1), a one-page code problem without variants. Edit only `problem.md` and `figures.py` there (`problem.vi.md` in phase 2).
 
@@ -28,6 +28,18 @@ Concepts another agent is writing right now, for you to link: `turn-direction` (
 Here `main` itself explains prerequisites (the inequality of the turn, the steps of the monotone chain in its Note), so come out clearly below its 630 words. The order of the vertices must stay beyond doubt in words alone: the start, counter-clockwise as seen on the screen with y down, collinear points left out, the two cases without a polygon. In the Note keep what is about this problem and saves the learner a wrong turn (exact integers, only the ends of each row matter, the speed of numpy scalars in a loop), each in a sentence or two, as long as it does not give the algorithm away.
 
 Figures: one of the lesson (a shape with its hull, the vertices numbered in the order to return them is the most useful one, perhaps on the mask of the Example so that one figure does both), a second only if it earns its place. Remove from `figures.py` what the page no longer shows, once the concepts' agent has had time to copy `turns` and `one_step` (they are in git at HEAD in any case).
+
+`problem.vi.md` still belongs to the old page until phase 2, so verify complains about it (figures it names, links it lacks): expected in phase 1, and nothing else may fail.
+
+## To the agent that shortens a statement (phase 1): `contrast-stretch`
+
+Read `{scratchpad}/brief.md` first: it is your brief. Do **phase 1** on **`problems/contrast-stretch/`** ("Percentile Contrast Stretch", 900, tier 1), a one-page code problem without variants. Edit only `problem.md` and `figures.py` there (`problem.vi.md` in phase 2).
+
+What the owner said of it: "The lesson is how the percentile stretch works and why it gets rid of the hot pixel." The version on `main` "is precise, and enough to understand, as long as the learner knows the prerequisites: the min–max stretch, percentiles and clip"; the current one "spends too much on those prerequisites instead of the point of the problem".
+
+Concepts another agent is writing right now, for you to link: `min-max-stretch`, `percentile`, `clip` (until their files are there, verify says they do not exist; that is expected). What a hot pixel is fits in half a sentence. "Percentiles use numpy's default (linear interpolation)" is a convention and stays on the page.
+
+The figure of the lesson: the photo, its min–max stretch and its percentile stretch side by side (`hot_pixel` in the current `figures.py`). A second one only if it shows, at a glance, why the percentiles stay where they are while the maximum jumps, and the text cannot say it as fast. Remove from `figures.py` what the page no longer shows, once the concepts' agent has had time to copy `between_positions` (it is in git at HEAD in any case).
 
 `problem.vi.md` still belongs to the old page until phase 2, so verify complains about it (figures it names, links it lacks): expected in phase 1, and nothing else may fail.
 
@@ -64,7 +76,26 @@ Vietnamese: the `"vi"` texts and titles, and the words inside figures. Terms, th
 
 `uv run judge/judge.py verify-concepts` must pass. Look at each concept in both languages at the panel's width. Report as the brief says.
 
-## To the agent that shortened a statement, with the review (phase 2)
+## To the agent that shortened a statement, with the review (phase 2): `contrast-stretch`
+
+The review of contrast-stretch is in, nothing blocking. Do phase 2 of your brief now: these fixes, then Vietnamese.
+
+Fixes
+1. `problem.md`, the two sentences under the formula → "What matters is how many pixels are hot, not how bright they are. While fewer than about $p$ percent are, $\mathrm{hi}$ stays among the normal values, and the hot ones are clipped to 1." (The first sentence was loose: a percentile does return a brightness, and the condition came only after it.)
+2. `figures.py`, `_photo`: in the third picture the white sky of the top row merges with the white page, so the photo looks notched. Draw a thin gray frame around all three pictures.
+3. The caption, two sentences: "Red frame: the hot pixel. It leaves the min–max stretch almost black; the percentile stretch ($p = 2$) clips it, and the house is clear."
+The rest stands: no second figure, the gloss on the hot pixel stays, no note on choosing $p$.
+
+Vietnamese (`problem.vi.md`, written new from the new English page, not patched from the old translation). Terms, the same ones the concepts' agent uses now; the owner writes them this way himself:
+- min–max stretch, percentile stretch, hot pixel, clip: keep the English words, as the owner does ("phần nằm ngoài thì clip về 0 hoặc 1"; do not coin "kéo giãn", "pixel nóng").
+- percentile → "phân vị", at its first use "phân vị (percentile)".
+- pixel → "điểm ảnh" (but "hot pixel" stays).
+- linear interpolation → "nội suy tuyến tính".
+The voice of a good opening, from what the owner liked: "Min–max stretch kéo dải đó ra cả khoảng [0, 1], nhưng chỉ một hot pixel là đủ làm hỏng". Words inside the figure follow (`name(p, lang)`), and unused words go.
+
+After this `uv run judge/judge.py verify contrast-stretch` must pass with no complaint at all. Look at the page in both languages. Report as the brief says.
+
+## To the agent that shortened a statement, with the review (phase 2): `convex-hull`
 
 The review of convex-hull is in, nothing blocking; your new wording of the direction was checked against every 4×4 mask and is right where `main` was not. Do phase 2 of your brief now: these fixes, then Vietnamese.
 

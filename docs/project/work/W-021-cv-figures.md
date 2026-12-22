@@ -20,11 +20,15 @@ updated: 2026-12-22
 
 **The owner judged two of them (2026-12-22)**: `contrast-stretch` and `convex-hull` explain and draw the prerequisites at length and bury the lesson; the text on `main` is precise and enough, given a figure of the lesson. Their direction is D-022; the pilot on these two is W-022. They approved the pilot the same day: the other eight are redone with `problems/briefs/shorten.md`, and so is batch 3, once they say go. The cause was the brief: written for linear algebra, where the concept is the lesson, and AUTHORING §2 never says what the learner already knows.
 
-**Next, only after the owner has judged these ten**: batch 3, `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`; then the other tier 1-2 problems the owner has not solved, easiest first, tier 3 (7), those already solved (22).
+**For the other eight** (sizes against `main`, one page each, no checkpoints): `shorten.md` as it is. The pilot's prompts quote what the owner said of each problem; these eight have no such words, so the prompt names the lesson in the orchestrator's words instead, and the list is shown to the owner first.
+
+**Checkpoint problems**: the owner did not read them for D-022, since later pages need a submission, but said their findings may guide a fix there too (2026-12-22). `shorten.md` is written for one-page problems: propose how before touching one.
+
+**Next, once the eight are done**: batch 3, `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`; then the other tier 1-2 problems the owner has not solved, easiest first, tier 3 (7), those already solved (22).
 
 **Asked the owner on 2026-12-19, no answer yet** (nothing of it is done; my proposal in brackets):
 1. PR #51, a first attempt at these ten with other briefs, is still open [close it]. It must not be merged. The owner had it set aside so that agents do not read it: `/home/glowo/Programming/lunabitat-nhap/cv-lan-1/` (pages, tests, `draw.py` helpers, a term list, a git bundle). Take nothing from it unless the owner says so.
-2. "pixel" or "điểm ảnh": the older pages mostly say "điểm ảnh" (440 against 99), these ten "pixel" [as the older pages]. Also open: phân vùng / phân đoạn ảnh, biểu đồ tần suất / histogram, xanh lá / xanh lục, ma trận nội tham số, tiền cảnh.
+2. "pixel" or "điểm ảnh": the older pages mostly say "điểm ảnh" (440 against 99), these ten "pixel" [as the older pages; the approved pilot and `shorten.md` say "điểm ảnh"]. Also open: phân vùng / phân đoạn ảnh, biểu đồ tần suất / histogram, xanh lá / xanh lục, ma trận nội tham số, tiền cảnh.
 3. Helpers that several agents lacked in `judge/draw.py`: an image as grey cells, a picture with many pixels, a histogram, a chart with two scales, a window frame over cells [add them before batch 3, as was done during PR 42]. Full list: `data/drafts/briefs-pr42/draw-wishes.md`.
 4. `histogram-equalization`: no test catches `np.round`, which the page warns of [add `[[10, 20, 30, 30, 30, 30, 30]]` and a wrong solution].
 5. `count-coins`: an image can hold no coin, and Otsu, which the Note points to, then counts wrong; the page does not say so [one sentence].

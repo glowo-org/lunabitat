@@ -22,6 +22,6 @@ Branch `claude/cv-figures` (it holds D-022 and the pages being replaced); nothin
 
 **The owner (2026-12-22)** approved the pilot, the two statements included, and chose design B for the panel without a tree: every concept a card of its own, several at once; pressing one that is there moves to its card; with the last card closed the panel is gone. Built in `web/src/lib/knowledge/`; the folded sidebar is only its button. The designs: https://claude.ai/artifact/1JCQqkRMJbbi5KoustGYem.
 
-The briefs are in `problems/briefs/` (`shorten*.md`, `tools/`), and `problems/AUTHORING.md` §2 and §3 have the rule (**Focus**).
+The briefs are in `problems/briefs/` (`shorten*.md`, `tools/`), and `problems/AUTHORING.md` §2 and §3 have the rule (**Focus**). The pilot's agents read §2 before that paragraph was there; `shorten.md` is unchanged and wins where the two differ. After the agents, only "dây chun" became "dây thun" in two concepts by hand. The headless-browser helper is `data/drafts/tools/cdp.mjs` on the dev machine.
 
 **Next**, on the owner's word: the other eight CV problems of W-021 with `shorten.md`; then batch 3, and the four linear-algebra problems of W-016. Pushing waits for the owner too. Before the next new problem is composed, propose a line on D-022 for `problems/briefs/compose.md`, which predates it.
