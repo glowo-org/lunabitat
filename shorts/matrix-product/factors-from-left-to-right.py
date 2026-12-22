@@ -1,0 +1,41 @@
+"""The order of the factors in the product that does several steps at once."""
+KIND = "order"
+SECONDS = 20
+COMPOSER = "Opus 5.6"
+COUNT = 10
+
+STEPS_OF = {
+    "R": ("turned by $R$", "quay bằng $R$"),
+    "S": ("stretched by $S$", "kéo giãn bằng $S$"),
+    "F": ("mirrored by $F$", "lật bằng $F$"),
+    "K": ("sheared by $K$", "làm trượt bằng $K$"),
+}
+
+
+def make(rng):
+    acts = [str(s) for s in rng.permutation(list(STEPS_OF))]  # in the order in which they act
+    return {"acts": acts, "en": [STEPS_OF[s][0] for s in acts], "vi": [STEPS_OF[s][1] for s in acts], "factors": acts[::-1]}
+
+
+def check(p):
+    from itertools import permutations
+
+    import numpy as np
+
+    maps = {"R": np.array([[3, -4], [4, 3]]), "S": np.array([[2, 0], [0, 1]]), "F": np.array([[0, 1], [1, 0]]), "K": np.array([[1, 1], [0, 1]])}
+    x = np.array([[2, 7], [1, -3]])  # two points, moved step by step
+    for s in p["acts"]:
+        x = maps[s] @ x
+    good = [list(w) for w in permutations(maps) if (np.linalg.multi_dot([maps[s] for s in w]) @ [[2, 7], [1, -3]] == x).all()]
+    assert good == [p["factors"]]
+
+
+ASK = {
+    "en": "A picture is first {{ en[0] }}, then {{ en[1] }}, then {{ en[2] }}, and last {{ en[3] }}. One matrix $M$ does it all: each point $x$ goes to $Mx$. Order its factors from left to right.",
+    "vi": "Một bức hình được {{ vi[0] }} trước, rồi {{ vi[1] }}, rồi {{ vi[2] }}, và cuối cùng {{ vi[3] }}. Một ma trận $M$ làm tất cả: nó đưa mỗi điểm $x$ tới $Mx$. Xếp các thừa số của $M$ theo thứ tự từ trái sang phải.",
+}
+STEPS = ["${{ factors[%d] }}$" % k for k in range(4)]
+WHY = {
+    "en": "The vector stands on the right, so the matrix next to it acts first: $M = {{ factors | join }}$. A product names its steps from right to left.",
+    "vi": "Vectơ đứng bên phải, nên ma trận sát nó tác động trước: $M = {{ factors | join }}$. Một tích gọi tên các bước của nó từ phải sang trái.",
+}
