@@ -9,6 +9,7 @@ So now: **the statement is about its own lesson only**, close to the text on `ma
 
 ### Read first
 - `concepts/README.md`: what a concept is and how to write one. `judge/concepts.py`: the format and the checks.
+- `uv run judge/judge.py concept-catalog`: every concept there is, one line each (id, title, first sentence, what links it). Read it before you link one or write one.
 - `docs/project/decisions/D-022-de-gon-va-cua-so-khai-niem.md` (Vietnamese): the owner's four rules.
 - `problems/AUTHORING.md` §2, for **Formulas in LaTeX**, **Translations**, and the drawing rules of **Figures** (colours by role, nothing overlapping, `draw.py`'s helpers). Where §2 asks a statement to explain more (its **Voice** paragraph, "a page about something that can be drawn shows it", "every name a figure writes is defined on its page"), this brief wins.
 - `judge/draw.py`: docstring and signatures.
@@ -18,6 +19,7 @@ So now: **the statement is about its own lesson only**, close to the text on `ma
 - **The lesson first**: after two or three sentences the reader knows what this problem teaches and why it matters.
 - **A learner who knows the prerequisites solves it without pressing anything.** Every convention needed to be accepted stays on the page: which percentile rule, which way $y$ points, the start of a list, ties, special cases. A convention is stated, not explained.
 - **A prerequisite is named, not explained**, and linked once, where it first appears. The linked words are the ones the sentence needs; they need not be the concept's title.
+- **Use the concepts there are.** Look for each prerequisite in the catalog by its meaning, not only by its id: it may stand under another name. If none covers it, do not write one and do not explain it on the page: name it without a link, and say in your report which concept is missing and which words would carry the link.
 - **Never link what the problem teaches.** An algorithm that solves it is named in `## Note` in one sentence, without its steps, linked, and listed in the frontmatter: `after_ac: [id, …]`. It opens once the problem is accepted.
 - **One figure, two at the most**, each about the lesson, captions of one or two short sentences. A figure of a prerequisite belongs to its concept.
 - **Length**: at most 1.5 times `main`, captions and code apart: `python3 {scratchpad}/count.py <slug>`. Shorter is better; where `main` itself explains a prerequisite, come out below it.
@@ -33,4 +35,4 @@ So now: **the statement is about its own lesson only**, close to the text on `ma
 2. When the review comes: apply it, then **Vietnamese** (`problem.vi.md`; the `"vi"` texts of a concept), as §2 **Translations** says: natural, plain, the English term in brackets at its first use where people use it, "điểm ảnh" for pixel. The same links in both languages. Check with `--lang vi`. Report again.
 
 ### Report (short)
-What you kept, cut and moved; the word count; the figures and what each shows; what you looked at; anything that got in the way in `judge/` or `web/` (say what would help; do not edit them); the paths of the screenshots that show the result. In phase 2 also three to five Vietnamese terms you were unsure of.
+What you kept, cut and moved; the word count; the concepts you linked, and those that are missing; the figures and what each shows; what you looked at; anything that got in the way in `judge/` or `web/` (say what would help; do not edit them); the paths of the screenshots that show the result. In phase 2 also three to five Vietnamese terms you were unsure of.

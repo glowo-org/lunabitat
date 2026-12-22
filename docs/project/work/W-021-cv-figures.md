@@ -22,6 +22,8 @@ updated: 2026-12-22
 
 **The other eight are done** (2026-12-22, evening; the owner said go without seeing the list of lessons first), with `shorten.md` as it is, in two batches, one reviewer each. The pilot's prompts quote the owner on each problem; here the orchestrator named the lesson instead. Words against `main`, one figure each: `sobel-magnitude` 209 (1.42), `laplacian-sharpness` 200 (1.37), `histogram-equalization` 192 (1.31), `camera-projection` 208 (1.42), `kmeans-colors` 860 (0.77), `template-ssd` 247 (1.50), `count-coins` 228 (1.38), `count-text-lines` 247 (1.29). New concepts: `cross-correlation`, `variance`, `rigid-transform`, `convolution-theorem`, `connected-components`, `float-precision`. A concept that is also a skill of the problem stays unlinked or shut, so `sobel-magnitude` and `histogram-equalization` link none. **They wait for the owner to look.**
 
+**Finding the concepts there are** (the owner agreed, 2026-12-22; done): `judge.py concept-catalog` prints one line per concept; `shorten.md` has the writer use what exists and report what is missing, `shorten-review.md` has the reviewer look for two concepts with one meaning and for one the page forgot. First used in batch 3.
+
 **Checkpoint problems**: the owner did not read them for D-022, since later pages need a submission, but said their findings may guide a fix there too (2026-12-22). `shorten.md` is written for one-page problems: propose how before touching one.
 
 **Next, once the owner has seen the eight**: batch 3, `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`; then the other tier 1-2 problems the owner has not solved, easiest first, tier 3 (7), those already solved (22).

@@ -14,7 +14,7 @@ Then judge:
 - **Focus**: what is on the page that is not its lesson, a convention, or the task? Quote it. What on `main` was worth keeping and is gone?
 - **Meaning**: every constraint, convention and special case of `main` is still there and unchanged; `## Task`, the `def solve` line and the code of `## Example` are identical.
 - **Leaks**: nothing on the page, in a caption or in a concept that is open before the problem is solved gives its solution away. `after_ac` holds what would.
-- **Concepts**: true (work the examples and the signs out yourself, both ways of y); general, with no trace of one problem; the first sentence enough for a reminder; within the panel's width; links where they help.
+- **Concepts**: true (work the examples and the signs out yourself, both ways of y); general, with no trace of one problem; the first sentence enough for a reminder; within the panel's width; links where they help. Against `uv run judge/judge.py concept-catalog`: does a new one say what another already says under a different name? Does a page lean on a concept that exists and is not linked, or on one that is missing?
 - **Figures**: true to their numbers, readable, about the lesson; captions short.
 - **Language**: plain English, no idioms; nothing vague or said twice.
 - **Checks**: `uv run judge/judge.py verify contrast-stretch convex-hull` (complaints about `problem.vi.md` are expected now) and `verify-concepts`; `gen.py`, `ref.py`, `visual.py`, `wrong/` untouched (`git status`); `python3 {scratchpad}/count.py <slug>`.
