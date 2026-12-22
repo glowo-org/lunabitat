@@ -272,7 +272,10 @@
 
 				<div class="report">
 					{#if !reporting}
-						<button class="link" onclick={() => (reporting = true)}>Not clear, or something wrong?</button>
+						<div class="foot">
+							<button class="link" onclick={() => (reporting = true)}>Not clear, or something wrong?</button>
+							{#if result?.composer}<span class="credit">composed by {result.composer}</span>{/if}
+						</div>
 					{:else}
 						<p>What is the matter with this question?</p>
 						<input bind:value={note} maxlength="500" placeholder="Anything to add? (optional)" aria-label="Anything to add" />
@@ -521,6 +524,19 @@
 		padding-top: 0.7rem;
 		border-top: 1px solid #eceef1;
 		font-size: 0.9rem;
+	}
+	.foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.3rem 1rem;
+	}
+	.credit {
+		margin-left: auto;
+		font-size: 0.75rem;
+		color: var(--muted);
+		opacity: 0.7;
 	}
 	.report p {
 		margin: 0 0 0.5rem;

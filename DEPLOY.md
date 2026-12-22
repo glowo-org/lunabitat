@@ -90,6 +90,8 @@ One-time setup on the Pi:
 
 7. **Make every fork pull request wait for you.** For a pull request, GitHub takes the workflow from the pull request itself, so a stranger's fork could add a job for the `pi5` label and run it on the Pi. In organization **and** repository **Settings → Actions → General**, under approval for fork pull request workflows, choose **Require approval for all external contributors**, and read the diff (`.github/workflows/` first) before pressing **Approve and run**.
 
+**After every upgrade of node on the Pi**, do steps 2 and 4 again, then restart the runner (`cd ~/actions-runner && sudo ./svc.sh stop && sudo ./svc.sh start`): both hold the path of one node version. With an old path the deploy stops at `pnpm: command not found`, and the site does not come back after a restart (IS-003).
+
 After that, merging a pull request is the deploy: watch it in the **Actions** tab. GitHub emails you when a run fails (Settings → Notifications → Actions). Runner logs: `journalctl -u 'actions.runner.*' -f`.
 
 ## Backups and the SD card (D-009)

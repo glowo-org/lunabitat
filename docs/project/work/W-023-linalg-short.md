@@ -2,16 +2,25 @@
 id: W-023
 kind: work
 title: The linear-algebra problems made short (D-022)
-summary: The owner wants the linear-algebra problems shortened like the CV ones; a trial on three (split-along-a-line, rows-and-transposes, rotate-about-centre) is done and waits for their judgement, with a new brief for multi-step problems.
+summary: A trial on three linear-algebra problems is done and on main (PR 54); the owner judges it, then its brief for multi-step problems is saved and the other problems follow, the four of PR 53 among them.
 level: tech
 status: blocked
 links: [D-022, F-010, F-014, W-016, W-021]
 updated: 2026-12-22
 ---
-**Goal**: no linear-algebra problem has been shortened yet (the owner, 2026-12-22, night). They chose the two practice problems of `matrix-product` to judge, the skill they learn next, and `split-along-a-line`, which they are solving.
+**Goal**: the owner (2026-12-22, night): no linear-algebra problem had been shortened yet. They chose the two practice problems of `matrix-product` to judge, the skill they learn next, and `split-along-a-line`, which they were solving.
 
-**Trial, done** on `claude/linalg-short` (with the gate change of F-010 under it), pushed with a PR on the owner's word, words and figures: `split-along-a-line` 2448 to 1515, 20 to 14; `rows-and-transposes` 4243 to 2017, 17 to 9; `rotate-about-centre` 4810 to 2479, 18 to 10. New concept `dot-product`. Numbers, answers and locked variants unchanged, so attempts under way go on.
+**Trial, on `main`** (PR 54), words and figures: `split-along-a-line` 2448 to 1515, 20 to 14; `rows-and-transposes` 4243 to 2017, 17 to 9; `rotate-about-centre` 4810 to 2479, 18 to 10. New concept `dot-product`. Numbers, answers and locked variants are unchanged. **Waits for the owner's judgement.**
 
-**The brief is new**: these problems were long from the start, so there is no shorter text to go back to; the page itself is the measure (about two thirds for a brief, half for a page after). Kept in `data/drafts/briefs-steps/` on the dev machine; into `problems/briefs/` once the owner approves the three. Before shortening a problem, grep its title in the bank: other problems quote its results, and those must stay (one page of `where-the-camera-stands` was corrected).
+**The brief is new**: `shorten-steps.md`, `shorten-steps-review.md`, `count-steps.py` in `data/drafts/briefs-steps/` on the dev machine; once the owner approves the three, into `problems/briefs/` with the prompts as sent (this session's transcript, 2026-12-22, 22:40 to 23:10) and a row in its README. These problems were long from the start, so the page itself is the measure: about two thirds for a brief, half for a page after, one lesson and one figure or two per page.
 
-**Next, on the owner's word**: the other linear-algebra problems, then the four of PR 53 (W-016), `response-curve-fit` with `shorten.md`.
+**Traps**
+- Other problems quote a problem's results by its title: grep the title in the bank first, and give the writer the list of facts that must stay.
+- `show(p)` values that only cut text used also break the old `*.vi.md` until phase 2.
+- One reviewer per one or two problems; let it work two variants by hand from the briefs.
+
+**Next, on the owner's word**: the other linear-algebra problems on `main`: `columns-of-a-matrix`, `mix-two-colours`, `descriptor-angles`, `build-a-transform`, `coordinates-in-a-basis`, `eliminate-by-hand`, `best-fit-by-hand`, `area-scale-and-inverse`, `cross-product-lines`, `one-map-two-bases`, `where-the-camera-stands`, `count-the-solutions`, `straighten-a-frame`, `what-a-fit-can-reach`, `lu-partial-pivoting`, and the gates `vectors-gate`, `linear-maps-gate`, `linear-systems-gate`; then the four of W-016. `response-curve-fit` (2354 words, one page) and other one-page ones take `shorten.md`, measured against their own text.
+
+Before the next new problem is composed, propose a line on D-022 for `problems/briefs/compose.md`, which predates it.
+
+**Tools on the dev machine**, `data/drafts/tools/`: `cdp.mjs` drives a headless browser signed in as the test account (`ANON=1` signed out), `press-links.mjs` opens every concept of the pages named, `verify-parts.sh` checks the whole bank in five parallel parts (about 3 minutes). `web-dev-lan` in `.claude/launch.json` (not committed) serves the LAN, on the owner's request.

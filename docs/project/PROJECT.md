@@ -23,6 +23,8 @@ Lunabitat là kho bài luyện Computer Vision kiểu Codeforces; từ v3 có th
   - Trước mỗi việc làm hàng loạt, tìm đợt tương tự đã được duyệt và dùng lại nguyên văn lời giao cùng quy trình của nó (`problems/briefs/`); chỉ thay tên bài, nhánh, đường dẫn. Báo bạn sẽ dùng lời giao nào trước khi chạy.
   - Thấy cần đổi thì đề xuất kèm lý do và chờ bạn đồng ý; làm thử một đợt nhỏ cho bạn duyệt rồi mới áp dụng rộng.
   - Lời giao mới được duyệt thì lưu vào `problems/briefs/` ngay, không để ở thư mục tạm.
+- **Kho khái niệm, lệnh tìm và mọi trao đổi với agent đều bằng tiếng Anh** (bạn nhắc 2026-12-22); tiếng Việt chỉ là phần người học đọc.
+- Bạn chọn hay đổi ý gì thì Claude ghi vào tài liệu trước khi làm: phiên có thể tự compaction giữa chừng (2026-12-22).
 - Bạn chủ yếu dùng máy tính, ít khi dùng điện thoại (bạn nhắc 2026-12-19): trên điện thoại trang chỉ cần đọc và bấm được, bớt phần không cần thiết, không tốn công làm đẹp.
 - Ít agent chạy cùng lúc (bạn nhắc 2026-11-27): nhiều agent dễ mất kiểm soát, khó fallback, nhanh cạn usage, và Fable đắt. Mặc định tối đa 3 agent cùng lúc; cần nhiều hơn thì hỏi trước. Agent soát chạy lần lượt, không bao giờ 2 agent soát cùng lúc (dễ conflict).
 
