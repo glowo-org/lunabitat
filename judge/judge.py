@@ -1336,7 +1336,9 @@ def look_up_concepts(command: str, args: list[str]) -> int:
             return 1
         parsed = [parse_frontmatter(t) for t in texts[page]]
         own = {s for meta, _ in parsed for s in catalog.skills_of(meta)}
-        print(bank.named(page, [body for _, body in parsed], own, lambda s: _taught_elsewhere(s, page)))
+        rated = sorted((p.get("rating") or 0, p["slug"], p["skills"]) for p in list_problems() if p["slug"] != page)
+        print(bank.named(f"{page} ({parsed[0][0].get('rating')})", [body for _, body in parsed], own,
+                         lambda s: next((f"{slug} {rating}" for rating, slug, skills in rated if s in skills), "")))
     if words or not page:
         print(bank.search(words) if words else bank.catalog())
     return 0

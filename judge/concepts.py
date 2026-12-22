@@ -146,9 +146,10 @@ class Bank:
         rest = [i for i in self.all if i not in shown]
         return "\n".join([*out, f"The others: {', '.join(rest)}" if rest else "That is every concept."])
 
-    def named(self, slug: str, texts: list[str], own: set[str], taught: Callable[[str], bool]) -> str:
+    def named(self, slug: str, texts: list[str], own: set[str], taught: Callable[[str], str]) -> str:
         """What the pages of a problem have to do with the bank: the concepts they link, those they name
-        without a link, and those that are a skill of the problem. `taught`: whether another problem teaches a skill."""
+        without a link, and those that are a skill of the problem. A hint: a page links only the few its lesson
+        needs. `taught`: the easiest other problem with a skill, as "slug rating", or "" when there is none."""
         linked = set(links(*texts))
         prose = _plain(re.sub(r"(?s)```.*?```", " ", "\n".join(texts)))
         out = [f"{slug} links: {', '.join(sorted(linked)) or 'nothing'}"]
@@ -156,9 +157,11 @@ class Bank:
             said = [n for n in names(i, m) if re.search(rf"(?<![a-z0-9]){re.escape(n)}(?:s|es)?(?![a-z0-9])", prose)]
             if i in linked or not (said or i in own):
                 continue
-            skill = "" if i not in own else " · a skill of the problem, " + (
-                "which others teach too: if this one only uses it, link it and list it in `assumes`" if taught(i) else "which no other problem teaches: no link")
-            out.append(f"  {'names' if said else 'does not name'} {i}{' as ' + ', '.join(said) if said else ''}{skill}")
+            by = taught(i)
+            skill = "" if i not in own else " · a skill of this problem" + (": if it only uses it, a link goes with `assumes`" if by else " that no other teaches: no link")
+            out.append(f"  {'names' if said else 'does not name'} {i}{' as ' + ', '.join(said) if said else ''}{f' · easiest with {by}' if by else ''}{skill}")
+        if len(out) > 1:
+            out.append("  Link only the few that the lesson needs.")
         return "\n".join(out)
 
     def read(self, id: str) -> str:
