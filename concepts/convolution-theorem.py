@@ -5,10 +5,10 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Convolution theorem", "vi": "Định lý tích chập (convolution theorem)"}
-ALSO = ["FFT", "Fourier transform", "fast convolution"]
+ALSO = ["fast convolution"]
 
 TEXT = {
-    "en": r"""The **convolution theorem** says that a convolution over a whole image becomes one multiplication per frequency after a Fourier transform $\mathcal{F}$, which writes the image as a sum of waves:
+    "en": r"""The **convolution theorem** says that a convolution over a whole image becomes one multiplication per frequency after a [Fourier transform](concept:fourier-transform) $\mathcal{F}$, which writes the image as a sum of waves:
 
 $$
 \mathcal{F}(x * k) = \mathcal{F}(x) \cdot \mathcal{F}(k)
@@ -25,7 +25,7 @@ For a [cross-correlation](concept:cross-correlation), take the complex conjugate
 **The trap.** The FFT treats the image as if it repeated, so a kernel that sticks out at one border reads from the opposite one. So pad an image side $n$ and a kernel side $m$ to $n + m - 1$.
 
 ![A kernel that adds a pixel and the next one, at the last pixel.](figure:wrap)""",
-    "vi": r"""**Định lý tích chập (convolution theorem)** nói rằng tích chập (convolution) trên cả ảnh trở thành một phép nhân cho mỗi tần số, sau khi qua biến đổi Fourier (Fourier transform) $\mathcal{F}$, tức là viết ảnh thành tổng của các sóng:
+    "vi": r"""**Định lý tích chập (convolution theorem)** nói rằng tích chập (convolution) trên cả ảnh trở thành một phép nhân cho mỗi tần số, sau khi qua [biến đổi Fourier (Fourier transform)](concept:fourier-transform) $\mathcal{F}$, tức là viết ảnh thành tổng của các sóng:
 
 $$
 \mathcal{F}(x * k) = \mathcal{F}(x) \cdot \mathcal{F}(k)
