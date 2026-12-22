@@ -91,7 +91,8 @@ def errors(id: str, path: Path, known: set[str]) -> list[str]:
             out.append(f"{at}: {words(page['text'])} words, more than {limit}")
         named = FIGURE.findall(page["text"])
         out += [f"{at}: no figure {n}" for n in named if n not in page["figures"]]
-        out += [f"{at}: figure {n} is drawn but not shown" for n in page["figures"] if n not in named]
+        out += [f"{at}: figure {n} is drawn but not shown" + (": its line does not read as a figure (a caption holds no `]`)" if f"(figure:{n})" in page["text"] else "")
+                for n in page["figures"] if n not in named]
         for n, svg in page["figures"].items():
             try:
                 el = ET.fromstring(svg)

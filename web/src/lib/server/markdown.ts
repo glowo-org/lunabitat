@@ -41,7 +41,8 @@ const md = new Marked(markedKatex({ throwOnError: false, nonStandard: true }), {
 			if (!href.startsWith('concept:')) return false;
 			const id = href.slice('concept:'.length);
 			const closed = shut.has(id) ? ' data-shut title="Opens once your solution is accepted"' : '';
-			return `<button type="button" class="concept" data-concept="${attr(id)}"${closed}>${this.parser.parseInline(tokens)}</button>`;
+			// not a <button>: its words could not break across lines
+			return `<span role="button" tabindex="0" class="concept" data-concept="${attr(id)}"${closed}>${this.parser.parseInline(tokens)}</span>`;
 		}
 	}
 });

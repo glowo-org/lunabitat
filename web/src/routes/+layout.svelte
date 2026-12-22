@@ -32,9 +32,13 @@
 	}
 
 	/** Links to concepts are written by the server as buttons (server/markdown.ts), on any page and in the panel. */
-	function onclick(e: MouseEvent) {
-		const link = (e.target as Element).closest<HTMLElement>('button[data-concept]');
+	function onclick(e: Event) {
+		const link = (e.target as Element).closest<HTMLElement>('[data-concept]');
 		if (link) knowledge.open(link.dataset.concept!, link.closest<HTMLElement>('[data-from]')?.dataset.from);
+		return !!link;
+	}
+	function onkeydown(e: KeyboardEvent) {
+		if ((e.key === 'Enter' || e.key === ' ') && onclick(e)) e.preventDefault();
 	}
 </script>
 
@@ -42,7 +46,7 @@
 	<title>Lunabitat</title>
 </svelte:head>
 
-<svelte:document {onclick} />
+<svelte:document {onclick} {onkeydown} />
 
 <div class="shell">
 	{#if data.user}

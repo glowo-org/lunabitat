@@ -30,10 +30,17 @@
 		.figure {
 			margin: 0.9rem 0;
 		}
+		table {
+			border-collapse: collapse;
+		}
+		th,
+		td {
+			border: 1px solid var(--border);
+			padding: 0.25rem 0.6rem;
+			text-align: left;
+		}
 		.katex-display {
 			margin: 0.7rem 0;
-			overflow-x: auto;
-			overflow-y: hidden;
 		}
 	}
 </style>
