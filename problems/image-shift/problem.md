@@ -7,12 +7,23 @@ similar: [template-ssd]
 skills: [phase-correlation, fft]
 gist: Recover the exact integer translation between two noisy shifted images.
 composer: Opus 5.5
+reviewer: Opus 5.6
 tolerance: 0
 samples: [0, 7]
 ---
-Two photos of the same scene were taken a moment apart and the camera moved a little. Before you can stitch, stabilise or compare them, you need the translation between them.
+Two photos of the same scene were taken a moment apart and the camera moved a little. Before you can stitch, stabilise or compare them, you need the translation between them. **Phase correlation** finds it by scoring every shift at once.
 
 `b` is `a` shifted by an integer offset, plus noise: $b[y, x] \approx a[y + d_y, x + d_x]$ wherever both are inside the image. Find $(d_y, d_x)$.
+
+A shift leaves the strength of every wave in the image's [Fourier transform](concept:fourier-transform) alone and only turns its phase. So divide out the strengths and compare phases:
+
+$$
+r = F^{-1}\!\left(\frac{F_a \cdot \overline{F_b}}{|F_a \cdot \overline{F_b}|}\right)
+$$
+
+$F_a$ and $F_b$ are the transforms of `a` and `b`, $F^{-1}$ the inverse transform. The bar is the complex conjugate: it flips the phase, so the product holds the difference of the two. The fraction, the **normalised cross-power spectrum**, keeps only that. The map $r$ has one sharp peak, at the shift; noise and borders only add a faint grain.
+
+![From $a$ to $b$ the moon moves 8 rows up and 14 columns right, so $(d_y, d_x) = (8, -14)$. The peak stands at row $8$ and, wrapped around, column $80 - 14 = 66$.](figure:peak)
 
 ## Task
 
@@ -34,4 +45,5 @@ solve(a, b)   # [3, -5]
 
 ## Note
 
-**Phase correlation**: the normalised cross-power spectrum $F_a \cdot \overline{F_b} \,/\, |F_a \cdot \overline{F_b}|$ of two shifted images is a pure phase ramp, and its inverse FFT is a sharp peak at the shift. Mind the sign, and remember the FFT wraps around: a peak at index $H - 3$ means a shift of $-3$.
+- With the bar on $F_a$ instead, both signs flip.
+- The FFT wraps around: a peak at row $H - 3$ means $d_y = -3$; columns likewise.
