@@ -4,7 +4,7 @@ kind: work
 title: Figures, a plainer voice and Vietnamese for the CV problems, with the briefs of PR 42
 summary: What PRs 41 and 42 gave linear algebra (D-020, D-021), for the CV problems, in batches of five with the same briefs and process; ten of 59 are done on a branch and wait for the owner to look, no PR yet.
 level: tech
-status: blocked
+status: active
 links: [D-020, D-021, D-022, M-007]
 updated: 2026-12-22
 ---
@@ -20,7 +20,7 @@ updated: 2026-12-22
 
 **The owner judged two of them (2026-12-22)**: `contrast-stretch` and `convex-hull` explain and draw the prerequisites at length and bury the lesson; the text on `main` is precise and enough, given a figure of the lesson. Their direction is D-022; the pilot on these two is W-022. They approved the pilot the same day: the other eight are redone with `problems/briefs/shorten.md`, and so is batch 3, once they say go. The cause was the brief: written for linear algebra, where the concept is the lesson, and AUTHORING §2 never says what the learner already knows.
 
-**For the other eight** (sizes against `main`, one page each, no checkpoints): `shorten.md` as it is. The pilot's prompts quote what the owner said of each problem; these eight have no such words, so the prompt names the lesson in the orchestrator's words instead, and the list is shown to the owner first.
+**For the other eight** (sizes against `main`, one page each, no checkpoints): `shorten.md` as it is. The pilot's prompts quote what the owner said of each problem; these eight have no such words, so the prompt names the lesson in the orchestrator's words instead. **The owner said go without seeing that list first (2026-12-22, evening).** Two batches of four, at most 3 agents at once, one reviewer per batch: (1) `sobel-magnitude`, `laplacian-sharpness`, `histogram-equalization`, `camera-projection`; (2) `kmeans-colors`, `template-ssd`, `count-coins`, `count-text-lines`.
 
 **Checkpoint problems**: the owner did not read them for D-022, since later pages need a submission, but said their findings may guide a fix there too (2026-12-22). `shorten.md` is written for one-page problems: propose how before touching one.
 
