@@ -15,7 +15,7 @@
 		localStorage.setItem(KEPT, String(width));
 	}
 	function drag(e: PointerEvent) {
-		if (e.buttons & 1) resize(window.innerWidth - e.clientX);
+		if (e.buttons & 1) resize(document.documentElement.clientWidth - e.clientX); // without the scrollbar
 	}
 
 	/** Bring the card that was asked for into view, and mark it for a moment. */
