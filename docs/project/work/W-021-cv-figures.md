@@ -4,7 +4,7 @@ kind: work
 title: Figures, a plainer voice and Vietnamese for the CV problems, with the briefs of PR 42
 summary: What PRs 41 and 42 gave linear algebra (D-020, D-021), for the CV problems, in batches of five with the same briefs and process; ten of 59 are done on a branch and wait for the owner to look, no PR yet.
 level: tech
-status: blocked
+status: active
 links: [D-020, D-021, D-022, M-007]
 updated: 2026-12-22
 ---
@@ -27,6 +27,10 @@ updated: 2026-12-22
 **Finding the concepts there are** (the owner agreed, 2026-12-22; done): `judge.py concept-catalog` prints one line per concept; `shorten.md` has the writer use what exists and report what is missing, `shorten-review.md` has the reviewer look for two concepts with one meaning and for one the page forgot. First used in batch 3.
 
 **Searching them** (the owner agreed, 2026-12-22, night; done): `concept-catalog <words…>` searches names, other names (`ALSO` in the file), text and skill, prints the hits in full and the rest as ids; `--page <slug>` lists the concepts a page names and does not link. **The bank's working language is English**: search, `ALSO` and everything written for agents; Vietnamese is only what the learner reads. `judge.py concept <id>` prints one in full; the writer reads it before linking (the agents had done so by themselves, but nothing told them where). For batch 3 the scan names: `image-shift` `convolution-theorem`; `bilinear-resize` `clip`, `pixel-centres`; `ssim` `variance`, `integral-image`, `cross-correlation` (as "filter"); `classify-shapes` `transforms-2d` (as "rotation"); `ransac-line` none.
+
+**Few links** (the owner, 2026-12-22, night): a page links the few concepts that matter most, those the learner must have for its lesson; a hard problem does not link what an 800 one teaches. `--page` is a hint, not a list to link.
+
+**Batch 3, the owner said go the same night**: `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`, in progress.
 
 **Checkpoint problems**: the owner did not read them for D-022, since later pages need a submission, but said their findings may guide a fix there too (2026-12-22). `shorten.md` is written for one-page problems: propose how before touching one.
 
