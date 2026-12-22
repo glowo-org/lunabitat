@@ -21,8 +21,8 @@ def check(p):
 
 
 ASK = {
-    "en": "More contrast makes the descriptor $c$ of an image patch {{ k | num }} times as long. Its direction stays the same. Another descriptor $q$ does not change. Which numbers always become exactly {{ k | num }} times as large? Tick all.",
-    "vi": "Tăng độ tương phản làm bộ mô tả $c$ của một mảng ảnh dài gấp {{ k | num }} lần, còn hướng giữ nguyên. Một bộ mô tả khác, $q$, không đổi. Những số nào luôn lớn lên đúng {{ k | num }} lần? Chọn tất cả.",
+    "en": "More contrast makes the descriptor $c$ of an image patch {{ k | num }} times as long. Its direction stays the same. Another descriptor $q$ does not change. Which numbers are always multiplied by exactly {{ k | num }}? Tick all.",
+    "vi": "Tăng độ tương phản làm bộ mô tả $c$ của một mảng ảnh dài gấp {{ k | num }} lần, còn hướng giữ nguyên. Một bộ mô tả khác, $q$, không đổi. Những số nào luôn được nhân lên đúng {{ k | num }} lần? Chọn tất cả.",
 }
 RIGHT = ["$q \\cdot c$", "$\\lVert c \\rVert$"]
 WRONG = [
