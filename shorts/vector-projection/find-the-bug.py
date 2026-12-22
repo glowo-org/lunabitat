@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 COUNT = 7
 
 RIGHT_CODE = ["e = B - A", "w = Q - A", "p = (w @ e) / (e @ e) * e", "dist = np.linalg.norm(w - p)"]

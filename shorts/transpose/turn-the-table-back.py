@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 25
 ALSO = ["transforms-2d"]
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 COUNT = 10
 
 ROWS = ["P @ R.T", "Q @ R", "Q @ R.T", "R.T @ Q", "-Q @ R"]

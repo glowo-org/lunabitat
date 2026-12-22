@@ -4,6 +4,7 @@ from draw import bitmap
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 SHAPES = [
     ["11111", "10000", "11100", "10000", "10000", "10000"],

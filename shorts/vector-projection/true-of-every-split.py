@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 ASK = {
     "en": "$p$ is the projection of $v$ onto $d$, and $r = v - p$ is the rest. Neither is zero. Which are always true? Tick all.",
@@ -15,7 +16,7 @@ WRONG = [
 ]
 WHY = {
     "en": "The right angle decides it: $r \\cdot d = 0$. So $r$ adds nothing to $v \\cdot d = p \\cdot d + r \\cdot d$, and all of $v \\cdot d$ comes from $p$.",
-    "vi": "Góc vuông quyết định tất cả: $r \\cdot d = 0$. Vì vậy $r$ không góp gì vào $v \\cdot d = p \\cdot d + r \\cdot d$, và cả $v \\cdot d$ là do $p$.",
+    "vi": "Góc vuông quyết định tất cả: $r \\cdot d = 0$. Vì vậy $r$ không góp gì vào $v \\cdot d = p \\cdot d + r \\cdot d$, và toàn bộ $v \\cdot d$ đến từ $p$.",
 }
 HINTS = [
     {"en": "Draw $v$, its shadow $p$ on the line of $d$, and the rest $r$. Where is the right angle?",

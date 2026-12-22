@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 20
 ALSO = ["matrix-vector"]
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):

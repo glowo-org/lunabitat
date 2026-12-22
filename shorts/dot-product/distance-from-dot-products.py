@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 25
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -47,5 +48,5 @@ HINTS = [
     {"en": "You do not need the entries. Can the squared length of $a - b$ be written as a dot product?",
      "vi": "Không cần biết các phần tử. Bình phương độ dài của $a - b$ có viết được thành một tích vô hướng không?"},
     {"en": "Multiply out $(a - b) \\cdot (a - b)$ like brackets with numbers, and count every $a \\cdot b$. Then take the square root.",
-     "vi": "Khai triển $(a - b) \\cdot (a - b)$ như nhân các ngoặc số, và đếm đủ các $a \\cdot b$. Rồi lấy căn bậc hai."},
+     "vi": "Khai triển $(a - b) \\cdot (a - b)$ như với các số, và đếm đủ mọi $a \\cdot b$. Rồi lấy căn bậc hai."},
 ]

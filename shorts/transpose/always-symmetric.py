@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 ASK = {
     "en": "$A$ can be any square matrix. A matrix is symmetric when it equals its own transpose. Which of these are always symmetric? Tick all.",

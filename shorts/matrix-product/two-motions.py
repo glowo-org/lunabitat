@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 30
 ALSO = ["homogeneous-coordinates"]
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TURNS = {"left": [[0, -1], [1, 0]], "right": [[0, 1], [-1, 0]], "half": [[-1, 0], [0, -1]]}
 
@@ -29,7 +30,7 @@ def check(p):
 
 ASK = {
     "en": "A point $(x, y, 1)$ is moved first by $A = {{ first | tex }}$, then by $B = {{ second | tex }}$. One matrix does both. What are the top two entries of its last column?",
-    "vi": "Một điểm $(x, y, 1)$ được dời bằng $A = {{ first | tex }}$ trước, rồi bằng $B = {{ second | tex }}$. Một ma trận làm cả hai việc. Hai phần tử trên của cột cuối của nó là gì?",
+    "vi": "Một điểm $(x, y, 1)$ được dời bằng $A = {{ first | tex }}$ trước, rồi bằng $B = {{ second | tex }}$. Một ma trận làm cả hai việc. Hai phần tử trên cùng ở cột cuối của nó là gì?",
 }
 RIGHT = "$({{ options[0] | join(', ') }})$"
 WRONG = [

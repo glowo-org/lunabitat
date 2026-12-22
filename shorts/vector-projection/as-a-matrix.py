@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 30
 ALSO = ["transforms-2d"]
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 COUNT = 10
 
 

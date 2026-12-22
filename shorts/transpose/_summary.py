@@ -1,6 +1,7 @@
 """transpose, in short: what See why opens."""
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Transpose", "vi": "Chuyển vị"}
 ALSO = ["matrix transpose", "transposed matrix", "np.transpose"]

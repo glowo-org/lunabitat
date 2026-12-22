@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 SETS = ["AB", "PM", "RS", "ABC", "KRD"]
 
@@ -48,7 +49,7 @@ WHY = {
 }
 HINTS = [
     {"en": "When you transpose a product, what happens to each factor, and what happens to their order?",
-     "vi": "Khi chuyển vị một tích, mỗi thừa số bị làm sao, và thứ tự của chúng bị làm sao?"},
+     "vi": "Khi chuyển vị một tích, điều gì xảy ra với từng thừa số, và với thứ tự của chúng?"},
     {"en": "Follow $(XY)^\\top = Y^\\top X^\\top$, also for longer products. Two transposes on one matrix cancel.",
      "vi": "Làm theo $(XY)^\\top = Y^\\top X^\\top$, tích dài hơn cũng vậy. Hai lần chuyển vị trên một ma trận thì triệt tiêu nhau."},
 ]

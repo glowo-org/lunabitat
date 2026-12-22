@@ -2,6 +2,7 @@
 from draw import canvas
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Product of two matrices", "vi": "Tích của hai ma trận"}
 ALSO = ["matrix multiplication", "matrix-matrix product", "np.matmul", "composition of linear maps"]
@@ -14,7 +15,7 @@ TEXT = {
 - **Entry** in row $i$, column $j$: row $i$ of $A$ times column $j$ of $B$. Sizes must fit: ${(m \times n)(n \times k)}$ gives $m \times k$.
 - **Column** $j$: $A$ times column $j$ of $B$, a [mix of the columns](concept:matrix-vector) of $A$.
 - Brackets may move, factors may not: usually $AB \ne BA$. For one $x$, $A(Bx)$ is usually cheaper than $(AB)x$.""",
-    "vi": r"""Tích $AB$ là một ma trận làm việc của hai ánh xạ, $B$ trước, rồi $A$: $(AB)x = A(Bx)$. Ma trận đứng sát vectơ tác động trước.
+    "vi": r"""Tích $AB$ là một ma trận thay cho hai ánh xạ, $B$ trước, rồi $A$: $(AB)x = A(Bx)$. Ma trận đứng sát vectơ tác động trước.
 
 ![Cùng một chữ F, được $S$ kéo giãn theo chiều ngang và được $R$ quay, theo cả hai thứ tự.](figure:orders)
 

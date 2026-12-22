@@ -4,6 +4,7 @@ from shorts import mix
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):

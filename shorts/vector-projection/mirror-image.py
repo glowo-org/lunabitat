@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -37,7 +38,7 @@ WRONG = [
     ("$({{ options[3] | join(', ') }})$", {"en": "This is $-v$: it flips both parts. The part along the line has to stay.", "vi": "Đây là $-v$: nó lật cả hai phần. Phần dọc theo đường thẳng phải giữ nguyên."}),
 ]
 WHY = {
-    "en": "The mirror keeps $p$ and flips the rest $r = v - p$. So the image is $p - r = 2p - v$: as far beyond the line as $v$ is before it.",
+    "en": "The mirror keeps $p$ and flips the rest $r = v - p$. So the image is $p - r = 2p - v$: on the other side of the line, just as far from it as $v$.",
     "vi": "Tấm gương giữ nguyên $p$ và lật phần còn lại $r = v - p$. Vậy ảnh là $p - r = 2p - v$: ở phía bên kia đường thẳng, cách nó đúng bằng $v$.",
 }
 HINTS = [

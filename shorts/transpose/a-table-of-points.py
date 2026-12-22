@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 COUNT = 10
 
 ROWS = ["P @ M.T", "P @ M", "M @ P", "M @ P.T"]
@@ -38,7 +39,7 @@ RIGHT = "`{{ lines[0] }}`"
 WRONG = [
     ("`{{ lines[1] }}`", {"en": "This runs, and the shape is right. But every point goes through $M^\\top$, which is a different map.", "vi": "Dòng này chạy được và kích thước cũng đúng. Nhưng mọi điểm lại đi qua $M^\\top$, một ánh xạ khác."}),
     ("`{{ lines[2] }}`", {"en": "This does not run: {% if rows %}a row of `M` has 2 entries, a column of `P` has {{ n }}{% else %}a row of `P` has {{ n }} entries, a column of `M.T` has 2{% endif %}.", "vi": "Dòng này không chạy: {% if rows %}một hàng của `M` có 2 phần tử, một cột của `P` có {{ n }}{% else %}một hàng của `P` có {{ n }} phần tử, một cột của `M.T` có 2{% endif %}."}),
-    ("`{{ lines[3] }}`", {"en": "The points are right, but the table is turned over: now there is one point per {% if rows %}column{% else %}row{% endif %}.", "vi": "Các điểm thì đúng, nhưng bảng bị chuyển vị: giờ mỗi {% if rows %}cột{% else %}hàng{% endif %} là một điểm."}),
+    ("`{{ lines[3] }}`", {"en": "The points are right, but the table is transposed: now there is one point per {% if rows %}column{% else %}row{% endif %}.", "vi": "Các điểm thì đúng, nhưng bảng bị chuyển vị: giờ mỗi {% if rows %}cột{% else %}hàng{% endif %} là một điểm."}),
 ]
 WHY = {
     "en": "{% if rows %}Each row of the table is $p^\\top$, and $(Mp)^\\top = p^\\top M^\\top$. So the matrix goes to the right of the table, transposed.{% else %}Each column of the table is a point $p$, and column by column the product gives $Mp$. Nothing has to be transposed.{% endif %}",

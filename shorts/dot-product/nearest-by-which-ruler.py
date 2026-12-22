@@ -4,6 +4,7 @@ from draw import Plane
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -65,7 +66,7 @@ WRONG = [
 ]
 WHY = {
     "en": "{% if by_angle %}The cosine looks only at the angle, and $c_{{ right }}$ makes the smallest angle with $q$. How long the arrows are does not matter.{% else %}The distance is the gap between the two tips, and the tip of $c_{{ right }}$ is the nearest. Directions and lengths both count.{% endif %}",
-    "vi": "{% if by_angle %}Cosin chỉ nhìn vào góc, và $c_{{ right }}$ tạo với $q$ góc nhỏ nhất. Mũi tên dài hay ngắn không quan trọng.{% else %}Khoảng cách là khoảng hở giữa hai đầu mũi tên, và đầu của $c_{{ right }}$ gần nhất. Cả hướng lẫn độ dài đều có phần.{% endif %}",
+    "vi": "{% if by_angle %}Cosin chỉ nhìn vào góc, và $c_{{ right }}$ tạo với $q$ góc nhỏ nhất. Mũi tên dài hay ngắn không quan trọng.{% else %}Khoảng cách là khoảng hở giữa hai đầu mũi tên, và đầu của $c_{{ right }}$ gần nhất. Cả hướng lẫn độ dài đều ảnh hưởng.{% endif %}",
 }
 HINTS = [
     {"en": "{% if by_angle %}Does a longer arrow have a larger cosine? Compare only the angle each candidate makes with $q$.{% else %}Distance is measured between tips. Compare the gaps from the tip of $q$ to the other three tips.{% endif %}",

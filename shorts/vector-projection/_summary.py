@@ -2,6 +2,7 @@
 from draw import Widget
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Projection onto a direction", "vi": "Hình chiếu lên một hướng"}
 ALSO = ["vector projection", "orthogonal projection", "projection onto a line"]
@@ -36,10 +37,10 @@ Phần còn lại $r = v - p$ [vuông góc](concept:dot-product) với $d$, nên
 }
 
 LABELS = {
-    "en": {"hint": "Drag v and d. Purple is the shadow p, the dashed line is the rest r. Put d at (4, 2), then at (−2, −1): p stays. Its length gets a minus sign when p points against d."},
-    "vi": {"hint": "Kéo v và d. Màu tím là cái bóng p, đường nét đứt là phần còn lại r. Đặt d ở (4, 2), rồi ở (−2, −1): p đứng yên. Độ dài mang dấu trừ khi p ngược hướng với d."},
+    "en": {"hint": "Drag v and d. Purple is the shadow p, the dashed line is the rest r. Put d at (−4, 2), then at (2, −1): p stays. Its length gets a minus sign when p points against d."},
+    "vi": {"hint": "Kéo v và d. Màu tím là cái bóng p, đường nét đứt là phần còn lại r. Đặt d ở (−4, 2), rồi ở (2, −1): p đứng yên. Độ dài mang dấu trừ khi p ngược hướng với d."},
 }
 
 
 def figures(p, lang):
-    return {"try": Widget("vectors", {"a": [2, 1], "b": [2, 3.5], "range": 5, "snap": 0.5, "show": ["projection", "dot"], "names": ["d", "v"], "labels": LABELS[lang]}, lang=lang)}
+    return {"try": Widget("vectors", {"a": [-2, 1], "b": [-2, 3.5], "range": 5, "snap": 0.5, "show": ["projection", "dot"], "names": ["d", "v"], "labels": LABELS[lang]}, lang=lang)}

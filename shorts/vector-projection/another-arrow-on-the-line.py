@@ -8,7 +8,7 @@ def make(rng):
     while True:
         c, k = int(rng.choice([-6, -4, -3, -2, 2, 3, 4, 5, 6])), int(rng.choice([-5, -4, -3, -2, 2, 3, 4, 5]))
         t, times, squared = c / k, c * k, c / (k * k)
-        if abs(t * 20 - round(t * 20)) < 1e-9 and abs(squared * 100 - round(squared * 100)) < 1e-9 and len({t, float(c), float(times), squared}) == 4 and abs(t) != 1:
+        if abs(t * 20 - round(t * 20)) < 1e-9 and abs(squared * 100 - round(squared * 100)) < 1e-9 and len({t, float(c), float(k), float(times), squared}) == 5 and abs(t) != 1:
             return {"c": c, "k": k, "t": t, "times": times, "squared": squared}
 
 

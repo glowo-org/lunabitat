@@ -9,10 +9,12 @@ COMPOSER = "Opus 5.6"
 def make(rng):
     import math
 
+    above = bool(rng.integers(2))  # v above the line, or below it: then the point straight up from its tip is past the foot
     while True:
-        slope, lift = math.radians(rng.uniform(18, 38)), math.radians(rng.uniform(32, 52))  # of the line, and of v above it
+        slope, lift = math.radians(rng.uniform(18, 38)), math.radians(rng.uniform(32, 52))  # of the line, and between it and v
+        heading = slope + lift if above else slope - lift
         size = rng.uniform(4.2, 5)
-        foot, turned, down = size * math.cos(lift), size, size * math.cos(slope + lift) / math.cos(slope)  # along the line
+        foot, turned, down = size * math.cos(lift), size, size * math.cos(heading) / math.cos(slope)  # along the line
         tip = float(rng.choice([rng.uniform(1.2, 2), rng.uniform(5.6, 6.4), -rng.uniform(1.6, 2.6)]))  # of d
         spots = [foot, turned, down, tip]
         if min(abs(a - b) for i, a in enumerate(spots) for b in spots[:i]) < 0.75 or down < 0.7:
@@ -20,7 +22,7 @@ def make(rng):
         flip = int(rng.choice([-1, 1]))
         at = lambda along, angle: [round(float(flip * along * math.cos(angle)), 3), round(float(along * math.sin(angle)), 3)]  # noqa: E731
         letters = [str(s) for s in rng.permutation(list("ABCD"))]
-        return {"v": at(size, slope + lift), "points": [at(s, slope) for s in spots], "letters": letters, "behind": tip < 0}
+        return {"v": at(size, heading), "points": [at(s, slope) for s in spots], "letters": letters, "behind": tip < 0, "above": above}
 
 
 def check(p):
@@ -43,12 +45,13 @@ def figures(p, lang):
     f.vector(v, color="orange", width=2.6)
     arms = [([0, 0], v), f.visible([0, 0], points[0])]
     f.label(v, "v", "orange", **f.place(v, "v", arms, axes=False))
-    long = abs(points[3][0]) > abs(points[1][0])  # then its name goes above the line, past the letters
-    f.label([(a + b) / 2 for a, b in zip(points[3], points[1])] if long else [c / 2 for c in points[3]], "d", "blue", offset=(0, -15) if long else (0, 16))
+    side = 1 if p["above"] else -1  # the letters go on the side of the line where v is not
+    long = abs(points[3][0]) > abs(points[1][0])  # then the name of d goes on the other side, past the letters
+    f.label([(a + b) / 2 for a, b in zip(points[3], points[1])] if long else [c / 2 for c in points[3]], "d", "blue", offset=(0, 16 if (side > 0) != long else -15))
     f.point([0, 0], r=3)
     for s, q in zip(p["letters"], points):
         f.point(q, color="ink", r=4)
-        f.label(q, s, "ink", upright=True, offset=(0, 18))
+        f.label(q, s, "ink", upright=True, offset=(0, 18 if side > 0 else -16))
     return {"line": f}
 
 
@@ -59,7 +62,7 @@ ASK = {
 RIGHT = "{{ letters[0] }}"
 WRONG = [
     ("{{ letters[1] }}", {"en": "This is as far from the origin as the tip of $v$: you turned $v$ onto the line. A projection gets shorter.", "vi": "Điểm này cách gốc toạ độ đúng bằng đầu mút của $v$: bạn đã xoay $v$ nằm xuống đường thẳng. Hình chiếu thì phải ngắn đi."}),
-    ("{{ letters[2] }}", {"en": "This is straight down from the tip of $v$ on the page. The way to the line has to meet the line at a right angle.", "vi": "Điểm này nằm thẳng ngay dưới đầu mút của $v$ trên trang giấy. Đường nối tới đường thẳng phải vuông góc với đường thẳng đó."}),
+    ("{{ letters[2] }}", {"en": "This is straight {% if above %}down{% else %}up{% endif %} from the tip of $v$ on the page. The way to the line has to meet the line at a right angle.", "vi": "Điểm này nằm ngay {% if above %}dưới{% else %}trên{% endif %} đầu mút của $v$ trên trang giấy. Đường nối tới đường thẳng phải vuông góc với đường thẳng đó."}),
     ("{{ letters[3] }}", {"en": "This is the tip of $d$. It only tells you the line; the projection ends where $v$ casts its shadow.", "vi": "Đây là đầu mút của $d$, mà $d$ chỉ cho biết đường thẳng; hình chiếu kết thúc ở chỗ $v$ đổ bóng xuống."}),
 ]
 WHY = {
@@ -69,6 +72,6 @@ WHY = {
 HINTS = [
     {"en": "From the tip of $v$, how do you reach the line by the shortest way?",
      "vi": "Từ đầu mút của $v$, đi tới đường thẳng theo đường ngắn nhất thì đi thế nào?"},
-    {"en": "Turn the picture in your head until the line is flat. Then go straight down from the tip of $v$.",
-     "vi": "Hình dung xoay hình cho đến khi đường thẳng nằm ngang. Rồi từ đầu mút của $v$ đi thẳng xuống."},
+    {"en": "Turn the picture in your head until the line is flat. Then go straight {% if above %}down{% else %}up{% endif %} to it from the tip of $v$.",
+     "vi": "Hình dung xoay hình cho đến khi đường thẳng nằm ngang. Rồi từ đầu mút của $v$ đi thẳng {% if above %}xuống{% else %}lên{% endif %} đường đó."},
 ]

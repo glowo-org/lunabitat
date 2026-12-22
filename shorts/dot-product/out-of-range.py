@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -28,7 +29,7 @@ def check(p):
 
 ASK = {
     "en": "$\\lVert a \\rVert = {{ m }}$ and $\\lVert b \\rVert = {{ n }}$, and both can point in any direction. Which of these can $a \\cdot b$ never be?",
-    "vi": "$\\lVert a \\rVert = {{ m }}$ và $\\lVert b \\rVert = {{ n }}$, còn hướng của chúng thế nào cũng được. $a \\cdot b$ không bao giờ có thể bằng số nào?",
+    "vi": "$\\lVert a \\rVert = {{ m }}$ và $\\lVert b \\rVert = {{ n }}$, còn hướng của chúng thế nào cũng được. $a \\cdot b$ không bao giờ bằng số nào sau đây?",
 }
 RIGHT = "${{ right }}$"
 WRONG = [

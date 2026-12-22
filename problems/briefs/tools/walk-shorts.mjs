@@ -13,7 +13,7 @@ const post = async (body, lang) => (await fetch(base + '/shorts/answer', { metho
 try {
 	for (const q of bank) for (const [n, version] of [0, q.versions.length - 1].entries()) {
 		const v = q.versions[version], lang = n ? 'vi' : 'en', opts = v.en.options?.length ?? 0;
-		const wrongs = q.kind === 'number' ? (v.en.slips?.length ? v.en.slips.map((s) => String(s[0])) : [String(v.key + 1)]) : [[[...Array(opts).keys()].find((k) => !v.key.includes(k))]];
+		const wrongs = q.kind === 'number' ? (v.en.slips?.length ? v.en.slips.map((s) => String(s[0])) : [String(v.key + 1)]) : q.kind === 'order' ? [[...v.key].reverse()] : [[[...Array(opts).keys()].find((k) => !v.key.includes(k))]];
 		for (const [answer, right] of [[q.kind === 'number' ? String(v.key) : v.key, true], ...wrongs.map((w) => [w, false])]) {
 			const r = await post({ id: q.id, version, answer, ms: 9000, hints: 0 }, lang);
 			stat.answers++;

@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 15
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 COUNT = 10
 
 
@@ -24,7 +25,7 @@ ASK = {
 ANSWER = "size"
 SLIPS = [
     ("other", {"en": "That is $D D^\\top$, which compares every pixel with every pixel.", "vi": "Đó là $D D^\\top$, so mỗi điểm ảnh với mỗi điểm ảnh."}),
-    ("table", {"en": "That is the size of $D$ itself.", "vi": "Đó là số phần tử của chính $D$."}),
+    ("table", {"en": "That is how many entries $D$ itself has.", "vi": "Đó là số phần tử của chính $D$."}),
 ]
 WHY = {
     "en": "$D^\\top$ is ${{ k }} \\times {{ n }}$ and $D$ is ${{ n }} \\times {{ k }}$, so the product is ${{ k }} \\times {{ k }}$: every column with every column, however many pixels there are.",

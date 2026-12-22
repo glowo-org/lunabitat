@@ -31,13 +31,13 @@ def check(p):
 
 
 ASK = {
-    "en": "A picture is first {{ en[0] }}, then {{ en[1] }}, then {{ en[2] }}, and last {{ en[3] }}. One matrix $M$ does it all: each point $x$ goes to $Mx$. Order its factors from left to right.",
-    "vi": "Một bức hình được {{ vi[0] }} trước, rồi {{ vi[1] }}, rồi {{ vi[2] }}, và cuối cùng {{ vi[3] }}. Một ma trận $M$ làm tất cả: nó đưa mỗi điểm $x$ tới $Mx$. Xếp các thừa số của $M$ theo thứ tự từ trái sang phải.",
+    "en": "A picture is first {{ en[0] }}, then {{ en[1] }}, then {{ en[2] }}, and last {{ en[3] }}. One matrix $M$ does it all: each point $x$ goes to $Mx$. Order its factors, the leftmost on top.",
+    "vi": "Một bức hình được {{ vi[0] }} trước, rồi {{ vi[1] }}, rồi {{ vi[2] }}, và cuối cùng {{ vi[3] }}. Một ma trận $M$ làm tất cả: nó đưa mỗi điểm $x$ tới $Mx$. Xếp các thừa số của $M$, thừa số ngoài cùng bên trái ở trên cùng.",
 }
 STEPS = ["${{ factors[%d] }}$" % k for k in range(4)]
 WHY = {
-    "en": "The vector stands on the right, so the matrix next to it acts first: $M = {{ factors | join }}$. A product names its steps from right to left.",
-    "vi": "Vectơ đứng bên phải, nên ma trận sát nó tác động trước: $M = {{ factors | join }}$. Một tích gọi tên các bước của nó từ phải sang trái.",
+    "en": "The vector stands on the right, so the matrix next to it acts first: $M = {{ factors | join }}$. Read from right to left, a product gives its steps in order.",
+    "vi": "Vectơ đứng bên phải, nên ma trận sát nó tác động trước: $M = {{ factors | join }}$. Đọc một tích từ phải sang trái thì gặp các bước theo đúng thứ tự.",
 }
 HINTS = [
     {"en": "After the first step, the point $x$ has become a matrix times $x$. Where does the next matrix go?",
