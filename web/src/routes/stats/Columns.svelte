@@ -63,7 +63,7 @@
 		color: #4b5563;
 	}
 	/* a phone has no room for every label: every other one */
-	@media (max-width: 640px) {
+	@container (max-width: 640px) {
 		.many span:nth-child(even) {
 			visibility: hidden;
 		}

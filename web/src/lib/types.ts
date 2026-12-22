@@ -69,6 +69,10 @@ export type Problem = {
 	checkpoints?: Checkpoint[];
 	/** How many variants the problem has (F-011); 0 when it has none. */
 	variants?: number;
+	/** Concepts its pages name that would give its solution away: they open once it is solved (D-022). */
+	after_ac?: string[];
+	/** Skills of the problem that it only uses and another one teaches: their concepts are open (D-022). */
+	assumes?: string[];
 	/** Drawings its pages name, `![caption](figure:name)` → SVG or widget HTML (D-020): from `judge.py
 	 * list` for the overview and the pages of a problem without variants, from `judge.py page` for a variant. */
 	figures?: Record<string, string>;
@@ -92,6 +96,19 @@ export type ContentLang = keyof typeof CONTENT_LANGS;
 
 export type ProblemSummary = Omit<Problem, 'statement' | 'checkpoints' | 'figures' | 'translations'> & {
 	checkpoints?: Omit<Checkpoint, 'statement' | 'after'>[];
+};
+
+/** A concept as the panel shows it (F-014). `html` is null while it is shut: it would give away the
+ * problem it was opened from. `problems` are where the user learnt it (`solved`), or could, when it is a skill. */
+export type ConceptView = { id: string; title: string; html: string | null; problems: { slug: string; title: string }[]; solved: boolean };
+
+/** A problem the user has opened and means to solve, in the sidebar (F-014). */
+export type OpenProblem = {
+	slug: string;
+	title: string;
+	subject: string;
+	solved: boolean;
+	attempt: { id: number; passed: number; checkpoints: number } | null;
 };
 
 import type { Reason, ShortKind } from './memory/shorts';
@@ -271,8 +288,6 @@ export type ShortResult = {
 	skill: string;
 	/** When the skill fades now, in days; null while the answer counts for nothing yet. */
 	fadesIn: number | null;
-	/** What See why opens: the skill in short, and the problems it was learnt with (or could be). */
-	summary: { html: string | null; problems: { slug: string; title: string }[]; solved: boolean };
 	/** The skill has been missed too often today to ask more of it. */
 	enough: boolean;
 };

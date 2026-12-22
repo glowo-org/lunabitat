@@ -2,14 +2,16 @@
 	// Short questions (F-012): one at a time, no list to choose from. The server picks by what is
 	// fading, grades, and keeps the key until the answer is in.
 	import { tick, untrack } from 'svelte';
+	import { getKnowledge } from '$lib/knowledge/state.svelte';
 	import { coming } from '$lib/memory/words';
 	import type { Reason, Sure } from '$lib/memory/shorts';
 	import type { ShortCard, ShortReason, ShortResult } from '$lib/types';
-	import { widgets } from '$lib/widgets';
 	import type { PageProps } from './$types';
 	import OrderBoxes from './OrderBoxes.svelte';
 
 	let { data }: PageProps = $props();
+
+	const knowledge = getKnowledge(); // See why opens the skill there
 
 	// The page's own first question; later ones come from /shorts/next, so going on never reloads.
 	let session = $state.raw(untrack(() => data.session));
@@ -21,7 +23,6 @@
 	let trouble = $state('');
 	/** How many hints are open; each makes a right answer count for less. */
 	let hints = $state(0);
-	let why = $state(false);
 	let reporting = $state(false);
 	let note = $state('');
 	let notice = $state.raw<{ text: string; problem: { slug: string; title: string } | null } | null>(null);
@@ -109,7 +110,8 @@
 			picked = unsorted(session.card);
 			typed = '';
 			result = null;
-			why = reporting = false;
+			reporting = false;
+			knowledge.clear(); // it is about the question before
 			hints = 0;
 			note = '';
 			restart();
@@ -146,7 +148,7 @@
 	function key(e: KeyboardEvent) {
 		if (e.ctrlKey || e.metaKey || e.altKey || !card) return;
 		const at = e.target as HTMLElement;
-		if (at.matches('input, textarea, a') || at.closest('.summary')) return;
+		if (at.matches('input, textarea, a') || at.closest('.knowledge')) return;
 		const n = /^[1-9]$/.test(e.key) ? Number(e.key) : 0;
 		if (result) {
 			if (result.correct && n && n <= SURE.length) next(SURE[n - 1].id);
@@ -264,22 +266,8 @@
 						{:else}
 							<button bind:this={nextButton} onclick={() => next()} disabled={busy}>Next</button>
 						{/if}
-						<button class="plain" aria-expanded={why} onclick={() => (why = !why)}>{why ? 'Hide' : 'See why'}</button>
+						<button class="plain" onclick={() => knowledge.open(result!.skill)}>See why</button>
 					</div>
-					{#if why}
-						<!-- takes the focus of a press on a picture inside it, so that keys typed there stay there -->
-						<section class="summary" aria-label="What you learnt" tabindex="-1">
-							<!-- eslint-disable-next-line svelte/no-at-html-tags -- as above -->
-							{#if result.summary.html}<div {@attach widgets(result.summary.html)}>{@html result.summary.html}</div>{/if}
-							{#if result.summary.problems.length}
-								<p class="muted small met">
-									{result.summary.solved ? 'You learnt it with' : 'Learn it with'}
-									{#each result.summary.problems as p, i (p.slug)}{i ? ', ' : ''}<a href="/problem/{p.slug}">{p.title}</a>{/each}.
-									{#if result.summary.solved}Still not clear? Solve it once more.{/if}
-								</p>
-							{/if}
-						</section>
-					{/if}
 				{/if}
 
 				<div class="report">
@@ -521,30 +509,6 @@
 		margin: 1rem 0 -0.5rem;
 		font-size: 0.9rem;
 		color: var(--muted);
-	}
-	.summary {
-		outline: none;
-		margin-top: 1rem;
-		padding: 0.3rem 0.95rem 0.6rem;
-		border: 1px solid #cdd8ef;
-		border-radius: 6px;
-		background: #f7f9fd;
-	}
-	.summary :global(.figure) {
-		margin: 0.8rem 0 0.4rem;
-	}
-	.summary :global(.katex-display) {
-		overflow-x: auto;
-		overflow-y: hidden;
-	}
-	.summary :global(ul) {
-		padding-left: 1.2rem;
-	}
-	.summary :global(li) {
-		margin: 0.25rem 0;
-	}
-	.met {
-		margin: 0.4rem 0 0;
 	}
 	.notice {
 		padding: 0.6rem 0.95rem;

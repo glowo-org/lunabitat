@@ -34,7 +34,7 @@ With the dev server up, `/dev/shorts?skill=<skill>&n=3` shows each question with
 
 ## The summary of a skill
 
-`shorts/<skill>/_summary.py` is what "See why" opens after the answer, next to links to the problems the learner solved. It is a summary for somebody who learnt this once: read one time, it comes back. So a few lines, no lesson: what the thing is, the one or two formulas or rules, the trap. Under the text goes something to play with where seeing it move says more than the lines do (the owner, 2026-12-18): a `draw.Widget` with labels in both languages (`web/src/lib/widgets/`; what it computes is in `calc.ts`, with tests). Skills that are a procedure or a count do without. Whoever does not follow it has forgotten the skill altogether, and solves the old problem again.
+`shorts/<skill>/_summary.py` is what "See why" opens after the answer, in the panel beside the page, next to links to the problems the learner solved. It is a concept (`concepts/README.md`), so it has a `TITLE`, other names in `ALSO` for the search, and a statement can link it by the skill's id. It is a summary for somebody who learnt this once: read one time, it comes back. So a few lines, no lesson: what the thing is, the one or two formulas or rules, the trap. Under the text goes something to play with where seeing it move says more than the lines do (the owner, 2026-12-18): a `draw.Widget` with labels in both languages (`web/src/lib/widgets/`; what it computes is in `calc.ts`, with tests). Skills that are a procedure or a count do without. Whoever does not follow it has forgotten the skill altogether, and solves the old problem again.
 
 ## A set for one skill
 

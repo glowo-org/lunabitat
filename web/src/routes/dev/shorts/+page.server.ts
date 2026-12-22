@@ -1,7 +1,8 @@
 import { error } from '@sveltejs/kit';
 import { dev } from '$app/environment';
+import { listConcepts } from '$lib/server/concepts';
 import { renderMarkdown } from '$lib/server/markdown';
-import { inline, listShorts, summaryHtml } from '$lib/server/shorts';
+import { inline, listShorts } from '$lib/server/shorts';
 import { CONTENT_LANGS, type ContentLang } from '$lib/types';
 import type { PageServerLoad } from './$types';
 
@@ -13,11 +14,12 @@ export const load: PageServerLoad = async ({ url }) => {
 	const lang = (at('lang', 'en') in CONTENT_LANGS ? at('lang', 'en') : 'en') as ContentLang;
 	const [first, count, skill] = [Number(at('v', '0')), Number(at('n', '1')), at('skill', '')];
 	const bank = await listShorts();
+	const summary = (await listConcepts()).get(skill.split('/')[0])?.[lang];
 	const all = [...bank.questions.values()];
 	return {
 		lang,
 		skills: [...new Set(all.map((q) => q.skill))],
-		summary: summaryHtml(bank, skill.split('/')[0], lang),
+		summary: summary ? { title: summary.title, html: renderMarkdown(summary.text, summary.figures) } : null,
 		questions: all.filter((q) => !skill || q.skill === skill || q.id === skill).map(({ versions, ...q }) => ({
 			...q,
 			of: versions.length,

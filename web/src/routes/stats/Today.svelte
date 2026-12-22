@@ -292,7 +292,7 @@
 	.name a {
 		color: inherit;
 	}
-	@media (max-width: 640px) {
+	@container (max-width: 640px) {
 		.day {
 			display: none;
 		}

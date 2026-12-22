@@ -6,17 +6,16 @@ import { promisify } from 'node:util';
 import { dayOf } from '$lib/memory/replay';
 import { pickNext, stuck, type Reason, type Sure } from '$lib/memory/shorts';
 import type { ContentLang, ShortCard, ShortPage, ShortQuestion, ShortReason, ShortResult } from '$lib/types';
+import { problemsFor } from './concepts';
 import { db } from './db';
 import { renderMarkdown } from './markdown';
 import { fadesIn, shortAnswers } from './memory';
 import { JUDGE, PYTHON, ROOT } from './paths';
-import { listProblems } from './problems';
 import { solvedSlugs } from './submissions';
 
 const run = promisify(execFile);
 const DIR = path.join(ROOT, 'shorts');
-type Summary = Record<ContentLang, { text: string; figures: Record<string, string> }>;
-export type ShortBank = { questions: Map<string, ShortQuestion>; summaries: Record<string, Summary> };
+export type ShortBank = { questions: Map<string, ShortQuestion> };
 let cache: { stamp: string; bank: Promise<ShortBank> } | null = null;
 
 /** Changes when a question file does, so an edit shows without a restart and nothing else re-renders. */
@@ -31,8 +30,8 @@ export async function listShorts(): Promise<ShortBank> {
 	if (cache?.stamp === stamp) return cache.bank;
 	const bank = run(PYTHON, [JUDGE, 'shorts'], { cwd: ROOT, maxBuffer: 256 * 1024 * 1024 }).then(({ stdout, stderr }) => {
 		if (stderr.trim()) console.warn(stderr.trim());
-		const { questions, summaries } = JSON.parse(stdout) as { questions: ShortQuestion[]; summaries: Record<string, Summary> };
-		return { questions: new Map(questions.map((q) => [q.id, q])), summaries };
+		const { questions } = JSON.parse(stdout) as { questions: ShortQuestion[] };
+		return { questions: new Map(questions.map((q) => [q.id, q])) };
 	});
 	cache = { stamp, bank };
 	bank.catch(() => (cache = null));
@@ -41,11 +40,6 @@ export async function listShorts(): Promise<ShortBank> {
 
 /** A one-paragraph text without the paragraph around it. */
 export const inline = (text: string, page: ShortPage) => renderMarkdown(text, page.figures).trim().replace(/^<p>([\s\S]*)<\/p>$/, '$1');
-
-export function summaryHtml(bank: ShortBank, skill: string, lang: ContentLang): string | null {
-	const r = bank.summaries[skill]?.[lang];
-	return r ? renderMarkdown(r.text, r.figures) : null;
-}
 
 export type Session = {
 	card: ShortCard | null;
@@ -152,7 +146,6 @@ export async function answerShort(
 		whyHtml: renderMarkdown(page.why, page.figures),
 		skill: q.skill,
 		fadesIn: counts ? ((await fadesIn(userId, answers))[q.skill] ?? null) : null,
-		summary: { html: summaryHtml(bank, q.skill, lang), ...(await problemsFor(userId, q.skill)) },
 		enough: !correct && stuck(mine)
 	};
 }
@@ -160,14 +153,6 @@ export async function answerShort(
 /** How sure the learner was of a right answer, said as they go on to the next question. */
 export async function rateShort(userId: number, answerId: number, sure: Sure): Promise<void> {
 	await db()`update short_answers set sure = ${sure} where id = ${answerId} and user_id = ${userId} and correct`;
-}
-
-/** The problems the user learnt a skill with, easiest first; those it could be learnt with when there is none. */
-async function problemsFor(userId: number, skill: string): Promise<{ problems: { slug: string; title: string }[]; solved: boolean }> {
-	const [all, solved] = await Promise.all([listProblems(), solvedSlugs(userId)]);
-	const ps = all.filter((p) => p.skills?.includes(skill));
-	const mine = ps.filter((p) => solved.has(p.slug));
-	return { problems: (mine.length ? mine : ps).slice(0, 3).map((p) => ({ slug: p.slug, title: p.title })), solved: mine.length > 0 };
 }
 
 /**
@@ -190,5 +175,5 @@ export async function reportShort(
 			update short_answers set void = true
 			where user_id = ${userId} and question = ${q.id} and version = ${sent.version} and created_at > now() - interval '1 hour'`;
 	});
-	return { skill: q.skill, problem: sent.reason === 'unlearnt' ? ((await problemsFor(userId, q.skill)).problems[0] ?? null) : null };
+	return { skill: q.skill, problem: sent.reason === 'unlearnt' ? ((await problemsFor(q.skill, await solvedSlugs(userId))).problems[0] ?? null) : null };
 }

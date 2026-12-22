@@ -30,8 +30,8 @@ and what its kind needs:
 
 `from shorts import mix` writes a combination such as `2 a_1 - a_2`.
 
-`shorts/<skill>/_summary.py` is what "See why" opens after the answer: `TEXT = {"en": "…", "vi": "…"}`, the
-skill in a few lines for somebody who learnt it once, and `figures(p, lang)` (p is {}) if it has any.
+`shorts/<skill>/_summary.py` is what "See why" opens after the answer: the skill in a few lines for somebody
+who learnt it once. It is a concept like those of `concepts/`, in their format (judge/concepts.py).
 
 A text is a string, or {"en": …, "vi": …} when it has words. Texts are Jinja2 templates over the
 parameters, with the filters of judge/templates.py (`{{ a | tex }}`). A slip is what to tell whoever
@@ -52,7 +52,7 @@ import templates
 KINDS = ("choice", "multi", "number", "order", "line")
 LANGS = ("en", "vi")
 COUNT = 12
-MAX_WORDS = {"ASK": 45, "WHY": 50, "option": 18, "slip": 35, "hint": 35, "summary": 90}
+MAX_WORDS = {"ASK": 45, "WHY": 50, "option": 18, "slip": 35, "hint": 35}
 SUMMARY = "_summary.py"
 FIGURE = re.compile(r"!\[[^\]]*\]\(figure:([\w-]+)\)")
 
@@ -175,47 +175,18 @@ def load(path: Path) -> dict:
     }
 
 
-def summary(folder: Path) -> dict | None:
-    """The summary of a skill in each language, with its figures."""
-    path = folder / SUMMARY
-    if not path.is_file():
-        return None
-    mod = _module(path)
-    from draw import to_html
-
-    return {lang: {"text": _in(mod.TEXT, lang, {}), "figures": {k: to_html(d) for k, d in mod.figures({}, lang).items()} if hasattr(mod, "figures") else {}}
-            for lang in LANGS}
-
-
 def bank(root: Path, only: list[str] = []) -> dict:
-    """Every question as the web asks it, and the skills' summaries. One that fails to load is left
-    out, so it cannot take the page down; verify reports it."""
+    """Every question as the web asks it. One that fails to load is left out, so it cannot take the
+    page down; verify reports it."""
     import sys
 
-    questions, summaries = [], {}
+    questions = []
     for f in files(root, only):
         try:
             questions.append(load(f))
-            if f.parent.name not in summaries:
-                summaries[f.parent.name] = summary(f.parent)
         except Exception as e:  # noqa: BLE001
             print(f"shorts: {name(f)}: {type(e).__name__}: {e}", file=sys.stderr)
-    return {"questions": questions, "summaries": {k: r for k, r in summaries.items() if r}}
-
-
-def summary_errors(folder: Path) -> list[str]:
-    try:
-        r = summary(folder)
-    except Exception as e:  # noqa: BLE001
-        return [f"{folder.name}/{SUMMARY}: {type(e).__name__}: {e}"]
-    if r is None:
-        return [f"{folder.name}: no {SUMMARY}, which See why opens"]
-    out = []
-    for lang, page in r.items():
-        if words(page["text"]) > MAX_WORDS["summary"] * (1.4 if lang == "vi" else 1):
-            out.append(f"{folder.name}/{SUMMARY} ({lang}): {words(page['text'])} words, more than {MAX_WORDS['summary']}")
-        out += [f"{folder.name}/{SUMMARY} ({lang}): no figure {n}" for n in FIGURE.findall(page["text"]) if n not in page["figures"]]
-    return out
+    return {"questions": questions}
 
 
 def words(text: str) -> int:
@@ -307,7 +278,7 @@ def errors(path: Path, skills: set[str]) -> list[str]:
 def verify(root: Path, skills: set[str], only: list[str] = []) -> bool:
     found = files(root, only)
     folders = sorted({f.parent for f in found})
-    bad = [e for f in found for e in errors(f, skills)] + [e for d in folders for e in summary_errors(d)]
+    bad = [e for f in found for e in errors(f, skills)] + [f"{d.name}: no {SUMMARY}, which See why opens" for d in folders if not (d / SUMMARY).is_file()]
     for e in bad:
         print(f"shorts: {e}")
     print(f"shorts: {len(found)} questions, {len(bad)} errors")

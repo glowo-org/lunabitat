@@ -160,3 +160,25 @@ textarea {
 	display: inline-block;
 	max-width: 100%;
 }
+
+/* a long formula scrolls by itself, not the page */
+.katex-display {
+	overflow: auto hidden;
+}
+/* A concept a page names (F-014): a press opens it in the panel beside the page. */
+.concept {
+	cursor: pointer;
+	border-bottom: 1.5px dotted var(--accent);
+}
+.concept:hover {
+	color: var(--accent);
+	border-bottom-style: solid;
+}
+/* it would give the solution away: open once the problem is solved */
+.concept[data-shut] {
+	border-bottom-color: var(--muted);
+}
+.concept[data-shut]::after {
+	content: '\00a0🔒'; /* stays with the last word */
+	font-size: 0.7em;
+}

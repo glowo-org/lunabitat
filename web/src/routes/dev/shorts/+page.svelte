@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { widgets } from '$lib/widgets';
+	import ConceptText from '$lib/knowledge/ConceptText.svelte';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
 	const isKey = (key: number | number[], k: number) => Array.isArray(key) && key.includes(k);
@@ -11,7 +11,7 @@
 <p>{#each data.skills as s (s)}<a href="?skill={s}&lang={data.lang}&n=3">{s}</a> · {/each}{data.questions.length} shown</p>
 
 <!-- eslint-disable svelte/no-at-html-tags -- rendered server-side from our own question files -->
-{#if data.summary}<article class="panel" {@attach widgets(data.summary)}><div class="muted">See why</div>{@html data.summary}</article>{/if}
+{#if data.summary}<article class="panel"><div class="muted">See why</div><ConceptText title={data.summary.title} html={data.summary.html} /></article>{/if}
 {#each data.questions as q (q.id)}
 	{#each q.versions as v (v.index)}
 		<article class="panel">

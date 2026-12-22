@@ -197,7 +197,7 @@
 		font-size: 0.87rem;
 		color: #4b5563;
 	}
-	@media (max-width: 640px) {
+	@container (max-width: 640px) {
 		.under {
 			margin-left: 0;
 		}

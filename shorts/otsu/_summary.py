@@ -1,6 +1,9 @@
 """otsu, in short: what See why opens."""
 from draw import Widget
 
+TITLE = {"en": "Otsu's threshold", "vi": "Ngưỡng Otsu"}
+ALSO = ["automatic threshold", "threshold", "binarization"]
+
 TEXT = {
     "en": r"""Otsu tries every threshold $t$. Pixels with value $\le t$ are class 0, the others class 1. It keeps the $t$ with the highest between-class variance:
 

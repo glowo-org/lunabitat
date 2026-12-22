@@ -1,6 +1,9 @@
 """nearest-interpolation, in short: what See why opens."""
 from draw import Widget
 
+TITLE = {"en": "Nearest-neighbour interpolation", "vi": "Nội suy lân cận gần nhất"}
+ALSO = ["nearest neighbour", "nearest neighbor", "resampling"]
+
 TEXT = {
     "en": r"""Output pixel $i$ copies the input pixel its centre falls into:
 

@@ -1,6 +1,9 @@
 """hsv, in short: what See why opens."""
 from draw import Widget
 
+TITLE = {"en": "HSV", "vi": "HSV"}
+ALSO = ["hue", "saturation", "colour space", "color space"]
+
 TEXT = {
     "en": r"""HSV separates the colour from the brightness. Sort $R, G, B$ into $\max$, $\mathrm{mid}$, $\min$:
 

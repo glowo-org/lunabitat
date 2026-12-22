@@ -1,5 +1,8 @@
 """rank-filter, in short: what See why opens."""
 
+TITLE = {"en": "Rank filter", "vi": "Bộ lọc thứ hạng"}
+ALSO = ["median filter", "min filter", "max filter"]
+
 TEXT = {
     "en": r"""A rank filter sorts the values in the window and takes one of them.
 

@@ -1,6 +1,9 @@
 """pixel-centres, in short: what See why opens."""
 from draw import Widget
 
+TITLE = {"en": "Pixel centres", "vi": "Tâm điểm ảnh"}
+ALSO = ["pixel centers", "half-pixel offset", "align corners"]
+
 TEXT = {
     "en": r"""When you resize, line up the **centres**. Measured from the edge, pixel $i$ covers $i$ to $i + 1$, so its centre is at $i + 0.5$:
 

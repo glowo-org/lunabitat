@@ -140,7 +140,7 @@
 		gap: 1.25rem;
 		align-items: start;
 	}
-	@media (max-width: 900px) {
+	@container (max-width: 900px) {
 		.layout {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -203,6 +203,7 @@
 	}
 	aside {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 1rem;
 	}
 	aside p {
@@ -217,6 +218,9 @@
 	td {
 		padding: 0.2rem 0.4rem 0.2rem 0;
 		white-space: nowrap;
+	}
+	td:last-child {
+		white-space: normal;
 	}
 	.more {
 		display: inline-block;

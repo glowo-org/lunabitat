@@ -61,7 +61,8 @@ for (let i = 0; i < Number(many); i++) {
 	const r = (await req('/shorts/answer', { id: card.id, version: card.version, answer, ms: q.seconds * 900, hints: i % 3 === 2 ? 1 : 0 })).json;
 	const ok = r.correct === (mode === 'right') && (q.kind === 'number' ? Number(r.value) === v.key : JSON.stringify(r.key) === JSON.stringify(v.key));
 	check(ok && !r.whyHtml.includes('katex-error'), `${card.id}#${card.version} (${card.kind}, ${card.reason}) ${mode}: ${r.correct ? 'right' : 'wrong'}, fades ${r.fadesIn === null ? 'unchanged' : `in ${r.fadesIn.toFixed(1)}`}${r.slipHtml ? ', names the slip' : ''}${r.review ? `, review ${r.review.slug}` : ''}`);
-	check(!!r.summary.problems.length && !!r.summary.html, `${q.skill}: See why has a summary, and ${r.summary.problems.map((p) => p.slug).join(', ')}`);
+	const why = (await req(`/concepts/${r.skill}`)).json; // what See why opens
+	check(!!why.problems.length && !!why.html, `${q.skill}: See why has a summary, and ${why.problems.map((p) => p.slug).join(', ')}`);
 	if (r.correct && i % 5 === 0) {
 		const rated = await req('/shorts/next', { answerId: r.answerId, sure: 'guess' });
 		check(rated.status === 200 && !!rated.json.today, 'a right answer can be called a lucky guess');

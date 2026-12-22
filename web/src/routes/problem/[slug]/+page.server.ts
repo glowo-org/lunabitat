@@ -1,9 +1,11 @@
 import { error } from '@sveltejs/kit';
 import { listEntries, openAttempt } from '$lib/server/attempts';
+import { shutBy } from '$lib/server/concepts';
 import { requireUser } from '$lib/server/guard';
 import { renderMarkdown } from '$lib/server/markdown';
 import { contentLang } from '$lib/server/lang';
 import { checkpointOf, deliverable, getProblem, getSamples, listProblems, localize, similarTo } from '$lib/server/problems';
+import { solvedSlugs } from '$lib/server/submissions';
 import type { ContentLang, Problem } from '$lib/types';
 import type { PageServerLoad } from './$types';
 
@@ -27,7 +29,7 @@ export const load: PageServerLoad = async ({ params, locals, cookies }) => {
 	const common = {
 		similar: similarTo(problem, await listProblems()),
 		recent: await listEntries(user.id, problem.slug, 5),
-		html: renderMarkdown(problem.statement, problem.figures),
+		html: renderMarkdown(problem.statement, problem.figures, shutBy(listed, (await solvedSlugs(user.id)).has(listed.slug))),
 		warnings: warningsFor(listed, lang)
 	};
 	if (problem.checkpoints?.length) {

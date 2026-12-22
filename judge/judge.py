@@ -17,6 +17,12 @@
                                                       problems needing what LUNABITAT_WORKER_CAPS lacks are skipped
     python3 judge/judge.py shorts [skill…]            the short questions (F-012) as the web asks them, as JSON
     python3 judge/judge.py verify-shorts [skill…]     only their checks (verify without slugs runs them too)
+    python3 judge/judge.py concepts                   the concepts (D-022) as the web shows them, as JSON
+    python3 judge/judge.py verify-concepts [id…]      only their checks (verify without slugs runs them too)
+    python3 judge/judge.py concept-catalog            every concept on one line: id, title, other names, first sentence, what links it
+    python3 judge/judge.py concept-catalog kernel "standard deviation" …    those that fit each query, best first; the others by id
+    python3 judge/judge.py concept-catalog --page <slug>    the concepts a problem links, and those it names without a link
+    python3 judge/judge.py concept <id>…              a concept in full, in English
     python3 judge/judge.py envs [--prune]             build every problem's environment; --prune drops unused ones
     python3 judge/judge.py catalog                    every problem on one line: slug, tier, rating, skills, gist
     python3 judge/judge.py coverage                   problems per skill of the syllabus (problems/syllabus/); gaps (D-013)
@@ -28,7 +34,11 @@ A problem lives in problems/<slug>/:
                  similar, `skills: [id, ...]` (ids from problems/syllabus/) and `gist:` (one line:
                  what the problem computes), which verify requires (judge/catalog.py, D-013), plus
                  `composer:` (the model that wrote it, required) and `reviewer:` (the one that
-                 reviewed it, once a review was applied), shown on the problem page
+                 reviewed it, once a review was applied), shown on the problem page. What the page
+                 assumes is linked, `[words](concept:id)`, to a text of concepts/ (judge/concepts.py,
+                 D-022); `after_ac: [id, ...]` lists the linked ones that would give the solution
+                 away, which open once the problem is accepted; `assumes: [id, ...]` lists the linked ones
+                 that are in its `skills` but that another problem teaches: it only uses them, they are open
     gen.py       tests() -> list of dicts of keyword arguments (numpy arrays or scalars), seeded;
                  keys starting with "_" are hidden ground truth: passed to check.py, never to the solution
     ref.py       the reference solution
@@ -114,6 +124,7 @@ from pathlib import Path
 
 import answers
 import catalog
+import concepts
 import draw
 import envs
 import grader
@@ -127,6 +138,7 @@ CACHE = Path(os.environ.get("LUNABITAT_CACHE", ROOT / ".cache" / "judge"))
 RUNNER = Path(__file__).resolve().parent / "runner.py"
 SYLLABUS = PROBLEMS / "syllabus"
 SHORTS = Path(os.environ.get("LUNABITAT_SHORTS", ROOT / "shorts"))  # short questions (F-012)
+CONCEPTS = Path(os.environ.get("LUNABITAT_CONCEPTS", ROOT / "concepts"))  # what pages assume (D-022)
 
 KINDS = ("code", "predictions", "text", "answer")  # how a checkpoint is submitted (D-011); more come with problems that need them
 VERIFY_TEXT_RUNS = 3  # gradings of each sample answer in verify (D-012)
@@ -261,7 +273,7 @@ def list_problems() -> list[dict]:
                 # load_problem merged checkpoint 0 into p: the problem's own title and gist win,
                 # and its skills are its own plus every checkpoint's
                 own, _ = parse_frontmatter((folder / "problem.md").read_text(encoding="utf8"))
-                p.update({k: own[k] for k in ("title", "gist") if k in own})
+                p.update({k: own[k] for k in ("title", "gist", "after_ac", "assumes") if k in own})
                 p["skills"] = sorted({*catalog.skills_of(own), *(s for c in steps for s in catalog.skills_of(c))})
                 p["libraries"] = sorted({g for c in steps for g in c["libraries"]})
             texts = [p["statement"]]
@@ -930,6 +942,7 @@ def verify(slugs: list[str]) -> bool:
         errors += _template_errors(slug)
         errors += _figure_errors(slug)
         errors += _translation_errors(slug)
+        errors += _concept_errors(slug)
     for e in errors:
         print(f"catalog: {e}")
     ok = not errors
@@ -1018,6 +1031,49 @@ def _translation_errors(slug: str) -> list[str]:
     return errors[:8]
 
 
+def _taught_elsewhere(skill: str, slug: str) -> bool:
+    """Whether another problem declares the skill, in its overview or in a checkpoint."""
+    return any(skill in catalog.skills_of(parse_frontmatter(f.read_text(encoding="utf8"))[0])
+               for d in PROBLEMS.iterdir() if d.name != slug and (d / "problem.md").is_file()
+               for f in _pages(d.name) if f.name != "after.md")
+
+
+def _pages(slug: str) -> list[Path]:
+    """The files a problem's pages come from, in English: the overview, then each checkpoint's brief and after."""
+    folder = PROBLEMS / slug
+    return [folder / "problem.md", *(f for d in checkpoint_dirs(slug) for f in (d / "checkpoint.md", d / "after.md") if f.is_file())]
+
+
+def _concept_errors(slug: str) -> list[str]:
+    """The concepts the pages link (D-022): each exists and is linked once per page, a translation links
+    the same ones. One that is a skill of the problem is in `assumes` when another problem teaches it and
+    this one only uses it, else in `after_ac`, like one that gives the solution away."""
+    folder = PROBLEMS / slug
+    known = {i for i, _ in concepts.files(CONCEPTS, SHORTS)}
+    own, _ = parse_frontmatter((folder / "problem.md").read_text(encoding="utf8"))
+    shut, used = own.get("after_ac") or [], own.get("assumes") or []
+    errors, linked = [], set()
+    skills = set(catalog.skills_of(own))
+    for f in _pages(slug):
+        meta, body = parse_frontmatter(f.read_text(encoding="utf8"))
+        skills |= set(catalog.skills_of(meta))
+        where = str(f.relative_to(PROBLEMS))
+        found = concepts.links(body)
+        linked |= set(found)
+        errors += concepts.link_errors(where, [body], known)
+        for lang in translations(slug):
+            t = translated(f, lang)
+            if t != f and sorted(concepts.links(parse_frontmatter(t.read_text(encoding="utf8"))[1])) != sorted(found):
+                errors.append(f"{t.relative_to(PROBLEMS)}: links other concepts than {f.name}")
+    errors += [f"{slug}: links {i}, one of its own skills: in `assumes` if another problem teaches it and this one only uses it; "
+               "if this one teaches it, leave the link out, or name it in `after_ac`" for i in sorted((linked & skills) - {*shut, *used})]
+    errors += [f"{slug}: assumes {i}, but {why}" for i in used for why in [
+        "no page links it" if i not in linked else "it is not in its `skills`: a link is enough" if i not in skills
+        else "it is in `after_ac` too" if i in shut else "no other problem teaches it" if not _taught_elsewhere(i, slug) else None] if why]
+    errors += [f"{slug}: after_ac names {i}, which no page links" for i in sorted(set(shut) - linked)]
+    return errors
+
+
 def _figure_errors(slug: str) -> list[str]:
     """Every figure the pages name, drawn as the web gets it: the overview's without a variant, the
     checkpoints' on every variant (D-020). Each must be well-formed and not too large."""
@@ -1027,9 +1083,14 @@ def _figure_errors(slug: str) -> list[str]:
     overview = parse_frontmatter((folder / "problem.md").read_text(encoding="utf8"))[1]
     raw = [overview, *((d / "checkpoint.md").read_text(encoding="utf8") for d in checkpoint_dirs(slug)),
            *(_read_if(d / "after.md") for d in checkpoint_dirs(slug))]
-    if not figure_names(*raw):
-        return []
     errors, drawn = [], []
+    for f in sorted(folder.rglob("*.md")):  # the web would show such a line as a broken picture
+        text = re.sub(r"\{\{.*?\}\}", "x", f.read_text(encoding="utf8"))  # a template's index is no bracket of the caption
+        if (n := text.count("](figure:")) != (ok := len(FIGURE.findall(text))):
+            errors.append(f"{f.relative_to(PROBLEMS)}: {n - ok} of {n} figures do not read as one: `![caption](figure:name)` "
+                          "on a line of its own, no `[` or `]` in the caption")
+    if not figure_names(*raw):
+        return errors
     try:
         drawn.append(("overview", figures(slug, figure_names(overview), None)))
         n = templates.count(folder)
@@ -1196,7 +1257,7 @@ def main(argv: list[str]) -> int:
         except ImportError:
             print(f"numpy is not installed for {sys.executable}. Run `uv sync` at the repository root.", file=sys.stderr)
             return 3
-    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock", "shorts", "verify-shorts"):
+    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock", "shorts", "verify-shorts", "concepts", "concept-catalog", "concept", "verify-concepts"):
         print(__doc__)
         return 2
     if argv[0] == "list":
@@ -1217,6 +1278,13 @@ def main(argv: list[str]) -> int:
         return 0
     if argv[0] == "verify-shorts":
         return 0 if verify_shorts(argv[1:]) else 1
+    if argv[0] == "concepts":
+        print(json.dumps(concepts.bank(CONCEPTS, SHORTS), ensure_ascii=False))
+        return 0
+    if argv[0] in ("concept-catalog", "concept"):
+        return look_up_concepts(argv[0], argv[1:])
+    if argv[0] == "verify-concepts":
+        return 0 if concepts.verify(CONCEPTS, SHORTS, argv[1:]) else 1
     if argv[0] == "envs":
         return build_envs("--prune" in argv)
     if argv[0] == "lock":
@@ -1247,7 +1315,38 @@ def main(argv: list[str]) -> int:
     ok = verify(argv[1:])
     if not argv[1:]:
         ok &= verify_shorts([])
+        ok &= concepts.verify(CONCEPTS, SHORTS)
     return 0 if ok else 1
+
+
+def look_up_concepts(command: str, args: list[str]) -> int:
+    """`concept-catalog [words…] [--page slug]` and `concept <id>…`: how those who write pages find a concept."""
+    topics, _ = catalog.load_syllabus(SYLLABUS)
+    texts = {p["slug"]: [f.read_text(encoding="utf8") for f in _pages(p["slug"])] for p in list_problems()}
+    bank = concepts.Bank(CONCEPTS, SHORTS, {s: set(concepts.links(*ts)) for s, ts in texts.items()},
+                         {s: i["text"] for t in topics for s, i in t["skills"].items()})
+    if command == "concept":
+        if unknown := [a for a in args if a not in bank.all] or ([] if args else ["(no id)"]):
+            print(f"no concept {', '.join(unknown)}; `concept-catalog <words>` finds one", file=sys.stderr)
+            return 1
+        print("\n\n---\n\n".join(bank.read(a) for a in args))
+        return 0
+    page, words = None, list(args)
+    if "--page" in words:
+        at = words.index("--page")
+        page = words[at + 1] if at + 1 < len(words) else ""
+        del words[at:at + 2]
+        if page not in texts:
+            print(f"no problem {page!r}", file=sys.stderr)
+            return 1
+        parsed = [parse_frontmatter(t) for t in texts[page]]
+        own = {s for meta, _ in parsed for s in catalog.skills_of(meta)}
+        rated = sorted((p.get("rating") or 0, p["slug"], p["skills"]) for p in list_problems() if p["slug"] != page)
+        print(bank.named(f"{page} ({parsed[0][0].get('rating')})", [body for _, body in parsed], own,
+                         lambda s: next((f"{slug} {rating}" for rating, slug, skills in rated if s in skills), "")))
+    if words or not page:
+        print(bank.search(words) if words else bank.catalog())
+    return 0
 
 
 def verify_shorts(only: list[str]) -> bool:

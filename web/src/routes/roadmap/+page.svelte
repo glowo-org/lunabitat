@@ -234,7 +234,7 @@
 		gap: 1.25rem;
 		align-items: start;
 	}
-	@media (max-width: 860px) {
+	@container (max-width: 860px) {
 		.layout {
 			grid-template-columns: 1fr;
 		}

@@ -4,14 +4,18 @@ tier: 1
 rating: 1400
 tags: [geometry, interpolation, resampling]
 skills: [bilinear-interpolation, pixel-centres, inverse-mapping, fancy-indexing]
+assumes: [pixel-centres]
 gist: Resize a grey image with bilinear interpolation under the half-pixel-centre convention.
 composer: Opus 5.5
+reviewer: Opus 5.6
 tolerance: 1e-6
 samples: [0, 8]
 ---
-Resizing an image means asking, for every output pixel, "where does this pixel come from in the input?" and interpolating there. This problem uses the **half-pixel centre** convention of OpenCV's `INTER_LINEAR` and PyTorch's `align_corners=False`.
+Resizing an image means asking, for every output pixel, "where does this pixel come from in the input?" The answer usually lies between four input pixels. **Bilinear interpolation** mixes these four, and the nearer a pixel is, the more it counts.
 
-For an input of shape `(H, W)` and an output of shape `(out_h, out_w)`, output pixel $(i, j)$ maps to the input position
+![Output pixel $(1, 3)$ comes from $y = 0.4$, $x = 2.3$ in the input. The weight of each of the four pixels around that point is the area of its own colour, on the opposite side of the point.](figure:four_weights)
+
+This problem uses the [half-pixel centre](concept:pixel-centres) convention of OpenCV's `INTER_LINEAR` and PyTorch's `align_corners=False`. For an input of shape `(H, W)` and an output of shape `(out_h, out_w)`, output pixel $(i, j)$ maps to the input position
 
 $$
 y = \operatorname{clip}\!\left(\frac{(i + 0.5)\,H}{\texttt{out\_h}} - 0.5,\ 0,\ H - 1\right)
@@ -21,11 +25,13 @@ $$
 x = \operatorname{clip}\!\left(\frac{(j + 0.5)\,W}{\texttt{out\_w}} - 0.5,\ 0,\ W - 1\right)
 $$
 
-With $y_0 = \lfloor y \rfloor$, $y_1 = \min(y_0 + 1, H - 1)$, $f_y = y - y_0$ (and the same for $x$), the output value is
+With $y_0 = \lfloor y \rfloor$, $y_1 = \min(y_0 + 1, H - 1)$, $f_y = y - y_0$ (and the same for $x$, with $W$), the output value is a mix of four pixels of the input $I$:
 
 $$
 (1 - f_y)(1 - f_x)\, I[y_0, x_0] + (1 - f_y)\, f_x\, I[y_0, x_1] + f_y (1 - f_x)\, I[y_1, x_0] + f_y f_x\, I[y_1, x_1]
 $$
+
+In the picture, $f_y = 0.4$ and $f_x = 0.3$, so $I[y_0, x_0]$ gets the weight $0.6 \cdot 0.7 = 0.42$.
 
 ## Task
 
