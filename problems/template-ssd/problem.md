@@ -10,7 +10,8 @@ composer: Opus 5.5
 reviewer: Opus 5.5
 tolerance: 1e-6
 samples: [0, 6]
-after_ac: [integral-image, convolution-theorem]
+assumes: [integral-image]
+after_ac: [convolution-theorem]
 ---
 **Template matching** finds a small patch in an image, say a button in a screenshot. Slide this **template** over the image and score every position; the best score is where the patch most likely is.
 

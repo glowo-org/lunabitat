@@ -10,7 +10,7 @@ gist: Count bright coins on an unevenly lit table with noise and small crumbs.
 composer: Opus 5.5
 reviewer: Opus 5.5
 samples: [0]
-after_ac: [connected-components]
+assumes: [connected-components]
 ---
 A camera looks down at a table with some coins on it. Count them. Brightness separates the coins from the table, but a crumb is as bright as a coin: only size tells the two apart. Counting cells under a microscope or pills on a tray is the same job.
 
