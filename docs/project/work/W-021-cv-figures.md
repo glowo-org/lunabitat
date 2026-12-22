@@ -2,7 +2,7 @@
 id: W-021
 kind: work
 title: Figures, a plainer voice and Vietnamese for the CV problems, with the briefs of PR 42
-summary: What PRs 41 and 42 gave linear algebra (D-020, D-021), for the CV problems, in batches of five with the same briefs and process; fifteen of 59 are done on a branch and wait for the owner to look, no PR yet.
+summary: What PRs 41 and 42 gave linear algebra (D-020, D-021), for the CV problems, in batches of five with the same briefs and process; fifteen of 59 are done on a branch and wait in a PR for the owner to merge.
 level: tech
 status: blocked
 links: [D-020, D-021, D-022, M-007]
@@ -14,7 +14,7 @@ updated: 2026-12-22
 
 **Process** (PR 42): Opus 5.5, effort high. One agent does phase 1; a fresh agent reviews, reviewers one at a time; the orchestrator sends the review to the agent of phase 1, which applies it and translates (the owner, 2026-12-19). Then the orchestrator reads the Vietnamese page, adds `reviewer: Opus 5.5`, runs verify, commits one problem per commit, and walks the batch with `web/scripts/e2e-problems.mjs`. Five agents at once were allowed only while Fable was away; the default is 3 again.
 
-**Done** (2026-12-19), branch `claude/cv-figures`, not pushed, **the owner said no PR yet (2026-12-21)**; `gen.py`, `ref.py`, `wrong/` and `judge/` are as on `main`:
+**Done** (2026-12-19), branch `claude/cv-figures`, **pushed with a PR on the owner's word (2026-12-22, night)**; `gen.py`, `ref.py`, `wrong/` and `judge/` are as on `main`:
 1. `contrast-stretch`, `sobel-magnitude`, `laplacian-sharpness`, `camera-projection`, `kmeans-colors`
 2. `histogram-equalization`, `template-ssd`, `convex-hull`, `count-coins`, `count-text-lines`
 

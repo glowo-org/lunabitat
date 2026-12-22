@@ -8,7 +8,7 @@ status: blocked
 links: [D-022, F-014, W-021]
 updated: 2026-12-22
 ---
-Branch `claude/cv-figures` (it holds D-022 and the pages being replaced); nothing pushed.
+Branch `claude/cv-figures` (it holds D-022 and the pages being replaced), pushed with a PR (2026-12-22, night). Merging it runs migration 012 on production.
 
 **Plan**
 1. `judge/concepts.py`, `concepts/<id>.py` (TITLE, TEXT, figures as in `_summary.py`), links `[phrase](concept:id)`, `after_ac:` in a problem; the summaries of Shorts are concepts too, under the skill's id. Verify checks them.
@@ -24,4 +24,4 @@ Branch `claude/cv-figures` (it holds D-022 and the pages being replaced); nothin
 
 The briefs are in `problems/briefs/` (`shorten*.md`, `tools/`), and `problems/AUTHORING.md` §2 and §3 have the rule (**Focus**). The pilot's agents read §2 before that paragraph was there; `shorten.md` is unchanged and wins where the two differ. After the agents, only "dây chun" became "dây thun" in two concepts by hand. The headless-browser helper is `data/drafts/tools/cdp.mjs` on the dev machine.
 
-**Next**, on the owner's word: the other eight CV problems of W-021 with `shorten.md`; then batch 3, and the four linear-algebra problems of W-016. Pushing waits for the owner too. Before the next new problem is composed, propose a line on D-022 for `problems/briefs/compose.md`, which predates it.
+**Next**, on the owner's word: the other eight CV problems of W-021 with `shorten.md`; then batch 3, and the four linear-algebra problems of W-016. Before the next new problem is composed, propose a line on D-022 for `problems/briefs/compose.md`, which predates it.
