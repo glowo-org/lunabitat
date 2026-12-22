@@ -31,7 +31,8 @@ and what its kind needs:
 `from shorts import mix` writes a combination such as `2 a_1 - a_2`.
 
 `shorts/<skill>/_summary.py` is what "See why" opens after the answer: the skill in a few lines for somebody
-who learnt it once. It is a concept like those of `concepts/`, in their format (judge/concepts.py).
+who learnt it once. It is a concept like those of `concepts/`, in their format (judge/concepts.py). A
+skill that has a concept of its name there needs no summary: "See why" opens that one.
 
 A text is a string, or {"en": …, "vi": …} when it has words. Texts are Jinja2 templates over the
 parameters, with the filters of judge/templates.py (`{{ a | tex }}`). A slip is what to tell whoever
@@ -275,10 +276,11 @@ def errors(path: Path, skills: set[str]) -> list[str]:
     return out
 
 
-def verify(root: Path, skills: set[str], only: list[str] = []) -> bool:
+def verify(root: Path, skills: set[str], concepts: Path, only: list[str] = []) -> bool:
     found = files(root, only)
     folders = sorted({f.parent for f in found})
-    bad = [e for f in found for e in errors(f, skills)] + [f"{d.name}: no {SUMMARY}, which See why opens" for d in folders if not (d / SUMMARY).is_file()]
+    bad = [e for f in found for e in errors(f, skills)] + [
+        f"{d.name}: no {SUMMARY}, which See why opens" for d in folders if not (d / SUMMARY).is_file() and not (concepts / f"{d.name}.py").is_file()]
     for e in bad:
         print(f"shorts: {e}")
     print(f"shorts: {len(found)} questions, {len(bad)} errors")

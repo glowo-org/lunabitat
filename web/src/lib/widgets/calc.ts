@@ -1,6 +1,6 @@
 // What the widgets of the skill summaries work out, apart from their drawing, so that it can be tested
 // (calc.test.ts). The conventions are those of the problems: rgb-to-hsv, gaussian-blur, otsu-threshold,
-// integral-image, nearest-resize.
+// integral-image, nearest-resize, box-iou.
 
 /** Hue in degrees (0 for a gray), saturation and value of channels in 0..1. */
 export function hsv([r, g, b]: number[]): { h: number; s: number; v: number } {
@@ -50,3 +50,24 @@ export function source(i: number, nIn: number, nOut: number, align: Align): numb
 }
 /** The input pixel nearest to `x`; a tie goes to the right, as in floor((i + 0.5) n_in / n_out). */
 export const nearest = (x: number, nIn: number) => Math.min(nIn - 1, Math.max(0, Math.floor(x + 0.5 + 1e-9)));
+
+/** [x1, y1, x2, y2], with x1 <= x2 and y1 <= y2. */
+export type Box = [number, number, number, number];
+export const area = ([x1, y1, x2, y2]: Box) => (x2 - x1) * (y2 - y1);
+/** How two boxes overlap. `w` and `h` are the smaller end minus the larger start, below 0 where there is
+ * a gap; the intersection takes 0 for those. An empty union has IoU 0. */
+export function overlap(a: Box, b: Box): { w: number; h: number; inter: number; union: number; iou: number } {
+	const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]);
+	const h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
+	const inter = Math.max(0, w) * Math.max(0, h);
+	const union = area(a) + area(b) - inter;
+	return { w, h, inter, union, iou: union > 0 ? inter / union : 0 };
+}
+/** The box with its corner at (x, y), or as near to it as it fits into a W by H plane. */
+export function place(box: Box, x: number, y: number, W: number, H: number): Box {
+	const w = box[2] - box[0];
+	const h = box[3] - box[1];
+	const x1 = Math.max(0, Math.min(W - w, x));
+	const y1 = Math.max(0, Math.min(H - h, y));
+	return [x1, y1, x1 + w, y1 + h];
+}

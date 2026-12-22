@@ -1,5 +1,6 @@
 import { mount, unmount, type Component } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
+import BoxIou from './BoxIou.svelte';
 import Gaussian from './Gaussian.svelte';
 import Hsv from './Hsv.svelte';
 import IntegralImage from './IntegralImage.svelte';
@@ -16,6 +17,7 @@ import Vectors from './Vectors.svelte';
 // draw.Widget.KINDS must match.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const KINDS: Record<string, Component<{ config: any }>> = {
+	'box-iou': BoxIou,
 	gaussian: Gaussian,
 	hsv: Hsv,
 	'integral-image': IntegralImage,
