@@ -4,7 +4,7 @@ kind: work
 title: Figures, a plainer voice and Vietnamese for the CV problems, with the briefs of PR 42
 summary: What PRs 41 and 42 gave linear algebra (D-020, D-021), for the CV problems, in batches of five with the same briefs and process; ten of 59 are done on a branch and wait for the owner to look, no PR yet.
 level: tech
-status: blocked
+status: active
 links: [D-020, D-021, D-022, M-007]
 updated: 2026-12-22
 ---
@@ -22,7 +22,7 @@ updated: 2026-12-22
 
 **The other eight are done** (2026-12-22, evening; the owner said go without seeing the list of lessons first), with `shorten.md` as it is, in two batches, one reviewer each. The pilot's prompts quote the owner on each problem; here the orchestrator named the lesson instead. Words against `main`, one figure each: `sobel-magnitude` 209 (1.42), `laplacian-sharpness` 200 (1.37), `histogram-equalization` 192 (1.31), `camera-projection` 208 (1.42), `kmeans-colors` 860 (0.77), `template-ssd` 247 (1.50), `count-coins` 228 (1.38), `count-text-lines` 247 (1.29). New concepts: `cross-correlation`, `variance`, `rigid-transform`, `convolution-theorem`, `connected-components`, `float-precision`. `histogram-equalization` and `count-text-lines` link none.
 
-**The owner's finding (2026-12-22, evening)**: `sobel-magnitude` named the kernel and cross-correlation without a link, though that is its clearest prerequisite. The cause: `skills:` holds what a problem teaches and what it only uses, and verify, the web and the orchestrator's prompts took all of it for the lesson. Now `assumes: [id]` in a `problem.md` says which of its skills another problem teaches; their concepts are linked and open. Done for `sobel-magnitude`. **Proposed, waits for the owner**: the same for `count-coins` (`connected-components`, shut today), `template-ssd` (`integral-image`, shut today; `convolution-theorem` stays shut), `histogram-equalization` (`histogram`, a concept to write), `kmeans-colors` (`broadcasting`, to write), `camera-projection` (`homogeneous-coordinates`, to write); and one sentence on it in `shorten.md`.
+**The owner's finding (2026-12-22, evening)**: `sobel-magnitude` named the kernel and cross-correlation without a link, though that is its clearest prerequisite. The cause: `skills:` holds what a problem teaches and what it only uses, and verify, the web and the orchestrator's prompts took all of it for the lesson. Now `assumes: [id]` in a `problem.md` says which of its skills another problem teaches; their concepts are linked and open. Done for `sobel-magnitude`. **The owner agreed the same evening** to the same for `count-coins` (`connected-components`, shut today), `template-ssd` (`integral-image`, shut today; `convolution-theorem` stays shut), `histogram-equalization` (`histogram`, a concept to write), `kmeans-colors` (`broadcasting`, to write), `camera-projection` (`homogeneous-coordinates`, to write); and one sentence on it in `shorten.md`. In progress.
 
  **They wait for the owner to look.**
 
