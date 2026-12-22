@@ -8,7 +8,7 @@ status: building
 version: v3
 area: problems
 links: [F-005, F-011, D-017, D-018, D-019]
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 **Problem**: Ôn một kỹ năng hiện phải làm lại cả bài dài, và phải tự chọn bài. Ma sát lớn nên dễ bỏ ôn.
 
@@ -25,4 +25,4 @@ updated: 2026-12-18
 
 **Owner chọn**: A (2026-12-18). Thí điểm trên kỹ năng bạn đã học (3 đại số tuyến tính, 9 CV đang phai) thay vì 12 kỹ năng đại số, vì bài ngắn chỉ hỏi thứ đã học.
 
-**Sau lần dùng thử đầu** (bạn chọn 2026-12-18): hình chỉ khi chữ không đủ tả tình huống. Trước khi trả lời có gợi ý, một hoặc nhiều nấc. Trả lời xong có "See why": tóm tắt ngắn phần đã học, kèm bài đã giải; vẫn không hiểu thì giải lại bài đó. Trả lời đúng thì chọn mức chắc chắn; đoán mò không tính là nhớ. Câu sắp xếp thì kéo thả.
+**Sau lần dùng thử đầu** (bạn chọn 2026-12-18): hình chỉ khi chữ không đủ tả tình huống. Trước khi trả lời có gợi ý, một hoặc nhiều nấc. Trả lời xong có "See why" (mở ở panel bên phải, F-014): tóm tắt ngắn phần đã học, kèm bài đã giải; vẫn không hiểu thì giải lại bài đó. Trả lời đúng thì chọn mức chắc chắn; đoán mò không tính là nhớ. Câu sắp xếp thì kéo thả.

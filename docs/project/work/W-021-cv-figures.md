@@ -18,7 +18,7 @@ updated: 2026-12-22
 1. `contrast-stretch`, `sobel-magnitude`, `laplacian-sharpness`, `camera-projection`, `kmeans-colors`
 2. `histogram-equalization`, `template-ssd`, `convex-hull`, `count-coins`, `count-text-lines`
 
-**The owner judged two of them (2026-12-22)**: `contrast-stretch` and `convex-hull` explain and draw the prerequisites at length and bury the lesson; the text on `main` is precise and enough, given a figure of the lesson. Their direction is D-022 (proposed). Until they answer: change no page, start no batch 3. Then: a pilot on these two, starting from the text on `main`; figures of a prerequisite (`between_positions`, `turns`) move to its concept. A new brief only once they approve the pilot. The cause was the brief: written for linear algebra, where the concept is the lesson, and AUTHORING §2 never says what the learner already knows.
+**The owner judged two of them (2026-12-22)**: `contrast-stretch` and `convex-hull` explain and draw the prerequisites at length and bury the lesson; the text on `main` is precise and enough, given a figure of the lesson. Their direction is D-022; the pilot on these two is W-022. Until they approve it: change none of the other eight, start no batch 3. The cause was the brief: written for linear algebra, where the concept is the lesson, and AUTHORING §2 never says what the learner already knows.
 
 **Next, only after the owner has judged these ten**: batch 3, `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`; then the other tier 1-2 problems the owner has not solved, easiest first, tier 3 (7), those already solved (22).
 
