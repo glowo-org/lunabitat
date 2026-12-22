@@ -40,3 +40,9 @@ WHY = {
     "en": "The mirror keeps $p$ and flips the rest $r = v - p$. So the image is $p - r = 2p - v$: as far beyond the line as $v$ is before it.",
     "vi": "Tấm gương giữ nguyên $p$ và lật phần còn lại $r = v - p$. Vậy ảnh là $p - r = 2p - v$: ở phía bên kia đường thẳng, cách nó đúng bằng $v$.",
 }
+HINTS = [
+    {"en": "Split $v$ into $p$ and the rest $v - p$. What does the mirror do to each part?",
+     "vi": "Tách $v$ thành $p$ và phần còn lại $v - p$. Tấm gương làm gì với từng phần?"},
+    {"en": "The part along the line stays and the other part turns around. So start at $p$ and subtract $v - p$.",
+     "vi": "Phần dọc theo đường thẳng giữ nguyên, phần kia đổi chiều. Vậy hãy đi từ $p$ rồi trừ đi $v - p$."},
+]

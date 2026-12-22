@@ -40,3 +40,9 @@ WHY = {
     "en": "$a \\cdot b = \\lVert a \\rVert \\, \\lVert b \\rVert \\cos\\theta$, and a cosine lies between $-1$ and $1$. So $a \\cdot b$ lies between $-{{ top }}$ and ${{ top }}$.",
     "vi": "$a \\cdot b = \\lVert a \\rVert \\, \\lVert b \\rVert \\cos\\theta$, mà cosin nằm giữa $-1$ và $1$. Nên $a \\cdot b$ nằm giữa $-{{ top }}$ và ${{ top }}$.",
 }
+HINTS = [
+    {"en": "The lengths are fixed and only the angle changes. How large and how small can $a \\cdot b$ get?",
+     "vi": "Hai độ dài cố định, chỉ góc thay đổi. $a \\cdot b$ lớn nhất và nhỏ nhất là bao nhiêu?"},
+    {"en": "$a \\cdot b = {{ m }} \\cdot {{ n }} \\cdot \\cos\\theta$, and a cosine never leaves the range from $-1$ to $1$.",
+     "vi": "$a \\cdot b = {{ m }} \\cdot {{ n }} \\cdot \\cos\\theta$, mà cosin không bao giờ ra ngoài khoảng từ $-1$ đến $1$."},
+]

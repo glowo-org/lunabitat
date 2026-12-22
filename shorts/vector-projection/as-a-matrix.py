@@ -41,3 +41,9 @@ WHY = {
     "en": "The columns show where $(1, 0)$ and $(0, 1)$ land. The projection of $(1, 0)$ is $\\tfrac{ {{ d[0] }} }{ {{ dd }} }\\,d = ({{ first[0] | num }}, {{ first[1] | num }})$. That is the first column.",
     "vi": "Các cột cho biết $(1, 0)$ và $(0, 1)$ rơi vào đâu. Hình chiếu của $(1, 0)$ là $\\tfrac{ {{ d[0] }} }{ {{ dd }} }\\,d = ({{ first[0] | num }}, {{ first[1] | num }})$. Đó là cột thứ nhất.",
 }
+HINTS = [
+    {"en": "The columns of a matrix show where $(1, 0)$ and $(0, 1)$ land. Where should a projection send $(1, 0)$?",
+     "vi": "Các cột của ma trận cho biết $(1, 0)$ và $(0, 1)$ rơi vào đâu. Hình chiếu phải đưa $(1, 0)$ tới đâu?"},
+    {"en": "It goes to $\\frac{v \\cdot d}{d \\cdot d}\\,d$ with $v = (1, 0)$, and here $d \\cdot d = {{ dd }}$.",
+     "vi": "Nó tới $\\frac{v \\cdot d}{d \\cdot d}\\,d$ với $v = (1, 0)$, và ở đây $d \\cdot d = {{ dd }}$."},
+]

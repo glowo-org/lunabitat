@@ -40,3 +40,9 @@ WHY = {
     "en": "Row {{ i }} of $A$ meets column {{ j }} of $B$: $({{ row[0] }})({{ col[0] }}) + ({{ row[1] }})({{ col[1] }}) = {{ y }}$.",
     "vi": "Hàng {{ i }} của $A$ gặp cột {{ j }} của $B$: $({{ row[0] }})({{ col[0] }}) + ({{ row[1] }})({{ col[1] }}) = {{ y }}$.",
 }
+HINTS = [
+    {"en": "Which row of which matrix, and which column of the other, make this one entry?",
+     "vi": "Hàng nào của ma trận nào, và cột nào của ma trận kia, tạo ra phần tử này?"},
+    {"en": "Take row {{ i }} of $A$ and column {{ j }} of $B$. Multiply them pair by pair, then add.",
+     "vi": "Lấy hàng {{ i }} của $A$ và cột {{ j }} của $B$. Nhân từng cặp phần tử, rồi cộng lại."},
+]

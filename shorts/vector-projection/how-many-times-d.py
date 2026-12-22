@@ -45,3 +45,9 @@ WHY = {
     "en": "The rest $v - c\\,d$ is at a right angle to $d$, so $v \\cdot d = c\\,(d \\cdot d)$. Here ${{ vd }} = {{ dd }}\\,c$, and $c = {{ c | num }}$.",
     "vi": "Phần còn lại $v - c\\,d$ vuông góc với $d$, nên $v \\cdot d = c\\,(d \\cdot d)$. Ở đây ${{ vd }} = {{ dd }}\\,c$, và $c = {{ c | num }}$.",
 }
+HINTS = [
+    {"en": "The rest $v - c\\,d$ is at a right angle to $d$. What does that say about dot products?",
+     "vi": "Phần còn lại $v - c\\,d$ vuông góc với $d$. Điều đó cho biết gì về các tích vô hướng?"},
+    {"en": "It gives $v \\cdot d = c\\,(d \\cdot d)$. Work out the two dot products and solve for $c$.",
+     "vi": "Ta được $v \\cdot d = c\\,(d \\cdot d)$. Tính hai tích vô hướng rồi giải ra $c$."},
+]

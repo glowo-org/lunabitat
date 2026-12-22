@@ -53,3 +53,9 @@ WHY = {
     "en": "The entry in row $i$, column $j$ goes to row $j$, column $i$. So the first row, read from the left, is now the first column, read from the top. It is a mirror, not a turn.",
     "vi": "Phần tử ở hàng $i$, cột $j$ chuyển tới hàng $j$, cột $i$. Nên hàng đầu, đọc từ trái, giờ là cột đầu, đọc từ trên xuống. Đó là phép lật, không phải phép quay.",
 }
+HINTS = [
+    {"en": "Where does the pixel in row $i$, column $j$ of $M$ go in $M^\\top$?",
+     "vi": "Điểm ảnh ở hàng $i$, cột $j$ của $M$ sẽ nằm ở đâu trong $M^\\top$?"},
+    {"en": "Follow the top row of $M$ as it becomes a column. On which side does it land, and which end comes first?",
+     "vi": "Theo dõi hàng trên cùng của $M$ khi nó thành một cột. Nó nằm ở bên nào, và đầu nào đứng trước?"},
+]

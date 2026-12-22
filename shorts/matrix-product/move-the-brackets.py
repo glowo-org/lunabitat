@@ -41,3 +41,9 @@ WHY = {
     "en": "You may move the brackets, but not the factors. Read without its brackets, a product must still say ${{ names | join }}$.",
     "vi": "Bạn được dời dấu ngoặc, nhưng không được đổi chỗ các thừa số. Bỏ hết dấu ngoặc đi, tích vẫn phải đọc là ${{ names | join }}$.",
 }
+HINTS = [
+    {"en": "Matrices do not follow every rule of numbers. What may you move freely: the brackets, the factors, or both?",
+     "vi": "Ma trận không theo mọi quy tắc của số. Bạn được dời thoải mái cái gì: dấu ngoặc, thừa số, hay cả hai?"},
+    {"en": "Cover the brackets in each product, and compare the order of its letters with the order in ${{ given }}$.",
+     "vi": "Che các dấu ngoặc trong mỗi tích đi, rồi so thứ tự các chữ cái với thứ tự trong ${{ given }}$."},
+]

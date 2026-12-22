@@ -17,3 +17,9 @@ WHY = {
     "en": "The right angle decides it: $r \\cdot d = 0$. So $r$ adds nothing to $v \\cdot d = p \\cdot d + r \\cdot d$, and all of $v \\cdot d$ comes from $p$.",
     "vi": "Góc vuông quyết định tất cả: $r \\cdot d = 0$. Vì vậy $r$ không góp gì vào $v \\cdot d = p \\cdot d + r \\cdot d$, và cả $v \\cdot d$ là do $p$.",
 }
+HINTS = [
+    {"en": "Draw $v$, its shadow $p$ on the line of $d$, and the rest $r$. Where is the right angle?",
+     "vi": "Vẽ $v$, cái bóng $p$ của nó trên đường thẳng chứa $d$, và phần còn lại $r$. Góc vuông nằm ở đâu?"},
+    {"en": "Test each one on a simple case: $d = (1, 0)$ and $v = (-3, 4)$. Find $p$ and $r$ first.",
+     "vi": "Thử từng câu trên một trường hợp đơn giản: $d = (1, 0)$ và $v = (-3, 4)$. Tìm $p$ và $r$ trước."},
+]

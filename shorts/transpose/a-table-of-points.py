@@ -44,3 +44,9 @@ WHY = {
     "en": "{% if rows %}Each row of the table is $p^\\top$, and $(Mp)^\\top = p^\\top M^\\top$. So the matrix goes to the right of the table, transposed.{% else %}Each column of the table is a point $p$, and column by column the product gives $Mp$. Nothing has to be transposed.{% endif %}",
     "vi": "{% if rows %}Mỗi hàng của bảng là $p^\\top$, và $(Mp)^\\top = p^\\top M^\\top$. Vậy ma trận đứng bên phải bảng, ở dạng chuyển vị.{% else %}Mỗi cột của bảng là một điểm $p$, và tích cho ra $Mp$ theo từng cột. Không phải chuyển vị gì cả.{% endif %}",
 }
+HINTS = [
+    {"en": "{% if rows %}The map wants a column, but each point here is a row. How is that row related to $p$?{% else %}How is one point written in this table: the way $Mp$ expects it, or turned over?{% endif %}",
+     "vi": "{% if rows %}Ánh xạ cần một cột, còn mỗi điểm ở đây là một hàng. Hàng đó liên hệ thế nào với $p$?{% else %}Trong bảng này, một điểm được viết đúng như $Mp$ cần, hay bị xoay ngang thành hàng?{% endif %}"},
+    {"en": "{% if rows %}A row of `P` is $p^\\top$. Transpose $Mp$ to see what must be done to that row.{% else %}In a matrix product, each column of the right factor is multiplied by the left factor, on its own.{% endif %}",
+     "vi": "{% if rows %}Một hàng của `P` là $p^\\top$. Chuyển vị $Mp$ để thấy phải làm gì với hàng đó.{% else %}Trong một tích ma trận, mỗi cột của thừa số bên phải được nhân riêng với thừa số bên trái.{% endif %}"},
+]

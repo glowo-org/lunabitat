@@ -39,3 +39,9 @@ WHY = {
     "en": "The vector stands on the right, so the matrix next to it acts first: $M = {{ factors | join }}$. A product names its steps from right to left.",
     "vi": "Vectơ đứng bên phải, nên ma trận sát nó tác động trước: $M = {{ factors | join }}$. Một tích gọi tên các bước của nó từ phải sang trái.",
 }
+HINTS = [
+    {"en": "After the first step, the point $x$ has become a matrix times $x$. Where does the next matrix go?",
+     "vi": "Sau bước đầu, điểm $x$ đã thành một ma trận nhân $x$. Ma trận tiếp theo viết vào đâu?"},
+    {"en": "Each new step multiplies the result so far from the left: after two steps you have ${{ acts[1] }}({{ acts[0] }}x)$.",
+     "vi": "Mỗi bước mới nhân vào bên trái của kết quả đang có: sau hai bước ta được ${{ acts[1] }}({{ acts[0] }}x)$."},
+]

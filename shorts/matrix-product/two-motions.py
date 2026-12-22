@@ -41,3 +41,9 @@ WHY = {
     "en": "The matrix is $BA$. The rotation of $B$ turns the shift of $A$ into $({{ turned | join(', ') }})$, then $B$ adds its own shift $({{ t2 | join(', ') }})$.",
     "vi": "Ma trận đó là $BA$. Phép quay của $B$ biến phần tịnh tiến của $A$ thành $({{ turned | join(', ') }})$, rồi $B$ cộng thêm phần tịnh tiến của nó, $({{ t2 | join(', ') }})$.",
 }
+HINTS = [
+    {"en": "The last column shows where the point $(0, 0, 1)$ ends up. Can you just follow that point?",
+     "vi": "Cột cuối cho biết điểm $(0, 0, 1)$ rơi vào đâu. Có thể chỉ theo dõi riêng điểm đó không?"},
+    {"en": "Apply $A$ to $(0, 0, 1)$ first, then apply $B$ to the result. No need to multiply the two matrices.",
+     "vi": "Cho $A$ tác động lên $(0, 0, 1)$ trước, rồi cho $B$ tác động lên kết quả. Không cần nhân hai ma trận."},
+]

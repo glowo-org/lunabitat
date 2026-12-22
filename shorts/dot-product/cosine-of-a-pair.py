@@ -46,3 +46,9 @@ WHY = {
     "en": "$a \\cdot b = {{ dot }}$, and the lengths are {{ la }} and {{ lb }}. So the cosine is ${{ dot }} / ({{ la }} \\cdot {{ lb }}) = {{ cos | num }}$. It always lies between $-1$ and $1$.",
     "vi": "$a \\cdot b = {{ dot }}$, và hai độ dài là {{ la }} và {{ lb }}. Vậy cosin bằng ${{ dot }} / ({{ la }} \\cdot {{ lb }}) = {{ cos | num }}$. Số này luôn nằm giữa $-1$ và $1$.",
 }
+HINTS = [
+    {"en": "The cosine is the dot product divided by both lengths. Work out those three numbers first.",
+     "vi": "Cosin bằng tích vô hướng chia cho cả hai độ dài. Hãy tính ba số đó trước."},
+    {"en": "$a \\cdot b = {{ dot }}$ and $\\lVert a \\rVert = {{ la }}$. The length of $b$ is the square root of $b \\cdot b$.",
+     "vi": "$a \\cdot b = {{ dot }}$ và $\\lVert a \\rVert = {{ la }}$. Độ dài của $b$ là căn bậc hai của $b \\cdot b$."},
+]

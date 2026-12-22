@@ -46,3 +46,9 @@ WHY = {
     "en": "Each entry of $Ax$ is the dot product of one row with $x$. All lengths are 1, so it is also the cosine of the angle. The largest cosine, {{ best | num }}, belongs to the smallest angle.",
     "vi": "Mỗi phần tử của $Ax$ là tích vô hướng của một hàng với $x$. Mọi độ dài đều bằng 1, nên nó cũng là cosin của góc. Cosin lớn nhất, {{ best | num }}, ứng với góc nhỏ nhất.",
 }
+HINTS = [
+    {"en": "What does each entry of $Ax$ tell you about one row and $x$?",
+     "vi": "Mỗi phần tử của $Ax$ cho bạn biết gì về một hàng và $x$?"},
+    {"en": "All lengths are 1, so each entry is the cosine of one row's angle with $x$. Which cosine means the smallest angle?",
+     "vi": "Mọi độ dài đều bằng 1, nên mỗi phần tử là cosin của góc giữa một hàng và $x$. Cosin nào ứng với góc nhỏ nhất?"},
+]

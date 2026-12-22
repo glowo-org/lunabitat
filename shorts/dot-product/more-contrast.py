@@ -34,3 +34,9 @@ WHY = {
     "en": "The factor {{ k | num }} comes out of the dot product once and out of the length once. In the cosine the two cancel, which is why matchers divide by the length.",
     "vi": "Hệ số {{ k | num }} xuất hiện một lần trong tích vô hướng và một lần trong độ dài. Trong cosin, hai hệ số đó triệt tiêu nhau. Vì vậy các bộ so khớp mới chia cho độ dài.",
 }
+HINTS = [
+    {"en": "Put ${{ k | num }}\\,c$ in place of $c$ in each one. How many times can ${{ k | num }}$ come out in front?",
+     "vi": "Trong mỗi số, thay $c$ bằng ${{ k | num }}\\,c$. Có thể đưa ${{ k | num }}$ ra ngoài mấy lần?"},
+    {"en": "Write the cosine as a fraction, then count every place where $c$ stands. In $q - c$, can the factor come out at all?",
+     "vi": "Viết cosin thành phân số, rồi đếm mọi chỗ $c$ xuất hiện. Với $q - c$, có đưa được hệ số ra ngoài không?"},
+]
