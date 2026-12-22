@@ -9,30 +9,22 @@ $$
 A = {{ chain.A | tex }} \qquad B = {{ chain.B | tex }} \qquad X = {{ chain.X | tex }}
 $$
 
-![Mỗi phép $A$ và $B$ làm gì với tấm thẻ, như ở checkpoint 3 (nét đứt: chỗ ban đầu).](figure:two_motions)
-
-![Điểm $X$, với các đường dóng xuống mặt sàn và sang các trục.](figure:point_X)
-
 {% if chain.stated4 == "code" -%}
-Lần này một chương trình nhân hai ma trận trước, rồi áp tích lên điểm. `X` là điểm đó, viết thành một vectơ bốn phần tử kết thúc bằng số 1:
+Lần này một chương trình nhân hai ma trận trước, rồi áp tích lên điểm. `X` là điểm đó, viết thành một vectơ bốn phần tử kết thúc bằng số 1, và `@` là phép nhân ma trận của numpy:
 
 ```python
 M = {{ chain.last4 }} @ {{ chain.first4 }}
 Y = M @ X
 ```
-
-`@` là phép nhân của numpy giữa hai ma trận, và giữa một ma trận với một vectơ.
 {%- else -%}
-Lần này hai ma trận được nhân trước, và tích được áp lên điểm:
+Lần này hai ma trận được nhân trước, và tích được áp lên điểm. Ở đây $X$ và $Y$ có số 1 là phần tử thứ tư:
 
 $$
 Y = M X \qquad \text{với} \quad M = {{ chain.last4 }}{{ chain.first4 }}
 $$
-
-Ở đây $X$ và $Y$ có số 1 là phần tử thứ tư.
 {%- endif %}
 
-Ở đây điểm không bao giờ được lưu lại giữa hai phép dời hình. Dù vậy, chúng vẫn tác động lên nó lần lượt, và tích cho bạn biết phép nào tác động trước.
+Vị trí của điểm giữa hai phép dời hình không được lưu lại. Dù vậy, chúng vẫn lần lượt tác động lên nó, và tích cho bạn biết phép nào tác động trước.
 
 ## Yêu cầu
 
@@ -41,4 +33,4 @@ $$
 
 ## Cần nộp
 
-Hai điểm trong không gian: vị trí sau riêng phép dời hình thứ nhất, và vị trí sau cả hai. Cho mỗi điểm với $x$, $y$ và $z$ từ trên xuống dưới. Đừng gõ số 1 của toạ độ thuần nhất.
+Hai vị trí đó, mỗi vị trí gồm $x$, $y$ và $z$ từ trên xuống dưới, không có số 1 của toạ độ thuần nhất.
