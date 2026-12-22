@@ -25,3 +25,7 @@ WHY = {
     "en": "Four positions contain real pixels and five contain zeros. The sum is four times {{ level }}, divided by nine.",
     "vi": "Bốn vị trí chứa điểm ảnh thật, năm vị trí chứa số 0. Các số 0 không góp vào tổng, nhưng vẫn tính khi chia cho chín.",
 }
+HINTS = [
+    {"en": "Put the centre of the window on the corner pixel. How many of its nine positions are real pixels?", "vi": "Đặt tâm cửa sổ lên điểm ảnh ở góc. Trong chín vị trí của cửa sổ, bao nhiêu vị trí là điểm ảnh thật?"},
+    {"en": "The real pixels form a 2 by 2 block. You still divide by nine, so it is easiest to divide {{ level }} by nine first.", "vi": "Các điểm ảnh thật tạo thành một khối 2 × 2. Vẫn phải chia cho chín, nên dễ nhất là lấy {{ level }} chia cho chín trước."},
+]

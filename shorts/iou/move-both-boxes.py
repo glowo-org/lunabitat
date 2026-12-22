@@ -51,3 +51,7 @@ WHY = {
     "en": "Moving both preserves both areas. Scaling both multiplies the intersection and union by the same factor.",
     "vi": "Dịch cả hai hộp thì hai diện tích giữ nguyên. Phóng to cả hai làm diện tích phần giao và phần hợp tăng cùng tỉ lệ.",
 }
+HINTS = [
+    {"en": "IoU is the shared area divided by the area of the union. What does each edit do to these two areas?", "vi": "IoU là diện tích phần giao chia cho diện tích phần hợp. Mỗi thay đổi làm gì với hai diện tích này?"},
+    {"en": "Try two boxes that lie exactly on each other, so their IoU is 1. After which edits do they still lie exactly on each other?", "vi": "Thử với hai hộp trùng khít nhau, tức IoU bằng 1. Sau những thay đổi nào thì chúng vẫn trùng khít?"},
+]

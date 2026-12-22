@@ -28,3 +28,7 @@ WHY = {
     "en": "Bin 0 includes zero and every integer below 256 divided by {{ bins }}. That includes {{ width }}, because the division has a remainder.",
     "vi": "Khoảng 0 gồm số 0 và mọi số nguyên nhỏ hơn 256 chia cho {{ bins }}. Vì phép chia có dư nên {{ width }} vẫn thuộc khoảng 0.",
 }
+HINTS = [
+    {"en": "Bin 0 needs `v * {{ bins }} // 256` to be 0. How large may `v * {{ bins }}` be for that?", "vi": "Muốn vào khoảng 0 thì `v * {{ bins }} // 256` phải bằng 0. Khi đó `v * {{ bins }}` được lớn tới đâu?"},
+    {"en": "`v * {{ bins }}` must stay below 256. Is `v = {{ width }}` still small enough? When you count the values, do not forget 0.", "vi": "`v * {{ bins }}` phải nhỏ hơn 256. `v = {{ width }}` có còn đủ nhỏ không? Khi đếm các giá trị, đừng quên số 0."},
+]

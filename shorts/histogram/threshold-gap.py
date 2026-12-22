@@ -40,3 +40,7 @@ WHY = {
     "en": "Every threshold from {{ low }} up to {{ last }} puts the dark and bright levels in different classes. All these splits have the same score.",
     "vi": "Mọi ngưỡng từ {{ low }} đến {{ last }} tách hai mức tối và sáng vào hai lớp khác nhau. Các cách tách này có cùng điểm.",
 }
+HINTS = [
+    {"en": "Otsu's score depends only on which pixels go into which class. Which thresholds separate the {{ low }}s from the {{ high }}s?", "vi": "Điểm Otsu chỉ phụ thuộc vào việc điểm ảnh nào vào lớp nào. Những ngưỡng nào tách được mức {{ low }} khỏi mức {{ high }}?"},
+    {"en": "Test {{ low }} and {{ high }} themselves as thresholds. Pixels at or below the threshold form one class, the rest the other. Is a class empty?", "vi": "Thử lấy chính {{ low }} và {{ high }} làm ngưỡng. Các điểm ảnh từ ngưỡng trở xuống là một lớp, phần còn lại là lớp kia. Có lớp nào rỗng không?"},
+]

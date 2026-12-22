@@ -41,3 +41,7 @@ WHY = {
     "en": "The initial minimum can be above every real column, and the initial maximum can be below every real column. Then a real pixel always replaces each initial value.",
     "vi": "Giá trị nhỏ nhất ban đầu có thể lớn hơn mọi chỉ số cột, còn giá trị lớn nhất ban đầu có thể nhỏ hơn mọi chỉ số cột. Khi đó điểm ảnh thật luôn thay thế được giá trị khởi tạo.",
 }
+HINTS = [
+    {"en": "`minimum.at` replaces a value only by a smaller one. So should a minimum start small or large? And a maximum?", "vi": "`minimum.at` chỉ thay một giá trị bằng giá trị nhỏ hơn. Vậy giá trị nhỏ nhất nên khởi tạo nhỏ hay lớn? Còn giá trị lớn nhất thì sao?"},
+    {"en": "Test each option with a label that occurs only in column 1. Its minimum and its maximum should both end up as 1.", "vi": "Thử từng cách với một nhãn chỉ có ở cột 1. Giá trị nhỏ nhất và lớn nhất của nó cuối cùng đều phải bằng 1."},
+]

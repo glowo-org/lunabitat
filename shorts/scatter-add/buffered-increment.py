@@ -35,3 +35,7 @@ WHY = {
     "en": "NumPy reads the old value at each selected index, adds one to those values, then writes them back. Duplicate writes set the same new value.",
     "vi": "NumPy lấy các giá trị cũ, cộng 1 vào từng giá trị rồi ghi lại. Chỉ số trùng nhau được ghi cùng một giá trị mới.",
 }
+HINTS = [
+    {"en": "Does `a[idx] += 1` go through `idx` one by one, like a loop, or does it read all the old values first?", "vi": "Lệnh `a[idx] += 1` đi qua từng chỉ số trong `idx` như một vòng lặp, hay đọc hết các giá trị cũ trước?"},
+    {"en": "Index {{ index }} occurs three times, and all three times NumPy reads the same old value, {{ start }}. What does it write back each time?", "vi": "Chỉ số {{ index }} xuất hiện ba lần, và cả ba lần NumPy đều đọc cùng một giá trị cũ là {{ start }}. Mỗi lần nó ghi lại giá trị nào?"},
+]

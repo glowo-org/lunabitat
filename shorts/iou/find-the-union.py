@@ -30,3 +30,7 @@ WHY = {
     "en": "IoU is the shared area divided by the union area. The union is therefore {{ overlap }} divided by {{ iou | num }}.",
     "vi": "IoU là diện tích phần giao chia cho diện tích phần hợp. Vậy diện tích phần hợp bằng {{ overlap }} chia cho {{ iou | num }}.",
 }
+HINTS = [
+    {"en": "Write IoU as a fraction. Which area goes on top, and which one below?", "vi": "Viết IoU thành một phân số. Diện tích nào ở tử, diện tích nào ở mẫu?"},
+    {"en": "The shared area is {{ 'half' if iou == 0.5 else 'a quarter' }} of the union. So {{ overlap }} is {{ 'half' if iou == 0.5 else 'a quarter' }} of what?", "vi": "Diện tích phần giao bằng {{ 'một nửa' if iou == 0.5 else 'một phần tư' }} phần hợp. Vậy {{ overlap }} là {{ 'một nửa' if iou == 0.5 else 'một phần tư' }} của số nào?"},
+]

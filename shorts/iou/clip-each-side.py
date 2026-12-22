@@ -54,3 +54,7 @@ WHY = {
     "en": "Use `{{ fixed }}`. Take zero for a gap on either axis before multiplying the two lengths.",
     "vi": "Dùng `{{ fixed }}`. Nếu có khoảng hở theo một chiều thì lấy độ dài 0 theo chiều đó trước khi nhân hai độ dài.",
 }
+HINTS = [
+    {"en": "Look at the {{ 'horizontal' if axis == 0 else 'vertical' }} axis, where the gap is. What does the smaller end minus the larger start give there?", "vi": "Nhìn vào chiều {{ 'ngang' if axis == 0 else 'dọc' }}, nơi có khoảng hở. Ở đó, điểm cuối nhỏ hơn trừ điểm đầu lớn hơn được bao nhiêu?"},
+    {"en": "With a gap of {{ gap }} that difference is $-{{ gap }}$, but a shared length cannot be below 0. Which line should have stopped this?", "vi": "Khoảng hở {{ gap }} làm hiệu đó bằng $-{{ gap }}$, mà độ dài phần chung không thể nhỏ hơn 0. Đáng lẽ dòng nào phải chặn việc này?"},
+]

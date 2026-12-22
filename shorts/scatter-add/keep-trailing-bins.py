@@ -40,3 +40,7 @@ WHY = {
     "en": "Set `minlength=bins` so the result has room for all bins, including the empty ones after the last index that occurs.",
     "vi": "Đặt `minlength=bins` để mảng có đủ chỗ cho mọi khoảng, kể cả những khoảng trống sau chỉ số lớn nhất xuất hiện.",
 }
+HINTS = [
+    {"en": "What decides the length of the result when the last bins are empty? Work out that length and compare it with {{ bins }}.", "vi": "Khi các khoảng cuối trống, điều gì quyết định độ dài của kết quả? Tính độ dài đó rồi so với {{ bins }}."},
+    {"en": "The largest index is only {{ low }}, so the pixels alone do not lead to {{ bins }} places. The code has to ask for them. How many does it ask for?", "vi": "Chỉ số lớn nhất chỉ là {{ low }}, nên riêng các điểm ảnh không tạo ra đủ {{ bins }} vị trí. Đoạn mã phải yêu cầu đủ chỗ. Nó đang yêu cầu bao nhiêu?"},
+]

@@ -40,3 +40,7 @@ WHY = {
     "en": "A gap and a touching edge both give zero intersection area. Even a small shared square gives a positive IoU.",
     "vi": "Có khoảng hở hay chỉ chạm cạnh thì diện tích phần giao đều bằng 0. Chỉ cần chung một ô vuông nhỏ thì IoU đã lớn hơn 0.",
 }
+HINTS = [
+    {"en": "IoU is 0 when the shared part has no area. How wide and how high is the shared part after each move?", "vi": "IoU bằng 0 khi phần giao không có diện tích. Sau mỗi cách dịch, phần giao rộng bao nhiêu và cao bao nhiêu?"},
+    {"en": "The shared width is {{ side }} minus the move to the right, but never below 0. The height works the same way with the move down.", "vi": "Bề rộng phần giao bằng {{ side }} trừ đi số đơn vị dịch sang phải, nhưng không nhỏ hơn 0. Chiều cao cũng tính như vậy với số đơn vị dịch xuống."},
+]

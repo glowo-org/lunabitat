@@ -44,3 +44,7 @@ WHY = {
     "en": "Swapping green values alone keeps the counts of every channel. It changes which red and green values occur together.",
     "vi": "Chỉ đổi chỗ hai giá trị kênh lục thì số đếm ở từng kênh vẫn giữ nguyên. Các giá trị đỏ và lục được ghép lại theo cách khác.",
 }
+HINTS = [
+    {"en": "Look at one channel at a time. Which two red values must the new pair have? Which two green ones, and which blue ones?", "vi": "Xét từng kênh một. Cặp mới phải có hai giá trị đỏ nào? Hai giá trị lục nào, và hai giá trị lam nào?"},
+    {"en": "Each channel has to keep its two values. But a histogram does not say which red belongs to which green.", "vi": "Mỗi kênh phải giữ nguyên hai giá trị của nó. Nhưng biểu đồ tần suất không cho biết giá trị đỏ nào đi với giá trị lục nào."},
+]

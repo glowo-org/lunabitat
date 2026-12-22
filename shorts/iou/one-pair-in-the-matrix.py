@@ -33,3 +33,7 @@ WHY = {
     "en": "Rows select from the first set of boxes. Columns select independently from the second set.",
     "vi": "Hàng chọn một hộp trong tập thứ nhất. Cột chọn độc lập một hộp trong tập thứ hai.",
 }
+HINTS = [
+    {"en": "In `a[:, None, :]`, which axis runs over the boxes of `a`, the first or the second? And in `b[None, :, :]`?", "vi": "Trong `a[:, None, :]`, trục nào chạy qua các hộp của `a`, trục đầu hay trục thứ hai? Còn trong `b[None, :, :]` thì sao?"},
+    {"en": "An axis made by `None` has length 1 and only repeats, so the index there chooses nothing. Which index of `out` is left for `a`, and which for `b`?", "vi": "Trục do `None` tạo ra có độ dài 1 và chỉ lặp lại, nên chỉ số ở đó không chọn gì. Chỉ số nào của `out` còn lại cho `a`, chỉ số nào cho `b`?"},
+]

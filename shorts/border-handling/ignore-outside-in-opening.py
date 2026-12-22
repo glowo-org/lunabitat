@@ -36,3 +36,7 @@ WHY = {
     "en": "Erosion checks whether all values are one, so extra ones change nothing. Dilation checks for any one, so extra zeros change nothing.",
     "vi": "Phép co cần mọi giá trị đều bằng 1, nên thêm số 1 không đổi kết quả. Phép giãn chỉ cần một giá trị bằng 1, nên thêm số 0 không đổi kết quả.",
 }
+HINTS = [
+    {"en": "The padding must never decide the result. When does erosion give 1, and when does dilation give 1?", "vi": "Phần đệm không được làm thay đổi kết quả. Khi nào phép co cho 1, và khi nào phép giãn cho 1?"},
+    {"en": "Test two windows at the edge: erode one whose real pixels are all 1, and dilate one whose real pixels are all 0. Which padding spoils the result?", "vi": "Thử hai cửa sổ ở mép ảnh: co khi mọi điểm ảnh thật đều bằng 1, và giãn khi mọi điểm ảnh thật đều bằng 0. Giá trị đệm nào làm sai kết quả?"},
+]

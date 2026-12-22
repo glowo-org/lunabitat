@@ -40,3 +40,6 @@ WHY = {
     "en": "Count occurrences of {{ target }} in the red indices only.",
     "vi": "Chỉ đếm số lần {{ target }} xuất hiện trong dãy chỉ số của kênh đỏ.",
 }
+HINTS = [
+    {"en": "The histogram of one channel never looks at the other channel. Which list do you need here, and which number do you look for in it?", "vi": "Biểu đồ tần suất của một kênh không hề nhìn sang kênh kia. Ở đây cần dãy nào, và tìm số nào trong dãy đó?"},
+]

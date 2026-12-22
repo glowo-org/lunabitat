@@ -35,3 +35,7 @@ WHY = {
     "en": "Output position `j` counts all occurrences of index `j`, including zero when the index never occurs.",
     "vi": "Vị trí `j` đếm mọi lần chỉ số `j` xuất hiện, kể cả khi số đếm bằng 0.",
 }
+HINTS = [
+    {"en": "A bin index says where in the result a pixel is counted. What does the first place of the result, place 0, count?", "vi": "Chỉ số khoảng cho biết điểm ảnh được đếm ở vị trí nào trong kết quả. Vị trí đầu tiên, vị trí 0, đếm cái gì?"},
+    {"en": "Go through the places 0, 1, 2, 3, 4 and count how often each number occurs in the list. A number that is missing keeps its place.", "vi": "Đi lần lượt qua các vị trí 0, 1, 2, 3, 4 và đếm mỗi số xuất hiện mấy lần trong dãy. Số không xuất hiện vẫn giữ chỗ của nó."},
+]

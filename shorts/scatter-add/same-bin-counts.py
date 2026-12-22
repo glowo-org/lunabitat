@@ -36,3 +36,6 @@ WHY = {
     "en": "Only how often each index occurs matters. Reading the same indices in a different order does not change the counts.",
     "vi": "Số đếm chỉ phụ thuộc vào số lần mỗi chỉ số xuất hiện. Đổi thứ tự đọc vẫn cho cùng kết quả.",
 }
+HINTS = [
+    {"en": "Does it matter in which order the indices arrive? Note how often each index occurs in the given list, then do the same for the others.", "vi": "Thứ tự các chỉ số đi vào có quan trọng không? Ghi lại mỗi chỉ số xuất hiện mấy lần trong dãy đã cho, rồi làm như vậy với các dãy kia."},
+]

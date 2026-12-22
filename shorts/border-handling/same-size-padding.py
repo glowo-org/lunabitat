@@ -29,3 +29,7 @@ WHY = {
     "en": "The kernel centre sits {{ answer }} positions from each end. Padding by that amount leaves room for a window centred on every image pixel.",
     "vi": "Tâm nhân lọc cách mỗi đầu {{ answer }} vị trí. Đệm chừng đó thì đặt được tâm cửa sổ tại mọi điểm ảnh.",
 }
+HINTS = [
+    {"en": "The size of the image does not matter. Put the centre of the kernel on an edge pixel: how far does the kernel stick out?", "vi": "Kích thước ảnh không quan trọng. Đặt tâm nhân lọc lên một điểm ảnh ở mép: nhân thò ra ngoài bao xa?"},
+    {"en": "Of the {{ k }} positions across the kernel, one is the centre. The others are split equally between its two sides.", "vi": "Trong {{ k }} vị trí theo một chiều của nhân, một vị trí là tâm. Các vị trí còn lại chia đều cho hai phía."},
+]

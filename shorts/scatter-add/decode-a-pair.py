@@ -35,3 +35,7 @@ WHY = {
     "en": "Each full row occupies {{ n }} bins. The full rows before this bin give the true class, and the remainder gives the predicted class.",
     "vi": "Mỗi hàng chiếm {{ n }} khoảng. Số hàng trọn vẹn trước khoảng này cho lớp thật, còn số dư cho lớp dự đoán.",
 }
+HINTS = [
+    {"en": "Go backwards: how many whole times does {{ n }} fit into {{ index }}, and what is left over?", "vi": "Đi ngược lại: trong {{ index }} có bao nhiêu lần trọn vẹn {{ n }}, và còn dư bao nhiêu?"},
+    {"en": "Now see which class goes where. In the formula, which class is multiplied by {{ n }}, and which one is only added?", "vi": "Giờ xem số nào ứng với lớp nào. Trong công thức, lớp nào được nhân với {{ n }}, lớp nào chỉ được cộng thêm?"},
+]

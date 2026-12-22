@@ -31,3 +31,6 @@ WHY = {
     "en": "Each pixel falls into exactly one bin. The four counts add up to {{ n }}.",
     "vi": "Mỗi điểm ảnh thuộc đúng một khoảng. Tổng bốn số đếm bằng {{ n }}.",
 }
+HINTS = [
+    {"en": "No pixel is left out, and none is counted twice. So what must the four counts give together?", "vi": "Không điểm ảnh nào bị bỏ sót, cũng không điểm nào được đếm hai lần. Vậy bốn số đếm cộng lại phải bằng bao nhiêu?"},
+]

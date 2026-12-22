@@ -30,3 +30,7 @@ WHY = {
     "en": "The pixels one step below the bin's start cross into the bin. The pixel already inside stays there.",
     "vi": "Các điểm ảnh cách đầu khoảng đúng một đơn vị sẽ chuyển vào khoảng này. Điểm ảnh vốn ở trong khoảng vẫn ở đó.",
 }
+HINTS = [
+    {"en": "Each of the four bins holds 64 values. At which value does bin {{ target }} start?", "vi": "Mỗi khoảng trong bốn khoảng chứa 64 giá trị. Khoảng {{ target }} bắt đầu từ giá trị nào?"},
+    {"en": "Bin {{ target }} starts at {{ 64 * target }}, and no pixel here gets past its end. Which values reach {{ 64 * target }} once 1 is added?", "vi": "Khoảng {{ target }} bắt đầu từ {{ 64 * target }}, và ở đây không điểm ảnh nào vượt qua cuối khoảng. Sau khi cộng 1, những giá trị nào đạt tới {{ 64 * target }}?"},
+]

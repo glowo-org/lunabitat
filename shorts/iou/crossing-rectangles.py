@@ -35,3 +35,8 @@ WHY = {
     "en": "The shared square is 2 by 2. Counting it once in the union gives area {{ union }}, so IoU is 4 divided by {{ union }}.",
     "vi": "Phần giao là hình vuông 2 × 2. Chỉ tính phần này một lần thì diện tích phần hợp là {{ union }}, nên IoU bằng 4 chia {{ union }}.",
 }
+HINTS = [
+    {"en": "Start with the shared part. From which x to which x do both boxes reach? And from which y to which y?", "vi": "Bắt đầu từ phần giao. Cả hai hộp cùng phủ từ x nào đến x nào? Và từ y nào đến y nào?"},
+    {"en": "They share x from {{ b[0] }} to {{ b[2] }}, and y from {{ a[1] }} to {{ a[3] }}. That gives the shared area. What is the area of each box?", "vi": "Hai hộp chung nhau x từ {{ b[0] }} đến {{ b[2] }}, và y từ {{ a[1] }} đến {{ a[3] }}. Từ đó có diện tích phần giao. Diện tích từng hộp là bao nhiêu?"},
+    {"en": "For the union, add the areas of A and B and take the shared area away once. Then divide the shared area by the union.", "vi": "Để có phần hợp, cộng diện tích A và B rồi trừ đi diện tích phần giao một lần. Sau đó lấy phần giao chia cho phần hợp."},
+]
