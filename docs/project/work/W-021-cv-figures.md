@@ -2,9 +2,9 @@
 id: W-021
 kind: work
 title: Figures, a plainer voice and Vietnamese for the CV problems, with the briefs of PR 42
-summary: What PRs 41 and 42 gave linear algebra (D-020, D-021), for the CV problems, in batches of five with the same briefs and process; ten of 59 are done on a branch and wait for the owner to look, no PR yet.
+summary: What PRs 41 and 42 gave linear algebra (D-020, D-021), for the CV problems, in batches of five with the same briefs and process; fifteen of 59 are done on a branch and wait for the owner to look, no PR yet.
 level: tech
-status: active
+status: blocked
 links: [D-020, D-021, D-022, M-007]
 updated: 2026-12-22
 ---
@@ -30,11 +30,11 @@ updated: 2026-12-22
 
 **Few links** (the owner, 2026-12-22, night): a page links the few concepts that matter most, those the learner must have for its lesson; a hard problem does not link what an 800 one teaches. `--page` is a hint, not a list to link.
 
-**Batch 3, the owner said go the same night**: `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`, in progress.
+**Batch 3 is done** (2026-12-22, night), with the changed `shorten.md`; these five had never been revised, so they gained a figure and the Vietnamese. Words against `main`, links: `image-shift` 240 (1.50), `fourier-transform`; `bilinear-resize` 256 (1.25), `pixel-centres`; `ssim` 279 (1.38), `variance`, `covariance`; `classify-shapes` 161 (1.17), none; `ransac-line` 265 (1.32), `least-squares`, `principal-direction`. New: `fourier-transform`, `covariance`, `principal-direction`, `least-squares`. The orchestrator had first allowed one link per page; the owner asked why, and the reviewer judged them anew. In a prompt, propose the links and leave the number to the brief. **They wait for the owner to look.**
 
 **Checkpoint problems**: the owner did not read them for D-022, since later pages need a submission, but said their findings may guide a fix there too (2026-12-22). `shorten.md` is written for one-page problems: propose how before touching one.
 
-**Next, once the owner has seen the eight**: batch 3, `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`; then the other tier 1-2 problems the owner has not solved, easiest first, tier 3 (7), those already solved (22).
+**Next, once the owner has seen these**: the other tier 1-2 problems the owner has not solved, easiest first, then tier 3 (7), those already solved (22). The page scan finds `least-squares` named on eight more pages.
 
 **Asked the owner on 2026-12-19, no answer yet** (nothing of it is done; my proposal in brackets):
 1. PR #51, a first attempt at these ten with other briefs, is still open [close it]. It must not be merged. The owner had it set aside so that agents do not read it: `/home/glowo/Programming/lunabitat-nhap/cv-lan-1/` (pages, tests, `draw.py` helpers, a term list, a git bundle). Take nothing from it unless the owner says so.
