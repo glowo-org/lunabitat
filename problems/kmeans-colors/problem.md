@@ -5,6 +5,7 @@ rating: 1200
 tags: [segmentation, clustering, color]
 similar: [color-histogram, otsu-threshold, box-iou]
 skills: [kmeans, broadcasting]
+assumes: [broadcasting]
 gist: Lloyd's k-means on the RGB pixels of an image, from given centres for a fixed number of iterations; each pixel painted with the mean colour of its cluster.
 composer: Fable 5.2
 reviewer: Opus 5.5
@@ -75,5 +76,5 @@ With `iters = 1` the answer would be `[[[0, 0, 0], [60, 120, 0], [60, 120, 0], [
 ## Note
 
 - A Python loop over the pixels is far too slow: the tests reach a million pixels assigned ten times, and about $90\,000$ pixels against 256 centres. Compute the distances from all pixels to all centres at once, an `(N, K)` matrix.
-- The memory limit is 1024 MB. Broadcasting pixels against centres channel by channel builds an `(N, K, 3)` array of differences, up to 526 MB, and their squares take as much again; an `(N, K)` array takes a third of that. Expand the square first: none of its terms needs the third axis. In `float64` this form is accurate enough here, in `float32` it is not.
+- The memory limit is 1024 MB. [Broadcasting](concept:broadcasting) pixels against centres channel by channel builds an `(N, K, 3)` array of differences, up to 526 MB, and their squares take as much again; an `(N, K)` array takes a third of that. Expand the square first: none of its terms needs the third axis. In `float64` this form is accurate enough here, in `float32` it is not.
 - For a centre without pixels, the mean is 0 divided by 0, which gives NaN. Raising the count to 1 hides the NaN, but sends the centre to black, `(0, 0, 0)`, where it takes dark pixels from the others.

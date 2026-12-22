@@ -2,7 +2,7 @@ Mọi phương pháp thị giác 3D đều bắt đầu từ **mô hình máy �
 
 ![Hai ngôi nhà to bằng nhau, nhưng ngôi nhà có độ sâu gấp đôi hiện ra trên ảnh chỉ to bằng một nửa.](figure:through_the_image)
 
-Phép quay $R$ và phép tịnh tiến $t$ đưa $X$ [vào hệ toạ độ của máy ảnh](concept:rigid-transform) ($x$ sang phải, $y$ xuống dưới, $z$ ra phía trước), rồi **ma trận nội tham số (intrinsic matrix)** $K$ chiếu nó lên ảnh:
+Phép quay $R$ và phép tịnh tiến $t$ đưa $X$ [vào hệ toạ độ của máy ảnh](concept:rigid-transform) ($x$ sang phải, $y$ xuống dưới, $z$ ra phía trước), rồi **ma trận nội tham số (intrinsic matrix)** $K$ chiếu nó thành một điểm ảnh, viết bằng [toạ độ thuần nhất (homogeneous coordinates)](concept:homogeneous-coordinates):
 
 $$
 [u', v', w']^\top = K (R X + t) \qquad (u, v) = \left(\frac{u'}{w'}, \frac{v'}{w'}\right)

@@ -4,7 +4,7 @@
 
 Với một ảnh `uint8` có $N$ điểm ảnh:
 
-1. $\mathrm{hist}[v]$ là số điểm ảnh có giá trị $v$; $\mathrm{cdf}[v] = \mathrm{hist}[0] + \dots + \mathrm{hist}[v]$.
+1. Trong [biểu đồ tần suất](concept:histogram), $\mathrm{hist}[v]$ là số điểm ảnh có giá trị $v$; $\mathrm{cdf}[v] = \mathrm{hist}[0] + \dots + \mathrm{hist}[v]$.
 2. $\mathrm{cdf}_\text{min}$ là giá trị **nhỏ nhất khác 0** của $\mathrm{cdf}$. Trừ đi giá trị này thì mức tối nhất của ảnh thành 0.
 3. Mỗi điểm ảnh $v$ trở thành $\operatorname{round}\!\left(\frac{\mathrm{cdf}[v] - \mathrm{cdf}_\text{min}}{N - \mathrm{cdf}_\text{min}} \cdot 255\right)$, trong đó $\operatorname{round}(x)$ là $\lfloor x + 0.5 \rfloor$, không phải `np.round`.
 4. Nếu mọi điểm ảnh đều bằng nhau ($N = \mathrm{cdf}_\text{min}$), trả về ảnh giữ nguyên.
