@@ -40,4 +40,4 @@ LABELS = {
 
 
 def figures(p, lang):
-    return {"try": Widget("box-iou", {"size": [11, 7], "a": [1, 1, 6, 5], "b": [4, 3, 7, 6], "labels": LABELS[lang]})}
+    return {"try": Widget("box-iou", {"size": [11, 8], "a": [1, 1, 6, 5], "b": [4, 3, 7, 6], "labels": LABELS[lang]})}

@@ -13,7 +13,9 @@
 	type Config = { size: [number, number]; a: Box; b: Box; labels: Record<Words, string> };
 	let { config }: { config: Config } = $props();
 	const CELL = 30;
-	const PAD = 6;
+	const PAD = 10;
+	/** Room for the numbers of the grid, above it and to its left. */
+	const LEAD = 18;
 	const KEYS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 	const NAMES = ['A', 'B'];
 	const INKS = [COLOURS.blue, COLOURS.orange];
@@ -27,7 +29,7 @@
 	const [W, H] = $derived(config.size);
 	const labels = $derived(config.labels);
 	const o = $derived(overlap(boxes[0], boxes[1]));
-	const px = (v: number) => PAD + v * CELL;
+	const px = (v: number) => LEAD + v * CELL;
 	/** A side of the intersection: the difference, and the 0 it becomes where there is a gap. */
 	const side = (k: 0 | 1, d: number) => `${Math.min(boxes[0][k + 2], boxes[1][k + 2])} − ${Math.max(boxes[0][k], boxes[1][k])} = ${fmt(d)}${d < 0 ? ' → 0' : ''}`;
 
@@ -38,8 +40,8 @@
 	/** Where the pointer is, in cells. */
 	function at(e: PointerEvent): [number, number] {
 		const r = svg!.getBoundingClientRect();
-		const scale = (W * CELL + 2 * PAD) / r.width;
-		return [((e.clientX - r.left) * scale - PAD) / CELL, ((e.clientY - r.top) * scale - PAD) / CELL];
+		const scale = (LEAD + W * CELL + PAD) / r.width;
+		return [((e.clientX - r.left) * scale - LEAD) / CELL, ((e.clientY - r.top) * scale - LEAD) / CELL];
 	}
 	function grab(i: number, e: PointerEvent) {
 		if (held || e.button) return;
@@ -64,9 +66,9 @@
 </script>
 
 <div class="wd">
-	<svg bind:this={svg} viewBox="0 0 {W * CELL + 2 * PAD} {H * CELL + 2 * PAD}" width={W * CELL + 2 * PAD} height={H * CELL + 2 * PAD} role="group" aria-label={labels.plane}>
-		{#each { length: W + 1 }, x (x)}<line x1={px(x)} y1={px(0)} x2={px(x)} y2={px(H)} stroke={COLOURS.grid} />{/each}
-		{#each { length: H + 1 }, y (y)}<line x1={px(0)} y1={px(y)} x2={px(W)} y2={px(y)} stroke={COLOURS.grid} />{/each}
+	<svg bind:this={svg} viewBox="0 0 {LEAD + W * CELL + PAD} {LEAD + H * CELL + PAD}" width={LEAD + W * CELL + PAD} height={LEAD + H * CELL + PAD} role="group" aria-label={labels.plane}>
+		{#each { length: W + 1 }, x (x)}<line x1={px(x)} y1={px(0)} x2={px(x)} y2={px(H)} stroke={COLOURS.grid} /><text class="tick" x={px(x)} y={LEAD - 6} text-anchor="middle">{x}</text>{/each}
+		{#each { length: H + 1 }, y (y)}<line x1={px(0)} y1={px(y)} x2={px(W)} y2={px(y)} stroke={COLOURS.grid} /><text class="tick" x={LEAD - 6} y={px(y) + 3.5} text-anchor="end">{y}</text>{/each}
 		{#each boxes as [x1, y1, x2, y2], i (NAMES[i])}
 			<rect
 				class={['box', held?.i === i && 'held']} x={px(x1)} y={px(y1)} width={(x2 - x1) * CELL} height={(y2 - y1) * CELL} fill={INKS[i]} stroke={INKS[i]}
@@ -118,6 +120,14 @@
 	}
 	text {
 		font-weight: 700;
+		paint-order: stroke;
+		stroke: #fff;
+		stroke-width: 3px;
+	}
+	.tick {
+		font-weight: 400;
+		font-size: 10px;
+		fill: #6b7280;
 	}
 	/* as wide as its longest line can get, so that nothing shifts while a box moves */
 	.sums {

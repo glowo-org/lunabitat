@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -24,6 +25,9 @@ ASK = {
     "vi": "Dùng chỉ số khoảng (bin) `v * {{ bins }} // 256` cho các giá trị nguyên từ 0 đến 255. Chia 256 cho {{ bins }} được {{ width }} dư {{ remainder }}. Khoảng 0 chứa bao nhiêu giá trị khác nhau?",
 }
 ANSWER = "answer"
+SLIPS = [
+    ("width", {"en": "The values run from 0 to {{ width }}, and both ends count.", "vi": "Các giá trị chạy từ 0 đến {{ width }}, và cả hai đầu đều được tính."}),
+]
 WHY = {
     "en": "Bin 0 includes zero and every integer below 256 divided by {{ bins }}. That includes {{ width }}, because the division has a remainder.",
     "vi": "Khoảng 0 gồm số 0 và mọi số nguyên nhỏ hơn 256 chia cho {{ bins }}. Vì phép chia có dư nên {{ width }} vẫn thuộc khoảng 0.",

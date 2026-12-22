@@ -1,34 +1,38 @@
 """Find the line that drops empty bins at the end."""
 KIND = "line"
 SECONDS = 20
-COMPOSER = "GPT-6.2 Sol"
+COMPOSER = "Opus 5.6"
 
 
 def make(rng):
-    bins = int(rng.integers(3, 9))
-    low = int(rng.integers(bins - 1))
-    lines = [f"bins = {bins}", f"idx = np.array([{low}, {low}])",
-             f"counts = np.bincount(idx, minlength={bins - 1})"]
-    bad = next(i for i, line in enumerate(lines) if "minlength" in line)
-    return {"bins": bins, "lines": lines, "bad": bad, "low": low}
+    bins, bad = int(rng.integers(4, 9)), int(rng.integers(2))
+    high = int(rng.integers(1, bins - 1))
+    idx = rng.permutation([high, int(rng.integers(high + 1))]).tolist()
+    right = [f"bins = {bins}", "counts = np.bincount(idx, minlength=bins)", "share = counts / counts.sum()"]
+    slipped = ["bins = idx.max() + 1", "counts = np.bincount(idx)"]
+    lines = [slipped[i] if i == bad else line for i, line in enumerate(right)]
+    return {"bins": bins, "idx": idx, "high": high, "bad": bad, "lines": lines, "right": right, "fixed": right[bad]}
 
 
 def check(p):
     import numpy as np
 
-    scope = {"np": np}
-    exec("\n".join(p["lines"]), scope)
     expected = [0] * p["bins"]
-    for ix in scope["idx"]:
-        expected[ix] += 1
-    assert scope["bins"] == p["bins"]
-    assert scope["counts"].tolist() == expected[:-1]
-    assert np.bincount(scope["idx"], minlength=p["bins"]).tolist() == expected
+    for i in p["idx"]:
+        expected[i] += 1
+
+    def correct(lines):
+        scope = {"np": np, "idx": np.array(p["idx"])}
+        exec("\n".join(lines), scope)
+        return scope["counts"].tolist() == expected
+
+    assert not correct(p["lines"])
+    assert [i for i in range(3) if correct(p["lines"][:i] + [p["right"][i]] + p["lines"][i + 1:])] == [p["bad"]]
 
 
 ASK = {
-    "en": "The output must give counts for all {{ bins }} bins, even if some are empty. `idx` already holds the correct indices of the two pixels. Which line makes the histogram too short?",
-    "vi": "Kết quả phải đếm đủ {{ bins }} khoảng (bin), kể cả khoảng trống. `idx` đã chứa đúng chỉ số của hai điểm ảnh. Dòng nào làm biểu đồ tần suất bị thiếu khoảng?",
+    "en": "`idx` holds the bin indices of two pixels, {{ idx[0] }} and {{ idx[1] }}. `counts` must have {{ bins }} entries, one for each bin, even the empty ones. Which line makes it too short?",
+    "vi": "`idx` chứa chỉ số khoảng (bin) của hai điểm ảnh, {{ idx[0] }} và {{ idx[1] }}. `counts` phải có {{ bins }} phần tử, mỗi khoảng một phần tử, kể cả khoảng trống. Dòng nào làm nó bị thiếu?",
 }
 LINES = [
     "`{{ lines[0] }}`",
@@ -37,10 +41,10 @@ LINES = [
 ]
 BAD = "bad"
 WHY = {
-    "en": "Set `minlength=bins` so the result has room for all bins, including the empty ones after the last index that occurs.",
-    "vi": "Đặt `minlength=bins` để mảng có đủ chỗ cho mọi khoảng, kể cả những khoảng trống sau chỉ số lớn nhất xuất hiện.",
+    "en": "Use `{{ fixed }}`. The empty bins after the largest index leave no trace in `idx`, so the code has to say how many bins there are.",
+    "vi": "Dòng đúng là `{{ fixed }}`. Các khoảng trống sau chỉ số lớn nhất không để lại dấu vết nào trong `idx`, nên đoạn mã phải nói rõ có bao nhiêu khoảng.",
 }
 HINTS = [
-    {"en": "What decides the length of the result when the last bins are empty? Work out that length and compare it with {{ bins }}.", "vi": "Khi các khoảng cuối trống, điều gì quyết định độ dài của kết quả? Tính độ dài đó rồi so với {{ bins }}."},
-    {"en": "The largest index is only {{ low }}, so the pixels alone do not lead to {{ bins }} places. The code has to ask for them. How many does it ask for?", "vi": "Chỉ số lớn nhất chỉ là {{ low }}, nên riêng các điểm ảnh không tạo ra đủ {{ bins }} vị trí. Đoạn mã phải yêu cầu đủ chỗ. Nó đang yêu cầu bao nhiêu?"},
+    {"en": "What decides the length of the result when the last bins are empty? Follow the lines with this `idx`.", "vi": "Khi các khoảng cuối trống, điều gì quyết định độ dài của kết quả? Đi theo từng dòng với `idx` này."},
+    {"en": "The largest index is {{ high }}, so the pixels alone lead to only {{ high + 1 }} places. Something must ask for all {{ bins }}. Where does that go wrong?", "vi": "Chỉ số lớn nhất là {{ high }}, nên riêng các điểm ảnh chỉ tạo ra {{ high + 1 }} vị trí. Phải có chỗ yêu cầu đủ {{ bins }} vị trí. Việc đó hỏng ở đâu?"},
 ]

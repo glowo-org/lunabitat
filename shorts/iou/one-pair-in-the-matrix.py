@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["broadcasting"]
 
 
@@ -21,8 +22,8 @@ def check(p):
 
 
 ASK = {
-    "en": "`a` holds 7 boxes and `b` holds 8. Broadcast `a[:, None, :]` with `b[None, :, :]` to compute IoU. Which pair does `out[{{ i }}, {{ j }}]` compare?",
-    "vi": "`a` chứa 7 hộp, `b` chứa 8 hộp. Dùng broadcasting trên `a[:, None, :]` và `b[None, :, :]` để tính IoU. Ô `out[{{ i }}, {{ j }}]` so sánh cặp nào?",
+    "en": "`a` holds 7 boxes and `b` holds 8. Broadcasting `a[:, None, :]` with `b[None, :, :]` gives the matrix of their IoUs, `out`. Which pair does `out[{{ i }}, {{ j }}]` compare?",
+    "vi": "`a` chứa 7 hộp, `b` chứa 8 hộp. Dùng broadcasting trên `a[:, None, :]` và `b[None, :, :]` để tính ma trận IoU `out`. Ô `out[{{ i }}, {{ j }}]` so sánh cặp nào?",
 }
 RIGHT = "`(a[{{ row }}], b[{{ col }}])`"
 WRONG = [

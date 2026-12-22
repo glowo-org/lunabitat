@@ -2,15 +2,16 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
     target = int(rng.integers(1, 4))
     edge = 64 * target
-    n = int(rng.integers(1, 4))
-    pixels = [edge - 2, edge + 1] + [edge - 1] * n
+    below, last, inside = [(1, 1, 1), (1, 1, 2), (1, 2, 1), (1, 2, 2), (1, 3, 1), (2, 1, 1), (2, 1, 2), (2, 2, 1)][int(rng.integers(8))]
+    pixels = [edge - 2] * below + [edge - 1] * last + [edge + 1] * inside
     pixels = rng.permutation(pixels).tolist()
-    return {"pixels": pixels, "target": target, "answer": 1 + n}
+    return {"pixels": pixels, "target": target, "answer": last + inside, "before": inside, "all": len(pixels)}
 
 
 def check(p):
@@ -22,13 +23,17 @@ def check(p):
 
 
 ASK = {
-    "en": "A channel has values [{{ pixels | join(', ') }}]. Add 1 to every value. With four equal bins for 0 to 255, how many pixels are now in bin {{ target }}? Bins start at 0.",
+    "en": "A channel has values [{{ pixels | join(', ') }}]. Add 1 to every value. With four equal bins for 0 to 255, how many pixels are now in bin {{ target }}? Bins are numbered from 0.",
     "vi": "Một kênh có các giá trị [{{ pixels | join(', ') }}]. Cộng 1 vào mỗi giá trị. Chia dải 0 đến 255 thành bốn khoảng (bin) bằng nhau, đánh số từ 0. Khoảng {{ target }} có bao nhiêu điểm ảnh sau khi cộng?",
 }
 ANSWER = "answer"
+SLIPS = [
+    ("before", {"en": "That is the count before the 1 is added.", "vi": "Đó là số đếm trước khi cộng 1."}),
+    ("all", {"en": "Not every pixel gets there: {{ 64 * target - 2 }} plus 1 is still below {{ 64 * target }}.", "vi": "Không phải điểm ảnh nào cũng tới được đó: {{ 64 * target - 2 }} cộng 1 vẫn nhỏ hơn {{ 64 * target }}."}),
+]
 WHY = {
-    "en": "The pixels one step below the bin's start cross into the bin. The pixel already inside stays there.",
-    "vi": "Các điểm ảnh cách đầu khoảng đúng một đơn vị sẽ chuyển vào khoảng này. Điểm ảnh vốn ở trong khoảng vẫn ở đó.",
+    "en": "Bin {{ target }} starts at {{ 64 * target }}. The pixels of value {{ 64 * target - 1 }} cross into it, and what was already inside stays there.",
+    "vi": "Khoảng {{ target }} bắt đầu từ {{ 64 * target }}. Các điểm ảnh có giá trị {{ 64 * target - 1 }} chuyển vào khoảng này, còn điểm ảnh nào vốn đã ở trong đó thì vẫn ở đó.",
 }
 HINTS = [
     {"en": "Each of the four bins holds 64 values. At which value does bin {{ target }} start?", "vi": "Mỗi khoảng trong bốn khoảng chứa 64 giá trị. Khoảng {{ target }} bắt đầu từ giá trị nào?"},

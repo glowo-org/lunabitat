@@ -1,7 +1,8 @@
 """Keep each channel histogram while changing which channels go together."""
 KIND = "choice"
-SECONDS = 20
+SECONDS = 30
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):

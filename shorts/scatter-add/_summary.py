@@ -6,7 +6,7 @@ TITLE = {"en": "Scatter-add", "vi": "Cộng dồn theo chỉ số (scatter-add)"
 ALSO = ["scatter", "np.add.at", "index_add", "unbuffered add"]
 
 TEXT = {
-    "en": r"""**Scatter-add** adds each value to the place its index names. Adding ones counts: place $j$ gets how often $j$ occurs, in any order.
+    "en": r"""**Scatter-add** adds each value to the place its index names. Adding ones counts: place $j$ holds how often $j$ occurs, in any order.
 
 - `np.bincount(idx, minlength=n)` counts from zero. Without `minlength`, the result ends at the largest index.
 - `np.add.at(out, idx, 1)` adds to what `out` holds.

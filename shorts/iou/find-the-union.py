@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -9,7 +10,7 @@ def make(rng):
     copies = int(rng.choice([2, 4]))
     iou = 1 / copies
     return {"overlap": overlap, "iou": iou,
-            "answer": int(overlap / iou)}
+            "answer": int(overlap / iou), "times": overlap * iou}
 
 
 def check(p):
@@ -26,6 +27,9 @@ ASK = {
     "vi": "Hai hộp có diện tích phần giao là {{ overlap }} và IoU bằng {{ iou | num }}. Diện tích phần hợp là bao nhiêu?",
 }
 ANSWER = "answer"
+SLIPS = [
+    ("times", {"en": "That multiplies by the IoU. The union holds the shared part, so it cannot be smaller.", "vi": "Cách đó nhân với IoU. Phần hợp chứa cả phần giao, nên không thể nhỏ hơn phần giao."}),
+]
 WHY = {
     "en": "IoU is the shared area divided by the union area. The union is therefore {{ overlap }} divided by {{ iou | num }}.",
     "vi": "IoU là diện tích phần giao chia cho diện tích phần hợp. Vậy diện tích phần hợp bằng {{ overlap }} chia cho {{ iou | num }}.",

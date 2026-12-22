@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["morphology"]
 
 
@@ -22,7 +23,7 @@ def check(p):
 
 ASK = {
     "en": "Binary opening uses a square window, {{ k }} by {{ k }}, and ignores positions outside the image. Which padding values give the same results as ignoring those positions? Tick all.",
-    "vi": "Phép mở nhị phân dùng cửa sổ {{ k }} × {{ k }} và bỏ qua vị trí ngoài ảnh. Các cách đệm nào cho kết quả như khi bỏ qua các vị trí đó? Chọn tất cả.",
+    "vi": "Phép mở nhị phân dùng cửa sổ {{ k }} × {{ k }} và bỏ qua vị trí ngoài ảnh. Những cách đệm nào cho kết quả như khi bỏ qua các vị trí đó? Chọn tất cả.",
 }
 RIGHT = [
     {"en":"Pad with {{ erosion }} for erosion.","vi":"Đệm {{ erosion }} khi co."},

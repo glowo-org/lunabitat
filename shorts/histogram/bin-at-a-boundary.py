@@ -2,12 +2,14 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
     edge = 32 * int(rng.integers(1, 8))
     value = edge - int(rng.integers(2))
-    return {"v": value, "answer": value * 8 // 256}
+    answer = value * 8 // 256
+    return {"v": value, "starts": value == edge, "answer": answer, "beside": answer - 1 if value == edge else answer + 1}
 
 
 def check(p):
@@ -22,9 +24,12 @@ ASK = {
     "vi": "Một kênh chia các giá trị từ 0 đến 255 thành tám khoảng (bin) bằng nhau, đánh số từ 0. Điểm ảnh có giá trị {{ v }} rơi vào khoảng nào?",
 }
 ANSWER = "answer"
+SLIPS = [
+    ("beside", {"en": "{% if starts %}Bin {{ beside }} ends at {{ v - 1 }}. The value {{ v }} is the first one of the next bin.{% else %}Bin {{ beside }} starts at {{ v + 1 }}. The value {{ v }} is the last one before it.{% endif %}", "vi": "{% if starts %}Khoảng {{ beside }} kết thúc ở {{ v - 1 }}. Giá trị {{ v }} là giá trị đầu tiên của khoảng tiếp theo.{% else %}Khoảng {{ beside }} bắt đầu từ {{ v + 1 }}. Giá trị {{ v }} là giá trị cuối cùng trước nó.{% endif %}"}),
+]
 WHY = {
-    "en": "Each bin covers 32 integer values. The first value at each new boundary belongs to the bin that starts there.",
-    "vi": "Mỗi khoảng chứa 32 giá trị nguyên. Giá trị đúng tại một mốc thuộc khoảng bắt đầu từ mốc đó.",
+    "en": "Each bin holds 32 values, so divide {{ v }} by 32 and drop the remainder. A value where a bin starts belongs to that bin.",
+    "vi": "Mỗi khoảng chứa 32 giá trị, nên lấy {{ v }} chia cho 32 rồi bỏ phần dư. Giá trị nằm đúng chỗ một khoảng bắt đầu thì thuộc khoảng đó.",
 }
 HINTS = [
     {"en": "How many values does each of the eight bins hold? That tells you where each bin starts.", "vi": "Mỗi khoảng trong tám khoảng chứa bao nhiêu giá trị? Từ đó suy ra mỗi khoảng bắt đầu ở đâu."},

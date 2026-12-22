@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["region-stats"]
 
 
@@ -26,7 +27,7 @@ def check(p):
 
 
 ASK = {
-    "en": "An image is {{ width }} columns wide, numbered from 0. Each label occurs. Which starting values work for every label's column extrema before `minimum.at` and `maximum.at`? Tick all.",
+    "en": "An image has {{ width }} columns, numbered from 0, and every label occurs in it. `minimum.at` and `maximum.at` collect the smallest and the largest column of each label. Which starting values work for every label? Tick all.",
     "vi": "Ảnh rộng {{ width }} cột, đánh số từ 0. Nhãn nào cũng xuất hiện. Trước khi dùng `minimum.at` và `maximum.at`, có thể khởi tạo giá trị cột nhỏ nhất và lớn nhất của từng nhãn theo cách nào? Chọn tất cả.",
 }
 RIGHT = [

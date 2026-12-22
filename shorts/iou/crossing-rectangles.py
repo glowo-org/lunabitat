@@ -1,18 +1,24 @@
 """Compute the overlap and union from the corners of two boxes."""
 KIND = "number"
-SECONDS = 20
+SECONDS = 30
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
-    x, y = rng.integers(0, 4, 2).tolist()
-    width = int(rng.choice([3, 5]))
-    a = [x, y + 1, x + width, y + 3]
-    b = [x + 1, y, x + 3, y + width]
-    intersection = 2 * 2
-    union = 2 * width * 2 - intersection
-    return {"a": a, "b": b, "answer": intersection / union,
-            "intersection": intersection, "union": union}
+    wanted = float(rng.choice([0.1, 0.2, 0.25, 0.4, 0.5]))
+    while True:
+        (ax, bx), (ay, by) = rng.integers(0, 5, 2).tolist(), rng.integers(0, 5, 2).tolist()
+        aw, ah, bw, bh = rng.integers(1, 6, 4).tolist()
+        a, b = [ax, ay, ax + aw, ay + ah], [bx, by, bx + bw, by + bh]
+        x, y = [max(ax, bx), min(a[2], b[2])], [max(ay, by), min(a[3], b[3])]
+        intersection = max(0, x[1] - x[0]) * max(0, y[1] - y[0])
+        areas = [aw * ah, bw * bh]
+        union = sum(areas) - intersection
+        if max(areas) <= 12 and 0 < intersection < min(areas) and intersection / union == wanted:
+            break
+    return {"a": a, "b": b, "x": x, "y": y, "areas": areas, "answer": intersection / union,
+            "intersection": intersection, "union": union, "twice": intersection / sum(areas)}
 
 
 def check(p):
@@ -31,12 +37,15 @@ ASK = {
     "vi": "Hộp viết theo thứ tự [trái, trên, phải, dưới], diện tích bằng rộng nhân cao. A là [{{ a | join(', ') }}], B là [{{ b | join(', ') }}]. IoU bằng bao nhiêu?",
 }
 ANSWER = "answer"
+SLIPS = [
+    ("twice", {"en": "The two areas added count the shared part twice. Take it off once for the union.", "vi": "Cộng hai diện tích thì phần giao bị tính hai lần. Phải trừ đi một lần để có phần hợp."}),
+]
 WHY = {
-    "en": "The shared square is 2 by 2. Counting it once in the union gives area {{ union }}, so IoU is 4 divided by {{ union }}.",
-    "vi": "Phần giao là hình vuông 2 × 2. Chỉ tính phần này một lần thì diện tích phần hợp là {{ union }}, nên IoU bằng 4 chia {{ union }}.",
+    "en": "The shared part is {{ x[1] - x[0] }} by {{ y[1] - y[0] }}, area {{ intersection }}. The union is ${{ areas[0] }} + {{ areas[1] }} - {{ intersection }} = {{ union }}$, so IoU is {{ intersection }} divided by {{ union }}.",
+    "vi": "Phần giao là {{ x[1] - x[0] }} × {{ y[1] - y[0] }}, diện tích {{ intersection }}. Phần hợp là ${{ areas[0] }} + {{ areas[1] }} - {{ intersection }} = {{ union }}$, nên IoU bằng {{ intersection }} chia {{ union }}.",
 }
 HINTS = [
     {"en": "Start with the shared part. From which x to which x do both boxes reach? And from which y to which y?", "vi": "Bắt đầu từ phần giao. Cả hai hộp cùng phủ từ x nào đến x nào? Và từ y nào đến y nào?"},
-    {"en": "They share x from {{ b[0] }} to {{ b[2] }}, and y from {{ a[1] }} to {{ a[3] }}. That gives the shared area. What is the area of each box?", "vi": "Hai hộp chung nhau x từ {{ b[0] }} đến {{ b[2] }}, và y từ {{ a[1] }} đến {{ a[3] }}. Từ đó có diện tích phần giao. Diện tích từng hộp là bao nhiêu?"},
+    {"en": "They share x from {{ x[0] }} to {{ x[1] }}, and y from {{ y[0] }} to {{ y[1] }}. That gives the shared area. What is the area of each box?", "vi": "Hai hộp chung nhau x từ {{ x[0] }} đến {{ x[1] }}, và y từ {{ y[0] }} đến {{ y[1] }}. Từ đó có diện tích phần giao. Diện tích từng hộp là bao nhiêu?"},
     {"en": "For the union, add the areas of A and B and take the shared area away once. Then divide the shared area by the union.", "vi": "Để có phần hợp, cộng diện tích A và B rồi trừ đi diện tích phần giao một lần. Sau đó lấy phần giao chia cho phần hợp."},
 ]

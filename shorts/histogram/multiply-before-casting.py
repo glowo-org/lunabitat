@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -9,6 +10,8 @@ def make(rng):
     value = int(rng.integers(130, 250))
     lines = [f"pixels = np.array([{value}], dtype=np.uint8)", f"scaled = (pixels * {bins}).astype(int)",
              "idx = scaled // 256", f"counts = np.bincount(idx, minlength={bins})"]
+    if rng.integers(2):  # the same in other lines, so that the slip does not always stand second
+        lines = [f"bins = {bins}", lines[0], "idx = (pixels * bins).astype(int) // 256", "counts = np.bincount(idx, minlength=bins)"]
     bad = next(i for i, line in enumerate(lines) if ".astype" in line)
     return {"bins": bins, "v": value, "lines": lines, "bad": bad}
 
@@ -22,7 +25,8 @@ def check(p):
     assert not np.array_equal(scope["counts"], expected)
     for i in range(len(p["lines"])):
         lines = p["lines"].copy()
-        lines[i] = lines[i].replace(f"(pixels * {p['bins']}).astype(int)", f"pixels.astype(int) * {p['bins']}")
+        for by in (str(p["bins"]), "bins"):
+            lines[i] = lines[i].replace(f"(pixels * {by}).astype(int)", f"pixels.astype(int) * {by}")
         exec("\n".join(lines), scope)
         assert np.array_equal(scope["counts"], expected) == (i == p["bad"])
 
@@ -39,7 +43,7 @@ LINES = [
 ]
 BAD = "bad"
 WHY = {
-    "en": "Convert the pixels to a wider integer type before multiplying. Converting the product leaves the already wrapped value unchanged.",
+    "en": "Convert the pixels to a wider integer type before multiplying. Converting the product comes too late: it has already overflowed.",
     "vi": "Đổi điểm ảnh sang kiểu số nguyên rộng hơn trước khi nhân. Nếu đổi kiểu sau khi nhân thì giá trị đã bị tràn.",
 }
 HINTS = [

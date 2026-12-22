@@ -9,7 +9,7 @@ ALSO = ["padding", "border mode", "edge handling", "boundary conditions"]
 TEXT = {
     "en": r"""**Border handling** decides what a filter reads where its window sticks out of the image:
 
-![Reflect skips the edge pixel itself.](figure:row)
+![Reflect does not repeat the edge pixel.](figure:row)
 
 A window of odd size $k$ sticks out by $r = (k - 1) / 2$. Pad by $r$ on every side and the output keeps the image's size.
 

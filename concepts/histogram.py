@@ -12,20 +12,24 @@ TEXT = {
 
 ![Two images with the same histogram: both have three pixels of level 3 (blue).](figure:two_images)
 
-It forgets where the pixels are: move them around and it stays the same.
+It forgets where the pixels are: move them and it stays the same.
 
-In numpy, `np.bincount(image.ravel(), minlength=256)` counts whole numbers from 0 up; without `minlength` the result ends at the largest value present. For other values, `np.histogram(x, bins=10, range=(0, 1))` cuts the range into equal bins, skips values outside it, and returns the counts and the edges.
+With $n$ equal bins for 0 to 255, level $v$ goes into bin `v * n // 256`, computed in a type wider than `uint8`.
 
-**The trap.** A value on the edge between two bins counts in the upper one (an edge such as 0.3 is itself rounded). Only the last bin holds its upper edge too: `np.histogram([0, 1, 2], bins=[0, 1, 2])` gives the counts 1 and 2.""",
+In numpy, `np.bincount(image.ravel(), minlength=256)` counts whole numbers from 0; without `minlength` the result ends at the largest value. For other values, `np.histogram(x, bins=10, range=(0, 1))` cuts the range into equal bins and returns counts and edges, skipping values outside.
+
+**The trap.** A value on the edge between two bins counts in the upper one. In `np.histogram`, only the last bin holds its upper edge too.""",
     "vi": r"""**Biểu đồ tần suất (histogram)** đếm xem có bao nhiêu giá trị rơi vào mỗi **khoảng (bin)** trong một dãy khoảng liền nhau. Với ảnh xám, thường mỗi mức xám là một khoảng: phần tử $v$ là số điểm ảnh có giá trị $v$, và tổng các phần tử bằng số điểm ảnh.
 
 ![Hai ảnh có cùng biểu đồ tần suất: ảnh nào cũng có ba điểm ảnh ở mức 3 (xanh dương).](figure:two_images)
 
 Nó không nhớ các điểm ảnh nằm ở đâu: đổi chỗ chúng thì biểu đồ vẫn như cũ.
 
+Với $n$ khoảng bằng nhau cho các mức 0 đến 255, mức $v$ rơi vào khoảng `v * n // 256`, tính bằng kiểu số rộng hơn `uint8`.
+
 Trong numpy, `np.bincount(image.ravel(), minlength=256)` đếm các số nguyên từ 0 trở lên; không có `minlength` thì kết quả dừng ở giá trị lớn nhất có mặt. Với các giá trị khác, `np.histogram(x, bins=10, range=(0, 1))` chia đoạn đó thành các khoảng bằng nhau, bỏ qua giá trị nằm ngoài, rồi trả về các số đếm và các biên.
 
-**Chỗ dễ sai.** Giá trị nằm đúng trên biên giữa hai khoảng được đếm vào khoảng phía trên (chính biên, như 0.3, cũng bị làm tròn). Chỉ khoảng cuối cùng chứa cả biên trên của nó: `np.histogram([0, 1, 2], bins=[0, 1, 2])` cho các số đếm 1 và 2.""",
+**Chỗ dễ sai.** Giá trị nằm đúng trên biên giữa hai khoảng được đếm vào khoảng phía trên. Trong `np.histogram`, chỉ khoảng cuối cùng chứa cả biên trên của nó.""",
 }
 
 WORDS = {
