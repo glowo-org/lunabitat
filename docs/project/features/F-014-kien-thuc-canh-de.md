@@ -4,7 +4,7 @@ kind: feature
 title: Xem kiến thức nền ngay cạnh đề
 summary: Trang chia ba phần như Claude Code, sidebar trái để đi lại và giữ các bài đang giải, đề ở giữa, kiến thức nền mở ở panel bên phải.
 level: owner
-status: building
+status: shipped
 version: v3
 area: web
 links: [D-022, F-012]
