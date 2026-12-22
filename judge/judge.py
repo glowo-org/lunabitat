@@ -1083,9 +1083,14 @@ def _figure_errors(slug: str) -> list[str]:
     overview = parse_frontmatter((folder / "problem.md").read_text(encoding="utf8"))[1]
     raw = [overview, *((d / "checkpoint.md").read_text(encoding="utf8") for d in checkpoint_dirs(slug)),
            *(_read_if(d / "after.md") for d in checkpoint_dirs(slug))]
-    if not figure_names(*raw):
-        return []
     errors, drawn = [], []
+    for f in sorted(folder.rglob("*.md")):  # the web would show such a line as a broken picture
+        text = re.sub(r"\{\{.*?\}\}", "x", f.read_text(encoding="utf8"))  # a template's index is no bracket of the caption
+        if (n := text.count("](figure:")) != (ok := len(FIGURE.findall(text))):
+            errors.append(f"{f.relative_to(PROBLEMS)}: {n - ok} of {n} figures do not read as one: `![caption](figure:name)` "
+                          "on a line of its own, no `[` or `]` in the caption")
+    if not figure_names(*raw):
+        return errors
     try:
         drawn.append(("overview", figures(slug, figure_names(overview), None)))
         n = templates.count(folder)
