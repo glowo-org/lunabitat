@@ -1,0 +1,34 @@
+"""Follow an asymmetric kernel into zero padding."""
+KIND = "number"
+SECONDS = 20
+COMPOSER = "GPT-6.2 Sol"
+ALSO = ["cross-correlation"]
+
+
+def make(rng):
+    a, b = rng.choice(range(1, 6), 2, replace=False).tolist()
+    c = int(rng.integers(2, 5))
+    return {"a": a, "b": b, "c": c, "answer": c * b, "repeat": (c + 1) * b}
+
+
+def check(p):
+    import numpy as np
+
+    image = np.array([[p["a"], p["b"]]])
+    kernel = [[0, 0, 0], [0, p["c"], 1], [0, 0, 0]]
+    assert (np.pad(image, 1)[:, 1:] * kernel).sum() == p["answer"]
+    assert p["answer"] != p["repeat"]
+
+
+ASK = {
+    "en": "An image has one row [{{ a }}, {{ b }}]. Cross-correlate with a 3 by 3 kernel whose middle row is [0, {{ c }}, 1] and whose other entries are zero. Use zero padding. What comes out at the rightmost pixel?",
+    "vi": "Ảnh có một hàng [{{ a }}, {{ b }}]. Tính tương quan chéo với nhân 3 × 3 có hàng giữa [0, {{ c }}, 1], các phần tử khác bằng 0. Dùng đệm 0. Kết quả tại điểm ảnh ngoài cùng bên phải là bao nhiêu?",
+}
+ANSWER = "answer"
+SLIPS = [
+    ("repeat", {"en":"That repeats the edge pixel in the padding. Here the right neighbour is zero.","vi":"Cách đó lặp điểm biên vào phần đệm. Ở đây điểm bên phải có giá trị 0."}),
+]
+WHY = {
+    "en": "The centre contributes {{ c }} times {{ b }}. The tap on the right multiplies a zero from the padding.",
+    "vi": "Điểm ở tâm đóng góp {{ c }} lần {{ b }}. Hệ số bên phải nhân với số 0 ở phần đệm.",
+}
