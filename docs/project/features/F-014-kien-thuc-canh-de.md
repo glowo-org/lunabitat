@@ -17,5 +17,6 @@ Hướng của bạn (2026-12-22):
 - **Khái niệm viết một lần, dùng cho nhiều bài.** Tên trên panel có thể khác cụm từ trong đề.
 - Khái niệm làm lộ lời giải thì khoá tới khi bài được AC (D-022).
 - "See why" của Shorts mở cùng panel.
+- Sidebar gập lại thì chỉ còn nút mở lại (2026-12-22). Panel đóng rồi phải mở lại được, và cần đẹp hơn: bạn đang chọn trong ba mẫu (W-022).
 
 **Claude chọn khi làm, chờ bạn duyệt**: mở một bài chưa giải thì bài vào sidebar; bấm × để bỏ; bài đã giải có dấu ✓. Danh sách theo tài khoản nên máy nào cũng thấy.
