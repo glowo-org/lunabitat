@@ -4,6 +4,7 @@ from draw import Plane
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -61,9 +62,9 @@ ASK = {
 }
 RIGHT = "{{ letters[0] }}"
 WRONG = [
-    ("{{ letters[1] }}", {"en": "This is as far from the origin as the tip of $v$: you turned $v$ onto the line. A projection gets shorter.", "vi": "Điểm này cách gốc toạ độ đúng bằng đầu mút của $v$: bạn đã xoay $v$ nằm xuống đường thẳng. Hình chiếu thì phải ngắn đi."}),
-    ("{{ letters[2] }}", {"en": "This is straight {% if above %}down{% else %}up{% endif %} from the tip of $v$ on the page. The way to the line has to meet the line at a right angle.", "vi": "Điểm này nằm ngay {% if above %}dưới{% else %}trên{% endif %} đầu mút của $v$ trên trang giấy. Đường nối tới đường thẳng phải vuông góc với đường thẳng đó."}),
-    ("{{ letters[3] }}", {"en": "This is the tip of $d$. It only tells you the line; the projection ends where $v$ casts its shadow.", "vi": "Đây là đầu mút của $d$, mà $d$ chỉ cho biết đường thẳng; hình chiếu kết thúc ở chỗ $v$ đổ bóng xuống."}),
+    ("{{ letters[1] }}", {"en": "This is as far from the origin as the tip of $v$: you turned $v$ onto the line. A projection gets shorter.", "vi": "Điểm này cách gốc toạ độ đúng bằng đầu mút của $v$: bạn đã xoay $v$ cho nằm trên đường thẳng. Hình chiếu thì phải ngắn đi."}),
+    ("{{ letters[2] }}", {"en": "This is straight {% if above %}down{% else %}up{% endif %} from the tip of $v$ on the page. The way to the line has to meet the line at a right angle.", "vi": "Trên trang giấy, điểm này nằm thẳng đứng phía {% if above %}dưới{% else %}trên{% endif %} đầu mút của $v$. Đường nối tới đường thẳng phải vuông góc với đường thẳng đó."}),
+    ("{{ letters[3] }}", {"en": "This is the tip of $d$. It only tells you the line; the projection ends where $v$ casts its shadow.", "vi": "Đây là đầu mút của $d$, mà $d$ chỉ cho biết đường thẳng; hình chiếu kết thúc ở chỗ $v$ đổ bóng lên đường đó."}),
 ]
 WHY = {
     "en": "The projection ends at the point of the line nearest to the tip of $v$. There, the way from the tip of $v$ meets the line at a right angle.{% if behind %} Here the projection points against $d$.{% endif %}",
@@ -73,5 +74,5 @@ HINTS = [
     {"en": "From the tip of $v$, how do you reach the line by the shortest way?",
      "vi": "Từ đầu mút của $v$, đi tới đường thẳng theo đường ngắn nhất thì đi thế nào?"},
     {"en": "Turn the picture in your head until the line is flat. Then go straight {% if above %}down{% else %}up{% endif %} to it from the tip of $v$.",
-     "vi": "Hình dung xoay hình cho đến khi đường thẳng nằm ngang. Rồi từ đầu mút của $v$ đi thẳng {% if above %}xuống{% else %}lên{% endif %} đường đó."},
+     "vi": "Hình dung xoay hình cho đến khi đường thẳng nằm ngang. Rồi từ đầu mút của $v$ đi thẳng {% if above %}xuống{% else %}lên{% endif %} tới đường đó."},
 ]

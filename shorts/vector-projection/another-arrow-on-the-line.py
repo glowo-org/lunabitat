@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -27,13 +28,13 @@ ASK = {
 }
 ANSWER = "t"
 SLIPS = [
-    ("c", {"en": "That is the number for $d$. The shadow stays the same, but $e$ is another arrow, so it takes another number of them.", "vi": "Đó là số ứng với $d$. Cái bóng vẫn như cũ, nhưng $e$ là mũi tên khác, nên cần một số khác."}),
-    ("times", {"en": "The shadow does not change with the arrow. Which multiple of $e$ gives the same ${{ c }}\\,d$?", "vi": "Cái bóng không đổi theo mũi tên. Bội nào của $e$ cho ra đúng ${{ c }}\\,d$ như cũ?"}),
+    ("c", {"en": "That is the number for $d$. The shadow stays the same, but $e$ is another arrow, so it needs another number.", "vi": "Đó là số ứng với $d$. Cái bóng vẫn như cũ, nhưng $e$ là mũi tên khác, nên cần một số khác."}),
+    ("times", {"en": "You multiplied by ${{ k }}$. But ${{ times }}\\,e$ is ${{ c * k * k }}\\,d$, and the shadow is still ${{ c }}\\,d$.", "vi": "Bạn đã nhân với ${{ k }}$. Nhưng ${{ times }}\\,e$ bằng ${{ c * k * k }}\\,d$, còn cái bóng vẫn là ${{ c }}\\,d$."}),
     ("squared", {"en": "$e \\cdot e$ is {{ k * k }} times $d \\cdot d$, but $v \\cdot e$ also changes: it is ${{ k }}$ times $v \\cdot d$.", "vi": "$e \\cdot e$ gấp {{ k * k }} lần $d \\cdot d$, nhưng $v \\cdot e$ cũng đổi: nó bằng ${{ k }}$ lần $v \\cdot d$."}),
 ]
 WHY = {
     "en": "Both arrows lie on the same line, so the projection is the same vector: $t\\,e = {{ c }}\\,d$. With $e = {{ k }}\\,d$ this gives $t = {{ t | num }}$.",
-    "vi": "Hai mũi tên nằm trên cùng một đường thẳng, nên hình chiếu vẫn là vectơ đó: $t\\,e = {{ c }}\\,d$. Với $e = {{ k }}\\,d$ thì $t = {{ t | num }}$.",
+    "vi": "Hai mũi tên nằm trên cùng một đường thẳng, nên hình chiếu vẫn là cùng một vectơ: $t\\,e = {{ c }}\\,d$. Với $e = {{ k }}\\,d$ thì $t = {{ t | num }}$.",
 }
 HINTS = [
     {"en": "Does the projection itself change when you use another arrow on the same line?",

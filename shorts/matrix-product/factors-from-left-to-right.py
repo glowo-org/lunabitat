@@ -2,6 +2,7 @@
 KIND = "order"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 COUNT = 10
 
 STEPS_OF = {
@@ -31,8 +32,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A picture is first {{ en[0] }}, then {{ en[1] }}, then {{ en[2] }}, and last {{ en[3] }}. One matrix $M$ does it all: each point $x$ goes to $Mx$. Order its factors, the leftmost on top.",
-    "vi": "Một bức hình được {{ vi[0] }} trước, rồi {{ vi[1] }}, rồi {{ vi[2] }}, và cuối cùng {{ vi[3] }}. Một ma trận $M$ làm tất cả: nó đưa mỗi điểm $x$ tới $Mx$. Xếp các thừa số của $M$, thừa số ngoài cùng bên trái ở trên cùng.",
+    "en": "A picture is first {{ en[0] }}, then {{ en[1] }}, then {{ en[2] }}, and last {{ en[3] }}. Their product $M$ does it all: each point $x$ goes to $Mx$. Order its factors, the leftmost on top.",
+    "vi": "Một bức hình được {{ vi[0] }} trước, rồi {{ vi[1] }}, rồi {{ vi[2] }}, và cuối cùng {{ vi[3] }}. Tích $M$ của bốn ma trận này làm tất cả: nó đưa mỗi điểm $x$ tới $Mx$. Xếp các thừa số của $M$, thừa số ngoài cùng bên trái ở trên cùng.",
 }
 STEPS = ["${{ factors[%d] }}$" % k for k in range(4)]
 WHY = {
@@ -40,8 +41,8 @@ WHY = {
     "vi": "Vectơ đứng bên phải, nên ma trận sát nó tác động trước: $M = {{ factors | join }}$. Đọc một tích từ phải sang trái thì gặp các bước theo đúng thứ tự.",
 }
 HINTS = [
-    {"en": "After the first step, the point $x$ has become a matrix times $x$. Where does the next matrix go?",
-     "vi": "Sau bước đầu, điểm $x$ đã thành một ma trận nhân $x$. Ma trận tiếp theo viết vào đâu?"},
-    {"en": "Each new step multiplies the result so far from the left: after two steps you have ${{ acts[1] }}({{ acts[0] }}x)$.",
+    {"en": "The matrix of the first step multiplies $x$. On which side of the result does the next matrix go?",
+     "vi": "Ma trận của bước đầu nhân với $x$. Ma trận của bước tiếp theo đứng ở bên nào của kết quả?"},
+    {"en": "Each new matrix goes on the left of what you already have: after two steps, that is ${{ acts[1] }}({{ acts[0] }}x)$.",
      "vi": "Mỗi bước mới nhân vào bên trái của kết quả đang có: sau hai bước ta được ${{ acts[1] }}({{ acts[0] }}x)$."},
 ]

@@ -43,7 +43,7 @@
 		soon: 'About to fade',
 		extra: 'Nothing urgent: keeping sharp'
 	};
-	const HOW = { choice: '', line: 'Tap the line.', multi: '', order: 'Drag the boxes into order, first on top.', number: '' };
+	const HOW = { choice: '', line: 'Tap the line.', multi: '', order: 'Drag the boxes into order, top to bottom.', number: '' };
 
 	// Time with the question in view: a hidden tab does not count.
 	let spent = 0;
