@@ -45,7 +45,7 @@
 	/** Left and right arrows turn the pages, unless the user is typing. */
 	function onkeydown(e: KeyboardEvent) {
 		const t = e.target as HTMLElement | null;
-		if (e.altKey || e.ctrlKey || e.metaKey || t?.closest('input, textarea, select, [contenteditable], .cm-editor')) return;
+		if (e.altKey || e.ctrlKey || e.metaKey || t?.closest('input, textarea, select, [contenteditable], .cm-editor, .knowledge')) return;
 		if (e.key === 'ArrowLeft' && prev) goto(`?p=${prev}`);
 		if (e.key === 'ArrowRight' && next) goto(`?p=${next}`);
 	}

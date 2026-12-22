@@ -2,6 +2,7 @@ import { redirect, type Handle, type ServerInit } from '@sveltejs/kit';
 import { dev } from '$app/environment';
 import { SESSION_COOKIE, clearSessionCookie, setSessionCookie, validateSession } from '$lib/server/auth';
 import { accessEnabled, verifyAccessToken } from '$lib/server/cfaccess';
+import { listConcepts } from '$lib/server/concepts';
 import { closeDb } from '$lib/server/db';
 import { startLocalWorker, stopLocalWorker } from '$lib/server/jobs/local';
 import { listProblems } from '$lib/server/problems';
@@ -18,7 +19,7 @@ export const init: ServerInit = async () => {
 	});
 	await startLocalWorker();
 	// have the bank at hand before the first visit
-	if (!dev) Promise.all([listProblems(), listTopics(), listShorts()]).catch((e) => console.error('warming up failed', e));
+	if (!dev) Promise.all([listProblems(), listTopics(), listShorts(), listConcepts()]).catch((e) => console.error('warming up failed', e));
 };
 
 const PUBLIC_PATHS = new Set(['/login']);
@@ -49,8 +50,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 		}
 	}
 
-	// /dev/…: proof sheets of problem pages for composers and reviewers, on the dev server only (D-020)
-	const devSheet = dev && event.url.pathname.startsWith('/dev/');
+	// /dev/…: proof sheets of problem pages for composers and reviewers, on the dev server only (D-020),
+	// and the concepts they open
+	const devSheet = dev && /^\/(dev|concepts)\//.test(event.url.pathname);
 	if (!event.locals.user && !PUBLIC_PATHS.has(event.url.pathname) && !devSheet) {
 		const next = event.url.pathname + event.url.search;
 		redirect(303, next === '/' ? '/login' : `/login?next=${encodeURIComponent(next)}`);

@@ -1,11 +1,12 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { readAnswer } from '$lib/server/answer';
 import { attemptPages, finishAttempt, getAttempt, landingPage, pageHtml, rubricHtml, submitToAttempt } from '$lib/server/attempts';
+import { shutBy } from '$lib/server/concepts';
 import { requireUser } from '$lib/server/guard';
 import { contentLang } from '$lib/server/lang';
 import { getPage, getProblem, getSamples, localize, needsPage, starterCode, withPage } from '$lib/server/problems';
 import type { ContentLang } from '$lib/types';
-import { getSubmission, onlineWorkers } from '$lib/server/submissions';
+import { getSubmission, onlineWorkers, solvedSlugs } from '$lib/server/submissions';
 import type { Actions, PageServerLoad } from './$types';
 
 /** The attempt (D-014), the user's own, at a multi-step problem. */
@@ -17,13 +18,13 @@ async function load_(slug: string, id: string, userId: number, lang: ContentLang
 	// The attempt's variant (F-011) filled into its pages, and the forms of answer checkpoints (D-018).
 	const here = localize(listed, lang);
 	const problem = needsPage(listed) ? withPage(here, await getPage(listed.slug, found.attempt.variant ?? null, false, lang)) : here;
-	return { problem, ...found, pages: attemptPages(problem, found.attempt) };
+	return { listed, problem, ...found, pages: attemptPages(problem, found.attempt) };
 }
 
 export const load: PageServerLoad = async ({ params, locals, url, cookies }) => {
 	const user = requireUser(locals);
 	const lang = contentLang(cookies);
-	const { problem, attempt, runs, pages } = await load_(params.slug, params.id, user.id, lang);
+	const { listed, problem, attempt, runs, pages } = await load_(params.slug, params.id, user.id, lang);
 	const landing = landingPage(pages, attempt, runs);
 	const asked = Number(url.searchParams.get('p'));
 	const index = Number.isInteger(asked) && asked >= 1 && asked <= pages.length ? asked - 1 : landing;
@@ -47,7 +48,7 @@ export const load: PageServerLoad = async ({ params, locals, url, cookies }) => 
 		index,
 		// the checkpoints' titles in the content language (the layout's problem is the English one)
 		titles: problem.checkpoints!.map((c) => c.title),
-		html: pageHtml(problem, page),
+		html: pageHtml(problem, page, shutBy(listed, (await solvedSlugs(user.id)).has(listed.slug))),
 		step: c ? { index: k, title: c.title, kind: c.kind, entry: c.entry, libraries: c.libraries, time_budget: c.time_budget, needs: c.needs, fields: c.fields } : null,
 		starter: page.kind === 'submit' && !closed ? starterCode(problem, k) : null,
 		// A text checkpoint shows its rubric where the answer is written (D-012).

@@ -1,6 +1,8 @@
 """matrix-vector, in short: what See why opens."""
 from draw import Widget
 
+TITLE = {"en": "Matrix times vector", "vi": "Ma trận nhân vector"}
+
 TEXT = {
     "en": r"""$Ax$ can be read in two ways:
 

@@ -1,5 +1,7 @@
 """nms, in short: what See why opens."""
 
+TITLE = {"en": "Non-maximum suppression", "vi": "Non-maximum suppression (NMS)"}
+
 TEXT = {
     "en": r"""A detector gives many boxes for one object. Greedy NMS cleans up:
 

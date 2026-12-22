@@ -1,6 +1,8 @@
 """morphology, in short: what See why opens, with a mask to try the four operations on."""
 from draw import Widget, bitmap
 
+TITLE = {"en": "Erosion and dilation", "vi": "Phép co và phép giãn"}
+
 TEXT = {
     "en": r"""On a mask (white is 1), lay a small square over every pixel:
 

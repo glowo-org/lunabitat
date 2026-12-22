@@ -196,12 +196,12 @@ export function attemptPages(problem: Problem, a: Attempt): Page[] {
 	return pages;
 }
 
-/** The markdown of a brief or after page, rendered. */
-export function pageHtml(problem: Problem, page: Page): string | null {
+/** The markdown of a brief or after page, rendered; `shut` are the concepts it may not open yet (D-022). */
+export function pageHtml(problem: Problem, page: Page, shut: ReadonlySet<string>): string | null {
 	const c = problem.checkpoints?.[page.checkpoint];
 	if (!c || (page.kind !== 'brief' && page.kind !== 'after')) return null;
 	const part = split(page.kind === 'brief' ? c.statement : c.after)[page.part];
-	return part ? renderMarkdown(part, problem.figures) : null;
+	return part ? renderMarkdown(part, problem.figures, shut) : null;
 }
 
 /** A text checkpoint's rubric (D-012) as HTML, and the fraction of its points needed to pass. */

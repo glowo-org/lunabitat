@@ -1,5 +1,7 @@
 """segmentation-metrics, in short: what See why opens."""
 
+TITLE = {"en": "IoU of a segmentation", "vi": "IoU của bản đồ phân vùng"}
+
 TEXT = {
     "en": r"""For each class, compare the predicted pixels with the true ones:
 

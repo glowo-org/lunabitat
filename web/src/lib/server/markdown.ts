@@ -8,6 +8,8 @@ import markedKatex from 'marked-katex-extension';
 
 /** The drawings of the page being rendered: name → SVG or widget HTML, made by the judge (D-020). */
 let figures: Record<string, string> = {};
+/** The concepts the page may name but not open yet (D-022). */
+let shut: ReadonlySet<string> = new Set();
 
 type FigureToken = Tokens.Generic & { name: string; caption: Tokens.Generic[] };
 
@@ -29,15 +31,31 @@ const figure: TokenizerAndRendererExtension = {
 	}
 };
 
-const md = new Marked(markedKatex({ throwOnError: false, nonStandard: true }), { extensions: [figure] });
+const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+const md = new Marked(markedKatex({ throwOnError: false, nonStandard: true }), {
+	extensions: [figure],
+	renderer: {
+		/** `[words](concept:id)`: a press opens the concept in the panel beside the page (F-014). */
+		link({ href, tokens }) {
+			if (!href.startsWith('concept:')) return false;
+			const id = href.slice('concept:'.length);
+			const closed = shut.has(id) ? ' data-shut title="Opens once your solution is accepted"' : '';
+			return `<button type="button" class="concept" data-concept="${attr(id)}"${closed}>${this.parser.parseInline(tokens)}</button>`;
+		}
+	}
+});
 
 /** Problem statements are our own files, so their HTML is trusted. `drawings` are the figures the
- * judge drew for the page (`figures` of `judge.py page` or `list`). */
-export function renderMarkdown(source: string, drawings: Record<string, string> = {}): string {
+ * judge drew for the page (`figures` of `judge.py page` or `list`); `closed` are the concepts that
+ * would give away the problem being solved. */
+export function renderMarkdown(source: string, drawings: Record<string, string> = {}, closed: ReadonlySet<string> = new Set()): string {
 	figures = drawings;
+	shut = closed;
 	try {
 		return md.parse(source, { async: false }) as string;
 	} finally {
 		figures = {};
+		shut = new Set();
 	}
 }

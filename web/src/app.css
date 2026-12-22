@@ -160,3 +160,27 @@ textarea {
 	display: inline-block;
 	max-width: 100%;
 }
+
+/* A concept a page names (F-014): a press opens it in the panel beside the page. */
+.concept {
+	display: inline;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: inherit;
+	padding: 0;
+	border-radius: 0;
+	border-bottom: 1.5px dotted var(--accent);
+}
+.concept:hover {
+	color: var(--accent);
+	border-bottom-style: solid;
+}
+/* it would give the solution away: open once the problem is solved */
+.concept[data-shut] {
+	border-bottom-color: var(--muted);
+}
+.concept[data-shut]::after {
+	content: ' 🔒';
+	font-size: 0.7em;
+}

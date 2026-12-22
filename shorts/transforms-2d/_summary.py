@@ -1,6 +1,8 @@
 """transforms-2d, in short: what See why opens."""
 from draw import Widget
 
+TITLE = {"en": "2D transforms", "vi": "Phép biến đổi 2D"}
+
 TEXT = {
     "en": r"""The columns of the matrix say where $(1, 0)$ and $(0, 1)$ land. Everything else follows from that.
 

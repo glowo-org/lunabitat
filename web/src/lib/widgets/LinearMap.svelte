@@ -234,7 +234,7 @@
 	}
 	/* on a narrow page its longest words take a line of their own, two on a phone: room for them from the
 	   start, so that nothing below moves */
-	@media (max-width: 680px) {
+	@container (max-width: 680px) {
 		.det {
 			order: 1;
 			flex-basis: 100%;

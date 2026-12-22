@@ -17,6 +17,8 @@
                                                       problems needing what LUNABITAT_WORKER_CAPS lacks are skipped
     python3 judge/judge.py shorts [skill…]            the short questions (F-012) as the web asks them, as JSON
     python3 judge/judge.py verify-shorts [skill…]     only their checks (verify without slugs runs them too)
+    python3 judge/judge.py concepts                   the concepts (D-022) as the web shows them, as JSON
+    python3 judge/judge.py verify-concepts [id…]      only their checks (verify without slugs runs them too)
     python3 judge/judge.py envs [--prune]             build every problem's environment; --prune drops unused ones
     python3 judge/judge.py catalog                    every problem on one line: slug, tier, rating, skills, gist
     python3 judge/judge.py coverage                   problems per skill of the syllabus (problems/syllabus/); gaps (D-013)
@@ -28,7 +30,10 @@ A problem lives in problems/<slug>/:
                  similar, `skills: [id, ...]` (ids from problems/syllabus/) and `gist:` (one line:
                  what the problem computes), which verify requires (judge/catalog.py, D-013), plus
                  `composer:` (the model that wrote it, required) and `reviewer:` (the one that
-                 reviewed it, once a review was applied), shown on the problem page
+                 reviewed it, once a review was applied), shown on the problem page. What the page
+                 assumes is linked, `[words](concept:id)`, to a text of concepts/ (judge/concepts.py,
+                 D-022); `after_ac: [id, ...]` lists the linked ones that would give the solution
+                 away, which open once the problem is accepted
     gen.py       tests() -> list of dicts of keyword arguments (numpy arrays or scalars), seeded;
                  keys starting with "_" are hidden ground truth: passed to check.py, never to the solution
     ref.py       the reference solution
@@ -114,6 +119,7 @@ from pathlib import Path
 
 import answers
 import catalog
+import concepts
 import draw
 import envs
 import grader
@@ -127,6 +133,7 @@ CACHE = Path(os.environ.get("LUNABITAT_CACHE", ROOT / ".cache" / "judge"))
 RUNNER = Path(__file__).resolve().parent / "runner.py"
 SYLLABUS = PROBLEMS / "syllabus"
 SHORTS = Path(os.environ.get("LUNABITAT_SHORTS", ROOT / "shorts"))  # short questions (F-012)
+CONCEPTS = Path(os.environ.get("LUNABITAT_CONCEPTS", ROOT / "concepts"))  # what pages assume (D-022)
 
 KINDS = ("code", "predictions", "text", "answer")  # how a checkpoint is submitted (D-011); more come with problems that need them
 VERIFY_TEXT_RUNS = 3  # gradings of each sample answer in verify (D-012)
@@ -261,7 +268,7 @@ def list_problems() -> list[dict]:
                 # load_problem merged checkpoint 0 into p: the problem's own title and gist win,
                 # and its skills are its own plus every checkpoint's
                 own, _ = parse_frontmatter((folder / "problem.md").read_text(encoding="utf8"))
-                p.update({k: own[k] for k in ("title", "gist") if k in own})
+                p.update({k: own[k] for k in ("title", "gist", "after_ac") if k in own})
                 p["skills"] = sorted({*catalog.skills_of(own), *(s for c in steps for s in catalog.skills_of(c))})
                 p["libraries"] = sorted({g for c in steps for g in c["libraries"]})
             texts = [p["statement"]]
@@ -930,6 +937,7 @@ def verify(slugs: list[str]) -> bool:
         errors += _template_errors(slug)
         errors += _figure_errors(slug)
         errors += _translation_errors(slug)
+        errors += _concept_errors(slug)
     for e in errors:
         print(f"catalog: {e}")
     ok = not errors
@@ -1016,6 +1024,31 @@ def _translation_errors(slug: str) -> list[str]:
                    f"and pass `lang=lang` to `Widget({kind!r}, …)`; a kind without words in `Widget.VIETNAMESE` (judge/draw.py) "
                    "needs `labels` in its config, in that language" for name, kind in sorted(english)]
     return errors[:8]
+
+
+def _concept_errors(slug: str) -> list[str]:
+    """The concepts the pages link (D-022): each exists and is linked once per page, a translation links
+    the same ones, and one that is a skill of the problem, or gives its solution away, is in `after_ac`."""
+    folder = PROBLEMS / slug
+    known = {i for i, _ in concepts.files(CONCEPTS, SHORTS)}
+    own, _ = parse_frontmatter((folder / "problem.md").read_text(encoding="utf8"))
+    shut = own.get("after_ac") or []
+    errors, linked = [], set()
+    skills = set(catalog.skills_of(own))
+    for f in [folder / "problem.md", *(f for d in checkpoint_dirs(slug) for f in (d / "checkpoint.md", d / "after.md") if f.is_file())]:
+        meta, body = parse_frontmatter(f.read_text(encoding="utf8"))
+        skills |= set(catalog.skills_of(meta))
+        where = str(f.relative_to(PROBLEMS))
+        found = concepts.links(body)
+        linked |= set(found)
+        errors += concepts.link_errors(where, [body], known)
+        for lang in translations(slug):
+            t = translated(f, lang)
+            if t != f and sorted(concepts.links(parse_frontmatter(t.read_text(encoding="utf8"))[1])) != sorted(found):
+                errors.append(f"{t.relative_to(PROBLEMS)}: links other concepts than {f.name}")
+    errors += [f"{slug}: links {i}, a skill it trains itself: leave the link out, or name it in `after_ac`" for i in sorted((linked & skills) - set(shut))]
+    errors += [f"{slug}: after_ac names {i}, which no page links" for i in sorted(set(shut) - linked)]
+    return errors
 
 
 def _figure_errors(slug: str) -> list[str]:
@@ -1196,7 +1229,7 @@ def main(argv: list[str]) -> int:
         except ImportError:
             print(f"numpy is not installed for {sys.executable}. Run `uv sync` at the repository root.", file=sys.stderr)
             return 3
-    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock", "shorts", "verify-shorts"):
+    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock", "shorts", "verify-shorts", "concepts", "verify-concepts"):
         print(__doc__)
         return 2
     if argv[0] == "list":
@@ -1217,6 +1250,11 @@ def main(argv: list[str]) -> int:
         return 0
     if argv[0] == "verify-shorts":
         return 0 if verify_shorts(argv[1:]) else 1
+    if argv[0] == "concepts":
+        print(json.dumps(concepts.bank(CONCEPTS, SHORTS), ensure_ascii=False))
+        return 0
+    if argv[0] == "verify-concepts":
+        return 0 if concepts.verify(CONCEPTS, SHORTS, argv[1:]) else 1
     if argv[0] == "envs":
         return build_envs("--prune" in argv)
     if argv[0] == "lock":
@@ -1247,6 +1285,7 @@ def main(argv: list[str]) -> int:
     ok = verify(argv[1:])
     if not argv[1:]:
         ok &= verify_shorts([])
+        ok &= concepts.verify(CONCEPTS, SHORTS)
     return 0 if ok else 1
 
 

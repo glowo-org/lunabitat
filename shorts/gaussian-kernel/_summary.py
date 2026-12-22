@@ -1,6 +1,8 @@
 """gaussian-kernel, in short: what See why opens."""
 from draw import Widget
 
+TITLE = {"en": "Gaussian kernel", "vi": "Kernel Gauss"}
+
 TEXT = {
     "en": r"""A blur that weighs the neighbours by their distance: $e^{-d^2 / 2\sigma^2}$, divided by the sum so that the weights add up to 1. Without that, the photo gets brighter or darker.
 
