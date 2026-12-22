@@ -4,7 +4,7 @@ kind: work
 title: Figures, a plainer voice and Vietnamese for the CV problems, with the briefs of PR 42
 summary: What PRs 41 and 42 gave linear algebra (D-020, D-021), for the CV problems, in batches of five with the same briefs and process; ten of 59 are done on a branch and wait for the owner to look, no PR yet.
 level: tech
-status: active
+status: blocked
 links: [D-020, D-021, D-022, M-007]
 updated: 2026-12-22
 ---
@@ -20,17 +20,17 @@ updated: 2026-12-22
 
 **The owner judged two of them (2026-12-22)**: `contrast-stretch` and `convex-hull` explain and draw the prerequisites at length and bury the lesson; the text on `main` is precise and enough, given a figure of the lesson. Their direction is D-022; the pilot on these two is W-022. They approved the pilot the same day: the other eight are redone with `problems/briefs/shorten.md`, and so is batch 3, once they say go. The cause was the brief: written for linear algebra, where the concept is the lesson, and AUTHORING §2 never says what the learner already knows.
 
-**For the other eight** (sizes against `main`, one page each, no checkpoints): `shorten.md` as it is. The pilot's prompts quote what the owner said of each problem; these eight have no such words, so the prompt names the lesson in the orchestrator's words instead. **The owner said go without seeing that list first (2026-12-22, evening).** Two batches of four, at most 3 agents at once, one reviewer per batch: (1) `sobel-magnitude`, `laplacian-sharpness`, `histogram-equalization`, `camera-projection`; (2) `kmeans-colors`, `template-ssd`, `count-coins`, `count-text-lines`.
+**The other eight are done** (2026-12-22, evening; the owner said go without seeing the list of lessons first), with `shorten.md` as it is, in two batches, one reviewer each. The pilot's prompts quote the owner on each problem; here the orchestrator named the lesson instead. Words against `main`, one figure each: `sobel-magnitude` 209 (1.42), `laplacian-sharpness` 200 (1.37), `histogram-equalization` 192 (1.31), `camera-projection` 208 (1.42), `kmeans-colors` 860 (0.77), `template-ssd` 247 (1.50), `count-coins` 228 (1.38), `count-text-lines` 247 (1.29). New concepts: `cross-correlation`, `variance`, `rigid-transform`, `convolution-theorem`, `connected-components`, `float-precision`. A concept that is also a skill of the problem stays unlinked or shut, so `sobel-magnitude` and `histogram-equalization` link none. **They wait for the owner to look.**
 
 **Checkpoint problems**: the owner did not read them for D-022, since later pages need a submission, but said their findings may guide a fix there too (2026-12-22). `shorten.md` is written for one-page problems: propose how before touching one.
 
-**Next, once the eight are done**: batch 3, `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`; then the other tier 1-2 problems the owner has not solved, easiest first, tier 3 (7), those already solved (22).
+**Next, once the owner has seen the eight**: batch 3, `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`; then the other tier 1-2 problems the owner has not solved, easiest first, tier 3 (7), those already solved (22).
 
 **Asked the owner on 2026-12-19, no answer yet** (nothing of it is done; my proposal in brackets):
 1. PR #51, a first attempt at these ten with other briefs, is still open [close it]. It must not be merged. The owner had it set aside so that agents do not read it: `/home/glowo/Programming/lunabitat-nhap/cv-lan-1/` (pages, tests, `draw.py` helpers, a term list, a git bundle). Take nothing from it unless the owner says so.
 2. "pixel" or "điểm ảnh": the older pages mostly say "điểm ảnh" (440 against 99), these ten "pixel" [as the older pages; the approved pilot and `shorten.md` say "điểm ảnh"]. Also open: phân vùng / phân đoạn ảnh, biểu đồ tần suất / histogram, xanh lá / xanh lục, ma trận nội tham số, tiền cảnh.
-3. Helpers that several agents lacked in `judge/draw.py`: an image as grey cells, a picture with many pixels, a histogram, a chart with two scales, a window frame over cells [add them before batch 3, as was done during PR 42]. Full list: `data/drafts/briefs-pr42/draw-wishes.md`.
-4. `histogram-equalization`: no test catches `np.round`, which the page warns of [add `[[10, 20, 30, 30, 30, 30, 30]]` and a wrong solution].
-5. `count-coins`: an image can hold no coin, and Otsu, which the Note points to, then counts wrong; the page does not say so [one sentence].
+3. Helpers that several agents lacked in `judge/draw.py`: an image as grey cells, a picture with many pixels, a histogram, a chart with two scales, a window frame over cells [add them before batch 3, as was done during PR 42]. Full list: `data/drafts/briefs-pr42/draw-wishes.md`. From the eight: a caption of `row(...)` that wraps needs about 19 px between its lines, `Space.camera` an option without the small triangle, verify a check for words cut off at the edge of a drawing, and `verify <slug>` only that problem's complaints.
+4. `histogram-equalization`: no test catches `np.round`, which the page warns of (run again by the reviewer: it passes all 9) [add `[[10, 20, 30, 30, 30, 30, 30]]` and a wrong solution].
+5. `count-coins`: an image can hold no coin, and Otsu, which the Note points to, then counts wrong. The shortened page has the sentence, as a question in its Note (the reviewer: 17/20, 26/30 and 36/40 with Otsu alone); tell the owner.
 
 **Told the owner, no decision asked**: eight short pages are 2 to 4.1 times as long as before without captions (`warp-affine`, which they approved, 3.25), though the brief says "about the same length"; none has a widget. Small facts left alone: the noise takes some template values of `template-ssd` just outside [0, 1]; the "15 to 20 times slower" in the Note of `kmeans-colors` was measured at about 12.
