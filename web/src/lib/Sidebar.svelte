@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The bar on the left (F-014): the pages, the problems being solved under their subject, and the
-	// account. Folded, it keeps the pages' icons; on a phone it is a bar on top that opens downwards.
+	// account. Folded, only the button that brings it back is left; on a phone it is a bar on top that opens downwards.
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { GROUPS } from '$lib/subjects';
@@ -58,9 +58,9 @@
 	<div class="body">
 		<nav aria-label="Pages">
 			{#each links as l (l.href)}
-				<a href={l.href} aria-current={page.url.pathname === l.href ? 'page' : undefined} title={small ? l.label : undefined}>
+				<a href={l.href} aria-current={page.url.pathname === l.href ? 'page' : undefined}>
 					<svg viewBox="0 0 16 16" aria-hidden="true"><path d={l.icon} /></svg>
-					<span class="label">{l.label}</span>
+					{l.label}
 				</a>
 			{/each}
 		</nav>
@@ -299,19 +299,11 @@
 	@media (min-width: 801px) {
 		.small {
 			width: 3.3rem;
+			background: none;
+			border-right: 0;
 		}
-		.small :is(.brand, .label, .user, .problems) {
+		.small :is(.brand, .body) {
 			display: none;
-		}
-		.small .foot {
-			margin-top: auto;
-			flex-direction: column;
-			border-top: 0;
-			padding: 0.6rem 0;
-		}
-		.small .lang {
-			flex-direction: column;
-			border-radius: 10px;
 		}
 	}
 	@media (max-width: 800px) {
