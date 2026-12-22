@@ -6,7 +6,7 @@ summary: The 10-30 second questions of F-012 are built and live with 98 question
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021]
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 **Goal**: F-012 option A. Serves F-005.
 
@@ -16,7 +16,10 @@ updated: 2026-12-19
 
 **See why, second reader** (2026-12-18): an Opus reviewer found 18 things in the widgets (six real faults, no wrong number in the texts) and a fresh Opus agent applied them, checking the problem pages with LinearMap and the page after a right answer too. The two widgets it had left, Vectors and LinearMap, are finished (PR #50).
 
-**Next**: the owner tries the new Shorts for some days. Then decide how to widen: more skills they have learnt, larger batches (40 to 60 questions) to GPT-6.2 Sol, always with a review.
+**Next: widen the bank** (the owner, 2026-12-22, after the compaction): (1) a prompt for GPT-6.2 Sol, which the owner sends; (2) then an Opus agent for more. Say which skills go to which, so that they do not overlap, and always review. Start from `data/drafts/shorts/brief-gpt-6.2-sol.md` and `shorts/README.md` (one agent, one job).
+- Trained but without questions, linear algebra (the owner is learning `matrix-product`): `dot-product`, `vector-projection`, `cross-product`, `matrix-product`, `transpose`, `elimination`, `rank-nullspace`, `matrix-inverse`, `determinant`, then blocks 4 and 5. In CV about sixty; most problems train `border-handling`, `cnn-training`, `homogeneous-coordinates`, `cross-correlation`, `scatter-add`, `image-gradient`, `histogram`, `iou`. Thin: `nearest-interpolation` 4, `pixel-centres` 6; the others have 8. Ask the owner which first.
+- **Settle first**: a skill's `_summary.py` is a concept with the skill as its id, and verify refuses the same id in `concepts/` and `shorts/`. These skills have a concept already: `broadcasting`, `connected-components`, `convolution-theorem`, `cross-correlation`, `dot-product`, `histogram`, `homogeneous-coordinates`, `least-squares`. [Let "See why" open the one in `concepts/`, and ask for no `_summary.py` where it exists; no second text.]
+- New since the last brief: `ALSO` in a summary; everything written for agents is in English; a gate no longer makes a skill learnt (F-010), so fewer skills may be asked than before.
 
 **What was learnt**:
 - A second reader pays for code as well as for text: the widgets looked right at rest, and the faults came after two or three presses, at the end of a slider, or with a finger. A fix can bring a fault back (`disabled` drops the focus), so the one who applies walks the page again.
