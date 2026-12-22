@@ -26,6 +26,8 @@ updated: 2026-12-22
 
 **Finding the concepts there are** (the owner agreed, 2026-12-22; done): `judge.py concept-catalog` prints one line per concept; `shorten.md` has the writer use what exists and report what is missing, `shorten-review.md` has the reviewer look for two concepts with one meaning and for one the page forgot. First used in batch 3.
 
+**Searching them** (the owner agreed, 2026-12-22, night; done): `concept-catalog <words…>` searches names, other names (`ALSO` in the file), text and skill, prints the hits in full and the rest as ids; `--page <slug>` lists the concepts a page names and does not link. **The bank's working language is English**: search, `ALSO` and everything written for agents; Vietnamese is only what the learner reads. `judge.py concept <id>` prints one in full; the writer reads it before linking (the agents had done so by themselves, but nothing told them where). For batch 3 the scan names: `image-shift` `convolution-theorem`; `bilinear-resize` `clip`, `pixel-centres`; `ssim` `variance`, `integral-image`, `cross-correlation` (as "filter"); `classify-shapes` `transforms-2d` (as "rotation"); `ransac-line` none.
+
 **Checkpoint problems**: the owner did not read them for D-022, since later pages need a submission, but said their findings may guide a fix there too (2026-12-22). `shorten.md` is written for one-page problems: propose how before touching one.
 
 **Next, once the owner has seen the eight**: batch 3, `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`; then the other tier 1-2 problems the owner has not solved, easiest first, tier 3 (7), those already solved (22).
