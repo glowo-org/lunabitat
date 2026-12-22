@@ -18,7 +18,7 @@ A problem never links a concept it teaches or tests: its own skills stay shut un
 would give its solution away (an algorithm that solves it) may be named, and goes into `after_ac: [id, …]`
 of its problem.md: the link shows, and opens once the problem is accepted.
 
-How to write one: concepts/README.md.
+Which there are: `judge.py concept-catalog`. How to write one: concepts/README.md.
 """
 from __future__ import annotations
 
@@ -46,12 +46,17 @@ def links(*texts: str | None) -> list[str]:
     return [i for t in texts if t for i in LINK.findall(t)]
 
 
-def load(id: str, path: Path) -> dict:
-    from draw import to_html
-
+def _module(id: str, path: Path):
     spec = importlib.util.spec_from_file_location("concept_" + re.sub(r"\W", "_", id), path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    return mod
+
+
+def load(id: str, path: Path) -> dict:
+    from draw import to_html
+
+    mod = _module(id, path)
     draw = getattr(mod, "figures", None)
     out = {"id": id, "composer": getattr(mod, "COMPOSER", None), "reviewer": getattr(mod, "REVIEWER", None)}
     for lang in LANGS:
@@ -69,6 +74,25 @@ def bank(root: Path, shorts: Path) -> dict[str, dict]:
         except Exception as e:  # noqa: BLE001
             print(f"concepts: {id}: {type(e).__name__}: {e}", file=sys.stderr)
     return out
+
+
+def first_sentence(text: str) -> str:
+    """What a concept says first, which is what it is (concepts/README.md), without markup."""
+    para = " ".join(text.strip().split("\n\n")[0].split())
+    para = re.sub(r"\[([^\[\]]*)\]\(concept:[^)]*\)", r"\1", para).replace("**", "")
+    return re.split(r"(?<=[.!?])\s", para, maxsplit=1)[0]
+
+
+def catalog(root: Path, shorts: Path, pages: dict[str, set[str]]) -> str:
+    """Every concept on one line: id, title, first sentence, and what links it. `pages`: the concepts
+    each problem links. Read it before linking a concept or writing one."""
+    all_ = [(i, _module(i, f)) for i, f in files(root, shorts)]
+    linking = {**pages, **{f"concept {i}": set(links(m.TEXT["en"])) for i, m in all_}}
+    out = []
+    for i, m in sorted(all_, key=lambda c: c[0]):
+        by = [p for p, linked in linking.items() if i in linked]
+        out.append(f"{i} · {m.TITLE['en']} · {first_sentence(m.TEXT['en'])} · linked by: {', '.join(by) or '-'}")
+    return "\n".join(out)
 
 
 def errors(id: str, path: Path, known: set[str]) -> list[str]:

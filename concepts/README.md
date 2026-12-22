@@ -8,7 +8,7 @@ The reader met this once and forgot it, or knows it under another name. Read one
 
 `concepts/<id>.py`; the format is in `judge/concepts.py`. The summaries of Shorts (`shorts/<skill>/_summary.py`) are concepts too, with the skill as their id: link those instead of writing a second text about the same thing.
 
-Before you write one, read the list: `ls concepts shorts`, and `/dev/concepts` on the dev server.
+Before you write one, read the list: `uv run judge/judge.py concept-catalog` prints every concept on one line, with its first sentence and what links it; `/dev/concepts` on the dev server shows them whole. If one already says it under another name, link that one. In a batch, the orchestrator decides which concepts are written, and one agent writes them all, so that no two agents write the same one.
 
 ## How to write it
 

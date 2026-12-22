@@ -19,6 +19,7 @@
     python3 judge/judge.py verify-shorts [skill…]     only their checks (verify without slugs runs them too)
     python3 judge/judge.py concepts                   the concepts (D-022) as the web shows them, as JSON
     python3 judge/judge.py verify-concepts [id…]      only their checks (verify without slugs runs them too)
+    python3 judge/judge.py concept-catalog            every concept on one line: id, title, first sentence, what links it
     python3 judge/judge.py envs [--prune]             build every problem's environment; --prune drops unused ones
     python3 judge/judge.py catalog                    every problem on one line: slug, tier, rating, skills, gist
     python3 judge/judge.py coverage                   problems per skill of the syllabus (problems/syllabus/); gaps (D-013)
@@ -1026,6 +1027,12 @@ def _translation_errors(slug: str) -> list[str]:
     return errors[:8]
 
 
+def _pages(slug: str) -> list[Path]:
+    """The files a problem's pages come from, in English: the overview, then each checkpoint's brief and after."""
+    folder = PROBLEMS / slug
+    return [folder / "problem.md", *(f for d in checkpoint_dirs(slug) for f in (d / "checkpoint.md", d / "after.md") if f.is_file())]
+
+
 def _concept_errors(slug: str) -> list[str]:
     """The concepts the pages link (D-022): each exists and is linked once per page, a translation links
     the same ones, and one that is a skill of the problem, or gives its solution away, is in `after_ac`."""
@@ -1035,7 +1042,7 @@ def _concept_errors(slug: str) -> list[str]:
     shut = own.get("after_ac") or []
     errors, linked = [], set()
     skills = set(catalog.skills_of(own))
-    for f in [folder / "problem.md", *(f for d in checkpoint_dirs(slug) for f in (d / "checkpoint.md", d / "after.md") if f.is_file())]:
+    for f in _pages(slug):
         meta, body = parse_frontmatter(f.read_text(encoding="utf8"))
         skills |= set(catalog.skills_of(meta))
         where = str(f.relative_to(PROBLEMS))
@@ -1229,7 +1236,7 @@ def main(argv: list[str]) -> int:
         except ImportError:
             print(f"numpy is not installed for {sys.executable}. Run `uv sync` at the repository root.", file=sys.stderr)
             return 3
-    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock", "shorts", "verify-shorts", "concepts", "verify-concepts"):
+    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock", "shorts", "verify-shorts", "concepts", "concept-catalog", "verify-concepts"):
         print(__doc__)
         return 2
     if argv[0] == "list":
@@ -1252,6 +1259,10 @@ def main(argv: list[str]) -> int:
         return 0 if verify_shorts(argv[1:]) else 1
     if argv[0] == "concepts":
         print(json.dumps(concepts.bank(CONCEPTS, SHORTS), ensure_ascii=False))
+        return 0
+    if argv[0] == "concept-catalog":
+        print(concepts.catalog(CONCEPTS, SHORTS, {p["slug"]: set(concepts.links(*(f.read_text(encoding="utf8") for f in _pages(p["slug"]))))
+                                                 for p in list_problems()}))
         return 0
     if argv[0] == "verify-concepts":
         return 0 if concepts.verify(CONCEPTS, SHORTS, argv[1:]) else 1
