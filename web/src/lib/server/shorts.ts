@@ -146,7 +146,8 @@ export async function answerShort(
 		whyHtml: renderMarkdown(page.why, page.figures),
 		skill: q.skill,
 		fadesIn: counts ? ((await fadesIn(userId, answers))[q.skill] ?? null) : null,
-		enough: !correct && stuck(mine)
+		enough: !correct && stuck(mine),
+		composer: q.composer
 	};
 }
 

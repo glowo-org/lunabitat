@@ -292,4 +292,6 @@ export type ShortResult = {
 	fadesIn: number | null;
 	/** The skill has been missed too often today to ask more of it. */
 	enough: boolean;
+	/** The model that wrote the question. */
+	composer: string | null;
 };

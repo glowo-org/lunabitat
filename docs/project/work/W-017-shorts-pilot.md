@@ -14,6 +14,8 @@ updated: 2026-12-22
 
 **Done** (2026-12-18): PRs #46 (memory view, shorts, newest-first list), #47 (GPT-6.2 Sol's 16 questions) and #48 (hints, See why with widgets, how sure, dragging, reports; migrations 010 and 011) are merged. PR #49 brought the See why fixes and the statistics page (F-013). All are live on the Pi.
 
+**Credits** (the owner, 2026-12-22): the page names the model that wrote a question, faint in the bottom right corner of the card, once it is answered. Not the reviewer (the owner), nor who wrote the hints; the summaries hold no author.
+
 **See why, second reader** (2026-12-18): an Opus reviewer found 18 things in the widgets (six real faults, no wrong number in the texts) and a fresh Opus agent applied them, checking the problem pages with LinearMap and the page after a right answer too. The two widgets it had left, Vectors and LinearMap, are finished (PR #50).
 
 **Next: widen the bank** (the owner, 2026-12-22): (1) a prompt for GPT-6.2 Sol, which the owner sends; (2) then an Opus agent for more. The skills of the two must not overlap; always review (`shorts/README.md`: one agent, one job).
