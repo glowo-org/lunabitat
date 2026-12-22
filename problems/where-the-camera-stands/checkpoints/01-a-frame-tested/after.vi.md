@@ -42,7 +42,7 @@ $$
 
 Trong *Undoing a Warp*, một ma trận nghịch đảo tốn một định thức và một phép chia, còn trong *Same Map, Other Axes* thì tốn cả một lần khử. Với một ma trận trực giao, nó không tốn gì cả: bạn viết các hàng thành các cột. Và vì $Q^\top$ là nghịch đảo, thứ tự ngược lại cũng cho ma trận đơn vị, $Q\,Q^\top = I$: các hàng của một ma trận trực giao cũng trực chuẩn.
 
-Phép thử còn cho thêm một điều nữa. *Points as Rows* có quy tắc $(Ax) \cdot (Ay) = x \cdot (A^\top A\,y)$. Với $Q^\top Q = I$, nó trở thành
+Phép thử còn cho thêm một điều nữa. *Points as Rows* có quy tắc $(Ax) \cdot y = x \cdot (A^\top y)$. Thay $y$ bằng $Ay$, ta được $(Ax) \cdot (Ay) = x \cdot (A^\top A\,y)$. Với $Q^\top Q = I$, nó trở thành
 
 $$
 (Qx) \cdot (Qy) = x \cdot y

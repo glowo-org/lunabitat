@@ -3,11 +3,10 @@
 One colour for one role on every page, as the `vectors` widget draws them: blue is the direction (d,
 the line along it, the line through A and B and its two points, a normal n); orange is what gets split
 (v, the point Q or R, the light l); purple is the shadow (the projection p, the foot of a
-perpendicular); green is what is left (the rest r, the segment from the foot to the point, a
-residual); teal is a mirror image (m, Q' or R'); gray marks guides (right angles, dashed
-perpendiculars); red is a mistake. Briefs draw the givens only (and p, once checkpoint 1 has found
-it); the rest, the foot of a point that is not given, the distance and the images are drawn on the
-after pages.
+perpendicular); green is what is left (the rest r, the segment from the foot to the point); teal is a
+mirror image (m, Q' or R'); gray marks guides (right angles, dashed perpendiculars); red is a mistake.
+Briefs draw the givens only; the shadow, the rest, the foot of a point that is not given, the distance
+and the images are drawn on the after pages.
 
 3D variants: briefs draw space (`Space`, from `Space.best_view`); after pages draw the flat plane that
 holds the split (v and d, or the line and the point), laid on the page, so that a right angle looks
@@ -217,47 +216,30 @@ def split_idea(p):
     return f
 
 
-def _vectors_plane(p, extra=(), room=280):
-    """The 2D plane with the line along d, d and v; `extra` [(vector, colour, name)] are shadows, drawn
-    as bands under d."""
+def _vectors_plane(p):
+    """The 2D plane with the line along d, d and v."""
     v, d = p["v"], p["d"]
-    f = _plane([(0, 0), v, d] + [q for q, *_ in extra], room=room, high=48, low=14, clear=26)
+    f = _plane([(0, 0), v, d], room=280, high=48, low=14, clear=26)
     f.line((0, 0), d, LINE, width=2)
-    for q, colour, _ in extra:
-        _shadow(f, q)
     f.vector(d, "blue", width=2.2).vector(v, "orange", width=2.6)
-    avoid = [_long(f, (0, 0), d), ((0, 0), v)] + [((0, 0), q) for q, *_ in extra]
-    _names(f, [(v, "v", "orange"), (d, "d", "blue")] + [(q, name, colour) for q, colour, name in extra], avoid)
+    _names(f, [(v, "v", "orange"), (d, "d", "blue")], [_long(f, (0, 0), d), ((0, 0), v)])
     return f
 
 
-def _vectors_space(p, extra=(), room=320):
+def _vectors_space(p):
     v, d = p["v"], p["d"]
-    f = _space([v, d] + [q for q, *_ in extra], [v, d], room=room)
+    f = _space([v, d], [v, d], room=320)
     f.line((0, 0, 0), d, LINE, width=2)
-    a, b = _far(f, (0, 0, 0), None, d)
-    for q in [v, d] + [q for q, *_ in extra]:
+    for q in (v, d):
         _drop(f, q)
-    for q, colour, _ in extra:
-        _shadow(f, q)
     f.vector(d, "blue", width=2.2).vector(v, "orange", width=2.6)
-    avoid = [(a, b), ((0, 0, 0), v)] + [((0, 0, 0), q) for q, *_ in extra]
-    _names(f, [(v, "v", "orange"), (d, "d", "blue")] + [(q, name, colour) for q, colour, name in extra], avoid,
-           axes=True)
+    _names(f, [(v, "v", "orange"), (d, "d", "blue")], [_far(f, (0, 0, 0), None, d), ((0, 0, 0), v)], axes=True)
     return f
 
 
 def your_vectors(p):
     """The variant's v and d, and the line through the origin along d."""
     return _vectors_space(p) if p["dim"] == 3 else _vectors_plane(p)
-
-
-def known_split(p):
-    """v, d and the shadow p that checkpoint 1 found; the rest is the field of this one."""
-    q = _proj(p["v"], p["d"])
-    f = _vectors_space(p, [(q, "purple", "p")]) if p["dim"] == 3 else _vectors_plane(p, [(q, "purple", "p")])
-    f.short_p = _px(f, q) < SHORT
-    return f
 
 
 def _split(p, mirror=False, others=False):
@@ -274,7 +256,7 @@ def _split(p, mirror=False, others=False):
     pts = [(0, 0), V, D, P] + ([M] if mirror else [])
     near = []
     if others:  # two points of the line beyond the foot, away from the origin, a step apart
-        step = max(1.6, 1.2 * rest) / math.sqrt(_dot(D, D))
+        step = max(0.8, 0.6 * rest) / math.sqrt(_dot(D, D))
         side = 1 if c >= 0 else -1
         near = [_mul(c + side * step, D), _mul(c + 2 * side * step, D)]
         pts += near
@@ -313,38 +295,18 @@ def projected(p):
     return _split(p)
 
 
-SWAP = {"v": (1, 4), "d": (4, 1)}  # numbers of its own: no 2D variant has a d with an entry 4
+WIDGET_3D = {"a": [3, 1], "b": [1, 3]}  # the widget's start for a 3D variant: it draws the plane only
 
 
-def swapped(p):
-    """With numbers of its own: the shadow of v on d (purple, on the line along d) and of d on v (red,
-    on the line along v)."""
-    v, d = SWAP["v"], SWAP["d"]
-    P, S = _proj(v, d), _proj(d, v)
-    f = Plane(x=(-1, 5), y=(-1, 5), scale=46, pad=20)
-    f.grid().axes()
-    f.numbers()
-    f.line((0, 0), d, LINE, width=2)
-    f.line((0, 0), v, "#f6b896", width=2)
-    f.segment(v, P, "gray", width=1.2, dashed=True).segment(d, S, "gray", width=1.2, dashed=True)
-    f.right_angle(P, v, (0, 0)).right_angle(S, d, (0, 0))
-    _shadow(f, P)
-    f.vector(S, "red", width=7)
-    f.vector(d, "blue", width=2.2).vector(v, "orange", width=2.2)
-    avoid = [_long(f, (0, 0), d), _long(f, (0, 0), v), (v, P), (d, S)]
-    _names(f, [(v, "v", "orange"), (d, "d", "blue"), (P, "p", "purple")], avoid)
-    return f
-
-
-WIDGET_3D = {"a": [2.5, 1], "b": [1, 3]}  # the widget's start for a 3D variant: it draws the plane only
+def _widget_start(p):
+    """The d and v the widget starts with."""
+    return (p["d"], p["v"]) if p["dim"] == 2 else (WIDGET_3D["a"], WIDGET_3D["b"])
 
 
 def drag_widget(p, lang="en"):
-    """d and v to drag, and the shadow of v on d with its length: the variant's own in 2D."""
-    if p["dim"] == 2:
-        a, b = p["d"], p["v"]
-    else:
-        a, b = WIDGET_3D["a"], WIDGET_3D["b"]
+    """d and v to drag, and the shadow of v on d with its length: the variant's own in 2D. The page
+    sends the tip of d to d / 2 and to -d (`show`): both are inside the range, on the steps of the snap."""
+    a, b = _widget_start(p)
     reach = max(5, math.ceil(max(abs(t) for t in a + b)) + 1)
     fallback = Plane(x=(-reach, reach), y=(-reach, reach), scale=min(30, 300 / (2 * reach)), pad=14)
     fallback.grid().axes()
@@ -536,53 +498,6 @@ def nearest(p):
     return _split(p, others=True)
 
 
-def ransac_band(p):
-    """A line fit's inlier test, with numbers of its own: a band as wide as the threshold on each side
-    of the line; points inside it filled, outside hollow; each residual dashed."""
-    f = Plane(x=(-0.5, 8.5), y=(-0.5, 5.5), scale=40, pad=14)
-    f.grid()
-    a, e = (0, 0.9), (1, 0.45)
-    n = _unit((-e[1], e[0]))
-    tau = 0.55
-    for s in (-tau, tau):
-        f.line(_add(a, _mul(s, n)), _add(_add(a, e), _mul(s, n)), "gray", width=1, dashed=True)
-    corners = [_add(_add(a, _mul(t, e)), _mul(s, n)) for t, s in ((-3, -tau), (12, -tau), (12, tau), (-3, tau))]
-    f.polygon(corners, "blue", opacity=0.08, stroke=False, clip=True)
-    f.line(a, _add(a, e), "blue", width=2)
-    points = [(0.6, 1.5), (1.3, 1.2), (2.1, 2.6), (2.6, 1.9), (3.3, 1.3), (3.9, 2.9), (4.6, 2.7), (5.2, 4.6),
-              (5.8, 3.4), (6.5, 1.6), (7.1, 4.4), (7.8, 4.0), (1.5, 4.0)]
-    for q in points:
-        foot = _add(a, _proj(_sub(q, a), e))
-        inside = math.dist(q, foot) <= tau
-        f.segment(q, foot, "green", width=1.4, dashed=True)
-        f.point(q, color="orange", r=4.2, hollow=not inside)
-    return f
-
-
-def normal_view(p):
-    """One point's distance read two ways, with numbers of its own: the rest of Q - A after its shadow
-    on the line, and the shadow of Q - A on the unit normal n."""
-    f = Plane(x=(-1.5, 6), y=(-0.8, 4.2), scale=48, pad=14)
-    f.grid().axes()
-    A, e = (1, 0.5), (3, 1)
-    n = _unit((-e[1], e[0]))
-    Q = (2.4, 3.3)
-    w = _sub(Q, A)
-    F = _add(A, _proj(w, e))
-    S = _add(A, _proj(w, n))
-    f.line(A, _add(A, e), LINE, width=2)
-    f.segment(Q, S, "gray", width=1.2, dashed=True)
-    f.right_angle(F, Q, A)
-    f.arrow(A, Q, "orange", width=2.2)
-    f.segment(F, Q, "green", width=2.4)
-    f.arrow(A, S, "green", width=2.4)
-    f.vector(n, "blue", width=2.6, start=A)
-    f.point(A, color="blue", r=4).point(F, color="purple", r=4.5).point(Q, color="orange", r=4.5)
-    avoid = [_long(f, A, e), (A, Q), (F, Q), (A, S), (Q, S), (A, _add(A, n))]
-    _names(f, [(Q, "Q", "orange"), (A, "A", "blue"), (F, "F", "purple"), (_add(A, n), "n", "blue")], avoid)
-    return f
-
-
 # ---- checkpoint 3: the other side
 
 def mirror_idea(p):
@@ -621,25 +536,6 @@ def point_mirrored(p, lang="en"):
     return _point_split(p, p["X"], p["X_name"], mirror=True, origin_slip=p["dim"] == 2, lang=lang)
 
 
-def phong(p):
-    """A highlight, with numbers of its own: the light l, its shadow on the unit normal n, and its mirror
-    image m = 2 (n . l) n - l about n."""
-    f = Plane(x=(-1.6, 1.6), y=(-0.4, 1.5), scale=110, pad=14)
-    _surface(f, half=1.5)
-    n = (0, 1)
-    l = (math.cos(math.radians(128)), math.sin(math.radians(128)))  # noqa: E741
-    shadow = _proj(l, n)
-    m = _sub(_mul(2, shadow), l)
-    f.segment(l, m, "gray", width=1.2, dashed=True)
-    f.right_angle(shadow, l, (0, 0))
-    _shadow(f, shadow)
-    f.vector(n, "blue", width=2.2)
-    f.vector(l, "orange", width=2.6).vector(m, "teal", width=2.6)
-    f.label(n, "n", "blue", offset=(12, 2))
-    f.label(l, "l", "orange", offset=(-10, -8)).label(m, "m", "teal", offset=(10, -8))
-    return f
-
-
 # ---- numbers the pages need that the variant does not hold (judge.py page_values)
 
 def _tex(x: Fraction) -> str:
@@ -668,20 +564,18 @@ def show(p, lang="en"):
     v, d, A, e, X = p["v"], p["d"], p["A"], p["e"], p["X"]
     c = Fraction(p["vd"], p["dd"])
     proj = [c * x for x in d]
-    vv = _dot(v, v)
-    pp = Fraction(p["vd"] ** 2, p["dd"])
     dist2 = Fraction(p["ww"] * p["ee"] - p["we"] ** 2, p["ee"])
     foot_Q = [a + Fraction(p["we"], p["ee"]) * x for a, x in zip(A, e)]
     k = Fraction(_dot(_sub(X, A), e), p["ee"])
     foot_X = [a + k * x for a, x in zip(A, e)]
     return {
         "proj": _texs(proj), "rest": _texs(_sub(v, proj)), "mirror": _texs(_sub(_mul(2, proj), v)),
-        "comp_tex": ("-" if p["vd"] < 0 else "") + _sqrt_tex(pp),
-        "vv": vv, "pp_tex": _tex(pp), "rr_tex": _tex(vv - pp), "dist_tex": _sqrt_tex(dist2),
+        "dist_tex": _sqrt_tex(dist2),
+        # where the page sends the tip of the widget's d: written as the widget writes numbers
+        "half_d": [f"{x / 2:g}" for x in _widget_start(p)[0]], "minus_d": [-x for x in _widget_start(p)[0]],
         "foot_Q": _texs(foot_Q), "foot_X": _texs(foot_X), "image_X": _texs(_sub(_mul(2, foot_X), X)),
         "foot_name": "F" if p["mode"] == "forward" else "G",
         # what the figures had to do on this variant, for their captions
-        "short_split": projected(p).short_p, "short_known": known_split(p).short_p,
-        "short_mirror": mirrored(p).short_p,
+        "short_split": projected(p).short_p, "short_nearest": nearest(p).short_p, "short_mirror": mirrored(p).short_p,
         "close_Q": isinstance(point_line(p), Row), "close_X": isinstance(point_mirrored(p), Row),
     }

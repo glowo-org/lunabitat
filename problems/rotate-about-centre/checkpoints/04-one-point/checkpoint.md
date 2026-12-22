@@ -11,30 +11,22 @@ $$
 A = {{ chain.A | tex }} \qquad B = {{ chain.B | tex }} \qquad X = {{ chain.X | tex }}
 $$
 
-![What $A$ and $B$ each do to the card, as in checkpoint 3 (dashed: where it starts).](figure:two_motions)
-
-![The point $X$, with guides down to the floor and across to the axes.](figure:point_X)
-
 {% if chain.stated4 == "code" -%}
-This time a program multiplies the two matrices first, then applies the product to the point. `X` is the point as a vector of four entries that ends with a 1:
+This time a program multiplies the two matrices first, then applies the product to the point. `X` is the point as a vector of four entries that ends with a 1, and `@` is numpy's matrix product:
 
 ```python
 M = {{ chain.last4 }} @ {{ chain.first4 }}
 Y = M @ X
 ```
-
-`@` is numpy's product of two matrices, and of a matrix with a vector.
 {%- else -%}
-This time the two matrices are multiplied first, and the product is applied to the point:
+This time the two matrices are multiplied first, and the product is applied to the point. Here $X$ and $Y$ carry a 1 as their fourth entry:
 
 $$
 Y = M X \qquad \text{with} \quad M = {{ chain.last4 }}{{ chain.first4 }}
 $$
-
-Here $X$ and $Y$ carry a 1 as their fourth entry.
 {%- endif %}
 
-Here the point is never stored between the two motions. Still, they act on it one after the other, and the product tells you which one acts first.
+The point is never stored between the two motions. Still, they act on it one after the other, and the product tells you which one acts first.
 
 ## Task
 
@@ -43,4 +35,4 @@ Here the point is never stored between the two motions. Still, they act on it on
 
 ## What to submit
 
-Two points of space: the place after the first motion alone, and the place after both. Give each with its $x$, $y$ and $z$ from top to bottom. Do not type the 1 of the homogeneous coordinates.
+The two places, each with its $x$, $y$ and $z$ from top to bottom, without the 1 of the homogeneous coordinates.

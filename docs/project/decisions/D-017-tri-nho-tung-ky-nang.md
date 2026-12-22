@@ -7,7 +7,7 @@ level: owner
 status: accepted
 area: problems
 links: [F-005, F-010, F-011, D-013, F-012]
-updated: 2026-12-10
+updated: 2026-12-22
 ---
 **Problem**: F-005 hoãn để chờ kho đủ bài; bài biến thể (F-011) gỡ được chỗ này. Còn thiếu cách tính: bạn giải nhiều bài nhưng không trúng kỹ năng đang phai, cũng không biết kỹ năng nào đang phai.
 
@@ -22,3 +22,4 @@ updated: 2026-12-10
 
 **Owner chọn**: A (2026-12-10).
 **Đổi một phần** (2026-12-18, F-012): trang Hôm nay ôn bằng bài ngắn trước, bài dài khi một kỹ năng sai nhiều lần.
+**Đổi một phần** (2026-12-22, F-010): bài chốt của khối không tính là ôn kỹ năng.

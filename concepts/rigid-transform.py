@@ -23,7 +23,7 @@ The **rotation matrix** $R$ (3×3) turns space about the origin: its columns are
 Here $R = \begin{bmatrix} 0.8 & 0.6 \\ -0.6 & 0.8 \end{bmatrix}$ and $t = (-5, 0)$; the rows of $R$ are the camera's axes. [Multiplying](concept:matrix-vector) gives $R X = (6, 3)$, and adding $t$ gives $(1, 3)$.
 
 **The trap.** $t$ is added after the rotation, so it is not the camera's position $C$. The camera is at the origin of its own frame, so $R C + t = 0$ and $C = -R^\top t$, here $(4, 3)$. If $R$ and $t$ go from camera to world, $t$ is the position.""",
-    "vi": r"""**Phép biến đổi cứng** di chuyển vật mà không làm đổi hình dạng hay kích thước của nó. Nó gồm một phép quay, rồi một phép tịnh tiến:
+    "vi": r"""**Phép biến đổi cứng**, hay phép dời hình, di chuyển vật mà không làm đổi hình dạng hay kích thước của nó. Nó gồm một phép quay, rồi một phép tịnh tiến:
 
 $$
 X' = R X + t

@@ -4,7 +4,7 @@ import { shortsWorks, type ShortAnswer, type ShortKind, type Sure } from '$lib/m
 import type { Problem, Verdict } from '$lib/types';
 import { db } from './db';
 import { listProblems } from './problems';
-import { listTopics } from './syllabus';
+import { gateSlugs, listTopics } from './syllabus';
 
 export type Row = { slug: string; checkpoint: number; attempt_id: number | null; checkpoints: number | null; verdict: Verdict; created_at: Date };
 
@@ -15,31 +15,32 @@ async function unlearntSince(userId: number): Promise<Map<string, Date>> {
 	return new Map(rows.map((r) => [r.skill, r.at]));
 }
 
-export type History = { rows: Row[]; problems: Map<string, Problem>; unlearnt: Map<string, Date> };
+export type History = { rows: Row[]; problems: Map<string, Problem>; unlearnt: Map<string, Date>; gates: Set<string> };
 
 /** Every submission of the user, oldest first, and what it takes to read them as work. */
 export async function historyOf(userId: number): Promise<History> {
-	const [unlearnt, problems, rows] = await Promise.all([
+	const [unlearnt, problems, gates, rows] = await Promise.all([
 		unlearntSince(userId),
 		listProblems(),
+		gateSlugs(),
 		db()<Row[]>`
 			select s.slug, s.checkpoint, s.attempt_id, a.checkpoints, s.verdict, s.created_at
 			from submissions s left join attempts a on a.id = s.attempt_id
 			where s.user_id = ${userId} order by s.id`
 	]);
-	return { rows, unlearnt, problems: new Map(problems.map((p) => [p.slug, p])) };
+	return { rows, unlearnt, gates, problems: new Map(problems.map((p) => [p.slug, p])) };
 }
 
-/** The user's practice as pieces of work: one per day and problem, or checkpoint of an attempt. */
-export function worksOf({ rows, problems, unlearnt }: History): Work[] {
+/** The user's practice as pieces of work: one per day and problem, or checkpoint of an attempt. A block's gate is none. */
+export function worksOf({ rows, problems, unlearnt, gates }: History): Work[] {
 	const passed = new Map<number, Set<number>>();
 	const works: Work[] = [];
 	for (const runs of Map.groupBy(rows, (r) => `${dayOf(r.created_at)} ${r.slug} ${r.checkpoint} ${r.attempt_id}`).values()) {
 		const { slug, checkpoint, attempt_id: attempt, checkpoints, created_at } = runs[0];
 		const problem = problems.get(slug);
 		const outcome = outcomeOf(runs.map((r) => r.verdict));
-		if (!problem || !outcome) continue;
-		const own = problem.checkpoints?.[checkpoint]?.skills ?? []; // a gate's checkpoint names its skill
+		if (!problem || !outcome || gates.has(slug)) continue;
+		const own = problem.checkpoints?.[checkpoint]?.skills ?? [];
 		const until = runs.at(-1)!.created_at;
 		const skills = (own.length ? own : (problem.skills ?? [])).filter((s) => !(unlearnt.get(s)! >= until));
 		if (!skills.length) continue;

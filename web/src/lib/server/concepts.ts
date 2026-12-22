@@ -8,6 +8,7 @@ import { renderMarkdown } from './markdown';
 import { JUDGE, PYTHON, ROOT } from './paths';
 import { getProblem, listProblems } from './problems';
 import { solvedSlugs } from './submissions';
+import { gateSlugs } from './syllabus';
 
 const run = promisify(execFile);
 type Text = { title: string; text: string; figures: Record<string, string> };
@@ -55,7 +56,8 @@ export async function conceptView(id: string, lang: ContentLang, userId: number 
 
 /** The problems the user learnt a skill with, easiest first; those it could be learnt with when there is none. */
 export async function problemsFor(skill: string, solved: Set<string>, except: string | null = null): Promise<Pick<ConceptView, 'problems' | 'solved'>> {
-	const ps = (await listProblems()).filter((p) => p.slug !== except && p.skills?.includes(skill));
+	const [all, gates] = await Promise.all([listProblems(), gateSlugs()]);
+	const ps = all.filter((p) => p.slug !== except && !gates.has(p.slug) && p.skills?.includes(skill));
 	const mine = ps.filter((p) => solved.has(p.slug));
 	return { problems: (mine.length ? mine : ps).slice(0, 3).map((p) => ({ slug: p.slug, title: p.title })), solved: mine.length > 0 };
 }

@@ -1032,9 +1032,10 @@ def _translation_errors(slug: str) -> list[str]:
 
 
 def _taught_elsewhere(skill: str, slug: str) -> bool:
-    """Whether another problem declares the skill, in its overview or in a checkpoint."""
+    """Whether another problem declares the skill, in its overview or in a checkpoint. A gate only checks it."""
+    gates = catalog.gates_of(catalog.load_syllabus(SYLLABUS)[0])
     return any(skill in catalog.skills_of(parse_frontmatter(f.read_text(encoding="utf8"))[0])
-               for d in PROBLEMS.iterdir() if d.name != slug and (d / "problem.md").is_file()
+               for d in PROBLEMS.iterdir() if d.name not in {slug, *gates} and (d / "problem.md").is_file()
                for f in _pages(d.name) if f.name != "after.md")
 
 
@@ -1341,7 +1342,8 @@ def look_up_concepts(command: str, args: list[str]) -> int:
             return 1
         parsed = [parse_frontmatter(t) for t in texts[page]]
         own = {s for meta, _ in parsed for s in catalog.skills_of(meta)}
-        rated = sorted((p.get("rating") or 0, p["slug"], p["skills"]) for p in list_problems() if p["slug"] != page)
+        rated = sorted((p.get("rating") or 0, p["slug"], p["skills"]) for p in list_problems()
+                       if p["slug"] not in {page, *catalog.gates_of(topics)})
         print(bank.named(f"{page} ({parsed[0][0].get('rating')})", [body for _, body in parsed], own,
                          lambda s: next((f"{slug} {rating}" for rating, slug, skills in rated if s in skills), "")))
     if words or not page:
