@@ -1,7 +1,7 @@
 """matrix-vector, in short: what See why opens."""
 from draw import Widget
 
-TITLE = {"en": "Matrix times vector", "vi": "Ma trận nhân vector"}
+TITLE = {"en": "Matrix times vector", "vi": "Ma trận nhân vectơ"}
 ALSO = ["matrix-vector product"]
 
 TEXT = {
