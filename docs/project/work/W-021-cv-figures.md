@@ -10,7 +10,7 @@ updated: 2026-12-22
 ---
 **Goal**: every CV problem has figures, the plainer voice and a Vietnamese translation. `warp-affine` had them before.
 
-**Briefs**: `problems/briefs/revise.md`, `revise-review.md` and `revise-prompts.md`, **used word for word** (the owner, 2026-12-19). Fill in the branch and the scratchpad, write the filled copies into the session's scratchpad, and change nothing else; propose first, then wait. For a tier-2 problem the prompt adds one sentence: it is an open problem, so no number of `ref.py` in the text or a figure (told to the owner).
+**Briefs**: `problems/briefs/revise.md`, `revise-review.md` and `revise-prompts.md`, **used word for word** (the owner, 2026-12-19); for these CV problems `shorten.md` replaces them since 2026-12-22 (below). Fill in the branch and the scratchpad, write the filled copies into the session's scratchpad, and change nothing else; propose first, then wait. For a tier-2 problem the prompt adds one sentence: it is an open problem, so no number of `ref.py` in the text or a figure (told to the owner).
 
 **Process** (PR 42): Opus 5.5, effort high. One agent does phase 1; a fresh agent reviews, reviewers one at a time; the orchestrator sends the review to the agent of phase 1, which applies it and translates (the owner, 2026-12-19). Then the orchestrator reads the Vietnamese page, adds `reviewer: Opus 5.5`, runs verify, commits one problem per commit, and walks the batch with `web/scripts/e2e-problems.mjs`. Five agents at once were allowed only while Fable was away; the default is 3 again.
 
@@ -18,7 +18,7 @@ updated: 2026-12-22
 1. `contrast-stretch`, `sobel-magnitude`, `laplacian-sharpness`, `camera-projection`, `kmeans-colors`
 2. `histogram-equalization`, `template-ssd`, `convex-hull`, `count-coins`, `count-text-lines`
 
-**The owner judged two of them (2026-12-22)**: `contrast-stretch` and `convex-hull` explain and draw the prerequisites at length and bury the lesson; the text on `main` is precise and enough, given a figure of the lesson. Their direction is D-022; the pilot on these two is W-022. Until they approve it: change none of the other eight, start no batch 3. The cause was the brief: written for linear algebra, where the concept is the lesson, and AUTHORING §2 never says what the learner already knows.
+**The owner judged two of them (2026-12-22)**: `contrast-stretch` and `convex-hull` explain and draw the prerequisites at length and bury the lesson; the text on `main` is precise and enough, given a figure of the lesson. Their direction is D-022; the pilot on these two is W-022. They approved the pilot the same day: the other eight are redone with `problems/briefs/shorten.md`, and so is batch 3, once they say go. The cause was the brief: written for linear algebra, where the concept is the lesson, and AUTHORING §2 never says what the learner already knows.
 
 **Next, only after the owner has judged these ten**: batch 3, `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`; then the other tier 1-2 problems the owner has not solved, easiest first, tier 3 (7), those already solved (22).
 

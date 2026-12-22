@@ -13,10 +13,13 @@ updated: 2026-12-22
 Hướng của bạn (2026-12-22):
 
 - **Sidebar trái** thay thanh trên cùng: các trang, nút đổi ngôn ngữ, đăng xuất. Bài đã mở và đang định giải nằm ở cụm của nó (Linear Algebra, Computer Vision).
-- **Panel phải** hiện kiến thức. Trong đề, lần đầu một khái niệm xuất hiện thì cụm từ đó bấm được. Trong một khái niệm cũng bấm được sang khái niệm khác. Mỗi khái niệm đang mở là một tab, xếp dọc, để biết mình đang xem gì và đi từ đâu tới.
-- **Khái niệm viết một lần, dùng cho nhiều bài.** Tên trên panel có thể khác cụm từ trong đề.
+- **Panel phải** hiện kiến thức. Trong đề, lần đầu một khái niệm xuất hiện thì cụm từ đó bấm được; trong một khái niệm cũng bấm được sang khái niệm khác.
+- **Mỗi khái niệm là một thẻ độc lập** (bạn chọn trong ba mẫu, 2026-12-22), xem được nhiều thẻ cùng lúc. Bấm vào khái niệm đã có thẻ thì panel đưa tới thẻ đó. Đóng hết thẻ thì panel biến mất.
+- **Khái niệm viết một lần, dùng cho nhiều bài.** Tên trên thẻ có thể khác cụm từ trong đề.
 - Khái niệm làm lộ lời giải thì khoá tới khi bài được AC (D-022).
 - "See why" của Shorts mở cùng panel.
-- Sidebar gập lại thì chỉ còn nút mở lại (2026-12-22). Panel đóng rồi phải mở lại được, và cần đẹp hơn: bạn đang chọn trong ba mẫu (W-022).
+- Sidebar gập lại thì chỉ còn nút mở lại.
 
-**Claude chọn khi làm, chờ bạn duyệt**: mở một bài chưa giải thì bài vào sidebar; bấm × để bỏ; bài đã giải có dấu ✓. Danh sách theo tài khoản nên máy nào cũng thấy.
+**Claude chọn khi làm, bạn đã xem và thấy ổn (2026-12-22)**: mở một bài chưa giải thì bài vào sidebar, bấm × để bỏ, bài đã giải có dấu ✓, danh sách theo tài khoản.
+
+**Claude chọn khi dựng thẻ, chờ bạn xem**: panel ẩn đi được mà vẫn giữ các thẻ, nút ở góc phải trên mở lại và ghi số thẻ; thẻ mở từ trong một thẻ khác nằm ngay dưới thẻ đó; sang bài khác thì panel trống.
