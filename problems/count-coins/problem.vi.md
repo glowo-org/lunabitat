@@ -1,19 +1,8 @@
-Một máy ảnh nhìn từ trên xuống một mặt bàn có vài đồng xu. Chương trình của bạn cho biết có bao nhiêu đồng xu. Đếm tế bào dưới kính hiển vi hay đếm viên thuốc trên khay cũng là việc này: tìm những vật bạn muốn đếm, và bỏ qua mọi thứ khác.
+Một máy ảnh nhìn từ trên xuống một mặt bàn có vài đồng xu. Hãy đếm chúng. Độ sáng tách được đồng xu khỏi mặt bàn, nhưng vụn bánh cũng sáng như đồng xu: chỉ có kích thước mới phân biệt được hai thứ này. Đếm tế bào dưới kính hiển vi hay đếm viên thuốc trên khay cũng là việc như vậy.
 
-![Một ảnh. Trong ảnh có năm đồng xu; các đốm nhỏ xíu là vụn bánh và không được tính. Đường nét đứt màu tím đánh dấu hàng pixel mà hình tiếp theo đi dọc theo.](figure:table)
+![Một ảnh, và độ sáng dọc theo hàng nét đứt của nó. Đỉnh của vụn bánh cao gần bằng đỉnh của đồng xu, nhưng hẹp hơn nhiều.](figure:one_row)
 
-Một ảnh có thể có những thứ sau:
-
-- **Đồng xu** là các hình tròn đặc, sáng, bán kính từ 8 đến 20 pixel, nằm trên mặt bàn tối hơn. Chúng không bao giờ chồng lên nhau hay chạm nhau.
-- **Vụn bánh** là các đốm sáng nhỏ xíu, rộng vài pixel. Chúng **không phải** là đồng xu. Một ảnh có vài vụn bánh, hoặc không có vụn nào.
-- **Ánh sáng không đều** làm mặt bàn sáng hơn ở một phía. Phía sáng thay đổi theo từng ảnh.
-- **Nhiễu cảm biến** (sensor noise) làm giá trị của mỗi pixel lệch đi một chút, lên hoặc xuống.
-
-Bây giờ hãy đi dọc theo hàng nét đứt, từ trái sang phải, và vẽ độ sáng của từng pixel:
-
-![Phía trên là một dải của ảnh quanh hàng nét đứt. Phía dưới là độ sáng dọc theo hàng đó. Hãy so sánh ba đỉnh: đỉnh của vụn bánh cao gần bằng đỉnh của các đồng xu, nhưng hẹp hơn nhiều.](figure:brightness_along_row)
-
-Trước hết hãy nhìn các đoạn màu xám. Đó là mặt bàn: đường này rung lên xuống vì nhiễu, và cao dần về bên phải vì ánh sáng. Sau đó hãy nhìn ba đỉnh. Độ sáng tách được đồng xu khỏi mặt bàn, nhưng không tách được đồng xu với vụn bánh.
+Mỗi ảnh chụp các đồng xu tròn, sáng, trên một mặt bàn tối hơn: chúng là những hình tròn đặc có bán kính từ 8 đến 20 điểm ảnh, không bao giờ chồng lên nhau hay chạm nhau. Ánh sáng không đều (mặt bàn sáng hơn ở một phía), ảnh có nhiễu cảm biến (sensor noise), và có thể có vài vụn bánh: những đốm sáng nhỏ xíu, rộng vài điểm ảnh, **không phải** là đồng xu.
 
 ## Nhiệm vụ
 
@@ -30,12 +19,6 @@ Một test đạt nếu số đếm đúng hoàn toàn trên ít nhất 95% số
 
 ## Ghi chú
 
-Bạn tự chọn phương pháp. Một quy trình thường gặp có ba bước:
+Một quy trình thường gặp: lấy ngưỡng (threshold), gán nhãn các [thành phần liên thông (connected components)](concept:connected-components), rồi loại những thành phần quá nhỏ so với một đồng xu. Ở bài này, một ngưỡng chung cho cả ảnh là đủ, nhưng hãy nghĩ xem vì sao ánh sáng không đều có thể làm hỏng cách này.
 
-1. **Lấy ngưỡng** (threshold) cho ảnh: giữ lại các pixel sáng hơn một giá trị nào đó. Bạn được một mặt nạ (mask), có giá trị `True` ở các pixel sáng. Ở bài này, một ngưỡng chung cho cả ảnh là dùng được, nhưng hãy nghĩ xem vì sao ánh sáng không đều có thể khiến nó không còn dùng được.
-2. **Gán nhãn các thành phần liên thông** (connected components) của mặt nạ: mỗi nhóm pixel sáng chạm nhau trở thành một cụm.
-3. **Loại** các cụm quá nhỏ so với một đồng xu, rồi đếm các cụm còn lại.
-
-![Mặt nạ của ảnh đầu tiên, và các cụm liền nhau của nó, có đánh số. Có chín cụm nhưng chỉ có năm đồng xu, nên đếm số cụm là chưa đủ.](figure:mask_and_pieces)
-
-Hai bài tầng 1 *Otsu's Threshold* và *Connected Components* là những mảnh ghép để làm bài này.
+Hai bài tầng 1 `otsu-threshold` và `connected-components` là nền tảng cho bài này. [Phương pháp Otsu](concept:otsu) là một cách chọn ngưỡng; hãy nghĩ xem nó cho kết quả gì khi ảnh có rất ít đồng xu, hoặc không có đồng xu nào.
