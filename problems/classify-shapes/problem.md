@@ -8,11 +8,14 @@ similar: [blob-moments]
 skills: [shape-invariants, image-moments]
 gist: Classify filled shapes as circle, square or triangle from invariant shape features (95% accuracy).
 composer: Opus 5.5
+reviewer: Opus 5.6
 samples: [0]
 ---
 Each image contains one filled shape: a **circle** (class 0), a **square** (class 1) or an **equilateral triangle** (class 2), at a random position, size and rotation. Tell them apart.
 
-No machine learning needed: a couple of hand-made shape features separate the three classes cleanly. Think about how much of the smallest enclosing circle (around the centroid) each shape fills.
+No machine learning needed. Measure something that position, size and rotation do not change, an **invariant feature**: one good feature of this kind can replace a trained model. A ratio of two areas is one: think about how much of the smallest enclosing circle (around the centroid) each shape fills.
+
+![Each class at two sizes and turns, in the smallest circle around its centroid (the dot) that holds it. The share of the circle that is blue depends only on the class.](figure:same_share)
 
 ## Task
 
@@ -29,4 +32,4 @@ A test passes with at least 95% accuracy.
 
 ## Note
 
-Features that do not change with position, scale or rotation are what you want here. A ratio of two areas is one such feature.
+The shapes are made of pixels, so even an invariant feature varies a little from image to image. Leave room for that when you separate the classes.
