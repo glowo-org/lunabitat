@@ -5,8 +5,8 @@ title: Figures, a plainer voice and Vietnamese for the CV problems, with the bri
 summary: What PRs 41 and 42 gave linear algebra (D-020, D-021), for the CV problems, in batches of five with the same briefs and process; ten of 59 are done on a branch and wait for the owner to look, no PR yet.
 level: tech
 status: blocked
-links: [D-020, D-021, M-007]
-updated: 2026-12-21
+links: [D-020, D-021, D-022, M-007]
+updated: 2026-12-22
 ---
 **Goal**: every CV problem has figures, the plainer voice and a Vietnamese translation. `warp-affine` had them before.
 
@@ -17,6 +17,8 @@ updated: 2026-12-21
 **Done** (2026-12-19), branch `claude/cv-figures`, not pushed, **the owner said no PR yet (2026-12-21)**; `gen.py`, `ref.py`, `wrong/` and `judge/` are as on `main`:
 1. `contrast-stretch`, `sobel-magnitude`, `laplacian-sharpness`, `camera-projection`, `kmeans-colors`
 2. `histogram-equalization`, `template-ssd`, `convex-hull`, `count-coins`, `count-text-lines`
+
+**The owner judged two of them (2026-12-22)**: `contrast-stretch` and `convex-hull` explain and draw the prerequisites at length and bury the lesson; the text on `main` is precise and enough, given a figure of the lesson. Their direction is D-022 (proposed). Until they answer: change no page, start no batch 3. Then: a pilot on these two, starting from the text on `main`; figures of a prerequisite (`between_positions`, `turns`) move to its concept. A new brief only once they approve the pilot. The cause was the brief: written for linear algebra, where the concept is the lesson, and AUTHORING §2 never says what the learner already knows.
 
 **Next, only after the owner has judged these ten**: batch 3, `image-shift`, `bilinear-resize`, `ssim`, `classify-shapes`, `ransac-line`; then the other tier 1-2 problems the owner has not solved, easiest first, tier 3 (7), those already solved (22).
 
