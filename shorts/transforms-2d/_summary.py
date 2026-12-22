@@ -2,6 +2,7 @@
 from draw import Widget
 
 TITLE = {"en": "2D transforms", "vi": "Phép biến đổi 2D"}
+ALSO = ["rotation", "reflection", "shear", "scaling"]
 
 TEXT = {
     "en": r"""The columns of the matrix say where $(1, 0)$ and $(0, 1)$ land. Everything else follows from that.

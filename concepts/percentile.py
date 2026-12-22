@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Percentile", "vi": "Phân vị"}
+ALSO = ["quantile", "median"]
 
 TEXT = {
     "en": r"""The **$p$-th percentile** of a list is the value that has about $p$ percent of the list below it. The 50th is the median, the 0th is the smallest value and the 100th is the largest.

@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Turn direction", "vi": "Hướng rẽ"}
+ALSO = ["clockwise", "counter-clockwise", "orientation", "2D cross product", "left turn", "side of a line"]
 
 TEXT = {
     "en": r"""The **turn direction** of three points says what you do at $b$ when you walk from $a$ to $b$ and on to $c$: turn left (counter-clockwise), turn right (clockwise), or go straight on. It is the sign of the **2D cross product** of the two steps:

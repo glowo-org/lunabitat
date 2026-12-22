@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Variance", "vi": "Phương sai (variance)"}
+ALSO = ["standard deviation", "spread"]
 
 TEXT = {
     "en": r"""The **variance** of a list of numbers says how far they spread around their mean. It is the mean of the squared distances from the mean $\mu$:

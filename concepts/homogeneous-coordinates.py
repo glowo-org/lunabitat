@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Homogeneous coordinates", "vi": "Toạ độ thuần nhất (homogeneous coordinates)"}
+ALSO = ["projective coordinates", "projective division", "perspective division"]
 
 TEXT = {
     "en": r"""**Homogeneous coordinates** write a point $(x, y)$ of the plane with one more number, as $(x, y, 1)$. Every multiple $(wx, wy, w)$ with $w \ne 0$ stands for the same point. To read a point, divide by the last number: $(6, 4, 2)$ is $(3, 2, 1)$, the point $(3, 2)$.

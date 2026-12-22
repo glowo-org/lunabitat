@@ -2,6 +2,7 @@
 from draw import Widget
 
 TITLE = {"en": "Integral image", "vi": "Ảnh tích phân"}
+ALSO = ["summed-area table", "prefix sum", "box sum"]
 
 TEXT = {
     "en": r"""$S[y, x]$ is the sum of `image[:y, :x]`, everything above and to the left. An extra first row and column of zeros make the indices fit.

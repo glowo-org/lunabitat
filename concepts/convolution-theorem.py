@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Convolution theorem", "vi": "Định lý tích chập (convolution theorem)"}
+ALSO = ["FFT", "Fourier transform", "fast convolution"]
 
 TEXT = {
     "en": r"""The **convolution theorem** says that a convolution over a whole image becomes one multiplication per frequency after a Fourier transform $\mathcal{F}$, which writes the image as a sum of waves:

@@ -19,7 +19,10 @@
     python3 judge/judge.py verify-shorts [skill…]     only their checks (verify without slugs runs them too)
     python3 judge/judge.py concepts                   the concepts (D-022) as the web shows them, as JSON
     python3 judge/judge.py verify-concepts [id…]      only their checks (verify without slugs runs them too)
-    python3 judge/judge.py concept-catalog            every concept on one line: id, title, first sentence, what links it
+    python3 judge/judge.py concept-catalog            every concept on one line: id, title, other names, first sentence, what links it
+    python3 judge/judge.py concept-catalog kernel "standard deviation" …    those that fit each query, best first; the others by id
+    python3 judge/judge.py concept-catalog --page <slug>    the concepts a problem links, and those it names without a link
+    python3 judge/judge.py concept <id>…              a concept in full, in English
     python3 judge/judge.py envs [--prune]             build every problem's environment; --prune drops unused ones
     python3 judge/judge.py catalog                    every problem on one line: slug, tier, rating, skills, gist
     python3 judge/judge.py coverage                   problems per skill of the syllabus (problems/syllabus/); gaps (D-013)
@@ -1249,7 +1252,7 @@ def main(argv: list[str]) -> int:
         except ImportError:
             print(f"numpy is not installed for {sys.executable}. Run `uv sync` at the repository root.", file=sys.stderr)
             return 3
-    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock", "shorts", "verify-shorts", "concepts", "concept-catalog", "verify-concepts"):
+    if not argv or argv[0] not in ("list", "run", "verify", "envs", "samples", "catalog", "coverage", "syllabus", "page", "answer-ref", "lock", "shorts", "verify-shorts", "concepts", "concept-catalog", "concept", "verify-concepts"):
         print(__doc__)
         return 2
     if argv[0] == "list":
@@ -1273,10 +1276,8 @@ def main(argv: list[str]) -> int:
     if argv[0] == "concepts":
         print(json.dumps(concepts.bank(CONCEPTS, SHORTS), ensure_ascii=False))
         return 0
-    if argv[0] == "concept-catalog":
-        print(concepts.catalog(CONCEPTS, SHORTS, {p["slug"]: set(concepts.links(*(f.read_text(encoding="utf8") for f in _pages(p["slug"]))))
-                                                 for p in list_problems()}))
-        return 0
+    if argv[0] in ("concept-catalog", "concept"):
+        return look_up_concepts(argv[0], argv[1:])
     if argv[0] == "verify-concepts":
         return 0 if concepts.verify(CONCEPTS, SHORTS, argv[1:]) else 1
     if argv[0] == "envs":
@@ -1311,6 +1312,34 @@ def main(argv: list[str]) -> int:
         ok &= verify_shorts([])
         ok &= concepts.verify(CONCEPTS, SHORTS)
     return 0 if ok else 1
+
+
+def look_up_concepts(command: str, args: list[str]) -> int:
+    """`concept-catalog [words…] [--page slug]` and `concept <id>…`: how those who write pages find a concept."""
+    topics, _ = catalog.load_syllabus(SYLLABUS)
+    texts = {p["slug"]: [f.read_text(encoding="utf8") for f in _pages(p["slug"])] for p in list_problems()}
+    bank = concepts.Bank(CONCEPTS, SHORTS, {s: set(concepts.links(*ts)) for s, ts in texts.items()},
+                         {s: i["text"] for t in topics for s, i in t["skills"].items()})
+    if command == "concept":
+        if unknown := [a for a in args if a not in bank.all] or ([] if args else ["(no id)"]):
+            print(f"no concept {', '.join(unknown)}; `concept-catalog <words>` finds one", file=sys.stderr)
+            return 1
+        print("\n\n---\n\n".join(bank.read(a) for a in args))
+        return 0
+    page, words = None, list(args)
+    if "--page" in words:
+        at = words.index("--page")
+        page = words[at + 1] if at + 1 < len(words) else ""
+        del words[at:at + 2]
+        if page not in texts:
+            print(f"no problem {page!r}", file=sys.stderr)
+            return 1
+        parsed = [parse_frontmatter(t) for t in texts[page]]
+        own = {s for meta, _ in parsed for s in catalog.skills_of(meta)}
+        print(bank.named(page, [body for _, body in parsed], own, lambda s: _taught_elsewhere(s, page)))
+    if words or not page:
+        print(bank.search(words) if words else bank.catalog())
+    return 0
 
 
 def verify_shorts(only: list[str]) -> bool:

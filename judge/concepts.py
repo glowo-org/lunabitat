@@ -4,6 +4,7 @@ panel beside the page. Written once and linked from every page that needs it.
 One file per concept, `concepts/<id>.py`:
 
     TITLE = {"en": "…", "vi": "…"}     its name, on the panel's tab
+    ALSO = ["…", …]                    optional: what else people call it, in English, for the search
     TEXT = {"en": "…", "vi": "…"}      markdown with LaTeX; `![caption](figure:name)` on a line of its own
     COMPOSER = "Opus 5.6"              who wrote it; REVIEWER once someone checked it
     def figures(p, lang) -> dict       optional, drawings by name (judge/draw.py); p is {}
@@ -19,7 +20,8 @@ those it only uses, which another problem teaches: `assumes: [id, …]` in its p
 would give its solution away (an algorithm that solves it) may be named, and goes into `after_ac: [id, …]`
 of its problem.md: the link shows, and opens once the problem is accepted.
 
-Which there are: `judge.py concept-catalog`. How to write one: concepts/README.md.
+Which there are: `judge.py concept-catalog [words…] [--page slug]`; one in full: `judge.py concept <id>`. The bank is
+searched in English only; Vietnamese is what the learner reads. How to write one: concepts/README.md.
 """
 from __future__ import annotations
 
@@ -28,11 +30,13 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from collections.abc import Callable
 from pathlib import Path
 
 from shorts import FIGURE, LANGS, SUMMARY, words
 
 LINK = re.compile(r"\[(?:[^\[\]]|\[[^\[\]]*\])*\]\(concept:([^)\s]*)\)")
+FIGURE_LINE = re.compile(r"(?m)^!\[(.*)\]\(figure:[^)]*\)$")
 MAX_WORDS = {"concept": 150, "summary": 90}  # a formula counts as one, a figure as none
 
 
@@ -84,16 +88,84 @@ def first_sentence(text: str) -> str:
     return re.split(r"(?<=[.!?])\s", para, maxsplit=1)[0]
 
 
-def catalog(root: Path, shorts: Path, pages: dict[str, set[str]]) -> str:
-    """Every concept on one line: id, title, first sentence, and what links it. `pages`: the concepts
-    each problem links. Read it before linking a concept or writing one."""
-    all_ = [(i, _module(i, f)) for i, f in files(root, shorts)]
-    linking = {**pages, **{f"concept {i}": set(links(m.TEXT["en"])) for i, m in all_}}
-    out = []
-    for i, m in sorted(all_, key=lambda c: c[0]):
-        by = [p for p, linked in linking.items() if i in linked]
-        out.append(f"{i} · {m.TITLE['en']} · {first_sentence(m.TEXT['en'])} · linked by: {', '.join(by) or '-'}")
-    return "\n".join(out)
+def names(id: str, mod) -> list[str]:
+    """What a concept is called, in English: its id, its title, and the other names of `ALSO`."""
+    return list(dict.fromkeys(_plain(n) for n in (id, mod.TITLE["en"], *getattr(mod, "ALSO", []))))
+
+
+def _plain(text: str) -> str:
+    """Lower case, one space between words, any dash a space: "Min–max" and "min-max" are one name."""
+    return " ".join(re.sub(r"[-–—_/]", " ", text.lower()).split())
+
+
+def _holds(text: str, words: str) -> bool:
+    """Whether `text` has every one of `words`, each at the start of a word: "filter" finds "filtering"."""
+    return all(re.search(r"(?<![a-z0-9])" + re.escape(w.removesuffix("s") if len(w) > 3 else w), text) for w in _plain(words).split())
+
+
+class Bank:
+    """The concepts as those who write pages look for them, in English (`judge.py concept-catalog`, `concept`)."""
+
+    def __init__(self, root: Path, shorts: Path, pages: dict[str, set[str]], skills: dict[str, str]):
+        """`pages`: the concepts each problem links. `skills`: the syllabus, id to its line."""
+        self.all = dict(sorted((i, _module(i, f)) for i, f in files(root, shorts)))
+        self.linking = {**pages, **{f"concept {i}": set(links(m.TEXT["en"])) for i, m in self.all.items()}}
+        self.skills = skills
+
+    def line(self, id: str) -> str:
+        m = self.all[id]
+        also = f" · also: {', '.join(m.ALSO)}" if getattr(m, "ALSO", None) else ""
+        by = ", ".join(p for p, linked in self.linking.items() if id in linked) or "-"
+        return f"{id} · {m.TITLE['en']}{also} · {first_sentence(m.TEXT['en'])} · linked by: {by}"
+
+    def find(self, words: str) -> list[tuple[str, str]]:
+        """The concepts that hold the words, as (id, where): by name first, then by skill, then by text."""
+        out = []
+        for rank, (where, text) in enumerate({
+            "name": lambda i, m: names(i, m), "skill": lambda i, m: [_plain(self.skills.get(i, ""))],
+            "text": lambda i, m: [_plain(m.TEXT["en"])],
+        }.items()):
+            out += [(i, where) for i, m in self.all.items() if i not in {o[0] for o in out} and any(_holds(t, words) for t in text(i, m))]
+        return out
+
+    def catalog(self) -> str:
+        return "\n".join(self.line(i) for i in self.all)
+
+    def search(self, queries: list[str], most: int = 5) -> str:
+        """For each query its best concepts in full; the rest of the bank by id only, so that a query
+        that missed does not hide what it was looking for."""
+        out, shown = [], set()
+        for q in queries:
+            hits = self.find(q)
+            out.append(f"{q}:" + ("" if hits else " no concept"))
+            for i, where in hits[:most]:
+                out.append(f"  [{where}] " + (f"{i} (above)" if i in shown else self.line(i)))
+                shown.add(i)
+            if more := [i for i, _ in hits[most:]]:
+                out.append(f"  and in the text of: {', '.join(more)}")
+        rest = [i for i in self.all if i not in shown]
+        return "\n".join([*out, f"The others: {', '.join(rest)}" if rest else "That is every concept."])
+
+    def named(self, slug: str, texts: list[str], own: set[str], taught: Callable[[str], bool]) -> str:
+        """What the pages of a problem have to do with the bank: the concepts they link, those they name
+        without a link, and those that are a skill of the problem. `taught`: whether another problem teaches a skill."""
+        linked = set(links(*texts))
+        prose = _plain(re.sub(r"(?s)```.*?```", " ", "\n".join(texts)))
+        out = [f"{slug} links: {', '.join(sorted(linked)) or 'nothing'}"]
+        for i, m in self.all.items():
+            said = [n for n in names(i, m) if re.search(rf"(?<![a-z0-9]){re.escape(n)}(?:s|es)?(?![a-z0-9])", prose)]
+            if i in linked or not (said or i in own):
+                continue
+            skill = "" if i not in own else " · a skill of the problem, " + (
+                "which others teach too: if this one only uses it, link it and list it in `assumes`" if taught(i) else "which no other problem teaches: no link")
+            out.append(f"  {'names' if said else 'does not name'} {i}{' as ' + ', '.join(said) if said else ''}{skill}")
+        return "\n".join(out)
+
+    def read(self, id: str) -> str:
+        """One concept in full, as English text."""
+        m = self.all[id]
+        text = FIGURE_LINE.sub(lambda f: f"[figure: {f[1]}]" if f[1] else "[figure or widget]", m.TEXT["en"].strip())
+        return f"{self.line(id)}\n\n{text}"
 
 
 def errors(id: str, path: Path, known: set[str]) -> list[str]:
@@ -106,6 +178,9 @@ def errors(id: str, path: Path, known: set[str]) -> list[str]:
     summary = path.name == SUMMARY
     if not summary and not c["composer"]:
         out.append(f"{id}: no COMPOSER (the model that wrote it)")
+    also = getattr(_module(id, path), "ALSO", [])
+    if not isinstance(also, list) or any(not isinstance(a, str) or not a.isascii() or a != a.strip() or not a for a in also):
+        out.append(f"{id}: ALSO is a list of other names, in English")
     limit = MAX_WORDS["summary" if summary else "concept"]
     for lang in LANGS:
         page, at = c[lang], f"{id} ({lang})"
@@ -141,12 +216,25 @@ def link_errors(at: str, texts: list[str | None], known: set[str]) -> list[str]:
             + [f"{at}: links {i} {found.count(i)} times: only where it first appears" for i in sorted({i for i in found if found.count(i) > 1})])
 
 
+def shared_names(all_: list[tuple[str, Path]], chosen: set[str]) -> list[str]:
+    """Names that two concepts claim: one of them says what the other already says, or the name is too wide."""
+    by: dict[str, list[str]] = {}
+    for i, f in all_:
+        try:
+            for n in names(i, _module(i, f)):
+                by.setdefault(n, []).append(i)
+        except Exception:  # noqa: BLE001, S112 -- errors() reports a file that does not load
+            continue
+    return [f"{' and '.join(ids)} are both called {n!r}" for n, ids in by.items() if len(ids) > 1 and chosen & {*ids}]
+
+
 def verify(root: Path, shorts: Path, only: list[str] = []) -> bool:
     all_ = files(root, shorts)
     ids = [i for i, _ in all_]
     bad = [f"{i}: two files with this id (concepts/ and shorts/)" for i in sorted({i for i in ids if ids.count(i) > 1})]
     bad += [f"{i}: no such concept" for i in only if i not in ids]
     chosen = [(i, f) for i, f in all_ if not only or i in only]
+    bad += shared_names(all_, {i for i, _ in chosen})
     for i, f in chosen:
         bad += errors(i, f, set(ids))
     for e in bad:

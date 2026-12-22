@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Histogram", "vi": "Biểu đồ tần suất (histogram)"}
+ALSO = ["bins", "bincount"]
 
 TEXT = {
     "en": r"""A **histogram** counts how many values fall in each of a row of intervals, the **bins**. A grey image usually has one bin per grey level: entry $v$ is the number of pixels with value $v$, and the entries add up to the number of pixels.

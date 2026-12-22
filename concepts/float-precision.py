@@ -7,6 +7,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Floating-point precision", "vi": "Độ chính xác của số thực (float32, float64)"}
+ALSO = ["rounding error", "rounding", "float32", "float64", "cancellation", "numerical stability"]
 
 TEXT = {
     "en": r"""A floating-point number keeps a **fixed number of digits**, counted from its first non-zero digit: about 7 in `float32` and about 16 in `float64`. Anything finer is rounded away.

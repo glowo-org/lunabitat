@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Broadcasting", "vi": "Broadcasting"}
+ALSO = ["pairwise operations", "vectorization", "np.newaxis"]
 
 TEXT = {
     "en": r"""**Broadcasting** is how numpy combines arrays of different shapes without a loop: it repeats each array along the sides where its length is 1.

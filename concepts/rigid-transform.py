@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Rigid transform", "vi": "Phép biến đổi cứng (rigid transform)"}
+ALSO = ["rotation matrix", "extrinsics", "camera pose", "change of frame", "rigid motion"]
 
 TEXT = {
     "en": r"""A **rigid transform** moves things without changing their shape or size. It is a rotation, then a shift:

@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Connected components", "vi": "Thành phần liên thông (connected components)"}
+ALSO = ["blobs", "labelling", "labeling", "flood fill", "union-find"]
 
 TEXT = {
     "en": r"""The **connected components** of a mask are its separate pieces. Two foreground pixels are in the same piece if a path of neighbouring foreground pixels joins them.

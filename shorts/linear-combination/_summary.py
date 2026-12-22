@@ -2,6 +2,7 @@
 from draw import Widget
 
 TITLE = {"en": "Linear combination", "vi": "Tổ hợp tuyến tính"}
+ALSO = ["weighted sum of vectors"]
 
 TEXT = {
     "en": r"""A combination $c_1 a_1 + c_2 a_2$ is a walk: $c_1$ steps along $a_1$, then $c_2$ along $a_2$. A negative number walks backwards.

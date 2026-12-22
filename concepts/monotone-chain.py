@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Andrew's monotone chain", "vi": "Thuật toán chuỗi đơn điệu của Andrew (monotone chain)"}
+ALSO = ["Andrew's algorithm"]
 
 TEXT = {
     "en": r"""**Andrew's monotone chain** finds the convex hull of a set of points, the outline of a rubber band stretched around them.

@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Cross-correlation", "vi": "Tương quan chéo (cross-correlation)"}
+ALSO = ["convolution", "kernel", "filter", "sliding window", "padding"]
 
 TEXT = {
     "en": r"""**Cross-correlation** slides a small grid of weights, the **kernel**, over an image and, at each place, adds up the pixels under it times their weights. The sum is the output at that place.

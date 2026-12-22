@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Clip", "vi": "Clip"}
+ALSO = ["clamp", "saturate"]
 
 TEXT = {
     "en": r"""To **clip** (or clamp) a value to an interval $[a, b]$ is to keep it inside: below $a$ it becomes $a$, above $b$ it becomes $b$, and between them it does not change.

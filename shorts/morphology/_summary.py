@@ -2,6 +2,7 @@
 from draw import Widget, bitmap
 
 TITLE = {"en": "Erosion and dilation", "vi": "Phép co và phép giãn"}
+ALSO = ["morphological operations", "opening", "closing", "structuring element"]
 
 TEXT = {
     "en": r"""On a mask (white is 1), lay a small square over every pixel:

@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Min–max stretch", "vi": "Min–max stretch"}
+ALSO = ["normalize", "normalise", "normalization", "normalisation", "min-max normalization", "rescale"]
 
 TEXT = {
     "en": r"""A **min–max stretch** (or min–max normalisation) moves and scales a set of values so that the smallest becomes 0 and the largest becomes 1:

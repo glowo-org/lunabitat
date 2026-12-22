@@ -5,6 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Gift wrapping", "vi": "Thuật toán bọc quà (gift wrapping)"}
+ALSO = ["Jarvis march"]
 
 TEXT = {
     "en": r"""**Gift wrapping** (or the Jarvis march) finds the convex hull of a set of points, the outline of a rubber band stretched around them. It goes around the hull from one corner to the next.
