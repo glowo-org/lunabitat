@@ -8,7 +8,7 @@ status: shipped
 version: v3
 area: web
 links: [D-022, F-012]
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 Hướng của bạn (2026-12-22):
 
@@ -17,6 +17,7 @@ Hướng của bạn (2026-12-22):
 - **Mỗi khái niệm là một thẻ độc lập** (bạn chọn trong ba mẫu, 2026-12-22), xem được nhiều thẻ cùng lúc. Bấm vào khái niệm đã có thẻ thì panel đưa tới thẻ đó. Đóng hết thẻ thì panel biến mất.
 - **Khái niệm viết một lần, dùng cho nhiều bài.** Tên trên thẻ có thể khác cụm từ trong đề.
 - Khái niệm làm lộ lời giải thì khoá tới khi bài được AC (D-022).
+- **Tên bài khác nhắc trong đề** bấm được, mở ở tab mới, có dấu bên trái: ✓ đã AC, ✗ đã làm mà chưa AC, ○ chưa làm (bạn đề nghị 2026-12-23).
 - "See why" của Shorts mở cùng panel.
 - Sidebar gập lại thì chỉ còn nút mở lại.
 

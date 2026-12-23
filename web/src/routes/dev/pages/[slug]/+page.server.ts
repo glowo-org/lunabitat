@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { dev } from '$app/environment';
 import { shutBy } from '$lib/server/concepts';
 import { renderMarkdown } from '$lib/server/markdown';
+import { mentionsFor } from '$lib/server/mentions';
 import { getPage, getProblem, localize, needsPage, withPage } from '$lib/server/problems';
 import { CONTENT_LANGS, type ContentLang } from '$lib/types';
 import type { PageServerLoad } from './$types';
@@ -19,10 +20,11 @@ export const load: PageServerLoad = async ({ params, url }) => {
 	const here = localize(listed, lang);
 	const problem = needsPage(listed) ? withPage(here, await getPage(listed.slug, v, true, lang)) : here;
 	const shut = shutBy(listed, false); // as somebody sees it who has not solved it
-	const pages = [{ title: 'Overview', html: renderMarkdown(problem.statement, problem.figures, shut) }];
+	const named = await mentionsFor(null, new Set(), listed.slug);
+	const pages = [{ title: 'Overview', html: renderMarkdown(problem.statement, problem.figures, shut, named) }];
 	for (const c of problem.checkpoints ?? []) {
-		pages.push({ title: `${c.index + 1}. ${c.title}: brief`, html: renderMarkdown(c.statement, problem.figures, shut) });
-		if (c.after) pages.push({ title: `${c.index + 1}. ${c.title}: after`, html: renderMarkdown(c.after, problem.figures, shut) });
+		pages.push({ title: `${c.index + 1}. ${c.title}: brief`, html: renderMarkdown(c.statement, problem.figures, shut, named) });
+		if (c.after) pages.push({ title: `${c.index + 1}. ${c.title}: after`, html: renderMarkdown(c.after, problem.figures, shut, named) });
 	}
 	// ?page=K keeps only page K (from 0), for a screenshot of one page (web/scripts/proof-sheet.mjs)
 	const only = url.searchParams.get('page');

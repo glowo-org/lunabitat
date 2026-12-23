@@ -5,7 +5,7 @@
 // the last checkpoint passed.
 import type { Attempt, AttemptVerdict, Entry, Problem, Submission } from '$lib/types';
 import { db } from './db';
-import { renderMarkdown } from './markdown';
+import { renderMarkdown, type Mentions } from './markdown';
 import { checkpointCount } from './problems';
 import { COLUMNS, createSubmission, listSubmissions, toSubmission, type SubmissionRow } from './submissions';
 
@@ -196,12 +196,12 @@ export function attemptPages(problem: Problem, a: Attempt): Page[] {
 	return pages;
 }
 
-/** The markdown of a brief or after page, rendered; `shut` are the concepts it may not open yet (D-022). */
-export function pageHtml(problem: Problem, page: Page, shut: ReadonlySet<string>): string | null {
+/** The markdown of a brief or after page, rendered; `shut` are the concepts it may not open yet (D-022), `named` the problems it may link. */
+export function pageHtml(problem: Problem, page: Page, shut: ReadonlySet<string>, named: Mentions): string | null {
 	const c = problem.checkpoints?.[page.checkpoint];
 	if (!c || (page.kind !== 'brief' && page.kind !== 'after')) return null;
 	const part = split(page.kind === 'brief' ? c.statement : c.after)[page.part];
-	return part ? renderMarkdown(part, problem.figures, shut) : null;
+	return part ? renderMarkdown(part, problem.figures, shut, named) : null;
 }
 
 /** A text checkpoint's rubric (D-012) as HTML, and the fraction of its points needed to pass. */

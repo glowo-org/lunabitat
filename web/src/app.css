@@ -168,6 +168,21 @@ textarea {
 	padding-block: 10px;
 	margin-block: calc(1em - 10px);
 }
+/* A problem a page names: opens in a new tab, with the marks of the problem list before it. */
+.mention::before {
+	content: '○\00a0'; /* stays with the first word */
+	font-size: 0.95em;
+	font-weight: 700;
+	color: var(--muted);
+}
+.mention[data-status='ac']::before {
+	content: '✓\00a0';
+	color: var(--ok);
+}
+.mention[data-status='tried']::before {
+	content: '✗\00a0';
+	color: var(--bad);
+}
 /* A concept a page names (F-014): a press opens it in the panel beside the page. */
 .concept {
 	cursor: pointer;

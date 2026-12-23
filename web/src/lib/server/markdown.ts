@@ -11,6 +11,11 @@ let figures: Record<string, string> = {};
 /** The concepts the page may name but not open yet (D-022). */
 let shut: ReadonlySet<string> = new Set();
 
+/** The problems a page may name, by title, with how far the reader is with each. */
+export type Mentions = ReadonlyMap<string, { slug: string; status: 'ac' | 'tried' | 'none' }>;
+let mentions: Mentions = new Map();
+const STATUS = { ac: 'Solved', tried: 'Tried, not solved yet', none: 'Not tried yet' };
+
 type FigureToken = Tokens.Generic & { name: string; caption: Tokens.Generic[] };
 
 /** `![caption](figure:name)` on a line of its own: the judge's drawing, with the caption under it. */
@@ -43,20 +48,28 @@ const md = new Marked(markedKatex({ throwOnError: false, nonStandard: true }), {
 			const closed = shut.has(id) ? ' data-shut title="Opens once your solution is accepted"' : '';
 			// not a <button>: its words could not break across lines
 			return `<span role="button" tabindex="0" class="concept" data-concept="${attr(id)}"${closed}>${this.parser.parseInline(tokens)}</span>`;
+		},
+		/** `*Title of a problem*`: a link to it in a new tab, with a mark for solved, tried or neither. */
+		em({ text, tokens }) {
+			const p = mentions.get(text);
+			if (!p) return false;
+			return `<a class="mention" data-status="${p.status}" href="/problem/${attr(p.slug)}" target="_blank" rel="noopener" title="${STATUS[p.status]}"><em>${this.parser.parseInline(tokens)}</em></a>`;
 		}
 	}
 });
 
 /** Problem statements are our own files, so their HTML is trusted. `drawings` are the figures the
  * judge drew for the page (`figures` of `judge.py page` or `list`); `closed` are the concepts that
- * would give away the problem being solved. */
-export function renderMarkdown(source: string, drawings: Record<string, string> = {}, closed: ReadonlySet<string> = new Set()): string {
+ * would give away the problem being solved; `named` the problems it may link (mentions.ts). */
+export function renderMarkdown(source: string, drawings: Record<string, string> = {}, closed: ReadonlySet<string> = new Set(), named: Mentions = new Map()): string {
 	figures = drawings;
 	shut = closed;
+	mentions = named;
 	try {
 		return md.parse(source, { async: false }) as string;
 	} finally {
 		figures = {};
 		shut = new Set();
+		mentions = new Map();
 	}
 }
