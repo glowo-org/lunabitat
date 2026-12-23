@@ -6,7 +6,7 @@ summary: The 10-30 second questions of F-012 are built and live with 98 question
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021]
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 **Goal**: F-012 option A. Serves F-005.
 
@@ -30,7 +30,7 @@ updated: 2026-12-23
 **Reported by the owner on production** (read from `short_reports` over SSH, read-only, 2026-12-23), both right:
 - `dot-product/nearest-row`: "what is a descriptor?" They learnt `dot-product` with `split-along-a-line`; the word belongs to `descriptor-angles`, which they have not solved, and See why does not explain it. Same word in `more-contrast`; `nearest-by-which-ruler` had "query" and "candidates" from there.
 - `histogram/uneven-first-bin`: the reason, "every integer below 256 divided by 5", reads two ways.
-Being mended on the branch `claude/shorts-reports`: those four, and `cosine-of-a-pair` says what a cosine similarity is. The questions of every other skill with several problems were read for the same fault: none. Behind it is a question for the owner, D-023.
+Mended on the branch `claude/shorts-reports`, not pushed: those four, and `cosine-of-a-pair` says what a cosine similarity is. An Opus reader at xhigh, told to read as somebody who had solved `split-along-a-line` and nothing else on dot products, answered 25 of 25 and found six more places such a learner could not follow, which two reviewers without that role had passed. [Propose to the owner before the next batch: that role goes into `shorts-review.md` and `shorts-reread.md`, with the easiest problem of each skill.] The questions of every other skill with several problems were read for the same fault: none. Behind it is a question for the owner, D-023.
 
 **What was learnt**:
 - A skill counts as learnt after any one of its problems: a question may use only words every one of them teaches, or explain the word.
