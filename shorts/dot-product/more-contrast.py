@@ -1,4 +1,4 @@
-"""What making one descriptor longer does to the dot product, the lengths, the cosine and the distance."""
+"""What making one vector longer, or both, does to the dot product, the length, the cosine and the distance."""
 KIND = "multi"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
@@ -28,8 +28,8 @@ def check(p):
 
 
 ASK = {
-    "en": "{% if both %}Two image patches have the descriptors $q$ and $c$. More contrast makes each descriptor {{ k | num }} times as long. Their directions stay the same.{% else %}More contrast makes the descriptor $c$ of an image patch {{ k | num }} times as long. Its direction stays the same. Another descriptor $q$ does not change.{% endif %} Which numbers are always multiplied by exactly {{ k | num }}? Tick all.",
-    "vi": "{% if both %}Hai mảng ảnh có bộ mô tả $q$ và $c$. Tăng độ tương phản làm mỗi bộ mô tả dài gấp {{ k | num }} lần, còn hướng giữ nguyên.{% else %}Tăng độ tương phản làm bộ mô tả $c$ của một mảng ảnh dài gấp {{ k | num }} lần, còn hướng giữ nguyên. Một bộ mô tả khác, $q$, không đổi.{% endif %} Những số nào luôn bằng đúng {{ k | num }} lần số cũ? Chọn tất cả.",
+    "en": "Two image patches are kept as vectors $q$ and $c$ of their pixel values. More light makes every value in {% if both %}both{% else %}$c${% endif %} {{ k | num }} times as large{% if not both %}; $q$ stays as it was{% endif %}. Which numbers are always multiplied by exactly {{ k | num }}? Tick all.",
+    "vi": "Hai mảng ảnh được lưu thành hai vectơ $q$ và $c$, mỗi phần tử là giá trị của một điểm ảnh. Ánh sáng mạnh hơn làm mọi phần tử của {% if both %}cả hai vectơ{% else %}$c${% endif %} lớn gấp {{ k | num }} lần{% if not both %}, còn $q$ giữ nguyên{% endif %}. Những số nào luôn bằng đúng {{ k | num }} lần số cũ? Chọn tất cả.",
 }
 RIGHT = ["${{ once }}$", "$\\lVert c \\rVert$"]
 WRONG = [
@@ -40,8 +40,8 @@ WRONG = [
         "vi": "{% if both %}$q \\cdot c$: cả hai vectơ đều mang theo hệ số {{ k | num }}, nên nó lớn gấp {{ kk | num }} lần.{% else %}$\\lVert q - c \\rVert$: đầu mũi tên $c$ di chuyển còn đầu mũi tên $q$ đứng yên, nên khoảng cách không nhân lên theo một hệ số cố định.{% endif %}"}),
 ]
 WHY = {
-    "en": "{% if both %}The factor {{ k | num }} comes out of a length or a distance once, and out of $q \\cdot c$ twice.{% else %}The factor {{ k | num }} comes out of $q \\cdot c$ once and out of $\\lVert c \\rVert$ once.{% endif %} In the cosine {% if both %}all of them cancel{% else %}the two cancel{% endif %}, which is why matchers divide by the length.",
-    "vi": "{% if both %}Hệ số {{ k | num }} đưa ra ngoài được một lần từ độ dài hay khoảng cách, và hai lần từ $q \\cdot c$. Trong cosin, các hệ số đó triệt tiêu hết.{% else %}Hệ số {{ k | num }} xuất hiện một lần trong $q \\cdot c$ và một lần trong $\\lVert c \\rVert$. Trong cosin, hai hệ số đó triệt tiêu nhau.{% endif %} Vì vậy các bộ so khớp mới chia cho độ dài.",
+    "en": "{% if both %}The factor {{ k | num }} comes out of a length or a distance once, and out of $q \\cdot c$ twice.{% else %}The factor {{ k | num }} comes out of $q \\cdot c$ once and out of $\\lVert c \\rVert$ once.{% endif %} In the cosine {% if both %}all of them cancel{% else %}the two cancel{% endif %}, so it does not depend on the light.",
+    "vi": "{% if both %}Hệ số {{ k | num }} đưa ra ngoài được một lần từ độ dài hay khoảng cách, và hai lần từ $q \\cdot c$. Trong cosin, các hệ số đó triệt tiêu hết.{% else %}Hệ số {{ k | num }} xuất hiện một lần trong $q \\cdot c$ và một lần trong $\\lVert c \\rVert$. Trong cosin, hai hệ số đó triệt tiêu nhau.{% endif %} Vì vậy cosin không phụ thuộc vào ánh sáng.",
 }
 HINTS = [
     {"en": "Put ${{ k | num }}\\,c$ in place of $c${% if both %}, and ${{ k | num }}\\,q$ in place of $q$,{% endif %} in each one. How many times can ${{ k | num }}$ come out in front?",

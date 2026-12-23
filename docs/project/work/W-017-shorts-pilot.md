@@ -27,7 +27,13 @@ updated: 2026-12-23
 - A skill that has a concept of its name in `concepts/` needs no `_summary.py` (settled 2026-12-23): `broadcasting`, `connected-components`, `convolution-theorem`, `cross-correlation`, `dot-product`, `histogram`, `homogeneous-coordinates`, `least-squares`.
 - New since the last brief: `ALSO` in a summary; everything written for agents is in English; a gate no longer makes a skill learnt (F-010), so fewer skills may be asked than before.
 
+**Reported by the owner on production** (read from `short_reports` over SSH, read-only, 2026-12-23), both right:
+- `dot-product/nearest-row`: "what is a descriptor?" They learnt `dot-product` with `split-along-a-line`; the word belongs to `descriptor-angles`, which they have not solved, and See why does not explain it. Same word in `more-contrast`; `nearest-by-which-ruler` had "query" and "candidates" from there.
+- `histogram/uneven-first-bin`: the reason, "every integer below 256 divided by 5", reads two ways.
+Being mended on the branch `claude/shorts-reports`: those four, and `cosine-of-a-pair` says what a cosine similarity is. The questions of every other skill with several problems were read for the same fault: none. Behind it is a question for the owner, D-023.
+
 **What was learnt**:
+- A skill counts as learnt after any one of its problems: a question may use only words every one of them teaches, or explain the word.
 - A second reader pays for code as well as for text: the widgets looked right at rest, and the faults came after two or three presses, at the end of a slider, or with a finger. A fix can bring a fault back (`disabled` drops the focus), so the one who applies walks the page again.
 - An AC weeks ago does not mean the idea stuck: the owner had forgotten opening, and the question did not say plainly what was there.
 - GPT-6.2 Sol against Opus (small sample): no wrong key from either; questions that had to be fixed 3 of 16 against 14 of 87. GPT is weaker at figures, which it cannot see, and at keys that stand out. A review of 16 questions costs two thirds of one of 63.

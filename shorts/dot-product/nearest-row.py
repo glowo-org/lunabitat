@@ -34,8 +34,8 @@ def check(p):
 
 
 ASK = {
-    "en": r"The four rows of $A$ are descriptors, and $x$ is one more. All five vectors have length 1. $Ax = {{ y | tex }}$. Which row makes the smallest angle with $x$?",
-    "vi": r"Bốn hàng của $A$ là bốn bộ mô tả, và $x$ là một bộ mô tả nữa. Cả năm vectơ đều có độ dài 1. $Ax = {{ y | tex }}$. Hàng nào tạo với $x$ góc nhỏ nhất?",
+    "en": r"$A$ has four rows. Each row is a vector of length 1, and $x$ has length 1 too. $Ax = {{ y | tex }}$. Which row makes the smallest angle with $x$?",
+    "vi": r"Ma trận $A$ có bốn hàng. Mỗi hàng là một vectơ có độ dài 1, và $x$ cũng có độ dài 1. $Ax = {{ y | tex }}$. Hàng nào tạo với $x$ góc nhỏ nhất?",
 }
 RIGHT = {"en": "row {{ rows[0] }}", "vi": "hàng {{ rows[0] }}"}
 WRONG = [

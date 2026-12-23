@@ -29,8 +29,8 @@ SLIPS = [
     ("width", {"en": "The values run from 0 to {{ width }}, and both ends count.", "vi": "Các giá trị chạy từ 0 đến {{ width }}, và cả hai đầu đều được tính."}),
 ]
 WHY = {
-    "en": "Bin 0 includes zero and every integer below 256 divided by {{ bins }}. That includes {{ width }}, because the division has a remainder.",
-    "vi": "Khoảng 0 gồm số 0 và mọi số nguyên nhỏ hơn 256 chia cho {{ bins }}. Vì phép chia có dư nên {{ width }} vẫn thuộc khoảng 0.",
+    "en": "Bin 0 needs `v * {{ bins }}` below 256. ${{ width }} \\cdot {{ bins }} = {{ width * bins }}$ is, ${{ width + 1 }} \\cdot {{ bins }} = {{ (width + 1) * bins }}$ is not. So it holds the integers from 0 to {{ width }}: {{ answer }} of them.",
+    "vi": "Muốn vào khoảng 0 thì `v * {{ bins }}` phải nhỏ hơn 256. ${{ width }} \\cdot {{ bins }} = {{ width * bins }}$ thì được, ${{ width + 1 }} \\cdot {{ bins }} = {{ (width + 1) * bins }}$ thì không. Vậy khoảng 0 gồm các số nguyên từ 0 đến {{ width }}, tất cả là {{ answer }} số.",
 }
 HINTS = [
     {"en": "Bin 0 needs `v * {{ bins }} // 256` to be 0. How large may `v * {{ bins }}` be for that?", "vi": "Muốn vào khoảng 0 thì `v * {{ bins }} // 256` phải bằng 0. Khi đó `v * {{ bins }}` được lớn tới đâu?"},

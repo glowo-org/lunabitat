@@ -52,8 +52,8 @@ def figures(p, lang):
 
 
 ASK = {
-    "en": "![](figure:arrows)\n\nThe arrows are a query $q$ and three candidates. Which candidate {% if by_angle %}has the largest **cosine similarity** with $q${% else %}has the smallest **distance** to $q${% endif %}?",
-    "vi": "![](figure:arrows)\n\nCác mũi tên là truy vấn $q$ và ba ứng viên. Ứng viên nào có {% if by_angle %}**độ tương đồng cosin** với $q$ lớn nhất{% else %}**khoảng cách** tới $q$ nhỏ nhất{% endif %}?",
+    "en": "![](figure:arrows)\n\nWhich of the arrows $c_1$, $c_2$, $c_3$ has {% if by_angle %}the largest **cosine similarity** with $q$ (the cosine of the angle between the two){% else %}the smallest **distance** to $q$ (from tip to tip){% endif %}?",
+    "vi": "![](figure:arrows)\n\nTrong ba mũi tên $c_1$, $c_2$, $c_3$, mũi tên nào có {% if by_angle %}**độ tương đồng cosin** với $q$ lớn nhất (tức là cosin của góc giữa hai mũi tên){% else %}**khoảng cách** tới $q$ nhỏ nhất (đo giữa hai đầu mũi tên){% endif %}?",
 }
 RIGHT = "$c_{{ right }}$"
 WRONG = [
@@ -69,6 +69,6 @@ WHY = {
     "vi": "{% if by_angle %}Cosin chỉ nhìn vào góc, và $c_{{ right }}$ tạo với $q$ góc nhỏ nhất. Mũi tên dài hay ngắn không quan trọng.{% else %}Khoảng cách là khoảng hở giữa hai đầu mũi tên, và đầu của $c_{{ right }}$ gần nhất. Cả hướng lẫn độ dài đều ảnh hưởng.{% endif %}",
 }
 HINTS = [
-    {"en": "{% if by_angle %}Does a longer arrow have a larger cosine? Compare only the angle each candidate makes with $q$.{% else %}Distance is measured between tips. Compare the gaps from the tip of $q$ to the other three tips.{% endif %}",
-     "vi": "{% if by_angle %}Mũi tên dài hơn thì cosin có lớn hơn không? Chỉ so góc mà mỗi ứng viên tạo với $q$.{% else %}Khoảng cách được đo giữa hai đầu mũi tên. So các khoảng hở từ đầu mũi tên $q$ tới ba đầu kia.{% endif %}"},
+    {"en": "{% if by_angle %}Does a longer arrow have a larger cosine? Compare only the angle each $c$ makes with $q$.{% else %}Distance is measured between tips. Compare the gaps from the tip of $q$ to the other three tips.{% endif %}",
+     "vi": "{% if by_angle %}Mũi tên dài hơn thì cosin có lớn hơn không? Chỉ so góc mà mỗi mũi tên $c$ tạo với $q$.{% else %}Khoảng cách được đo giữa hai đầu mũi tên. So các khoảng hở từ đầu mũi tên $q$ tới ba đầu kia.{% endif %}"},
 ]
