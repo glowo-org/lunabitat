@@ -27,7 +27,7 @@ updated: 2026-12-23
 - `show(p)` values that only cut text used also break the old `*.vi.md` until phase 2.
 - One reviewer per one or two problems; let it work two variants by hand from the briefs.
 
-**Next, on the owner's word**: the other linear-algebra problems on `main`: `columns-of-a-matrix`, `mix-two-colours`, `descriptor-angles`, `build-a-transform`, `coordinates-in-a-basis`, `eliminate-by-hand`, `best-fit-by-hand`, `area-scale-and-inverse`, `cross-product-lines`, `one-map-two-bases`, `where-the-camera-stands`, `count-the-solutions`, `straighten-a-frame`, `what-a-fit-can-reach`, `lu-partial-pivoting`, and the gates `vectors-gate`, `linear-maps-gate`, `linear-systems-gate`; then the four of W-016. `response-curve-fit` (2354 words, one page) and other one-page ones take `shorten.md`, measured against their own text.
+**Next, on the owner's word**: the other linear-algebra problems on `main`: `columns-of-a-matrix`, `mix-two-colours`, `descriptor-angles`, `build-a-transform`, `coordinates-in-a-basis`, `eliminate-by-hand`, `best-fit-by-hand`, `area-scale-and-inverse`, `cross-product-lines`, `one-map-two-bases`, `where-the-camera-stands`, `count-the-solutions`, `straighten-a-frame`, `what-a-fit-can-reach`, `lu-partial-pivoting`, and the gates `vectors-gate`, `linear-maps-gate`, `linear-systems-gate`; then the four of W-016, which go on `main` only once they are short (the owner, 2026-12-23). `response-curve-fit` (2354 words, one page) and other one-page ones take `shorten.md`, measured against their own text.
 
 Before the next new problem is composed, propose a line on D-022 for `problems/briefs/compose.md`, which predates it.
 
