@@ -47,6 +47,9 @@ The program has a million points to move, so it should multiply the two matrices
 - $R$, the rotation block of $M$: three rows of three boxes, entry by entry as you would write it on paper.
 - $t$, the translation of $M$: its three entries from top to bottom.
 
-## Note
+<!-- hints -->
+Sixteen dot products work, but you can do less. Because of the last row $(0, 0, 0, 1)$, each matrix sends a point $X$ to $RX + t$. Where is $X$ after both motions?
 
-Entry by entry, the product takes sixteen dot products. The blocks make it shorter: look at what the last rows, $(0, 0, 0, 1)$ in both matrices, do to it.
+<!-- hint -->
+Put the whole result of the motion that acts first into the other one, in the place of $X$. Then sort the terms: what multiplies $X$ is your block $R$, and the rest is $t$.
+<!-- /hints -->

@@ -42,3 +42,10 @@ Find $l$.
 
 - $s$: one number.
 - $l$: its three entries from top to bottom. The equation fixes its length and sign too, so a multiple of it does not pass.
+
+<!-- hints -->
+For $l$: in $x'^\top F y$ you may choose which product to do first. Which choice leaves $y$ on its own? And what shape is everything that stands before it?
+
+<!-- hint -->
+$(x'^\top F)\,y$ is a row times $y$, and you have just read that $a^\top b = a \cdot b$. So what must $l$ hold, so that $l \cdot y$ equals that row times $y$, for every $y$?
+<!-- /hints -->

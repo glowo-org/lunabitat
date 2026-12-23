@@ -30,6 +30,10 @@ $$
 
 $(AB)^\top$, two rows of two boxes, entry by entry as you would write it on paper.
 
+<!-- hints -->
+To find the one product, take one entry of $(AB)^\top$, say row 1, column 2. It is an entry of $AB$: a row of $A$ dotted with a column of $B$. Where do these two stand in your matrices?
+<!-- /hints -->
+
 ## Note
 
 There is a long way: undo the two transposes, multiply, and transpose the result. One product of the two matrices above, just as they are given, gives the same answer. Find out which one, and why.

@@ -27,6 +27,9 @@ $$
 
 The projection $p$ of $v$ onto $d$. Type it on one line; if your answer has several entries, put spaces between them, first coordinate first.
 
-## Note
+<!-- hints -->
+Only the number $c$ is missing, and the right angle is what fixes it. Can you write that condition so that $c$ is the only unknown?
 
-Your $d$ does not have length 1, and nothing here asks it to.
+<!-- hint -->
+Write $r$ as $v - c\,d$ and put it into $r \cdot d = 0$. Solve for $c$. Keep $d$ as it is: you need no angle, no square root and no length $1$.
+<!-- /hints -->

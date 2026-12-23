@@ -28,6 +28,10 @@ $$
 
 $(AB)^\top$, hai hàng, mỗi hàng hai ô, từng phần tử như bạn viết trên giấy.
 
+<!-- hints -->
+Để tìm tích đó, hãy lấy một phần tử của $(AB)^\top$, chẳng hạn hàng 1, cột 2. Nó là một phần tử của $AB$: tích vô hướng của một hàng của $A$ với một cột của $B$. Hai thứ này nằm ở đâu trong các ma trận của bạn?
+<!-- /hints -->
+
 ## Ghi chú
 
 Có một đường dài: bỏ hai phép chuyển vị, nhân, rồi chuyển vị kết quả. Một tích của hai ma trận ở trên, giữ nguyên như khi được cho, cũng ra đúng đáp án đó. Hãy tìm xem đó là tích nào, và vì sao.

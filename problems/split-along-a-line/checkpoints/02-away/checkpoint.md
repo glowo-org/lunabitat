@@ -33,7 +33,17 @@ Your line passes through $A = ({{ A | join(', ') }})$ and $B = ({{ B | join(', '
 - The distance from $Q$ to the line: one number, never negative.
 
 {% if mode == "forward" -%}
-## Note
+<!-- hints -->
+For the distance: you have just split a vector into its shadow and the rest. Could this distance be the length of such a rest? Then you need no equation of the line.
 
-Your first line passed through the origin; this one does not. If you move every point by the same vector, no distance changes.
+<!-- hint -->
+This line misses the origin, but it passes through $A$. Move everything by $-A$: no distance changes. Now what plays the role of $v$, and what plays the role of $d$?
+<!-- /hints -->
+{%- else -%}
+<!-- hints -->
+For the distance, find $t$ first. You know $F$, the foot of the perpendicular. What does that tell you about the segment from $F$ to $Q$?
+
+<!-- hint -->
+That segment meets the line at a right angle, so its dot product with the direction $B - A$ tells you $t$. Then you already have the nearest point of the line.
+<!-- /hints -->
 {%- endif %}

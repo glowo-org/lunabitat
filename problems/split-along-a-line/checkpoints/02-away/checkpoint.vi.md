@@ -31,7 +31,17 @@ $$
 - Khoảng cách từ $Q$ tới đường thẳng: một số, không bao giờ âm.
 
 {% if mode == "forward" -%}
-## Ghi chú
+<!-- hints -->
+Về khoảng cách: bạn vừa tách một vectơ thành cái bóng và phần còn lại. Liệu khoảng cách này có phải là độ dài của một phần còn lại như thế? Nếu vậy thì không cần phương trình đường thẳng.
 
-Đường thẳng đầu tiên của bạn đi qua gốc toạ độ; đường thẳng này thì không. Nếu bạn dời mọi điểm theo cùng một vectơ, không khoảng cách nào thay đổi.
+<!-- hint -->
+Đường thẳng này không đi qua gốc toạ độ, nhưng nó đi qua $A$. Hãy dời mọi thứ theo $-A$: không khoảng cách nào thay đổi. Lúc này cái gì đóng vai $v$, cái gì đóng vai $d$?
+<!-- /hints -->
+{%- else -%}
+<!-- hints -->
+Về khoảng cách, hãy tìm $t$ trước. Bạn biết $F$, chân đường vuông góc. Điều đó cho bạn biết gì về đoạn thẳng từ $F$ tới $Q$?
+
+<!-- hint -->
+Đoạn đó vuông góc với đường thẳng, nên tích vô hướng của nó với hướng $B - A$ cho bạn $t$. Khi đó bạn đã có sẵn điểm gần nhất trên đường thẳng.
+<!-- /hints -->
 {%- endif %}

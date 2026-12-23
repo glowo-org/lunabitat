@@ -24,6 +24,9 @@ $$
 
 Hình chiếu $p$ của $v$ lên $d$. Gõ trên một dòng; nếu đáp số có nhiều thành phần, hãy cách chúng bằng dấu cách, toạ độ thứ nhất đứng trước.
 
-## Ghi chú
+<!-- hints -->
+Chỉ còn thiếu số $c$, và chính góc vuông xác định nó. Bạn có viết được điều kiện ấy sao cho $c$ là ẩn duy nhất không?
 
-$d$ của bạn không có độ dài 1, và không chỗ nào ở đây đòi hỏi điều đó.
+<!-- hint -->
+Viết $r$ thành $v - c\,d$, thay vào $r \cdot d = 0$ rồi giải ra $c$. Cứ để nguyên $d$: không cần góc, không cần căn bậc hai, cũng không cần độ dài $1$.
+<!-- /hints -->

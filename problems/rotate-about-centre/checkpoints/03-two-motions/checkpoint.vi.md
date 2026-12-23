@@ -45,6 +45,9 @@ Chương trình phải dời một triệu điểm, nên chỉ nên nhân hai ma
 - $R$, khối quay của $M$: ba hàng, mỗi hàng ba ô, điền từng phần tử như khi bạn viết ra giấy.
 - $t$, phần tịnh tiến của $M$: ba phần tử của nó từ trên xuống dưới.
 
-## Ghi chú
+<!-- hints -->
+Tính mười sáu tích vô hướng cũng được, nhưng bạn có thể làm ít hơn. Nhờ hàng cuối $(0, 0, 0, 1)$, mỗi ma trận đưa một điểm $X$ tới $RX + t$. Sau cả hai phép dời hình, $X$ ở đâu?
 
-Tính từng phần tử một thì tích này cần mười sáu tích vô hướng. Các khối giúp làm ngắn hơn: hãy xem các hàng cuối, $(0, 0, 0, 1)$ ở cả hai ma trận, làm gì với tích.
+<!-- hint -->
+Đặt cả kết quả của phép dời hình tác động trước vào chỗ của $X$ trong phép còn lại. Rồi xếp các số hạng: thứ nhân với $X$ là khối $R$ của bạn, phần còn lại là $t$.
+<!-- /hints -->

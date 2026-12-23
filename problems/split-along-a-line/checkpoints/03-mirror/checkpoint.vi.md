@@ -31,3 +31,19 @@ Hãy tìm ảnh đối xứng $m$ của $v$ qua đường thẳng đi qua gốc 
 
 - $m$: {{ dim }} thành phần của nó, toạ độ thứ nhất ở trên cùng.
 - ${{ X_name }}'$: {{ dim }} toạ độ của nó, toạ độ thứ nhất ở trên cùng.
+
+{% if mode == "forward" -%}
+<!-- hints -->
+Nhìn lại phép tách $v = p + r$ của bạn. Đi từ $v$ sang ảnh đối xứng của nó thì mỗi phần trong hai phần ấy thay đổi ra sao?
+
+<!-- hint -->
+Với $Q'$: chân đường vuông góc hạ từ $Q$ nằm chính giữa $Q$ và $Q'$. Một phép tách đo từ $A$, như khi tính khoảng cách, sẽ đưa bạn tới chân đó.
+<!-- /hints -->
+{%- else -%}
+<!-- hints -->
+Nhìn lại phép tách $v = p + r$ của bạn. Đi từ $v$ sang ảnh đối xứng của nó thì mỗi phần trong hai phần ấy thay đổi ra sao?
+
+<!-- hint -->
+Với $R'$: đường thẳng không đi qua gốc toạ độ, nhưng nó đi qua $A$. Đo mọi thứ từ $A$ thì đây lại là câu lấy đối xứng đầu tiên, với các vectơ khác. Cuối cùng, nhớ cộng $A$ trở lại.
+<!-- /hints -->
+{%- endif %}

@@ -33,3 +33,19 @@ The line still passes through $A = ({{ A | join(', ') }})$ and $B = ({{ B | join
 
 - $m$: its {{ dim }} entries, first coordinate at the top.
 - ${{ X_name }}'$: its {{ dim }} coordinates, first coordinate at the top.
+
+{% if mode == "forward" -%}
+<!-- hints -->
+Look at your split $v = p + r$. On the way from $v$ to its mirror image, what happens to each of the two pieces?
+
+<!-- hint -->
+For $Q'$: the foot of the perpendicular from $Q$ is halfway between $Q$ and $Q'$. A split measured from $A$, as for the distance, takes you to that foot.
+<!-- /hints -->
+{%- else -%}
+<!-- hints -->
+Look at your split $v = p + r$. On the way from $v$ to its mirror image, what happens to each of the two pieces?
+
+<!-- hint -->
+For $R'$: the line misses the origin, but it passes through $A$. Measure everything from $A$, and this becomes your first mirror question with other vectors. At the end, add $A$ back.
+<!-- /hints -->
+{%- endif %}

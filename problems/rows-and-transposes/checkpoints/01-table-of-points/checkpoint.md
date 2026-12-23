@@ -38,6 +38,10 @@ Send every point of the table through the map: compute the table $Q$, laid out l
 
 $Q$, three rows of two boxes: row $i$ holds the point $M p_i$, with $x$ on the left and $y$ on the right.
 
+<!-- hints -->
+For numpy's one product: write one number of $Q$, the $x$ of $M p_1$, as a dot product. Where do its numbers stand in $M$ and in $P$? What does a product $AB$ take from each side?
+<!-- /hints -->
+
 ## Note
 
 You can go point by point. numpy does not: it gets the whole of $Q$ from $P$ with one product of two matrices. Work out which product before you submit.

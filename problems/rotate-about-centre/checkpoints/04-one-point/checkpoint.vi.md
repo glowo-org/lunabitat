@@ -34,3 +34,7 @@ Vị trí của điểm giữa hai phép dời hình không được lưu lại.
 ## Cần nộp
 
 Hai vị trí đó, mỗi vị trí gồm $x$, $y$ và $z$ từ trên xuống dưới, không có số 1 của toạ độ thuần nhất.
+
+<!-- hints -->
+Bạn có cần nhân hai ma trận với nhau không? Hãy dời dấu ngoặc để điểm gặp riêng một ma trận trước. Đó là ma trận nào? Ma trận kia nhận kết quả và làm tiếp.
+<!-- /hints -->
