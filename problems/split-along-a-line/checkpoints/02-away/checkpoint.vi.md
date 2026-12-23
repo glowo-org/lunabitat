@@ -42,6 +42,6 @@ Về khoảng cách: bạn vừa tách một vectơ thành cái bóng và phần
 Về khoảng cách, hãy tìm $t$ trước. Bạn biết $F$, chân đường vuông góc. Điều đó cho bạn biết gì về đoạn thẳng từ $F$ tới $Q$?
 
 <!-- hint -->
-Đoạn đó vuông góc với đường thẳng, nên tích vô hướng của nó với hướng $B - A$ cho bạn $t$. Khi đó bạn đã có sẵn điểm gần nhất trên đường thẳng.
+Đoạn đó vuông góc với đường thẳng, nên tích vô hướng của nó với hướng $B - A$ bằng 0, và ở đó chỉ còn $t$ là ẩn. Khi đó bạn có $Q$, còn điểm gần nhất trên đường thẳng thì bạn đã có sẵn.
 <!-- /hints -->
 {%- endif %}

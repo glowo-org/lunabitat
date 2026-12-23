@@ -44,6 +44,6 @@ This line misses the origin, but it passes through $A$. Move everything by $-A$:
 For the distance, find $t$ first. You know $F$, the foot of the perpendicular. What does that tell you about the segment from $F$ to $Q$?
 
 <!-- hint -->
-That segment meets the line at a right angle, so its dot product with the direction $B - A$ tells you $t$. Then you already have the nearest point of the line.
+That segment meets the line at a right angle, so its dot product with the direction $B - A$ is 0, and only $t$ is unknown there. Then you have $Q$, and you already have the nearest point of the line.
 <!-- /hints -->
 {%- endif %}

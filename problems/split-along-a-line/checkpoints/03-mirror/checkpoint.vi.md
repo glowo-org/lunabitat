@@ -37,7 +37,7 @@ Hãy tìm ảnh đối xứng $m$ của $v$ qua đường thẳng đi qua gốc 
 Nhìn lại phép tách $v = p + r$ của bạn. Đi từ $v$ sang ảnh đối xứng của nó thì mỗi phần trong hai phần ấy thay đổi ra sao?
 
 <!-- hint -->
-Với $Q'$: chân đường vuông góc hạ từ $Q$ nằm chính giữa $Q$ và $Q'$. Một phép tách đo từ $A$, như khi tính khoảng cách, sẽ đưa bạn tới chân đó.
+Với $Q'$: chân đường vuông góc hạ từ $Q$ nằm chính giữa $Q$ và $Q'$. Bạn đã biết chân này từ câu khoảng cách: nó là $A$ cộng với cái bóng của $Q - A$ trên đường thẳng.
 <!-- /hints -->
 {%- else -%}
 <!-- hints -->

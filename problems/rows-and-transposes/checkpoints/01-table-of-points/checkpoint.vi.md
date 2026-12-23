@@ -37,7 +37,10 @@ $M$ là ma trận của một ánh xạ của mặt phẳng: nó đưa điểm $
 $Q$, ba hàng, mỗi hàng hai ô: hàng $i$ chứa điểm $M p_i$, với $x$ bên trái và $y$ bên phải.
 
 <!-- hints -->
-Với tích duy nhất của numpy: viết một số của $Q$, toạ độ $x$ của $M p_1$, thành một tích vô hướng. Các số của nó nằm ở đâu trong $M$ và trong $P$? Còn tích $AB$ lấy gì ở mỗi bên?
+Một tích có thể đưa cả bảng qua ánh xạ. Để tìm nó, hãy viết một số của $Q$, toạ độ $x$ của $M p_1$, thành một tích vô hướng. Các số của nó nằm ở đâu trong $M$ và trong $P$? Còn tích $AB$ lấy gì ở mỗi bên?
+
+<!-- hint -->
+Hàng $i$ của một tích đến từ hàng $i$ của thừa số bên trái. Hàng $i$ của $Q$ đến từ điểm nằm ở hàng $i$ của $P$. Vậy ma trận nào đứng bên trái? Và các cột của ma trận kia phải là gì?
 <!-- /hints -->
 
 ## Ghi chú

@@ -39,7 +39,7 @@ The line still passes through $A = ({{ A | join(', ') }})$ and $B = ({{ B | join
 Look at your split $v = p + r$. On the way from $v$ to its mirror image, what happens to each of the two pieces?
 
 <!-- hint -->
-For $Q'$: the foot of the perpendicular from $Q$ is halfway between $Q$ and $Q'$. A split measured from $A$, as for the distance, takes you to that foot.
+For $Q'$: the foot of the perpendicular from $Q$ is halfway between $Q$ and $Q'$. You know this foot from the distance: it is $A$ plus the shadow of $Q - A$ on the line.
 <!-- /hints -->
 {%- else -%}
 <!-- hints -->

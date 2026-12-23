@@ -31,7 +31,7 @@ $$
 $(AB)^\top$, two rows of two boxes, entry by entry as you would write it on paper.
 
 <!-- hints -->
-To find the one product, take one entry of $(AB)^\top$, say row 1, column 2. It is an entry of $AB$: a row of $A$ dotted with a column of $B$. Where do these two stand in your matrices?
+You need not undo the transposes. Take one entry of $(AB)^\top$, say row 1, column 2. Which entry of $AB$ is it? That is a row of $A$ dotted with a column of $B$. Where do these two stand in the stored matrices?
 <!-- /hints -->
 
 ## Note

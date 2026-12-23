@@ -29,7 +29,7 @@ $$
 $(AB)^\top$, hai hàng, mỗi hàng hai ô, từng phần tử như bạn viết trên giấy.
 
 <!-- hints -->
-Để tìm tích đó, hãy lấy một phần tử của $(AB)^\top$, chẳng hạn hàng 1, cột 2. Nó là một phần tử của $AB$: tích vô hướng của một hàng của $A$ với một cột của $B$. Hai thứ này nằm ở đâu trong các ma trận của bạn?
+Bạn không cần bỏ hai phép chuyển vị. Hãy lấy một phần tử của $(AB)^\top$, chẳng hạn hàng 1, cột 2. Đó là phần tử nào của $AB$? Nó là tích vô hướng của một hàng của $A$ với một cột của $B$. Hàng và cột ấy nằm ở đâu trong hai ma trận được lưu?
 <!-- /hints -->
 
 ## Ghi chú
