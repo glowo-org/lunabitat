@@ -80,7 +80,9 @@ above (gen.py, ref.py, check.py, visual.py, wrong/), and optionally after.md: pa
 checkpoint is AC (what the result means, a lead-in to the next one). The web walks an attempt
 through these pages (D-014): the brief, a submit page, the result, the after pages; a line
 `<!-- page -->` in checkpoint.md or after.md starts a new page, and the samples show on the first
-brief page. `--checkpoint N` (from 0) picks one; a one-step problem is checkpoint 0.
+brief page. Where the question of a brief (or of a one-step problem) ends, hints may follow, opened
+one by one (F-015): the first between `<!-- hints -->` and `<!-- /hints -->`, each further one after
+a `<!-- hint -->`, every mark on a line of its own. `--checkpoint N` (from 0) picks one; a one-step problem is checkpoint 0.
     kind: code          the default: a solve() function, judged as above
     kind: predictions   gen.py makes one test (the test set); the statement offers its inputs as
                         inputs.npz and the submission is an .npy of outputs, checked by check.py;
@@ -186,6 +188,10 @@ def checkpoint_dirs(slug: str) -> list[Path]:
 
 LANGS = ("en", "vi")  # content languages (D-021): English is the source, the others translations beside it
 PAGE_BREAK = re.compile(r"^\s*<!--\s*page\s*-->\s*$", re.M)
+HINTS = re.compile(r"^<!-- hints -->[ \t]*\n(.*?)^<!-- /hints -->[ \t]*$", re.M | re.S)  # F-015
+HINT = re.compile(r"^<!-- hint -->[ \t]*$", re.M)
+HINT_MARK = re.compile(r"<!--\s*/?\s*hints?\s*-->")
+HINT_WORDS = 50
 
 
 def translated(path: Path, lang: str) -> Path:
@@ -943,6 +949,7 @@ def verify(slugs: list[str]) -> bool:
         errors += _figure_errors(slug)
         errors += _translation_errors(slug)
         errors += _concept_errors(slug)
+        errors += _hint_errors(slug)
     for e in errors:
         print(f"catalog: {e}")
     ok = not errors
@@ -1072,6 +1079,32 @@ def _concept_errors(slug: str) -> list[str]:
         "no page links it" if i not in linked else "it is not in its `skills`: a link is enough" if i not in skills
         else "it is in `after_ac` too" if i in shut else "no other problem teaches it" if not _taught_elsewhere(i, slug) else None] if why]
     errors += [f"{slug}: after_ac names {i}, which no page links" for i in sorted(set(shut) - linked)]
+    return errors
+
+
+def _hint_errors(slug: str) -> list[str]:
+    """The hints of the briefs (F-015): marks that pair, one to three short hints, none on a page that is read
+    after the checkpoint is passed, and as many in a translation."""
+    errors = []
+    for f in _pages(slug):
+        counts = {}
+        for path in (f, *(t for lang in translations(slug) if (t := translated(f, lang)) != f)):
+            where, text = path.relative_to(PROBLEMS), path.read_text(encoding="utf8")
+            blocks = [HINT.split(b) for b in HINTS.findall(text)]
+            if len(blocks) != len(HINT_MARK.findall(text)) - sum(len(b) - 1 for b in blocks) - len(blocks):
+                errors.append(f"{where}: a hint mark without its pair: `<!-- hints -->`, `<!-- hint -->` between two, `<!-- /hints -->`, each on a line of its own")
+                continue
+            if blocks and f.name == "after.md":
+                errors.append(f"{where}: hints belong in the brief")
+            for hints in blocks:
+                if not 1 <= len(hints) <= 3:
+                    errors.append(f"{where}: {len(hints)} hints in one place, more than 3")
+                limit = HINT_WORDS * (1 if path == f else 1.4)  # Vietnamese writes a word per syllable
+                errors += [f"{where}: hint {i} is empty" if not h.strip() else f"{where}: hint {i} has {shorts.words(h)} words, more than {limit:.0f}"
+                           for i, h in enumerate(hints, 1) if not h.strip() or shorts.words(h) > limit]
+            counts[path] = [len(b) for b in blocks]
+        if len({str(c) for c in counts.values()}) > 1:
+            errors.append(f"{f.relative_to(PROBLEMS)}: its translation has other hints than the English")
     return errors
 
 

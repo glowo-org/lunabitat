@@ -23,3 +23,12 @@ test('a concept is a button, shut while it would give the solution away', () => 
 	assert.match(renderMarkdown('the [dot product](concept:dot-product)'), /<span role="button"[^>]*data-concept="dot-product">dot product<\/span>/);
 	assert.match(renderMarkdown('[x](concept:otsu)', {}, new Set(['otsu'])), /data-concept="otsu" data-shut/);
 });
+
+test('hints follow the question closed, one after the other, with formulas and concepts in them', () => {
+	const html = renderMarkdown('Find $x$.\n\n<!-- hints -->\nLook at the [foot](concept:foot).\n\n<!-- hint -->\nMeasure from $A$.\n<!-- /hints -->\n\nMore text.');
+	assert.match(html, /<div class="hints"><details><summary>Hint \(1\/2\)<\/summary><p>Look at the <span role="button"/);
+	assert.match(html, /<details><summary>Another hint \(2\/2\)<\/summary><p>Measure from <span class="katex">/);
+	assert.match(html, /<\/details><\/div>\s*<p>More text\.<\/p>/);
+	assert.doesNotMatch(html, /<details open|<!--/);
+	assert.match(renderMarkdown('Q\n<!-- hints -->\nOnly one.\n<!-- /hints -->'), /<p>Q<\/p>\s*<div class="hints"><details><summary>Hint<\/summary><p>Only one\.<\/p>\s*<\/details><\/div>/);
+});
