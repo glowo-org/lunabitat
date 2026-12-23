@@ -4,6 +4,7 @@ import { shutBy } from '$lib/server/concepts';
 import { requireUser } from '$lib/server/guard';
 import { renderMarkdown } from '$lib/server/markdown';
 import { contentLang } from '$lib/server/lang';
+import { mentionsFor } from '$lib/server/mentions';
 import { checkpointOf, deliverable, getProblem, getSamples, listProblems, localize, similarTo } from '$lib/server/problems';
 import { solvedSlugs } from '$lib/server/submissions';
 import type { ContentLang, Problem } from '$lib/types';
@@ -26,10 +27,11 @@ export const load: PageServerLoad = async ({ params, locals, cookies }) => {
 	if (!listed) error(404, 'Problem not found');
 	const lang = contentLang(cookies);
 	const problem = localize(listed, lang);
+	const solved = await solvedSlugs(user.id);
 	const common = {
 		similar: similarTo(problem, await listProblems()),
 		recent: await listEntries(user.id, problem.slug, 5),
-		html: renderMarkdown(problem.statement, problem.figures, shutBy(listed, (await solvedSlugs(user.id)).has(listed.slug))),
+		html: renderMarkdown(problem.statement, problem.figures, shutBy(listed, solved.has(listed.slug)), await mentionsFor(user.id, solved, listed.slug)),
 		warnings: warningsFor(listed, lang)
 	};
 	if (problem.checkpoints?.length) {

@@ -17,6 +17,8 @@ Mathematics writes a point the other way, as a column, and puts a map on its lef
 
 Between the two habits sits one small operation, the **transpose**. It turns rows into columns. That is why vision code is full of `.T`. And a `.T` that is missing, or in the wrong place, gives numbers that look just as good as the right ones.
 
-You need the dot product, and a matrix times a vector, as in *Where the Basis Lands*. The product of two matrices and the transpose are defined on the way. You do everything by hand, with small whole numbers: you type numbers, vectors and matrices into a form, and every attempt gets new numbers.
+So it is not enough to try until the code runs. The goal of this problem is to know where each `.T` goes, and why. You take formulas written for columns, and find out what becomes of them when the data comes in rows. You do it by hand, on small whole numbers, so that you see what every step does.
+
+You need the [dot product](concept:dot-product), and a [matrix times a vector](concept:matrix-vector), as in *Where the Basis Lands*. The product of two matrices and the transpose are defined on the way. You type numbers, vectors and matrices into a form, and every attempt gets new numbers.
 
 Vectors are columns unless a page says otherwise, a point $(x, y)$ of the plane has $x$ first, and rows and columns are counted from 1.

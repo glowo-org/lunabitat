@@ -6,11 +6,19 @@ summary: A trial on three linear-algebra problems is done and on main (PR 54); t
 level: tech
 status: blocked
 links: [D-022, F-010, F-014, W-016, W-021]
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 **Goal**: the owner (2026-12-22, night): no linear-algebra problem had been shortened yet. They chose the two practice problems of `matrix-product` to judge, the skill they learn next, and `split-along-a-line`, which they were solving.
 
-**Trial, on `main`** (PR 54), words and figures: `split-along-a-line` 2448 to 1515, 20 to 14; `rows-and-transposes` 4243 to 2017, 17 to 9; `rotate-about-centre` 4810 to 2479, 18 to 10. New concept `dot-product`. Numbers, answers and locked variants are unchanged. **Waits for the owner's judgement.**
+**Trial, on `main`** (PR 54), words and figures: `split-along-a-line` 2448 to 1515, 20 to 14; `rows-and-transposes` 4243 to 2017, 17 to 9; `rotate-about-centre` 4810 to 2479, 18 to 10. New concept `dot-product`. Numbers, answers and locked variants are unchanged.
+
+**The owner's judgement** (2026-12-23): `split-along-a-line`, solved, is good. `rows-and-transposes`, only its first page read so far, had two faults:
+1. It says "You need the dot product, and a matrix times a vector" and links neither. So: what a page says the learner needs to know is a button there, whatever its rating.
+2. It gives the setting and never says what the problem is for or what one does in it, as `split-along-a-line` does ("In this problem you make that move by hand"). So: one sentence of that kind, still without listing the checkpoints.
+   The first try ("where the transpose belongs, and what it does to a product of matrices and to a dot product") was turned down the same day: its second half comes from nowhere for somebody who has not started, and says neither what it is nor why to learn it. It was the list of checkpoints in disguise. The opening shows the whole picture, the most general one, and the goal; the details are found on the way. The second try, one goal ("know where each `.T` goes, and why"), is approved: it is the model for the others.
+3. Wished for: a problem named on a page is a link that opens in a new tab, with a mark for solved, tried or not done.
+
+**Done** on the branch `claude/problem-links` (2026-12-23, pushed with a PR on the owner's word): 3 for every page (`*Title*` in italics, as all 466 mentions are written; `web/src/lib/server/mentions.ts`), 1 and 2 on `rows-and-transposes`, 1 on `rotate-about-centre` (its rule $(AB)x = A(Bx)$ is left to the link to the problem: the concept `matrix-product` tells the lesson of checkpoint 1). Both rules are in the trial brief and in `problems/AUTHORING.md`. The other linear-algebra problems still say "You need …" without buttons: they get them when they are shortened. The rest of `rows-and-transposes` and `rotate-about-centre` still **wait for the owner's judgement**.
 
 **The brief is new**: `shorten-steps.md`, `shorten-steps-review.md`, `count-steps.py` in `data/drafts/briefs-steps/` on the dev machine; once the owner approves the three, into `problems/briefs/` with the prompts as sent (this session's transcript, 2026-12-22, 22:40 to 23:10) and a row in its README. These problems were long from the start, so the page itself is the measure: about two thirds for a brief, half for a page after, one lesson and one figure or two per page.
 

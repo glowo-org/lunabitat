@@ -22,6 +22,7 @@ updated: 2026-12-22
 **Next, on the owner's word**: the other tier 1-2 problems the owner has not solved, easiest first; tier 3 (7), whose checkpoints need the brief of W-023; then those already solved (22). The page scan names `least-squares` on eight more pages.
 
 **Asked, no answer yet** (my proposal in brackets):
+0. To ask before the next batch: `shorten.md` still says that what a much easier problem teaches is named without a link; the owner's word on `rows-and-transposes` (W-023) suggests an exception for what the page says one needs to know [add it].
 1. `histogram-equalization`: no test catches `np.round`, which the page warns of; it passes all 9 [add `[[10, 20, 30, 30, 30, 30, 30]]` and a wrong solution].
 2. Helpers for `judge/draw.py` and verify that agents asked for [add them before the next batch]: a pixel array as an embedded picture and as grey cells, a histogram, a chart with two scales; a wrapped caption of `row(...)` needs about 19 px between its lines; `Space.camera` without the small triangle; `Plane.place` telling when every spot is bad; a check for words cut off at the edge of a drawing; `verify <slug>` printing only that problem's complaints. Full list: `data/drafts/briefs-pr42/draw-wishes.md`.
 

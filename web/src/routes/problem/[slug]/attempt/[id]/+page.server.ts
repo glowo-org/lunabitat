@@ -4,6 +4,7 @@ import { attemptPages, finishAttempt, getAttempt, landingPage, pageHtml, rubricH
 import { shutBy } from '$lib/server/concepts';
 import { requireUser } from '$lib/server/guard';
 import { contentLang } from '$lib/server/lang';
+import { mentionsFor } from '$lib/server/mentions';
 import { getPage, getProblem, getSamples, localize, needsPage, starterCode, withPage } from '$lib/server/problems';
 import type { ContentLang } from '$lib/types';
 import { getSubmission, onlineWorkers, solvedSlugs } from '$lib/server/submissions';
@@ -42,13 +43,14 @@ export const load: PageServerLoad = async ({ params, locals, url, cookies }) => 
 	const closed = attempt.finished ? 'finished' : k < attempt.current ? 'passed' : attempt.pending ? 'pending' : null;
 	const shownId = page.kind === 'submit' && closed ? here.at(-1)?.id : undefined;
 	const shown = shownId ? await getSubmission(shownId, user.id) : null;
+	const solved = await solvedSlugs(user.id);
 	return {
 		attempt,
 		pages,
 		index,
 		// the checkpoints' titles in the content language (the layout's problem is the English one)
 		titles: problem.checkpoints!.map((c) => c.title),
-		html: pageHtml(problem, page, shutBy(listed, (await solvedSlugs(user.id)).has(listed.slug))),
+		html: pageHtml(problem, page, shutBy(listed, solved.has(listed.slug)), await mentionsFor(user.id, solved, listed.slug)),
 		step: c ? { index: k, title: c.title, kind: c.kind, entry: c.entry, libraries: c.libraries, time_budget: c.time_budget, needs: c.needs, fields: c.fields } : null,
 		starter: page.kind === 'submit' && !closed ? starterCode(problem, k) : null,
 		// A text checkpoint shows its rubric where the answer is written (D-012).
