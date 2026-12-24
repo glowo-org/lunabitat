@@ -32,4 +32,4 @@ Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho 
 
 Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Least squares*.
 
-Khối tiếp theo là *Eigenvalues and eigenvectors*, tức trị riêng và vectơ riêng. Chỉ từ ma trận $A^\top A$, chúng cho biết một cửa sổ có theo dõi được hay không. *Harris Corner Response* được xây dựng trên ý tưởng đó.
+Khối tiếp theo là *Eigenvalues and eigenvectors*, tức trị riêng và vectơ riêng, bắt đầu với bài *Directions That Stay*. Chỉ từ ma trận $A^\top A$, các trị riêng cho biết một cửa sổ có theo dõi được hay không. *Harris Corner Response* được xây dựng trên ý tưởng đó.

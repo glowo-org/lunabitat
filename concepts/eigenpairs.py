@@ -39,7 +39,7 @@ $$
 Both rows say $x = 2y$ (one nonzero row is enough), so $v_1 = (2, 1)$. Likewise, $\lambda = -1$ gives $v_2 = (1, 2)$.
 
 **The trap.** The row $(1, -2)$ is an equation, not the eigenvector. Check yours: $A v_1 = (4, 2) = 2 v_1$.""",
-    "vi": r"""**Vectơ riêng (eigenvector)** của một ma trận vuông $A$ là một vectơ $v$, khác 0, mà $A$ chỉ kéo dài ra hoặc co ngắn lại. Số nhân đó là **trị riêng (eigenvalue)** $\lambda$ của nó:
+    "vi": r"""**Vectơ riêng (eigenvector)** của một ma trận vuông $A$ là một vectơ $v$, khác 0, mà $A$ chỉ kéo dài ra hoặc co ngắn lại. Hệ số đó là **trị riêng (eigenvalue)** $\lambda$ của nó:
 
 $$
 Av = \lambda v
