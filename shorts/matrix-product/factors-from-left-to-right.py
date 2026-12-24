@@ -41,8 +41,6 @@ WHY = {
     "vi": "Vectơ đứng bên phải, nên ma trận sát nó tác động trước: $M = {{ factors | join }}$. Đọc một tích từ phải sang trái thì gặp các bước theo đúng thứ tự.",
 }
 HINTS = [
-    {"en": "The matrix of the first step multiplies $x$. On which side of the result does the next matrix go?",
-     "vi": "Ma trận của bước đầu nhân với $x$. Ma trận của bước tiếp theo đứng ở bên nào của kết quả?"},
-    {"en": "Each new matrix goes on the left of what you already have: after two steps, that is ${{ acts[1] }}({{ acts[0] }}x)$.",
-     "vi": "Mỗi bước mới nhân vào bên trái của kết quả đang có: sau hai bước ta được ${{ acts[1] }}({{ acts[0] }}x)$."},
+    {"en": "Which matrix stands right next to $x$?", "vi": "Ma trận nào đứng sát $x$?"},
+    {"en": "Nest them: each new step wraps around the ones before.", "vi": "Lồng vào nhau: mỗi bước mới bọc ra ngoài các bước trước."},
 ]

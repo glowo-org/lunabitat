@@ -42,8 +42,6 @@ WHY = {
     "vi": "Tấm gương giữ nguyên $p$ và lật phần còn lại $r = v - p$. Vậy ảnh là $p - r = 2p - v$: ở phía bên kia đường thẳng, cách nó đúng bằng $v$.",
 }
 HINTS = [
-    {"en": "Split $v$ into $p$ and the rest $v - p$. What does the mirror do to each part?",
-     "vi": "Tách $v$ thành $p$ và phần còn lại $v - p$. Tấm gương làm gì với từng phần?"},
-    {"en": "The part along the line stays and the other part turns around. So start at $p$ and subtract $v - p$.",
-     "vi": "Phần dọc theo đường thẳng giữ nguyên, phần kia đổi chiều. Vậy hãy đi từ $p$ rồi trừ đi $v - p$."},
+    {"en": "Split $v$: along the line, and across it.", "vi": "Tách $v$: phần dọc đường thẳng, phần vuông góc với nó."},
+    {"en": "The mirror changes only one of the two parts.", "vi": "Gương chỉ làm đổi một trong hai phần."},
 ]

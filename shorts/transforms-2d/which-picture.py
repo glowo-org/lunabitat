@@ -69,6 +69,6 @@ WHY = {
     "vi": "Theo dõi hai hướng. Các nét ngang của chữ F nằm theo $(1, 0)$, nên giờ chúng nằm theo cột thứ nhất, $({{ M[0][0] }}, {{ M[1][0] }})$. Nét đứng nằm theo cột thứ hai, $({{ M[0][1] }}, {{ M[1][1] }})$.",
 }
 HINTS = [
-    {"en": "The arms of the F point along $(1, 0)$ and its stem along $(0, 1)$. Where does the matrix send these two directions?", "vi": "Các nét ngang của chữ F hướng theo $(1, 0)$, nét đứng hướng theo $(0, 1)$. Ma trận đưa hai hướng đó tới đâu?"},
-    {"en": "Read the columns: the arms now point along $({{ M[0][0] }}, {{ M[1][0] }})$, the stem along $({{ M[0][1] }}, {{ M[1][1] }})$.", "vi": "Đọc các cột: giờ các nét ngang hướng theo $({{ M[0][0] }}, {{ M[1][0] }})$, nét đứng hướng theo $({{ M[0][1] }}, {{ M[1][1] }})$."},
+    {"en": "Watch two directions: the stem and the arms.", "vi": "Theo dõi hai hướng: nét đứng và nét ngang."},
+    {"en": "The columns of the matrix say where those two go.", "vi": "Các cột của ma trận cho biết hai hướng đó đi đâu."},
 ]

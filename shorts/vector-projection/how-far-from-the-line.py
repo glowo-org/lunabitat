@@ -36,8 +36,5 @@ WHY = {
     "vi": "Khoảng cách là độ dài của phần còn lại $r = v - p$. Hai phần $p$ và $r$ vuông góc với nhau, nên ${{ along }}^2 + \\lVert r \\rVert^2 = {{ v }}^2$, và $\\lVert r \\rVert = {{ far }}$.",
 }
 HINTS = [
-    {"en": "Draw $v$, its projection, and the piece that joins their tips. What angle does that piece make with the line?",
-     "vi": "Vẽ $v$, hình chiếu của nó và đoạn nối hai đầu mút của chúng. Đoạn đó tạo với đường thẳng góc bao nhiêu?"},
-    {"en": "It is a right angle, so $v$ is the longest side of a right triangle. Use Pythagoras for the missing side.",
-     "vi": "Đó là góc vuông, nên $v$ là cạnh dài nhất của một tam giác vuông. Dùng Pythagoras để tìm cạnh còn thiếu."},
+    {"en": "$v$, its shadow and the gap make what shape?", "vi": "$v$, cái bóng và đoạn nối tạo thành hình gì?"},
 ]

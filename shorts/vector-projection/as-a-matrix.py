@@ -43,8 +43,6 @@ WHY = {
     "vi": "Các cột cho biết $(1, 0)$ và $(0, 1)$ rơi vào đâu. Hình chiếu của $(1, 0)$ là $\\tfrac{ {{ d[0] }} }{ {{ dd }} }\\,d = ({{ first[0] | num }}, {{ first[1] | num }})$. Đó là cột thứ nhất.",
 }
 HINTS = [
-    {"en": "The columns of a matrix show where $(1, 0)$ and $(0, 1)$ land. Where should a projection send $(1, 0)$?",
-     "vi": "Các cột của ma trận cho biết $(1, 0)$ và $(0, 1)$ rơi vào đâu. Hình chiếu phải đưa $(1, 0)$ tới đâu?"},
-    {"en": "It goes to $\\frac{v \\cdot d}{d \\cdot d}\\,d$ with $v = (1, 0)$, and here $d \\cdot d = {{ dd }}$.",
-     "vi": "Nó tới $\\frac{v \\cdot d}{d \\cdot d}\\,d$ với $v = (1, 0)$, và ở đây $d \\cdot d = {{ dd }}$."},
+    {"en": "Where must $(1, 0)$ land?", "vi": "$(1, 0)$ phải rơi vào đâu?"},
+    {"en": "Its shadow on $d$, and $d$ is not a unit arrow.", "vi": "Bóng của nó trên $d$, mà $d$ không phải vectơ đơn vị."},
 ]

@@ -48,8 +48,6 @@ WHY = {
     "vi": "Mỗi phần tử của $Ax$ là tích vô hướng của một hàng với $x$, tức là hai độ dài nhân với cosin của góc. Cả hai độ dài đều bằng 1, nên phần tử đó chính là cosin. Cosin lớn nhất, {{ best | num }}, ứng với góc nhỏ nhất.",
 }
 HINTS = [
-    {"en": "What does each entry of $Ax$ tell you about one row and $x$?",
-     "vi": "Mỗi phần tử của $Ax$ cho bạn biết gì về một hàng và $x$?"},
-    {"en": "All lengths are 1, so each entry is the cosine of one row's angle with $x$. Which cosine means the smallest angle?",
-     "vi": "Mọi độ dài đều bằng 1, nên mỗi phần tử là cosin của góc giữa một hàng và $x$. Cosin nào ứng với góc nhỏ nhất?"},
+    {"en": "All lengths 1: what is row $\\cdot$ $x$?", "vi": "Mọi độ dài bằng 1: hàng $\\cdot$ $x$ là gì?"},
+    {"en": "Cosine of $0^\\circ$, of $90^\\circ$, of $180^\\circ$?", "vi": "Cosin của $0^\\circ$, của $90^\\circ$, của $180^\\circ$?"},
 ]

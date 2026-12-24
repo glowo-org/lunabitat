@@ -36,6 +36,6 @@ WHY = {
     "vi": r"$Ax$ là $({{ x[0] }})\,a_1 + ({{ x[1] }})\,a_2 = 0$. Chuyển vế số hạng có $-1$, bạn được $a_{{ big }} = {{ k }}\,a_{{ small }}$: hai cột song song.",
 }
 HINTS = [
-    {"en": "Write $Ax$ as a combination of the columns $a_1$ and $a_2$. Which weights do they get?", "vi": "Hãy viết $Ax$ thành tổ hợp của hai cột $a_1$ và $a_2$. Mỗi cột có hệ số bao nhiêu?"},
-    {"en": "You get $({{ x[0] }})\\,a_1 + ({{ x[1] }})\\,a_2 = 0$. Move the term with $-1$ to the other side.", "vi": "Bạn được $({{ x[0] }})\\,a_1 + ({{ x[1] }})\\,a_2 = 0$. Hãy chuyển số hạng có $-1$ sang vế kia."},
+    {"en": "$Ax$, spelled out with $a_1$ and $a_2$.", "vi": "$Ax$, viết ra theo $a_1$ và $a_2$."},
+    {"en": "To cancel with those weights, which column must be longer?", "vi": "Để triệt tiêu với hai hệ số đó, cột nào phải dài hơn?"},
 ]

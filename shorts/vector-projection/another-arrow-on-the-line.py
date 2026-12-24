@@ -37,8 +37,6 @@ WHY = {
     "vi": "Hai mũi tên nằm trên cùng một đường thẳng, nên hình chiếu vẫn là cùng một vectơ: $t\\,e = {{ c }}\\,d$. Với $e = {{ k }}\\,d$ thì $t = {{ t | num }}$.",
 }
 HINTS = [
-    {"en": "Does the projection itself change when you use another arrow on the same line?",
-     "vi": "Khi dùng một mũi tên khác trên cùng đường thẳng, bản thân hình chiếu có thay đổi không?"},
-    {"en": "The projection is still the vector ${{ c }}\\,d$. Write it as a multiple of $e = {{ k }}\\,d$.",
-     "vi": "Hình chiếu vẫn là vectơ ${{ c }}\\,d$. Hãy viết nó thành một bội của $e = {{ k }}\\,d$."},
+    {"en": "Does the shadow care which arrow marks the line?", "vi": "Cái bóng có phụ thuộc vào mũi tên đánh dấu đường thẳng không?"},
+    {"en": "One and the same vector, written with $d$, then with $e$.", "vi": "Cùng một vectơ, viết theo $d$, rồi viết theo $e$."},
 ]

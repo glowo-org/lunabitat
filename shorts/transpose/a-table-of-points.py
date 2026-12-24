@@ -46,8 +46,6 @@ WHY = {
     "vi": "{% if rows %}Mỗi hàng của bảng là $p^\\top$, và $(Mp)^\\top = p^\\top M^\\top$. Vậy ma trận đứng bên phải bảng, ở dạng chuyển vị.{% else %}Mỗi cột của bảng là một điểm $p$, và tích cho ra $Mp$ theo từng cột. Không phải chuyển vị gì cả.{% endif %}",
 }
 HINTS = [
-    {"en": "{% if rows %}The map wants a column, but each point here is a row. How is that row related to $p$?{% else %}How is one point written in this table: the way $Mp$ expects it, or turned over?{% endif %}",
-     "vi": "{% if rows %}Ánh xạ cần một cột, còn mỗi điểm ở đây là một hàng. Hàng đó liên hệ thế nào với $p$?{% else %}Trong bảng này, một điểm được viết đúng như $Mp$ cần, hay bị xoay ngang thành hàng?{% endif %}"},
-    {"en": "{% if rows %}A row of `P` is $p^\\top$. Transpose $Mp$ to see what must be done to that row.{% else %}In a matrix product, each column of the right factor is multiplied by the left factor, on its own.{% endif %}",
-     "vi": "{% if rows %}Một hàng của `P` là $p^\\top$. Chuyển vị $Mp$ để thấy phải làm gì với hàng đó.{% else %}Trong một tích ma trận, mỗi cột của thừa số bên phải được nhân riêng với thừa số bên trái.{% endif %}"},
+    {"en": "{% if rows %}Each row is a point lying down: $p^\\top$.{% else %}Each column is a point, standing just like $p$.{% endif %}", "vi": "{% if rows %}Mỗi hàng là một điểm nằm ngang: $p^\\top$.{% else %}Mỗi cột là một điểm, đứng đúng như $p$.{% endif %}"},
+    {"en": "{% if rows %}So what does $(Mp)^\\top$ look like?{% else %}A matrix product treats the right factor column by column.{% endif %}", "vi": "{% if rows %}Vậy $(Mp)^\\top$ viết ra thế nào?{% else %}Phép nhân ma trận xử lý thừa số bên phải theo từng cột.{% endif %}"},
 ]

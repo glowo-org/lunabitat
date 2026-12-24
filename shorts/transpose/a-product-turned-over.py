@@ -48,8 +48,6 @@ WHY = {
     "vi": "Chuyển vị từng thừa số và đảo ngược thứ tự: $(AB)^\\top = B^\\top A^\\top$. Chuyển vị hai lần thì như cũ, nên ${{ k }}^\\top$ trở thành ${{ k }}$.",
 }
 HINTS = [
-    {"en": "When you transpose a product, what happens to each factor, and what happens to their order?",
-     "vi": "Khi chuyển vị một tích, điều gì xảy ra với từng thừa số, và với thứ tự của chúng?"},
-    {"en": "Follow $(XY)^\\top = Y^\\top X^\\top$, also for longer products. Two transposes on one matrix cancel.",
-     "vi": "Làm theo $(XY)^\\top = Y^\\top X^\\top$, tích dài hơn cũng vậy. Hai lần chuyển vị trên một ma trận thì triệt tiêu nhau."},
+    {"en": "Transposing a product: what about the order?", "vi": "Chuyển vị một tích: thứ tự thì sao?"},
+    {"en": "And ${{ k }}$, transposed twice?", "vi": "Còn ${{ k }}$, bị chuyển vị hai lần thì sao?"},
 ]

@@ -45,8 +45,6 @@ WHY = {
     "vi": "Dòng đúng là `{{ fixed }}`. {% if bad < 2 %}Hãy tính mọi thứ từ $A$: đường thẳng có hướng $B - A$, và điểm nằm ở $Q - A$.{% elif bad == 2 %}Bóng của $w$ trên $e$ bằng $(w \\cdot e)/(e \\cdot e)$ nhân với $e$.{% else %}Khoảng cách là độ dài phần của $w$ vuông góc với đường thẳng.{% endif %}",
 }
 HINTS = [
-    {"en": "Draw the line, $Q$ and the shadow. For each line of code, say what arrow or length it should give.",
-     "vi": "Vẽ đường thẳng, điểm $Q$ và cái bóng. Với mỗi dòng code, hãy nói nó phải cho ra mũi tên hay độ dài nào."},
-    {"en": "Compare with this: both arrows start at $A$, the shadow is $\\frac{w \\cdot e}{e \\cdot e}\\,e$, and the distance is the length of what remains of $w$.",
-     "vi": "So với điều này: cả hai mũi tên xuất phát từ $A$, cái bóng là $\\frac{w \\cdot e}{e \\cdot e}\\,e$, khoảng cách là độ dài phần còn lại của $w$."},
+    {"en": "Think with $A$ as the origin.", "vi": "Nghĩ với $A$ là gốc toạ độ."},
+    {"en": "The foot of the perpendicular from $Q$: its formula, then the gap.", "vi": "Chân đường vuông góc hạ từ $Q$: công thức của nó, rồi đến khoảng hở."},
 ]

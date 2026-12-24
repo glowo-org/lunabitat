@@ -46,8 +46,6 @@ WHY = {
     "vi": "Cột {{ j }} của $AB$ là $A$ nhân với cột {{ j }} của $B$. Ma trận nhân vectơ là tổ hợp các cột của $A$, ở đây với các hệ số ${{ weights[0] }}$ và ${{ weights[1] }}$.",
 }
 HINTS = [
-    {"en": "Column {{ j }} of $AB$ is $A$ times one vector. Which vector?",
-     "vi": "Cột {{ j }} của $AB$ là $A$ nhân với một vectơ. Vectơ nào?"},
-    {"en": "Take column {{ j }} of $B$. Its entries are the weights: the top one goes with $a_1$, the bottom one with $a_2$.",
-     "vi": "Lấy cột {{ j }} của $B$. Các phần tử của nó là hệ số: số trên đi với $a_1$, số dưới đi với $a_2$."},
+    {"en": "Column {{ j }}: $A$ times what?", "vi": "Cột {{ j }}: $A$ nhân với cái gì?"},
+    {"en": "A matrix times a vector is a mix of its columns.", "vi": "Ma trận nhân vectơ là tổ hợp các cột của nó."},
 ]

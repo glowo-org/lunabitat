@@ -45,8 +45,6 @@ WHY = {
     "vi": "Khai triển ra: $(a - b) \\cdot (a - b) = a \\cdot a - 2\\,a \\cdot b + b \\cdot b = {{ aa }} - {{ 2 * ab }} + {{ bb }} = {{ squared }}$. Khoảng cách là căn bậc hai của số này.",
 }
 HINTS = [
-    {"en": "You do not need the entries. Can the squared length of $a - b$ be written as a dot product?",
-     "vi": "Không cần biết các phần tử. Bình phương độ dài của $a - b$ có viết được thành một tích vô hướng không?"},
-    {"en": "Multiply out $(a - b) \\cdot (a - b)$ like brackets with numbers, and count every $a \\cdot b$. Then take the square root.",
-     "vi": "Khai triển $(a - b) \\cdot (a - b)$ như với các số, và đếm đủ mọi $a \\cdot b$. Rồi lấy căn bậc hai."},
+    {"en": "The distance squared, as a dot product?", "vi": "Bình phương khoảng cách viết thành tích vô hướng?"},
+    {"en": "Expand it like brackets with numbers: how many cross terms?", "vi": "Khai triển như nhân hai ngoặc số: có mấy hạng tử chéo?"},
 ]

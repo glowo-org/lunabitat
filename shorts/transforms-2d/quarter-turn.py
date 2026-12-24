@@ -35,6 +35,6 @@ WHY = {
     "vi": "{% if left %}$(1, 0)$ tới $(0, 1)$ và $(0, 1)$ tới $(-1, 0)$, nên $(x, y)$ tới $(-y, x)${% else %}$(1, 0)$ tới $(0, -1)$ và $(0, 1)$ tới $(1, 0)$, nên $(x, y)$ tới $(y, -x)${% endif %}: ở đây là $({{ land | join(', ') }})$.",
 }
 HINTS = [
-    {"en": "Try the turn on easy points first. Where do $(1, 0)$ and $(0, 1)$ land?", "vi": "Hãy thử phép quay với các điểm dễ trước. $(1, 0)$ và $(0, 1)$ rơi vào đâu?"},
-    {"en": "In a quarter turn the two coordinates change places, and one of them changes its sign. A quick sketch shows which one.", "vi": "Khi quay một phần tư vòng, hai toạ độ đổi chỗ cho nhau, và một trong hai đổi dấu. Vẽ nhanh ra là thấy số nào."},
+    {"en": "Picture the arrow after the turn: which quadrant?", "vi": "Hình dung mũi tên sau khi quay: nó nằm ở góc phần tư nào?"},
+    {"en": "Turn its horizontal and vertical parts one at a time.", "vi": "Quay riêng từng phần: phần nằm ngang và phần thẳng đứng của nó."},
 ]

@@ -48,8 +48,6 @@ WHY = {
     "vi": "$a \\cdot b = {{ dot }}$, và hai độ dài là {{ la }} và {{ lb }}. Vậy cosin bằng ${{ dot }} / ({{ la }} \\cdot {{ lb }}) = {{ cos | num }}$. Số này luôn nằm giữa $-1$ và $1$.",
 }
 HINTS = [
-    {"en": "The cosine is the dot product divided by both lengths. Work out those three numbers first.",
-     "vi": "Cosin bằng tích vô hướng chia cho cả hai độ dài. Hãy tính ba số đó trước."},
-    {"en": "$a \\cdot b = {{ dot }}$ and $\\lVert a \\rVert = {{ la }}$. The length of $b$ is the square root of $b \\cdot b$.",
-     "vi": "$a \\cdot b = {{ dot }}$ và $\\lVert a \\rVert = {{ la }}$. Độ dài của $b$ là căn bậc hai của $b \\cdot b$."},
+    {"en": "$a \\cdot b$, measured against both lengths.", "vi": "$a \\cdot b$, so với cả hai độ dài."},
+    {"en": "A length hides inside a vector dotted with itself.", "vi": "Độ dài nằm trong tích vô hướng của một vectơ với chính nó."},
 ]

@@ -47,8 +47,6 @@ WHY = {
     "vi": "Phần còn lại $v - c\\,d$ vuông góc với $d$, nên $v \\cdot d = c\\,(d \\cdot d)$. Ở đây ${{ vd }} = {{ dd }}\\,c$, và $c = {{ c | num }}$.",
 }
 HINTS = [
-    {"en": "The rest $v - c\\,d$ is at a right angle to $d$. What does that say about dot products?",
-     "vi": "Phần còn lại $v - c\\,d$ vuông góc với $d$. Điều đó cho biết gì về các tích vô hướng?"},
-    {"en": "It gives $v \\cdot d = c\\,(d \\cdot d)$. Work out the two dot products and solve for $c$.",
-     "vi": "Ta được $v \\cdot d = c\\,(d \\cdot d)$. Tính hai tích vô hướng rồi giải ra $c$."},
+    {"en": "What is left over meets $d$ at a right angle.", "vi": "Phần còn thừa vuông góc với $d$."},
+    {"en": "$d$ is not a unit arrow.", "vi": "$d$ không phải vectơ đơn vị."},
 ]

@@ -55,6 +55,6 @@ WHY = {
     "vi": "Thử đi: ${{ weights[0][0] }}$ bước dọc theo $a_1$, rồi ${{ weights[0][1] }}$ bước dọc theo $a_2$. Số âm nghĩa là đi ngược chiều mũi tên.",
 }
 HINTS = [
-    {"en": "Walk from the origin to $b$, using only whole steps along $a_1$ and $a_2$. A step against an arrow counts as negative.", "vi": "Đi từ gốc toạ độ tới $b$, chỉ bằng những bước trọn vẹn dọc theo $a_1$ và $a_2$. Bước ngược chiều mũi tên tính là âm."},
-    {"en": "Take one or two steps along $a_1$, forwards or backwards, until $b$ lies exactly in the direction of $a_2$ or against it. Then count the steps along $a_2$.", "vi": "Đi một hoặc hai bước dọc theo $a_1$, xuôi hay ngược, cho tới khi $b$ nằm đúng theo hướng của $a_2$ hoặc ngược hướng đó. Rồi đếm số bước dọc theo $a_2$."},
+    {"en": "A slanted grid built from $a_1$ and $a_2$.", "vi": "Một lưới nghiêng dựng từ $a_1$ và $a_2$."},
+    {"en": "From $b$, slide parallel to $a_1$, onto the line of $a_2$.", "vi": "Từ $b$, trượt song song với $a_1$ về đường thẳng chứa $a_2$."},
 ]

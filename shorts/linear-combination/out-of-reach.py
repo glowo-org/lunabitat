@@ -39,6 +39,6 @@ WHY = {
     "vi": "Cả hai mũi tên đều là bội của $({{ u | join(', ') }})$. Chúng nằm trên cùng một đường thẳng, và chỉ các bội của vectơ đó nằm trên nó.",
 }
 HINTS = [
-    {"en": "Look at the two arrows first. Do they really point along two different lines?", "vi": "Trước hết hãy nhìn hai mũi tên. Chúng có thật sự nằm trên hai đường thẳng khác nhau không?"},
-    {"en": "Both are multiples of $({{ u | join(', ') }})$. So every walk ends at a multiple of it, too.", "vi": "Cả hai đều là bội của $({{ u | join(', ') }})$. Nên đi kiểu gì cũng dừng ở một bội của nó."},
+    {"en": "Do $a_1$ and $a_2$ really point differently?", "vi": "$a_1$ và $a_2$ có thật sự khác phương?"},
+    {"en": "The one small step that both of them repeat.", "vi": "Một bước nhỏ mà cả hai cùng lặp lại."},
 ]

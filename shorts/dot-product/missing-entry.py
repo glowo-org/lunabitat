@@ -40,8 +40,5 @@ WHY = {
     "vi": "Vuông góc nghĩa là tích vô hướng bằng 0. Hai tích kia cộng lại bằng ${{ rest }}$, nên $({{ ak }})\\,t$ phải bằng ${{ undivided }}$, và $t = {{ t }}$.",
 }
 HINTS = [
-    {"en": "What is the dot product of two vectors that are at a right angle?",
-     "vi": "Hai vectơ vuông góc với nhau thì tích vô hướng của chúng bằng bao nhiêu?"},
-    {"en": "The two products without $t$ add up to ${{ rest }}$. What must the product with $t$ be, so that all three give $0$?",
-     "vi": "Hai tích không chứa $t$ cộng lại bằng ${{ rest }}$. Tích có chứa $t$ phải bằng bao nhiêu để cả ba cộng lại bằng $0$?"},
+    {"en": "Right angle: what is $a \\cdot b$?", "vi": "Góc vuông: $a \\cdot b$ bằng mấy?"},
 ]
