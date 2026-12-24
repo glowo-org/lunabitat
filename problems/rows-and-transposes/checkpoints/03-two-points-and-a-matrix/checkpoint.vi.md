@@ -42,8 +42,8 @@ Hãy tìm $l$.
 - $l$: ba phần tử của nó từ trên xuống dưới. Phương trình xác định cả độ dài và dấu của nó, nên một bội của nó không được chấp nhận.
 
 <!-- hints -->
-Với $l$: trong $x'^\top F y$ bạn được chọn nhân tích nào trước. Chọn cách nào thì $y$ đứng riêng một mình? Và phần đứng trước nó có bao nhiêu hàng, bao nhiêu cột?
+Với $l$: đặt ngoặc khác đi trong $x'^\top F y$?
 
 <!-- hint -->
-$(x'^\top F)\,y$ là một hàng nhân với $y$, và bạn vừa đọc rằng $a^\top b = a \cdot b$. Vậy $l$ phải chứa gì để $l \cdot y$ bằng hàng đó nhân với $y$, với mọi $y$?
+$x'^\top F$ là hàng, còn $l$ là cột.
 <!-- /hints -->

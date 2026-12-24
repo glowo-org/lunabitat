@@ -34,16 +34,16 @@ Your line passes through $A = ({{ A | join(', ') }})$ and $B = ({{ B | join(', '
 
 {% if mode == "forward" -%}
 <!-- hints -->
-For the distance: you have just split a vector into its shadow and the rest. Could this distance be the length of such a rest? Then you need no equation of the line.
+The foot of the perpendicular from $Q$ to $AB$?
 
 <!-- hint -->
-This line misses the origin, but it passes through $A$. Move everything by $-A$: no distance changes. Now what plays the role of $v$, and what plays the role of $d$?
+Try $A$ as the origin.
 <!-- /hints -->
 {%- else -%}
 <!-- hints -->
-For the distance, find $t$ first. You know $F$, the foot of the perpendicular. What does that tell you about the segment from $F$ to $Q$?
+The angle between $FQ$ and the line?
 
 <!-- hint -->
-That segment meets the line at a right angle, so its dot product with the direction $B - A$ is 0, and only $t$ is unknown there. Then you have $Q$, and you already have the nearest point of the line.
+So which dot product is 0?
 <!-- /hints -->
 {%- endif %}

@@ -41,8 +41,8 @@ Write the single matrix $M$, with three rows and three columns, that does the th
 $M$, entry by entry as you would write it on paper, the last row included.
 
 <!-- hints -->
-Write each of the three steps as a matrix with three rows. Which one meets the pixel $(x, y, 1)$ first? Where must that one stand in the product?
+Which step meets the pixel first?
 
 <!-- hint -->
-Test your $M$ before you submit. A turn about the centre leaves the centre where it is. Where does your $M$ send $(c_x, c_y, 1)$?
+Where must $M$ send the centre?
 <!-- /hints -->

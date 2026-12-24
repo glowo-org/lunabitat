@@ -36,16 +36,16 @@ The line still passes through $A = ({{ A | join(', ') }})$ and $B = ({{ B | join
 
 {% if mode == "forward" -%}
 <!-- hints -->
-Look at your split $v = p + r$. On the way from $v$ to its mirror image, what happens to each of the two pieces?
+What does the mirror do to $p$? And to $r$?
 
 <!-- hint -->
-For $Q'$: the foot of the perpendicular from $Q$ is halfway between $Q$ and $Q'$. You know this foot from the distance: it is $A$ plus the shadow of $Q - A$ on the line.
+The midpoint of $QQ'$?
 <!-- /hints -->
 {%- else -%}
 <!-- hints -->
-Look at your split $v = p + r$. On the way from $v$ to its mirror image, what happens to each of the two pieces?
+What does the mirror do to $p$? And to $r$?
 
 <!-- hint -->
-For $R'$: the line misses the origin, but it passes through $A$. Measure everything from $A$, and this becomes your first mirror question with other vectors. At the end, add $A$ back.
+For $R'$: $A$ as the origin, once more.
 <!-- /hints -->
 {%- endif %}

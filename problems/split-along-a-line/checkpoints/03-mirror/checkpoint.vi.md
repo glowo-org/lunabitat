@@ -34,16 +34,16 @@ Hãy tìm ảnh đối xứng $m$ của $v$ qua đường thẳng đi qua gốc 
 
 {% if mode == "forward" -%}
 <!-- hints -->
-Nhìn lại phép tách $v = p + r$ của bạn. Đi từ $v$ sang ảnh đối xứng của nó thì mỗi phần trong hai phần ấy thay đổi ra sao?
+Tấm gương làm gì với $p$? Với $r$?
 
 <!-- hint -->
-Với $Q'$: chân đường vuông góc hạ từ $Q$ nằm chính giữa $Q$ và $Q'$. Bạn đã biết chân này từ câu khoảng cách: nó là $A$ cộng với cái bóng của $Q - A$ trên đường thẳng.
+Trung điểm của $QQ'$?
 <!-- /hints -->
 {%- else -%}
 <!-- hints -->
-Nhìn lại phép tách $v = p + r$ của bạn. Đi từ $v$ sang ảnh đối xứng của nó thì mỗi phần trong hai phần ấy thay đổi ra sao?
+Tấm gương làm gì với $p$? Với $r$?
 
 <!-- hint -->
-Với $R'$: đường thẳng không đi qua gốc toạ độ, nhưng nó đi qua $A$. Đo mọi thứ từ $A$ thì đây lại là câu lấy đối xứng đầu tiên, với các vectơ khác. Cuối cùng, nhớ cộng $A$ trở lại.
+Với $R'$: lại lấy $A$ làm gốc toạ độ.
 <!-- /hints -->
 {%- endif %}

@@ -44,6 +44,6 @@ WHY = {
     "vi": "IoU bằng {{ share }} chia {{ union }}. NMS giữ A trước và chỉ loại B khi tỉ lệ này vượt {{ t }}.",
 }
 HINTS = [
-    {"en": "Which box does NMS take first? Then work out the IoU of the two boxes from the two areas.", "vi": "NMS lấy hộp nào trước? Sau đó tính IoU của hai hộp từ hai diện tích đã cho."},
-    {"en": "The IoU is {{ share }} divided by {{ union }}. The second box goes only if this is more than {{ t }}; being equal is not enough.", "vi": "IoU bằng {{ share }} chia {{ union }}. Hộp thứ hai chỉ bị loại nếu kết quả lớn hơn {{ t }}; bằng đúng ngưỡng thì chưa bị loại."},
+    {"en": "Which box is taken first?", "vi": "Hộp nào được lấy trước?"},
+    {"en": "The IoU against the threshold?", "vi": "IoU so với ngưỡng?"},
 ]

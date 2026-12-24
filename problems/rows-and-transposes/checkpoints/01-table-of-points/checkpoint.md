@@ -39,10 +39,10 @@ Send every point of the table through the map: compute the table $Q$, laid out l
 $Q$, three rows of two boxes: row $i$ holds the point $M p_i$, with $x$ on the left and $y$ on the right.
 
 <!-- hints -->
-One product can move the whole table. To find it, write one number of $Q$, the $x$ of $M p_1$, as a dot product. Where do its numbers stand in $M$ and in $P$? What does a product $AB$ take from each side?
+One number of $Q$: which row of $M$ meets which row of $P$?
 
 <!-- hint -->
-Row $i$ of a product comes from row $i$ of its left factor. Row $i$ of $Q$ comes from the point in row $i$ of $P$. So which matrix stands on the left? And what must the columns of the other one be?
+$P$ on the left, or on the right?
 <!-- /hints -->
 
 ## Note

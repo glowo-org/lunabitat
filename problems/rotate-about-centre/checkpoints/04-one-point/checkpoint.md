@@ -38,5 +38,5 @@ The point is never stored between the two motions. Still, they act on it one aft
 The two places, each with its $x$, $y$ and $z$ from top to bottom, without the 1 of the homogeneous coordinates.
 
 <!-- hints -->
-Do you need to multiply the two matrices at all? Move the brackets, so that one matrix meets the point first. Which one is it? The other one takes the result from there.
+Other brackets?
 <!-- /hints -->

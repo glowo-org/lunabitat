@@ -25,8 +25,9 @@ $$
 Hình chiếu $p$ của $v$ lên $d$. Gõ trên một dòng; nếu đáp số có nhiều thành phần, hãy cách chúng bằng dấu cách, toạ độ thứ nhất đứng trước.
 
 <!-- hints -->
-Chỉ còn thiếu số $c$, và chính góc vuông xác định nó. Bạn có viết được điều kiện ấy sao cho $c$ là ẩn duy nhất không?
-
-<!-- hint -->
-Viết $r$ thành $v - c\,d$, thay vào $r \cdot d = 0$ rồi giải ra $c$. Vectơ $d$ của bạn không có độ dài 1, và cũng không cần như vậy: bạn không phải tính góc hay căn bậc hai nào.
+$r \cdot d = 0$, viết theo $c$?
 <!-- /hints -->
+
+## Ghi chú
+
+$d$ của bạn không có độ dài 1, và không chỗ nào ở đây đòi hỏi điều đó.

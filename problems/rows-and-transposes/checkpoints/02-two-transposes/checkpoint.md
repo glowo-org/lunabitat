@@ -31,7 +31,10 @@ $$
 $(AB)^\top$, two rows of two boxes, entry by entry as you would write it on paper.
 
 <!-- hints -->
-You need not undo the transposes. Take one entry of $(AB)^\top$, say row 1, column 2. Which entry of $AB$ is it? That is a row of $A$ dotted with a column of $B$. Where do these two stand in the stored matrices?
+One entry of $(AB)^\top$: which row meets which column?
+
+<!-- hint -->
+Where are the rows of $A$ in $A^\top$?
 <!-- /hints -->
 
 ## Note

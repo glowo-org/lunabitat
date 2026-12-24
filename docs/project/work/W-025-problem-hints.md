@@ -16,6 +16,8 @@ The hints are written (Sonnet 5.6, high: 40 of 40 own answers right before it re
 
 An Opus reviewer (xhigh) solved every checkpoint first, all right, and its patch is applied: two hints spoke of a note that stands below the button, one gave a false reason, one obstacle had no hint. The button was tried with mouse and keyboard at 1500 and 390 px, and in a real attempt.
 
-**Waits for the owner**: whether the hints are right, on `split-along-a-line` (solved) and while solving `rows-and-transposes`. If yes: the prompts in `data/drafts/hints/` (`hints.md`, `review.md`, dev machine) go into `problems/briefs/`, F-015 is `shipped`, and the brief of W-023 gets a line on hints, so that a problem gets them as it is shortened.
+**The owner's judgement** (2026-12-24): the first hints were too long and explained too much. A hint shows one idea in a few words (F-015). Rewritten by the orchestrator after the owner's two examples: the three problems, and `shorts/iou` as a trial for Shorts. No agent has read the new ones.
+
+**Waits for the owner**: whether the short ones are right. Then: the hints of the other 20 skills of Shorts, 154 questions, by a Sonnet agent with the new `problems/briefs/shorts-hints.md`, reviewed; `MAX_WORDS["hint"]` in `judge/shorts.py` down from 35 to 15; the prompts in `data/drafts/hints/` into `problems/briefs/`; a line on hints in the brief of W-023.
 
 **Traps**: `rows-and-transposes` is what the owner solves next: do not tell in chat what its checkpoints or hints say. A variant may ask the other way round (`mode`), so a block of hints stands inside each branch.

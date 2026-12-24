@@ -47,6 +47,6 @@ WHY = {
     "vi": "Dòng đúng là `{{ fixed }}`. Phần giao chạy từ mép {{ 'trên' if axis else 'trái' }} lớn hơn đến mép {{ 'dưới' if axis else 'phải' }} nhỏ hơn. Khi có khoảng hở, độ dài đó sẽ âm, nên phải chặn ở 0.",
 }
 HINTS = [
-    {"en": "Picture two boxes that overlap a little, then two with a gap between them. Where does the shared part start, and where does it end?", "vi": "Hình dung hai hộp chồng nhau một chút, rồi hai hộp có khoảng hở ở giữa. Phần giao bắt đầu ở đâu và kết thúc ở đâu?"},
-    {"en": "The shared part starts once both boxes have started, and ends as soon as one of them ends. And what does the last line give when there is a gap?", "vi": "Phần giao bắt đầu khi cả hai hộp đều đã bắt đầu, và kết thúc ngay khi một hộp kết thúc. Còn khi có khoảng hở thì dòng cuối cho kết quả gì?"},
+    {"en": "`max` or `min`?", "vi": "`max` hay `min`?"},
+    {"en": "And two boxes with a gap?", "vi": "Hai hộp cách nhau thì sao?"},
 ]

@@ -48,8 +48,8 @@ The program has a million points to move, so it should multiply the two matrices
 - $t$, the translation of $M$: its three entries from top to bottom.
 
 <!-- hints -->
-Sixteen dot products work, but you can do less. In blocks, each matrix sends a point $X$ to $RX + t$, and its last row $(0, 0, 0, 1)$ only keeps the 1. Where is $X$ after both motions?
+Follow one point $X$ through both.
 
 <!-- hint -->
-Put the whole result of the motion that acts first into the other one, in the place of $X$. Then sort the terms: what multiplies $X$ is your block $R$, and the rest is $t$.
+At the end, what multiplies $X$? What is left?
 <!-- /hints -->

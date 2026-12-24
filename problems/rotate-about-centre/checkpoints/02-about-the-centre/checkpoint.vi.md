@@ -39,8 +39,8 @@ Viết ma trận duy nhất $M$, ba hàng và ba cột, làm ba bước đó the
 $M$, điền từng phần tử như khi bạn viết ra giấy, kể cả hàng cuối.
 
 <!-- hints -->
-Viết mỗi bước trong ba bước thành một ma trận ba hàng. Ma trận nào gặp điểm ảnh $(x, y, 1)$ trước tiên? Nó phải đứng ở đâu trong tích?
+Bước nào gặp điểm ảnh trước?
 
 <!-- hint -->
-Thử $M$ của bạn trước khi nộp. Phép quay quanh tâm giữ tâm ở nguyên chỗ. $M$ của bạn đưa $(c_x, c_y, 1)$ tới đâu?
+$M$ phải đưa tâm tới đâu?
 <!-- /hints -->

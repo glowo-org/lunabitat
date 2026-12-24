@@ -32,16 +32,16 @@ $$
 
 {% if mode == "forward" -%}
 <!-- hints -->
-Về khoảng cách: bạn vừa tách một vectơ thành cái bóng và phần còn lại. Liệu khoảng cách này có phải là độ dài của một phần còn lại như thế? Nếu vậy thì không cần phương trình đường thẳng.
+Chân đường vuông góc của $Q$ trên $AB$?
 
 <!-- hint -->
-Đường thẳng này không đi qua gốc toạ độ, nhưng nó đi qua $A$. Hãy dời mọi thứ theo $-A$: không khoảng cách nào thay đổi. Lúc này cái gì đóng vai $v$, cái gì đóng vai $d$?
+Thử đặt hệ quy chiếu khi $A$ là gốc toạ độ.
 <!-- /hints -->
 {%- else -%}
 <!-- hints -->
-Về khoảng cách, hãy tìm $t$ trước. Bạn biết $F$, chân đường vuông góc. Điều đó cho bạn biết gì về đoạn thẳng từ $F$ tới $Q$?
+Góc giữa $FQ$ và đường thẳng?
 
 <!-- hint -->
-Đoạn đó vuông góc với đường thẳng, nên tích vô hướng của nó với hướng $B - A$ bằng 0, và ở đó chỉ còn $t$ là ẩn. Khi đó bạn có $Q$, còn điểm gần nhất trên đường thẳng thì bạn đã có sẵn.
+Vậy tích vô hướng nào bằng 0?
 <!-- /hints -->
 {%- endif %}
