@@ -28,6 +28,10 @@ Dù bạn chọn độ lợi nào, ở mỗi điểm ảnh vẫn còn lại mộ
 - Độ lợi $g$ làm cho phần dư ngắn nhất có thể: một số nguyên hoặc một phân số.
 - Phần dư $b - g\,a$ của độ lợi đó, theo đúng thứ tự này, giá trị đo được trừ giá trị khớp: điểm ảnh 1 ở ô trên cùng, điểm ảnh 4 ở ô dưới cùng.
 
+<!-- hints -->
+Góc vuông trong hình: tích vô hướng nào bằng 0?
+<!-- /hints -->
+
 ## Ghi chú
 
 Vectơ của bạn có bốn thành phần nên không vẽ được. Nhưng vuông góc thì vẫn là tích vô hướng (dot product) bằng 0.

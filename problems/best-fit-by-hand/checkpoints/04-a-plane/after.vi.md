@@ -10,7 +10,7 @@ Tại $Q$, nó có độ lệch (disparity) ${{ plane.at_q_work }} = {{ plane.at
 
 ## Đo từ trọng tâm thì $h$ biến mất
 
-Phần ghi chú bảo bạn bắt đầu từ phương trình chuẩn thứ ba, ${{ plane.third }}$. Chia nó cho {{ count }}:
+Nên bắt đầu từ phương trình chuẩn thứ ba: ${{ plane.third }}$. Chia nó cho {{ count }}:
 
 $$
 {{ plane.centroid_eq }}

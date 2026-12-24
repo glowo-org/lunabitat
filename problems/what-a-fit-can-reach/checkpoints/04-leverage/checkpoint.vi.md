@@ -23,7 +23,16 @@ Các điểm của bạn là {{ k4.points }}.
 - Bốn đòn bẩy, điểm 1 ở ô trên cùng.
 - Bốn độ dịch, theo cùng thứ tự và có dấu: dương khi hàng khớp dịch xuống phía dưới ảnh, theo chiều $y$ tăng, và âm khi nó dịch lên.
 
+<!-- hints -->
+Checkpoint 3: các cột vuông góc với nhau, cho cùng một mặt phẳng?
+
+<!-- hint -->
+Gram–Schmidt: bắt đầu từ cột nào thì độ dài dễ tính?
+
+<!-- hint -->
+Với các độ dịch: độ thay đổi của $b$, viết thành vectơ?
+<!-- /hints -->
+
 ## Ghi chú
 
-- Công thức của checkpoint 2 vẫn dùng được, nhưng ở đây tính khá dài. Checkpoint 3 có một cách ngắn hơn: dùng các cột vuông góc với nhau cho cùng mặt phẳng đó.
-- Một cách kiểm tra trước khi gửi: bốn đòn bẩy cộng lại đúng bằng 2.
+Một cách kiểm tra trước khi gửi: bốn đòn bẩy cộng lại đúng bằng 2.

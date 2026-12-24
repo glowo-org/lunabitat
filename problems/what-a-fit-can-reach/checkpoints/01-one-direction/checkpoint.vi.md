@@ -32,6 +32,10 @@ Mẫu của bạn không phải mẫu hằng, nên $P$ của bạn là một ma 
 - $P$, cho mẫu của bạn: ba hàng, mỗi hàng ba ô, từng phần tử ở đúng chỗ như khi bạn viết ra giấy.
 - Phần dư $b - P\,b$: điểm ảnh bên trái ở ô trên cùng.
 
+<!-- hints -->
+$P$ làm gì với mảnh ảnh $(1, 0, 0)$?
+<!-- /hints -->
+
 ## Ghi chú
 
 Một cách kiểm tra trước khi gửi: $P\,a$ phải cho lại đúng $a$.

@@ -25,7 +25,16 @@ Your points are {{ k4.points }}.
 - The four leverages, point 1 in the top box.
 - The four moves, in the same order and with their signs: positive when the fitted row moves down the image, where $y$ grows, and negative when it moves up.
 
+<!-- hints -->
+Checkpoint 3: columns at a right angle, for the same plane?
+
+<!-- hint -->
+Gram–Schmidt: which column has the easier length to start with?
+
+<!-- hint -->
+For the moves: the change in $b$, as a vector?
+<!-- /hints -->
+
 ## Note
 
-- The formula of checkpoint 2 works, but it is long here. Checkpoint 3 had a shorter way: columns at a right angle, for the same plane.
-- A check before you send: the four leverages add up to exactly 2.
+A check before you send: the four leverages add up to exactly 2.

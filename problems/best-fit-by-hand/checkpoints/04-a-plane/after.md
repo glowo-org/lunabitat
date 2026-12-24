@@ -10,7 +10,7 @@ At $Q$ it has the disparity ${{ plane.at_q_work }} = {{ plane.at_q }}$.
 
 ## Measured from the centroid, $h$ drops out
 
-The note told you to start with your third normal equation, ${{ plane.third }}$. Divide it by {{ count }}:
+The third normal equation is the one to start from: ${{ plane.third }}$. Divide it by {{ count }}:
 
 $$
 {{ plane.centroid_eq }}

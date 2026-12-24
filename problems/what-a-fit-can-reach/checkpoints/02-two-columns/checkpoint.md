@@ -24,7 +24,13 @@ Again you want one matrix $P$, made of the patterns alone, for which $P\,b$ is t
 - The fitted patch $p = P\,b$: the left pixel in the top box.
 - The leftover $e = b - p$: the left pixel in the top box.
 
+<!-- hints -->
+Leave $b$ as a letter. What is $w$ then?
+
+<!-- hint -->
+The 1 over the determinant: can it wait until the end?
+<!-- /hints -->
+
 ## Note
 
-- Keep the 1 over the determinant outside until the end: then you multiply whole numbers only.
-- A check before you send: each pattern is already in the plane, so $P\,A$ must give $A$ back.
+A check before you send: each pattern is already in the plane, so $P\,A$ must give $A$ back.

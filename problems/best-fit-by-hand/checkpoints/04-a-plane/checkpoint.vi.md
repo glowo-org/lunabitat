@@ -23,6 +23,6 @@ Phương pháp vẫn như trước, chỉ thêm một cột. Với các ẩn the
 - Mặt phẳng bình phương tối thiểu (least squares) qua các mẫu của bạn: $u$ ở ô trên cùng, $v$ ở ô giữa, $h$ ở ô dưới cùng.
 - Độ lệch mà mặt phẳng này cho điểm ảnh $Q = ({{ Q | join(', ') }})$: một số.
 
-## Ghi chú
-
-Hãy bắt đầu từ phương trình thứ ba, phương trình đến từ cột số 1. Dùng nó để khử $h$ khỏi hai phương trình kia, và các số của bạn sẽ không bị lớn lên.
+<!-- hints -->
+Khử $h$ trước đã. Phương trình nào giúp được nhiều nhất?
+<!-- /hints -->

@@ -41,3 +41,10 @@ There is a long way to these two numbers and a short one. Both give the same $y$
 - $y$: $y_1$ in the top box, $y_2$ in the bottom box.
 
 Both must be exact. Before you send $T$, multiply: $QT$ must give your $A$ back.
+
+<!-- hints -->
+Move 2, backwards: what did $a_2$ lose?
+
+<!-- hint -->
+For $y$: $b$ is made of $a_1$ and $a_2$. And what are those made of?
+<!-- /hints -->

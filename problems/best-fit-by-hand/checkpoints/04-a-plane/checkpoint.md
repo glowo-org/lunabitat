@@ -25,6 +25,6 @@ The method is the same, with one more column. In the order $(u, v, h)$ of the un
 - The least-squares plane through your samples: $u$ in the top box, $v$ in the middle, $h$ in the bottom.
 - The disparity that this plane gives the pixel $Q = ({{ Q | join(', ') }})$: one number.
 
-## Note
-
-Look at the third equation first, the one from the column of ones. Use it to remove $h$ from the other two, and your numbers stay small.
+<!-- hints -->
+Get rid of $h$ first. Which equation helps most?
+<!-- /hints -->

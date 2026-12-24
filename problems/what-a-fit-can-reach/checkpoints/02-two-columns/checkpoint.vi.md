@@ -22,7 +22,13 @@ Lần này bạn cũng cần một ma trận $P$ duy nhất, chỉ tạo từ c�
 - Mảnh ảnh khớp $p = P\,b$: điểm ảnh bên trái ở ô trên cùng.
 - Phần dư $e = b - p$: điểm ảnh bên trái ở ô trên cùng.
 
+<!-- hints -->
+Cứ để $b$ ở dạng chữ. Khi đó $w$ bằng gì?
+
+<!-- hint -->
+Phép chia cho định thức: để đến cuối được không?
+<!-- /hints -->
+
 ## Ghi chú
 
-- Hãy để phép chia cho định thức ở ngoài ma trận cho đến cuối: khi đó bạn chỉ phải nhân các số nguyên.
-- Một cách kiểm tra trước khi gửi: mỗi mẫu đã nằm sẵn trong mặt phẳng, nên $P\,A$ phải cho lại đúng $A$.
+Một cách kiểm tra trước khi gửi: mỗi mẫu đã nằm sẵn trong mặt phẳng, nên $P\,A$ phải cho lại đúng $A$.

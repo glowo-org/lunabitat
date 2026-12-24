@@ -34,6 +34,10 @@ Your pattern is not constant, so your $P$ is another matrix.
 - $P$, for your pattern: three rows of three boxes, entry by entry as you would write it on paper.
 - The leftover $b - P\,b$: the left pixel in the top box.
 
+<!-- hints -->
+What does $P$ do to the patch $(1, 0, 0)$?
+<!-- /hints -->
+
 ## Note
 
 A check before you send: $P\,a$ must give $a$ back.

@@ -30,6 +30,10 @@ Whatever gain you choose, something is left over at each pixel. Together the lef
 - The gain $g$ that makes the leftover as short as possible: a whole number or a fraction.
 - The leftover $b - g\,a$ of that gain, in this order, measured minus fitted: pixel 1 in the top box, pixel 4 in the bottom box.
 
+<!-- hints -->
+The right angle in the figure: which dot product is 0?
+<!-- /hints -->
+
 ## Note
 
 Your vectors have four entries and cannot be drawn. But a right angle is still a dot product of 0.

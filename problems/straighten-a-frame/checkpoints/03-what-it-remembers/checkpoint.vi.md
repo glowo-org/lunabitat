@@ -39,3 +39,10 @@ Có một đường dài và một đường ngắn để tới hai số này. C
 - $y$: $y_1$ ở ô trên, $y_2$ ở ô dưới.
 
 Cả hai phải chính xác. Trước khi nộp $T$, hãy nhân thử: $QT$ phải cho lại đúng $A$ của bạn.
+
+<!-- hints -->
+Bước 2, đọc ngược: $a_2$ đã mất đi phần nào?
+
+<!-- hint -->
+Với $y$: $b$ được tạo từ $a_1$ và $a_2$. Còn hai mũi tên đó được tạo từ gì?
+<!-- /hints -->
