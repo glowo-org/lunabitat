@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { type Box, gaussian, hsv, nearest, overlap, place, source, split, table } from './calc.ts';
+import { type Box, gaussian, hsv, inWindow, maxPool, nearest, overlap, place, shiftedSlices, source, split, table, windowCount, windowValues } from './calc.ts';
 
 const near = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
 
@@ -100,4 +100,40 @@ test('a moved box keeps its size and stays inside', () => {
 	assert.deepEqual(place(b, 2, 1, 11, 7), [2, 1, 5, 4]);
 	assert.deepEqual(place(b, -5, -1, 11, 7), [0, 0, 3, 3]);
 	assert.deepEqual(place(b, 99, 99, 11, 7), [8, 4, 11, 7]);
+});
+
+test('the windows of a side, and the pixels in them, are those a walk along it finds', () => {
+	for (let n = 1; n <= 9; n++) for (let k = 1; k <= 5; k++) for (let s = 1; s <= 5; s++) {
+		const starts = Array.from({ length: n }, (_, p) => p).filter((p) => p % s === 0 && p + k <= n);
+		assert.equal(windowCount(n, k, s), starts.length, `n ${n}, k ${k}, s ${s}`);
+		for (let p = 0; p < n; p++) assert.equal(inWindow(p, n, k, s), starts.some((a) => a <= p && p < a + k), `n ${n}, k ${k}, s ${s}, pixel ${p}`);
+	}
+	assert.deepEqual([windowCount(3, 2, 2), windowCount(4, 2, 2)], [1, 2]); // the examples of max-pool
+});
+
+test('max pooling keeps a value of the window that no other value there exceeds', () => {
+	const map = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 1, 2, 3]]; // the example of max-pool
+	assert.deepEqual(maxPool(map, 2, 2), [[6, 8]]);
+	assert.deepEqual(maxPool(map, 2, 1), [[6, 7, 8], [9, 7, 8]]);
+	assert.deepEqual(maxPool([[-3, -5], [-2, -6]], 2, 2), [[-2]]); // not 0
+	assert.deepEqual(maxPool(map, 4, 1), []);
+	const mixed = [[1, -4, 2, 0, -3], [3, 2, 6, -1, -2], [8, 1, -5, 3, 0], [2, 8, 4, 7, 1]];
+	for (let k = 1; k <= 4; k++) for (let s = 1; s <= 3; s++) maxPool(mixed, k, s).forEach((row, i) => row.forEach((v, j) => {
+		const inside = mixed.flatMap((r, y) => r.filter((_, x) => y >= i * s && y < i * s + k && x >= j * s && x < j * s + k));
+		assert.deepEqual(windowValues(mixed, k, s, i, j), inside);
+		assert.equal(inside.length, k * k);
+		assert.ok(inside.includes(v) && inside.every((w) => w <= v), `k ${k}, s ${s}, window ${i} ${j}`);
+	}));
+});
+
+test('shifted slices copy exactly the pixels whose source is inside', () => {
+	for (let n = 3; n <= 7; n++) for (let d = -2; d <= 2; d++) {
+		const { out, from } = shiftedSlices(n, d);
+		assert.equal(out[1] - out[0], from[1] - from[0]);
+		for (let x = 0; x < n; x++) {
+			const inside = x + d >= 0 && x + d < n;
+			assert.equal(x >= out[0] && x < out[1], inside, `n ${n}, d ${d}, x ${x}`);
+			if (inside) assert.equal(from[0] + (x - out[0]), x + d);
+		}
+	}
 });

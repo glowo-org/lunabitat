@@ -14,11 +14,11 @@ Align the two shapes **from the right**. Two lengths fit when they are equal or 
 
 ![Shape `(3, 1)` with `(4,)` gives `(3, 4)`: every pair at once. The gray numbers are the repeated ones.](figure:every_pair)
 
-So an image `(H, W, 3)` times an array `(3,)` scales each channel by its own number, and `(N, 1, 3)` with `(K, 3)` gives `(N, K, 3)`.
+So an image `(H, W, 3)` times an array `(3,)` scales each channel by its number, and `(N, 1, 3)` with `(K, 3)` gives `(N, K, 3)`.
 
-`None` adds a side of length 1: `x[:, None]` turns `(N,)` into `(N, 1)`, and `x[:, None] - y` is every value of `x` minus every value of `y`.
+`None` adds a side of length 1: `x[:, None]` turns `(N,)` into `(N, 1)`, `x[None, :]` into `(1, N)`. `x[:, None] - y` is every value of `x` minus every value of `y`.
 
-**The trap.** `(N,)` with `(N, 1)` gives `(N, N)`, and no error. The result can also be far larger than what went in: for $N = 10\,000$ it takes 800 MB in `float64`. Work out the shape first.""",
+**The trap.** `(N,)` with `(N, 1)` gives `(N, N)`, and no error. The result can also be far larger than its inputs: for $N = 10\,000$ it takes 800 MB in `float64`. Compute the shape first.""",
     "vi": r"""**Broadcasting** là cách numpy kết hợp các mảng có kích thước khác nhau mà không cần vòng lặp: mỗi mảng được lặp lại theo những trục mà nó có độ dài 1.
 
 Viết hai kích thước (shape) thẳng hàng **từ bên phải**. Hai độ dài khớp nhau khi chúng bằng nhau hoặc một trong hai là 1; trục bị thiếu được coi là dài 1. Nếu không khớp, numpy báo lỗi.
@@ -27,7 +27,7 @@ Viết hai kích thước (shape) thẳng hàng **từ bên phải**. Hai độ 
 
 Vì vậy, ảnh `(H, W, 3)` nhân với mảng `(3,)` là nhân mỗi kênh màu với một số riêng, còn `(N, 1, 3)` với `(K, 3)` cho `(N, K, 3)`.
 
-`None` thêm một trục dài 1: `x[:, None]` đổi `(N,)` thành `(N, 1)`, và `x[:, None] - y` là mọi giá trị của `x` trừ mọi giá trị của `y`.
+`None` thêm một trục dài 1: `x[:, None]` đổi `(N,)` thành `(N, 1)`, `x[None, :]` thành `(1, N)`. Khi đó `x[:, None] - y` là mọi giá trị của `x` trừ mọi giá trị của `y`.
 
 **Chỗ dễ sai.** `(N,)` với `(N, 1)` cho `(N, N)` mà không báo lỗi. Kết quả cũng có thể lớn hơn đầu vào rất nhiều: với $N = 10\,000$, nó chiếm 800 MB bộ nhớ ở `float64`. Hãy tính trước kích thước của kết quả.""",
 }
