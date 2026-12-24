@@ -1,14 +1,15 @@
-## Reviewing a new linear-algebra problem (blocks 4–5, M-007)
+## Reviewing a new linear-algebra problem (blocks 6–8, M-007, D-022)
 
-Repo `/home/glowo/Programming/lunabitat`, branch `{branch}`. A Fable composer has just written ONE new problem in `problems/<slug>/`: pages in the tutor voice, answer checkpoints with variants (or code), `ref.py`, `wrong/`, `figures.py`. Edit nothing. Report your findings; the composer applies them and then translates the problem into Vietnamese.
+Repo `/home/glowo/Programming/lunabitat`, branch `{branch}`. A Fable composer has just written ONE new problem in `problems/<slug>/`: pages in the tutor voice, answer checkpoints with variants (or code), `ref.py`, `wrong/`, `figures.py`. Edit nothing. Report your findings; a fresh agent applies them and then translates the problem into Vietnamese.
 
 ### What the problem was meant to be
-The owner picked it from the ideas in `{scratchpad}/ideas-blocks-4-5.md`; read its section. Where the composer departed from that section, judge whether the change is right. The composer's report explains what it changed, and I will paste it to you.
+The owner picked it from the ideas in `{scratchpad}/ideas-blocks-6-8.md`; read its section. Where the composer departed from that section, judge whether the change is right. The composer's report explains what it changed, and I will paste it to you.
 
 ### Your checklist
-- `problems/AUTHORING.md` §3, all of it: duplicate, answer leaks, statement against code, tests, figures and voice, fit.
+- `problems/AUTHORING.md` §3, all of it: duplicate, answer leaks, statement against code, tests, figures and voice, focus, fit.
 - §2's rules for answer checkpoints and variants, **Voice**, **Figures** and **Multi-step texts** (the overview is an opening only: no list or count of checkpoints).
-- The models, already reviewed: `problems/columns-of-a-matrix/`, `problems/count-the-solutions/`, `problems/area-scale-and-inverse/`, and `problems/lu-partial-pivoting/` for code.
+- The models for length and for the goal in the opening: `problems/split-along-a-line/`, `problems/rows-and-transposes/`, `problems/rotate-about-centre/`; for a gate, `problems/vectors-gate/`.
+- The other models, already reviewed: `problems/columns-of-a-matrix/`, `problems/count-the-solutions/`, `problems/area-scale-and-inverse/`, and `problems/lu-partial-pivoting/` for code.
 
 ### How to look
 - `uv run judge/judge.py verify <slug>` must pass.
@@ -17,7 +18,16 @@ The owner picked it from the ideas in `{scratchpad}/ideas-blocks-4-5.md`; read i
 - Look at **at least 6 variants**, chosen for the worst cases: every mode, the smallest and largest numbers, nearly dependent vectors.
 - Work at least two variants **by hand**, end to end, as the learner would: is the hand work feasible? Are the numbers exact? Does the page say enough to get there?
 
+### Read it first as two learners
+Before you look at any concept, read the problem page after page as:
+- **One who knows the prerequisites.** Could they give an accepted answer to every step from the pages alone, pressing nothing? Every guess you had to make in your two variants by hand is a finding.
+- **One who forgot them.** After two or three sentences of a page, do they know what it teaches and why it matters? After an accepted step, does the page after it leave them with one clear thing, and ready for the next step? Now open the linked concepts: does each bring back what the page leans on?
+
 ### Judge
+- **Focus**: what is on the page that is not its lesson, a convention, or the task? Quote it.
+- **The opening**: does it say the goal of the whole problem, one idea that covers every step and answers the trouble the setting has just shown, in words the setting has prepared? A string of what the steps do is a list in disguise. Is what the opening says one needs to know linked right there?
+- **Concepts**: is every link one the lesson needs, or a basic one that somebody at this rating surely knows? Does a page lean on a concept that is missing?
+- **A gate**: nothing on its overview and briefs says how to find an answer; no hints, no concept links there, no widget; one slip on every page after, each time another.
 - **Answer leaks**:
   - no brief figure or field label draws, labels or lets the learner read off an asked value (from a grid, for instance);
   - fixed example numbers are no variant's values;
@@ -28,7 +38,7 @@ The owner picked it from the ideas in `{scratchpad}/ideas-blocks-4-5.md`; read i
   - `variants.py` rejects variants where a wrong method passes, without importing `ref.py` or `wrong/`.
 - **Truth**:
   - statement and labels match `ref.py`;
-  - figures match the numbers on the variants you checked;
+  - figures match the numbers on the variants you checked, and a picture in space is seen from the side the page says (check with `draw.View(turn, tilt).page(…)`);
   - captions are true on every variant;
   - the facts and CV claims in the text are correct.
 - **Readability**: no label on another, nothing cut off, small variants readable.
