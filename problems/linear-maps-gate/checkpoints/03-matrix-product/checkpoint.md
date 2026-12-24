@@ -11,9 +11,7 @@ $$
 A = {{ A | tex }} \qquad B = {{ B | tex }}
 $$
 
-![Each step on your screen, with $y$ down, drawn by where it sends $e_1 = (1, 0)$ (blue) and $e_2 = (0, 1)$ (orange). These two arrows are the columns of its matrix.](figure:two_steps)
-
-A point is a column, and a matrix stands to the left of the point it moves.
+![Your screen, with $y$ down: where each step sends $e_1 = (1, 0)$ (blue) and $e_2 = (0, 1)$ (orange).](figure:two_steps)
 
 {% if stated == "words" -%}
 The pipeline applies **first $A$, then $B$**: every point of the patch goes through $A$, and what comes out goes through $B$.
@@ -38,4 +36,4 @@ out = B @ (A @ x)
 
 ## What to submit
 
-The single matrix $M$ that does the whole pipeline in one go: {% if stated == "words" %}$Mx$ is where the pipeline puts the point $x$, whatever $x$ is{% else %}`M @ x` gives the `out` of the code, whatever the point `x` is{% endif %}. Type it entry by entry as you would write it on paper: the form shows two rows of two boxes.
+The single matrix $M$ that does the whole pipeline in one go, entry by entry as you would write it on paper: {% if stated == "words" %}$Mx$ is where the pipeline puts the point $x$, written as a column, whatever $x$ is{% else %}`M @ x` gives the `out` of the code, whatever the point `x` is{% endif %}.

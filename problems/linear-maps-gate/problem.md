@@ -9,14 +9,14 @@ gist: "Gate of the linear-maps block, by hand on one two-step pipeline of the pl
 composer: Fable 5.2
 reviewer: Opus 5.5
 ---
-A training pipeline changes every image a little before the network sees it. It turns the image, flips it, or leans it to one side, so the network learns from many versions of one photo. This is called data augmentation. Here the pipeline works on a small image patch, in two steps. Each step is a linear map of the plane, and the origin is at the centre of the patch, so nothing is shifted.
+A training pipeline changes every image a little before the network sees it. It turns the image, flips it, or leans it to one side, so the network learns from many versions of one photo. This is called data augmentation, and each of these changes is a matrix.
 
-![A patch through a two-step pipeline: first a flip, then a small turn. The origin stays at the centre of the patch.](figure:pipeline)
+![A small image patch through a pipeline of two steps: first a flip, then a small turn.](figure:pipeline)
 
-This problem is the **gate** of the block *Matrices as linear maps*, the second block of the linear-algebra track. The four practice problems of the block teach. The gate does not teach. It checks whether the block is yours, and tells you and the roadmap. If you know matrices as maps already, skip the practice and come straight here.
+This problem is the **gate** of the block *Matrices as linear maps*, the second block of the linear-algebra track. Its goal is to show whether you can work with the matrices of such a pipeline without help, so its questions come without explanations. If you know matrices as maps already, skip the practice problems of the block and start here.
 
-An attempt gives you one pipeline. Then it asks you questions about its two steps, with what the block teaches. Nothing is explained on the way. Each question says exactly what it asks and which conventions the answer follows, and you type numbers into a form. Every attempt gets another pipeline: other numbers, another kind of step, another way of saying it.
+An attempt gives you one pipeline for a small image patch. It has two steps, and each step is a linear map of the plane. Every attempt gets another pipeline, with other numbers and other kinds of steps.
 
-When your answer to a question does not pass, the page names the skill to work on. Do the practice problem for that skill, then come back for a new pipeline.
+When your answer to a question does not pass, the question names the skill to work on. Do the practice problem for that skill, then come back for a new pipeline.
 
-The patch lies on a screen: $x$ points to the right and $y$ points **down**, the way rows of pixels are counted. A point is written by its coordinates $(x, y)$, and as a column when a matrix acts on it. Pencil and paper are enough: every answer has an exact value.
+The patch lies on a screen: $x$ points to the right and $y$ points **down**, the way rows of pixels are counted. The origin is at the centre of the patch, so nothing is shifted. A point is written by its coordinates $(x, y)$, and as a column when a matrix acts on it. Pencil and paper are enough: the form takes fractions, square roots and other expressions.

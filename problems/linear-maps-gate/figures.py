@@ -4,7 +4,7 @@ The patch lies on a screen, so every plane here is drawn with `y_down=True`, exc
 of checkpoint 2's after page, which is there to show the other direction of y. One colour for one
 role: blue is e_1 and where a map sends it (the first column), orange e_2 and where it lands (the
 second column); purple and teal are the two given points of checkpoint 1 and their images; green is
-a corner that is carried along (Q and where it lands) and the point a shear names; the patch is gray
+the corner Q that is carried along and the point a shear names; the patch is gray
 before a step and purple after it; ink, thick, is what a step of checkpoint 2 keeps in place (the
 mirror line, the axis of a shear); gray marks guides (axes, the sense of a turn, an angle); red is
 the wrong order.
@@ -180,25 +180,6 @@ def columns_of_A(p, lang="en"):
     return row(left, right, between="→", gap=44)
 
 
-def patch_moves(p, lang="en"):
-    """The patch before (dashed) and after the first step, and its corner Q, which lands on AQ."""
-    A, Q = p["A"], p["corner"]
-    table = [tuple(c) for c in p["table"]]
-    moved = [tuple(_apply(A, c)) for c in table]
-    AQ = moved[0]
-    f = _frame(table + moved, room=320, high=26, low=1.5, clear=26)
-    f.polygon(table, "gray", opacity=0.08, width=1.2, dashed=True)
-    f.polygon(moved, "purple", opacity=0.16, width=1.6)
-    f.point(Q, color="green", r=4.5, hollow=True)
-    f.point(AQ, color="green", r=4.5)
-    avoid = _edges(table) + _edges(moved) + _axes(f)
-    # each name keeps off the line between the two points, so close points get their names apart
-    between = (Q, AQ)
-    f.label(AQ, "AQ", "green", **f.place(AQ, "AQ", avoid + [between, Q]))
-    f.label(Q, "Q", "green", **f.place(Q, "Q", avoid + [between, AQ]))
-    return f
-
-
 # ---- checkpoint 2: a step told in words
 
 def _seen_quarter(sense):
@@ -293,13 +274,25 @@ def two_steps(p, lang="en"):
     return row(_columns_panel(p["A"]), _columns_panel(_B(p)), gap=48, captions=[w["A"], w["B"]])
 
 
+def _order_shows(p):
+    """Whether the patch under A B can be told from the patch under B A on the page: its farthest
+    corner lies at least 15 pixels from every corner of the other."""
+    A, B = p["A"], _B(p)
+    table = [tuple(c) for c in p["table"]]
+    right = [tuple(_apply(B, _apply(A, c))) for c in table]
+    wrong = [tuple(_apply(A, _apply(B, c))) for c in table]
+    s = _frame(right + wrong, room=210, high=24, low=1.5, clear=30).s
+    return max(min(math.dist(w, r) for r in right) for w in wrong) * s >= 15
+
+
 def both_steps(p, lang="en"):
-    """The patch and Q through A, then through B; on the last panel, red and dashed, the other order."""
+    """The patch and Q through A, then through B; on the last panel, red and dashed, the other order,
+    where it can be told apart (`_order_shows`)."""
     A, B = p["A"], _B(p)
     table = [tuple(c) for c in p["table"]]
     after_A = [tuple(_apply(A, c)) for c in table]
     after_M = [tuple(_apply(B, c)) for c in after_A]
-    other = [tuple(_apply(A, _apply(B, c))) for c in table]
+    other = [tuple(_apply(A, _apply(B, c))) for c in table] if _order_shows(p) else []
     w = WORDS.get(lang, WORDS["en"])
     panels = []
     for shape, name, extra in ((table, "Q", []), (after_A, "AQ", []), (after_M, "MQ", other)):
@@ -320,7 +313,7 @@ def _numbered(f, shape, colour, avoid=()):
     for c in shape:
         f.point(c, color=colour, r=4)
     for k, c in enumerate(shape):
-        f.label(c, str(k + 1), colour, **f.place(c, str(k + 1), list(avoid) + list(shape), dist=10))
+        f.label(c, str(k + 1), colour, **f.place(c, str(k + 1), list(avoid) + list(shape), dist=10, inside=[shape]))
 
 
 def the_table(p, lang="en"):
@@ -333,25 +326,28 @@ def the_table(p, lang="en"):
 
 
 def rows_move(p, lang="en"):
-    """The patch before (dashed) and after P @ W, its corners numbered by their row; red and dashed, the patch
-    after the other order (first A, then B), what A^T B^T would give."""
+    """The patch before (dashed) and after P @ W, its corners numbered by their row."""
     A, B = p["A"], _B(p)
     table = [tuple(c) for c in p["table"]]
     moved = [tuple(_apply(A, _apply(B, c))) for c in table]
-    wrong = [tuple(_apply(B, _apply(A, c))) for c in table]
-    f = _frame(table + moved + wrong, room=320, high=26, low=1.5, clear=26)
+    f = _frame(table + moved, room=320, high=26, low=1.5, clear=26)
     f.polygon(table, "gray", opacity=0.08, width=1.2, dashed=True)
-    f.polygon(wrong, "red", opacity=0, width=1.6, dashed=True)
     f.polygon(moved, "purple", opacity=0.16, width=1.6)
-    _numbered(f, moved, "purple", _edges(table) + _edges(moved) + _edges(wrong) + _axes(f))
+    _numbered(f, moved, "purple", _edges(table) + _edges(moved) + _axes(f))
     return f
 
 
-# ---- words the Vietnamese pages need (judge.py page_values)
+# ---- values the pages need besides the variant's (judge.py page_values)
 
 def show(p, lang="en"):
-    """Nothing for the English pages, which say the variant's words as they are; the Vietnamese
-    pages take the sense of a turn, the run of a mirror line and the side of a shear from here."""
-    if lang != "vi" or not p:
+    """Whether `both_steps` draws the other order, and the angle where a turn takes e_2, not wrapped
+    (the page has just said what the turn adds). The Vietnamese pages also take the sense of a turn,
+    the run of a mirror line and the side of a shear from here."""
+    if not p:
         return {}
-    return {"words": {key: VI.get(p[key], p[key]) for key in ("sense", "runs", "toward")}}
+    values = {"order_shows": _order_shows(p)}
+    if p["kind"] == "turn":
+        values["e2_turned"] = 90 + p["show"]["t"]
+    if lang == "vi":
+        values["words"] = {key: VI.get(p[key], p[key]) for key in ("sense", "runs", "toward")}
+    return values

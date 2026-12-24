@@ -1,25 +1,25 @@
-## Kết quả cho thấy điều gì
+## Bước tác động trước đứng sát điểm
 
 $$
 M = BA = {{ show.M | tex }}
 $$
 
-Bước tác động trước đứng sát điểm. Quy trình đưa $x$ tới $B(Ax)$, và $B(Ax) = (BA)\,x$. {% if stated == "nested" -%}
-Dòng `out = B @ (A @ x)` đã có sẵn dạng này, nên bạn đọc tích thẳng từ nó. Nói bằng lời, cùng quy trình đó là "$A$ trước, rồi $B$": lời nói gọi tên hai chữ cái theo thứ tự ngược với tích.
+Quy trình đưa điểm $x$ tới $B(Ax)$, và $B(Ax) = (BA)\,x$. Vì vậy $A$, bước tác động trước, đứng bên phải, sát với điểm.
+
+![Mảnh ảnh của bạn đi qua $A$, rồi qua $B$. $M$ đưa nó tới cùng chỗ đó chỉ trong một bước.{% if order_shows %} Màu đỏ, nét đứt: nơi $AB$ đưa nó tới.{% endif %}](figure:both_steps)
+
+Hãy đi theo góc $Q$ của checkpoint 1. $A$ đưa nó tới $({{ show.Aq | join(', ') }})$, rồi $B$ đưa điểm đó tới $\left({{ show.Mq | join(', ') }}\right)$. Đó chính là $MQ$.
+
+{% if stated == "nested" -%}
+Dòng `out = B @ (A @ x)` đã viết sẵn hai chữ cái theo đúng thứ tự. Lỗi hay gặp ở đây là đổi chỗ chúng chỉ vì $A$ tác động trước.
 {%- elif stated == "lines" -%}
-Hai dòng mã gọi tên $A$ trước, còn tích viết nó sau cùng. Các dòng mã chạy lần lượt theo thời gian, còn tích của các ánh xạ được đọc từ phải sang trái.
+Lỗi hay gặp ở đây là viết hai chữ cái theo thứ tự của hai dòng mã, $A$ trước.
 {%- else -%}
-Lời mô tả gọi tên $A$ trước, còn tích viết nó sau cùng: tích của các ánh xạ được đọc từ phải sang trái.
-{%- endif %}
-
-![Mảnh ảnh đi qua $A$, rồi qua $B$. $M$ đưa nó tới cùng chỗ đó chỉ trong một bước. Màu đỏ, nét đứt: nơi $AB$, thứ tự ngược lại, đưa nó tới.](figure:both_steps)
-
-Tích còn lại, $AB$, là quy trình làm $B$ trước. Nó là một ma trận khác, và nó đặt mảnh ảnh vào một chỗ khác.
-
-Hãy theo góc $Q$ của checkpoint 1 để kiểm tra $M$ của bạn. $A$ đã đưa $Q$ tới $({{ show.Aq | join(', ') }})$, và $B$ đưa điểm đó tiếp tới $\left({{ show.Mq | join(', ') }}\right)$. $MQ$ là cùng chỗ đó, tới được chỉ trong một bước.
+Lỗi hay gặp ở đây là viết hai chữ cái theo thứ tự của lời mô tả, $A$ trước.
+{%- endif %} Làm vậy thì được $AB$, tức là quy trình làm $B$ trước.
 
 Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho nó là *Order of Composition*.
 
 ## Tiếp theo
 
-Vẫn hai bước đó một lần nữa, cho các điểm được lưu theo cách mà mã lưu chúng.
+Vẫn hai bước đó thêm một lần nữa, với các điểm được lưu theo cách mà mã thường lưu.
