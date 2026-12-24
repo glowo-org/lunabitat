@@ -36,6 +36,6 @@ WHY = {
     "vi": "Phần tử cuối là tổng của mọi điểm ảnh, tới ${{ side }}^2 \\cdot 255 \\approx {{ billions }}$ tỉ. `int32` dừng ở khoảng 2.15 tỉ.",
 }
 HINTS = [
-    {"en": "The last entry is the sum of all pixels. How large can it get when every pixel is white?", "vi": "Phần tử cuối là tổng của mọi điểm ảnh. Nó lớn tới đâu khi mọi điểm ảnh đều trắng?"},
-    {"en": "That is {{ (side * side / 1000000) | num }} million pixels of 255 each. `int32` ends at about 2.15 billion. `float32` is exact only up to about 16.7 million.", "vi": "Đó là {{ (side * side / 1000000) | num }} triệu điểm ảnh, mỗi điểm 255. `int32` dừng ở khoảng 2.15 tỉ. `float32` chỉ chính xác tới khoảng 16.7 triệu."},
+    {"en": "The last entry, for an all-white image?", "vi": "Phần tử cuối, nếu ảnh trắng toàn bộ?"},
+    {"en": "`int32` ends near 2.1 billion. And `float32`: exact up to where?", "vi": "`int32` dừng ở khoảng 2.1 tỉ. Còn `float32`: chính xác đến đâu?"},
 ]

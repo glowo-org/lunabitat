@@ -35,6 +35,6 @@ WHY = {
     "vi": r"$r = \lceil 3 \cdot {{ sigma }} \rceil = {{ r }}$, và kernel chạy từ $-r$ tới $r$: $2 \cdot {{ r }} + 1 = {{ answer }}$ hệ số.",
 }
 HINTS = [
-    {"en": "The radius only says how far the kernel reaches on one side of the centre. What else belongs to it?", "vi": "Bán kính chỉ cho biết kernel trải ra bao xa về một phía của tâm. Kernel còn gồm những gì nữa?"},
-    {"en": "Here $r = {{ r }}$. Count all the whole positions from $-{{ r }}$ to ${{ r }}$.", "vi": "Ở đây $r = {{ r }}$. Hãy đếm mọi vị trí nguyên từ $-{{ r }}$ tới ${{ r }}$."},
+    {"en": "The taps run from which position to which?", "vi": "Các hệ số nằm từ vị trí nào đến vị trí nào?"},
+    {"en": "Both sides, and the centre itself.", "vi": "Cả hai phía, và chính tâm."},
 ]

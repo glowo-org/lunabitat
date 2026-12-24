@@ -19,5 +19,5 @@ WHY = {
     "vi": "Sau lần mở đầu tiên, điểm ảnh trắng nào cũng nằm ở chỗ mà cả hình vuông lọt vào được. Nên lần thứ hai không còn gì để xoá.",
 }
 HINTS = [
-    {"en": "An opening removes the white pixels that the square cannot cover from inside the white. Which white pixels are left after the first one?", "vi": "Phép mở xoá những điểm trắng mà hình vuông không phủ được khi nằm trong phần trắng. Sau lần đầu, còn lại những điểm trắng nào?"},
+    {"en": "What do the surviving white pixels have in common?", "vi": "Các điểm ảnh trắng còn sót lại có gì chung?"},
 ]

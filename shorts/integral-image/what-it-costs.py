@@ -29,6 +29,5 @@ WHY = {
     "vi": "Mỗi cửa sổ cần bốn góc, dù nó to hay nhỏ: $4 \\cdot {{ queries }} = {{ answer }}$. Cửa sổ rộng gấp mười cũng tốn như vậy.",
 }
 HINTS = [
-    {"en": "Which entries of the table does the sum of one window need? Does the size of the window matter?", "vi": "Tổng của một cửa sổ cần những phần tử nào của bảng? Cửa sổ to hay nhỏ có quan trọng không?"},
-    {"en": "One window reads the table once at each of its corners.", "vi": "Mỗi cửa sổ đọc bảng một lần tại mỗi góc của nó."},
+    {"en": "One window: which entries of the table?", "vi": "Một cửa sổ: đọc những ô nào của bảng?"},
 ]

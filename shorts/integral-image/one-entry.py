@@ -37,6 +37,6 @@ WHY = {
     "vi": "$S[{{ y }}, {{ x }}]$ cộng {{ y }} hàng đầu và {{ x }} cột đầu: `image[:{{ y }}, :{{ x }}]`.",
 }
 HINTS = [
-    {"en": "Row 0 and column 0 of $S$ stand for no pixels at all. So how many rows and columns of the image are inside $S[{{ y }}, {{ x }}]$?", "vi": "Hàng 0 và cột 0 của $S$ chưa gồm điểm ảnh nào. Vậy $S[{{ y }}, {{ x }}]$ gồm bao nhiêu hàng và bao nhiêu cột của ảnh?"},
-    {"en": "Mark the first {{ y ~ ' rows' if y > 1 else 'row' }} and the first {{ x ~ ' columns' if x > 1 else 'column' }} of the image. Add up the pixels that lie in both.", "vi": "Đánh dấu {{ y ~ ' hàng đầu' if y > 1 else 'hàng đầu tiên' }} và {{ x ~ ' cột đầu' if x > 1 else 'cột đầu tiên' }} của ảnh. Cộng các điểm ảnh nằm trong cả hai phần đó."},
+    {"en": "$S[{{ y }}, {{ x }}]$ covers which slice of the image?", "vi": "$S[{{ y }}, {{ x }}]$ gồm lát cắt nào của ảnh?"},
+    {"en": "Row 0 and column 0 hold no pixels.", "vi": "Hàng 0 và cột 0 không chứa điểm ảnh nào."},
 ]

@@ -22,6 +22,6 @@ WHY = {
     "vi": "Cái gì dựng từ các tổng thì làm được. Phương sai là trung bình của bình phương trừ bình phương của trung bình, nên chỉ cần thêm một bảng của ảnh bình phương.",
 }
 HINTS = [
-    {"en": "An integral image gives you one thing only: the sum over a window. Which of these can be worked out from sums?", "vi": "Ảnh tích phân chỉ cho bạn một thứ: tổng trong một cửa sổ. Đại lượng nào tính được từ các tổng?"},
-    {"en": "You choose what to sum. It may be the pixel itself, its square, or a 1 where some condition holds and 0 elsewhere.", "vi": "Bạn được chọn cộng cái gì: chính điểm ảnh, bình phương của nó, hoặc số 1 ở nơi thoả một điều kiện và số 0 ở nơi khác."},
+    {"en": "A table only ever gives sums.", "vi": "Bảng chỉ cho ra được các tổng."},
+    {"en": "Sums of what? The pixel, its square, a yes or no?", "vi": "Tổng của cái gì? Điểm ảnh, bình phương của nó, hay có/không?"},
 ]

@@ -37,6 +37,6 @@ WHY = {
     "vi": "${{ br }} - {{ tr }} - {{ bl }} + {{ tl }} = {{ answer }}$. Bỏ dải phía trên và dải bên trái thì góc chung của chúng bị trừ hai lần, nên phải cộng lại một lần.",
 }
 HINTS = [
-    {"en": "{{ br }} is the sum of everything from the top left corner of the image to the end of the window. Which parts do not belong to the window?", "vi": "{{ br }} là tổng của mọi thứ từ góc trên bên trái của ảnh tới hết cửa sổ. Những phần nào không thuộc cửa sổ?"},
-    {"en": "Take off {{ tr }}, the part above, and {{ bl }}, the part on the left. Which piece has now gone twice?", "vi": "Trừ {{ tr }}, phần phía trên, và {{ bl }}, phần bên trái. Mảnh nào vừa bị trừ hai lần?"},
+    {"en": "Which parts of the big block lie outside the window?", "vi": "Phần nào của khối lớn nằm ngoài cửa sổ?"},
+    {"en": "One corner block gets subtracted twice.", "vi": "Có một khối ở góc bị trừ hai lần."},
 ]

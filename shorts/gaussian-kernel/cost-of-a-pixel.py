@@ -34,5 +34,5 @@ WHY = {
     "vi": "{{ n }} phép theo hàng và {{ n }} phép theo cột, tất cả ${{ answer }}$, thay vì ${{ n }}^2 = {{ square }}$.",
 }
 HINTS = [
-    {"en": "In one pass the kernel is only a strip of {{ n }} weights. What does that pass cost for each pixel?", "vi": "Trong một lượt, kernel chỉ là một dải gồm {{ n }} hệ số. Lượt đó tốn bao nhiêu phép nhân cho mỗi điểm ảnh?"},
+    {"en": "In one pass, how long is the kernel?", "vi": "Trong một lượt, kernel dài bao nhiêu?"},
 ]
