@@ -12,17 +12,15 @@ $$
 
 và phép khử của nó đã có trên giấy của bạn: các hệ số nhân là ${{ show.l21 }}$, ${{ show.l31 }}$ và ${{ show.l32 }}$.
 
-## Hai khung hình
-
-Trong hai khung hình sau đó, bộ so khớp cho cả ba độ lệch:
+Trong hai khung hình sau đó, bộ so khớp cho đủ cả ba độ lệch:
 
 $$
 \text{khung hình A:} \quad b_A = {{ da | tex }} \qquad\qquad \text{khung hình B:} \quad b_B = {{ db | tex }}
 $$
 
-Trong một khung hình, ba điểm ảnh nhìn vào cùng một bề mặt phẳng, và $Sq = b$ có nghiệm. Trong khung hình kia, chúng nhìn vắt qua một cạnh, chẳng hạn mép một cái bàn, và không mặt phẳng $d = u\,x + v\,y + h$ nào khớp với ba mẫu. Trang này không nói khung hình nào là khung hình nào.
+Ở một trong hai khung hình, ba điểm ảnh nhìn vào cùng một bề mặt phẳng, và $Sq = b$ có nghiệm. Ở khung hình kia, chúng nhìn vắt qua một cạnh, chẳng hạn mép một cái bàn, và không mặt phẳng $d = u\,x + v\,y + h$ nào khớp với ba mẫu. Trang này không cho biết đó là khung hình nào.
 
-## Tất cả các nghiệm cùng lúc
+## Từ một nghiệm tới các nghiệm khác
 
 Giả sử $q_0$ là một nghiệm, $S q_0 = b$, và $n$ nằm trong không gian null của $S$. Khi đó
 
@@ -30,19 +28,9 @@ $$
 S\,(q_0 + n) = S q_0 + S n = b + 0 = b
 $$
 
-nên $q_0 + n$ cũng là một nghiệm. Và không còn nghiệm nào khác: nếu $q_1$ là một nghiệm bất kỳ thì $S\,(q_1 - q_0) = b - b = 0$, nên $q_1$ bằng $q_0$ cộng một vectơ của không gian null. Tóm lại,
+nên $q_0 + n$ cũng là một nghiệm, và có nhiều mặt phẳng đi qua ba mẫu. Ở khung hình có mặt phẳng khớp, bộ so khớp cho thêm một mẫu: điểm ảnh $Q = ({{ Q | join(', ') }})$ có độ lệch ${{ dq }}$. Trong các mặt phẳng đó, chỉ có một mặt phẳng đi qua cả mẫu này.
 
-$$
-\text{mọi nghiệm của } Sq = b \;=\; \text{một nghiệm} \;+\; \text{không gian null của } S
-$$
-
-Một nghiệm đó có thể là bất kỳ nghiệm nào bạn đã tìm được. Không gian null chỉ thuộc về $S$: vế phải không có vai trò gì ở đó.
-
-## Mẫu thứ tư
-
-Trong khung hình có mặt phẳng khớp, bộ so khớp cho thêm một mẫu: điểm ảnh $Q = ({{ Q | join(', ') }})$ có độ lệch ${{ dq }}$. Trong tất cả các mặt phẳng đi qua ba mẫu của khung hình đó, có một mặt phẳng đi qua cả mẫu thứ tư này.
-
-![Bốn điểm ảnh trong ảnh, $y$ hướng xuống: $p_1$, $p_2$ và $p_3$, và $Q$.](figure:four_samples)
+![Bốn điểm ảnh trong ảnh, $y$ hướng xuống: $p_1$, $p_2$, $p_3$ và $Q$.](figure:four_samples)
 
 ## Nhiệm vụ
 
@@ -58,4 +46,4 @@ Trong khung hình có mặt phẳng khớp, bộ so khớp cho thêm một mẫu
 
 ## Ghi chú
 
-Đưa một vế phải qua ba phép biến đổi hàng của checkpoint 3, không đổi chỗ và không nhân hàng nào với một số. Khoảng hở là thứ mà hàng cuối của nó còn lại: $0 = \text{khoảng hở}$.
+Đưa một vế phải qua ba phép biến đổi hàng của checkpoint 3. Khoảng hở là thứ còn lại ở hàng cuối: ${0 = \text{khoảng hở}}$.

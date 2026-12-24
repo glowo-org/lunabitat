@@ -2,16 +2,15 @@
 
 One colour for one role on every page: blue is the first line l_1 (and the samples of a disparity
 plane), orange the second line l_2 (and the fourth sample Q), teal the third line l_3; green is what
-a null space or a solution holds (the point on all three lines, the points of l_1, the planes through
-points of space, the third disparity a plane needs, the plane through four samples); purple is
-derived (the rows of R drawn as lines, the planes that turn about three samples); red is the gap of a
-frame that no plane fits; gray marks guides.
+a null space or a solution holds (the point on all three lines, the planes through points of space,
+the third disparity a plane needs, the plane through four samples); purple is derived (the rows of R
+drawn as lines, the planes that turn about three samples); gray marks guides.
 
 Images are drawn with `y_down=True`. Briefs draw the givens only, and the variant's lines without
 grid or numbers: their meeting point is R (checkpoint 1) and a null space (checkpoint 2). Points of
 space are drawn on the after page only, since a picture shows whether they are on one line, and the
 pages never say how many planes a basis holds. The pixels with their disparities are drawn on the
-briefs; the disparity along their line, which gives k and the gap, on the after pages.
+briefs; the disparity along their line, which gives k, on the after page.
 """
 import math
 from fractions import Fraction
@@ -20,23 +19,13 @@ from draw import Plane, Space, fit, row, tick_step
 
 LINE_COLOURS = ("blue", "orange", "teal")
 NAMES = ("l_1", "l_2", "l_3")
-# the worked example of checkpoint 1: three lines through (2, 3), none of them a line of a variant,
-# and (2, 3) the point of none (variants.py keeps neither apart: checked by hand against all 30)
-EXAMPLE = [[1, 2, -8], [2, 1, -7], [1, -2, 4]]
-EXAMPLE_STEP = [[1, 2, -8], [0, -3, 9], [0, -4, 12]]   # after clearing column 1
-EXAMPLE_R = [[1, 0, -2], [0, 1, -3]]                    # the reduced form, without its row of zeros
-EXAMPLE_POINT = (2, 3)
 WORDS = {
     "en": {"one": "One point on all three lines", "none": "No point on all three lines",
            "same": "Three equations, one line: a whole line of points",
-           "start": "$l_1$, $l_2$, $l_3$", "cleared": "column 1 cleared", "reduced": "reduced",
-           "zero": "the zero vector alone: dimension 0", "rows 2, 3": "rows 2 and 3", "line": "a line: dimension 1", "plane": "a plane: dimension 2",
-           "frame": "frame {}"},
+           "zero": "the zero vector alone: dimension 0", "line": "a line: dimension 1", "plane": "a plane: dimension 2"},
     "vi": {"one": "Một điểm nằm trên cả ba đường", "none": "Không điểm nào nằm trên cả ba đường",
            "same": "Ba phương trình, một đường thẳng: cả một đường điểm",
-           "start": "$l_1$, $l_2$, $l_3$", "cleared": "đã khử cột 1", "reduced": "dạng rút gọn",
-           "zero": "chỉ có vectơ không: 0 chiều", "rows 2, 3": "hàng 2 và hàng 3", "line": "một đường thẳng: 1 chiều",
-           "plane": "một mặt phẳng: 2 chiều", "frame": "khung hình {}"},
+           "zero": "chỉ có vectơ không: 0 chiều", "line": "một đường thẳng: 1 chiều", "plane": "một mặt phẳng: 2 chiều"},
 }
 
 
@@ -144,11 +133,11 @@ def _clip_point(f, l, t):
     return tuple(seg[0][i] + t * (seg[1][i] - seg[0][i]) for i in range(2)), seg
 
 
-def _draw_lines(f, lines, colours, names, extra_avoid=(), widths=None):
+def _draw_lines(f, lines, colours, names, extra_avoid=()):
     """Lines (a, b, c) with their names, each placed where it is far from the other lines."""
     segs = []
     for k, l in enumerate(lines):
-        f.line_abc(l, colours[k], width=(widths or [2.2] * len(lines))[k])
+        f.line_abc(l, colours[k], width=2.2)
         segs.append(_clip_point(f, l, 0)[1])
     avoid = [s for s in segs if s] + list(extra_avoid)
     for k, l in enumerate(lines):
@@ -226,28 +215,6 @@ def your_lines(p, lang="en"):
     return f
 
 
-def _example_panel(lines, colours, names, widths=None):
-    f = Plane(x=(-1, 6), y=(-1, 6), y_down=True, scale=30, pad=16)
-    f.grid().axes()
-    avoid = _draw_lines(f, lines, colours, names, [EXAMPLE_POINT], widths)
-    f.point(EXAMPLE_POINT, color="green", r=4.5)
-    f.label(EXAMPLE_POINT, "(2, 3)", "green", **f.place(EXAMPLE_POINT, "(2, 3)", avoid))
-    return f
-
-
-def row_operations(p, lang="en"):
-    """Checkpoint 1: the example's lines through the reduction. Each step trades a line for another
-    line through the same point."""
-    w = WORDS[lang]
-    first = _example_panel(EXAMPLE, LINE_COLOURS, NAMES)
-    # rows 2 and 3 are one line after the first step: drawn once, wide, in both colours
-    second = _example_panel([EXAMPLE_STEP[0], EXAMPLE_STEP[2], EXAMPLE_STEP[1]], ("blue", "teal", "orange"),
-                            ("l_1", None, None), widths=[2.2, 6, 2.2])
-    second.label((4.1, 3), w["rows 2, 3"], "ink", offset=(0, 14), upright=True)
-    third = _example_panel(EXAMPLE_R, ("purple", "purple"), ("r_1", "r_2"))
-    return row(first, second, third, between="→", captions=[w["start"], w["cleared"], w["reduced"]], gap=40)
-
-
 def reduced_lines(p, lang="en"):
     """Checkpoint 1, after: the three lines of A, and the rows of R as lines (no numbers: the point
     where they meet is a field of checkpoint 2)."""
@@ -287,43 +254,45 @@ def vanishing_point(p, lang="en"):
         f.point(m, color="green", r=5)
         f.label(m, _pair(m), "green", **f.place(m, _pair(m), avoid, dist=14))
     else:
-        a = _foot(A[0])
-        b = _add(a, d)
-        f.arrow(a, b, "green", width=2.8)
-        avoid.append((a, b))
-        _name_arrow(f, a, b, d, avoid)
+        avoid.append(_direction_arrow(f, A, d))
     _axes(f, avoid)
     return f
 
 
-def _name_arrow(f, a, b, d, avoid):
-    """The arrow from a to b named "d = (..)" beside its middle, so the pair does not read as a point."""
-    mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+def _direction_arrow(f, lines, d):
+    """The arrow d along the outermost of the parallel lines, named "d = (..)" on its outer side, so
+    that the name covers no line: the clearest of a few places along the first and the last line."""
     text = "d = " + _pair(d)
-    axes = [((f.x0, 0), (f.x1, 0)), ((0, f.y0), (0, f.y1))]
-    f.label(mid, text, "green", **f.place(mid, text, [*avoid, *axes], dist=12))
-
-
-def points_of_a_line(p, lang="en"):
-    """Checkpoint 2, after: l_1 alone, and its two special solutions: the pixel where it crosses an
-    axis, and the direction it runs in (a point at infinity)."""
-    l = p["A"][0]
-    a, b, c = l
-    pixel = (0, -c / b) if a == 0 else (-c / a, 0)
-    d = (1, 0) if a == 0 else (Fraction(-b, a), 1)  # the special solution that ends in 0
-    f, s = _lines_frame([l], [pixel, _add(pixel, d), (0, 0)], room=300, high=40, square=True, least=6)
-    step = tick_step(s)
-    f.grid(step)
-    f.numbers(step)
-    avoid = _draw_lines(f, [l], ("blue",), ("l_1",), [pixel])
-    tip = tuple(float(t) for t in _add(pixel, d))
-    f.arrow(pixel, tip, "green", width=2.6)
-    avoid.append((pixel, tip))
-    f.point(pixel, color="green", r=5)
-    f.label(pixel, _pair(pixel), "green", **f.place(pixel, _pair(pixel), avoid, dist=14))
-    _name_arrow(f, pixel, tip, d, avoid)
-    _axes(f, avoid)
-    return f
+    a, b = f.px((0, 0)), f.px(d)
+    along = _unit([b[0] - a[0], b[1] - a[1]])
+    out = [-along[1], along[0]]  # a normal of the lines, in px
+    feet = sorted((_foot(l) for l in lines), key=lambda q: _dot(f.px(q), out))
+    w, h = 7.6 * len(text), 16.0
+    dist = 9 + w / 2 * abs(out[0]) + h / 2 * abs(out[1])
+    best = None
+    for foot, side in ((feet[-1], 1), (feet[0], -1)):
+        for t in (-0.5, 0, -1, 0.5, -1.5, 1):
+            start, tip = _add(foot, _scale(d, t)), _add(foot, _scale(d, t + 1))
+            if not all(f.x0 <= q[0] <= f.x1 and f.y0 <= q[1] <= f.y1 for q in (start, tip)):
+                continue
+            mid = f.px(_scale(_add(start, tip), 0.5))
+            x, y = mid[0] + side * dist * out[0], mid[1] + side * dist * out[1]
+            box = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+            left, top = f.px((f.x0, min(f.y0, f.y1)))
+            right, bottom = f.px((f.x1, max(f.y0, f.y1)))
+            room = [box[0] - left, box[1] - min(top, bottom), right - box[2], max(top, bottom) - box[3]]
+            for o in f.__dict__.get("_taken", []):  # the names of the lines, placed before
+                room.append(max(o[0] - box[2], box[0] - o[2], o[1] - box[3], box[1] - o[3]))
+            ax, ay = f.px((0, 0))  # clear of the two axes if that costs nothing
+            soft = min(max(box[0] - ax, ax - box[2]), max(box[1] - ay, ay - box[3]))
+            score = min(*room, 8.0) + 0.3 * max(0.0, min(soft, 8.0))
+            if best is None or score > best[0] + 1e-9:
+                best = (score, start, tip, (x - mid[0], y - mid[1]), box)
+    _, start, tip, offset, box = best
+    f.arrow(start, tip, "green", width=2.8)
+    f.label(_scale(_add(start, tip), 0.5), text, "green", offset=offset, anchor="middle")
+    f.__dict__.setdefault("_taken", []).append(box)
+    return start, tip
 
 
 # ---- null spaces in space
@@ -487,82 +456,45 @@ def four_samples(p, lang="en"):
     return f
 
 
-def _profile(pix, ds, kind, lang="en", span=None):
-    """The disparity along the line of the pixels, against x: the first two samples, the line they
-    fix, and the third sample. `kind`: "k" (the third is what the line needs, green), "fit" (it is on
-    the line), "off" (measured, red, with the gap to what the line needs). `span`: the disparities the
-    chart must hold (to share one scale between two charts)."""
-    xs = [q[0] for q in pix]
-    slope = Fraction(ds[1] - ds[0], xs[1] - xs[0])
-    needed = ds[0] + slope * (xs[2] - xs[0])
-    values = [*ds[:2], needed] + ([ds[2]] if kind == "off" else [])
-    span = span or values
-    D0 = 5 * math.floor(min(0, *span) / 5)        # a needed disparity may be below 0
-    D1 = 5 * math.ceil((float(max(span)) + 2) / 5)
-    k = 8.0 / (D1 - D0)  # disparity to drawing units: the chart is 8 units tall
+def disparity_line(p, lang="en"):
+    """Checkpoint 3, after: the disparity along the line of the pixels, against x. Over a plane it
+    changes evenly, so the first two samples fix a straight line, and with it the third (green)."""
+    xs = [q[0] for q in p["pix"]]
+    d1, d2 = p["dis"]
+    slope = Fraction(d2 - d1, xs[1] - xs[0])
+    needed = d1 + slope * (xs[2] - xs[0])
+    D1 = 5 * math.ceil((float(max(d1, d2, needed)) + 2) / 5)
+    k = 8.0 / D1  # disparity to drawing units: the chart is 8 units tall
 
     def y(d):
-        return (float(d) - D0) * k
+        return float(d) * k
 
     X0, X1 = 0, 10
     f = Plane(x=(X0 - 0.4, X1 + 0.6), y=(-0.2, 8.9), scale=24, pad=26)
-    for d in range(D0, D1 + 1, 5):
+    for d in range(0, D1 + 1, 5):
         f.segment((X0, y(d)), (X1, y(d)), "#e8eaee", width=1)
         f.note((X0, y(d)), _num(d), offset=(-8, 0), anchor="end")
     for x in range(X0, X1 + 1, 2):
         f.note((x, 0), str(x), offset=(0, 12))
-    f.arrow((X0, y(0)), (X1 + 0.5, y(0)), "gray", width=1.2)
+    f.arrow((X0, 0), (X1 + 0.5, 0), "gray", width=1.2)
     f.arrow((X0, 0), (X0, 8.7), "gray", width=1.2)
-    f.label((X1 + 0.5, y(0)), "x", "gray", offset=(-4, -12))
+    f.label((X1 + 0.5, 0), "x", "gray", offset=(-4, -12))
     f.label((X0, 8.7), "d", "gray", offset=(12, 4))
-    at = [(x, y(d)) for x, d in zip(xs, [*ds[:2], needed])]
+    at = [(x, y(d)) for x, d in zip(xs, [d1, d2, needed])]
     # the straight line of the first two samples, as far as the chart goes
-    ends = [(x, y(ds[0] + slope * (x - xs[0]))) for x in (X0, X1)]
+    ends = [(x, y(d1 + slope * (x - xs[0]))) for x in (X0, X1)]
     for i, (x, v) in enumerate(ends):
         if not 0 <= v <= 8:  # cut where it leaves the chart at the top or the bottom
-            edge = D0 if v < 0 else D1
-            ends[i] = (xs[0] + float((edge - ds[0]) / slope), y(edge))
-    f.segment(ends[0], ends[1], "green" if kind == "fit" else "gray", width=1.6, dashed=kind != "fit")
+            edge = 0 if v < 0 else D1
+            ends[i] = (xs[0] + float((edge - d1) / slope), y(edge))
+    f.segment(ends[0], ends[1], "gray", width=1.6, dashed=True)
     for q in at[:2]:
         f.point(q, color="blue", r=4.5)
-    avoid = [(ends[0], ends[1]), *at, ((X0, y(0)), (X1 + 0.5, y(0))), ((X0, 0), (X0, 8.7))]
-    labels = [(at[0], _num(ds[0]), "blue"), (at[1], _num(ds[1]), "blue")]
-    if kind == "k":
-        f.point(at[2], color="green", r=5)
-        labels.append((at[2], "k = " + _num(needed), "green"))
-    elif kind == "fit":
-        f.point(at[2], color="blue", r=4.5)
-        labels.append((at[2], _num(ds[2]), "blue"))
-    else:
-        got = (xs[2], y(ds[2]))
-        f.point(at[2], color="gray", r=4.5, hollow=True)
-        f.segment(at[2], got, "red", width=2.4)
-        f.point(got, color="red", r=4.5)
-        avoid += [(at[2], got), got]
-        labels += [(got, _num(ds[2]), "red"), (at[2], _num(needed), "gray")]
-    for q, t, c in labels:
+    f.point(at[2], color="green", r=5)
+    avoid = [(ends[0], ends[1]), *at, ((X0, 0), (X1 + 0.5, 0)), ((X0, 0), (X0, 8.7))]
+    for q, t, c in zip(at, (_num(d1), _num(d2), "k = " + _num(needed)), ("blue", "blue", "green")):
         f.label(q, t, c, **f.place(q, t, avoid, dist=12))
     return f
-
-
-def disparity_line(p, lang="en"):
-    """Checkpoint 3, after: along the line of the pixels the disparity of a plane changes evenly, so
-    the first two samples fix the third."""
-    return _profile(p["pix"], [*p["dis"], None], "k", lang)
-
-
-def two_profiles(p, lang="en"):
-    """Checkpoint 4, after: both frames along the line of the pixels; the one that no plane fits
-    misses the straight line by its gap."""
-    w = WORDS[lang]
-    xs = [q[0] for q in p["pix"]]
-    needed = [ds[0] + Fraction(ds[1] - ds[0], xs[1] - xs[0]) * (xs[2] - xs[0]) for ds in (p["da"], p["db"])]
-    span = p["da"] + p["db"] + needed
-    panels = []
-    for name, ds in (("A", p["da"]), ("B", p["db"])):
-        kind = "fit" if name == p["show"]["flat"] else "off"
-        panels.append(_profile(p["pix"], ds, kind, lang, span=span))
-    return row(*panels, captions=[w["frame"].format("A"), w["frame"].format("B")], gap=36)
 
 
 def planes_on_a_hinge(p, lang="en"):

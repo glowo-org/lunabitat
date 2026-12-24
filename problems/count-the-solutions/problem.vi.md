@@ -4,10 +4,10 @@ Hãy nhìn ba phương trình theo $x$ và $y$. Mỗi phương trình là một 
 
 ![Ba phương trình theo $x$ và $y$ là ba đường thẳng. Chúng có thể có chung một điểm, không có điểm chung nào, hoặc, khi cả ba là cùng một đường, có chung mọi điểm của đường đó.](figure:three_cases)
 
-Vậy đếm số phương trình không trả lời được câu hỏi. Ba phương trình có thể nói cùng một điều hai lần, và khi đó chúng để lại nhiều tự do hơn bạn nghĩ. Hoặc chúng có thể mâu thuẫn nhau, và khi đó không có gì thoả mãn được chúng. Điều quan trọng là có bao nhiêu phương trình **độc lập (independent)**, và phép khử (elimination) là công cụ để tìm ra điều đó.
+Vậy chỉ đếm số phương trình thì chưa trả lời được câu hỏi. Có thể một phương trình chỉ lặp lại điều các phương trình khác đã nói, và khi đó hệ còn nhiều tự do hơn bạn tưởng. Cũng có thể nó mâu thuẫn với chúng, và khi đó không gì thoả mãn được tất cả. Mục tiêu của bài này là tìm ra mỗi phương trình đem lại gì: một điều mới, không gì cả, hay một mâu thuẫn. Nhờ đó bạn biết hệ có nghiệm hay không, và nghiệm mà code của bạn trả về có phải là nghiệm duy nhất không.
 
-Bài này thuộc khối bài về hệ phương trình tuyến tính. Bạn cần phép khử của bài *Three Matches, One Affine Map*, cùng các điểm ảnh $(x, y, 1)$ và đường thẳng $(a, b, c)$ của bài *Normals, Areas and Lines Through Points*. Bài này bắt đầu từ chỗ bài *Undoing a Warp* dừng lại. Bài đó đã tìm ra một ma trận đưa một vectơ về 0, nên không có ánh xạ nào dẫn ngược trở lại. Nó để ngỏ hai câu hỏi: một ma trận như vậy làm mất đi bao nhiêu, và điều đó ảnh hưởng thế nào tới nghiệm của một hệ phương trình?
+Bạn cần [phép khử (elimination)](concept:elimination) của bài *Three Matches, One Affine Map*. Bạn cũng cần biết cách viết điểm ảnh thành $(x, y, 1)$, tức [toạ độ thuần nhất (homogeneous coordinates)](concept:homogeneous-coordinates), và cách viết đường thẳng thành $(a, b, c)$, như trong bài *Normals, Areas and Lines Through Points*.
 
-Mọi thứ đều làm bằng tay: bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận một bộ số khác. Các số là số nguyên hoặc phân số có mẫu nhỏ. Hãy giữ phân số ở dạng phân số. Bút chì và giấy là đủ.
+Bạn làm bằng tay: gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận một bộ số khác. Đó là các số nguyên hoặc phân số có mẫu nhỏ. Hãy giữ phân số ở dạng phân số.
 
 Vectơ được viết thành cột, và ma trận tác động lên vectơ đứng bên phải nó. Một điểm ảnh là $(x, y)$ với $x$ hướng sang phải và $y$ hướng xuống, như trong một bức ảnh. Không đáp án nào phụ thuộc vào chiều của $y$.
