@@ -35,6 +35,6 @@ WHY = {
     "vi": "Điểm ở tâm đóng góp {{ c }} lần {{ b }}. Hệ số bên phải nhân với số 0 ở phần đệm.",
 }
 HINTS = [
-    {"en": "Put the centre of the kernel, {{ c }}, on the pixel {{ b }}. What lies under the 1 to its right?", "vi": "Đặt tâm của kernel, hệ số {{ c }}, lên điểm ảnh {{ b }}. Hệ số 1 ở bên phải nằm trên giá trị nào?"},
-    {"en": "The 1 falls outside the image, on the padding. Multiply it by the value there, then add the product at the centre.", "vi": "Hệ số 1 rơi ra ngoài ảnh, vào phần đệm. Nhân nó với giá trị ở đó, rồi cộng với tích ở tâm."},
+    {"en": "Which pixel lies under each kernel entry?", "vi": "Mỗi hệ số của kernel nằm trên điểm ảnh nào?"},
+    {"en": "Flip or no flip? And what is right of {{ b }}?", "vi": "Có lật kernel không? Và bên phải {{ b }} là gì?"},
 ]

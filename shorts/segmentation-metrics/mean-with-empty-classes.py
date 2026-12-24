@@ -44,6 +44,5 @@ WHY = {
     "vi": "Mỗi lớp vắng mặt có IoU bằng 1, nên trung bình là $({{ a }} + {{ b }} + 1 + 1)/4 = {{ mean }}$.",
 }
 HINTS = [
-    {"en": "An IoU runs from 0, nothing right, to 1, nothing wrong. Which one suits a class where there is nothing to get wrong?", "vi": "IoU đi từ 0, không đúng chỗ nào, đến 1, không sai chỗ nào. Lớp không có gì để sai thì hợp với số nào?"},
-    {"en": "The absent classes count in the mean like the others. Add four IoUs, then divide by 4.", "vi": "Các lớp vắng mặt cũng được tính vào trung bình như các lớp khác. Cộng bốn IoU rồi chia cho 4."},
+    {"en": "Nothing to get wrong: what score is that?", "vi": "Không có gì để sai thì đáng mấy điểm?"},
 ]

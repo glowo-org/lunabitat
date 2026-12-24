@@ -37,6 +37,6 @@ WHY = {
     "vi": "Khoảng {{ target }} bắt đầu từ {{ 64 * target }}. Các điểm ảnh có giá trị {{ 64 * target - 1 }} chuyển vào khoảng này, còn điểm ảnh nào vốn đã ở trong đó thì vẫn ở đó.",
 }
 HINTS = [
-    {"en": "Each of the four bins holds 64 values. At which value does bin {{ target }} start?", "vi": "Mỗi khoảng trong bốn khoảng chứa 64 giá trị. Khoảng {{ target }} bắt đầu từ giá trị nào?"},
-    {"en": "Bin {{ target }} starts at {{ 64 * target }}, and no pixel here gets past its end. Which values reach {{ 64 * target }} once 1 is added?", "vi": "Khoảng {{ target }} bắt đầu từ {{ 64 * target }}, và ở đây không điểm ảnh nào vượt qua cuối khoảng. Sau khi cộng 1, những giá trị nào đạt tới {{ 64 * target }}?"},
+    {"en": "Where does bin {{ target }} start?", "vi": "Khoảng {{ target }} bắt đầu từ đâu?"},
+    {"en": "Watch the values just under that start.", "vi": "Để ý các giá trị ngay dưới mốc bắt đầu đó."},
 ]

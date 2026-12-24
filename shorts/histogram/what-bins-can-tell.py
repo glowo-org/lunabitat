@@ -40,6 +40,5 @@ WHY = {
     "vi": "Biểu đồ tần suất đếm điểm ảnh theo khoảng. Đổi giá trị trong cùng khoảng hoặc đổi vị trí các điểm ảnh vẫn có thể giữ nguyên số đếm.",
 }
 HINTS = [
-    {"en": "When a pixel is counted in a bin, what is noted about it, and what is lost?", "vi": "Khi một điểm ảnh được đếm vào một khoảng, điều gì về nó được ghi lại, và điều gì bị mất?"},
-    {"en": "Shuffle the pixels of the row, or make one a little brighter inside its bin: the counts stay the same. Which of the facts could now be different?", "vi": "Xáo trộn các điểm ảnh trong hàng, hoặc làm một điểm sáng hơn chút ít mà vẫn trong khoảng cũ: số đếm không đổi. Điều nào trong các lựa chọn có thể đã khác đi?"},
+    {"en": "What does counting throw away?", "vi": "Khi chỉ đếm thì những gì bị bỏ đi?"},
 ]

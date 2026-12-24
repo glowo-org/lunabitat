@@ -47,6 +47,6 @@ WHY = {
     "vi": "Đổi điểm ảnh sang kiểu số nguyên rộng hơn trước khi nhân. Nếu đổi kiểu sau khi nhân thì giá trị đã bị tràn.",
 }
 HINTS = [
-    {"en": "A `uint8` holds at most 255. Follow the value {{ v }} through the lines: where does it become too large?", "vi": "Kiểu `uint8` chỉ chứa được tới 255. Theo dõi giá trị {{ v }} qua từng dòng: nó trở nên quá lớn ở đâu?"},
-    {"en": "Inside a line, the brackets are worked out first. Which type does the number still have when it grows past 255?", "vi": "Trong một dòng, phần trong ngoặc được tính trước. Lúc con số vượt quá 255, nó vẫn đang ở kiểu nào?"},
+    {"en": "How large can a `uint8` get?", "vi": "`uint8` chứa được số lớn tới đâu?"},
+    {"en": "While the multiplication happens, what type is the number?", "vi": "Đúng lúc phép nhân diễn ra, con số đang thuộc kiểu gì?"},
 ]

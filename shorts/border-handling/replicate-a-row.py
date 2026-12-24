@@ -35,5 +35,5 @@ WHY = {
     "vi": "Mỗi vị trí mới sao chép điểm ảnh gần nhất trong hàng ban đầu.",
 }
 HINTS = [
-    {"en": "Replicate padding looks only at the edge of the row. Which value stands right next to each new position?", "vi": "Đệm lặp biên chỉ nhìn vào điểm ảnh ở mép. Ngay cạnh mỗi vị trí mới là giá trị nào?"},
+    {"en": "Replicate: a copy of which pixel?", "vi": "Lặp biên: lặp lại điểm ảnh nào?"},
 ]

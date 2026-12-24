@@ -40,6 +40,6 @@ WHY = {
     "vi": "{{ {'R': 'Đỏ (0)', 'G': 'Xanh lục (120)', 'B': 'Xanh lam (240)'}[top] }} lớn nhất, nên bắt đầu từ đó. Ở đây $\\max - \\min = 1$, nên cộng $60\\,({{ pair }}) = {{ bare }}$ độ{% if wrap %}, rồi cộng 360 để ra khỏi phía âm{% endif %}: {{ answer }}.",
 }
 HINTS = [
-    {"en": "Red sits at 0, green at 120 and blue at 240. Start from the largest channel. Which of its two neighbours pulls it away?", "vi": "Đỏ nằm ở 0, xanh lục ở 120, xanh lam ở 240. Bắt đầu từ kênh lớn nhất. Màu nào trong hai màu bên cạnh kéo nó lệch đi?"},
-    {"en": "{{ {'R': 'Red', 'G': 'Green', 'B': 'Blue'}[top] }} is the largest, and $\\max - \\min = 1$. Add $60\\,({{ pair }})$ to its angle.{% if wrap %} If you end up below 0, add 360.{% endif %}", "vi": "{{ {'R': 'Đỏ', 'G': 'Xanh lục', 'B': 'Xanh lam'}[top] }} lớn nhất, và $\\max - \\min = 1$. Cộng $60\\,({{ pair }})$ vào góc của nó.{% if wrap %} Nếu ra số âm thì cộng 360.{% endif %}"},
+    {"en": "Where do red, green and blue sit on the wheel?", "vi": "Đỏ, xanh lục, xanh lam nằm ở đâu trên vòng màu?"},
+    {"en": "The largest channel's angle, pulled aside by the middle one.", "vi": "Góc của kênh lớn nhất, bị kênh ở giữa kéo lệch đi."},
 ]

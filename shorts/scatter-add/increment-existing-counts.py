@@ -39,6 +39,6 @@ WHY = {
     "vi": "Mỗi lần một chỉ số xuất hiện, số đếm hiện có ở vị trí đó tăng 1.",
 }
 HINTS = [
-    {"en": "`np.add.at` does not skip repeated indices. How often does {{ target }} occur in `idx`?", "vi": "`np.add.at` không bỏ qua chỉ số lặp lại. {{ target }} xuất hiện mấy lần trong `idx`?"},
-    {"en": "The counting does not start from zero. What was in `counts[{{ target }}]` before?", "vi": "Việc đếm không bắt đầu từ số không. Trước đó `counts[{{ target }}]` là bao nhiêu?"},
+    {"en": "Do repeats in `idx` all count?", "vi": "Chỉ số lặp trong `idx` có được tính đủ không?"},
+    {"en": "`counts` was not empty to begin with.", "vi": "Ngay từ đầu `counts` đã không trống."},
 ]

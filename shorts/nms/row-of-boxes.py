@@ -35,6 +35,5 @@ WHY = {
     "vi": "Hộp thứ nhất được giữ và loại hộp thứ hai. Hộp thứ ba khi đó được giữ và loại hộp thứ tư. Cứ cách một hộp thì giữ một: {{ answer }} trong {{ n }}.",
 }
 HINTS = [
-    {"en": "The first box is kept. Which of the others does it remove?", "vi": "Hộp đầu tiên được giữ. Nó loại những hộp nào trong số còn lại?"},
-    {"en": "Go on along the row. A box that is already removed cannot remove its neighbour any more.", "vi": "Cứ đi tiếp dọc theo hàng. Hộp đã bị loại thì không loại được hộp kề nó nữa."},
+    {"en": "Can a removed box still remove its neighbour?", "vi": "Hộp đã bị loại có còn loại được hộp kề nó không?"},
 ]

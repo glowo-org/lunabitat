@@ -38,5 +38,5 @@ WHY = {
     "vi": "Số đếm chỉ phụ thuộc vào số lần mỗi chỉ số xuất hiện. Đổi thứ tự đọc vẫn cho cùng kết quả.",
 }
 HINTS = [
-    {"en": "Does it matter in which order the indices arrive? Note how often each index occurs in the given list, then do the same for the others.", "vi": "Thứ tự các chỉ số đi vào có quan trọng không? Ghi lại mỗi chỉ số xuất hiện mấy lần trong dãy đã cho, rồi làm như vậy với các dãy kia."},
+    {"en": "What does a counter forget?", "vi": "Bộ đếm không nhớ điều gì?"},
 ]

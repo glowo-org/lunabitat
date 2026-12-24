@@ -42,5 +42,6 @@ WHY = {
     "vi": "Số điểm ảnh mỗi lớp tăng theo cùng một hệ số, còn trung bình mỗi lớp giữ nguyên. Vì vậy trọng số và độ chênh trung bình đều không đổi.",
 }
 HINTS = [
-    {"en": "The score is made of the fraction of pixels in each class and the mean of each class. Which of these change when all pixels are copied?", "vi": "Điểm Otsu dựng từ tỉ lệ điểm ảnh của mỗi lớp và trung bình của mỗi lớp. Cái nào thay đổi khi mọi điểm ảnh đều được chép thêm?"},
+    {"en": "What is the score built from?", "vi": "Điểm Otsu được dựng từ những gì?"},
+    {"en": "Fractions or raw counts? And do the means move?", "vi": "Dùng tỉ lệ hay số lượng? Và hai trung bình có xê dịch không?"},
 ]

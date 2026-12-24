@@ -19,6 +19,5 @@ WHY = {
     "vi": "Giá trị lớn nhất giảm một nửa, còn $H$ và $S$ là các tỉ số nên hệ số bị triệt tiêu. Vì vậy ngưỡng đặt trên sắc độ chịu được ánh sáng thay đổi.",
 }
 HINTS = [
-    {"en": "$V$ is the largest channel, and $S = (\\max - \\min) / \\max$. Put half of every channel into both.", "vi": "$V$ là kênh lớn nhất, còn $S = (\\max - \\min) / \\max$. Hãy thay mỗi kênh bằng một nửa của nó vào cả hai."},
-    {"en": "The hue is a ratio as well: a difference of two channels, divided by $\\max - \\min$. What does a common factor do to a ratio?", "vi": "Sắc độ cũng là một tỉ số: hiệu của hai kênh chia cho $\\max - \\min$. Một hệ số chung làm gì với một tỉ số?"},
+    {"en": "Which of $H$, $S$, $V$ are ratios?", "vi": "Trong $H$, $S$, $V$, cái nào là tỉ số?"},
 ]

@@ -51,6 +51,6 @@ WHY = {
     "vi": "Cách chia {{ right }} có số điểm ảnh hai lớp gần nhau hơn nên tích hai tỉ lệ lớn hơn. Bình phương độ chênh giữa hai trung bình vẫn như nhau.",
 }
 HINTS = [
-    {"en": "Otsu's score has two parts: the gap between the class means, and the sizes of the classes. Does it prefer two classes of similar size, or one large and one small?", "vi": "Điểm Otsu có hai phần: độ chênh giữa hai trung bình, và số điểm ảnh của hai lớp. Nó thích hai lớp to gần bằng nhau, hay một lớp to một lớp nhỏ?"},
-    {"en": "The gap and the total are the same, so compare the products of the sizes: ${{ a[0] }} \\cdot {{ a[1] }}$ and ${{ b[0] }} \\cdot {{ b[1] }}$.", "vi": "Độ chênh và tổng số điểm ảnh như nhau, nên chỉ cần so tích số điểm ảnh hai lớp: ${{ a[0] }} \\cdot {{ a[1] }}$ và ${{ b[0] }} \\cdot {{ b[1] }}$."},
+    {"en": "Besides the gap, what enters the score?", "vi": "Ngoài độ chênh, điểm Otsu còn dùng gì?"},
+    {"en": "The product of the two class weights.", "vi": "Tích trọng số của hai lớp."},
 ]

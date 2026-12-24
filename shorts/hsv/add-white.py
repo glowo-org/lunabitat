@@ -37,6 +37,6 @@ WHY = {
     "vi": "Cộng cùng một lượng vào mọi kênh là pha thêm trắng. Các hiệu giữ nguyên nên sắc độ cũng vậy; giá trị lớn nhất tăng nên $V$ tăng và $S$ giảm.",
 }
 HINTS = [
-    {"en": "Look at the largest channel, the smallest channel and their difference. Which of these three change when every channel gets 0.2 more?", "vi": "Hãy nhìn kênh lớn nhất, kênh nhỏ nhất và hiệu của chúng. Khi mọi kênh tăng thêm 0.2, cái nào trong ba cái đó thay đổi?"},
-    {"en": "$V = \\max$ and $S = (\\max - \\min) / \\max$. The hue uses only differences between channels.", "vi": "$V = \\max$ và $S = (\\max - \\min) / \\max$. Sắc độ chỉ dùng hiệu giữa các kênh."},
+    {"en": r"$\max$, $\min$ and their gap: which change?", "vi": r"$\max$, $\min$ và hiệu của chúng: cái nào đổi?"},
+    {"en": r"$S$ is that gap divided by $\max$.", "vi": r"$S$ là hiệu đó chia cho $\max$."},
 ]
