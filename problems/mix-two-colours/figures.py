@@ -1,13 +1,12 @@
 """Figures of mix-two-colours (D-020).
 
 One colour for one role on the plane pages: blue is u, orange is v, green the point a combination
-reaches (p, w), red a mistake (the swapped coefficients, a division), gray guides. The colour pages
-(the overview, checkpoint 3) are about colour itself, so they are drawn in ink and the colours are the
-data: a swatch shows a reading, and the bars under R, G and B carry the channels' own colours.
+reaches (p, w), gray guides. The colour pages (the overview, checkpoint 3) are about colour itself, so
+they are drawn in ink and the colours are the data: a swatch shows a reading, and the bars under R, G
+and B carry the channels' own colours.
 Briefs draw the givens only: what a field asks for is drawn on after pages.
 """
 import math
-from fractions import Fraction
 
 from draw import Plane, Space, Widget, bar_scale, bars, fit, rgb, row, tick_step
 
@@ -16,17 +15,13 @@ EXAMPLE_W = [9, 8]                       # 5u - v, the example of checkpoint 2 (
 CHANNELS = ("red", "green", "blue")
 # the overview's lamps: a 0 entry, which no variant's lamp has
 RED_LAMP, BLUE_LAMP = [5, 0, 1], [1, 0, 4]
-# the alpha-matting strip: hair and wall
-HAIR, WALL = [0.36, 0.22, 0.12], [0.62, 0.78, 0.9]
 WORDS = {
     "en": {"red lamp": "red lamp", "blue lamp": "blue lamp", "both": "both lamps on",
            "lamp U": "lamp U, power 1", "lamp V": "lamp V, power 1", "want": "what you want on the wall",
-           "U at": "lamp U at power {}", "V at": "lamp V at power {}", "wall": "the wall",
-           "hair": "hair", "wall B": "wall", "red": "red", "green": "green", "blue": "blue"},
+           "red": "red", "green": "green", "blue": "blue"},
     "vi": {"red lamp": "đèn đỏ", "blue lamp": "đèn xanh lam", "both": "bật cả hai đèn",
-           "lamp U": "đèn U, công suất 1", "lamp V": "đèn V, công suất 1", "want": "điều bạn muốn trên tường",
-           "U at": "đèn U ở công suất {}", "V at": "đèn V ở công suất {}", "wall": "bức tường",
-           "hair": "tóc", "wall B": "tường", "red": "đỏ", "green": "xanh lục", "blue": "xanh lam"},
+           "lamp U": "đèn U, công suất 1", "lamp V": "đèn V, công suất 1", "want": "số đo bạn muốn trên tường",
+           "red": "đỏ", "green": "xanh lục", "blue": "xanh lam"},
 }
 
 
@@ -36,10 +31,6 @@ def _num(x) -> str:
     x = float(x)
     s = str(int(x)) if x.is_integer() else f"{x:g}"
     return s.replace("-", "−")
-
-
-def _pair(v):
-    return "(" + ", ".join(_num(t) for t in v) + ")"
 
 
 def _times(n, name):
@@ -74,30 +65,6 @@ def two_lamps(p, lang="en"):
 
 
 # ---- checkpoint 1: scale and add
-
-def scale_and_add(p):
-    """Left: u, 3u and -u on one line. Right: u, then v from its tip, and u + v."""
-    u, v = EXAMPLE_U, EXAMPLE_V
-    left = Plane(x=(-4, 7), y=(-3, 4), scale=24, pad=22)
-    _frame(left, 1)
-    left.vector([3 * t for t in u], "blue", width=1.6, dashed=True)
-    left.vector(u, "blue", width=2.8)
-    left.vector([-t for t in u], "blue", width=2.2)
-    left.label(u, "u", "blue", offset=(4, 14))
-    left.label([3 * t for t in u], "3u", "blue", offset=(-4, -14))
-    left.label([-t for t in u], "-u", "blue", offset=(2, 15))
-
-    s = _add(u, v)
-    right = Plane(x=(-1, 5), y=(-3, 3), scale=24, pad=22)
-    _frame(right, 1)
-    right.vector(u, "blue", width=2.6)
-    right.vector(v, "orange", start=u, width=2.6)
-    right.vector(s, "green", width=2.4)
-    right.label([u[0] / 2, u[1] / 2], "u", "blue", offset=(-2, -14))
-    right.label([u[0] + v[0] / 2, u[1] + v[1] / 2], "v", "orange", offset=(14, 0))
-    right.label(s, "u + v", "green", offset=(-12, 14), anchor="end")
-    return row(left, right, gap=48)
-
 
 def example_walk(p):
     """The worked example 3u - 2v as a walk: three steps along u, then two steps against v."""
@@ -141,27 +108,6 @@ def your_walk(p):
     f.arrow(first, pt, "blue", width=1.4, dashed=True)
     f.walk([(al, u, "blue", _times(al, "u")), (be, v, "orange", _times(be, "v"))],
            width=1.8 if s >= 12 else 1.4, avoid=[((0, 0), first), (first, pt)], end=("green", "p"))
-    return f
-
-
-def swapped(p):
-    """The right walk to p, and in red the walk with the coefficients swapped, to somewhere else."""
-    u, v, al, be = p["u"], p["v"], p["alpha"], p["beta"]
-    pt, wrong = p["combo"], p["combo_swapped"]
-    mid_r, mid_w = [al * t for t in u], [be * t for t in u]
-    x, y, s = fit([(0, 0), mid_r, pt, mid_w, wrong], room=330, high=26, low=6, clear=24)
-    wider, taller = math.ceil(64 / s), math.ceil(18 / s)  # room around the points for their coordinates
-    f = Plane((x[0] - wider, x[1] + wider), (y[0] - taller, y[1] + taller), scale=s, pad=24)
-    _frame(f)
-    f.arrow((0, 0), mid_r, "blue", width=2.2).arrow(mid_r, pt, "orange", width=2.2)
-    f.arrow((0, 0), mid_w, "red", width=1.6, dashed=True).arrow(mid_w, wrong, "red", width=1.6, dashed=True)
-    f.point(pt, color="green").point(wrong, color="red")
-    paths = [((0, 0), mid_r), (mid_r, pt), ((0, 0), mid_w), (mid_w, wrong)]
-    for at, name, colour in ((mid_r, _times(al, "u"), "blue"), (mid_w, _times(be, "u"), "red")):
-        half = [t / 2 for t in at]
-        f.label(half, name, colour, **f.place(half, name, paths, dist=11))
-    f.label(pt, "p " + _pair(pt), "green", **f.place(pt, "p " + _pair(pt), paths, dist=10))
-    f.label(wrong, _pair(wrong), "red", **f.place(wrong, _pair(wrong), paths, dist=10))
     return f
 
 
@@ -245,42 +191,6 @@ def drag_the_arrows(p, lang="en"):
                                  "points": [{"at": [ca, cb], "label": name}], "names": ["u", "v"], "readout": []}, f, lang)
 
 
-def no_division(p):
-    """The multiples of u lie on one line. Dividing the x entries finds the multiple of u right above or
-    below w, dividing the y entries the one level with w: neither is w. When the three points would lie
-    closer than about 40 pixels in a frame that holds the origin, the frame holds only them and a stretch
-    of the line."""
-    u, w = p["u"], p["w"]
-    kx, ky = Fraction(w[0], u[0]), Fraction(w[1], u[1])
-    px_, py_ = [float(kx * t) for t in u], [float(ky * t) for t in u]
-    trio = [w, px_, py_]
-    x, y, s = fit([(0, 0), u] + trio, room=300, high=26, low=7, clear=44)
-    near = min(math.dist(a, b) for a, b in ((w, px_), (w, py_), (px_, py_))) * s
-    if near < 40:
-        x, y, s = fit(trio, room=260, high=60, low=7, clear=50)
-    f = Plane(x, y, scale=s, pad=24)
-    _frame(f)
-    f.line((0, 0), u, "blue", width=1.2, dashed=True)
-    f.vector(u, "blue", width=2.6)
-    f.segment(w, px_, "gray", width=1.2, dashed=True).segment(w, py_, "gray", width=1.2, dashed=True)
-    f.point(w, color="green", r=4.2)
-    f.point(px_, color="red", r=4).point(py_, color="red", r=4)
-    big = 4 * max(abs(t) for t in (x[0], x[1], y[0], y[1]))
-    avoid = [((0, 0), u), (w, px_), (w, py_), w, px_, py_, ((-big * u[0], -big * u[1]), (big * u[0], big * u[1]))]
-    labels = [(w, "w", "green"), (px_, _frac(kx) + "u", "red"), (py_, _frac(ky) + "u", "red")]
-    if near >= 40:
-        labels.insert(0, (u, "u", "blue"))
-    for at, name, colour in labels:
-        f.label(at, name, colour, **f.place(at, name, avoid, dist=10))
-    return f
-
-
-def _frac(k: Fraction) -> str:
-    if k.denominator == 1:
-        return str(k.numerator)  # also 1 and 0: "1u" is the tip of u, "0u" the origin
-    return f"({k.numerator}/{k.denominator})"
-
-
 # ---- checkpoint 3: two lamps
 
 def your_lamps(p, lang="en"):
@@ -290,14 +200,6 @@ def your_lamps(p, lang="en"):
     for c, t in zip(p["known"], p["target"]):
         want[c] = t
     return _strip([(p["lu"], words["lamp U"]), (p["lv"], words["lamp V"]), (want, words["want"])])
-
-
-def the_mix(p, lang="en"):
-    """Lamp U at power a, lamp V at power b, and the wall: the bars add up channel by channel."""
-    words = WORDS[lang]
-    au, bv = [p["la"] * t for t in p["lu"]], [p["lb"] * t for t in p["lv"]]
-    return _strip([(au, words["U at"].format(_num(p["la"]))), (bv, words["V at"].format(_num(p["lb"]))),
-                   (p["w_full"], words["wall"])], ["+", "="])
 
 
 def _unit(v):
@@ -340,12 +242,10 @@ def colour_plane(p, lang="en"):
     box = dict(x=(lo[0], hi[0]), y=(lo[1], hi[1]), z=(lo[2], hi[2]), **view)
     probe = Space(**box, scale=1, pad=0)
     f = Space(**box, scale=300 / max(probe.width, probe.height), pad=34)
-    axes = []
     for n, name in enumerate([CHANNELS[i], CHANNELS[j], CHANNELS[k]]):
         end = [0.0, 0.0, 0.0]
         end[n] = hi[n]
         f.arrow((0, 0, 0), tuple(end), "gray", width=1.2)
-        axes.append(((0, 0, 0), tuple(end)))
         f.note(tuple(end), words[name], name, offset=(0, -12) if n == 2 else (0, 14))
     f.polygon(piece, "gray", opacity=0.08, width=0.8)
     f.polygon(wedge, "gray", opacity=0.2, width=1)
@@ -354,13 +254,17 @@ def colour_plane(p, lang="en"):
     f.segment((0, 0, 0), foot, "light", width=1, dashed=True)
     f.point(foot, color="gray", r=3)
     f.arrow((0, 0, 0), at(lu), "ink", width=2.2).arrow((0, 0, 0), at(lv), "ink", width=2.2)
-    _dot(f, at(lu), rgb(lu, max(lu)), 4.5)
-    _dot(f, at(lv), rgb(lv, max(lv)), 4.5)
+    _dot(f, at(lu), rgb(lu, max(lu)), 3.5)
+    _dot(f, at(lv), rgb(lv, max(lv)), 3.5)
     _dot(f, at(wf), rgb(wf, max(wf)), 6.5)
-    avoid = axes + [((0, 0, 0), at(lu)), ((0, 0, 0), at(lv)), (foot, top), ((0, 0, 0), foot)] + \
-        [(wedge[n], wedge[(n + 1) % 4]) for n in range(4)] + [(piece[n], piece[(n + 1) % 4]) for n in range(4)]
-    for c, name in ((wf, "w"), (lu, "u"), (lv, "v")):
-        f.label(at(c), name, "ink", **f.place(at(c), name, avoid, dist=12))
+    # u and v on the far side of each other's dot, w on the far side of both: no name stands between two dots
+    page = {name: f.px(at(c)) for name, c in (("u", lu), ("v", lv), ("w", wf))}
+    middle = [(page["u"][n] + page["v"][n]) / 2 for n in range(2)]
+    for c, name, other, dist in ((lu, "u", page["v"], 16), (lv, "v", page["u"], 16),
+                                 (wf, "w", (middle[0], page["w"][1]), 17)):
+        dx, dy = page[name][0] - other[0], page[name][1] - other[1]
+        size = math.hypot(dx, dy) or 1.0
+        f.label(at(c), name, "ink", offset=(dist * dx / size, dist * dy / size - (6 if name == "w" else 0)))
     return f
 
 
@@ -397,36 +301,7 @@ def _dot(f, at, fill, r=6.5):
     f.point(at, color=fill, r=r)
 
 
-def matting(p, lang="en"):
-    """The blends of a hair colour F and a wall colour B, for alpha from 0 to 1: a strip of swatches."""
-    words = WORDS[lang]
-    f = Plane(x=(0, 470), y=(0, 92), scale=1, pad=0)
-    steps = 9
-    for n in range(steps):
-        al = n / (steps - 1)
-        c = [al * h + (1 - al) * b for h, b in zip(HAIR, WALL)]
-        x0 = 20 + n * 48
-        f.polygon([(x0, 30), (x0 + 44, 30), (x0 + 44, 74), (x0, 74)], rgb(c, 1), opacity=1, stroke=False)
-        if n % 2 == 0:
-            f.note((x0 + 22, 14), f"{al:g}")
-    f.label((14, 52), "B", "ink", anchor="end")
-    f.label((456, 52), "F", "ink", anchor="start")
-    f.note((42, 86), words["wall B"], "ink")
-    f.note((426, 86), words["hair"], "ink")
-    return f
-
-
 # ---- numbers the pages need that the variant does not hold (judge.py page_values)
-
-def _tex_div(a, b):
-    """a / b as a page writes it: the division, and its value when that reads differently, with the sign
-    in front ($\\frac{16}{-3} = -\\frac{16}{3}$). A division by 1 is just the number."""
-    k = Fraction(a, b)
-    raw = str(a) if b == 1 else f"\\frac{{{a}}}{{{b}}}"
-    size = abs(k.numerator)
-    value = ("-" if k < 0 else "") + (str(size) if k.denominator == 1 else f"\\frac{{{size}}}{{{k.denominator}}}")
-    return raw if raw == value else f"{raw} = {value}"
-
 
 def _walk_tex(a, b):
     """a u + b v as written: "2u - v"."""
@@ -435,8 +310,15 @@ def _walk_tex(a, b):
     return f"{first} {'+' if b > 0 else '-'} {second}"
 
 
+def _equation(cu, cv, cw):
+    """One entry of a u + b v = w as an equation in a and b: "{2a} - b = 9". The braces keep a minus in
+    front of a tight when another formula stands before it."""
+    first = ("" if cu == 1 else "-" if cu == -1 else str(cu)) + "a"
+    return f"{{{first}}} {'+' if cv > 0 else '-'} {'' if abs(cv) == 1 else abs(cv)}b = {cw}"
+
+
 def show(p, lang="en"):
-    """Whether u and v are nearly parallel, the two divisions of checkpoint 2's after page, the point the
+    """Whether u and v are nearly parallel, the two equations of checkpoint 2, the point the
     widget carries, whether the two lamps are almost the same colour, and the names of checkpoint 3's
     channels in the page's language."""
     u, v, w = p["u"], p["v"], p["w"]
@@ -444,7 +326,7 @@ def show(p, lang="en"):
     thin = 15 * det * det < (u[0] ** 2 + u[1] ** 2) * (v[0] ** 2 + v[1] ** 2)
     (ca, cb), name, _ = _carried(p)
     words = WORDS[lang]
-    return {"thin": thin, "div_x": _tex_div(w[0], u[0]), "div_y": _tex_div(w[1], u[1]),
+    return {"thin": thin, "eq_x": _equation(u[0], v[0], w[0]), "eq_y": _equation(u[1], v[1], w[1]),
             "carried": name, "carried_walk": _walk_tex(ca, cb), "lamps_alike": _lamp_angle(p) < 10,
             # the channels of checkpoint 3 in the page's language (the English pages use ch_1, ch_2, ch_t)
             "c1": words[p["ch_1"]], "c2": words[p["ch_2"]], "ct": words[p["ch_t"]]}
