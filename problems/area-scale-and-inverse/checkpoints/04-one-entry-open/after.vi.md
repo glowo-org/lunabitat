@@ -37,7 +37,7 @@ $$
 
 nên $x$ và $x + v$ rơi vào cùng một chỗ, và không ánh xạ nào từ chỗ đó đưa về được cả hai. Đó là ý nghĩa của định thức bằng 0. Một ma trận như vậy làm mất bao nhiêu, và điều đó ảnh hưởng thế nào tới một hệ phương trình, là chủ đề của *None, One or a Line of Them*.
 
-Một ma trận ước lượng được không cần suy biến hẳn mới thành vô dụng. Khi định thức của nó gần bằng 0 so với độ lớn của các phần tử, đường quay về phải chia cho một số rất nhỏ, và một sai số nhỏ ở một cặp điểm ghép thành một sai số lớn. Code ước lượng những ma trận này loại bỏ các kết quả như vậy.
+Một ma trận ước lượng được không cần suy biến hẳn mới thành vô dụng. Khi định thức của nó gần bằng 0 so với độ lớn của các phần tử, đường quay về phải chia cho một số rất nhỏ, và một sai số nhỏ ở một cặp điểm khớp thành một sai số lớn. Code ước lượng những ma trận này loại bỏ các kết quả như vậy.
 
 ## Tích của các phần tử trụ
 

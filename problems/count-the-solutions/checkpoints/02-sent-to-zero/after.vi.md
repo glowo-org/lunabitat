@@ -21,7 +21,7 @@ $$
 {%- else -%}
 Nó kết thúc bằng 0, nên nó không phải là điểm ảnh: khung hình này chụp con đường từ ngay phía trên, và các vạch kẻ không bao giờ gặp nhau. Thứ chúng có chung là hướng, tức hai thành phần đầu của $p$: đây là **điểm ở vô cực (point at infinity)** của bài *Normals, Areas and Lines Through Points*.
 
-![Vẫn ba đường thẳng của bạn, giờ có số. Chúng song song, và mũi tên xanh lục $d$ chỉ hướng chung của chúng: hai thành phần đầu của $p$.](figure:vanishing_point)
+![Vẫn ba đường thẳng của bạn, giờ có số. Chúng song song, và mũi tên xanh lá $d$ chỉ hướng chung của chúng: hai thành phần đầu của $p$.](figure:vanishing_point)
 {%- endif %}
 
 **Một đường thẳng.** Chỉ có một phần tử trụ nên còn hai biến tự do, ${{ show.first_free[0] }}$ và ${{ show.first_free[1] }}$, và vì thế có hai vectơ:
@@ -41,7 +41,7 @@ $$
 {% if space == "plane" -%}
 Có một biến tự do, {{ show.M_free }}, nên có một vectơ: ${({{ show.planes[0] | join(', ') }})}$. {% if show.planes != show.planes_whole %}Một bội của nó, viết bằng số nguyên, là{% else %}Đó là{% endif %} mặt phẳng ${ {{ show.plane_eqs[0] }} }$. Ba điểm không thẳng hàng nằm trên đúng một mặt phẳng.
 
-![Ba điểm của bạn trong không gian, và mặt phẳng duy nhất đi qua chúng (xanh lục). Các đường nét đứt hạ từ mỗi điểm xuống mặt sàn $Z = 0$.](figure:planes_through_points)
+![Ba điểm của bạn trong không gian, và mặt phẳng duy nhất đi qua chúng (xanh lá). Các đường nét đứt hạ từ mỗi điểm xuống mặt sàn $Z = 0$.](figure:planes_through_points)
 {%- else -%}
 Có hai biến tự do, {{ show.M_free | replace(' and ', ' và ') }}, nên có hai vectơ: ${({{ show.planes[0] | join(', ') }})}$ và ${({{ show.planes[1] | join(', ') }})}$. {% if show.planes != show.planes_whole %}Các bội của chúng, viết bằng số nguyên, là{% else %}Đó là{% endif %} hai mặt phẳng ${ {{ show.plane_eqs[0] }} }$ và ${ {{ show.plane_eqs[1] }} }$. Ba điểm của bạn nằm trên một đường thẳng trong không gian, nên một mặt phẳng có thể xoay quanh đường đó mà vẫn đi qua cả ba. Code khớp một mặt phẳng qua ba điểm đo được phải nhận ra trường hợp này và chọn các điểm khác.
 

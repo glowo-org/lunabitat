@@ -19,7 +19,7 @@ CHANNELS = ("red", "green", "blue")
 WORDS = {
     "en": {"red": "red", "green": "green", "blue": "blue", "pure": "pure {}", "your raw": "your raw pixel",
            "raw": "raw", "corrected": "corrected"},
-    "vi": {"red": "đỏ", "green": "xanh lục", "blue": "xanh lam", "pure": "{} thuần", "your raw": "điểm ảnh thô của bạn",
+    "vi": {"red": "đỏ", "green": "xanh lá", "blue": "xanh dương", "pure": "{} thuần", "your raw": "điểm ảnh thô của bạn",
            "raw": "thô", "corrected": "sau hiệu chỉnh"},
 }
 FAINT = {"blue": "#a9c1f5", "orange": "#f6b896"}  # a column under the walk that goes along it

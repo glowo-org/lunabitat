@@ -3,7 +3,7 @@
 {% set V = height_from -%}
 ## Hình chiếu dẫn tới chân đường cao
 
-![Tam giác của bạn, trải phẳng trên trang. Hình chiếu của $w$ (cam) lên $d$ (xanh lam) là mũi tên tím từ ${{ X }}$ tới chân $F$. Phần còn lại của $w$ (xanh lục) là đường cao.](figure:height_projection)
+![Tam giác của bạn, trải phẳng trên trang. Hình chiếu của $w$ (cam) lên $d$ (xanh dương) là mũi tên tím từ ${{ X }}$ tới chân $F$. Phần còn lại của $w$ (xanh lá) là đường cao.](figure:height_projection)
 
 Có hai mũi tên xuất phát từ ${{ X }}$: $d = {{ Y }} - {{ X }} = ({{ show.d | join(', ') }})$ dọc theo cạnh, và $w = {{ V }} - {{ X }} = ({{ show.w | join(', ') }})$ tới đỉnh ${{ V }}$. Ở đây ${w \cdot d} = {{ show.wd }}$ và ${d \cdot d} = {{ show.dd }}$. **Hình chiếu** (projection) của $w$ lên $d$ dẫn từ ${{ X }}$ tới chân đường cao:
 

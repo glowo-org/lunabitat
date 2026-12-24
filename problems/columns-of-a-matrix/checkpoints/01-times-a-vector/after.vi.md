@@ -25,7 +25,7 @@ Các hệ số vẫn như cũ. Chỉ có các mũi tên thay đổi: $a_1$ thay 
 
 ![Trái: đường đi tới $x$ trên các ô vuông đơn vị. Phải: cũng đường đi đó, trên các hình bình hành của $a_1$ và $a_2$, kết thúc tại $Ax$.{% if thin_a %} Các hình bình hành rất dẹt, vì hai cột của bạn gần như nằm trên một đường thẳng.{% endif %}](figure:same_recipe)
 
-![Ma trận $A$ của bạn, xem như một ánh xạ của mặt phẳng: đầu mũi tên xanh lam là nơi $e_1$ rơi tới, đầu mũi tên cam là nơi $e_2$ rơi tới, còn lưới và chữ F đi theo chúng. Đặt đầu xanh lam ở $(0, 4)$ và đầu cam ở $(-4, 0)$: tờ giấy xoay một phần tư vòng, và mọi độ dài trên đó tăng gấp 4.](figure:drag_the_map)
+![Ma trận $A$ của bạn, xem như một ánh xạ của mặt phẳng: đầu mũi tên xanh dương là nơi $e_1$ rơi tới, đầu mũi tên cam là nơi $e_2$ rơi tới, còn lưới và chữ F đi theo chúng. Đặt đầu xanh dương ở $(0, 4)$ và đầu cam ở $(-4, 0)$: tờ giấy xoay một phần tư vòng, và mọi độ dài trên đó tăng gấp 4.](figure:drag_the_map)
 
 Lỗi hay gặp là lấy tổ hợp của các **hàng (row)** của $A$ thay vì các cột. Khi đó bạn được một vectơ khác:
 

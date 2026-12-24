@@ -19,13 +19,13 @@ $B$ là một phép trượt (shear) dọc trục $x$: các điểm trên trục
 
 Điểm mà bạn thấy ở ngay **phía trên** gốc toạ độ, cách gốc ${{ dist }}$ đơn vị, trượt ${{ slide }}$ đơn vị sang **{{ words.toward }}**.
 
-![Trục $x$ (nét đậm) đứng yên. Điểm xanh lục trượt đi.](figure:the_step)
+![Trục $x$ (nét đậm) đứng yên. Điểm xanh lá trượt đi.](figure:the_step)
 {%- else -%}
 $B$ là một phép trượt (shear) dọc trục $y$: các điểm trên trục $y$ đứng yên, còn mọi điểm khác trượt song song với trục đó.
 
 Điểm ở **bên phải** gốc toạ độ, cách gốc ${{ dist }}$ đơn vị, trượt ${{ slide }}$ đơn vị, và bạn thấy nó đi **{{ words.toward }}**.
 
-![Trục $y$ (nét đậm) đứng yên. Điểm xanh lục trượt đi.](figure:the_step)
+![Trục $y$ (nét đậm) đứng yên. Điểm xanh lá trượt đi.](figure:the_step)
 {%- endif %}
 
 ## Cần nộp

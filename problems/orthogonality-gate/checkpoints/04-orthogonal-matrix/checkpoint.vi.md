@@ -27,7 +27,7 @@ $$
 P = {{ pose.P | tex }}
 $$
 
-![Cảnh của bạn trong toạ độ máy ảnh: máy ảnh (tam giác nhỏ đánh dấu cạnh trên của ảnh), mũi tên nét đứt $t$ tới đỉnh $o$, và $P$ màu xanh lục. Các mũi tên màu là các trục của tấm đánh dấu, còn hình vuông sẫm là tấm đánh dấu trên một mảnh của tờ giấy.](figure:your_scene)
+![Cảnh của bạn trong toạ độ máy ảnh: máy ảnh (tam giác nhỏ đánh dấu cạnh trên của ảnh), mũi tên nét đứt $t$ tới đỉnh $o$, và $P$ màu xanh lá. Các mũi tên màu là các trục của tấm đánh dấu, còn hình vuông sẫm là tấm đánh dấu trên một mảnh của tờ giấy.](figure:your_scene)
 
 ## Cần nộp
 

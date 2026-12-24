@@ -1,6 +1,6 @@
 ## $L$ ghi lại các bước khử
 
-![$L$ nhân $U$ bằng $K$. Các hệ số nhân (cam) nằm trong $L$ ở đúng chỗ mà $U$ có số 0 do chúng tạo ra; các phần tử trụ của $U$ có màu xanh lam.](figure:lu_product)
+![$L$ nhân $U$ bằng $K$. Các hệ số nhân (cam) nằm trong $L$ ở đúng chỗ mà $U$ có số 0 do chúng tạo ra; các phần tử trụ của $U$ có màu xanh dương.](figure:lu_product)
 
 Mỗi số nằm dưới đường chéo của $L$ là một **hệ số nhân** (multiplier), đặt ở đúng chỗ của phần tử mà nó đã khử: ${{ show.l21 }}$ và ${{ show.l31 }}$ khử cột thứ nhất, ${{ show.l32 }}$ khử cột thứ hai. Vậy nhìn vào $L$ là biết những bước nào đã biến $K$ thành $U$.
 

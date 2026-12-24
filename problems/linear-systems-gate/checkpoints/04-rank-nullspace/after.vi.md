@@ -2,9 +2,9 @@
 ## Vô nghiệm, hoặc cả một đường thẳng nghiệm
 
 {% if case == "landings" -%}
-Hàng 2 của $H$ bằng ${{ s.ratio }}$ lần hàng 1, nên $H$ có **hạng** (rank) 1, và $F$ đưa điểm nào cũng tới $h$ cộng một bội của $({{ s.u | join(", ") }})$. Cả ảnh nguồn rơi vào một đường thẳng của ảnh đầu ra, vì ba điểm rơi của các cặp điểm khớp đều nằm trên đường thẳng đó. Một điểm ngoài đường này không có điểm nguồn nào, còn một điểm trên đường này có cả một đường thẳng điểm nguồn.
+Hàng 2 của $H$ bằng ${{ s.ratio }}$ lần hàng 1, nên $H$ có **hạng** (rank) 1, và $F$ đưa điểm nào cũng tới $h$ cộng một bội của $({{ s.u | join(", ") }})$. Cả ảnh nguồn rơi vào một đường thẳng của ảnh ra, vì ba điểm rơi của các cặp điểm khớp đều nằm trên đường thẳng đó. Một điểm ngoài đường này không có điểm nguồn nào, còn một điểm trên đường này có cả một đường thẳng điểm nguồn.
 
-![$F$ đưa mọi điểm vào đường màu tím. Đường xanh lục gồm các điểm nguồn mà $F$ đưa tới điểm xanh lục{% if s.rank == 1 %}, đường màu cam gồm các điểm mà nó đưa tới $P${% else %}. Không điểm nguồn nào được đưa tới $P$ (vòng tròn rỗng){% endif %}.](figure:flat_estimate)
+![$F$ đưa mọi điểm vào đường màu tím. Đường xanh lá gồm các điểm nguồn mà $F$ đưa tới điểm xanh lá{% if s.rank == 1 %}, đường màu cam gồm các điểm mà nó đưa tới $P${% else %}. Không điểm nguồn nào được đưa tới $P$ (vòng tròn rỗng){% endif %}.](figure:flat_estimate)
 
 {% if s.rank == 1 -%}
 **$P$ của bạn nằm trên đường thẳng đó.** Cột thứ ba của $M$, $h - P = ({{ s.last | join(", ") }})$, là một bội của $({{ s.u | join(", ") }})$, như hai cột kia. Vì vậy $M$ có hạng 1, và một cơ sở của **không gian null** (null space) của nó có $3 - 1 = 2$ vectơ, chẳng hạn
@@ -36,7 +36,7 @@ $$
 n = ({{ s.null | join(", ") }})
 $$
 
-![Ba điểm nguồn và $Q$ đều nằm trên đường thẳng xanh lục ${{ s.line }}$.](figure:points_on_line)
+![Ba điểm nguồn và $Q$ đều nằm trên đường thẳng xanh lá ${{ s.line }}$.](figure:points_on_line)
 
 Khi $K$ suy biến (singular), hệ hoặc vô nghiệm, hoặc có cả một đường thẳng nghiệm. Hệ của bạn có cả một đường thẳng nghiệm: phép khử biến vế phải thành $\left({{ s.z | join(", ") }}\right)$, nên hàng toàn số 0 trở thành $0 = 0$. Một nghiệm là nghiệm có ${{ second.pin }} = 0$, và các nghiệm khác hơn kém nó một bội của $n$:
 

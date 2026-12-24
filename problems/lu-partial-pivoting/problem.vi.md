@@ -1,10 +1,10 @@
-`np.linalg.solve` và `cv2.solve` với `DECOMP_LU` giải hệ phương trình bằng [phép khử (elimination)](concept:elimination), và đoạn code tìm homography từ bốn cặp điểm ghép cũng vậy. Nhưng chúng thêm một quy tắc: trước mỗi bước, hai hàng có thể đổi chỗ cho nhau. Thiếu quy tắc này, một phần tử trụ bằng 0 làm phép khử dừng giữa chừng, còn một phần tử trụ rất nhỏ cho kết quả sai mà không có cảnh báo nào. Ở bài này, bạn viết code cho phép khử có thêm quy tắc đó.
+`np.linalg.solve` và `cv2.solve` với `DECOMP_LU` giải hệ phương trình bằng [phép khử (elimination)](concept:elimination), và đoạn code tìm homography từ bốn cặp điểm khớp cũng vậy. Nhưng chúng thêm một quy tắc: trước mỗi bước, hai hàng có thể đổi chỗ cho nhau. Thiếu quy tắc này, một phần tử trụ bằng 0 làm phép khử dừng giữa chừng, còn một phần tử trụ rất nhỏ cho kết quả sai mà không có cảnh báo nào. Ở bài này, bạn viết code cho phép khử có thêm quy tắc đó.
 
 ## Vì sao phải đổi chỗ các hàng
 
 Mỗi bước khử một cột $j$ ở phía dưới đường chéo: lấy từng hàng $i$ nằm dưới hàng $j$ trừ đi $\ell_{ij}$ lần hàng $j$. **Hệ số nhân (multiplier)** $\ell_{ij}$ là phần tử cần khử chia cho **phần tử trụ (pivot)**, tức phần tử của hàng $j$ ở cột $j$. Các hệ số nhân được ghi vào $L$, ma trận còn lại khi khử xong là $U$, và $A = LU$, như trong *Three Matches, One Affine Map*. Ở bài đó, không hàng nào phải đổi chỗ.
 
-**Phần tử trụ bằng 0 thì bạn phải dừng**, vì không thể chia cho 0. Dữ liệu rất bình thường cũng gặp chuyện này: `cv2.getPerspectiveTransform` viết bốn cặp điểm ghép thành một hệ 8 phương trình, và phần tử ở góc trên bên trái của ma trận là toạ độ $x$ của điểm đầu tiên. Mà góc đầu tiên của một bức ảnh là $(0, 0)$.
+**Phần tử trụ bằng 0 thì bạn phải dừng**, vì không thể chia cho 0. Dữ liệu rất bình thường cũng gặp chuyện này: `cv2.getPerspectiveTransform` viết bốn cặp điểm khớp thành một hệ 8 phương trình, và phần tử ở góc trên bên trái của ma trận là toạ độ $x$ của điểm đầu tiên. Mà góc đầu tiên của một bức ảnh là $(0, 0)$.
 
 **Phần tử trụ rất nhỏ còn tệ hơn, vì không có gì bắt bạn dừng lại.** Lấy ví dụ
 

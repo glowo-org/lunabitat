@@ -6,7 +6,7 @@ $$
 
 Khi các điểm là hàng, ma trận của ánh xạ đứng bên phải chúng, ở dạng chuyển vị (transpose). Trong numpy đây là `Q = P @ M.T`.
 
-![Hàng 1 của $P$ (xanh lam) là điểm $p_1$ của bạn. Nó gặp cột 1 của $M^\top$ (cam), chính là hàng 1 của $M$.](figure:one_product)
+![Hàng 1 của $P$ (xanh dương) là điểm $p_1$ của bạn. Nó gặp cột 1 của $M^\top$ (cam), chính là hàng 1 của $M$.](figure:one_product)
 
 Vì sao phải chuyển vị? Mỗi phần tử của $M p_1$ là một **hàng** của $M$ nhân vô hướng với $p_1$. Nhưng trong một tích, hàng $p_1^\top$ gặp các **cột** của ma trận bên phải nó. Vậy các hàng của $M$ phải được viết thành cột, và đó là $M^\top$. Với một điểm duy nhất:
 

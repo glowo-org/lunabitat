@@ -19,7 +19,7 @@ trong đó ma trận $B$ có hai cột là $b_1$ và $b_2$.
 
 Hai vectơ của mặt phẳng không nằm trên cùng một đường thẳng là một **cơ sở (basis)** của mặt phẳng: từ $o$ tới mỗi điểm ảnh có đúng một đường đi dọc theo chúng. Hai con số của đường đi đó, $c = (c_1, c_2)$, là **toạ độ (coordinates)** của điểm ảnh **trong cơ sở** $b_1$, $b_2$, đếm từ gốc $o$.
 
-$x$ và $y$ của một điểm ảnh cũng là toạ độ, trong **cơ sở chính tắc (standard basis)** $(1, 0)$, $(0, 1)$. Vậy một điểm có hai địa chỉ: đỉnh xanh lục là $(10, 14)$ trong ảnh và $(1, 2)$ trên bảng.
+$x$ và $y$ của một điểm ảnh cũng là toạ độ, trong **cơ sở chính tắc (standard basis)** $(1, 0)$, $(0, 1)$. Vậy một điểm có hai địa chỉ: đỉnh xanh lá là $(10, 14)$ trong ảnh và $(1, 2)$ trên bảng.
 
 ## Nhiệm vụ
 

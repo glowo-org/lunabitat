@@ -26,7 +26,7 @@ vì cả hai vế đều là số $x^\top A^\top y$.
 
 $F x$ là đường thẳng mà $x$ cho trong ảnh thứ hai. $l = F^\top x'$ là đường thẳng mà $x'$ cho trong ảnh **thứ nhất**. Cùng một $F$ dùng cho cả hai, và phép chuyển vị cho biết bạn đang ở ảnh nào.
 
-![Ảnh thứ nhất: điểm $x$ của bạn và đường thẳng $l = F^\top x'$ (xanh lục){% if slip_is_line %}, cùng đường thẳng $F x'$ của lỗi bên dưới (đỏ, nét đứt){% endif %}. Ảnh thứ hai: đường thẳng $F x$ và điểm $x'$ của bạn.{% if near_after %} Chỗ nào một điểm trông như nằm trên một đường thẳng, thật ra nó lệch khỏi đường đó một chút.{% endif %}](figure:both_lines)
+![Ảnh thứ nhất: điểm $x$ của bạn và đường thẳng $l = F^\top x'$ (xanh lá){% if slip_is_line %}, cùng đường thẳng $F x'$ của lỗi bên dưới (đỏ, nét đứt){% endif %}. Ảnh thứ hai: đường thẳng $F x$ và điểm $x'$ của bạn.{% if near_after %} Chỗ nào một điểm trông như nằm trên một đường thẳng, thật ra nó lệch khỏi đường đó một chút.{% endif %}](figure:both_lines)
 
 Lỗi hay gặp là chuyển $F$ sang điểm kia mà không chuyển vị nó. Khi đó $F x' = ({{ slip | join(', ') }})$, và tích vô hướng của nó với $x$ của bạn là
 

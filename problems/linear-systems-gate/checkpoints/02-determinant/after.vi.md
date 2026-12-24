@@ -1,12 +1,12 @@
 ## Một con số cho mọi diện tích
 
-Phép dời (shift), tức cột cuối của $G$, chuyển một hình đi chỗ khác mà không làm đổi diện tích của nó. Hai cột đầu, tức ma trận $A$, nhân mọi diện tích có dấu với cùng một số, là **định thức** (determinant):
+Phép dịch (shift), tức cột cuối của $G$, chuyển một hình đi chỗ khác mà không làm đổi diện tích của nó. Hai cột đầu, tức ma trận $A$, nhân mọi diện tích có dấu với cùng một số, là **định thức** (determinant):
 
 $$
 \det A = {{ show.det_work }} = {{ show.det }}
 $$
 
-![Trái: hộp của bạn. Phải: hình bình hành mà phép biến dạng tạo ra từ nó, với các đỉnh theo cùng thứ tự. Màu xanh lam là diện tích có dấu dương, màu đỏ là âm.](figure:box_and_image)
+![Trái: hộp của bạn. Phải: hình bình hành mà phép biến dạng tạo ra từ nó, với các đỉnh theo cùng thứ tự. Màu xanh dương là diện tích có dấu dương, màu đỏ là âm.](figure:box_and_image)
 
 Hộp của bạn rộng ${{ show.w }}$ và cao ${{ show.h }}$, và các đỉnh của nó quay {{ "cùng chiều với" if show.positive else "ngược chiều với" }} $(0, 0)$, $(1, 0)$, $(0, 1)$. Vì vậy diện tích có dấu của nó là ${{ show.box_area }}$, còn của hình bình hành là
 
@@ -15,7 +15,7 @@ $$
 $$
 
 {% if show.det < 0 -%}
-Định thức âm: phép biến dạng này **có lật** hình. Các đỉnh quay theo một chiều trong ảnh nguồn thì quay theo chiều ngược lại trong ảnh đầu ra.
+Định thức âm: phép biến dạng này **có lật** hình. Các đỉnh quay theo một chiều trong ảnh nguồn thì quay theo chiều ngược lại trong ảnh ra.
 {%- else -%}
 Định thức dương: phép biến dạng này **không lật** hình. Dấu trừ trong đáp số của bạn chỉ do thứ tự của danh sách mà ra.
 {%- endif %}

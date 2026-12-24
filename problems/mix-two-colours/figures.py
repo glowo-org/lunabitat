@@ -19,9 +19,9 @@ WORDS = {
     "en": {"red lamp": "red lamp", "blue lamp": "blue lamp", "both": "both lamps on",
            "lamp U": "lamp U, power 1", "lamp V": "lamp V, power 1", "want": "what you want on the wall",
            "red": "red", "green": "green", "blue": "blue"},
-    "vi": {"red lamp": "đèn đỏ", "blue lamp": "đèn xanh lam", "both": "bật cả hai đèn",
+    "vi": {"red lamp": "đèn đỏ", "blue lamp": "đèn xanh dương", "both": "bật cả hai đèn",
            "lamp U": "đèn U, công suất 1", "lamp V": "đèn V, công suất 1", "want": "số đo bạn muốn trên tường",
-           "red": "đỏ", "green": "xanh lục", "blue": "xanh lam"},
+           "red": "đỏ", "green": "xanh lá", "blue": "xanh dương"},
 }
 
 

@@ -5,7 +5,7 @@ label_angle_A: "Góc mà $A$ quay mặt phẳng, tính bằng độ, từ $-180$
 label_scale_B: "Hệ số mà $B = {{ read.B | tex }}$ nhân vào mọi độ dài"
 label_angle_B: "Góc mà $B$ quay mặt phẳng, tính bằng độ, từ $-180$ đến $180$, dương nếu phép quay đi {{ words.read_sense }} khi bạn nhìn vào {{ words.read_medium }}"
 ---
-Một bộ theo dõi (tracker) ghép cặp vài điểm trên một vật giữa hai khung hình của một đoạn video, rồi tìm một phép quay, một phép co giãn (scale) và một phép tịnh tiến (shift) khớp với cách các điểm đó di chuyển. Hàm `cv2.estimateAffinePartial2D` của OpenCV làm việc này. Bỏ phần tịnh tiến đi, thứ nó trả về là một ma trận có dạng:
+Một bộ theo dõi (tracker) ghép cặp vài điểm trên một vật giữa hai khung hình của một đoạn video, rồi tìm một phép quay, một phép co giãn (scale) và một phép dịch (shift) khớp với cách các điểm đó di chuyển. Hàm `cv2.estimateAffinePartial2D` của OpenCV làm việc này. Bỏ phần tịnh tiến đi, thứ nó trả về là một ma trận có dạng:
 
 $$
 \begin{bmatrix} a & -b \\ b & a \end{bmatrix}
@@ -44,7 +44,7 @@ Các hệ số co giãn có dạng chính xác. Các góc không phải số tr�
 $e_1$ trước và sau: những gì đã thay đổi?
 
 <!-- hint -->
-Các mũi tên xanh lam trong hình: góc của bạn có khớp với chúng không?
+Các mũi tên xanh dương trong hình: góc của bạn có khớp với chúng không?
 
 <!-- hint -->
 Trên trang của bạn, quay theo chiều nào là dương?

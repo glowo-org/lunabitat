@@ -24,4 +24,4 @@ Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho 
 
 Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Matrices as linear maps*.
 
-Khối tiếp theo là *Linear systems, inverses and determinants*, bắt đầu với bài *Three Matches, One Affine Map*. Bài đó đi xa hơn checkpoint 1 của bài kiểm tra này một bước. Ở đây, hai điểm và nơi chúng rơi tới cho bạn một ánh xạ không có phép tịnh tiến. Ở bài đó, ba điểm và nơi chúng rơi tới xác định một ánh xạ có cả phép tịnh tiến, và bạn tìm nó bằng cách giải một hệ phương trình theo **phép khử** (elimination).
+Khối tiếp theo là *Linear systems, inverses and determinants*, bắt đầu với bài *Three Matches, One Affine Map*. Bài đó đi xa hơn checkpoint 1 của bài kiểm tra này một bước. Ở đây, hai điểm và nơi chúng rơi tới cho bạn một ánh xạ không có phép dịch. Ở bài đó, ba điểm và nơi chúng rơi tới xác định một ánh xạ có cả phép dịch, và bạn tìm nó bằng cách giải một hệ phương trình theo **phép khử** (elimination).

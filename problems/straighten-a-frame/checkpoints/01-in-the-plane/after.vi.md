@@ -1,6 +1,6 @@
 ## Phần còn lại vuông góc với $q_1$
 
-![Trái: bước 2 tách $a_2$ của bạn thành hình chiếu lên $q_1$ (tím) và phần còn lại $u_2$ (xanh lục). Nếu $a_1$ dài, nó chạy ra ngoài mép hình. Phải: $q_1$ và $q_2$ trên đường tròn bán kính 1, phóng to nhiều lần.](figure:plane_steps)
+![Trái: bước 2 tách $a_2$ của bạn thành hình chiếu lên $q_1$ (tím) và phần còn lại $u_2$ (xanh lá). Nếu $a_1$ dài, nó chạy ra ngoài mép hình. Phải: $q_1$ và $q_2$ trên đường tròn bán kính 1, phóng to nhiều lần.](figure:plane_steps)
 
 $a_1$ của bạn dài ${{ k1.t11 }}$, và $q_1 \cdot a_2 = {{ k1.dots }} = {{ k1.t12 }}$. Phần còn lại của $a_2$ dài ${{ k1.t22 }}$. Vậy ba bước cho
 

@@ -31,7 +31,7 @@ Khi định thức bằng 0, hình hộp bị dẹt. Ma trận ép cả không g
 
 ## Ma trận của bạn
 
-Hai bức ảnh chụp cùng một cảnh phẳng, chẳng hạn một tấm áp phích, liên hệ với nhau qua một ma trận ba hàng ba cột. *Homography from Point Matches* ước lượng ma trận đó từ các cặp điểm ghép. Giả sử chương trình ước lượng đã chốt được tám trong chín phần tử, nhưng còn một phần tử, $k$, vẫn thay đổi sau mỗi vòng lặp:
+Hai bức ảnh chụp cùng một cảnh phẳng, chẳng hạn một tấm áp phích, liên hệ với nhau qua một ma trận ba hàng ba cột. *Homography from Point Matches* ước lượng ma trận đó từ các cặp điểm khớp. Giả sử chương trình ước lượng đã chốt được tám trong chín phần tử, nhưng còn một phần tử, $k$, vẫn thay đổi sau mỗi vòng lặp:
 
 $$
 H = {{ open.H | tex }}

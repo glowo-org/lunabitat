@@ -41,7 +41,7 @@ $$
 d = {{ pose.d | tex }}
 $$
 
-![Cảnh của bạn trong toạ độ máy ảnh: máy ảnh (tam giác nhỏ đánh dấu cạnh trên của ảnh), mũi tên nét đứt $t$ tới gốc toạ độ thế giới, và $d$ màu xanh lục. Các mũi tên màu là các trục của thế giới, còn hình vuông xám là một mảnh mặt đất.](figure:your_pose)
+![Cảnh của bạn trong toạ độ máy ảnh: máy ảnh (tam giác nhỏ đánh dấu cạnh trên của ảnh), mũi tên nét đứt $t$ tới gốc toạ độ thế giới, và $d$ màu xanh lá. Các mũi tên màu là các trục của thế giới, còn hình vuông xám là một mảnh mặt đất.](figure:your_pose)
 
 ## Nhiệm vụ
 
@@ -73,7 +73,7 @@ $$
 d = {{ pose.d | tex }}
 $$
 
-![Cảnh của bạn trong toạ độ thế giới: mũi tên nét đứt $C$ tới máy ảnh (tam giác nhỏ đánh dấu cạnh trên của ảnh), và $d$ màu xanh lục. Các mũi tên màu là các trục của máy ảnh, còn hình vuông xám là một mảnh mặt đất.](figure:your_pose)
+![Cảnh của bạn trong toạ độ thế giới: mũi tên nét đứt $C$ tới máy ảnh (tam giác nhỏ đánh dấu cạnh trên của ảnh), và $d$ màu xanh lá. Các mũi tên màu là các trục của máy ảnh, còn hình vuông xám là một mảnh mặt đất.](figure:your_pose)
 
 Code của bạn thì cần tư thế dẫn vào máy ảnh, $X_{\text{cam}} = R\,X_{\text{world}} + t$.
 

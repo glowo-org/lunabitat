@@ -1,7 +1,7 @@
 ---
 title: Bớt màu, giữ độ sáng
 label_A: "Ma trận $A$ tác động lên các số RGB của một điểm ảnh, giữ nguyên độ sáng của nó và nhân hai toạ độ sắc độ của nó với ${{ colour.show.s }}$, trong không gian màu có $P = {{ colour.P | tex }}$: từng phần tử như bạn viết trên giấy, phân số gõ như 1/2"
-label_out: "$Ay$ với điểm ảnh $y = ({{ colour.y | join(', ') }})$: đỏ ở ô trên, xanh lục ở ô giữa, xanh lam ở ô dưới"
+label_out: "$Ay$ với điểm ảnh $y = ({{ colour.y | join(', ') }})$: đỏ ở ô trên, xanh lá ở ô giữa, xanh dương ở ô dưới"
 ---
 Muốn huấn luyện một mạng không phụ thuộc vào màu của bức ảnh đậm hay nhạt, bạn cho nó xem mỗi bức ảnh với màu nhạt hơn và với màu đậm hơn. Độ sáng của từng điểm ảnh phải giữ nguyên.
 
@@ -33,7 +33,7 @@ $$
 ## Cần nộp
 
 - $A$, từng phần tử như bạn viết trên giấy: ba hàng, mỗi hàng ba ô. Gõ phân số như `1/2`.
-- $Ay$: đỏ ở ô trên, xanh lục ở ô giữa, xanh lam ở ô dưới.
+- $Ay$: đỏ ở ô trên, xanh lá ở ô giữa, xanh dương ở ô dưới.
 
 Cả hai phải chính xác.
 

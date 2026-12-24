@@ -17,7 +17,7 @@ $$
 {{ M }}^\top d = \frac{1}{ {{ pose.den }} } {{ k2.Nt | tex }} {{ pose.d | tex }} = {{ k2.ray | tex }}
 $$
 
-![Cùng cảnh đó trong toạ độ {{ dst }}, với hai đáp án của bạn: mũi tên nét đứt ${{ o }}$ và mũi tên xanh lục. Lần này các mũi tên màu là các trục của {{ src }}.](figure:other_side)
+![Cùng cảnh đó trong toạ độ {{ dst }}, với hai đáp án của bạn: mũi tên nét đứt ${{ o }}$ và mũi tên xanh lá. Lần này các mũi tên màu là các trục của {{ src }}.](figure:other_side)
 
 ## Vì sao $-{{ v }}$ là chưa đủ
 

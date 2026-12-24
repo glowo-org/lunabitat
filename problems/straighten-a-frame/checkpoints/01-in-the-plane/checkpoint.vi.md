@@ -28,7 +28,7 @@ $$
 q_2 = \frac{u_2}{\lVert u_2 \rVert}
 $$
 
-![Một ví dụ: $a_1 = (2, 0)$ và $a_2 = (3, 2)$. Hình chiếu của $a_2$ lên $q_1$ là $(3, 0)$ (tím), và phần còn lại là $u_2 = (0, 2)$ (xanh lục).](figure:three_moves)
+![Một ví dụ: $a_1 = (2, 0)$ và $a_2 = (3, 2)$. Hình chiếu của $a_2$ lên $q_1$ là $(3, 0)$ (tím), và phần còn lại là $u_2 = (0, 2)$ (xanh lá).](figure:three_moves)
 
 Ba bước này chính là quy trình Gram–Schmidt cho hai vectơ.
 
@@ -38,7 +38,7 @@ $$
 a_1 = {{ plane.a1 | tex }} \qquad a_2 = {{ plane.a2 | tex }}
 $$
 
-![$a_1$ (xanh lam) và $a_2$ (cam) của bạn.](figure:your_plane)
+![$a_1$ (xanh dương) và $a_2$ (cam) của bạn.](figure:your_plane)
 
 ## Cần nộp
 

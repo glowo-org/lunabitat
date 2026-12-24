@@ -1,6 +1,6 @@
-## Bỏ phép dời trước
+## Bỏ phép dịch trước
 
-Phép biến dạng gồm hai bước: trước là $A$, sau là phép dời (shift) $t$. Trên đường quay về, bước làm sau cùng được hoàn tác trước: bỏ $t$ đi, rồi mới hoàn tác $A$ bằng **ma trận nghịch đảo** (inverse) của nó:
+Phép biến dạng gồm hai bước: trước là $A$, sau là phép dịch (shift) $t$. Trên đường quay về, bước làm sau cùng được hoàn tác trước: bỏ $t$ đi, rồi mới hoàn tác $A$ bằng **ma trận nghịch đảo** (inverse) của nó:
 
 $$
 z = A^{-1}(w - t) = A^{-1} w - A^{-1} t
@@ -16,7 +16,7 @@ $$
 A^{-1} = {{ show.inv_det }} {{ show.adj | tex }} \qquad N = {{ show.N | tex }}
 $$
 
-Lỗi hay gặp ở đây là viết $-t = ({{ show.minus_t | join(", ") }})$ vào cột cuối của $N$. Phép dời được bỏ đi trước khi $A^{-1}$ tác động, nên $A^{-1}$ tác động lên cả nó, và cột cuối phải là $\left({{ show.back | join(", ") }}\right)$.
+Lỗi hay gặp ở đây là viết $-t = ({{ show.minus_t | join(", ") }})$ vào cột cuối của $N$. Phép dịch được bỏ đi trước khi $A^{-1}$ tác động, nên $A^{-1}$ tác động lên cả nó, và cột cuối phải là $\left({{ show.back | join(", ") }}\right)$.
 
 Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho nó là *Undoing a Warp*.
 

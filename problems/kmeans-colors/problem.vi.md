@@ -4,7 +4,7 @@ Cách tô này gọi là **lượng tử hoá màu (colour quantisation)**; ản
 
 Các điểm ảnh là $N = H \cdot W$ điểm $x_i$ trong không gian RGB, và bảng màu bắt đầu từ các **tâm (centre)** cho sẵn $c_0, \dots, c_{K-1}$. Một **vòng lặp** của thuật toán Lloyd có hai bước, **gán (assign)** và **cập nhật (update)**.
 
-![Một vòng lặp với $K = 3$, rồi tô màu; mỗi chấm là một điểm ảnh, đặt theo giá trị đỏ và xanh lục của nó (giá trị xanh lam của mọi điểm ảnh như nhau). Ba điểm ảnh màu xanh lục đã vào nhóm của $c_0$ nên bị tô đỏ: vòng lặp thứ hai sẽ sửa lại.](figure:iteration)
+![Một vòng lặp với $K = 3$, rồi tô màu; mỗi chấm là một điểm ảnh, đặt theo giá trị đỏ và xanh lá của nó (giá trị xanh dương của mọi điểm ảnh như nhau). Ba điểm ảnh màu xanh lá đã vào nhóm của $c_0$ nên bị tô đỏ: vòng lặp thứ hai sẽ sửa lại.](figure:iteration)
 
 **Gán.** Mỗi điểm ảnh vào nhóm của tâm gần nó nhất, tính theo bình phương khoảng cách Euclid trên cả ba kênh màu. Chỉ số của tâm đó là nhãn (label) $\ell_i$ của điểm ảnh:
 

@@ -1,6 +1,6 @@
 ## Mũi tên thứ ba chọn phía
 
-![Trái: $a_3$ của bạn được tách thành hình chiếu lên mặt phẳng của $q_1$ và $q_2$ (tím) và phần còn lại $u_3$ (xanh lục). Phải: khung, phóng to nhiều lần, nhìn từ cùng một phía, với $q_3$ của bạn và tích có hướng $q_1 \times q_2$ (nét đứt).](figure:third_steps)
+![Trái: $a_3$ của bạn được tách thành hình chiếu lên mặt phẳng của $q_1$ và $q_2$ (tím) và phần còn lại $u_3$ (xanh lá). Phải: khung, phóng to nhiều lần, nhìn từ cùng một phía, với $q_3$ của bạn và tích có hướng $q_1 \times q_2$ (nét đứt).](figure:third_steps)
 
 Cột thứ ba của $T$ là $({{ k4.r13 }}, {{ k4.r23 }}, {{ k4.r33 }})$, trong đó ${{ k4.r33 }}$ là độ dài của
 

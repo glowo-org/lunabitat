@@ -33,7 +33,7 @@ Nếu biết $A$ và cần $D$, hãy nhân với $P^{-1}$ từ bên trái: $D = 
 {% if own_same_cell -%}
 ![Ánh xạ của bạn đưa $u$ tới $v$ và $v$ tới $u$, nên ô lưới được đưa tới chính chỗ của nó: ô tím phủ lên ô nét đứt, $Au$ nằm trên $v$ mờ, và $Av$ nằm trên $u$ mờ. Điểm rỗng là $q$, và điểm đặc là chỗ nó được đưa tới.](figure:own_before_after)
 {%- else -%}
-![Nét đứt và mờ: một ô của lưới, $u$ và $v$ trước khi áp dụng ánh xạ. Tím, xanh lam và cam: chỗ chúng được đưa tới. Điểm rỗng là $q$, và điểm đặc là chỗ nó được đưa tới.](figure:own_before_after)
+![Nét đứt và mờ: một ô của lưới, $u$ và $v$ trước khi áp dụng ánh xạ. Tím, xanh dương và cam: chỗ chúng được đưa tới. Điểm rỗng là $q$, và điểm đặc là chỗ nó được đưa tới.](figure:own_before_after)
 {%- endif %}
 
 {% if sh.kind == "stretch" -%}

@@ -10,7 +10,7 @@ $$
 A = ({{ A | join(', ') }}) \qquad B = ({{ B | join(', ') }}) \qquad C = ({{ C | join(', ') }})
 $$
 
-![Tam giác của bạn, với hai cạnh $B - A$ (xanh lam) và $C - A$ (cam) vẽ thành mũi tên.{% if mode == "reverse" %} Điểm xanh lục là $P$.{% endif %}](figure:combination_givens)
+![Tam giác của bạn, với hai cạnh $B - A$ (xanh dương) và $C - A$ (cam) vẽ thành mũi tên.{% if mode == "reverse" %} Điểm xanh lá là $P$.{% endif %}](figure:combination_givens)
 
 Chỉ cần chọn đúng hai số $s$ và $t$, bạn tới được bất kỳ điểm $P$ nào của mặt phẳng chứa tam giác:
 

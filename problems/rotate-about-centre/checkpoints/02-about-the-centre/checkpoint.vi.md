@@ -8,7 +8,7 @@ Một ma trận quay làm bức ảnh quay quanh gốc toạ độ, tức góc t
 2. Quay nó quanh gốc toạ độ bằng ma trận quay.
 3. Dịch nó trở lại, sao cho tâm về đúng chỗ cũ.
 
-![Ba bước trên một bức ảnh rộng 8 điểm ảnh và cao 6, với một phép quay $30^\circ$. Điểm màu xanh lục là tâm, $(4, 3)$.](figure:three_steps)
+![Ba bước trên một bức ảnh rộng 8 điểm ảnh và cao 6, với một phép quay $30^\circ$. Điểm màu xanh lá là tâm, $(4, 3)$.](figure:three_steps)
 
 ## Phép dịch viết thành ma trận
 

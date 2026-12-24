@@ -21,7 +21,7 @@ $$
 
 Phép chia này có lý do của nó: $A$ nhân mọi diện tích với $\det A$, nên ánh xạ hoàn tác nó phải chia mọi diện tích cho $\det A$. Khi định thức bằng 0, công thức phải chia cho 0, và $A$ không có ma trận nghịch đảo.
 
-## Ánh xạ có thêm phép dời
+## Ánh xạ có thêm phép dịch
 
 Một phép biến dạng còn **dời** (shift) bức ảnh, nên ma trận của nó có thêm cột thứ ba:
 

@@ -8,7 +8,7 @@ $$
 a_1 = {{ space.a1 | tex }} \qquad a_2 = {{ space.a2 | tex }}
 $$
 
-![$a_1$ (xanh lam) và $a_2$ (cam) của bạn trong không gian. Các đường nét đứt nối đầu mỗi mũi tên với sàn, tức mặt phẳng $z = 0$.](figure:your_six)
+![$a_1$ (xanh dương) và $a_2$ (cam) của bạn trong không gian. Các đường nét đứt nối đầu mỗi mũi tên với sàn, tức mặt phẳng $z = 0$.](figure:your_six)
 
 Việc của bạn là bước cuối cùng: biến sáu con số này thành một phép quay (rotation).
 

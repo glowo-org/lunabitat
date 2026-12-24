@@ -4,15 +4,15 @@ label_l21: "Hệ số nhân $\ell_{21}$: số nhân vào hàng 1 của $M = {{ M
 label_l31: "Hệ số nhân $\ell_{31}$: số nhân vào hàng 1 của $M$ trước khi trừ hàng đó khỏi hàng 3"
 label_M1: "Ma trận $M_1$: $M$ sau cả hai phép trừ, từng phần tử như khi bạn viết trên giấy"
 ---
-## Các cặp điểm ghép của bạn
+## Các cặp điểm khớp của bạn
 
 - Cặp 1: điểm $({{ src[0] | join(", ") }})$ rơi vào $({{ dst[0] | join(", ") }})$.
 - Cặp 2: điểm $({{ src[1] | join(", ") }})$ rơi vào $({{ dst[1] | join(", ") }})$.
 - Cặp 3: điểm $({{ src[2] | join(", ") }})$ rơi vào $({{ dst[2] | join(", ") }})$.
 
-![Ba điểm của bạn (đen) và chỗ chúng phải rơi vào (xanh lục): điểm 1 vào $1'$, điểm 2 vào $2'$, điểm 3 vào $3'$.](figure:your_matches)
+![Ba điểm của bạn (đen) và chỗ chúng phải rơi vào (xanh lá): điểm 1 vào $1'$, điểm 2 vào $2'$, điểm 3 vào $3'$.](figure:your_matches)
 
-Bạn cần tìm ánh xạ affine (affine map) làm được cả ba. Thay các cặp điểm ghép vào công thức $x' = a\,x + b\,y + c$ của nó, mỗi cặp cho một phương trình:
+Bạn cần tìm ánh xạ affine (affine map) làm được cả ba. Thay các cặp điểm khớp vào công thức $x' = a\,x + b\,y + c$ của nó, mỗi cặp cho một phương trình:
 
 $$
 \begin{aligned} {{ left_x[0] }} &= {{ xs[0] }} \\ {{ left_x[1] }} &= {{ xs[1] }} \\ {{ left_x[2] }} &= {{ xs[2] }} \end{aligned}
@@ -48,7 +48,7 @@ Số 2 đứng trước $a$ là **phần tử trụ (pivot)**. Số 6 là **hệ
 
 Các quy ước này dùng cho cả bài.
 
-- Các hàng của $M$ giữ nguyên thứ tự của các cặp điểm ghép. Bạn không bao giờ đổi chỗ hai hàng, cũng không bao giờ nhân hay chia riêng một hàng cho một số.
+- Các hàng của $M$ giữ nguyên thứ tự của các cặp điểm khớp. Bạn không bao giờ đổi chỗ hai hàng, cũng không bao giờ nhân hay chia riêng một hàng cho một số.
 - Bạn chỉ được làm một loại bước: ${\text{hàng } i - \ell_{ij} \cdot \text{hàng } j}$, với hàng $j$ nằm trên hàng $i$. Kết quả thay cho hàng $i$.
 - Hệ số nhân $\ell_{ij}$ là số nhân vào hàng $j$ trước khi *trừ* hàng đó khỏi hàng $i$. Hãy đọc phần tử cần khử và phần tử trụ từ ma trận đang có ngay trước bước đó.
 

@@ -25,7 +25,7 @@ $$
 
 Đây là các điểm ảnh $(x, y)$ của một bức ảnh: cột $x$, hàng $y$, và hàng được đếm từ trên xuống. Vì thế trên màn hình, $y$ hướng **xuống**. Công thức của $d$ chỉ thấy các con số. Còn trên màn hình, dấu của $d$ ứng với bên trái hay bên phải thì bạn phải tự tìm ra.
 
-![Ba điểm ảnh của bạn trên màn hình, $y$ hướng xuống. Xanh lam: $B - A$. Cam: $C - A$.](figure:your_pixels)
+![Ba điểm ảnh của bạn trên màn hình, $y$ hướng xuống. Xanh dương: $B - A$. Cam: $C - A$.](figure:your_pixels)
 
 ## Cần nộp
 

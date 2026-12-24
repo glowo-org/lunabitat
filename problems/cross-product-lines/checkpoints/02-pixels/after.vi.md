@@ -2,7 +2,7 @@
 
 Bạn tìm được $d = {{ d }}$. Trên giấy kẻ ô, như vậy $C$ sẽ nằm bên {{ "trái" if paper_side == "left" else "phải" }} khi đi từ $A$ tới $B$. Trên màn hình, $C$ nằm bên **{{ "phải" if side == "right" else "trái" }}**. Diện tích tam giác là ${{ area_abs_tex }}$, nên diện tích có dấu của nó trên màn hình là ${{ signed_area_tex }}$: không phải $\tfrac{d}{2}$, mà là $-\tfrac{d}{2}$.
 
-![Ba điểm ảnh của bạn, vẽ hai lần với cùng các con số. Mũi tên xanh lục cho biết đường đi $A \to B \to C$ vòng theo chiều nào: khi $y$ hướng xuống thì ngược lại.](figure:paper_and_screen)
+![Ba điểm ảnh của bạn, vẽ hai lần với cùng các con số. Mũi tên xanh lá cho biết đường đi $A \to B \to C$ vòng theo chiều nào: khi $y$ hướng xuống thì ngược lại.](figure:paper_and_screen)
 
 Lật ngược trục $y$ cũng giống như soi gương: mọi chỗ rẽ trái thành rẽ phải, còn các con số thì giữ nguyên. Vậy với điểm ảnh:
 

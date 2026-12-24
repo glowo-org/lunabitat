@@ -2,7 +2,7 @@ Kéo ba góc của một bức ảnh trong phần mềm chỉnh ảnh, và cả 
 
 ![Trái: một bức ảnh có ba góc được đánh dấu. Phải: ba góc được kéo tới chỗ mới, và mọi điểm khác đi theo. Đường thẳng vẫn thẳng, các đường song song vẫn song song.](figure:drag_corners)
 
-OpenCV làm việc này bằng `cv2.getAffineTransform`: đưa vào ba cặp điểm ghép, nhận về một ánh xạ (map) của cả mặt phẳng. Ở giữa là một hệ phương trình tuyến tính. Mỗi phương trình chứa nhiều ẩn, nên không thể nhìn vào mà biết ngay ẩn nào bằng bao nhiêu.
+OpenCV làm việc này bằng `cv2.getAffineTransform`: đưa vào ba cặp điểm khớp, nhận về một ánh xạ (map) của cả mặt phẳng. Ở giữa là một hệ phương trình tuyến tính. Mỗi phương trình chứa nhiều ẩn, nên không thể nhìn vào mà biết ngay ẩn nào bằng bao nhiêu.
 
 **Phép khử (elimination)** loại dần từng ẩn khỏi các phương trình, cho tới khi có một phương trình chỉ còn một ẩn. Mục tiêu của bài này là tự tay làm việc đó, đúng như các thư viện vẫn làm, và giữ lại phần tính toán dùng lại được: nhờ vậy, giải thêm một hệ nữa với cùng ba điểm ấy sẽ đỡ tốn công hơn nhiều.
 
@@ -18,4 +18,4 @@ $$
 
 Code lưu sáu số này trong một ma trận hai hàng, ba cột: phần tuyến tính trước, rồi phép dịch ở cột cuối. Vì vậy $(a, b, c)$ được gọi là hàng thứ nhất của ánh xạ, và $(d, e, f)$ là hàng thứ hai.
 
-Một **cặp điểm ghép (match)** là một điểm cùng với chỗ nó phải rơi vào. Mỗi lượt làm bài cho bạn ba cặp điểm ghép mới. Các số là số nguyên, hoặc phân số có mẫu nhỏ: hãy để nguyên dạng phân số. Đáp án sau dựa trên đáp án trước, nên hãy giữ lại phần tính của bạn.
+Một **cặp điểm khớp (match)** là một điểm cùng với chỗ nó phải rơi vào. Mỗi lượt làm bài cho bạn ba cặp điểm khớp mới. Các số là số nguyên, hoặc phân số có mẫu nhỏ: hãy để nguyên dạng phân số. Đáp án sau dựa trên đáp án trước, nên hãy giữ lại phần tính của bạn.

@@ -1,10 +1,10 @@
 ---
 title: Hai cái đèn
-label_a: "Công suất $a$ của đèn U trong $a\,u + b\,v = w$, với $u = {{ lu | tex }}$, $v = {{ lv | tex }}$ và $w = {{ w_tex }}$ (đỏ, xanh lục, xanh lam từ trên xuống dưới)"
+label_a: "Công suất $a$ của đèn U trong $a\,u + b\,v = w$, với $u = {{ lu | tex }}$, $v = {{ lv | tex }}$ và $w = {{ w_tex }}$ (đỏ, xanh lá, xanh dương từ trên xuống dưới)"
 label_b: "Công suất $b$ của đèn V"
 label_t: "Số đo kênh {{ ct }} $t$ của bức tường ở các công suất đó"
 ---
-Một màu là một vectơ có ba phần tử: đỏ ở trên cùng, xanh lục ở giữa và xanh lam ở dưới cùng.
+Một màu là một vectơ có ba phần tử: đỏ ở trên cùng, xanh lá ở giữa và xanh dương ở dưới cùng.
 
 Hai đèn màu, U và V, chiếu lên một bức tường trắng trong phòng tối, và một camera nhìn vào bức tường. Khi chỉ bật đèn U, ở công suất 1, camera đo được $u$. Khi chỉ bật đèn V, ở công suất 1, nó đo được $v$:
 

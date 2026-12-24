@@ -1,6 +1,6 @@
 ## Một địa chỉ trong mặt phẳng
 
-![Mặt phẳng chứa tam giác của bạn, trải phẳng trên trang, và đường đi từ $A$ tới $P$: trước hết dọc theo $B - A$ (xanh lam), rồi dọc theo $C - A$ (cam).](figure:combination_walk)
+![Mặt phẳng chứa tam giác của bạn, trải phẳng trên trang, và đường đi từ $A$ tới $P$: trước hết dọc theo $B - A$ (xanh dương), rồi dọc theo $C - A$ (cam).](figure:combination_walk)
 
 Bắt đầu từ $A$. Đi ${{ s_tex }}$ lần cạnh $B - A = ({{ show.e1 | join(', ') }})$, rồi ${{ t_tex }}$ lần cạnh $C - A = ({{ show.e2 | join(', ') }})$, và bạn tới $P = ({{ P_tex | join(', ') }})$.{% if s[0] < 0 or t[0] < 0 %} Số âm nghĩa là bạn đi ngược chiều mũi tên.{% endif %}
 

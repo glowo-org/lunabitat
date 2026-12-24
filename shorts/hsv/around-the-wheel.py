@@ -5,7 +5,7 @@ COMPOSER = "Opus 5.5"
 REVIEWER = "Opus 5.5"
 
 COUNT = 8
-WHEEL = [("orange", "cam", 30), ("yellow", "vàng", 60), ("green", "xanh lục", 120), ("cyan", "xanh lơ (cyan)", 180), ("blue", "xanh lam", 240), ("magenta", "hồng tím (magenta)", 300)]
+WHEEL = [("orange", "cam", 30), ("yellow", "vàng", 60), ("green", "xanh lá", 120), ("cyan", "xanh lơ (cyan)", 180), ("blue", "xanh dương", 240), ("magenta", "hồng tím (magenta)", 300)]
 
 
 def make(rng):
@@ -28,9 +28,9 @@ ASK = {
 STEPS = [{"en": "{{ en[%d] }}" % k, "vi": "{{ vi[%d] }}" % k} for k in range(4)]
 WHY = {
     "en": "Red 0, green 120, blue 240, and between each two the mix of both: yellow 60, cyan 180, magenta 300. Here: ${{ deg | join(', ') }}$.",
-    "vi": "Đỏ 0, xanh lục 120, xanh lam 240, và giữa mỗi hai màu là màu pha của chúng: vàng 60, xanh lơ 180, hồng tím 300. Ở đây: ${{ deg | join(', ') }}$.",
+    "vi": "Đỏ 0, xanh lá 120, xanh dương 240, và giữa mỗi hai màu là màu pha của chúng: vàng 60, xanh lơ 180, hồng tím 300. Ở đây: ${{ deg | join(', ') }}$.",
 }
 HINTS = [
-    {"en": "Place red, green and blue on the wheel first.", "vi": "Đặt đỏ, xanh lục, xanh lam lên vòng màu trước."},
+    {"en": "Place red, green and blue on the wheel first.", "vi": "Đặt đỏ, xanh lá, xanh dương lên vòng màu trước."},
     {"en": "A mixed colour lies between the colours that make it.", "vi": "Màu pha nằm ở giữa các màu tạo ra nó."},
 ]

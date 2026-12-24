@@ -8,7 +8,7 @@ e_1 = p_1 - p_0 = {{ e1 | tex }} \qquad e_2 = p_2 - p_0 = {{ e2 | tex }}
 $$
 
 {% endif -%}
-![Lưới mà hai cạnh của bạn kẻ ra trên ảnh, với tấm đánh dấu tô xám. Đường đi dẫn từ $o$ tới $q$: trước hết dọc theo $e_1$, rồi dọc theo $e_2$. Vòng tròn xanh lục là điểm $\left({{ k1.at | join(", ") }}\right)$.](figure:on_the_marker)
+![Lưới mà hai cạnh của bạn kẻ ra trên ảnh, với tấm đánh dấu tô xám. Đường đi dẫn từ $o$ tới $q$: trước hết dọc theo $e_1$, rồi dọc theo $e_2$. Vòng tròn xanh lá là điểm $\left({{ k1.at | join(", ") }}\right)$.](figure:on_the_marker)
 
 Hai cạnh không nằm trên cùng một đường thẳng, nên chúng là một **cơ sở** (basis) của ảnh: từ $o$ tới mỗi điểm ảnh có đúng một đường đi dọc theo chúng. Với $q$, đường đi đó phải đi hết đoạn $q - o = ({{ k1.d | join(", ") }})$:
 

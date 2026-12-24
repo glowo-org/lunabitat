@@ -1,4 +1,4 @@
-Máy ảnh lưu một điểm ảnh bằng ba con số: đỏ, xanh lục và xanh lam. Một codec video cũng lưu điểm ảnh đó bằng ba con số, nhưng là ba số khác: một số cho độ sáng và hai số cho màu. OpenCV nói trục $y$ của máy ảnh hướng xuống. OpenGL nói nó hướng lên. Không ai sai cả. Mỗi bên đã chọn một **cơ sở (basis)**, tức một bộ trục, và viết các con số của mình theo bộ trục đó.
+Máy ảnh lưu một điểm ảnh bằng ba con số: đỏ, xanh lá và xanh dương. Một codec video cũng lưu điểm ảnh đó bằng ba con số, nhưng là ba số khác: một số cho độ sáng và hai số cho màu. OpenCV nói trục $y$ của máy ảnh hướng xuống. OpenGL nói nó hướng lên. Không ai sai cả. Mỗi bên đã chọn một **cơ sở (basis)**, tức một bộ trục, và viết các con số của mình theo bộ trục đó.
 
 Đổi sang cơ sở khác thì một vectơ có toạ độ khác. Còn một **ánh xạ (map)** thì có ma trận khác:
 

@@ -1,6 +1,6 @@
 ## Hai mũi tên là đủ cho một phép quay
 
-![Trái: bước 2 tách $a_2$ của bạn trong không gian, thành hình chiếu lên $q_1$ (tím) và phần còn lại $u_2$ (xanh lục). Phải: ba cột của phép quay của bạn, phóng to nhiều lần, nhìn từ cùng một phía.](figure:frame_made)
+![Trái: bước 2 tách $a_2$ của bạn trong không gian, thành hình chiếu lên $q_1$ (tím) và phần còn lại $u_2$ (xanh lá). Phải: ba cột của phép quay của bạn, phóng to nhiều lần, nhìn từ cùng một phía.](figure:frame_made)
 
 $a_1$ của bạn dài ${{ k2.t11 }}$, và $q_1 \cdot a_2 = {{ k2.dots }} = {{ k2.t12 }}$. Vậy
 

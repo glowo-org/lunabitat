@@ -21,7 +21,7 @@ $$
 
 Ở đây mỗi hàng chỉ là một con số. Gọi kết quả là $z$.
 
-![Trái: $M$ với $x'$ bên cạnh (xanh lục). Phải: sau ba bước, $U$ với $z$ bên cạnh. Hệ này có cùng nghiệm.](figure:rhs_goes_along)
+![Trái: $M$ với $x'$ bên cạnh (xanh lá). Phải: sau ba bước, $U$ với $z$ bên cạnh. Hệ này có cùng nghiệm.](figure:rhs_goes_along)
 
 ## Thế ngược
 

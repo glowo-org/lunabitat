@@ -35,7 +35,7 @@ $$
 
 Thứ tự đỉnh của bạn là **${{ order | join(', ') }}$**, nên $X = {{ order[0] }}$, $Y = {{ order[1] }}$ và $Z = {{ order[2] }}$.
 
-![Tam giác của bạn. Mũi tên xanh lam và mũi tên cam là hai cạnh xuất phát từ ${{ order[0] }}$: ${{ order[1] }} - {{ order[0] }}$ và ${{ order[2] }} - {{ order[0] }}$.](figure:your_triangle)
+![Tam giác của bạn. Mũi tên xanh dương và mũi tên cam là hai cạnh xuất phát từ ${{ order[0] }}$: ${{ order[1] }} - {{ order[0] }}$ và ${{ order[2] }} - {{ order[0] }}$.](figure:your_triangle)
 
 ## Cần nộp
 

@@ -14,7 +14,7 @@ Các phần tử trụ (pivot) của bạn là ${{ show.pivots[0] }}$, ${{ show.
 
 ## Khi phần tử trụ cuối bằng 0
 
-Phần tử trụ cuối bằng 0 khi và chỉ khi ba điểm nằm trên một đường thẳng. Khi đó điểm thứ ba không cho thêm thông tin gì: hàng của nó trong $M$ là một tổ hợp của hai hàng kia, và phép khử biến cả hàng thành 0. Phương trình cuối không còn ẩn nào, nên ba cặp điểm ghép thẳng hàng không xác định được một ánh xạ affine (affine map).
+Phần tử trụ cuối bằng 0 khi và chỉ khi ba điểm nằm trên một đường thẳng. Khi đó điểm thứ ba không cho thêm thông tin gì: hàng của nó trong $M$ là một tổ hợp của hai hàng kia, và phép khử biến cả hàng thành 0. Phương trình cuối không còn ẩn nào, nên ba cặp điểm khớp thẳng hàng không xác định được một ánh xạ affine (affine map).
 
 ![Trái: ba điểm của bạn, không thẳng hàng. Giữa: ba điểm trên một đường thẳng. Phải: $U$ của chúng, với hàng cuối toàn số 0 (đỏ).](figure:on_a_line)
 

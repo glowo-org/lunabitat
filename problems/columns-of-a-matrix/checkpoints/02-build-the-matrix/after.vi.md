@@ -24,7 +24,7 @@ $$
 
 Bốn con số vẫn thế, nhưng ánh xạ đã khác. Ma trận này đưa $e_1$ tới cột thứ nhất của chính nó, $({{ b1[0] }}, {{ b2[0] }})$, chứ không phải tới $({{ b1 | join(", ") }})$.
 
-![Xanh lam: nơi ánh xạ của bạn đưa $e_1$ tới. Đỏ, nét đứt: nơi ma trận viết các điểm rơi thành hàng đưa nó tới.](figure:stacked_rows)
+![Xanh dương: nơi ánh xạ của bạn đưa $e_1$ tới. Đỏ, nét đứt: nơi ma trận viết các điểm rơi thành hàng đưa nó tới.](figure:stacked_rows)
 
 Vì vậy, dựng được ma trận nào bạn cũng nên thử lại: cột thứ nhất của nó có đúng là nơi $e_1$ phải rơi tới không?
 

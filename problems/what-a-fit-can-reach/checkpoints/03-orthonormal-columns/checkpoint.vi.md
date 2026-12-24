@@ -15,7 +15,7 @@ $$
 
 ## Hai thừa số $Q$ và $R$
 
-Đặt $q_1$ và $q_2$ làm các cột của một ma trận $Q$. Nhân tử tam giác đi cùng với nó được gọi là $T$ trong bài kia, vì ở đó $R$ là phép quay. Ở mọi nơi khác, nó được gọi là $R$:
+Đặt $q_1$ và $q_2$ làm các cột của một ma trận $Q$. Thừa số tam giác đi cùng với nó được gọi là $T$ trong bài kia, vì ở đó $R$ là phép quay. Ở mọi nơi khác, nó được gọi là $R$:
 
 $$
 A = QR \qquad R = \begin{bmatrix} \lVert a_1 \rVert & q_1 \cdot a_2 \\ 0 & \lVert u_2 \rVert \end{bmatrix}

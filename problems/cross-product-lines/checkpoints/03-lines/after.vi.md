@@ -34,7 +34,7 @@ $$
 $$
 {%- endif %}
 
-![Vẫn các đường thẳng của bạn, thêm đường thẳng $l$ (xanh lục) và điểm ảnh {% if mode == "join_first" %}nơi $l$ cắt $m${% else %}$X$ nơi $m$ cắt $k${% endif %} (chấm xanh lục). Hình vuông xám là bức ảnh.](figure:your_answer)
+![Vẫn các đường thẳng của bạn, thêm đường thẳng $l$ (xanh lá) và điểm ảnh {% if mode == "join_first" %}nơi $l$ cắt $m${% else %}$X$ nơi $m$ cắt $k${% endif %} (chấm xanh lá). Hình vuông xám là bức ảnh.](figure:your_answer)
 
 Lỗi hay gặp là quên chia: khi thành phần cuối là ${{ meet_raw[2] }}$, hai thành phần đầu chưa phải là điểm ảnh. Còn thứ tự của hai thừa số ở đây không quan trọng. Đổi chỗ chúng chỉ làm kết quả nhân với $-1$, và đó vẫn là đường thẳng ấy hay điểm ảnh ấy.
 
@@ -46,7 +46,7 @@ $$
 
 Không chia được cho 0: $m$ và $n$ song song, và không có điểm ảnh nào nằm trên cả hai. Phần còn lại, $({{ direction | join(', ') }})$, là hướng của hai đường thẳng: đường thẳng $a x + b y + c = 0$ chạy dọc theo $(b, -a)$. Một vectơ như vậy gọi là **điểm ở vô cực (point at infinity)**.
 
-![Hai đường thẳng $m$ và $n$ chạy song song. Hai mũi tên xanh lục chỉ dọc theo chúng, theo hướng $({{ direction | join(', ') }})$ mà $m \times n$ cho ra.](figure:parallel)
+![Hai đường thẳng $m$ và $n$ chạy song song. Hai mũi tên xanh lá chỉ dọc theo chúng, theo hướng $({{ direction | join(', ') }})$ mà $m \times n$ cho ra.](figure:parallel)
 
 Trong một bức ảnh chụp dọc theo đường ray thẳng, hai thanh ray chụm dần vào nhau, và điểm ảnh nơi chúng sẽ gặp nhau gọi là **điểm tụ (vanishing point)**. Chọn hai điểm ảnh trên mỗi thanh ray, thì $(p_1 \times p_2) \times (p_3 \times p_4)$ chính là điểm đó. Nếu trong ảnh hai thanh ray vẫn song song, kết quả có thành phần cuối bằng 0 và cho biết hướng của chúng, nên code không cần xử lý riêng trường hợp nào.
 

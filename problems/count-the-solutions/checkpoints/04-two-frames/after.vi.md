@@ -24,7 +24,7 @@ $$
 {{ show.particular_at_q }} + t \cdot {{ show.null_at_q_factor }} = {{ dq }} \quad\Longrightarrow\quad t = {{ show.step }}, \qquad q = q_0 + {{ show.step_n }} = {{ show.best | tex }}
 $$
 
-![Coi ảnh là mặt sàn, và độ lệch là chiều cao. Có nhiều mặt phẳng đi qua đỉnh của ba cột xanh lam, tức các mẫu của khung hình {{ show.flat }}: hình vẽ hai mặt phẳng như vậy bằng màu tím. Cột tại $Q$ (cam) chọn ra mặt phẳng xanh lục.](figure:planes_on_a_hinge)
+![Coi ảnh là mặt sàn, và độ lệch là chiều cao. Có nhiều mặt phẳng đi qua đỉnh của ba cột xanh dương, tức các mẫu của khung hình {{ show.flat }}: hình vẽ hai mặt phẳng như vậy bằng màu tím. Cột tại $Q$ (cam) chọn ra mặt phẳng xanh lá.](figure:planes_on_a_hinge)
 
 $Q$ không nằm trên đường thẳng của ba điểm ảnh kia, nên phương trình của nó nói thêm một điều mới: giờ hạng bằng 3, và không còn biến tự do nào.
 

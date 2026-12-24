@@ -8,7 +8,7 @@ $$
 A = ({{ A | join(', ') }}) \qquad B = ({{ B | join(', ') }}) \qquad C = ({{ C | join(', ') }})
 $$
 
-![Cung xanh lục đánh dấu góc tại ${{ angle_at }}$. Đừng đo góc trên hình: hình vẽ không gian làm thay đổi độ lớn của các góc.](figure:angle_givens)
+![Cung xanh lá đánh dấu góc tại ${{ angle_at }}$. Đừng đo góc trên hình: hình vẽ không gian làm thay đổi độ lớn của các góc.](figure:angle_givens)
 
 ## Cần nộp
 

@@ -28,7 +28,7 @@ Tam giác của bạn đi ngược chiều kim đồng hồ, còn sau phép bi�
 Tam giác của bạn đi theo chiều kim đồng hồ. Định thức cũng âm: phép biến dạng lật bức ảnh, nên sau đó tam giác đi ngược chiều kim đồng hồ. Hai dấu trừ thành dấu cộng.
 {%- endif %}
 
-Không cây thước nào đo ra diện tích âm, nên người ta dễ bỏ dấu đi. Nhưng chỉ có dấu mới cho bạn biết hình có bị lật hay không. Code tìm một phép quay khớp với các cặp điểm ghép luôn kiểm tra dấu này: một "phép quay" có định thức $-1$ thật ra là một phép lật, và không chuyển động thật nào của một vật cứng tạo ra được nó.
+Không cây thước nào đo ra diện tích âm, nên người ta dễ bỏ dấu đi. Nhưng chỉ có dấu mới cho bạn biết hình có bị lật hay không. Code tìm một phép quay khớp với các cặp điểm khớp luôn kiểm tra dấu này: một "phép quay" có định thức $-1$ thật ra là một phép lật, và không chuyển động thật nào của một vật cứng tạo ra được nó.
 
 ## Tiếp theo
 

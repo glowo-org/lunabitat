@@ -11,7 +11,7 @@ $$
 
 **Đường cao** (height) hạ từ ${{ height_from }}$ là đoạn thẳng đi từ ${{ height_from }}$ tới đường thẳng qua ${{ side[0] }}$ và ${{ side[1] }}$, và vuông góc với đường thẳng đó. Điểm $F$, nơi nó gặp đường thẳng, là **chân** (foot) của đường cao. $F$ không nhất thiết nằm giữa ${{ side[0] }}$ và ${{ side[1] }}$.
 
-![Đỉnh ${{ height_from }}$ (cam) và đường thẳng qua ${{ side[0] }}$ và ${{ side[1] }}$ (xanh lam, nét đứt ở phần ngoài tam giác).](figure:height_givens)
+![Đỉnh ${{ height_from }}$ (cam) và đường thẳng qua ${{ side[0] }}$ và ${{ side[1] }}$ (xanh dương, nét đứt ở phần ngoài tam giác).](figure:height_givens)
 
 ## Cần nộp
 

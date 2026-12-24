@@ -22,7 +22,7 @@ $$
 s_1 = \frac{b_1 \cdot (q - o)}{b_1 \cdot b_1} = {{ k1.s[0] }} \qquad s_2 = \frac{b_2 \cdot (q - o)}{b_2 \cdot b_2} = {{ k1.s[1] }}
 $$
 
-![Đường thẳng qua $o$ theo hướng $b_1$, có một chấm ở mỗi bước nguyên. Lưới trượt $q$ dọc theo $b_2$ tới đường thẳng này và đọc được $c_1$ (xanh lục). Hình chiếu hạ $q$ xuống theo góc vuông và đọc được $s_1$ (đỏ).](figure:slide_or_drop)
+![Đường thẳng qua $o$ theo hướng $b_1$, có một chấm ở mỗi bước nguyên. Lưới trượt $q$ dọc theo $b_2$ tới đường thẳng này và đọc được $c_1$ (xanh lá). Hình chiếu hạ $q$ xuống theo góc vuông và đọc được $s_1$ (đỏ).](figure:slide_or_drop)
 
 Lưới trượt $q$ tới đường thẳng **dọc theo $b_2$**. Hình chiếu hạ nó xuống **theo góc vuông**. Các con số cũng nói như vậy: thay ${q - o = c_1\,b_1 + c_2\,b_2}$ vào tích vô hướng với $b_1$.
 

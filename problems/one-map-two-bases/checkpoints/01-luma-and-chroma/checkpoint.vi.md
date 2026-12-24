@@ -3,9 +3,9 @@ title: Sang độ sáng và sắc độ
 label_T: "Ma trận $T$ biến các số RGB $x$ của một điểm ảnh thành toạ độ $c = Tx$ của nó trong cơ sở $p_1 = ({{ colour.P[0][0] }}, {{ colour.P[1][0] }}, {{ colour.P[2][0] }})$, $p_2 = ({{ colour.show.p2 | join(', ') }})$, $p_3 = ({{ colour.show.p3 | join(', ') }})$: từng phần tử như bạn viết trên giấy, phân số gõ như 1/2"
 label_c: "Toạ độ $c$ của điểm ảnh $x = ({{ colour.x | join(', ') }})$ trong cơ sở đó: $c_1$ ở ô trên, $c_2$ ở ô giữa, $c_3$ ở ô dưới"
 ---
-Một tệp JPEG không lưu đỏ, xanh lục và xanh lam. Nó lưu một con số cho độ sáng của điểm ảnh, gọi là **độ sáng (luma)**, và hai con số cho màu, gọi là **sắc độ (chroma)**. Mắt bạn nhìn độ sáng tinh hơn nhìn màu rất nhiều, nên hai số sắc độ có thể được lưu thô hơn mà bạn không nhận ra.
+Một tệp JPEG không lưu đỏ, xanh lá và xanh dương. Nó lưu một con số cho độ sáng của điểm ảnh, gọi là **độ sáng (luma)**, và hai con số cho màu, gọi là **sắc độ (chroma)**. Mắt bạn nhìn độ sáng tinh hơn nhìn màu rất nhiều, nên hai số sắc độ có thể được lưu thô hơn mà bạn không nhận ra.
 
-Một không gian màu như vậy là một **cơ sở (basis)**. Ba vectơ cơ sở của nó được viết theo RGB, với đỏ ở trên, xanh lục ở giữa và xanh lam ở dưới.
+Một không gian màu như vậy là một **cơ sở (basis)**. Ba vectơ cơ sở của nó được viết theo RGB, với đỏ ở trên, xanh lá ở giữa và xanh dương ở dưới.
 
 ## Không gian màu của bạn
 

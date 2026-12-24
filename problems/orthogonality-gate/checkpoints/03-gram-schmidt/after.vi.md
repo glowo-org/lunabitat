@@ -1,6 +1,6 @@
 ## Những gì $R$ bỏ đi, $T$ giữ lại
 
-![Trái: $a_2$ của bạn được tách ra. Thanh tím là phần dọc theo $q_1$, và mũi tên xanh lục $u_2$ là phần còn lại. Phải: ba cột của $R$, phóng to nhiều lần, nhìn từ cùng một phía.](figure:frame_made)
+![Trái: $a_2$ của bạn được tách ra. Thanh tím là phần dọc theo $q_1$, và mũi tên xanh lá $u_2$ là phần còn lại. Phải: ba cột của $R$, phóng to nhiều lần, nhìn từ cùng một phía.](figure:frame_made)
 
 $a_1$ của bạn dài ${{ k3.t11 }}$. Chia nó cho độ dài đó thì được $q_1$. Tiếp theo, $q_1 \cdot a_2 = {{ k3.dots }} = {{ k3.t12 }}$ cho biết trong $a_2$ có bao nhiêu lần $q_1$, và $u_2$ là phần còn lại khi bỏ phần đó đi:
 

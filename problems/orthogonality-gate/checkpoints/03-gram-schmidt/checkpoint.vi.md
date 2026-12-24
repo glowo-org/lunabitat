@@ -9,7 +9,7 @@ $$
 a_1 = {{ a1 | tex }} \qquad a_2 = {{ a2 | tex }}
 $$
 
-![$a_1$ (xanh lam) và $a_2$ (cam) của bạn, cùng các trục của máy ảnh. Đường nét đứt nối đầu mũi tên với mặt phẳng $y = 0$.](figure:your_edges)
+![$a_1$ (xanh dương) và $a_2$ (cam) của bạn, cùng các trục của máy ảnh. Đường nét đứt nối đầu mũi tên với mặt phẳng $y = 0$.](figure:your_edges)
 
 Tấm đánh dấu là hình vuông, nên đáng lẽ hai vectơ phải dài bằng nhau và vuông góc với nhau. Chúng không được như vậy, vì phép đo các đỉnh có nhiễu. Nhiễu thật nhỏ hơn nhiều; ở đây nhiễu lớn để các con số vẫn là số nguyên.
 

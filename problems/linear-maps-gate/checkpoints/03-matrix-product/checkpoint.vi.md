@@ -8,7 +8,7 @@ $$
 A = {{ A | tex }} \qquad B = {{ B | tex }}
 $$
 
-![Màn hình của bạn, $y$ hướng xuống: nơi mỗi bước đưa $e_1 = (1, 0)$ (xanh lam) và $e_2 = (0, 1)$ (cam) tới.](figure:two_steps)
+![Màn hình của bạn, $y$ hướng xuống: nơi mỗi bước đưa $e_1 = (1, 0)$ (xanh dương) và $e_2 = (0, 1)$ (cam) tới.](figure:two_steps)
 
 {% if stated == "words" -%}
 Quy trình áp dụng **$A$ trước, rồi $B$**: mọi điểm của mảnh ảnh đi qua $A$, rồi kết quả lại đi qua $B$.

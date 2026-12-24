@@ -34,7 +34,7 @@ EX_MATCHES = [(-2.2, 1.2), (2.1, -1.3), (1.2, 1.4)]
 WORDS = {
     "en": {"source": "source", "output": "output",
            "signed": "signed area {v}"},
-    "vi": {"source": "ảnh nguồn", "output": "ảnh đầu ra",
+    "vi": {"source": "ảnh nguồn", "output": "ảnh ra",
            "signed": "diện tích có dấu {v}"},
 }
 

@@ -6,7 +6,7 @@ $$
 
 Các hàng của $D^\top$ là các cột của $D$. Vậy mỗi phần tử của $D^\top D$ là một cột của $D$ nhân vô hướng với một cột của $D$.
 
-![Hàng 1 của $D^\top$ là $d_1$ (xanh lam), và nó gặp cột 2 của $D$, tức là $d_2$ (cam).](figure:gram_product)
+![Hàng 1 của $D^\top$ là $d_1$ (xanh dương), và nó gặp cột 2 của $D$, tức là $d_2$ (cam).](figure:gram_product)
 
 $$
 D^\top D = \begin{bmatrix} d_1 \cdot d_1 & d_1 \cdot d_2 \\ d_2 \cdot d_1 & d_2 \cdot d_2 \end{bmatrix}

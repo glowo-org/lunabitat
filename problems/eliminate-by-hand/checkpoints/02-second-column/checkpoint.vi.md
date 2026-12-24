@@ -9,7 +9,7 @@ Bước thứ hai cũng làm như vậy với hàng 2 và hàng 3, ${\text{hàng
 
 Đọc phần tử trụ (pivot) và phần tử cần khử từ $M_1$. Sau bước này, mọi phần tử bên dưới đường chéo đều bằng 0. Ma trận như vậy được gọi là **tam giác trên (upper triangular)**, và ma trận có được khi khử xong gọi là $U$. Phần tử khác 0 đầu tiên của mỗi hàng là **phần tử trụ** của hàng đó, nên $U$ có ba phần tử trụ, nằm trên đường chéo.
 
-Khử mà không đổi chỗ các hàng thì mọi phần tử trụ phải khác 0. Các cặp điểm ghép của bạn được xếp theo một thứ tự bảo đảm điều đó.
+Khử mà không đổi chỗ các hàng thì mọi phần tử trụ phải khác 0. Các cặp điểm khớp của bạn được xếp theo một thứ tự bảo đảm điều đó.
 
 ## Cần nộp
 
