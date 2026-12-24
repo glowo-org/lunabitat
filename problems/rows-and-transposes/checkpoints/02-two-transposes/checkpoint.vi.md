@@ -28,6 +28,13 @@ $$
 
 $(AB)^\top$, hai hàng, mỗi hàng hai ô, từng phần tử như bạn viết trên giấy.
 
+<!-- hints -->
+Một phần tử của $(AB)^\top$: hàng nào gặp cột nào?
+
+<!-- hint -->
+Các hàng của $A$ nằm ở đâu trong $A^\top$? Còn các cột của $B$ trong $B^\top$?
+<!-- /hints -->
+
 ## Ghi chú
 
 Có một đường dài: bỏ hai phép chuyển vị, nhân, rồi chuyển vị kết quả. Một tích của hai ma trận ở trên, giữ nguyên như khi được cho, cũng ra đúng đáp án đó. Hãy tìm xem đó là tích nào, và vì sao.

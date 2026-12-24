@@ -42,3 +42,10 @@ Find $l$.
 
 - $s$: one number.
 - $l$: its three entries from top to bottom. The equation fixes its length and sign too, so a multiple of it does not pass.
+
+<!-- hints -->
+For $l$: other brackets in $x'^\top F y$?
+
+<!-- hint -->
+$x'^\top F$ is a row, $l$ is a column with the same numbers. How do you get from one to the other?
+<!-- /hints -->

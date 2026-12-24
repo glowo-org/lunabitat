@@ -33,7 +33,17 @@ Your line passes through $A = ({{ A | join(', ') }})$ and $B = ({{ B | join(', '
 - The distance from $Q$ to the line: one number, never negative.
 
 {% if mode == "forward" -%}
-## Note
+<!-- hints -->
+The foot of the perpendicular from $Q$ to $AB$?
 
-Your first line passed through the origin; this one does not. If you move every point by the same vector, no distance changes.
+<!-- hint -->
+Try $A$ as the origin.
+<!-- /hints -->
+{%- else -%}
+<!-- hints -->
+The angle between $FQ$ and the line?
+
+<!-- hint -->
+A right angle: which dot product is 0, and what is still unknown in it?
+<!-- /hints -->
 {%- endif %}

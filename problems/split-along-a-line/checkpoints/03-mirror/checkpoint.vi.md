@@ -31,3 +31,19 @@ Hãy tìm ảnh đối xứng $m$ của $v$ qua đường thẳng đi qua gốc 
 
 - $m$: {{ dim }} thành phần của nó, toạ độ thứ nhất ở trên cùng.
 - ${{ X_name }}'$: {{ dim }} toạ độ của nó, toạ độ thứ nhất ở trên cùng.
+
+{% if mode == "forward" -%}
+<!-- hints -->
+Tấm gương làm gì với $p$? Với $r$?
+
+<!-- hint -->
+Với $Q'$: chân đường vuông góc là trung điểm của $QQ'$.
+<!-- /hints -->
+{%- else -%}
+<!-- hints -->
+Tấm gương làm gì với $p$? Với $r$?
+
+<!-- hint -->
+Với $R'$: lại lấy $A$ làm gốc toạ độ. Xong thì nhớ dời về.
+<!-- /hints -->
+{%- endif %}

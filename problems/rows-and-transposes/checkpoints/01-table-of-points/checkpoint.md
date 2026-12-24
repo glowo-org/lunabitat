@@ -38,6 +38,13 @@ Send every point of the table through the map: compute the table $Q$, laid out l
 
 $Q$, three rows of two boxes: row $i$ holds the point $M p_i$, with $x$ on the left and $y$ on the right.
 
+<!-- hints -->
+One number of $Q$: which row of $M$ meets which row of $P$?
+
+<!-- hint -->
+Row $i$ of $Q$ comes from row $i$ of $P$. So on which side does $P$ stand?
+<!-- /hints -->
+
 ## Note
 
 You can go point by point. numpy does not: it gets the whole of $Q$ from $P$ with one product of two matrices. Work out which product before you submit.

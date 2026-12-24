@@ -168,6 +168,45 @@ textarea {
 	padding-block: 10px;
 	margin-block: calc(1em - 10px);
 }
+/* The hints after a question (F-015): buttons, the next one once the one before is open. */
+.statement .hints {
+	display: grid;
+	justify-items: start;
+	gap: 0.6rem;
+	margin: 1.2rem 0;
+}
+.hints details:not([open]) ~ details {
+	display: none;
+}
+.hints details[open] {
+	justify-self: stretch;
+	padding: 0.55rem 0.95rem;
+	border-left: 4px solid #cdd8ef;
+	border-radius: 6px;
+	background: #f7f9fd;
+}
+.hints summary {
+	width: fit-content;
+	cursor: pointer;
+	color: var(--accent);
+	list-style: none;
+}
+.hints summary::-webkit-details-marker {
+	display: none;
+}
+.hints details:not([open]) summary {
+	padding: 0.4rem 1.3rem;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	background: #fff;
+}
+.hints details[open] summary {
+	font-size: 0.86em;
+	color: var(--muted);
+}
+.hints details > :last-child {
+	margin-bottom: 0;
+}
 /* A problem a page names: opens in a new tab, with the marks of the problem list before it. */
 .mention::before {
 	content: '○\00a0'; /* stays with the first word */

@@ -36,3 +36,7 @@ The point is never stored between the two motions. Still, they act on it one aft
 ## What to submit
 
 The two places, each with its $x$, $y$ and $z$ from top to bottom, without the 1 of the homogeneous coordinates.
+
+<!-- hints -->
+Other brackets?
+<!-- /hints -->

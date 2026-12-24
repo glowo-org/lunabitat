@@ -30,7 +30,7 @@ With the dev server up, `/dev/shorts?skill=<skill>&n=3` shows each question with
 
 ## Hints
 
-`HINTS` holds one to three, opened one by one before the answer. The first points at the idea ("Ask whether the square fits into the stripe"), the next ones give away more, up to the last step. None gives the answer. One hint is enough where there is one idea; a question with two steps has two. Each one opened makes a right answer count for less.
+`HINTS` holds one to three, opened one by one before the answer. **A hint lets one idea show, in a few words** (the owner, 2026-12-24): a keyword, a name, half a question, with no lead-in and no explanation ("The union is as large as which box?", "Which axis did `None` make?"). It may read vague, as long as the learner pictures something and ties it to the solution: they still have to do the thinking. The first names the idea, usually in 4 to 10 words; the next the obstacle that is left. The second may say a little more: whoever opens it found the question hard enough that the first was not enough. It is still an idea, not a step told in a sentence. None gives the answer, and one hint is enough where there is one idea. Each one opened makes a right answer count for less. (`iou` is written this way; the hints of the other skills are older and longer.)
 
 ## The summary of a skill
 

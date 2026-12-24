@@ -27,6 +27,10 @@ $$
 
 The projection $p$ of $v$ onto $d$. Type it on one line; if your answer has several entries, put spaces between them, first coordinate first.
 
+<!-- hints -->
+$r \cdot d = 0$, written with $c$?
+<!-- /hints -->
+
 ## Note
 
 Your $d$ does not have length 1, and nothing here asks it to.

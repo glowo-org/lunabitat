@@ -33,3 +33,19 @@ The line still passes through $A = ({{ A | join(', ') }})$ and $B = ({{ B | join
 
 - $m$: its {{ dim }} entries, first coordinate at the top.
 - ${{ X_name }}'$: its {{ dim }} coordinates, first coordinate at the top.
+
+{% if mode == "forward" -%}
+<!-- hints -->
+What does the mirror do to $p$? And to $r$?
+
+<!-- hint -->
+For $Q'$: the foot of the perpendicular is the midpoint of $QQ'$.
+<!-- /hints -->
+{%- else -%}
+<!-- hints -->
+What does the mirror do to $p$? And to $r$?
+
+<!-- hint -->
+For $R'$: $A$ as the origin once more. And at the end, back again.
+<!-- /hints -->
+{%- endif %}

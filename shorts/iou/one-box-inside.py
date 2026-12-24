@@ -34,6 +34,5 @@ WHY = {
     "vi": "Hộp nhỏ chính là phần giao. Hộp lớn chính là phần hợp.",
 }
 HINTS = [
-    {"en": "Which area do the two boxes share? And which area do they cover together?", "vi": "Hai hộp có chung phần diện tích nào? Và cùng nhau phủ phần diện tích nào?"},
-    {"en": "No part of the small box sticks out of the large one. Does the small box then add anything to the union?", "vi": "Hộp nhỏ không thò ra ngoài hộp lớn chút nào. Vậy hộp nhỏ có làm phần hợp lớn thêm không?"},
+    {"en": "The union is as large as which box?", "vi": "Phần hợp lớn bằng hộp nào?"},
 ]

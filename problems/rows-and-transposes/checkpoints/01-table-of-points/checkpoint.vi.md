@@ -36,6 +36,13 @@ $M$ là ma trận của một ánh xạ của mặt phẳng: nó đưa điểm $
 
 $Q$, ba hàng, mỗi hàng hai ô: hàng $i$ chứa điểm $M p_i$, với $x$ bên trái và $y$ bên phải.
 
+<!-- hints -->
+Một số của $Q$: hàng nào của $M$ gặp hàng nào của $P$?
+
+<!-- hint -->
+Hàng $i$ của $Q$ đến từ hàng $i$ của $P$. Vậy $P$ đứng bên nào?
+<!-- /hints -->
+
 ## Ghi chú
 
 Bạn có thể làm từng điểm một. numpy thì không: nó tính cả $Q$ từ $P$ bằng một tích của hai ma trận. Hãy tìm ra đó là tích nào trước khi nộp.

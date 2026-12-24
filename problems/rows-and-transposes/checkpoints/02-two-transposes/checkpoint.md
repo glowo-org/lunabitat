@@ -30,6 +30,13 @@ $$
 
 $(AB)^\top$, two rows of two boxes, entry by entry as you would write it on paper.
 
+<!-- hints -->
+One entry of $(AB)^\top$: which row meets which column?
+
+<!-- hint -->
+Where are the rows of $A$ in $A^\top$? And the columns of $B$ in $B^\top$?
+<!-- /hints -->
+
 ## Note
 
 There is a long way: undo the two transposes, multiply, and transpose the result. One product of the two matrices above, just as they are given, gives the same answer. Find out which one, and why.

@@ -39,3 +39,10 @@ Write the single matrix $M$, with three rows and three columns, that does the th
 ## What to submit
 
 $M$, entry by entry as you would write it on paper, the last row included.
+
+<!-- hints -->
+Which step meets the pixel first?
+
+<!-- hint -->
+The centre must stay where it is. Where does your $M$ send it?
+<!-- /hints -->

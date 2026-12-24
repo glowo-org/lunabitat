@@ -40,3 +40,10 @@ Hãy tìm $l$.
 
 - $s$: một số.
 - $l$: ba phần tử của nó từ trên xuống dưới. Phương trình xác định cả độ dài và dấu của nó, nên một bội của nó không được chấp nhận.
+
+<!-- hints -->
+Với $l$: đặt ngoặc khác đi trong $x'^\top F y$?
+
+<!-- hint -->
+$x'^\top F$ là hàng, còn $l$ là cột chứa cùng các số đó. Đi từ cái này sang cái kia thế nào?
+<!-- /hints -->

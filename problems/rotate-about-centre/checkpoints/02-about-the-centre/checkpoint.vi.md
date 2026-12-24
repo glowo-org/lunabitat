@@ -37,3 +37,10 @@ Viết ma trận duy nhất $M$, ba hàng và ba cột, làm ba bước đó the
 ## Cần nộp
 
 $M$, điền từng phần tử như khi bạn viết ra giấy, kể cả hàng cuối.
+
+<!-- hints -->
+Bước nào gặp điểm ảnh trước?
+
+<!-- hint -->
+Tâm phải đứng yên. $M$ của bạn đưa nó tới đâu?
+<!-- /hints -->

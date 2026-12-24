@@ -31,7 +31,17 @@ $$
 - Khoảng cách từ $Q$ tới đường thẳng: một số, không bao giờ âm.
 
 {% if mode == "forward" -%}
-## Ghi chú
+<!-- hints -->
+Chân đường vuông góc của $Q$ trên $AB$?
 
-Đường thẳng đầu tiên của bạn đi qua gốc toạ độ; đường thẳng này thì không. Nếu bạn dời mọi điểm theo cùng một vectơ, không khoảng cách nào thay đổi.
+<!-- hint -->
+Thử đặt hệ quy chiếu khi $A$ là gốc toạ độ.
+<!-- /hints -->
+{%- else -%}
+<!-- hints -->
+Góc giữa $FQ$ và đường thẳng?
+
+<!-- hint -->
+Góc vuông: tích vô hướng nào bằng 0, và trong đó còn ẩn nào?
+<!-- /hints -->
 {%- endif %}

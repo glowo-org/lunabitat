@@ -24,6 +24,10 @@ $$
 
 Hình chiếu $p$ của $v$ lên $d$. Gõ trên một dòng; nếu đáp số có nhiều thành phần, hãy cách chúng bằng dấu cách, toạ độ thứ nhất đứng trước.
 
+<!-- hints -->
+$r \cdot d = 0$, viết theo $c$?
+<!-- /hints -->
+
 ## Ghi chú
 
 $d$ của bạn không có độ dài 1, và không chỗ nào ở đây đòi hỏi điều đó.

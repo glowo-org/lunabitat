@@ -36,10 +36,29 @@ const figure: TokenizerAndRendererExtension = {
 	}
 };
 
+type HintsToken = Tokens.Generic & { hints: Tokens.Generic[][] };
+
+/** The hints that follow a question (F-015), closed: the next one shows once the one before is open (app.css). */
+const hints: TokenizerAndRendererExtension = {
+	name: 'hints',
+	level: 'block',
+	start: (src) => src.match(/^<!-- hints -->/m)?.index,
+	tokenizer(src) {
+		const m = /^<!-- hints -->[ \t]*\n([\s\S]*?)^<!-- \/hints -->[ \t]*(?:\n+|$)/m.exec(src);
+		if (!m || m.index) return undefined;
+		return { type: 'hints', raw: m[0], hints: m[1].split(/^<!-- hint -->[ \t]*$/m).map((h) => this.lexer.blockTokens(h.trim(), [])) } as HintsToken;
+	},
+	renderer(token) {
+		const all = (token as HintsToken).hints;
+		const label = (i: number) => (i ? 'Another hint' : 'Hint') + (all.length > 1 ? ` (${i + 1}/${all.length})` : '');
+		return `<div class="hints">${all.map((h, i) => `<details><summary>${label(i)}</summary>${this.parser.parse(h)}</details>`).join('')}</div>\n`;
+	}
+};
+
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const md = new Marked(markedKatex({ throwOnError: false, nonStandard: true }), {
-	extensions: [figure],
+	extensions: [figure, hints],
 	renderer: {
 		/** `[words](concept:id)`: a press opens the concept in the panel beside the page (F-014). */
 		link({ href, tokens }) {

@@ -6,7 +6,7 @@ summary: Phase 2 of D-019 goes on: practice problems and a gate for block orthog
 level: tech
 status: blocked
 links: [D-019, F-010, F-011, M-007, D-020, D-021]
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 **Goal**: the roadmap shows blocks 4 (orthogonality: basis, change-of-basis, orthogonal-matrix, gram-schmidt) and 5 (least-squares: least-squares, projection-matrix, qr-least-squares, regularized-least-squares) empty. The owner asked to compose them (2026-12-18).
 
@@ -24,7 +24,7 @@ Left out: `rotations-from-6d`, `more-matches-than-unknowns`.
 
 **The last four are done** (2026-12-21): `orthogonality-gate`, `damped-and-weighted`, `response-curve-fit`, `least-squares-gate`, composed by Fable, reviewed, fixed and translated by Opus, on the branch **`claude/linalg-last-four`** (from `main`, pushed; its worktree folder in the scratchpad is gone since 2026-12-22, the five commits equal the untracked copies) with the two `gate:` lines of `problems/syllabus/linalg.md` and the counts in `PROJECT.md`. All four pass verify and a web walk; not tried on a phone, Firefox or Safari.
 
-**PR 53 is open** (2026-12-22), CI green, no conflict. The four predate D-022 and are not short, with no concept linked; asked the owner whether to merge now or shorten first [shorten first: `response-curve-fit` as a trial, W-023]. **Waits for the owner**: that, and the rating of `response-curve-fit`. After the merge: delete this item, the branch `claude/linalg-last-four` (local and on GitHub), and the untracked copies of the four folders and the syllabus change in the main checkout.
+**PR 53 is closed, not merged** (2026-12-23): the owner closed it to have the four **shortened first**, then put on `main` (confirmed the same day). They predate D-022: not short, no concept linked, and an opening that has to follow the rules of W-023 (one goal for the whole problem; what it says one needs is a button). `response-curve-fit`, one page, is the trial with `shorten.md`; the other three have steps and take the brief of W-023. The branch `claude/linalg-last-four` (local and on GitHub) holds them: **keep it**, with the untracked copies of the four folders and the syllabus change in the main checkout, until a new PR with them is merged; then delete all of that and this item. **Waits for the owner**: the word to start, with the rest of W-023, and the rating of `response-curve-fit`.
 - `response-curve-fit`: `solve` returns R before the curve, because with the curve alone `np.polyfit` would pass and the skill would count as trained without being touched (the owner was told, 2026-12-21). Rated 1500, as the owner picked; the reviewer and the orchestrator would say 1400: asked 2026-12-21. The page has 2,686 words, the longest one-page problem.
 
 A 5-hour usage limit cut two agents off on 2026-12-21; `SendMessage` to the same agent goes on from where it stopped.
