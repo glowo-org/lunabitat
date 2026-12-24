@@ -32,7 +32,11 @@ Job 1 of W-026. **The owner approved** `split-along-a-line`, `rows-and-transpose
 
 **How** (`problems/briefs/`, the row "Shorten a problem with steps" of its README): batches of three; one agent per problem shortens (Opus, high), a fresh one reviews the batch (Opus, xhigh), the writers apply it and translate, a Sonnet agent (high) solves and writes the hints, an Opus agent (xhigh) reviews them. The two one-page problems take `shorten.md`. Before phase 1: grep each title in the bank and send the writer the facts other problems quote.
 
-**Batch 1, started 2026-12-24 on the owner's word**: `descriptor-angles`, `cross-product-lines`, `vectors-gate` (the first gate made short, to see whether the brief fits gates; the owner reads the batch before the other 19 go on). The prompts as sent, with the facts other problems quote: `data/drafts/linalg-batch-1/`, numbered in order; `2-review.md` and `4-hints.md` have a blank to fill.
+**Up to 8 agents at once for these 22 problems** (the owner, 2026-12-24; elsewhere it stays 3). Reviewers still one at a time.
+
+**Batch 1, started 2026-12-24 on the owner's word**: `descriptor-angles`, `cross-product-lines`, `vectors-gate` (the first gate made short, to see whether the brief fits gates; the owner reads it before the other gates go on). The prompts as sent, with the facts other problems quote: `data/drafts/linalg-batch-1/`, numbered in order; `2-review.md` and `4-hints.md` have a blank to fill.
+
+**Batches 2 and 3, writing since 2026-12-24** (the limit of 8 allows it): `eliminate-by-hand`, `area-scale-and-inverse`, `count-the-solutions`; then `mix-two-colours`, `columns-of-a-matrix`, and `build-a-transform` when a place is free. The other gates wait until the owner has read `vectors-gate`. Prompts in `data/drafts/linalg-batch-2/` and `-3/`; which agent wrote what: `data/drafts/linalg-batch-1/agents.txt`. Reviews one batch after the other.
 
 **A gate has no hints, and no concept links on its overview and briefs** (the owner, 2026-12-24): it checks whether a block is solid, and a concept says how to do what it checks. Its pages after may link. So pass 6 is for 17 of the 22, and pass 3 of a gate is about its pages after.
 
