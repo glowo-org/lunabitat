@@ -5,7 +5,7 @@ title: The CV problems made short, with a figure, concepts and Vietnamese (D-022
 summary: Fifteen of 59 CV problems are done and on main (PR 52); the rest go on in batches of five with problems/briefs/shorten.md, once the owner says these fifteen are right.
 level: tech
 status: blocked
-links: [D-020, D-021, D-022, F-014, M-007, W-023]
+links: [D-020, D-021, D-022, F-014, M-007, W-026]
 updated: 2026-12-22
 ---
 **Goal**: every CV problem is short, about its own lesson, with a figure of it, its prerequisites as concepts, and Vietnamese. `warp-affine` has figures and Vietnamese from before, not shortened.
@@ -19,10 +19,10 @@ updated: 2026-12-22
 - A claim about how something works in a prompt gets copied into a page: check it first (two were wrong, on homogeneous coordinates and on RANSAC; writer and reviewer caught them).
 - Afterwards: read the Vietnamese ("hãy tìm", not "hãy cho"; "toạ độ"; "điểm ảnh"), add `reviewer:`, verify, `e2e-problems.mjs`, press every link signed out, one commit per problem.
 
-**Next, on the owner's word**: the other tier 1-2 problems the owner has not solved, easiest first; tier 3 (7), whose checkpoints need the brief of W-023; then those already solved (22). The page scan names `least-squares` on eight more pages.
+**Next, on the owner's word**: the other tier 1-2 problems the owner has not solved, easiest first; tier 3 (7), whose checkpoints need `problems/briefs/shorten-steps.md`; then those already solved (22). The page scan names `least-squares` on eight more pages.
 
 **Asked, no answer yet** (my proposal in brackets):
-0. To ask before the next batch: `shorten.md` still says that what a much easier problem teaches is named without a link; the owner's word on `rows-and-transposes` (W-023) suggests an exception for what the page says one needs to know [add it].
+0. To ask before the next batch: `shorten.md` still says that what a much easier problem teaches is named without a link; the owner's word on `rows-and-transposes` suggests an exception for what the page says one needs to know [add it].
 1. `histogram-equalization`: no test catches `np.round`, which the page warns of; it passes all 9 [add `[[10, 20, 30, 30, 30, 30, 30]]` and a wrong solution].
 2. Helpers for `judge/draw.py` and verify that agents asked for [add them before the next batch]: a pixel array as an embedded picture and as grey cells, a histogram, a chart with two scales; a wrapped caption of `row(...)` needs about 19 px between its lines; `Space.camera` without the small triangle; `Plane.place` telling when every spot is bad; a check for words cut off at the edge of a drawing; `verify <slug>` printing only that problem's complaints. Full list: `data/drafts/briefs-pr42/draw-wishes.md`.
 
