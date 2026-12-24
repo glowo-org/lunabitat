@@ -1,0 +1,21 @@
+"""Tell an absent class from a missed class with the same zero on the diagonal."""
+KIND = "multi"
+SECONDS = 20
+COMPOSER = "GPT-6.2 Sol"
+ALSO = ["segmentation-metrics"]
+
+ASK = {
+    "en": "Rows are true classes A, B, C and columns are predictions in that order. The matrix is $M = {{ [[4, 0, 0], [2, 0, 0], [0, 0, 0]] | tex }}$. IoU is 1 for a class missing from both maps. Tick all true scores.",
+    "vi": "Hàng là lớp thật A, B, C. Cột là lớp dự đoán theo cùng thứ tự. Ma trận là $M = {{ [[4, 0, 0], [2, 0, 0], [0, 0, 0]] | tex }}$. IoU bằng 1 nếu lớp vắng ở cả hai bản đồ. Chọn các điểm đúng.",
+}
+RIGHT = ["$\\mathrm{IoU}_B = 0$", "$\\mathrm{IoU}_C = 1$"]
+WRONG = [
+    ("$\\mathrm{IoU}_B = 1$", {"en": "B is missing only from the predictions. Its true row contains two pixels.",
+                             "vi": "B chỉ vắng trong dự đoán. Hàng nhãn thật của B có hai điểm ảnh."}),
+    ("$\\mathrm{IoU}_C = 0$", {"en": "C has no true or predicted pixels, so the stated missing-class rule applies.",
+                             "vi": "C không có điểm ảnh thật hay dự đoán, nên áp dụng quy ước cho lớp vắng mặt."}),
+]
+WHY = {
+    "en": "B has zero matches among two true pixels, so its IoU is $0/2 = 0$. C has zero pixels in both maps and gets 1.",
+    "vi": "B có hai điểm ảnh thật, không điểm nào được đoán đúng, nên IoU là $0/2 = 0$. C vắng ở cả hai bản đồ nên nhận 1.",
+}
