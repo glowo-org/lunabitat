@@ -15,27 +15,24 @@ and angles are drawn on the after pages, and c_3 only once it is revealed.
 """
 import math
 
-from draw import Plane, Space, Widget, fit, row
+from draw import Plane, Space, fit, row
 
 CANDIDATES = ("orange", "teal", "purple")   # c_1, c_2, c_3
 FAINT_ORANGE = "#f6b896"
 EXAMPLE = ((8, 6), (1, 6))                  # u and v of checkpoint 1's worked example: 2D, and none of
                                             # 10, sqrt(37), 7, 0.72 is a variant's answer
 OVERVIEW = ((4, 1), (2, 3), (8, 4))         # q, a, b of the overview: a is nearer by distance, b by angle
-CELL = (2, 5, 3, 1, 0, 1, 4, 2)             # one cell of a SIFT descriptor, 8 gradient directions
 
 # the words drawn in the figures and the words of `show`, by page language (D-021)
 WORDS = {
     "en": {"entry": "entry {}", "by_distance": "by distance: the gaps between the tips",
            "by_angle": "by angle: the angles between the arrows", "cosine": "cosine",
            "nearest_distance": "nearest by distance", "nearest_cosine": "nearest by cosine",
-           "histogram": "one histogram", "twice": "twice the contrast", "unit": "either one, scaled to length 1",
            "times": {2: "twice", 3: "three times"}},
-    "vi": {"entry": "phần tử {}", "by_distance": "theo khoảng cách: khoảng hở giữa các đầu mũi tên",
-           "by_angle": "theo góc: góc giữa các mũi tên", "cosine": "cosin",
+    "vi": {"entry": "phần tử {}", "by_distance": "theo khoảng cách: giữa các đầu mũi tên",
+           "by_angle": "theo góc: giữa các mũi tên", "cosine": "cosin",
            "nearest_distance": "gần nhất theo khoảng cách", "nearest_cosine": "gần nhất theo cosin",
-           "histogram": "một biểu đồ tần suất", "twice": "độ tương phản gấp đôi",
-           "unit": "cả hai, sau khi đưa về độ dài 1", "times": {2: "gấp đôi", 3: "gấp ba"}},
+           "times": {2: "gấp đôi", 3: "gấp ba"}},
 }
 
 
@@ -257,34 +254,6 @@ def _plane(f, q2, c2, cos, colour, name, gap_label, extra_avoid=()):
     return Q, C
 
 
-def your_plane(p):
-    """q and c_1 in the plane they span: their lengths along the arrows, the gap between the tips, the
-    angle at the origin."""
-    q, c = _ints(p["q"]), _ints(p["c1"])
-    q2, c2, d2, cos = _measures(q, c)
-    Q, C = _in_plane(math.sqrt(q2), math.sqrt(c2), cos)
-    x, y, s = fit([(0, 0), Q, C], room=300, high=80, low=20, margin=0.5, clear=30)
-    f = Plane(x, y, scale=s, pad=22)
-    f.grid()
-    _arc(f, Q, C, "\\theta", radius=30)
-    f.vector(Q, "blue", width=2.6).vector(C, "orange", width=2.6)
-    drawn = [((0, 0), Q), ((0, 0), C), (Q, C)]
-    _gap(f, Q, C, _root(d2), drawn)
-    f.label(Q, "q", "blue", **f.place(Q, "q", drawn))
-    f.label(C, "c_1", "orange", **f.place(C, "c_1", drawn))
-    _lengths(f, Q, C, q2, c2, "orange")
-    return f
-
-
-def _lengths(f, Q, C, q2, c2, colour):
-    """The two lengths beside the middles of q (under it) and c (on its side away from q), outside the triangle."""
-    f.label((Q[0] / 2, 0), _root(q2), "blue", offset=(0, 14), upright=True)
-    size = math.hypot(*C)
-    nx, ny = -C[1] / size, C[0] / size     # the side of c away from q, which lies along +x
-    f.label((C[0] / 2, C[1] / 2), _root(c2), colour, offset=(nx * 16, -ny * 16), upright=True,
-            anchor="end" if nx < -0.3 else "middle")
-
-
 def _times(p):
     """The factor of the longer copy of c_1 on the after page: 2, or 3 where the tip of 2c_1 happens to
     be exactly as far from the tip of q as the tip of c_1 (then the gap would seem not to change)."""
@@ -321,17 +290,6 @@ def doubled(p):
             f.label(C, name, "orange", **f.place(C, name, drawn))
         panels.append(f)
     return row(*panels, gap=30)
-
-
-def drag_pair(p, lang="en"):
-    """Two arrows to drag, with their dot product and angle: other numbers than the variant's (2D)."""
-    q, c = (4, 1), (1, 2)
-    f = Plane(x=(-6, 6), y=(-6, 6), scale=26, pad=4)
-    f.grid().axes()
-    _arc(f, q, c)
-    f.vector(q, "blue", "q", width=2.6).vector(c, "orange", "c", width=2.6)
-    return Widget("vectors", {"a": list(q), "b": list(c), "range": 6, "snap": 0.5, "show": ["angle", "dot"],
-                              "names": ["q", "c"]}, f, lang)
 
 
 # ---- checkpoint 2: three candidates
@@ -395,31 +353,6 @@ def unit_planes(p, lang="en"):
         panels.append(f)
         captions.append(f"$c_{i + 1}$: {WORDS[lang]['cosine']} {_num(cos)}")
     return row(*panels, gap=22, captions=captions)
-
-
-def contrast(p, lang="en"):
-    """One cell of a SIFT descriptor (8 gradient directions), the same cell with twice the contrast,
-    and both scaled to length 1: the same bars."""
-    h = list(CELL)
-    length = math.sqrt(sum(t * t for t in h))
-    panels = []
-    # in ink: the colours of q and the candidates have no role here
-    for values, colour, unit in ((h, "ink", 9.0), ([2 * t for t in h], "ink", 9.0),
-                                 ([t / length for t in h], "gray", 120.0)):
-        width, gap = 14.0, 5.0
-        W = 8 * width + 7 * gap + 16
-        top = 2 * max(h) * 9.0
-        f = Plane(x=(0, W), y=(0, top + 30), scale=1, pad=0)
-        base = 8.0
-        f.segment((4, base), (W - 4, base), "gray", width=1.2)
-        for i, v in enumerate(values):
-            x0 = 8 + i * (width + gap)
-            if v:
-                f.polygon([(x0, base), (x0 + width, base), (x0 + width, base + v * unit), (x0, base + v * unit)],
-                          colour, opacity=0.55, stroke=False)
-        panels.append(f)
-    w = WORDS[lang]
-    return row(*panels, gap=30, captions=[w["histogram"], w["twice"], w["unit"]])
 
 
 # ---- numbers the pages need that the variant does not hold (judge.py page_values)
