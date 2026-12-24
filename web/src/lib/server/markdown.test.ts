@@ -27,8 +27,17 @@ test('a concept is a button, shut while it would give the solution away', () => 
 test('hints follow the question closed, one after the other, with formulas and concepts in them', () => {
 	const html = renderMarkdown('Find $x$.\n\n<!-- hints -->\nLook at the [foot](concept:foot).\n\n<!-- hint -->\nMeasure from $A$.\n<!-- /hints -->\n\nMore text.');
 	assert.match(html, /<div class="hints"><details><summary>Hint \(1\/2\)<\/summary><p>Look at the <span role="button"/);
-	assert.match(html, /<details><summary>Another hint \(2\/2\)<\/summary><p>Measure from <span class="katex">/);
+	assert.match(html, /<details><summary>Another hint \(2\/2\)<\/summary><p>Measure from <span class="math"><span class="katex">/);
 	assert.match(html, /<\/details><\/div>\s*<p>More text\.<\/p>/);
 	assert.doesNotMatch(html, /<details open|<!--/);
 	assert.match(renderMarkdown('Q\n<!-- hints -->\nOnly one.\n<!-- /hints -->'), /<p>Q<\/p>\s*<div class="hints"><details><summary>Hint<\/summary><p>Only one\.<\/p>\s*<\/details><\/div>/);
+});
+
+test('a formula stays with the brackets and punctuation that touch it, and only a long one may break', () => {
+	const html = renderMarkdown('The point ($p$), on $l$. Then $a x + b y + c = 3 x + 4 y - 12$, and *so $q$* on.');
+	assert.match(html, /The point <span class="math">\(<span class="katex">.*?<\/span>\),<\/span> on <span class="math">/);
+	assert.match(html, /<\/span>\.<\/span> Then <span class="math long"><span class="katex">/);
+	assert.match(html, /<\/span>,<\/span> and <em>so <span class="math">/);
+	assert.doesNotMatch(html, /<!--/);
+	assert.match(renderMarkdown('$$\nx = 1\n$$'), /^(?!.*class="math)/s);
 });

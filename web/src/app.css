@@ -162,6 +162,13 @@ textarea {
 }
 
 /* a long formula scrolls by itself, not the page */
+/* a formula in a line, with the brackets and punctuation that touch it (markdown.ts) */
+.math {
+	white-space: nowrap;
+}
+.math.long .katex {
+	white-space: normal;
+}
 .katex-display {
 	overflow: auto hidden;
 	/* a column of fractions is taller than its line: room for it, taken from the margin */

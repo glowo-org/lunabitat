@@ -1,4 +1,4 @@
-import { Marked, type TokenizerAndRendererExtension, type Tokens } from 'marked';
+import { Marked, type RendererExtension, type TokenizerAndRendererExtension, type Tokens } from 'marked';
 import markedKatex from 'marked-katex-extension';
 
 // Statements may hold LaTeX: $…$ inline, $$…$$ on lines of their own (problems/AUTHORING.md).
@@ -57,7 +57,22 @@ const hints: TokenizerAndRendererExtension = {
 
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const md = new Marked(markedKatex({ throwOnError: false, nonStandard: true }), {
+const math = markedKatex({ throwOnError: false, nonStandard: true });
+const inline = math.extensions!.find((e) => 'renderer' in e && e.name === 'inlineKatex') as RendererExtension;
+const render = inline.renderer;
+/** About how many signs of a formula one sees: a command counts as one, braces and spaces not at all. */
+const signs = (tex: string) => tex.replace(/\\[a-zA-Z]+|\\./g, 'x').replace(/[{}\s_^]/g, '').length;
+// a formula is marked here, and `keep` below puts it together with the signs that touch it
+inline.renderer = function (token) {
+	return `<!--m${signs((token as Tokens.Generic & { text: string }).text) <= 14 ? '' : '+'}-->${render.call(this, token)}<!--/m-->`;
+};
+/** A formula and the brackets and punctuation that touch it stay on one line: browsers break a line
+ * between them otherwise. A long formula may still break inside (.math.long, app.css). */
+const keep = (html: string) =>
+	html.replace(/([([“]?)<!--m(\+?)-->([\s\S]*?)<!--\/m-->([)\]”.,;:?!%]*)/g, (_, open, long, formula, close) =>
+		`<span class="math${long ? ' long' : ''}">${open}${formula}${close}</span>`);
+
+const md = new Marked(math, {
 	extensions: [figure, hints],
 	renderer: {
 		/** `[words](concept:id)`: a press opens the concept in the panel beside the page (F-014). */
@@ -85,7 +100,7 @@ export function renderMarkdown(source: string, drawings: Record<string, string> 
 	shut = closed;
 	mentions = named;
 	try {
-		return md.parse(source, { async: false }) as string;
+		return keep(md.parse(source, { async: false }) as string);
 	} finally {
 		figures = {};
 		shut = new Set();
