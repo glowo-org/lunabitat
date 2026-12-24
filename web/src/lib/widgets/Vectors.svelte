@@ -12,7 +12,7 @@
 	           `plane` names the picture for a screen reader
 -->
 <script lang="ts">
-	import { COLOURS, SIZE, View, fmt, head, hold, shaftEnd, subscript, type Vec } from './plane';
+	import { COLOURS, SIZE, View, fmt, head, hold, nameAt, shaftEnd, subscript, type Vec } from './plane';
 
 	const ENGLISH = {
 		hint: 'Drag the tips of the two arrows (or focus one and use the arrow keys).',
@@ -137,7 +137,8 @@
 			{@const colour = i === 0 ? COLOURS.blue : COLOURS.orange}
 			{@const T = view.px(vs[i])}
 			{@render arrow([0, 0], vs[i], colour)}
-			<text x={Math.min(T[0] + 10, SIZE - 26)} y={Math.max(T[1] - 10, 14)} class="lbl" fill={colour}>{names[i]}</text>
+			{@const name = nameAt(view.px([0, 0]), T, view.px(vs[1 - i]))}
+			<text x={name[0]} y={name[1]} text-anchor="middle" dominant-baseline="central" class="lbl" fill={colour}>{names[i]}</text>
 			<circle
 				cx={T[0]}
 				cy={T[1]}
