@@ -16,11 +16,11 @@ draw.py's `sheet`, `lattice` and `walk` with `start=o`, and a part of a step is 
 import math
 from fractions import Fraction
 
-from draw import Plane, Space, Widget, fit, grey, matrix, row, tick_step
+from draw import Plane, Space, fit, grey, matrix, row, tick_step
 
 IMAGE = (24, 18)  # the image of the board, in pixels (variants.py keeps every pixel of a page inside it)
 EX_O, EX_B1, EX_B2, EX_B3 = (12, 9), (2, 1), (-2, 2), (-2, 5)  # the example board, and b3 = b1 + 2 b2
-EX_AT, EX_Q = (1, 2), (17, 10)  # its corner of the first example, and the pixel of the second, (2, -1/2)
+EX_AT = (1, 2)  # the corner of the board whose pixel the example finds
 EX_P1, EX_P2 = [[2, 4], [6, 3]], [[1, 3], [2, 4]]  # the two photos of checkpoint 3's example
 FULL = 12  # the pixel value drawn as white (variants.py: no pixel of a page is brighter)
 
@@ -97,10 +97,6 @@ def _times(n, name: str) -> str:
     if abs(n) == 1:
         return ("-" if n < 0 else "") + name
     return _num(n) + ("" if n.denominator == 1 else "\\,") + name
-
-
-def _pair(v) -> str:
-    return "(" + ", ".join(_dec(t) for t in v) + ")"
 
 
 def _dec(v) -> str:
@@ -226,19 +222,16 @@ def two_grids(p):
 
 
 def example_board(p):
-    """Checkpoint 1: the example board with its names, the walk to the corner (1, 2), and the pixel q
-    of the second example."""
+    """Checkpoint 1: the example board with its names, and the walk to the corner (1, 2)."""
     f = _example_image()
     runs = [(EX_AT[0], EX_B1, "blue", "b_1"), (EX_AT[1], EX_B2, "orange", "2b_2")]
-    f.walk(runs, width=2.4, avoid=[EX_O, EX_Q], start=EX_O)
+    f.walk(runs, width=2.4, avoid=[EX_O], start=EX_O)
     stops = _stops(EX_O, runs)
     paths = list(zip(stops, stops[1:]))
     f.point(EX_O, color="ink", r=4.5)
     f.label(EX_O, "o", "ink", **f.place(EX_O, "o", paths))
     f.point(stops[-1], color="green", r=4.5)
     f.label(stops[-1], "(1, 2)", "green", **f.place(stops[-1], "(1, 2)", paths))
-    f.point(EX_Q, color="green", r=4.5)
-    f.label(EX_Q, "q", "green", **f.place(EX_Q, "q", paths))
     return f
 
 
@@ -284,8 +277,8 @@ def your_three(p):
     return _givens(p, third=True)
 
 
-def _walk_figure(p, runs, end_label, room: float = 380, extra=()):
-    """The grid of the variant's board around one walk from o, and the walk; its end is a green point."""
+def _walk_figure(p, runs, room: float = 380, extra=()):
+    """The grid of the variant's board around one walk from o to q, and the walk."""
     o, b1, b2 = p["o"], p["b1"], p["b2"]
     stops = _stops(o, runs)
     f = _frame([o, _tip(o, b1), _tip(o, b2), *stops, *extra], room=room)
@@ -294,24 +287,15 @@ def _walk_figure(p, runs, end_label, room: float = 380, extra=()):
     paths = list(zip(stops, stops[1:]))
     f.point(o, color="ink", r=4.5)
     f.label(o, "o", "ink", **f.place(o, "o", paths))
-    if end_label:
-        f.point(stops[-1], color="green", r=4.5)
-        f.label(stops[-1], end_label, "green", **f.place(stops[-1], end_label, paths + [o]))
+    f.point(stops[-1], color="green", r=4.5)
+    f.label(stops[-1], "q", "green", **f.place(stops[-1], "q", paths + [o]))
     return f
-
-
-def your_walk(p):
-    """After checkpoint 1: the walk from o to the board point `at`, and the pixel where it ends."""
-    o, b1, b2, at, d, c = _board(p)
-    pixel = _comb(at, [b1, b2], o)
-    return _walk_figure(p, [(at[0], b1, "blue", _times(at[0], "b_1")), (at[1], b2, "orange", _times(at[1], "b_2"))],
-                        _pair(pixel))
 
 
 def your_address(p):
     """After checkpoint 1: the walk to q, c1 steps along b1 and c2 along b2."""
     o, b1, b2, at, d, c = _board(p)
-    return _walk_figure(p, [(c[0], b1, "blue", _times(c[0], "b_1")), (c[1], b2, "orange", _times(c[1], "b_2"))], "q")
+    return _walk_figure(p, [(c[0], b1, "blue", _times(c[0], "b_1")), (c[1], b2, "orange", _times(c[1], "b_2"))])
 
 
 def slide_or_drop(p):
@@ -350,50 +334,6 @@ def slide_or_drop(p):
     return f
 
 
-def _carried(p):
-    """The point the widget of checkpoint 1 carries along: q when it fits a view sized for b1 and b2,
-    otherwise a, a short walk with the signs of q's coordinates. And the reach of the view."""
-    o, b1, b2, at, d, c = _board(p)
-    sign = lambda n: 1 if n > 0 else -1
-    reach = max(6, max(abs(t) for t in b1 + b2) + 2)
-    if max(abs(t) for t in d) <= reach - 1:
-        return c, "q", reach
-    for a in ((2 * sign(c[0]), sign(c[1])), (sign(c[0]), 2 * sign(c[1])), (sign(c[0]), sign(c[1]))):
-        if max(abs(t) for t in _comb(a, [b1, b2])) <= reach - 1:
-            return [Fraction(v) for v in a], "a", reach
-    a = (sign(c[0]), sign(c[1]))
-    return [Fraction(v) for v in a], "a", max(abs(t) for t in _comb(a, [b1, b2])) + 1
-
-
-def drag_the_board(p, lang="en"):
-    """After checkpoint 1: b1 and b2 to drag, with the grid of the board; a point keeps its board
-    coordinates. The origin of the board is the centre of the view."""
-    b1, b2 = p["b1"], p["b2"]
-    c, name, reach = _carried(p)
-    at = [float(v) for v in _comb(c, [b1, b2])]
-    f = Plane(x=(-reach, reach), y=(-reach, reach), y_down=True, scale=170 / reach, pad=2)
-    f.grid()
-    f.sheet(b1, b2, opacity=0.28)
-    f.axes()
-    f.vector(b1, "blue", width=2.6).vector(b2, "orange", width=2.6)
-    f.point(at, name, "green")
-    arrows = [((0, 0), b1), ((0, 0), b2), at]
-    f.label(b1, "b_1", "blue", **f.place(b1, "b_1", arrows))
-    f.label(b2, "b_2", "orange", **f.place(b2, "b_2", arrows))
-    return Widget("linear-map", {"matrix": [[b1[0], b2[0]], [b1[1], b2[1]]], "range": reach, "snap": 1, "y_down": True,
-                                 "flip": False, "points": [{"at": [float(v) for v in c], "label": name}],
-                                 "names": ["b_1", "b_2"], "readout": ["matrix"]}, f, lang)
-
-
-def your_loop(p):
-    """After checkpoint 2: alpha b1 + beta b2 - b3, a walk back to o."""
-    o, b1, b2, at, d, c = _board(p)
-    b3 = p["b3"]
-    dep = _solve2(b1, b2, b3)
-    return _walk_figure(p, [(dep[0], b1, "blue", _times(dep[0], "b_1")), (dep[1], b2, "orange", _times(dep[1], "b_2")),
-                            (-1, b3, "teal", "-b_3")], None)
-
-
 def two_recipes(p):
     """After checkpoint 2: two walks from o to q in one frame, the coordinates of checkpoint 1 and the
     recipe with t steps along b3 (those first, so that the two walks part at o)."""
@@ -405,8 +345,7 @@ def two_recipes(p):
     new = [(t, b3, "teal", _times(t, "b_3")), (r[0], b1, "blue", _times(r[0], "b_1")),
            (r[1], b2, "orange", _times(r[1], "b_2"))]
     every = _stops(o, old) + _stops(o, new)
-    return row(_walk_figure(p, old, "q", room=250, extra=every), _walk_figure(p, new, "q", room=250, extra=every),
-               gap=30)
+    return row(_walk_figure(p, old, room=250, extra=every), _walk_figure(p, new, room=250, extra=every), gap=30)
 
 
 # ---- checkpoint 3: lamps and photos
@@ -421,16 +360,6 @@ def example_relight(p):
     """Checkpoint 3's brief: two photos and the photo 2 P1 - P2 of the lamp 2 l1 - l2."""
     out = [[2 * a - b for a, b in zip(r1, r2)] for r1, r2 in zip(EX_P1, EX_P2)]
     return row(_photo(EX_P1), _photo(EX_P2), _photo(out), captions=["$P_1$", "$P_2$", "$2P_1 - P_2$"], gap=40)
-
-
-def your_photos(p):
-    """Checkpoint 3's brief: the three photos, and the fourth when the variant gives it."""
-    photos = [_photo(P) for P in p["photos"]]
-    captions = ["$P_1$", "$P_2$", "$P_3$"]
-    if p["light"] == "reverse":
-        photos.append(_photo(p["shot"]))
-        captions.append("$P$")
-    return row(*photos, captions=captions, gap=40)
 
 
 def relit(p):
@@ -458,13 +387,13 @@ def _table(points, vectors, room: float = 440) -> Space:
     return f
 
 
-def _lamps(p, fourth: bool) -> Space:
-    """The three lamps as arrows from the object, each with a dashed line down to the table, and with
-    `fourth` the fourth lamp."""
+def your_lamps(p):
+    """Checkpoint 3's brief: the three lamps as arrows from the object, each with a dashed line down to
+    the table, and the fourth lamp when the variant gives it."""
     lamps = [tuple(l) for l in p["lamps"]]
     shown = [(lamps[0], "blue", "l_1"), (lamps[1], "orange", "l_2"), (lamps[2], "teal", "l_3")]
-    if fourth:
-        shown.append((tuple(_lamp(p)[1]), "green", "l"))
+    if p["light"] == "forward":
+        shown.append((tuple(p["target"]), "green", "l"))
     f = _table([v for v, _, _ in shown], [v for v, _, _ in shown])
     lines = [((0, 0, 0), v) for v, _, _ in shown] + [(v, (v[0], v[1], 0)) for v, _, _ in shown]
     for v, colour, _ in shown:  # variants.py: no lamp is straight above the object, so each has its dashed line
@@ -478,16 +407,6 @@ def _lamps(p, fourth: bool) -> Space:
     return f
 
 
-def your_lamps(p):
-    """Checkpoint 3's brief: the three lamps, and the fourth when the variant gives it."""
-    return _lamps(p, p["light"] == "forward")
-
-
-def found_lamp(p):
-    """After checkpoint 3, when the variant asked for the lamp: the three lamps and the fourth one."""
-    return _lamps(p, True)
-
-
 # ---- numbers the pages need that the variant does not hold (judge.py page_values)
 
 def _equation(coefficients, names, right) -> str:
@@ -498,10 +417,9 @@ def show(p, lang="en"):
     """What the after pages (and the briefs of later checkpoints, which restate what an earlier one
     found) say in numbers: `k1`, `k2` and `k3`, one per checkpoint."""
     o, b1, b2, at, d, c = _board(p)
-    q, b3, t = p["q"], p["b3"], p["t"]
+    b3, t = p["b3"], p["t"]
     pixel = _comb(at, [b1, b2], o)
     dots = [_dot(b1, d), _dot(b2, d)]
-    carried, name, _ = _carried(p)
     k1 = {
         "pixel": [_plain(v) for v in pixel],
         "walk": _combo(at, [_column(b1), _column(b2)], lead=True, decimal=True),
@@ -511,9 +429,7 @@ def show(p, lang="en"):
         "c": [_tex(v) for v in c],
         "s": [_tex(Fraction(dots[0], _dot(b1, b1))), _tex(Fraction(dots[1], _dot(b2, b2)))],
         "dots": dots,
-        "split": rf"{_br(c[0])} \cdot {_dot(b1, b1)} + {_br(c[1])} \cdot {_br(_dot(b1, b2))}",
         "b12": _dot(b1, b2),
-        "carried": name, "carried_c": [_tex(v) for v in carried],
     }
 
     dep = _solve2(b1, b2, b3)
@@ -521,29 +437,18 @@ def show(p, lang="en"):
     in13 = _solve2(b1, b3, d)
     in23 = _solve2(b2, b3, d)
     k2 = {
-        "eq_x": _equation([b1[0], b2[0]], [r"\alpha", r"\beta"], b3[0]),
-        "eq_y": _equation([b1[1], b2[1]], [r"\alpha", r"\beta"], b3[1]),
-        "dep": [_tex(v) for v in dep],
+        "third": _combo(dep, ["b_1", "b_2"]),
         "loop": _combo([dep[0], dep[1], -1], ["b_1", "b_2", "b_3"]),
-        "parts": any(v.denominator > 1 for v in dep),  # the loop's picture has arrows shorter than a step
         "t": _br(t),
-        "t_term": ("- " if t < 0 else "+ ") + ("" if abs(t) == 1 else rf"{abs(t)}\,") + "b_3",
         "r_work": [rf"{_tex(c[k])} - {_br(t)} \cdot {_br(dep[k])}" for k in (0, 1)],
         "recipe": [_tex(r[0]), _tex(r[1]), t],
         "base": [_tex(c[0]), _tex(c[1]), 0],
         "null": [_tex(-dep[0]), _tex(-dep[1]), 1],
         "in12": _combo(c, ["b_1", "b_2"]), "in13": _combo(in13, ["b_1", "b_3"]), "in23": _combo(in23, ["b_2", "b_3"]),
-        "plus_end": [q[0] + 2 * t * b3[0], q[1] + 2 * t * b3[1]],
-        "same_end": [q[0] + t * b3[0], q[1] + t * b3[1]],
     }
 
     lc, lamp, photo = _lamp(p)
-    lamps, photos, scene = p["lamps"], p["photos"], p["scene"]
-    flat = lambda P: [P[0][0], P[0][1], P[1][0], P[1][1]]
-    if p["light"] == "forward":
-        basis, goal, names = lamps, lamp, r"l_1 \cdot l,\ l_2 \cdot l,\ l_3 \cdot l"
-    else:
-        basis, goal, names = [flat(P) for P in photos], flat(photo), r"P_1 \cdot P,\ P_2 \cdot P,\ P_3 \cdot P"
+    lamps, photos = p["lamps"], p["photos"]
     k3 = {
         "L": [[l[r] for l in lamps] for r in range(3)],
         "c": [_tex(v) for v in lc],
@@ -554,9 +459,6 @@ def show(p, lang="en"):
         "eqs": [_combo([P[r][s] for P in photos], ["c_1", "c_2", "c_3"]).replace(r"\,", "") + f" &= {photo[r][s]}"
                 for r, s in ((0, 0), (0, 1), (1, 0))],
         "fourth": _products(lc, [P[1][1] for P in photos]),
-        "scene": r" \qquad ".join(_column(m) for m in scene),
-        "check": _products(scene[0], lamp) + f" = {_dot(scene[0], lamp)}",
-        "dot_names": names, "dots": [_dot(v, goal) for v in basis],
     }
     if p["light"] == "forward":
         k3["standard_combo"] = _combo(lamp, ["P_1", "P_2", "P_3"])
