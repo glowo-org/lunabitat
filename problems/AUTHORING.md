@@ -4,7 +4,7 @@ How new problems are written (D-013, M-007). The session that talks to the owner
 
 ## 1. Pick (ideas agent, orchestrator, owner)
 
-Ideas come first and the owner picks (PROJECT.md): an ideas agent (Agent tool, `model: "fable"`, `effort: "high"`) proposes problems for the active version from the coverage map and the catalog, each with the idea the solver should come away with; the orchestrator vets them (duplicates, fit, cost) and reports to the owner, who chooses. Only the chosen ones are composed. The ideas agent and the orchestrator use:
+Ideas come first and the owner picks (PROJECT.md): an ideas agent (Agent tool, `model: "fable"`, `effort: "high"`) proposes problems for the active version from the coverage map and the catalog, each with the idea the solver should come away with; the orchestrator vets them (duplicates, fit, cost, one goal, a situation for every checkpoint), sends its remarks to the same agent, which revises the list, and reports to the owner, who chooses. The brief: `problems/briefs/ideas.md`. Only the chosen ones are composed. The ideas agent and the orchestrator use:
 
 1. `uv run judge/judge.py coverage`: skills with no problem (`-`) or only one, in the tiers of the active version (`docs/project/versions/`), unless the owner asked for something specific. For a subject other than CV (D-016), take its blocks in order: each block needs practice problems for its skills, then a gate (F-010).
 2. `uv run judge/judge.py catalog`: every problem on one line. Find the 2–3 nearest problems: same skills, `similar:`, same tier and rating band.

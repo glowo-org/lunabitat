@@ -18,13 +18,14 @@ Each block needs practice problems for its skills, then a **gate** (F-010): a mu
 
 **Propose:**
 - For each block, 3–5 practice problems, so every skill is trained at least once and the central ones (change-of-basis, least-squares) twice, plus one gate.
-- At most one code problem per block, like lu-partial-pivoting; the rest are answer checkpoints with variants.
+- At most one code problem per block, like lu-partial-pivoting; the rest are answer checkpoints with variants. For a code problem, say what keeps a learner from passing it by copying the statement or by one library call; if nothing does, do not propose it.
 - Every problem must be rooted in a vision situation the learner will meet: a camera frame and a world frame, a rotation matrix that drifted and must be re-orthonormalised, line or plane fitting, image alignment, colour or descriptor bases, calibration, regularised fitting of noisy data, and so on. The skill has to be the natural tool for it, not decoration.
 
 For each problem give:
 - slug, title, rating, skills, kind, the number of checkpoints and what each one asks (the fields);
 - the **one idea** the solver should come away with;
-- the CV situation;
+- the **goal of the whole problem** in one sentence, as its opening will say it: it covers every checkpoint, and is no list of them. If no such sentence can be written, the problem is several problems;
+- the CV situation **of every checkpoint**, in a few words each. One situation runs through the whole problem, two at the most, and the checkpoints of one stand together. A checkpoint that is a bare matrix, with no story, is not finished;
 - the 2–3 nearest existing problems and what makes this one different;
 - the variant plan: what varies, how the numbers stay small and exact for hand work, and which modes there are;
 - what the figures would draw, and whether a widget helps. Briefs draw only the givens, and a gate brief never has a widget;
@@ -36,5 +37,8 @@ For each gate, give one checkpoint per skill, each naming its skill, and say whi
 1. A summary table: slug, block, rating, skills, kind, checkpoints.
 2. 6–12 lines per problem.
 3. A short note on ordering and on skills that sit awkwardly, for example if qr-least-squares is better as a code problem.
+4. The situations that come back: in more than one of your problems, or in a finished problem of the bank, with the slugs. Where one comes back often, say what else could carry the skill.
 
 Save the same report to `{scratchpad}/ideas-blocks-4-5.md`. Write nothing under `problems/` or `docs/`.
+
+The orchestrator then looks the list through and may send you remarks. Revise the list yourself, try the numbers of whatever changes, and save the report again.
