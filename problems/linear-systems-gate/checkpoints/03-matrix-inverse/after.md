@@ -1,6 +1,6 @@
-## What the result shows
+## The shift comes off first
 
-The warp makes two steps, one after the other: first $A$, then the shift $t$. The way back undoes them in the opposite order. It takes $t$ off, then undoes $A$:
+The warp makes two steps: first $A$, then the shift $t$. The way back undoes the last step first. It takes $t$ off, then undoes $A$:
 
 $$
 z = A^{-1}(w - t) = A^{-1} w - A^{-1} t
@@ -8,23 +8,15 @@ $$
 
 ![The way back from the pixel $w$: first take $t$ off (teal), then undo $A$ (purple). You arrive at the source point $z$.](figure:way_back)
 
-For your pixel: $w - t = ({{ show.moved | join(", ") }})$, and $A^{-1}$ sends that to
+For your pixel, $w - t = ({{ show.moved | join(", ") }})$, and $A^{-1}$ sends that to $z = \left({{ show.source | join(", ") }}\right)$.
 
-$$
-z = \left({{ show.source | join(", ") }}\right)
-$$
-
-Put $z$ into $G$ and it lands on $({{ pixel | join(", ") }})$.
-
-To get $A^{-1}$, swap the two diagonal entries of $A$, change the signs of the other two, and divide every entry by $\det A = {{ show.det }}$:
+The same two steps give the matrix. Its first two columns are $A^{-1}$, its last column is $-A^{-1} t$:
 
 $$
 A^{-1} = {{ show.inv_det }} {{ show.adj | tex }} \qquad N = {{ show.N | tex }}
 $$
 
-The shift of $N$ is $-A^{-1} t = \left({{ show.back | join(", ") }}\right)$, not $-t = ({{ show.minus_t | join(", ") }})$. On the way back, the shift is taken off before $A^{-1}$ acts, so it goes through $A^{-1}$ like everything else.
-
-The division by $\det A$ links this checkpoint to the last one. The warp multiplies every area by ${{ show.det }}$, so the way back multiplies it by ${{ show.inv_det }}$. A warp with the determinant 0 has no way back at all.
+The slip here is to write $-t = ({{ show.minus_t | join(", ") }})$ in the last column of $N$. The shift comes off before $A^{-1}$ acts, so $A^{-1}$ acts on it too, and the column is $\left({{ show.back | join(", ") }}\right)$.
 
 If this checkpoint was harder than it should be, the practice problem for it is *Undoing a Warp*.
 

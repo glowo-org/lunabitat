@@ -15,9 +15,7 @@ $$
 F = {{ second.F | tex }}
 $$
 
-Read it like $G$: the point $z$ of the source goes to $H z + h$ in the output, with $H$ in the first two columns of $F$ and $h$ in the last.
-
-The loop of checkpoint 3 cannot use this estimate. $H$ has no inverse, so "the point of the source that lands on this pixel" no longer has a single answer.
+Read it like $G$: the point $z$ of the source goes to $H z + h$ in the output, with $H$ in the first two columns of $F$ and $h$ in the last. The loop of checkpoint 3 cannot use this estimate, because $H$ has no inverse.
 
 Take the output point $P = ({{ second.P | join(", ") }})$. Write a point $(x, y)$ of the source as the vector $(x, y, 1)$. $F$ sends it to $P$ exactly when
 
@@ -30,7 +28,7 @@ $$
 ## What to submit
 
 - A **basis of the null space** of $M$, among all the vectors $(x, y, w)$ with three entries, whatever their $w$. Put every vector on a row of its own, its entries separated by spaces. How many vectors a basis has is part of the answer, and any basis of the right null space passes.
-- Most points of the output are reached by no point of the source at all. On the output {{ second.line }} ${{ "x" if second.line == "column" else "y" }} = {{ second.at }}$, exactly one point is reached. Give its ${{ "y" if second.line == "column" else "x" }}$ coordinate.
+- On the output {{ second.line }} ${{ "x" if second.line == "column" else "y" }} = {{ second.at }}$, $F$ reaches exactly one point. Give its ${{ "y" if second.line == "column" else "x" }}$ coordinate.
 - Many points of the source are sent to that one point. Give the one with ${{ second.pin }} = {{ second.pin_value }}$: its $x$ coordinate in the top box, its $y$ coordinate in the bottom box. Type the coordinate that is given, too.
 {%- else -%}
 On the next frame, the matcher returns three other matches:
@@ -39,7 +37,7 @@ $$
 ({{ second.src[0] | join(", ") }}) \longmapsto ({{ second.dst[0] | join(", ") }}) \qquad ({{ second.src[1] | join(", ") }}) \longmapsto ({{ second.dst[1] | join(", ") }}) \qquad ({{ second.src[2] | join(", ") }}) \longmapsto ({{ second.dst[2] | join(", ") }})
 $$
 
-![Left: the three new source points, 1 to 3, and the source point $Q = ({{ second.Q | join(", ") }})$ (orange). Right: the points where they land in the output, 1′ to 3′.](figure:your_second_matches)
+![Left: the three new source points, 1 to 3, and the source point $Q = ({{ second.Q | join(", ") }})$ (orange). Right: the points where the three land in the output, 1′ to 3′.](figure:your_second_matches)
 
 The estimator sets up the system of checkpoint 1 for the first row $r = (a, b, t_x)$ of a warp, with the $x'$ of the three matches on the right:
 
