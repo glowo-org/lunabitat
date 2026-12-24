@@ -36,6 +36,9 @@ Trước khi qua chuỗi xử lý, trong bức ảnh có một đốm tròn: m�
 - $\det M$, kèm dấu của nó.
 - Diện tích của hình elip. Nó không có dấu: đó là diện tích bạn đo được trên giấy. Nó là một bội của $\pi$.
 
-## Ghi chú
+<!-- hints -->
+Từng bước một: nó làm gì với ô vuông đơn vị?
 
-Phần lớn các ma trận bạn thậm chí không cần viết ra. Với mỗi bước, hãy hỏi nó làm gì với ô vuông đơn vị.
+<!-- hint -->
+Hình elip: có cần tìm các trục của nó không?
+<!-- /hints -->

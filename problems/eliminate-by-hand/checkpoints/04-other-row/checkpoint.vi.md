@@ -46,3 +46,10 @@ Gọi $w$ là cột gồm $d$, $e$ và $f$. Hệ ${Mw = y'}$ chính là ${L\,(Uw
 - $L$, từng phần tử như khi bạn viết trên giấy.
 - $z$, nghiệm của ${Lz = y'}$, phần tử đầu ở ô trên cùng.
 - Hàng thứ hai của ánh xạ, tìm từ ${Uw = z}$: $d$ ở ô trên cùng, $e$ ở giữa, $f$ ở dưới cùng.
+
+<!-- hints -->
+Hàng 3 của $M$: mỗi hàng của $U$ góp bao nhiêu lần?
+
+<!-- hint -->
+Bước thứ hai trên hàng 3: trừ hàng 2 cũ, hay hàng 2 mới?
+<!-- /hints -->

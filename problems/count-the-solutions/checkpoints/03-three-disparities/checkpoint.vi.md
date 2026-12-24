@@ -40,3 +40,10 @@ $$
 
 - $k$.
 - Mặt phẳng của câu hỏi thứ hai: $u$ ở ô trên, $v$ ở ô giữa, $h$ ở ô dưới. Hãy gõ cả $h$, dù nó đã được cho.
+
+<!-- hints -->
+Khử xong thì hàng 3 còn lại gì?
+
+<!-- hint -->
+Vế trái bằng 0: còn vế phải thì sao?
+<!-- /hints -->

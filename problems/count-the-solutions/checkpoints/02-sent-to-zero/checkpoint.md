@@ -56,3 +56,10 @@ The null space of $M$ holds every plane $\pi$ that passes through all three poin
 A basis of each of the three null spaces. In each box, every vector gets a row of its own, with its entries separated by spaces. How many vectors a basis has is part of the answer.
 
 Any basis of the right null space passes. So you may multiply a vector by a number to clear its fractions.
+
+<!-- hints -->
+The rows of $R$ as equations, in three unknowns?
+
+<!-- hint -->
+Two free variables: are the multiples of one vector enough?
+<!-- /hints -->

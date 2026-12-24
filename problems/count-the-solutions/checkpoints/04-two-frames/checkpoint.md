@@ -47,6 +47,12 @@ so $q_0 + n$ is a solution as well, and many planes pass through the three sampl
 - The basis of the second: each vector on a row of its own, its three entries separated by spaces. Any basis passes.
 - The plane of the third: $u$ in the top box, $v$ in the middle, $h$ in the bottom.
 
-## Note
+<!-- hints -->
+Your old multipliers, on $b_A$ and $b_B$?
 
-Take a right-hand side through the three row operations of checkpoint 3. The gap is what its last row is left with: ${0 = \text{gap}}$.
+<!-- hint -->
+In the last row, $0$ equals what?
+
+<!-- hint -->
+For $Q$: from one plane that fits, how far along $n$?
+<!-- /hints -->

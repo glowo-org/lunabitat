@@ -38,6 +38,9 @@ Before the pipeline, there is a round blob in the picture: a disc of radius ${{ 
 - $\det M$, with its sign.
 - The area of the ellipse. It has no sign: it is what you would measure on the paper. It is a multiple of $\pi$.
 
-## Note
+<!-- hints -->
+Each step alone: what does it do to the unit square?
 
-Most of the matrices you need not even write down. For each step, ask what it does to the unit square.
+<!-- hint -->
+The ellipse: do you need its axes at all?
+<!-- /hints -->

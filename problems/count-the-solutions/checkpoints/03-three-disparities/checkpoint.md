@@ -42,3 +42,10 @@ What is new since checkpoint 2 is the right-hand side: it is not zero. A row ope
 
 - $k$.
 - The plane of the second question: $u$ in the top box, $v$ in the middle, $h$ in the bottom. Type $h$ too, although it is given.
+
+<!-- hints -->
+After elimination, what is left of row 3?
+
+<!-- hint -->
+Zero on the left: what about the right side?
+<!-- /hints -->

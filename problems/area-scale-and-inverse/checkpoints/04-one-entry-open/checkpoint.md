@@ -48,6 +48,9 @@ At the moment, $k = {{ open.k0 }}$.
 - The value of $k$ for which $H$ is singular.
 - With that value in $H$, the matrix sends some vector other than the zero vector to zero: $Hv = 0$. Give one such $v$, its three entries from top to bottom. Every nonzero multiple of a right answer passes.
 
-## Note
+<!-- hints -->
+The angle between $v$ and each row of $H$?
 
-The entries of $Hv$ are the dot products of $v$ with the three rows of $H$. So what does $Hv = 0$ ask of $v$? One operation on this page makes vectors of that kind.
+<!-- hint -->
+Which operation on this page makes such a vector?
+<!-- /hints -->

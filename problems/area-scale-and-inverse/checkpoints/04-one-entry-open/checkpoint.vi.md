@@ -45,6 +45,9 @@ Lúc này, $k = {{ open.k0 }}$.
 - Giá trị của $k$ làm $H$ suy biến.
 - Khi bạn đặt giá trị đó vào $H$, ma trận đưa một vectơ nào đó khác vectơ không về vectơ không: $Hv = 0$. Cho một $v$ như vậy, ba phần tử của nó từ trên xuống dưới. Mọi bội khác không của một đáp án đúng đều được chấp nhận.
 
-## Ghi chú
+<!-- hints -->
+Góc giữa $v$ và từng hàng của $H$?
 
-Các phần tử của $Hv$ là tích vô hướng của $v$ với ba hàng của $H$. Vậy $Hv = 0$ đòi hỏi gì ở $v$? Có một phép toán trên trang này tạo ra đúng loại vectơ đó.
+<!-- hint -->
+Phép toán nào trên trang này tạo ra một vectơ như thế?
+<!-- /hints -->

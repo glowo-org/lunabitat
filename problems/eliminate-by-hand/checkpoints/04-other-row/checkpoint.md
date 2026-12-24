@@ -48,3 +48,10 @@ Write $w$ for the column of $d$, $e$ and $f$. The system ${Mw = y'}$ is ${L\,(Uw
 - $L$, entry by entry as you would write it on paper.
 - $z$, the solution of ${Lz = y'}$, top entry in the top box.
 - The second row of the map, from ${Uw = z}$: $d$ in the top box, $e$ in the middle, $f$ in the bottom.
+
+<!-- hints -->
+Row 3 of $M$: how much of each row of $U$?
+
+<!-- hint -->
+Second step on row 3: the old row 2, or the new one?
+<!-- /hints -->

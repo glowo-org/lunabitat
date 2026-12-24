@@ -44,6 +44,12 @@ nên $q_0 + n$ cũng là một nghiệm, và có nhiều mặt phẳng đi qua b
 - Cơ sở của câu hỏi thứ hai: mỗi vectơ trên một hàng riêng, ba thành phần cách nhau bằng dấu cách. Mọi cơ sở đúng đều được chấp nhận.
 - Mặt phẳng của câu hỏi thứ ba: $u$ ở ô trên, $v$ ở ô giữa, $h$ ở ô dưới.
 
-## Ghi chú
+<!-- hints -->
+Các hệ số nhân cũ, áp lên $b_A$ và $b_B$?
 
-Đưa một vế phải qua ba phép biến đổi hàng của checkpoint 3. Khoảng hở là thứ còn lại ở hàng cuối: ${0 = \text{khoảng hở}}$.
+<!-- hint -->
+Ở hàng cuối, $0$ bằng bao nhiêu?
+
+<!-- hint -->
+Với $Q$: từ một mặt phẳng khớp, đi bao xa theo $n$?
+<!-- /hints -->

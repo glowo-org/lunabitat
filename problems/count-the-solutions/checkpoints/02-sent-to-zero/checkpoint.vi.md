@@ -51,3 +51,10 @@ Không gian null của $M$ chứa mọi mặt phẳng $\pi$ đi qua cả ba đi�
 Một cơ sở cho mỗi không gian null trong ba không gian trên. Trong mỗi ô, mỗi vectơ nằm trên một hàng riêng, các thành phần cách nhau bằng dấu cách. Một cơ sở có bao nhiêu vectơ cũng là một phần của đáp án.
 
 Mọi cơ sở của đúng không gian null đều được chấp nhận. Vì vậy bạn có thể nhân một vectơ với một số để khử mẫu.
+
+<!-- hints -->
+Viết các hàng của $R$ thành phương trình ba ẩn?
+
+<!-- hint -->
+Hai biến tự do: mọi bội của một vectơ đã đủ chưa?
+<!-- /hints -->

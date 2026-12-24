@@ -76,6 +76,9 @@ For each pixel of the output, $N$ gives the point of the source where the loop r
 
 Nothing here depends on which way the $y$ axis points.
 
-## Note
+<!-- hints -->
+$w = Az + t$: how do you get $z$ alone?
 
-A map made of two steps is undone step by step. Think about which of the two steps you undo first.
+<!-- hint -->
+Open the bracket: what is the third column?
+<!-- /hints -->

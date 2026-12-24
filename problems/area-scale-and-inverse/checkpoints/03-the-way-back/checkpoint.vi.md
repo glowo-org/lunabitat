@@ -74,6 +74,9 @@ Với mỗi điểm ảnh của ảnh ra (output), $N$ cho biết vòng lặp đ
 
 Ở đây không có gì phụ thuộc vào chiều của trục $y$.
 
-## Ghi chú
+<!-- hints -->
+$w = Az + t$: làm sao để chỉ còn $z$ ở một vế?
 
-Một ánh xạ gồm hai bước thì được hoàn tác từng bước một. Hãy nghĩ xem bạn hoàn tác bước nào trước.
+<!-- hint -->
+Khai triển ra: cột thứ ba là gì?
+<!-- /hints -->
