@@ -43,3 +43,11 @@ test('a formula stays with the brackets and punctuation that touch it, and only 
 	assert.doesNotMatch(html, /<!--/);
 	assert.match(renderMarkdown('$$\nx = 1\n$$'), /^(?!.*class="math)/s);
 });
+
+test('Vietnamese words in a formula keep their letters whole', () => {
+	const html = renderMarkdown('$$\nx = 1 \\text{, nên giấy } y\n$$\n\nVà $\\text{gốc ở giữa}$.');
+	for (const word of ['ê', 'ấ', 'ố', 'ở', 'ữ']) assert.match(html, new RegExp(`<span class="mord[^"]*">${word}</span>`));
+	assert.equal(html.match(/class="words"/g)?.length, 2);
+	assert.doesNotMatch(html, /[\u4e00-\u9fff]|katex-accent/);
+	assert.doesNotMatch(renderMarkdown('$x \\times y$'), /words/);
+});

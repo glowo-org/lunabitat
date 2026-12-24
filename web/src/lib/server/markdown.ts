@@ -58,13 +58,29 @@ const hints: TokenizerAndRendererExtension = {
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const math = markedKatex({ throwOnError: false, nonStandard: true });
-const inline = math.extensions!.find((e) => 'renderer' in e && e.name === 'inlineKatex') as RendererExtension;
+const renderer = (name: string) => math.extensions!.find((e) => 'renderer' in e && e.name === name) as RendererExtension;
+const inline = renderer('inlineKatex');
+const block = renderer('blockKatex');
 const render = inline.renderer;
+const renderBlock = block.renderer;
+/** Vietnamese words in `\\text{…}`: KaTeX builds each accented letter out of pieces, and gets letters with
+ * two accents wrong. It sees another letter it leaves whole (a CJK one, which no page has), and gets the
+ * page's font (.words, app.css). */
+const LETTER = /[À-ÖØ-öø-ſƠơƯư\u1ea0-\u1eff]/g;
+const SHIFT = 0x4e00;
+const whole = <T extends Tokens.Generic>(token: T): T => ({ ...token, text: token.text.replace(LETTER, (c: string) => String.fromCharCode(SHIFT + c.charCodeAt(0))) });
+const back = (html: string) => html.replace(/[\u4e00-\u6cff]/g, (c) => String.fromCharCode(c.charCodeAt(0) - SHIFT));
+const words = (token: Tokens.Generic) => token.text.search(LETTER) >= 0;
 /** About how many signs of a formula one sees: a command counts as one, braces and spaces not at all. */
 const signs = (tex: string) => tex.replace(/\\[a-zA-Z]+|\\./g, 'x').replace(/[{}\s_^]/g, '').length;
 // a formula is marked here, and `keep` below puts it together with the signs that touch it
 inline.renderer = function (token) {
-	return `<!--m${signs((token as Tokens.Generic & { text: string }).text) <= 14 ? '' : '+'}-->${render.call(this, token)}<!--/m-->`;
+	const html = render.call(this, whole(token));
+	return `<!--m${signs(token.text) <= 14 ? '' : '+'}-->${words(token) ? `<span class="words">${back(html as string)}</span>` : html}<!--/m-->`;
+};
+block.renderer = function (token) {
+	const html = renderBlock.call(this, whole(token));
+	return words(token) ? `<div class="words">${back(html as string)}</div>` : html;
 };
 /** A formula and the brackets and punctuation that touch it stay on one line: browsers break a line
  * between them otherwise. A long formula may still break inside (.math.long, app.css), so the signs

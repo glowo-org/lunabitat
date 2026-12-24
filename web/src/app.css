@@ -169,6 +169,11 @@ textarea {
 .math.long .katex {
 	white-space: normal;
 }
+/* Vietnamese words in a formula, in the font of the page: KaTeX's own has no letters with accents (markdown.ts) */
+.words .katex .text {
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	font-size: 0.83em;
+}
 .katex-display {
 	overflow: auto hidden;
 	/* a column of fractions is taller than its line: room for it, taken from the margin */
