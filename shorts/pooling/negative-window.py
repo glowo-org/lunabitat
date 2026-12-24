@@ -1,0 +1,37 @@
+"""Max pooling on negative values still keeps a negative value."""
+KIND = "number"
+SECONDS = 15
+COMPOSER = "GPT-6.2 Sol"
+
+
+def make(rng):
+    peak = int(rng.integers(-6, 0))
+    a, b, c, d = rng.permutation([peak, peak - 1, peak - 3, peak - 4]).tolist()
+    tile = [[a, b], [c, d]]
+    return {"tile": tile, "answer": max(a, b, c, d),
+            "mean": (a + b + c + d) // 4, "zero": 0}
+
+
+def check(p):
+    import numpy as np
+
+    tile = np.array(p["tile"])
+    assert np.sort(tile.ravel())[-1] == p["answer"] < p["zero"]
+    assert tile.mean() == p["mean"] < p["answer"]
+
+
+ASK = {
+    "en": "Max pooling uses the entire $2 \\times 2$ window ${{ tile | tex }}$. What value does it return?",
+    "vi": "Max pooling dùng trọn cửa sổ $2 \\times 2$ này: ${{ tile | tex }}$. Kết quả là bao nhiêu?",
+}
+ANSWER = "answer"
+SLIPS = [
+    ("zero", {"en": "Starting the maximum at 0 puts a value into the window that isn't there.",
+              "vi": "Nếu khởi tạo giá trị lớn nhất bằng 0, bạn đã tính cả một giá trị không có trong cửa sổ."}),
+    ("mean", {"en": "That is the mean of the window. Max pooling keeps the largest entry.",
+              "vi": "Đó là trung bình của cửa sổ. Max pooling giữ giá trị lớn nhất."}),
+]
+WHY = {
+    "en": "All four values are below zero. The largest entry in this window is {{ answer }}.",
+    "vi": "Cả bốn giá trị đều âm. Giá trị lớn nhất trong cửa sổ này là {{ answer }}.",
+}
