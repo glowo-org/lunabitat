@@ -6,57 +6,45 @@ label_L: "The matrix $L$ with $M = LU$, ones on its diagonal and zeros above it,
 label_z: "The solution $z$ of $Lz = y'$ for $y' = {{ ys | tex }}$: top entry in the top box"
 label_def: "The second row of the map: $d$ in the top box, $e$ in the middle, $f$ in the bottom"
 ---
-The system for the second row of the map is
+The system for the second row of the map has the $y$ coordinates of the landing points on its right:
 
 $$
 M \begin{bmatrix} d \\ e \\ f \end{bmatrix} = y' \qquad M = {{ M | tex }} \qquad y' = {{ ys | tex }}
 $$
 
-Here $y'$ lists the $y$ coordinates of the three landing points. From the elimination of $M$ you have
+The matrix is the same, so its elimination is done already:
 
 $$
 U = {{ show.U | tex }} \qquad \ell_{21} = {{ show.l21 }} \qquad \ell_{31} = {{ show.l31 }} \qquad \ell_{32} = {{ show.l32 }}
 $$
 
-You could take $y'$ through the three steps, as you did with $x'$. But first look at what the multipliers record. It changes how you see elimination.
-
 ## The elimination, read backwards
 
-Follow each row of $M$ through the elimination:
-
-- Row 1 never changed, so it is row 1 of $U$.
-- Row 2 of $U$ is row 2 of $M$ minus $\ell_{21}$ times row 1.
-- Row 3 of $U$ is row 3 of $M$ minus $\ell_{31}$ times row 1, and minus $\ell_{32}$ times the new row 2, which is row 2 of $U$.
-
-Now move the subtracted rows to the other side:
+Row 2 of $U$ is row 2 of $M$ minus $\ell_{21}$ times row 1, and row 1 never changed. Move the subtracted row to the other side:
 
 $$
-\begin{aligned} \text{row 1 of } M &= \text{row 1 of } U \\ \text{row 2 of } M &= \ell_{21} \cdot \text{row 1 of } U + \text{row 2 of } U \\ \text{row 3 of } M &= \ell_{31} \cdot \text{row 1 of } U + \ell_{32} \cdot \text{row 2 of } U + \text{row 3 of } U \end{aligned}
+\text{row 2 of } M = \ell_{21} \cdot \text{row 1 of } U + \text{row 2 of } U
 $$
 
-Each row of $M$ is a combination of the rows of $U$, and a product of two matrices builds its rows in exactly this way. By the rule of *Points as Rows*, the entry of a product $LU$ in row $i$ and column $j$ is row $i$ of $L$ times column $j$ of $U$. Across a whole row, that adds up the rows of $U$, with the entries of row $i$ of $L$ as the coefficients.
+Row 3 was changed twice, so undo both of its steps in the same way. Every row of $M$ comes out as a combination of the rows of $U$. A product of two matrices builds its rows like that too: row $i$ of $LU$ adds up the rows of $U$, with the entries of row $i$ of $L$ as the weights. So there is a matrix $L$ with
 
-So the three lines are one product, $M = LU$, and they give you the matrix $L$ row by row. It has ones on its diagonal and zeros above it: $L$ is **lower triangular**. This is the **LU factorisation** of $M$: elimination writes $M$ as a product of two triangular matrices.
+$$
+M = LU
+$$
 
-<!-- page -->
+It has ones on its diagonal and zeros above it: it is **lower triangular**. This is the **LU factorisation** of $M$.
 
 ## Two triangular systems
 
-Write $w$ for the column of $d$, $e$ and $f$. The system $Mw = y'$ is $L\,(Uw) = y'$. Give the bracket a name, $z = Uw$, and the one system becomes two, both triangular:
+Write $w$ for the column of $d$, $e$ and $f$. The system ${Mw = y'}$ is ${L\,(Uw) = y'}$. With the name ${z = Uw}$ for the bracket, it becomes two systems, both triangular:
 
-1. $Lz = y'$. Here it is the *first* equation that holds a single unknown, so you solve from the top down: **forward substitution**.
-2. $Uw = z$. Back substitution, as before.
+1. ${Lz = y'}$. Here the *first* equation holds a single unknown, so you solve from the top down: **forward substitution**.
+2. ${Uw = z}$. Back substitution, as before.
 
-![The shapes of the two systems: $L$ has its numbers on and below the diagonal, $U$ on and above it. Forward substitution starts at the top row, back substitution at the bottom row.](figure:two_solves)
-
-Neither needs a new elimination.
-
-## Task
-
-Write down $L$. Solve $Lz = y'$ for $z$, then $Uw = z$ for $w$.
+![$L$ has its numbers on and below the diagonal, $U$ on and above it. The arrows show the order in which you solve.](figure:two_solves)
 
 ## What to submit
 
-- $L$, entry by entry as you would write it on paper: three rows of three boxes.
-- $z$, the solution of $Lz = y'$, top entry in the top box.
-- The second row of the map: $d$ in the top box, $e$ in the middle, $f$ in the bottom.
+- $L$, entry by entry as you would write it on paper.
+- $z$, the solution of ${Lz = y'}$, top entry in the top box.
+- The second row of the map, from ${Uw = z}$: $d$ in the top box, $e$ in the middle, $f$ in the bottom.

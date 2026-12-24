@@ -8,9 +8,8 @@ after the map. In `left_behind` the x' your row of the map gives is green, a mis
 Matrices are drawn with `draw.matrix` / `Plane.matrix`, one look for one role on every page: a pivot
 is blue and `strong`; an entry that a step clears is orange (and, in L, the multiplier that cleared
 it); a zero that a step made, or a part that is finished, has gray numbers (`dim`) and a gray cell;
-the smaller system that is left is outlined in purple; a right-hand side is green, after a bar; the
-row being solved in back substitution is a gray band; in `on_a_line` the row that comes out all zero
-is red, the failure the page warns about.
+the smaller system that is left is outlined in purple; a right-hand side is green, after a bar; in
+`on_a_line` the row that comes out all zero is red, the failure the page warns about.
 
 Briefs draw the givens only: the matches, M, the matrices of earlier checkpoints, and the shape of a
 method with letters in place of numbers. The multipliers, M_1, U, z, L and the map are drawn on the
@@ -34,11 +33,9 @@ TEAL, GRAYISH = "#5fb8af", "#949aa4"  # the lines x = k and y = k, and where the
 
 WORDS = {
     "en": {"before": "before", "after": "after",
-           "solve_c": "1. row 3: $c$", "solve_b": "2. row 2: $b$", "solve_a": "3. row 1: $a$",
            "forward": "$Lz = y'$: top down", "back": "$Uw = z$: bottom up",
            "asked": "the match asks", "yours": "your row gives", "behind": "$Uw = x'$ gives"},
     "vi": {"before": "trước", "after": "sau",
-           "solve_c": "1. hàng 3: $c$", "solve_b": "2. hàng 2: $b$", "solve_a": "3. hàng 1: $a$",
            "forward": "$Lz = y'$: từ trên xuống", "back": "$Uw = z$: từ dưới lên",
            "asked": "cặp điểm yêu cầu", "yours": "hàng của bạn cho", "behind": "$Uw = x'$ cho"},
 }
@@ -194,11 +191,6 @@ def _first(e_or_M):
     return matrix(e_or_M, fills={(0, 0): "blue", (1, 0): "orange", (2, 0): "orange"}, strong={(0, 0)})
 
 
-def your_first_step(p, lang="en"):
-    """M, with the pivot of the first step and the two entries it clears."""
-    return _first(p["M"])
-
-
 DONE_1 = [(0, 0), (0, 1), (0, 2), (1, 0), (2, 0)]  # what step 1 finished: row 1 and column 1
 
 
@@ -274,19 +266,6 @@ def rhs_goes_along(p, lang="en"):
     return row(left, right, between="→", gap=56)
 
 
-def back_order(p, lang="en"):
-    """U three times, with the unknowns over its columns: the row solved at each turn of back
-    substitution is a gray band with its pivot blue; every other number is gray."""
-    U = _eliminate(p)["U"]
-    panels = []
-    for i in (2, 1, 0):  # the row solved at this turn
-        dim = [(r, j) for r in range(3) for j in range(3) if (r, j) != (i, i)]
-        heads = [(name, "blue" if j == i else "gray" if j > i else "light") for j, name in enumerate("abc")]
-        panels.append(matrix(U, rows={i: "gray"}, fills={(i, i): "blue"}, strong={(i, i)}, dim=dim, heads=heads))
-    words = _words(lang)
-    return row(*panels, gap=36, captions=[words["solve_c"], words["solve_b"], words["solve_a"]])
-
-
 def left_behind(p, lang="en"):
     """For each match (a column), the x' it asks for, the x' your row of the map gives, and the x' of
     the row solved from U w = x' with the right-hand side left as it was: right for match 1 only (red
@@ -340,7 +319,8 @@ def _ticks(scale):
 def your_warp(p, lang="en"):
     """Left: a patch of the grid around the starting triangle (its box plus one unit), lines of
     constant x teal and of constant y gray. Right: the same patch carried by the map, a parallelogram of
-    cells, with the landing triangle on it. Each panel has its own scale."""
+    cells (its outline alone when the cells are too thin to see), with the landing triangle on it. Each
+    panel has its own scale."""
     A = [[float(v) for v in r] for r in _map(p)]
     src, dst = [tuple(q) for q in p["src"]], [tuple(q) for q in p["dst"]]
     x0, x1 = min(q[0] for q in src) - 1, max(q[0] for q in src) + 1
@@ -362,8 +342,12 @@ def your_warp(p, lang="en"):
         f.axes()
         f.numbers(_ticks(s))
         segs = [(move(a), move(b)) for a, b, _ in patch]
-        for (a, b), (_, _, c) in zip(segs, patch):
-            f.segment(a, b, c, width=1.1)
+        o, u, v = move((0, 0)), move((step, 0)), move((0, step))
+        u, v = (u[0] - o[0], u[1] - o[1]), (v[0] - o[0], v[1] - o[1])
+        thickness = abs(u[0] * v[1] - u[1] * v[0]) / max(math.hypot(*u), math.hypot(*v)) * s
+        if thickness >= 4:  # in thinner cells the lines run together: the outline alone
+            for (a, b), (_, _, c) in zip(segs, patch):
+                f.segment(a, b, c, width=1.1)
         f.polygon(corners, "ink", opacity=0, width=1.2)
         _triangle(f, pts, colour, names, avoid=segs)
         panels.append(f)

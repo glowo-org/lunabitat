@@ -11,11 +11,13 @@ reviewer: Opus 5.5
 ---
 Drag three corners of a picture in an image editor, and the whole picture follows. It shifts, turns, stretches and slants until the three corners sit where you put them.
 
-![Left: a picture with three corners marked. Right: the three corners are dragged to new places, and every other point of the picture follows. Straight lines stay straight, and parallel lines stay parallel.](figure:drag_corners)
+![Left: a picture with three corners marked. Right: the corners are dragged to new places, and every other point follows. Straight lines stay straight, and parallel lines stay parallel.](figure:drag_corners)
 
-OpenCV does this with `cv2.getAffineTransform`: three point matches go in, a map of the whole plane comes out. A panorama stitcher lines up one photo with the next in a similar way, with a map of a few more numbers.
+OpenCV does this with `cv2.getAffineTransform`: three point matches go in, a map of the whole plane comes out. Between the two there is a system of linear equations. Each equation holds several unknowns, so none of them can be read from it directly.
 
-Between the matches and the map there is a system of linear equations. In this problem you solve it the way every library does underneath: by **elimination**. It is the first problem of the block on linear systems. You need a matrix times a vector (*Where the Basis Lands*) and the product of two matrices (*Points as Rows*).
+**Elimination** takes the unknowns out of the equations, one after the other, until one stands alone. The goal of this problem is to do this by hand, as libraries do it, and to keep the part of the work that can be used again: a second system with the same three points then costs far less.
+
+You need a [matrix times a vector](concept:matrix-vector) (*Where the Basis Lands*) and the [product of two matrices](concept:matrix-product) (*Points as Rows*).
 
 ## The map
 
@@ -25,8 +27,6 @@ $$
 x' = a\,x + b\,y + c \qquad y' = d\,x + e\,y + f
 $$
 
-Six numbers fix it. Code keeps them in a matrix with two rows and three columns: $(a, b, c)$ is called the first row of the map, and $(d, e, f)$ the second.
+Code keeps the six numbers in a matrix with two rows and three columns: the linear part, then the shift in the last column. So $(a, b, c)$ is called the first row of the map, and $(d, e, f)$ the second.
 
-A **match** is a point together with the place where it has to land. Each attempt gives you three matches with small whole coordinates, and you find the six numbers of the map that does all three.
-
-You do everything by hand and type numbers and matrices into a form; every attempt gets new matches. The numbers are whole, or fractions with small denominators: keep fractions as fractions. Later answers build on earlier ones, so keep your working. Pencil and paper are enough.
+A **match** is a point together with the place where it has to land. Each attempt gives you three new matches. The numbers are whole, or fractions with small denominators: keep fractions as fractions. Later answers build on earlier ones, so keep your working.
