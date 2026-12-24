@@ -38,6 +38,8 @@ Job 1 of W-026. **The owner approved** `split-along-a-line`, `rows-and-transpose
 
 **Batches 2 and 3, writing since 2026-12-24** (the limit of 8 allows it): `eliminate-by-hand`, `area-scale-and-inverse`, `count-the-solutions`; then `mix-two-colours`, `columns-of-a-matrix`, and `build-a-transform` when a place is free. Batch 4 (`coordinates-in-a-basis`, `one-map-two-bases`, `where-the-camera-stands`) and 5 (`straighten-a-frame`, `best-fit-by-hand`, `what-a-fit-can-reach`) have their prompts in `-4/` and `-5/` and start as places get free. The other gates wait until the owner has read `vectors-gate`. Prompts in `data/drafts/linalg-batch-2/` and `-3/`; which agent wrote what: `data/drafts/linalg-batch-1/agents.txt`. Reviews one batch after the other.
 
+**Concepts the bank lacked** are written beside (row "Shorten a problem that is already on prod" of the briefs' README: one agent for the concepts, links added in phase 2): `unit-circle`, `cross-product`, `elimination`, `matrix-inverse`; to look at next `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`, which later overviews name as needed. They serve "See why" of future Shorts too, so those skills need no `_summary.py`.
+
 **A gate has no hints, and no concept links on its overview and briefs** (the owner, 2026-12-24): it checks whether a block is solid, and a concept says how to do what it checks. Its pages after may link. So pass 6 is for 17 of the 22, and pass 3 of a gate is about its pages after.
 
 **Traps**
