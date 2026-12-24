@@ -31,8 +31,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Two classes have IoUs of {{ a }} and {{ b }}. Two more classes appear in neither map, so there is nothing to get wrong there. What is the mean IoU over all four classes?",
-    "vi": "Hai lớp có IoU lần lượt là {{ a }} và {{ b }}. Hai lớp còn lại không xuất hiện ở bản đồ nào, nên ở đó không có gì để sai. IoU trung bình của cả bốn lớp là bao nhiêu?",
+    "en": "Two classes have IoUs of {{ a }} and {{ b }}. Two more classes appear in neither map; such a class counts as IoU 1. What is the mean IoU over all four classes?",
+    "vi": "Hai lớp có IoU lần lượt là {{ a }} và {{ b }}. Hai lớp còn lại không xuất hiện ở bản đồ nào; lớp như vậy được tính IoU bằng 1. IoU trung bình của cả bốn lớp là bao nhiêu?",
 }
 ANSWER = "mean"
 SLIPS = [
@@ -44,5 +44,5 @@ WHY = {
     "vi": "Mỗi lớp vắng mặt có IoU bằng 1, nên trung bình là $({{ a }} + {{ b }} + 1 + 1)/4 = {{ mean }}$.",
 }
 HINTS = [
-    {"en": "Nothing to get wrong: what score is that?", "vi": "Không có gì để sai thì đáng mấy điểm?"},
+    {"en": "A mean of how many numbers?", "vi": "Trung bình của mấy con số?"},
 ]
