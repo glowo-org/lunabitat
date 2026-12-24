@@ -9,6 +9,8 @@ import Mix from './Mix.svelte';
 import Morphology from './Morphology.svelte';
 import Otsu from './Otsu.svelte';
 import Resize from './Resize.svelte';
+import ShiftedSlice from './ShiftedSlice.svelte';
+import SlidingWindow from './SlidingWindow.svelte';
 import Vectors from './Vectors.svelte';
 
 // The interactive widgets of problem pages (D-018 A, D-020). A page holds
@@ -26,6 +28,8 @@ const KINDS: Record<string, Component<{ config: any }>> = {
 	morphology: Morphology,
 	otsu: Otsu,
 	resize: Resize,
+	'shifted-slice': ShiftedSlice,
+	'sliding-window': SlidingWindow,
 	vectors: Vectors
 };
 

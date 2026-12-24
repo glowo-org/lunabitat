@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { type Box, gaussian, hsv, nearest, overlap, place, source, split, table } from './calc.ts';
+import { type Box, gaussian, hsv, inWindow, nearest, overlap, place, shiftedSlices, source, split, table, windowCount } from './calc.ts';
 
 const near = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
 
@@ -100,4 +100,25 @@ test('a moved box keeps its size and stays inside', () => {
 	assert.deepEqual(place(b, 2, 1, 11, 7), [2, 1, 5, 4]);
 	assert.deepEqual(place(b, -5, -1, 11, 7), [0, 0, 3, 3]);
 	assert.deepEqual(place(b, 99, 99, 11, 7), [8, 4, 11, 7]);
+});
+
+test('the windows of a side, and the pixels in them, are those a walk along it finds', () => {
+	for (let n = 1; n <= 9; n++) for (let k = 1; k <= 5; k++) for (let s = 1; s <= 5; s++) {
+		const starts = Array.from({ length: n }, (_, p) => p).filter((p) => p % s === 0 && p + k <= n);
+		assert.equal(windowCount(n, k, s), starts.length, `n ${n}, k ${k}, s ${s}`);
+		for (let p = 0; p < n; p++) assert.equal(inWindow(p, n, k, s), starts.some((a) => a <= p && p < a + k), `n ${n}, k ${k}, s ${s}, pixel ${p}`);
+	}
+	assert.deepEqual([windowCount(3, 2, 2), windowCount(4, 2, 2)], [1, 2]); // the examples of max-pool
+});
+
+test('shifted slices copy exactly the pixels whose source is inside', () => {
+	for (let n = 3; n <= 7; n++) for (let d = -2; d <= 2; d++) {
+		const { out, from } = shiftedSlices(n, d);
+		assert.equal(out[1] - out[0], from[1] - from[0]);
+		for (let x = 0; x < n; x++) {
+			const inside = x + d >= 0 && x + d < n;
+			assert.equal(x >= out[0] && x < out[1], inside, `n ${n}, d ${d}, x ${x}`);
+			if (inside) assert.equal(from[0] + (x - out[0]), x + d);
+		}
+	}
 });

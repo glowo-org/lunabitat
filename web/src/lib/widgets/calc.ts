@@ -1,6 +1,6 @@
 // What the widgets of the skill summaries work out, apart from their drawing, so that it can be tested
 // (calc.test.ts). The conventions are those of the problems: rgb-to-hsv, gaussian-blur, otsu-threshold,
-// integral-image, nearest-resize, box-iou.
+// integral-image, nearest-resize, box-iou, max-pool, conv2d-same.
 
 /** Hue in degrees (0 for a gray), saturation and value of channels in 0..1. */
 export function hsv([r, g, b]: number[]): { h: number; s: number; v: number } {
@@ -70,4 +70,19 @@ export function place(box: Box, x: number, y: number, W: number, H: number): Box
 	const x1 = Math.max(0, Math.min(W - w, x));
 	const y1 = Math.max(0, Math.min(H - h, y));
 	return [x1, y1, x1 + w, y1 + h];
+}
+
+/** How many windows of `k` pixels, `s` apart and starting at 0, fit along a side of `n` pixels. */
+export const windowCount = (n: number, k: number, s: number) => (n < k ? 0 : Math.floor((n - k) / s) + 1);
+/** Whether pixel `p` of that side lies in one of them. The last window that starts at or before p is the one to ask. */
+export function inWindow(p: number, n: number, k: number, s: number): boolean {
+	const i = Math.min(Math.floor(p / s), windowCount(n, k, s) - 1);
+	return i >= 0 && p < i * s + k;
+}
+
+/** Along a side of `n` pixels, where out[x] = image[x + d] stays inside: out[out[0]:out[1]] = image[from[0]:from[1]]. */
+export function shiftedSlices(n: number, d: number): { out: [number, number]; from: [number, number] } {
+	const a = Math.max(0, -d);
+	const b = Math.min(n, n - d);
+	return { out: [a, b], from: [a + d, b + d] };
 }
