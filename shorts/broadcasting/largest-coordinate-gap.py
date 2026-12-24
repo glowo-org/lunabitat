@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -21,7 +22,7 @@ def check(p):
 
 ASK = {
     "en": "An array of shape `({{ shape | join(', ') }})` holds four coordinate gaps for each pair of boxes from two lists. To get the largest gap of each pair, along which axis do you take `max`, counting from 0?",
-    "vi": "Mảng `({{ shape | join(', ') }})` chứa bốn độ chênh toạ độ cho mỗi cặp hộp lấy từ hai danh sách. Muốn có độ chênh lớn nhất của mỗi cặp thì lấy `max` theo trục nào, đếm từ 0?",
+    "vi": "Mảng kích thước `({{ shape | join(', ') }})` chứa bốn độ chênh toạ độ cho mỗi cặp hộp lấy từ hai danh sách. Muốn có độ chênh lớn nhất của mỗi cặp thì lấy `max` theo trục nào, đếm từ 0?",
 }
 RIGHT = "`axis={{ axis }}`"
 WRONG = [

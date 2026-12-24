@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["sliding-windows"]
 
 
@@ -34,7 +35,7 @@ ASK = {
 ANSWER = "answer"
 SLIPS = [
     ("zero", {"en": "Moving within one window can leave its maximum unchanged. This move crosses into another window.",
-              "vi": "Dời trong cùng cửa sổ có thể giữ nguyên giá trị lớn nhất. Lần này đỉnh đi sang cửa sổ khác."}),
+              "vi": "Dời trong cùng cửa sổ có thể giữ nguyên giá trị lớn nhất. Lần này ô {{ peak }} đi sang cửa sổ khác."}),
     ("back", {"en": "That is the old output minus the new one.", "vi": "Đó là kết quả cũ trừ kết quả mới."}),
 ]
 WHY = {
@@ -43,5 +44,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Which columns does the right window cover?", "vi": "Cửa sổ bên phải phủ những cột nào?"},
-    {"en": "Is the peak in it before the move? After?", "vi": "Trước khi dời, đỉnh có ở trong cửa sổ đó không? Sau khi dời thì sao?"},
+    {"en": "Is the {{ peak }} in it before the move? After?", "vi": "Trước khi dời, ô {{ peak }} có ở trong cửa sổ đó không? Sau khi dời thì sao?"},
 ]

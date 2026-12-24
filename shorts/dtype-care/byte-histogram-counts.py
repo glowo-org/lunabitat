@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["histogram"]
 
 

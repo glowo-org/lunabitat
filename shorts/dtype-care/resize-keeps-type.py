@@ -2,6 +2,8 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
+ALSO = ["nearest-interpolation"]
 
 
 def make(rng):
@@ -27,6 +29,7 @@ RIGHT = "{{ copy }}, `{{ dtype }}`"
 WRONG = [
     ("{{ copy }}, `{{ other }}`", {"en": "The value matches, but copying a pixel does not change its type.", "vi": "Giá trị đúng, nhưng chép điểm ảnh thì kiểu không đổi."}),
     ("{{ empty }}, `{{ dtype }}`", {"en": "That fills only the first pixel and leaves the new ones empty. Each output pixel copies the nearest input pixel.", "vi": "Như vậy là chỉ điền điểm ảnh đầu tiên, còn các điểm mới bỏ trống. Mỗi điểm ảnh ra đều chép điểm ảnh vào gần nhất."}),
+    ("{{ empty }}, `{{ other }}`", {"en": "A copy loses neither: each output pixel takes the value and the type of the nearest input pixel.", "vi": "Chép thì không mất gì: mỗi điểm ảnh ra lấy cả giá trị lẫn kiểu của điểm ảnh vào gần nhất."}),
 ]
 WHY = {
     "en": "The only input pixel is {{ v }} of type `{{ dtype }}`. All four output pixels copy that value and keep that type.",

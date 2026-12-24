@@ -2,6 +2,7 @@
 from draw import canvas
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Area and box of a region", "vi": "Diện tích và hộp bao của vùng"}
 ALSO = ["region properties", "regionprops", "connectedComponentsWithStats", "bounding box of a label", "region measurements"]

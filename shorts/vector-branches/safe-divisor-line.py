@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 COUNT = 6
 
 CORRECT = [
@@ -49,7 +50,7 @@ def check(p):
 
 ASK = {
     "en": "`d = [0, 1, 3]` and `n = [0, 2, 6]` are arrays. Return `n/d` where `d > 0` and 0 elsewhere, without ever dividing by zero. Which line has the bug?",
-    "vi": "`d = [0, 1, 3]` và `n = [0, 2, 6]` là hai mảng. Cần trả về `n/d` ở nơi `d > 0`, còn lại trả 0, và không chia cho 0. Dòng nào sai?",
+    "vi": "`d = [0, 1, 3]` và `n = [0, 2, 6]` là hai mảng. Cần trả về `n/d` ở nơi `d > 0`, còn lại trả 0, và không được chia cho 0 ở bất kỳ vị trí nào. Dòng nào sai?",
 }
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
 BAD = "bad"

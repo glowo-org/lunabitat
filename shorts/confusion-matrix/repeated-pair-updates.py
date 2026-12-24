@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["scatter-add"]
 
 

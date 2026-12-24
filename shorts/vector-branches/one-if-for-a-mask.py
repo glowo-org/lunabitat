@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 ASK = {
     "en": "`d` is a NumPy array with values `[0, 2]`. You want to branch separately on `d > 0` at each pixel. What happens if you write a single Python `if d > 0:`?",

@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -38,8 +39,8 @@ def check(p):
 
 
 ASK = {
-    "en": "`weighted` contains the wide integer {{ total }}. The code should divide by 1000 with half-up rounding and save a `uint8` pixel. Which line converts to `uint8` too early?",
-    "vi": "`weighted` chứa số nguyên {{ total }} trong kiểu số rộng. Đoạn mã cần chia cho 1000, đúng nửa thì làm tròn lên, rồi lưu điểm ảnh kiểu `uint8`. Dòng nào đổi sang `uint8` quá sớm?",
+    "en": "`weighted` holds the integer {{ total }} in a wide type. The code should divide it by 1000, round to the nearest with halves going up, and save a `uint8` pixel. Which line is wrong?",
+    "vi": "`weighted` chứa số nguyên {{ total }} trong kiểu số rộng. Đoạn mã cần chia cho 1000, đúng nửa thì làm tròn lên, rồi lưu điểm ảnh kiểu `uint8`. Dòng nào sai?",
 }
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
 BAD = "bad"

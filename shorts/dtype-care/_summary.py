@@ -1,6 +1,7 @@
 """dtype-care, in short: what See why opens."""
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Choosing a number type", "vi": "Chọn kiểu dữ liệu"}
 ALSO = ["dtype", "integer overflow", "wraparound", "type casting", "integer rounding"]

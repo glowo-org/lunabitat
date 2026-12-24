@@ -2,10 +2,11 @@
 KIND = "multi"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 ASK = {
-    "en": "A 3 × 3 kernel on a 4 × 4 image has rows `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Use the kernel as written, without flipping it. Which slices can always be skipped? Tick all.",
-    "vi": "Kernel 3 × 3 trên ảnh 4 × 4 có ba hàng `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Giữ nguyên chiều của kernel. Những lát cắt nào luôn có thể bỏ qua? Chọn tất cả.",
+    "en": "The code filters an image by adding one shifted slice of it for each kernel entry. The 3 × 3 kernel, not flipped, has rows `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Which slices can be skipped, whatever the image? Tick all.",
+    "vi": "Đoạn mã lọc ảnh bằng cách cộng các lát cắt lệch của ảnh, mỗi ô của kernel một lát cắt. Kernel 3 × 3 (không lật) có ba hàng `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Với mọi ảnh, có thể bỏ qua những lát cắt nào? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "The top-left entry's slice", "vi": "Lát cắt ứng với ô trên cùng bên trái"},

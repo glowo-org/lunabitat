@@ -2,6 +2,7 @@
 from draw import canvas
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Fancy indexing", "vi": "Lấy phần tử bằng mảng chỉ số (fancy indexing)"}
 ALSO = ["advanced indexing", "index arrays", "integer array indexing", "gather", "np.ix_"]

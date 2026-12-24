@@ -1,6 +1,7 @@
 """vector-branches, in short: what See why opens."""
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Branches on arrays", "vi": "Rẽ nhánh trên mảng"}
 ALSO = ["np.where", "np.select", "boolean mask", "vectorized if", "conditional selection"]

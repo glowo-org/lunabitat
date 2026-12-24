@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 ASK = {
     "en": "A $2 \\times 2$ window gives 8 after max pooling. Can you tell where its 8s were, or how many there were?",

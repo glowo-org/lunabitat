@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["hsv"]
 
 
@@ -40,8 +41,8 @@ WRONG = [
     ("{{ last | join(', ') }}", {"en": "That uses the last channel in each tie, instead of the first.",
                                  "vi": "Bạn đã lấy kênh cuối trong mỗi cặp bằng nhau, thay vì kênh đầu."}),
     ("{{ mistaken | join(', ') }}",
-     {"en": "{% if one_branch %}The second pixel needs its own channel comparison.{% else %}A tie still satisfies equality with the maximum. The earlier tied channel takes priority over B.{% endif %}",
-      "vi": "{% if one_branch %}Điểm ảnh thứ hai cần được so các kênh riêng.{% else %}Hai kênh bằng nhau vẫn có thể cùng bằng giá trị lớn nhất. Khi đó, kênh đứng trước B được ưu tiên.{% endif %}"}),
+     {"en": "{% if one_branch %}The second pixel needs its own channel comparison.{% else %}That is what strict `>` tests give: in a tie neither channel is larger, so the pixel falls through to B. Equality with the maximum is enough here.{% endif %}",
+      "vi": "{% if one_branch %}Điểm ảnh thứ hai cần được so các kênh riêng.{% else %}Đó là kết quả khi so bằng dấu `>`: hai kênh bằng nhau thì không kênh nào lớn hơn, nên điểm ảnh rơi xuống nhánh cuối, B. Ở đây chỉ cần bằng giá trị lớn nhất.{% endif %}"}),
 ]
 WHY = {
     "en": "The first pixel ties at ${{ ties[0] }} = {{ high[0] | num }}$, so take {{ answer[0] }}. The second ties at ${{ ties[1] }} = {{ high[1] | num }}$, so take {{ answer[1] }}.",

@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["integral-image"]
 
 
@@ -15,7 +16,7 @@ def make(rng):
     column = int(rng.choice([i for i in range(4) if i != (expected_y, expected_x)[bad]]))
     lines[bad] = f"{'yx'[bad]} = rects[:, {column}]"
     lines.append("corner = S[y, x]")
-    names = {"top-left": "trên trái", "top-right": "trên phải", "bottom-left": "dưới trái", "bottom-right": "dưới phải"}
+    names = {"top-left": "trên bên trái", "top-right": "trên bên phải", "bottom-left": "dưới bên trái", "bottom-right": "dưới bên phải"}
     return {"corner": corner, "corner_vi": names[corner], "lines": lines, "bad": bad, "fixed": correct[bad],
             "subscripts": ("y0", "x0", "y1", "x1")[expected_y] + ", " + ("y0", "x0", "y1", "x1")[expected_x]}
 

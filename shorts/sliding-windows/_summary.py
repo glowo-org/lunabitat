@@ -2,6 +2,7 @@
 from draw import Widget
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Sliding windows", "vi": "Cửa sổ trượt"}
 ALSO = ["sliding_window_view", "strided windows", "window view"]

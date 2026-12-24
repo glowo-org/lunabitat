@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -31,7 +32,7 @@ WRONG = [
 ]
 WHY = {
     "en": "The first axis grows to {{ a[0] }} and the second to {{ b[1] }}. The last stays at 4 because both arrays already have four coordinates there.",
-    "vi": "Trục đầu có {{ a[0] }} phần tử, trục thứ hai có {{ b[1] }}. Trục cuối vẫn có 4 vì cả hai mảng đều có bốn toạ độ trên trục này.",
+    "vi": "Trục đầu được kéo dài thành {{ a[0] }}, trục thứ hai thành {{ b[1] }}. Trục cuối vẫn là 4 vì cả hai mảng đều có bốn toạ độ trên trục này.",
 }
 HINTS = [
     {"en": "Line the two shapes up, axis by axis.", "vi": "Đặt hai kích thước thẳng hàng, so từng trục."},

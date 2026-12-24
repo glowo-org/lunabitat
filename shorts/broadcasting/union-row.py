@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 25
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 ALSO = ["iou"]
 
 
@@ -31,7 +32,7 @@ def check(p):
 
 
 ASK = {
-    "en": "Two lists of boxes have areas `a = {{ a }}` and `b = {{ b }}`. The overlaps are `inter = {{ inter }}`. The union areas are `u = a[:, None] + b - inter`. What is `u[{{ i }}, {{ j }}]`?",
+    "en": "Two lists of boxes have areas `a = {{ a }}` and `b = {{ b }}`. The pairs' overlap areas are `inter = {{ inter }}`. The union areas are `u = a[:, None] + b - inter`. What is `u[{{ i }}, {{ j }}]`?",
     "vi": "Hai danh sách hộp có diện tích `a = {{ a }}` và `b = {{ b }}`. Diện tích phần chồng lấn của từng cặp là `inter = {{ inter }}`. Diện tích hợp là `u = a[:, None] + b - inter`. `u[{{ i }}, {{ j }}]` bằng bao nhiêu?",
 }
 ANSWER = "answer"

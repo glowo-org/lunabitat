@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 ASK = {
     "en": "`a` and `b` each hold the widths of 3 boxes in a one-dimensional array. You want all pairwise width differences. Which differences does `a - b` actually give?",

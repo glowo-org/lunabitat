@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 15
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -27,7 +28,7 @@ SLIPS = [
 ]
 WHY = {
     "en": "The missing axis of `b` counts as 1, so `({{ n }}, 1)` meets `(1, {{ m }})`. The result has shape `({{ n }}, {{ m }})`: {{ n }} × {{ m }} = {{ answer }} numbers.",
-    "vi": "Trục bị thiếu của `b` được coi là dài 1, nên `({{ n }}, 1)` gặp `(1, {{ m }})`. Kết quả có kích thước `({{ n }}, {{ m }})`: {{ n }} × {{ m }} = {{ answer }} số.",
+    "vi": "Trục bị thiếu của `b` được coi là dài 1, nên `({{ n }}, 1)` ghép với `(1, {{ m }})`. Kết quả có kích thước `({{ n }}, {{ m }})`: {{ n }} × {{ m }} = {{ answer }} số.",
 }
 HINTS = [
     {"en": "`b` is one axis short. How long does that axis count as?", "vi": "`b` thiếu một trục. Trục đó được coi là dài bao nhiêu?"},

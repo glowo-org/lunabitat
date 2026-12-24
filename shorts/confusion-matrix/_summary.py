@@ -2,6 +2,7 @@
 from draw import canvas
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Confusion matrix", "vi": "Ma trận nhầm lẫn"}
 ALSO = ["error matrix", "contingency table"]

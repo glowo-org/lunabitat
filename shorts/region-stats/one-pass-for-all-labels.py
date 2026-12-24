@@ -2,10 +2,11 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 ASK = {
-    "en": "You need boxes for 20 labels. Your code scans every pixel once for each label. Which change finds all 20 boxes in a single scan?",
-    "vi": "Bạn cần tìm hộp cho 20 nhãn. Đoạn mã hiện quét hết ảnh một lần cho mỗi nhãn. Đổi thế nào để chỉ quét một lần mà tìm được cả 20 hộp?",
+    "en": "A label map marks 20 regions: every pixel of a region holds its label. You need the bounding box of each label. Your code scans every pixel once for each label. Which change finds all 20 boxes in a single scan?",
+    "vi": "Bản đồ nhãn đánh dấu 20 vùng: mọi điểm ảnh của một vùng mang nhãn của vùng đó. Bạn cần tìm hộp bao của từng nhãn. Đoạn mã hiện quét hết ảnh một lần cho mỗi nhãn. Đổi thế nào để chỉ quét một lần mà tìm được cả 20 hộp?",
 }
 RIGHT = {"en": "At each pixel, update the bounds for its label.",
          "vi": "Tại mỗi điểm ảnh, cập nhật các biên của nhãn ở điểm đó."}

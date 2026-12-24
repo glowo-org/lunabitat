@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["hsv"]
 
 
@@ -50,6 +51,9 @@ WRONG = [
     ("Y: {{ y }}, V: {{ 'B' if v == 'A' else 'A' }}",
      {"en": "For $V$, compare only the largest channel of each pixel.",
       "vi": "Để tìm $V$, chỉ so kênh lớn nhất của hai điểm ảnh."}),
+    ("Y: {{ 'B' if y == 'A' else 'A' }}, V: {{ 'B' if v == 'A' else 'A' }}",
+     {"en": "Both come out the other way. $Y$ is the weighted sum of the channels, $V$ the largest channel.",
+      "vi": "Cả hai phép so đều ra ngược lại. $Y$ là tổng có trọng số của các kênh, $V$ là kênh lớn nhất."}),
 ]
 WHY = {
     "en": "The weighted sums $Y$ are {{ ya | num }} for A and {{ yb | num }} for B. The largest channels $V$ are {{ va | num }} for A and {{ vb | num }} for B.",

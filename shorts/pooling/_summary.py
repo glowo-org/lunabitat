@@ -2,6 +2,7 @@
 from draw import Widget
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Pooling", "vi": "Gộp (pooling)"}
 ALSO = ["max pooling", "average pooling", "MaxPool2d"]

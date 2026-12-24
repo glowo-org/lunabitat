@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -41,7 +42,7 @@ WRONG = [
     ("$({{ wrong[0] | join(', ') }})$", {"en": "The same total across channels can give a lower weighted sum, here {{ values[0] }}.",
                                          "vi": "Tổng ba kênh có thể bằng nhau nhưng khi nhân trọng số thì mức xám thấp hơn, ở đây là {{ values[0] }}."}),
     ("$({{ wrong[1] | join(', ') }})$", {"en": "Green alone already gives {{ grey }}. The added blue raises it to {{ values[1] }}.",
-                                         "vi": "Riêng kênh xanh lục đã cho {{ grey }}. Thêm xanh lam làm mức xám tăng lên {{ values[1] }}."}),
+                                         "vi": "Riêng kênh xanh lá đã cho {{ grey }}. Thêm xanh dương làm mức xám tăng lên {{ values[1] }}."}),
 ]
 WHY = {
     "en": "The given pixel gives {{ grey }}. The two matching pixels give {{ terms[0] }} = {{ grey }} and {{ terms[1] }} = {{ grey }}.",

@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 ASK = {
     "en": "`rows=[0, 2]` and `cols=[1, 3, 4]` are valid indices into `image`. Which statements are true? Tick all.",
@@ -13,7 +14,7 @@ RIGHT = [
 ]
 WRONG = [
     (
-        {"en": "`image[rows, cols]` silently drops column 4.", "vi": "`image[rows, cols]` tự động bỏ cột 4."},
+        {"en": "`image[rows, cols]` silently drops column 4.", "vi": "`image[rows, cols]` bỏ cột 4 mà không báo lỗi."},
         {"en": "For paired indexing, NumPy does not stop at the shorter list. Here lengths 2 and 3 cannot match.", "vi": "Khi lấy theo cặp, NumPy không tự dừng ở danh sách ngắn hơn. Hai độ dài 2 và 3 không ghép được."},
     ),
     (

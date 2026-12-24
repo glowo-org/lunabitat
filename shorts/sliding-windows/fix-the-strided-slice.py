@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -39,14 +40,14 @@ def check(p):
 
 
 ASK = {
-    "en": "Windows step by `s={{ s }}`. Output shape is `(oh, ow)=({{ oh }}, {{ ow }})`. The code should gather offset `(dy, dx)=({{ dy }}, {{ dx }})` from each window. Which line is wrong? `slice(start, stop, step)` sets the slice bounds and step.",
-    "vi": "Các cửa sổ cách nhau `s={{ s }}`. Kết quả có kích thước `(oh, ow)=({{ oh }}, {{ ow }})`. Đoạn mã cần lấy vị trí lệch `(dy, dx)=({{ dy }}, {{ dx }})` từ từng cửa sổ. Dòng nào sai? `slice(start, stop, step)` đặt điểm đầu, điểm dừng và bước lấy mẫu.",
+    "en": "Windows start every `s={{ s }}` pixels. The output has shape `(oh, ow)=({{ oh }}, {{ ow }})`. The code should take the pixel at offset `(dy, dx)=({{ dy }}, {{ dx }})` of each window. Which line is wrong? `slice(start, stop, step)` sets the slice bounds and step.",
+    "vi": "Cửa sổ trượt với bước `s={{ s }}`. Kết quả có kích thước `(oh, ow)=({{ oh }}, {{ ow }})`. Đoạn mã cần lấy điểm ảnh ở vị trí lệch `(dy, dx)=({{ dy }}, {{ dx }})` trong từng cửa sổ. Dòng nào sai? `slice(start, stop, step)` đặt điểm đầu, điểm dừng và bước lấy mẫu.",
 }
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
 BAD = "bad"
 WHY = {
     "en": "Use `{{ fixed }}`. The slice takes {% if bad == 0 %}{{ oh }} row{% else %}{{ ow }} column{% endif %} indices spaced {{ s }} apart, so use {{ step_span }} as the span from start to stop.",
-    "vi": "Dùng `{{ fixed }}`. Lát cắt lấy {% if bad == 0 %}{{ oh }} chỉ số hàng{% else %}{{ ow }} chỉ số cột{% endif %}, mỗi lần cách {{ s }}. Vì vậy điểm dừng cách điểm đầu {{ step_span }}.",
+    "vi": "Dùng `{{ fixed }}`. Lát cắt lấy {% if bad == 0 %}{{ oh }} chỉ số hàng{% else %}{{ ow }} chỉ số cột{% endif %}, cách nhau {{ s }}. Vì vậy điểm dừng cách điểm đầu {{ step_span }}.",
 }
 HINTS = [
     {"en": "Where must each slice stop?", "vi": "Mỗi lát cắt phải dừng ở đâu?"},

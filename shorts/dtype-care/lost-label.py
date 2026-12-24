@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 ASK = {
     "en": "A nearest resize must keep two distinct `int32` labels. Both become 16 777 216 if cast to `float32`. Which sequences preserve the labels and return an `int32` image? Tick all.",

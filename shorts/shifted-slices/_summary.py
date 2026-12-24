@@ -2,6 +2,7 @@
 from draw import Widget
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Shifted slices", "vi": "Lát cắt lệch"}
 ALSO = ["shift and add", "offset slices", "image shifting"]

@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -26,8 +27,8 @@ def check(p):
 
 
 ASK = {
-    "en": "$M = {{ table | tex }}$ has true classes on rows and predicted classes on columns. Another tool gives the same counts as $T$, with predicted classes on rows. Indices start at 0. Which statements are true? Tick all.",
-    "vi": "$M = {{ table | tex }}$ có hàng là lớp thật, cột là lớp dự đoán. Một công cụ khác cho cùng các số đếm này trong $T$, nhưng hàng là lớp dự đoán. Chỉ số bắt đầu từ 0. Những câu nào đúng? Chọn tất cả.",
+    "en": "The confusion matrix $M = {{ table | tex }}$ has true classes on rows and predicted classes on columns. Another tool gives the same counts as $T$, with predicted classes on rows. Indices start at 0. Which statements are true? Tick all.",
+    "vi": "Ma trận nhầm lẫn $M = {{ table | tex }}$ có hàng là lớp thật, cột là lớp dự đoán. Một công cụ khác cho cùng các số đếm này trong $T$, nhưng hàng là lớp dự đoán. Chỉ số bắt đầu từ 0. Những câu nào đúng? Chọn tất cả.",
 }
 RIGHT = [
     "$T[{{ i }},{{ j }}] = {{ entry }}$",

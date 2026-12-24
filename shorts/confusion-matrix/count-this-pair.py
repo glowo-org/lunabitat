@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -26,8 +27,8 @@ def check(p):
 
 
 ASK = {
-    "en": "True labels: `[{{ truth | join(', ') }}]`. Predicted labels, in the same order: `[{{ preds | join(', ') }}]`. With true labels on rows, what is $M[{{ source }},{{ pred }}]$?",
-    "vi": "Nhãn thật: `[{{ truth | join(', ') }}]`. Nhãn dự đoán theo cùng thứ tự: `[{{ preds | join(', ') }}]`. Nếu hàng ứng với nhãn thật thì $M[{{ source }},{{ pred }}]$ bằng bao nhiêu?",
+    "en": "True labels: `[{{ truth | join(', ') }}]`. Predicted labels, in the same order: `[{{ preds | join(', ') }}]`. The confusion matrix $M$ counts these pairs, with true labels on rows and predicted ones on columns. What is $M[{{ source }},{{ pred }}]$?",
+    "vi": "Nhãn thật: `[{{ truth | join(', ') }}]`. Nhãn dự đoán theo cùng thứ tự: `[{{ preds | join(', ') }}]`. Ma trận nhầm lẫn $M$ đếm các cặp này, hàng là nhãn thật, cột là nhãn dự đoán. $M[{{ source }},{{ pred }}]$ bằng bao nhiêu?",
 }
 ANSWER = "answer"
 SLIPS = [
