@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { type Box, gaussian, hsv, inWindow, nearest, overlap, place, shiftedSlices, source, split, table, windowCount } from './calc.ts';
+import { type Box, gaussian, hsv, inWindow, maxPool, nearest, overlap, place, shiftedSlices, source, split, table, windowCount, windowValues } from './calc.ts';
 
 const near = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
 
@@ -109,6 +109,21 @@ test('the windows of a side, and the pixels in them, are those a walk along it f
 		for (let p = 0; p < n; p++) assert.equal(inWindow(p, n, k, s), starts.some((a) => a <= p && p < a + k), `n ${n}, k ${k}, s ${s}, pixel ${p}`);
 	}
 	assert.deepEqual([windowCount(3, 2, 2), windowCount(4, 2, 2)], [1, 2]); // the examples of max-pool
+});
+
+test('max pooling keeps a value of the window that no other value there exceeds', () => {
+	const map = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 1, 2, 3]]; // the example of max-pool
+	assert.deepEqual(maxPool(map, 2, 2), [[6, 8]]);
+	assert.deepEqual(maxPool(map, 2, 1), [[6, 7, 8], [9, 7, 8]]);
+	assert.deepEqual(maxPool([[-3, -5], [-2, -6]], 2, 2), [[-2]]); // not 0
+	assert.deepEqual(maxPool(map, 4, 1), []);
+	const mixed = [[1, -4, 2, 0, -3], [3, 2, 6, -1, -2], [8, 1, -5, 3, 0], [2, 8, 4, 7, 1]];
+	for (let k = 1; k <= 4; k++) for (let s = 1; s <= 3; s++) maxPool(mixed, k, s).forEach((row, i) => row.forEach((v, j) => {
+		const inside = mixed.flatMap((r, y) => r.filter((_, x) => y >= i * s && y < i * s + k && x >= j * s && x < j * s + k));
+		assert.deepEqual(windowValues(mixed, k, s, i, j), inside);
+		assert.equal(inside.length, k * k);
+		assert.ok(inside.includes(v) && inside.every((w) => w <= v), `k ${k}, s ${s}, window ${i} ${j}`);
+	}));
 });
 
 test('shifted slices copy exactly the pixels whose source is inside', () => {

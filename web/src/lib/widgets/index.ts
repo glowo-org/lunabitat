@@ -8,6 +8,7 @@ import LinearMap from './LinearMap.svelte';
 import Mix from './Mix.svelte';
 import Morphology from './Morphology.svelte';
 import Otsu from './Otsu.svelte';
+import Pooling from './Pooling.svelte';
 import Resize from './Resize.svelte';
 import ShiftedSlice from './ShiftedSlice.svelte';
 import SlidingWindow from './SlidingWindow.svelte';
@@ -27,6 +28,7 @@ const KINDS: Record<string, Component<{ config: any }>> = {
 	mix: Mix,
 	morphology: Morphology,
 	otsu: Otsu,
+	pooling: Pooling,
 	resize: Resize,
 	'shifted-slice': ShiftedSlice,
 	'sliding-window': SlidingWindow,

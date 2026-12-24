@@ -80,6 +80,12 @@ export function inWindow(p: number, n: number, k: number, s: number): boolean {
 	return i >= 0 && p < i * s + k;
 }
 
+/** The values under window [i, j] of `k` by `k` pixels, `s` apart, in reading order. */
+export const windowValues = (map: number[][], k: number, s: number, i: number, j: number) => map.slice(i * s, i * s + k).flatMap((row) => row.slice(j * s, j * s + k));
+/** Max pooling: the largest value of every window that fits. */
+export const maxPool = (map: number[][], k: number, s: number): number[][] =>
+	Array.from({ length: windowCount(map.length, k, s) }, (_, i) => Array.from({ length: windowCount(map[0].length, k, s) }, (_, j) => Math.max(...windowValues(map, k, s, i, j))));
+
 /** Along a side of `n` pixels, where out[x] = image[x + d] stays inside: out[out[0]:out[1]] = image[from[0]:from[1]]. */
 export function shiftedSlices(n: number, d: number): { out: [number, number]; from: [number, number] } {
 	const a = Math.max(0, -d);
