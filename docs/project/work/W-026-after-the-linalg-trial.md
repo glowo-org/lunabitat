@@ -2,7 +2,7 @@
 id: W-026
 kind: work
 title: What the owner wants next, in order (2026-12-24)
-summary: Job 1 (22 linear-algebra problems short) is on the site; next is job 2, widening linear algebra to eigen, SVD and PCA, starting with ideas by Fable; then Shorts by Opus, then roadmaps for the other subjects.
+summary: Job 1 is on the site; job 2, widening linear algebra to eigen, SVD and PCA, has its 18 ideas and waits for the owner to pick; then Shorts by Opus, then roadmaps for the other subjects.
 level: tech
 status: active
 links: [W-017, W-021, D-016, D-019, D-022, F-010, F-015]
@@ -10,10 +10,11 @@ updated: 2026-12-25
 ---
 Set by the owner on 2026-12-24, in this order; on 2026-12-25, before a compaction: "go on with W-026". Tell the owner which brief is used before each batch; ask before pushing. **Back to 3 agents at once** (the 8 were for the 22 problems), one reviewer at a time. Branch for job 2: `claude/linalg-eigen` (local, from `main` with PRs 62 and 63).
 
-1. **Done** (PR 62, merged 2026-12-25): every linear-algebra problem is short, with concepts, hints and new Vietnamese. **Check first in the next session** that the deploy went through (`gh run list --branch main`): it was running.
+1. **Done** (PR 62, merged 2026-12-25): every linear-algebra problem is short, with concepts, hints and new Vietnamese. Deployed, with PR 63.
 2. **NEXT: widen linear algebra.** The blocks `eigen` (`eigenpairs`, `diagonalization`, `symmetric-eigen`, `quadratic-forms`, `power-iteration`), `svd` (`svd`, `low-rank-approximation`, `pseudo-inverse`, `svd-least-squares`, `condition-number`) and `pca` (`covariance-matrix`, `pca`, `whitening`) have no problem of their own but for `svd-least-squares` (two of CV), and no gate.
-   1. **Running since 2026-12-25**: one Fable 5.2 agent (high) proposes ideas with `problems/briefs/ideas.md`, the words of blocks 4 and 5 (as sent now: `data/drafts/blocks-6-8/ideas-brief.md`; its list comes to `ideas-blocks-6-8.md` beside it; if that file is missing, the agent was cut off: send it again). It reads the syllabus, the catalog and the finished problems, so that nothing is taught twice. `least-squares-gate` ends with a bridge to *Eigenvalues and eigenvectors* that names no first problem.
-   2. The orchestrator looks them through and shows them to the owner in Vietnamese, without the solutions; **the owner picks**.
+   1. **Done 2026-12-25**: one Fable 5.2 agent (high) proposed 18 problems with `problems/briefs/ideas.md` (as sent: `data/drafts/blocks-6-8/ideas-brief.md`; its list: `ideas-blocks-6-8.md` beside it, with the ideas behind the solutions, so not for the owner). It reads the syllabus, the catalog and the finished problems, so that nothing is taught twice. `least-squares-gate` ends with a bridge to *Eigenvalues and eigenvectors* that names no first problem.
+   2. **Waits for the owner to pick** (shown 2026-12-25). Recommended: 16 of the 18. eigen: `directions-that-stay`, `again-and-again`, `two-stretches-at-right-angles`, `bowl-trough-or-saddle`, `eigen-gate`; svd: `turn-stretch-turn`, `a-few-layers-are-enough`, `nearest-thing-to-an-inverse`, `lines-that-almost-meet`, `how-much-an-error-grows`, `svd-gate`; pca: `the-shape-of-a-cloud`, `fewer-numbers-per-point`, `distance-in-units-of-spread`, `eigen-patches` (code), `pca-gate`. Left out: `dominant-direction` (code: the statement gives the loop away; `again-and-again` trains the skill by hand) and `separable-passes` (one numpy call). First batch: the first three of eigen.
+      Looked through: slugs free, example numbers and counts recomputed. For the composers: several ideas carry three situations (`again-and-again`, `how-much-an-error-grows`, `directions-that-stay`), against the one goal of D-022, so one situation should run through; whole symmetric matrices with two square eigenvalues are more than the list says (it leaves out those with equal diagonal entries); the bank lacks the concepts `eigenvector` and `structure-tensor`, and `draw.py` an ellipse.
    3. Before composing, propose what `problems/briefs/compose.md` lacks (it is older than D-022): one lesson a page and the length of the finished problems; the opening with one goal; what it assumes linked, concepts written beside; hints by another agent after the review; what a gate may not have; 3D figures checked with numbers. Wait for a yes.
    4. Fable composes, Opus (xhigh) reviews, a fresh Opus agent (high) applies and translates, Sonnet (high) writes hints, Opus (xhigh) reviews them. A small batch first.
 3. **More Shorts** by Opus (W-017): GPT's part is done, so this may start; the owner put it after job 2.
