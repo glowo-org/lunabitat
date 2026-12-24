@@ -48,5 +48,5 @@ WHY = {
 }
 HINTS = [
     {"en": "How large can a `uint8` get?", "vi": "`uint8` chứa được số lớn tới đâu?"},
-    {"en": "While the multiplication happens, what type is the number?", "vi": "Đúng lúc phép nhân diễn ra, con số đang thuộc kiểu gì?"},
+    {"en": "Follow one pixel value through every line.", "vi": "Lần theo một giá trị điểm ảnh qua từng dòng."},
 ]

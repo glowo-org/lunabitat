@@ -37,7 +37,7 @@ $M$ là ma trận của một ánh xạ của mặt phẳng: nó đưa điểm $
 $Q$, ba hàng, mỗi hàng hai ô: hàng $i$ chứa điểm $M p_i$, với $x$ bên trái và $y$ bên phải.
 
 <!-- hints -->
-Một số của $Q$: hàng nào của $M$ gặp hàng nào của $P$?
+Một phần tử của $Q$: hàng nào của $M$ gặp hàng nào của $P$?
 
 <!-- hint -->
 Hàng $i$ của $Q$ đến từ hàng $i$ của $P$. Vậy $P$ đứng bên nào?

@@ -46,5 +46,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Each output centre lands on which input pixel?", "vi": "Mỗi tâm ra rơi vào điểm ảnh vào nào?"},
-    {"en": r"$(i + 0.5) \cdot \tfrac{ {{ row | length }} }{ {{ n_out }} }$, measured from the left edge.", "vi": r"$(i + 0.5) \cdot \tfrac{ {{ row | length }} }{ {{ n_out }} }$, đo từ mép trái."},
+    {"en": "From the left edge, the centre of pixel 0 lies half a pixel in.", "vi": "Tính từ mép trái, tâm của điểm ảnh 0 nằm lùi vào nửa điểm ảnh."},
 ]

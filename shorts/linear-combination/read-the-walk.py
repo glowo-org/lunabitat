@@ -56,5 +56,5 @@ WHY = {
 }
 HINTS = [
     {"en": "A slanted grid built from $a_1$ and $a_2$.", "vi": "Một lưới nghiêng dựng từ $a_1$ và $a_2$."},
-    {"en": "From $b$, slide parallel to $a_1$, onto the line of $a_2$.", "vi": "Từ $b$, trượt song song với $a_1$ về đường thẳng chứa $a_2$."},
+    {"en": "How many steps along each arrow, forwards or backwards?", "vi": "Đi mấy bước dọc theo mỗi mũi tên, xuôi hay ngược?"},
 ]

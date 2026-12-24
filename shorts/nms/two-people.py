@@ -32,5 +32,5 @@ WHY = {
 }
 HINTS = [
     {"en": "What does NMS actually know about these boxes?", "vi": "NMS thật ra biết gì về hai hộp này?"},
-    {"en": "Is {{ iou }} above the threshold {{ t }}?", "vi": "{{ iou }} có vượt ngưỡng {{ t }} không?"},
+    {"en": "When does NMS remove a box?", "vi": "Khi nào NMS loại một hộp?"},
 ]

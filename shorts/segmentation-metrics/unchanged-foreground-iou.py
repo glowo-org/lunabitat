@@ -76,5 +76,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Overlap and union: which of them moves?", "vi": "Phần giao và phần hợp: cái nào thay đổi?"},
-    {"en": "Write IoU with TP, FP and FN.", "vi": "Viết IoU theo TP, FP và FN."},
+    {"en": "IoU from three counts: found, missed, wrongly marked.", "vi": "IoU tính từ ba số: đoán đúng, bỏ sót, đoán nhầm."},
 ]

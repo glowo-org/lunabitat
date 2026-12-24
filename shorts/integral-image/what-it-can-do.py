@@ -23,5 +23,5 @@ WHY = {
 }
 HINTS = [
     {"en": "A table only ever gives sums.", "vi": "Bảng chỉ cho ra được các tổng."},
-    {"en": "Sums of what? The pixel, its square, a yes or no?", "vi": "Tổng của cái gì? Điểm ảnh, bình phương của nó, hay có/không?"},
+    {"en": "For each one: which sums would it take?", "vi": "Với từng đại lượng: cần những tổng nào?"},
 ]

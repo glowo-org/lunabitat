@@ -46,5 +46,5 @@ WHY = {
 }
 HINTS = [
     {"en": "The distance squared, as a dot product?", "vi": "Bình phương khoảng cách viết thành tích vô hướng?"},
-    {"en": "Expand it like brackets with numbers: how many cross terms?", "vi": "Khai triển như nhân hai ngoặc số: có mấy hạng tử chéo?"},
+    {"en": "Expand it like brackets with numbers: how many cross terms?", "vi": "Khai triển như bình phương của một hiệu: có mấy hạng tử chéo?"},
 ]

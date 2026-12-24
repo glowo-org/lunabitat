@@ -35,5 +35,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Could $A$ jump over to $x$?", "vi": "$A$ có nhảy sang phía $x$ được không?"},
-    {"en": "Write the dot product as $x^\\top A\\,y$, then regroup.", "vi": "Viết tích vô hướng thành $x^\\top A\\,y$, rồi đặt ngoặc lại."},
+    {"en": "$x^\\top A\\,y$: other brackets?", "vi": "$x^\\top A\\,y$: đặt ngoặc khác đi?"},
 ]

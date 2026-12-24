@@ -4,7 +4,7 @@ kind: work
 title: Hints on the checkpoints of three linear-algebra problems (F-015)
 summary: The hint button is built; a trial on split-along-a-line, rows-and-transposes and rotate-about-centre is written and reviewed by agents, then the owner judges it before other problems get hints.
 level: tech
-status: active
+status: blocked
 links: [F-015, W-023]
 updated: 2026-12-24
 ---
@@ -18,7 +18,7 @@ An Opus reviewer (xhigh) solved every checkpoint first, all right, and its patch
 
 **The owner's judgement** (2026-12-24): the first hints were too long and explained too much. A hint shows one idea in a few words (F-015). Rewritten by the orchestrator after the owner's two examples: the three problems, and `shorts/iou` as a trial for Shorts. No agent has read the new ones.
 
-**Under way** (the owner, 2026-12-24: "viết lại đi"): new hints for the other 154 questions of Shorts, on the branch `claude/shorts-hints` (it holds PRs 59 and 60, both open). Three Sonnet agents (high) write, each its own skills, then one Opus reviewer (xhigh). Prompts and what is filled in: `data/drafts/shorts/prompts-hints/`. Written (154 of 154 own answers right); the review is under way (`review.md`), of these, of `iou` and of the three problems. At the end: take the remark on `iou` out of `shorts/README.md`. Two questions rest on a convention they do not state, for the owner or a later batch: `segmentation-metrics/mean-with-empty-classes` (a class in neither map scores 1), `otsu/repeat-every-pixel` (the score uses fractions, so ask for the between-class variance).
+**New hints for all of Shorts** (the owner, 2026-12-24: "viết lại đi"), done on the branch `claude/shorts-hints`, not pushed (it holds PRs 59 and 60): 154 questions by three Sonnet agents (high; 154 of 154 own answers right), then one Opus reviewer (xhigh) of these, `iou` and the three problems. 142 of 162 sets were fine; 20 changed, and five checkpoints: hints that pointed at the wrong line on some version, gave the formula with its numbers, or told the step. Prompts: `data/drafts/shorts/prompts-hints/`; `data/drafts/tools/hints-only.py` shows whether only hints changed. Two questions rest on a convention they do not state, asked: `segmentation-metrics/mean-with-empty-classes` (a class in neither map scores 1), `otsu/repeat-every-pixel` (the score uses fractions, so ask for the between-class variance) [say it in both].
 
 **Waits for the owner**: whether the hints of the three problems are right, after `rows-and-transposes`. Then the prompts in `data/drafts/hints/` go into `problems/briefs/`, and a line on hints into the brief of W-023. The owner set no hard limit on the length: the second hint may say more; the 35 words of verify stay.
 

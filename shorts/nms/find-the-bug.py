@@ -44,5 +44,5 @@ BAD = "bad"
 WHY = {"en": "{{ en }} It should be `{{ fixed }}`.", "vi": "{{ vi }} Dòng đúng là `{{ fixed }}`."}
 HINTS = [
     {"en": "Check the sort, the pick and the filter.", "vi": "Soát bước xếp thứ tự, bước chọn hộp và bước lọc."},
-    {"en": "Which way does `argsort` go? Who passes the last comparison?", "vi": "`argsort` xếp theo chiều nào? Hộp nào lọt qua phép so sánh cuối?"},
+    {"en": "Run it on two boxes that nearly coincide, scores 0.9 and 0.8.", "vi": "Chạy thử với hai hộp gần trùng nhau, điểm 0.9 và 0.8."},
 ]

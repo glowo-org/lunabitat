@@ -45,5 +45,5 @@ Hãy tìm $l$.
 Với $l$: đặt ngoặc khác đi trong $x'^\top F y$?
 
 <!-- hint -->
-$x'^\top F$ là hàng, còn $l$ là cột chứa cùng các số đó. Đi từ cái này sang cái kia thế nào?
+$x'^\top F$ là một hàng. Còn $l$?
 <!-- /hints -->

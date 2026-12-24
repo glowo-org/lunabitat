@@ -63,6 +63,6 @@ WHY = {
     "vi": "$({{ product }})x = {{ product[0] }}({{ product[1] }}x)$, nên ${{ product[1] }}$ tác động trước. {% if stretch_first %}Chữ F được kéo giãn khi còn đứng thẳng, rồi mới bị quay.{% else %}Khi được kéo giãn, chữ F đã nằm ngang rồi.{% endif %}",
 }
 HINTS = [
-    {"en": "In $({{ product }})x$, who touches $x$ first?", "vi": "Trong $({{ product }})x$, ai chạm vào $x$ trước?"},
+    {"en": "In $({{ product }})x$, who touches $x$ first?", "vi": "Trong $({{ product }})x$, ma trận nào chạm vào $x$ trước?"},
     {"en": "Follow only the long stem of the F.", "vi": "Chỉ theo dõi nét dài của chữ F."},
 ]

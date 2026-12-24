@@ -43,5 +43,5 @@ WHY = {
 }
 HINTS = [
     {"en": "$a \\cdot b$, written with the angle?", "vi": "$a \\cdot b$ viết theo góc?"},
-    {"en": "Turn one arrow all the way round: when is it largest, smallest?", "vi": "Xoay một mũi tên trọn một vòng: lúc nào lớn nhất, nhỏ nhất?"},
+    {"en": "Turn one arrow all the way round: when is $a \\cdot b$ largest, smallest?", "vi": "Xoay một mũi tên trọn một vòng: lúc nào $a \\cdot b$ lớn nhất, nhỏ nhất?"},
 ]

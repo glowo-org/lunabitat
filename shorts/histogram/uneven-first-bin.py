@@ -37,5 +37,5 @@ WHY = {
 }
 HINTS = [
     {"en": "In bin 0, how large may `v * {{ bins }}` be?", "vi": "Ở khoảng 0, `v * {{ bins }}` được lớn tới đâu?"},
-    {"en": "Is `v = {{ width }}` itself still in? And count 0 too.", "vi": "Riêng `v = {{ width }}` có còn nằm trong không? Và đếm cả số 0."},
+    {"en": "Is `v = {{ width }}` itself still in? And `v = 0`?", "vi": "Riêng `v = {{ width }}` có còn nằm trong không? Còn `v = 0`?"},
 ]

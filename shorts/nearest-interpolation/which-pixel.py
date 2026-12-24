@@ -33,5 +33,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Where does the centre of output pixel {{ i }} land?", "vi": "Tâm của điểm ảnh ra số {{ i }} rơi vào đâu?"},
-    {"en": r"$(i + 0.5) \cdot \tfrac{ {{ n_in }} }{ {{ n_out }} }$ from the left edge: inside which pixel?", "vi": r"$(i + 0.5) \cdot \tfrac{ {{ n_in }} }{ {{ n_out }} }$ tính từ mép trái: nằm trong điểm ảnh nào?"},
+    {"en": "From the left edge, the centre of pixel 0 lies half a pixel in.", "vi": "Tính từ mép trái, tâm của điểm ảnh 0 nằm lùi vào nửa điểm ảnh."},
 ]

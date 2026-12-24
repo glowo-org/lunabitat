@@ -36,5 +36,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Which pixel lies under each kernel entry?", "vi": "Mỗi hệ số của kernel nằm trên điểm ảnh nào?"},
-    {"en": "Flip or no flip? And what is right of {{ b }}?", "vi": "Có lật kernel không? Và bên phải {{ b }} là gì?"},
+    {"en": "Flip or no flip? And what is right of the last pixel?", "vi": "Có lật kernel không? Và bên phải điểm ảnh cuối là gì?"},
 ]

@@ -28,5 +28,4 @@ WHY = {
 }
 HINTS = [
     {"en": "Where is the centre of the last column?", "vi": "Tâm của cột cuối nằm ở đâu?"},
-    {"en": "Halfway between the first centre and the last.", "vi": "Chính giữa tâm đầu và tâm cuối."},
 ]

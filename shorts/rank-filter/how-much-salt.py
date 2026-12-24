@@ -31,6 +31,6 @@ WHY = {
     "vi": "Cửa sổ có {{ n }} điểm ảnh. Giá trị đứng giữa vẫn xám khi xám còn chiếm đa số: {{ answer }} trắng và {{ over }} xám.",
 }
 HINTS = [
-    {"en": "Sorted window: who has to sit in the middle?", "vi": "Dãy trong cửa sổ đã sắp xếp: ai phải đứng giữa?"},
-    {"en": "Gray must keep the majority.", "vi": "Xám phải còn giữ đa số."},
+    {"en": "Sorted window: who has to sit in the middle?", "vi": "Xếp các giá trị trong cửa sổ: màu nào phải đứng giữa?"},
+    {"en": "Gray must keep the majority.", "vi": "Xám vẫn phải chiếm đa số."},
 ]

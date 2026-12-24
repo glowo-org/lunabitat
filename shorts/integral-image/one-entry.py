@@ -38,5 +38,5 @@ WHY = {
 }
 HINTS = [
     {"en": "$S[{{ y }}, {{ x }}]$ covers which slice of the image?", "vi": "$S[{{ y }}, {{ x }}]$ gồm lát cắt nào của ảnh?"},
-    {"en": "Row 0 and column 0 hold no pixels.", "vi": "Hàng 0 và cột 0 không chứa điểm ảnh nào."},
+    {"en": "Row 0 and column 0 of $S$ hold no pixels.", "vi": "Hàng 0 và cột 0 của $S$ không chứa điểm ảnh nào."},
 ]

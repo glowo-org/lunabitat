@@ -47,5 +47,5 @@ WHY = {
 }
 HINTS = [
     {"en": "The last bins are empty: who knows they exist?", "vi": "Mấy khoảng cuối trống: ai biết là chúng tồn tại?"},
-    {"en": "Largest index {{ high }}, yet {{ bins }} entries are wanted.", "vi": "Chỉ số lớn nhất là {{ high }}, mà lại cần {{ bins }} phần tử."},
+    {"en": "Where does the length of `counts` come from?", "vi": "Độ dài của `counts` lấy từ đâu?"},
 ]

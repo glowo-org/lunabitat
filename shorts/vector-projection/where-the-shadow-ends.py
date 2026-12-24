@@ -72,5 +72,5 @@ WHY = {
 }
 HINTS = [
     {"en": "The foot of the perpendicular?", "vi": "Chân đường vuông góc?"},
-    {"en": "Perpendicular to the line, not to the page.", "vi": "Vuông góc với đường thẳng, không phải với mép trang giấy."},
+    {"en": "Perpendicular to the line, not vertical.", "vi": "Vuông góc với đường thẳng, không phải theo phương thẳng đứng."},
 ]
