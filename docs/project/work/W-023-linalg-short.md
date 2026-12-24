@@ -32,6 +32,8 @@ Job 1 of W-026. **The owner approved** `split-along-a-line`, `rows-and-transpose
 
 **How** (`problems/briefs/`, the row "Shorten a problem with steps" of its README): batches of three; one agent per problem shortens (Opus, high), a fresh one reviews the batch (Opus, xhigh), the writers apply it and translate, a Sonnet agent (high) solves and writes the hints, an Opus agent (xhigh) reviews them. The two one-page problems take `shorten.md`. Before phase 1: grep each title in the bank and send the writer the facts other problems quote.
 
+**Batch 1, started 2026-12-24 on the owner's word**: `descriptor-angles`, `cross-product-lines`, `vectors-gate` (the first gate made short, to see whether the brief fits gates; the owner reads the batch before the other 19 go on). The prompts as sent, with the facts other problems quote: `data/drafts/linalg-batch-1/`, numbered in order; `2-review.md` and `4-hints.md` have a blank to fill. In the gate's prompt, new: no concept links on its overview and briefs [proposed to the owner: a concept says how to do what the gate checks].
+
 **No hints in a gate** (the owner, 2026-12-24): it checks whether a block is solid. So pass 6 is for 17 of the 22.
 
 **Traps**
