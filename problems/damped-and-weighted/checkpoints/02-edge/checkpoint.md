@@ -69,6 +69,6 @@ For your edge window:
 - The normal flow: $u$ in the top box, $v$ in the bottom box.
 - The damped flow for $\lambda = {{ k2.lam }}$, in the same order.
 
-## Note
-
-When all the numbers of an equation have a common factor, divide by it before you go on.
+<!-- hints -->
+A common factor in a normal equation? For the damped flow, divide only after adding $\lambda$.
+<!-- /hints -->

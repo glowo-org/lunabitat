@@ -67,6 +67,6 @@ Với cửa sổ trên cạnh của bạn:
 - Luồng pháp tuyến: $u$ ở ô trên, $v$ ở ô dưới.
 - Luồng có hãm với $\lambda = {{ k2.lam }}$, theo cùng thứ tự.
 
-## Ghi chú
-
-Khi mọi số trong một phương trình có ước chung, hãy chia cho ước đó trước khi tính tiếp.
+<!-- hints -->
+Các số trong một phương trình chuẩn có ước chung? Với luồng có hãm, cộng $\lambda$ rồi hãy chia.
+<!-- /hints -->
