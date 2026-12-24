@@ -8,7 +8,7 @@ status: blocked
 links: [F-015, W-023]
 updated: 2026-12-24
 ---
-**Goal**: F-015, on the branch `claude/problem-hints`.
+**Goal**: F-015, on the branch `claude/problem-hints`, pushed with a PR on the owner's word (2026-12-24).
 
 **Done**: marks in the briefs (`<!-- hints -->`, `judge/judge.py` checks them, `web/src/lib/server/markdown.ts` renders them as buttons), the rule in `problems/AUTHORING.md`.
 
