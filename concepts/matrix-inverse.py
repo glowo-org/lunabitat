@@ -26,7 +26,7 @@ $$
 
 ![There (above): first $B$, then $A$. Back (below): first $A^{-1}$, then $B^{-1}$.](figure:there_and_back)
 
-**Larger matrices**: column $j$ of $A^{-1}$ solves $Ax = e_j$, column $j$ of $I$, by [elimination](concept:elimination). They can be singular too.
+**Larger matrices**: column $j$ of $A^{-1}$ solves $Ax = e_j$, column $j$ of $I$, by [elimination](concept:elimination). They can be singular too. To solve one system $Ax = b$, eliminate directly.
 
 **The trap.** In numpy, `1 / A` divides entry by entry. The inverse is `np.linalg.inv(A)`.""",
     "vi": r"""**Ma trận nghịch đảo (inverse matrix)** $A^{-1}$ của một ma trận vuông $A$ là ma trận dẫn ngược về: $A^{-1}(Ax) = x$ với mọi $x$. Vì vậy $A^{-1}A = I$, ma trận đơn vị (identity matrix), và $A A^{-1} = I$ cũng đúng.
@@ -47,7 +47,7 @@ $$
 
 ![Lượt đi (trên): $B$ trước, rồi $A$. Lượt về (dưới): $A^{-1}$ trước, rồi $B^{-1}$.](figure:there_and_back)
 
-**Ma trận lớn hơn**: cột $j$ của $A^{-1}$ là nghiệm của $Ax = e_j$, với $e_j$ là cột $j$ của $I$, giải bằng [phép khử](concept:elimination). Ma trận lớn cũng có thể suy biến.
+**Ma trận lớn hơn**: cột $j$ của $A^{-1}$ là nghiệm của $Ax = e_j$, với $e_j$ là cột $j$ của $I$, giải bằng [phép khử](concept:elimination). Ma trận lớn cũng có thể suy biến. Nếu chỉ cần giải một hệ $Ax = b$ thì khử thẳng trên hệ đó.
 
 **Chỗ dễ sai.** Trong numpy, `1 / A` chia từng phần tử một. Ma trận nghịch đảo là `np.linalg.inv(A)`.""",
 }
