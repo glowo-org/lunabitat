@@ -44,8 +44,6 @@ WHY = {
     "vi": "Mỗi hàng của ma trận bên trái gặp mỗi cột của ma trận bên phải, nên hai bên phải có cùng số phần tử. Hai số ở giữa phải bằng nhau: $(m \\times n)(n \\times k)$.",
 }
 HINTS = [
-    {"en": "Each entry of a product is a row of the left matrix times a column of the right one. What must match?",
-     "vi": "Mỗi phần tử của tích là một hàng của ma trận trái nhân với một cột của ma trận phải. Cái gì phải khớp?"},
-    {"en": "Write the two sizes side by side, left matrix first. The two numbers in the middle must be equal.",
-     "vi": "Viết hai kích thước cạnh nhau, ma trận bên trái viết trước. Hai số ở giữa phải bằng nhau."},
+    {"en": "A row on the left meets a column on the right.", "vi": "Hàng bên trái gặp cột bên phải."},
+    {"en": "Both sizes side by side: look at the middle.", "vi": "Viết hai kích thước cạnh nhau: nhìn vào giữa."},
 ]

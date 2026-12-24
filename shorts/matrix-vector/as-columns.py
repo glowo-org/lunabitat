@@ -43,6 +43,6 @@ WHY = {
     "vi": "Hai cách đọc cùng một phép nhân: đi dọc theo các cột, $x_1 a_1 + x_2 a_2$, hoặc từng hàng của $A$ gặp $x$.",
 }
 HINTS = [
-    {"en": "There are two kinds of options: some mix two vectors, others work out each entry. In each one, do the numbers come from rows or from columns of $A$?", "vi": "Có hai kiểu biểu thức: kiểu trộn hai vectơ, và kiểu tính từng phần tử. Trong mỗi biểu thức, các số được lấy theo hàng hay theo cột của $A$?"},
-    {"en": "A mix takes the columns of $A$, with the first entry of $x$ on the first column. A single entry takes one row of $A$ and the whole $x$.", "vi": "Kiểu trộn lấy các cột của $A$, phần tử thứ nhất của $x$ đi với cột thứ nhất. Kiểu tính từng phần tử lấy một hàng của $A$ và cả $x$."},
+    {"en": "The two ways of reading $Ax$.", "vi": "Hai cách đọc $Ax$."},
+    {"en": "One way takes the columns whole, the other goes row by row.", "vi": "Một cách lấy nguyên từng cột, cách kia đi theo từng hàng."},
 ]

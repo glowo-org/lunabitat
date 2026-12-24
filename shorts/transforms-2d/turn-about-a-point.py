@@ -44,6 +44,6 @@ WHY = {
     "vi": "$R$ quay quanh gốc toạ độ. Nên trước hết đưa $c$ về đó, quay, rồi đưa $c$ về chỗ cũ. Phép phóng to làm sau cùng, vì nó tính từ gốc toạ độ.",
 }
 HINTS = [
-    {"en": "The matrix $R$ always turns about the origin. What do you have to do first, so that the turn happens about $c$?", "vi": "Ma trận $R$ luôn quay quanh gốc toạ độ. Trước đó phải làm gì để phép quay diễn ra quanh $c$?"},
-    {"en": "After $R$, the centre still sits at the origin. Finish the turn about $c$ completely before you think of the zoom.", "vi": "Sau khi nhân $R$, tâm quay vẫn đang nằm ở gốc toạ độ. Hãy làm xong hẳn phép quay quanh $c$ rồi mới nghĩ tới việc phóng to."},
+    {"en": "$R$ only ever turns about the origin.", "vi": "$R$ chỉ biết quay quanh gốc toạ độ."},
+    {"en": "A detour: take $c$ somewhere handier, and remember to bring it back.", "vi": "Đi đường vòng: đưa $c$ tới chỗ tiện hơn, rồi nhớ đưa nó về."},
 ]

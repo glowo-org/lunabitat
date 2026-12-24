@@ -63,8 +63,6 @@ WHY = {
     "vi": "$({{ product }})x = {{ product[0] }}({{ product[1] }}x)$, nên ${{ product[1] }}$ tác động trước. {% if stretch_first %}Chữ F được kéo giãn khi còn đứng thẳng, rồi mới bị quay.{% else %}Khi được kéo giãn, chữ F đã nằm ngang rồi.{% endif %}",
 }
 HINTS = [
-    {"en": "In $({{ product }})x$, which of the two matrices meets the point $x$ first?",
-     "vi": "Trong $({{ product }})x$, ma trận nào trong hai ma trận tác động lên điểm $x$ trước?"},
-    {"en": "First ${{ product[1] }}$, then ${{ product[0] }}$. Follow only the stem of the F: where does it point, and how long is it?",
-     "vi": "${{ product[1] }}$ trước, rồi ${{ product[0] }}$. Chỉ theo dõi nét thẳng dài của chữ F: nó chỉ hướng nào, dài bao nhiêu?"},
+    {"en": "In $({{ product }})x$, who touches $x$ first?", "vi": "Trong $({{ product }})x$, ma trận nào chạm vào $x$ trước?"},
+    {"en": "Follow only the long stem of the F.", "vi": "Chỉ theo dõi nét dài của chữ F."},
 ]

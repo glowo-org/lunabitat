@@ -38,6 +38,6 @@ WHY = {
     "vi": "Mọi ngưỡng từ {{ low }} đến {{ high - 1 }} đều đưa các điểm ảnh {{ low }} vào lớp 0 và các điểm ảnh {{ high }} vào lớp 1. Cách chia như nhau nên điểm cũng như nhau.",
 }
 HINTS = [
-    {"en": "The score depends only on which pixels go into which class. How does each threshold split the {{ low }}s and the {{ high }}s?", "vi": "Điểm Otsu chỉ phụ thuộc vào việc điểm ảnh nào vào lớp nào. Mỗi ngưỡng chia các điểm ảnh {{ low }} và {{ high }} ra sao?"},
-    {"en": "If one class is empty, the score is 0. Which of these thresholds put both values into the same class?", "vi": "Nếu có một lớp rỗng thì điểm bằng 0. Những ngưỡng nào dồn cả hai mức xám vào cùng một lớp?"},
+    {"en": "Which thresholds cut the image the very same way?", "vi": "Những ngưỡng nào chia ảnh y hệt nhau?"},
+    {"en": "Threshold equal to {{ low }} or {{ high }}: who goes where?", "vi": "Ngưỡng đúng bằng {{ low }} hoặc {{ high }}: điểm nào vào lớp nào?"},
 ]

@@ -40,6 +40,6 @@ WHY = {
     "vi": "$S[y, x]$ là tổng của `image[:y, :x]`. Nên hai đầu của một lát cắt nửa mở được đưa thẳng vào $S$, không cần $\\pm 1$.",
 }
 HINTS = [
-    {"en": "With the extra zeros, $S[y, x]$ is the sum of the first $y$ rows and the first $x$ columns. Do the slice bounds still need a $\\pm 1$?", "vi": "Nhờ hàng và cột 0 thêm vào, $S[y, x]$ là tổng của $y$ hàng đầu và $x$ cột đầu. Vậy hai đầu của lát cắt có cần $\\pm 1$ nữa không?"},
-    {"en": "The big block ends with the window: the first {{ y1 }} rows and {{ x1 }} columns. Take off what lies above row {{ y0 }}, and what lies left of column {{ x0 }}.", "vi": "Khối lớn kết thúc cùng chỗ với cửa sổ: {{ y1 }} hàng đầu và {{ x1 }} cột đầu. Bỏ đi phần nằm trên hàng {{ y0 }}, và phần nằm bên trái cột {{ x0 }}."},
+    {"en": "$S[y, x]$ is the sum of which slice?", "vi": "$S[y, x]$ là tổng của lát cắt nào?"},
+    {"en": r"Half-open slice, zero-padded table: any $\pm 1$ left?", "vi": r"Lát cắt nửa mở, bảng có đệm số 0: còn cần $\pm 1$ không?"},
 ]

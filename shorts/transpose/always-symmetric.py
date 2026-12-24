@@ -19,8 +19,6 @@ WHY = {
     "vi": "Chuyển vị từng ma trận rồi so sánh. $(A A^\\top)^\\top = (A^\\top)^\\top A^\\top = A A^\\top$, còn trong $A + A^\\top$, hai số hạng chỉ đổi chỗ cho nhau.",
 }
 HINTS = [
-    {"en": "How can you test one of them? Transpose it, and see whether you get the same expression back.",
-     "vi": "Kiểm tra một ma trận bằng cách nào? Chuyển vị nó, rồi xem có ra lại đúng biểu thức cũ không."},
-    {"en": "Use $(XY)^\\top = Y^\\top X^\\top$ and $(X^\\top)^\\top = X$. A sum or a difference is transposed term by term.",
-     "vi": "Dùng $(XY)^\\top = Y^\\top X^\\top$ và $(X^\\top)^\\top = X$. Tổng hay hiệu thì chuyển vị từng số hạng."},
+    {"en": "Transpose each one: what comes back?", "vi": "Chuyển vị từng cái: được lại cái gì?"},
+    {"en": "Transposing a product or a sum: what happens to the order?", "vi": "Chuyển vị một tích hay một tổng: thứ tự ra sao?"},
 ]

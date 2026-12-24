@@ -34,8 +34,6 @@ WHY = {
     "vi": "Mỗi phần tử trong {{ n }} phần tử của $Bx$ cần {{ n }} phép nhân, và $A$ nhân với vectơ đó lại cần chừng ấy nữa: $2 \\cdot {{ n }}^2 = {{ both }}$. Tính $(AB)x$ thì cũng ra kết quả đó, nhưng cần ${{ n }}^3 + {{ n }}^2$ phép nhân.",
 }
 HINTS = [
-    {"en": "With these brackets, what do you compute first, and is it a matrix or a vector?",
-     "vi": "Với cách đặt ngoặc này, bạn tính gì trước, và kết quả là ma trận hay vectơ?"},
-    {"en": "Both steps are a matrix times a vector. Each entry of the result takes one whole row times that vector.",
-     "vi": "Cả hai bước đều là ma trận nhân vectơ. Mỗi phần tử của kết quả cần cả một hàng nhân với vectơ đó."},
+    {"en": "$Bx$ is only a vector.", "vi": "$Bx$ chỉ là một vectơ."},
+    {"en": "The price of one matrix times one vector?", "vi": "Một lần ma trận nhân vectơ tốn bao nhiêu?"},
 ]

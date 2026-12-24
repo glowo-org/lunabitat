@@ -43,8 +43,6 @@ WHY = {
     "vi": "Bạn được dời dấu ngoặc, nhưng không được đổi chỗ các thừa số. Bỏ hết dấu ngoặc đi, tích vẫn phải đọc là ${{ names | join }}$.",
 }
 HINTS = [
-    {"en": "Matrices do not follow every rule of numbers. What may you move freely: the brackets, the factors, or both?",
-     "vi": "Ma trận không theo mọi quy tắc của số. Bạn được dời thoải mái cái gì: dấu ngoặc, thừa số, hay cả hai?"},
-    {"en": "Cover the brackets in each product, and compare the order of its letters with the order in ${{ given }}$.",
-     "vi": "Che các dấu ngoặc trong mỗi tích đi, rồi so thứ tự các chữ cái với thứ tự trong ${{ given }}$."},
+    {"en": "${{ names[0] }}{{ names[1] }}$ against ${{ names[1] }}{{ names[0] }}$.", "vi": "${{ names[0] }}{{ names[1] }}$ so với ${{ names[1] }}{{ names[0] }}$."},
+    {"en": "Rub out the brackets, then read the letters.", "vi": "Xoá hết dấu ngoặc, rồi đọc các chữ cái."},
 ]

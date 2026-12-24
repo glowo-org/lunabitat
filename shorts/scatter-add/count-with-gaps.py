@@ -37,6 +37,6 @@ WHY = {
     "vi": "Vị trí `j` đếm mọi lần chỉ số `j` xuất hiện, kể cả khi số đếm bằng 0.",
 }
 HINTS = [
-    {"en": "A bin index says where in the result a pixel is counted. What does the first place of the result, place 0, count?", "vi": "Chỉ số khoảng cho biết điểm ảnh được đếm ở vị trí nào trong kết quả. Vị trí đầu tiên, vị trí 0, đếm cái gì?"},
-    {"en": "Go through the places 0, 1, 2, 3, 4 and count how often each number occurs in the list. A number that is missing keeps its place.", "vi": "Đi lần lượt qua các vị trí 0, 1, 2, 3, 4 và đếm mỗi số xuất hiện mấy lần trong dãy. Số không xuất hiện vẫn giữ chỗ của nó."},
+    {"en": "What does a position in the result stand for?", "vi": "Mỗi vị trí trong mảng kết quả ứng với cái gì?"},
+    {"en": "Think of the indices that never occur.", "vi": "Nghĩ tới các chỉ số không xuất hiện lần nào."},
 ]

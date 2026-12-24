@@ -48,6 +48,6 @@ WHY = {
     "vi": "Giá trị nhỏ nhất chỉ có thể giảm, nên không được khởi tạo nhỏ hơn cột cuối, {{ last }}. Giá trị lớn nhất chỉ có thể tăng, nên không được khởi tạo lớn hơn cột 0.",
 }
 HINTS = [
-    {"en": "`minimum.at` replaces a value only by a smaller one. So should a minimum start small or large? And a maximum?", "vi": "`minimum.at` chỉ thay một giá trị bằng giá trị nhỏ hơn. Vậy giá trị nhỏ nhất nên khởi tạo nhỏ hay lớn? Còn giá trị lớn nhất thì sao?"},
-    {"en": "Test each option with a label that occurs only in column 1. Its minimum and its maximum should both end up as 1.", "vi": "Thử từng cách với một nhãn chỉ có ở cột 1. Giá trị nhỏ nhất và lớn nhất của nó cuối cùng đều phải bằng 1."},
+    {"en": "Which way can a running minimum move? A maximum?", "vi": "Giá trị nhỏ nhất chỉ đổi theo chiều nào? Giá trị lớn nhất?"},
+    {"en": "Hard cases: a label only in column 0, or only in column {{ last }}.", "vi": "Trường hợp khó: một nhãn chỉ nằm ở cột 0, hoặc chỉ ở cột {{ last }}."},
 ]

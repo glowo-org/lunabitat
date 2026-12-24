@@ -57,6 +57,6 @@ WHY = {
     "vi": "Hãy trượt hình vuông bên trong phần trắng. Phép mở giữ lại đúng những điểm ảnh mà hình vuông phủ được khi không thò ra ngoài.",
 }
 HINTS = [
-    {"en": "Put the square inside a white shape and slide it around, without leaving the white. Which white pixels does it never cover?", "vi": "Đặt hình vuông vào trong phần trắng rồi trượt nó đi khắp nơi, không ra khỏi phần trắng. Những điểm trắng nào nó không bao giờ phủ được?"},
-    {"en": "Those pixels are lost. They are in places thinner than 3 pixels, and at tips that stick out.", "vi": "Những điểm đó bị mất. Chúng nằm ở chỗ mỏng hơn 3 điểm ảnh, và ở các đầu nhọn thò ra."},
+    {"en": "Slide the square around inside the white.", "vi": "Trượt hình vuông bên trong phần trắng."},
+    {"en": "Is every white pixel covered? Look at the outermost ones.", "vi": "Điểm trắng nào cũng được phủ chứ? Xem kỹ các điểm ngoài rìa."},
 ]

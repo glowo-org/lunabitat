@@ -32,6 +32,6 @@ WHY = {
     "vi": "Mỗi khoảng chứa 32 giá trị, nên lấy {{ v }} chia cho 32 rồi bỏ phần dư. Giá trị nằm đúng chỗ một khoảng bắt đầu thì thuộc khoảng đó.",
 }
 HINTS = [
-    {"en": "How many values does each of the eight bins hold? That tells you where each bin starts.", "vi": "Mỗi khoảng trong tám khoảng chứa bao nhiêu giá trị? Từ đó suy ra mỗi khoảng bắt đầu ở đâu."},
-    {"en": "Each bin holds 32 values, so the bins start at 0, 32, 64 and so on. How many whole times does 32 fit into {{ v }}?", "vi": "Mỗi khoảng chứa 32 giá trị, nên các khoảng bắt đầu ở 0, 32, 64… Trong {{ v }} có bao nhiêu lần trọn vẹn 32?"},
+    {"en": "How many values does one bin hold?", "vi": "Mỗi khoảng chứa bao nhiêu giá trị?"},
+    {"en": "Is {{ v }} where a bin starts, or where one ends?", "vi": "{{ v }} là chỗ bắt đầu hay chỗ kết thúc của một khoảng?"},
 ]

@@ -69,6 +69,5 @@ WHY = {
     "vi": "{% if by_angle %}Góc càng nhỏ thì cosin càng lớn, và $c_{{ right }}$ tạo với $q$ góc nhỏ nhất. Mũi tên dài hay ngắn không quan trọng.{% else %}Khoảng cách là khoảng hở giữa hai đầu mũi tên, và đầu của $c_{{ right }}$ gần nhất. Cả hướng lẫn độ dài đều ảnh hưởng.{% endif %}",
 }
 HINTS = [
-    {"en": "{% if by_angle %}Only the angle with $q$ counts, not how long the arrow is. Does the cosine grow or shrink when the angle gets larger?{% else %}An arrow can point almost where $q$ points and still end far from it. Compare only the gaps between the tips.{% endif %}",
-     "vi": "{% if by_angle %}Chỉ góc với $q$ là quan trọng, mũi tên dài hay ngắn thì không. Góc lớn lên thì cosin tăng hay giảm?{% else %}Một mũi tên có thể gần như cùng hướng với $q$ mà đầu của nó vẫn ở xa đầu mũi tên $q$. Chỉ so các khoảng hở giữa những đầu mũi tên.{% endif %}"},
+    {"en": "{% if by_angle %}Picture all the arrows cut to one length.{% else %}Close in direction need not mean close.{% endif %}", "vi": "{% if by_angle %}Hình dung mọi mũi tên được cắt về cùng một độ dài.{% else %}Gần về hướng chưa chắc đã gần.{% endif %}"},
 ]

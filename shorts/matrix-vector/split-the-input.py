@@ -43,6 +43,5 @@ WHY = {
     "vi": r"Bạn không cần biết $A$. Nó giữ nguyên các tổ hợp, nên dùng đúng các hệ số đó cho kết quả: ${{ output }}$.",
 }
 HINTS = [
-    {"en": "You do not need to know $A$. What does a matrix do with a combination of $u$ and $v$?", "vi": "Bạn không cần biết $A$. Ma trận làm gì với một tổ hợp của $u$ và $v$?"},
-    {"en": "The weights stay the same: $A({{ input }}) = {{ output }}$. Now use only the {{ 'first' if i == 1 else 'second' }} entries.", "vi": "Các hệ số được giữ nguyên: $A({{ input }}) = {{ output }}$. Giờ chỉ cần dùng các phần tử thứ {{ 'nhất' if i == 1 else 'hai' }}."},
+    {"en": "$A$ keeps combinations as they are.", "vi": "$A$ giữ nguyên tổ hợp."},
 ]

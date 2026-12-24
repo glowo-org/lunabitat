@@ -34,8 +34,6 @@ WHY = {
     "vi": "$x \\cdot (Ay) = x^\\top A\\,y = (A^\\top x) \\cdot y$. Vậy nó bằng $({{ Atx[0] }})({{ y[0] }}) + ({{ Atx[1] }})({{ y[1] }}) = {{ s }}$.",
 }
 HINTS = [
-    {"en": "Can you move $A$ away from $y$ and over to $x$, so that you use a vector you know?",
-     "vi": "Có chuyển được $A$ từ phía $y$ sang phía $x$ để dùng một vectơ đã biết không?"},
-    {"en": "Write it as $(x^\\top A)\\,y$. Transpose the row $x^\\top A$: which of the two known vectors do you get?",
-     "vi": "Viết nó thành $(x^\\top A)\\,y$. Chuyển vị hàng $x^\\top A$: bạn được vectơ nào trong hai vectơ đã biết?"},
+    {"en": "Could $A$ jump over to $x$?", "vi": "$A$ có nhảy sang phía $x$ được không?"},
+    {"en": "$x^\\top A\\,y$: other brackets?", "vi": "$x^\\top A\\,y$: đặt ngoặc khác đi?"},
 ]

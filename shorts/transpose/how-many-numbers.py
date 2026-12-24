@@ -32,8 +32,5 @@ WHY = {
     "vi": "$D^\\top$ có kích thước ${{ k }} \\times {{ n }}$ và $D$ có kích thước ${{ n }} \\times {{ k }}$, nên tích là ${{ k }} \\times {{ k }}$: mỗi cột với mỗi cột, dù có bao nhiêu điểm ảnh.",
 }
 HINTS = [
-    {"en": "Write the size of $D^\\top$ next to the size of $D$. What size is their product?",
-     "vi": "Viết kích thước của $D^\\top$ cạnh kích thước của $D$. Tích của chúng có kích thước thế nào?"},
-    {"en": "The product has as many rows as $D^\\top$ and as many columns as $D$. The inner number drops out.",
-     "vi": "Tích có số hàng bằng số hàng của $D^\\top$ và số cột bằng số cột của $D$. Số ở giữa mất đi."},
+    {"en": "Sizes of $D^\\top$ and of $D$, side by side.", "vi": "Kích thước của $D^\\top$ và của $D$, đặt cạnh nhau."},
 ]

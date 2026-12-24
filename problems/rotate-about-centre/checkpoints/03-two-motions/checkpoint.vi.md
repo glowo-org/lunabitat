@@ -49,5 +49,5 @@ Chương trình phải dời một triệu điểm, nên chỉ nên nhân hai ma
 Đi theo một điểm $X$ qua cả hai phép dời hình.
 
 <!-- hint -->
-Thế cả kết quả của phép đầu vào chỗ $X$. Lúc này cái gì nhân với $X$, và còn lại gì?
+Phép thứ hai làm gì với $t$ của phép thứ nhất?
 <!-- /hints -->

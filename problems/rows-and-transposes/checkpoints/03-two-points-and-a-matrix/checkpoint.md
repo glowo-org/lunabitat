@@ -47,5 +47,5 @@ Find $l$.
 For $l$: other brackets in $x'^\top F y$?
 
 <!-- hint -->
-$x'^\top F$ is a row, $l$ is a column with the same numbers. How do you get from one to the other?
+$x'^\top F$ is a row. And $l$?
 <!-- /hints -->

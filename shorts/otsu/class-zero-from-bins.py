@@ -55,6 +55,6 @@ WHY = {
     "vi": "Ngưỡng trùng với giá trị cuối của ô {{ last }}. Mọi điểm ảnh từ ô 0 đến hết ô {{ last }} đều thuộc lớp 0.",
 }
 HINTS = [
-    {"en": "Each bin is 64 values wide. In which bin does {{ threshold }} lie, and is it at the start or at the end of that bin?", "vi": "Mỗi ô rộng 64 giá trị. Giá trị {{ threshold }} nằm trong ô nào, và nằm ở đầu hay ở cuối ô đó?"},
-    {"en": "Class 0 holds all the values up to {{ threshold }}, so it is made of whole bins. Add up their counts.", "vi": "Lớp 0 gồm mọi giá trị từ {{ threshold }} trở xuống, nên nó gồm trọn vẹn một số ô. Cộng số điểm ảnh của các ô đó."},
+    {"en": "Where does {{ threshold }} fall among the bins?", "vi": "Giá trị {{ threshold }} rơi vào chỗ nào trong các ô?"},
+    {"en": "Class 0 is more than one bin.", "vi": "Lớp 0 không chỉ gồm một ô."},
 ]

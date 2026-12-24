@@ -36,5 +36,5 @@ Vị trí của điểm giữa hai phép dời hình không được lưu lại.
 Hai vị trí đó, mỗi vị trí gồm $x$, $y$ và $z$ từ trên xuống dưới, không có số 1 của toạ độ thuần nhất.
 
 <!-- hints -->
-Đặt ngoặc khác đi?
+$MX$, viết rõ $M$ ra: đặt ngoặc khác đi?
 <!-- /hints -->

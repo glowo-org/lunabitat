@@ -34,6 +34,5 @@ WHY = {
     "vi": "{% if low %}Giá trị nhỏ nhất bằng 1 chỉ khi tất cả bằng 1: đó là phép co.{% else %}Giá trị lớn nhất bằng 1 ngay khi có một số 1: đó là phép giãn.{% endif %} Cũng bộ lọc đó trên ảnh xám là hình thái học ảnh xám.",
 }
 HINTS = [
-    {"en": "Put the window at the border of an area of 1s, so that it holds both 0s and 1s. What is the {{ 'smallest' if low else 'largest' }} value?", "vi": "Đặt cửa sổ ở rìa một vùng số 1, sao cho nó có cả 0 và 1. Giá trị {{ 'nhỏ nhất' if low else 'lớn nhất' }} là gì?"},
-    {"en": "So does the area of 1s grow or shrink? And which operation does that in a single pass?", "vi": "Vậy vùng số 1 nở ra hay nhỏ lại? Và phép nào làm điều đó chỉ trong một lượt?"},
+    {"en": "At the edge of the 1s, what changes?", "vi": "Ở rìa vùng số 1, điều gì thay đổi?"},
 ]

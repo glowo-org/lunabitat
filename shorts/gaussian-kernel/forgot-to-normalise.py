@@ -34,5 +34,5 @@ WHY = {
     "vi": "Ở vùng phẳng, kết quả là giá trị điểm ảnh nhân với tổng của kernel: độ sáng bị nhân với {{ total }}. Phép làm mờ phải giữ nguyên vùng phẳng, nên tổng phải bằng 1.",
 }
 HINTS = [
-    {"en": "Try it on a flat area where every pixel is 100. What comes out when the entries add up to {{ total }}?", "vi": "Hãy thử với một vùng phẳng, mọi điểm ảnh đều bằng 100. Kết quả là bao nhiêu khi các hệ số cộng lại bằng {{ total }}?"},
+    {"en": "A flat grey wall: what comes out?", "vi": "Một mảng tường xám phẳng: kết quả là gì?"},
 ]

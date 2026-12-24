@@ -44,8 +44,6 @@ WHY = {
     "vi": "{% if both %}Hệ số {{ k | num }} đưa ra ngoài được một lần từ độ dài hay khoảng cách, và hai lần từ $q \\cdot c$.{% else %}Hệ số {{ k | num }} xuất hiện một lần trong $q \\cdot c$ và một lần trong $\\lVert c \\rVert$.{% endif %} Cosin bằng $q \\cdot c$ chia cho cả hai độ dài, nên {% if both %}các hệ số đó triệt tiêu hết{% else %}hai hệ số đó triệt tiêu nhau{% endif %}: cosin không phụ thuộc vào ánh sáng.",
 }
 HINTS = [
-    {"en": "Put ${{ k | num }}\\,c$ in place of $c${% if both %}, and ${{ k | num }}\\,q$ in place of $q$,{% endif %} in each one. How many times can ${{ k | num }}$ come out in front?",
-     "vi": "Trong mỗi số, thay $c$ bằng ${{ k | num }}\\,c${% if both %} và $q$ bằng ${{ k | num }}\\,q${% endif %}. Có thể đưa ${{ k | num }}$ ra ngoài mấy lần?"},
-    {"en": "The cosine is $q \\cdot c$ divided by both lengths. Is the factor {{ k | num }} still there after the division? {% if both %}And can it come out of ${{ k | num }}\\,q - {{ k | num }}\\,c${% else %}And can it come out of $q - {{ k | num }}\\,c${% endif %}?",
-     "vi": "Cosin bằng $q \\cdot c$ chia cho cả hai độ dài. Chia xong, hệ số {{ k | num }} có còn không? {% if both %}Còn với ${{ k | num }}\\,q - {{ k | num }}\\,c${% else %}Còn với $q - {{ k | num }}\\,c${% endif %}, có đưa được nó ra ngoài không?"},
+    {"en": "Count the factors of {{ k | num }} inside each formula.", "vi": "Đếm số thừa số {{ k | num }} trong mỗi công thức."},
+    {"en": "Picture {% if both %}both arrows{% else %}only the arrow $c${% endif %} stretched: what about the angle, the gap between tips?", "vi": "Hình dung {% if both %}cả hai mũi tên{% else %}riêng mũi tên $c${% endif %} dài ra: góc thế nào, khoảng hở giữa hai đầu thế nào?"},
 ]

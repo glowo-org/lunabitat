@@ -42,5 +42,5 @@ WHY = {
     "vi": "Cộng {{ shift }} vào cả giá trị điểm ảnh lẫn ngưỡng thì cách chia lớp và độ chênh trung bình hai lớp đều giữ nguyên. Ngưỡng mới là {{ threshold }}.",
 }
 HINTS = [
-    {"en": "The same pixels should still end up together in each class. Where must the threshold go when every pixel value moves?", "vi": "Mỗi lớp vẫn phải gồm đúng những điểm ảnh như trước. Khi mọi giá trị điểm ảnh dịch đi thì ngưỡng phải nằm ở đâu?"},
+    {"en": "Keep the same pixels in each class.", "vi": "Giữ nguyên các điểm ảnh của từng lớp."},
 ]

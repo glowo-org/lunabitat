@@ -40,6 +40,6 @@ WHY = {
     "vi": r"{% if flat %}$a_2 = {{ '-' if k == -1 else k }}\,a_1$, nên mỗi bước dọc theo $a_2$ cũng là một bước dọc theo $a_1$: bạn không bao giờ rời khỏi đường thẳng đó.{% else %}Hai vectơ nằm trên hai đường thẳng khác nhau, nên cùng nhau chúng tới được mọi điểm.{% endif %}",
 }
 HINTS = [
-    {"en": "Can you get $a_2$ by multiplying $a_1$ by one number?", "vi": "Có thể nhân $a_1$ với một số để được $a_2$ không?"},
-    {"en": "The weights may be negative or very large. Where can you get if both arrows lie on one line, and where if they do not?", "vi": "Các hệ số có thể âm hoặc rất lớn. Bạn tới được đâu nếu hai mũi tên cùng nằm trên một đường thẳng, và tới đâu nếu không?"},
+    {"en": "Is $a_2$ just a multiple of $a_1$?", "vi": "$a_2$ có phải chỉ là bội của $a_1$?"},
+    {"en": "$c_1$ and $c_2$ may be negative, or huge.", "vi": "$c_1$, $c_2$ có thể âm, hoặc rất lớn."},
 ]

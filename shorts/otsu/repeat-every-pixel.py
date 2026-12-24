@@ -27,13 +27,13 @@ def check(p):
 
 
 ASK = {
-    "en": "At a fixed threshold, Otsu's score is {{ old | num }}. Replace every pixel by {{ copies }} identical copies. What is the score at the same threshold?",
-    "vi": "Ở một ngưỡng cố định, điểm Otsu là {{ old | num }}. Thay mỗi điểm ảnh bằng {{ copies }} điểm ảnh giống hệt nó. Ở ngưỡng đó, điểm mới là bao nhiêu?",
+    "en": "At a fixed threshold, the between-class variance is {{ old | num }}. Replace every pixel by {{ copies }} identical copies. What is this variance now, at the same threshold?",
+    "vi": "Ở một ngưỡng cố định, phương sai giữa hai lớp là {{ old | num }}. Thay mỗi điểm ảnh bằng {{ copies }} điểm ảnh giống hệt nó. Vẫn ở ngưỡng đó, phương sai giữa hai lớp giờ là bao nhiêu?",
 }
 ANSWER = "score"
 SLIPS = [
-    ("linear", {"en": "The score uses class fractions, so it does not grow in proportion to the number of pixels.",
-                "vi": "Điểm dùng tỉ lệ của từng lớp, nên không tăng theo tổng số điểm ảnh."}),
+    ("linear", {"en": "The classes count by their fractions of the pixels, so the variance does not grow with the number of pixels.",
+                "vi": "Mỗi lớp được tính theo tỉ lệ điểm ảnh của nó, nên phương sai không tăng theo tổng số điểm ảnh."}),
     ("square", {"en": "Using raw counts for both weights would increase their product, but the class fractions stay fixed.",
                 "vi": "Nếu dùng số lượng thay cho tỉ lệ thì tích hai trọng số sẽ tăng, còn tỉ lệ của hai lớp vẫn giữ nguyên."}),
 ]
@@ -42,5 +42,6 @@ WHY = {
     "vi": "Số điểm ảnh mỗi lớp tăng theo cùng một hệ số, còn trung bình mỗi lớp giữ nguyên. Vì vậy trọng số và độ chênh trung bình đều không đổi.",
 }
 HINTS = [
-    {"en": "The score is made of the fraction of pixels in each class and the mean of each class. Which of these change when all pixels are copied?", "vi": "Điểm Otsu dựng từ tỉ lệ điểm ảnh của mỗi lớp và trung bình của mỗi lớp. Cái nào thay đổi khi mọi điểm ảnh đều được chép thêm?"},
+    {"en": "This variance: built from what?", "vi": "Phương sai này được dựng từ những gì?"},
+    {"en": "Fractions or raw counts? And do the means move?", "vi": "Dùng tỉ lệ hay số lượng? Và hai trung bình có xê dịch không?"},
 ]

@@ -53,5 +53,5 @@ WHY = {
     "vi": "Mỗi điểm ảnh ra thay cho {{ s }} điểm ảnh vào, và tâm của nó nằm ở giữa nhóm đó.",
 }
 HINTS = [
-    {"en": "Cut the input row into {{ n_out }} equal groups, one for each output pixel. Where is the centre of a group of {{ s }} pixels?", "vi": "Cắt hàng vào thành {{ n_out }} nhóm bằng nhau, mỗi nhóm ứng với một điểm ảnh ra. Tâm của một nhóm {{ s }} điểm ảnh nằm ở đâu?"},
+    {"en": "Which input pixels does one output pixel stand for?", "vi": "Một điểm ảnh ra thay cho những điểm ảnh vào nào?"},
 ]

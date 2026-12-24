@@ -38,5 +38,5 @@ The point is never stored between the two motions. Still, they act on it one aft
 The two places, each with its $x$, $y$ and $z$ from top to bottom, without the 1 of the homogeneous coordinates.
 
 <!-- hints -->
-Other brackets?
+$MX$, with $M$ written out: other brackets?
 <!-- /hints -->

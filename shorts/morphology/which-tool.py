@@ -55,6 +55,6 @@ WHY = {
     "vi": "{% if opening %}Phép mở là co rồi giãn. Phần trắng mảnh biến mất ở bước đầu. Bước sau trả lại kích thước cho phần còn lại.{% else %}Phép đóng là giãn rồi co. Phần đen mảnh được lấp ở bước đầu. Bước sau trả lại kích thước cho các vật.{% endif %}",
 }
 HINTS = [
-    {"en": "Is the flaw white or black? So must the first step take white away, or add white?", "vi": "Lỗi này màu trắng hay màu đen? Vậy bước đầu phải bớt trắng hay thêm trắng?"},
-    {"en": "A second step has to give the objects their size back. An opening starts with the erosion, a closing starts with the dilation.", "vi": "Cần bước thứ hai để trả lại kích thước cho các vật. Phép mở bắt đầu bằng phép co, phép đóng bắt đầu bằng phép giãn."},
+    {"en": "Is the flaw extra white, or missing white?", "vi": "Lỗi này là thừa trắng hay thiếu trắng?"},
+    {"en": "Which operations leave the size of the objects alone?", "vi": "Phép nào không làm các vật đổi kích thước?"},
 ]

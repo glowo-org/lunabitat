@@ -38,8 +38,6 @@ WHY = {
     "vi": "Hàng {{ i }} của $D^\\top$ là cột {{ i }} của $D$. {% if same %}Nó gặp cột {{ j }}, tức là chính nó, nên phần tử này là bình phương độ dài của cột đó{% else %}Nó gặp cột {{ j }}, nên phần tử này là tích vô hướng của hai cột{% endif %}: ${{ y }}$.",
 }
 HINTS = [
-    {"en": "Which parts of $D$ meet each other in $D^\\top D$: its rows or its columns?",
-     "vi": "Trong $D^\\top D$, những phần nào của $D$ gặp nhau: các hàng hay các cột?"},
-    {"en": "{% if same %}Use column {{ i }} of $D$ twice: square each of its entries, then add.{% else %}Take columns {{ i }} and {{ j }} of $D$. Multiply them entry by entry, then add.{% endif %}",
-     "vi": "{% if same %}Dùng cột {{ i }} của $D$ hai lần: bình phương từng phần tử của nó, rồi cộng lại.{% else %}Lấy cột {{ i }} và cột {{ j }} của $D$. Nhân từng cặp phần tử, rồi cộng lại.{% endif %}"},
+    {"en": "In $D^\\top D$, what meets what?", "vi": "Trong $D^\\top D$, cái gì gặp cái gì?"},
+    {"en": "A row of $D^\\top$ is which part of $D$?", "vi": "Một hàng của $D^\\top$ là phần nào của $D$?"},
 ]

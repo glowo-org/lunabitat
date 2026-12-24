@@ -53,6 +53,6 @@ WHY = {
     "vi": "Dòng đúng là `{{ fixed }}`. {% if slip == 'start' %}Gần đầu bên trái, `x - {{ r }}` nhỏ hơn 0, mà chỉ số âm thì đếm từ cuối hàng.{% elif slip == 'stop' %}Gần đầu bên phải, `stop` vượt quá `W`, nên trung bình chia cho cả những điểm ảnh không có thật.{% elif slip == 'last' %}Lát cắt dừng trước `stop`, nên điểm ảnh cuối của cửa sổ bị bỏ sót.{% else %}Gần hai đầu hàng, một phần cửa sổ nằm ngoài, nên số điểm ảnh được cộng ít hơn {{ k }}.{% endif %}",
 }
 HINTS = [
-    {"en": "Try the first pixel of the row, one in the middle and the last one. Which pixels should count at each place? Do the lines take exactly those?", "vi": "Thử điểm ảnh đầu hàng, một điểm ở giữa và điểm cuối hàng. Ở mỗi chỗ, những điểm ảnh nào phải được tính? Các dòng có lấy đúng những điểm đó không?"},
-    {"en": "Both bounds must stay inside the row, and `stop` is one past the last pixel to add. The sum is divided by how many pixels were added. Which line breaks one of these?", "vi": "Hai biên phải nằm trong hàng, và `stop` đứng ngay sau điểm ảnh cuối cùng cần cộng. Tổng được chia cho số điểm ảnh đã cộng. Dòng nào phạm một trong các điều này?"},
+    {"en": "Try `x` at both ends, then in the middle.", "vi": "Thử `x` ở hai đầu hàng, rồi ở giữa."},
+    {"en": "Negative indices, where a slice ends, how many were summed.", "vi": "Chỉ số âm, chỗ lát cắt dừng, số điểm ảnh đã cộng."},
 ]

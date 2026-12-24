@@ -71,8 +71,6 @@ WHY = {
     "vi": "Hình chiếu kết thúc ở điểm của đường thẳng gần đầu mút của $v$ nhất. Ở đó, đoạn nối từ đầu mút của $v$ vuông góc với đường thẳng.{% if behind %} Ở đây hình chiếu ngược hướng với $d$.{% endif %}",
 }
 HINTS = [
-    {"en": "From the tip of $v$, how do you reach the line by the shortest way?",
-     "vi": "Từ đầu mút của $v$, đi tới đường thẳng theo đường ngắn nhất thì đi thế nào?"},
-    {"en": "Turn the picture in your head until the line is flat. Then go straight {% if above %}down{% else %}up{% endif %} to it from the tip of $v$.",
-     "vi": "Hình dung xoay hình cho đến khi đường thẳng nằm ngang. Rồi từ đầu mút của $v$ đi thẳng {% if above %}xuống{% else %}lên{% endif %} tới đường đó."},
+    {"en": "The foot of the perpendicular?", "vi": "Chân đường vuông góc?"},
+    {"en": "Perpendicular to the line, not vertical.", "vi": "Vuông góc với đường thẳng, không phải theo phương thẳng đứng."},
 ]

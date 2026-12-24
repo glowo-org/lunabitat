@@ -50,8 +50,6 @@ WHY = {
     "vi": "Chuyển vị của một phép quay thì quay ngược lại, nên mỗi điểm cần $R^\\top$. {% if rows %}Điểm xếp theo hàng thì nhân ma trận vào bên phải, ở dạng chuyển vị, và $(R^\\top)^\\top = R$.{% else %}Điểm xếp theo cột thì nhân ma trận vào bên trái, giữ nguyên như vậy.{% endif %}",
 }
 HINTS = [
-    {"en": "Turning back means turning by $-{{ deg }}^\\circ$. How do you get that matrix from `R`?",
-     "vi": "Quay ngược lại nghĩa là quay một góc $-{{ deg }}^\\circ$. Từ `R` lấy ma trận đó bằng cách nào?"},
-    {"en": "`Q = {{ done }}` applies `R` to every point. Write that kind of line for `Q`, with the back-turning matrix in the place of `R`.",
-     "vi": "`Q = {{ done }}` áp dụng `R` cho mọi điểm. Hãy viết một dòng cùng dạng cho `Q`, đặt ma trận quay ngược vào chỗ của `R`."},
+    {"en": "Which matrix turns by $-{{ deg }}^\\circ$?", "vi": "Ma trận nào quay một góc $-{{ deg }}^\\circ$?"},
+    {"en": "Same pattern as `Q = {{ done }}`, with that matrix playing `R`.", "vi": "Cùng khuôn với `Q = {{ done }}`, cho ma trận đó đóng vai `R`."},
 ]

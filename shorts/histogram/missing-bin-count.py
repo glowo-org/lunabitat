@@ -40,5 +40,5 @@ WHY = {
     "vi": "Mỗi điểm ảnh thuộc đúng một khoảng, nên tổng bốn số đếm bằng số điểm ảnh, tức {{ rows }} nhân {{ columns }}.",
 }
 HINTS = [
-    {"en": "No pixel is left out, and none is counted twice. So what must the four counts give together?", "vi": "Không điểm ảnh nào bị bỏ sót, cũng không điểm nào được đếm hai lần. Vậy bốn số đếm cộng lại phải bằng bao nhiêu?"},
+    {"en": "What do all four counts add up to?", "vi": "Bốn số đếm cộng lại thành cái gì?"},
 ]

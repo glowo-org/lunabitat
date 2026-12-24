@@ -92,6 +92,6 @@ WHY = {
     "vi": "Biểu đồ tần suất chỉ cho biết mỗi giá trị có bao nhiêu điểm ảnh, không cho biết chúng nằm ở đâu, nên dời chỗ điểm ảnh không làm số đếm thay đổi. {% if even %}Ở đây, đổi {{ low }} và {{ high }} cho nhau cũng không làm số đếm thay đổi, vì hai giá trị có số điểm ảnh bằng nhau.{% else %}Ở đây, đổi {{ low }} và {{ high }} cho nhau thì số đếm thay đổi, vì hai giá trị có số điểm ảnh khác nhau.{% endif %}",
 }
 HINTS = [
-    {"en": "A histogram counts how many pixels have each value. Does it matter where in the image those pixels are?", "vi": "Biểu đồ tần suất đếm xem mỗi giá trị có bao nhiêu điểm ảnh. Các điểm ảnh đó nằm ở đâu trong ảnh có quan trọng không?"},
-    {"en": "Count again after each edit. Which values are in the image now, and does each one have as many pixels as before?", "vi": "Hãy đếm lại sau mỗi thao tác. Giờ trong ảnh có những giá trị nào, và mỗi giá trị có còn đúng số điểm ảnh như trước không?"},
+    {"en": "Does a histogram know where pixels are?", "vi": "Biểu đồ tần suất có biết điểm ảnh nằm ở đâu không?"},
+    {"en": "The same values, each with as many pixels as before?", "vi": "Vẫn các giá trị đó, mỗi giá trị vẫn đủ số điểm ảnh cũ?"},
 ]

@@ -47,8 +47,6 @@ WHY = {
     "vi": "Tích vô hướng cùng dấu với cosin của góc: dương khi góc nhỏ hơn $90^\\circ$, bằng 0 khi góc là $90^\\circ$, âm khi góc lớn hơn. Chỉ cần xem dấu, không cần tính độ dài.",
 }
 HINTS = [
-    {"en": "You do not need the angle itself. What does the dot product with $a$ tell you about it?",
-     "vi": "Không cần tính ra góc. Tích vô hướng với $a$ cho bạn biết gì về góc đó?"},
-    {"en": "Past a right angle the cosine is negative, and so is the dot product. Compute it with $a$ for each vector.",
-     "vi": "Góc lớn hơn góc vuông thì cosin âm, và tích vô hướng cũng âm. Hãy tính tích của từng vectơ với $a$."},
+    {"en": "Past $90^\\circ$, what sign is the cosine?", "vi": "Quá $90^\\circ$ thì cosin mang dấu gì?"},
+    {"en": "$a \\cdot b$ carries that sign. And when it is $0$?", "vi": "$a \\cdot b$ cũng mang dấu đó. Còn khi nó bằng $0$?"},
 ]

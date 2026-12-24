@@ -33,5 +33,5 @@ WHY = {
     "vi": "$({{ lo }} + {{ hi }}) / 2 = {{ mid }}$: có {{ vi[1] }} ở nơi không hề có. Nearest chỉ chép, nên không bao giờ bịa ra một lớp.",
 }
 HINTS = [
-    {"en": "The resize only sees numbers. Which number comes out where half of the pixels are {{ lo }} and the other half are {{ hi }}?", "vi": "Phép đổi cỡ chỉ nhìn thấy các con số. Chỗ nào một nửa điểm ảnh là {{ lo }} và nửa kia là {{ hi }} thì ra số mấy?"},
+    {"en": "To the resize, labels are only numbers.", "vi": "Với phép đổi cỡ, nhãn chỉ là những con số."},
 ]

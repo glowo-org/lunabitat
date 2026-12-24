@@ -37,7 +37,7 @@ Hãy tìm ảnh đối xứng $m$ của $v$ qua đường thẳng đi qua gốc 
 Tấm gương làm gì với $p$? Với $r$?
 
 <!-- hint -->
-Với $Q'$: chân đường vuông góc là trung điểm của $QQ'$.
+Với $Q'$: chân đường vuông góc nằm ở đâu?
 <!-- /hints -->
 {%- else -%}
 <!-- hints -->

@@ -33,6 +33,5 @@ WHY = {
     "vi": "Vị trí thứ nhất ngoài mép lấy giá trị của điểm ảnh kề điểm biên, ở phía trong ảnh. Vị trí thứ hai lấy giá trị của điểm ảnh tiếp theo vào phía trong.",
 }
 HINTS = [
-    {"en": "Imagine a mirror standing on the edge pixel, {{ row[0] if left else row[3] }}. Which pixel do you see at each step outside?", "vi": "Tưởng tượng một tấm gương đặt đúng tại điểm biên, {{ row[0] if left else row[3] }}. Mỗi bước ra ngoài, bạn thấy điểm ảnh nào?"},
-    {"en": "The first position outside shows {{ row[1] if left else row[2] }}. For the second, go one more pixel into the row.", "vi": "Vị trí thứ nhất ngoài mép nhận giá trị {{ row[1] if left else row[2] }}. Với vị trí thứ hai, đi thêm một điểm ảnh vào trong hàng."},
+    {"en": "A mirror standing on the edge pixel.", "vi": "Một tấm gương đặt đúng tại điểm ảnh biên."},
 ]

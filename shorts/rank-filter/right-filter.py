@@ -19,5 +19,5 @@ WHY = {
     "vi": "Các điểm hỏng là giá trị cực trị. Sắp xếp đẩy chúng về hai đầu, nên giá trị đứng giữa gần như luôn là điểm tốt, và các cạnh vẫn sắc.",
 }
 HINTS = [
-    {"en": "Take one window with a single bad pixel of 255 in it. How far does that pixel pull the result of each filter?", "vi": "Lấy một cửa sổ có đúng một điểm hỏng bằng 255. Điểm đó kéo kết quả của từng bộ lọc lệch đi bao xa?"},
+    {"en": "One wild pixel: how much does each filter feel it?", "vi": "Một điểm hỏng: mỗi bộ lọc bị nó ảnh hưởng ra sao?"},
 ]

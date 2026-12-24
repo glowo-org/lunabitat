@@ -36,6 +36,6 @@ WHY = {
     "vi": "Muốn vào khoảng 0 thì `v * {{ bins }}` phải nhỏ hơn 256. ${{ last }} \\cdot {{ bins }} = {{ last * bins }}$ thì được, ${{ last + 1 }} \\cdot {{ bins }} = {{ (last + 1) * bins }}$ thì không. Vậy khoảng 0 gồm các số nguyên từ 0 đến {{ last }}, tất cả là {{ answer }} số.",
 }
 HINTS = [
-    {"en": "Bin 0 needs `v * {{ bins }} // 256` to be 0. How large may `v * {{ bins }}` be for that?", "vi": "Muốn vào khoảng 0 thì `v * {{ bins }} // 256` phải bằng 0. Khi đó `v * {{ bins }}` được lớn tới đâu?"},
-    {"en": "`v * {{ bins }}` must stay below 256. Is `v = {{ width }}` still small enough? When you count the values, do not forget 0.", "vi": "`v * {{ bins }}` phải nhỏ hơn 256. `v = {{ width }}` có còn đủ nhỏ không? Khi đếm các giá trị, đừng quên số 0."},
+    {"en": "In bin 0, how large may `v * {{ bins }}` be?", "vi": "Ở khoảng 0, `v * {{ bins }}` được lớn tới đâu?"},
+    {"en": "Is `v = {{ width }}` itself still in? And `v = 0`?", "vi": "Riêng `v = {{ width }}` có còn nằm trong không? Còn `v = 0`?"},
 ]

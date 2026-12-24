@@ -31,5 +31,5 @@ WHY = {
     "vi": r"Hiệu là $0.5 \cdot {{ s }} - 0.5 = {{ answer | num }}$, như nhau với mọi điểm ảnh. Nên cả ảnh bị dịch đi, và thu nhỏ càng nhiều thì dịch càng xa.",
 }
 HINTS = [
-    {"en": "The shift is the same for every pixel. So put one easy $i$ into both formulas and compare.", "vi": "Độ lệch như nhau với mọi điểm ảnh. Vậy hãy thay một giá trị $i$ dễ tính vào cả hai công thức rồi so sánh."},
+    {"en": "Try $i = 0$.", "vi": "Thử $i = 0$."},
 ]

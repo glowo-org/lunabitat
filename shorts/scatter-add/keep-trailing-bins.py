@@ -46,6 +46,6 @@ WHY = {
     "vi": "Dòng đúng là `{{ fixed }}`. Các khoảng trống sau chỉ số lớn nhất không để lại dấu vết nào trong `idx`, nên đoạn mã phải nói rõ có bao nhiêu khoảng.",
 }
 HINTS = [
-    {"en": "What decides the length of the result when the last bins are empty? Follow the lines with this `idx`.", "vi": "Khi các khoảng cuối trống, điều gì quyết định độ dài của kết quả? Đi theo từng dòng với `idx` này."},
-    {"en": "The largest index is {{ high }}, so the pixels alone lead to only {{ high + 1 }} places. Something must ask for all {{ bins }}. Where does that go wrong?", "vi": "Chỉ số lớn nhất là {{ high }}, nên riêng các điểm ảnh chỉ tạo ra {{ high + 1 }} vị trí. Phải có chỗ yêu cầu đủ {{ bins }} vị trí. Việc đó hỏng ở đâu?"},
+    {"en": "The last bins are empty: who knows they exist?", "vi": "Mấy khoảng cuối trống: ai biết là chúng tồn tại?"},
+    {"en": "Where does the length of `counts` come from?", "vi": "Độ dài của `counts` lấy từ đâu?"},
 ]
