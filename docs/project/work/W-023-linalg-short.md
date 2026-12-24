@@ -2,13 +2,13 @@
 id: W-023
 kind: work
 title: The linear-algebra problems finished (D-022, F-014, F-015)
-summary: All 25 linear-algebra problems are short, in both languages, with concepts linked and hints where one goes astray; on the branch claude/linalg-rest, which waits for the owner's word to go online.
+summary: All 25 linear-algebra problems are short, in both languages, with concepts linked and hints where one goes astray; on the branch claude/linalg-rest, PR 62, which waits for the owner to merge it.
 level: tech
 status: blocked
 links: [D-022, F-010, F-014, F-015, W-021, W-026]
 updated: 2026-12-25
 ---
-Job 1 of W-026. **Waits for the owner**: the PR of `claude/linalg-rest` (local, `main` merged into it), and the rating of `response-curve-fit` (1500 as picked; 1400 proposed).
+Job 1 of W-026. **Waits for the owner**: to merge PR 62 (`claude/linalg-rest`, opened 2026-12-25 on their word), and the rating of `response-curve-fit` (1500 as picked; 1400 proposed).
 
 **Done** (2026-12-24 and 25), 22 problems after the three models (`split-along-a-line`, `rows-and-transposes`, `rotate-about-centre`): shortened by one agent each (Opus, high), reviewed in seven batches (Opus, xhigh, one at a time), corrected and translated by the writers, hints by Sonnet (high), reviewed again. The 20 with steps went from 87,000 to 48,500 words of English. The four that were not on `main` (`orthogonality-gate`, `damped-and-weighted`, `response-curve-fit`, `least-squares-gate`) are in git here; the branch `claude/linalg-last-four` holds their old form only.
 - **Eight new concepts**: `unit-circle`, `cross-product`, `elimination`, `matrix-inverse`, `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`; `least-squares` states the normal equations.
