@@ -45,6 +45,9 @@ A training pipeline turns the image about its centre by ${{ turn.deg }}^\circ$, 
 
 Every entry has an exact form, with $\sqrt{3}$ in it where needed.
 
-## Note
+<!-- hints -->
+A sketch: where do $e_1$ and $e_2$ end up?
 
-A sketch is the whole computation: the circle, and the two arrows before and after the turn. Draw the axes the way this page shows them, and turn the arrows the way the gray arrow goes.
+<!-- hint -->
+Draw $y$ the way your page has it.
+<!-- /hints -->

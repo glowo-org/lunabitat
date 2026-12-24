@@ -42,6 +42,12 @@ Four numbers: the scale and the angle of $A$, then the scale and the angle of $B
 
 The scales have exact forms. The angles are not round numbers: type each one as an exact expression, or as a decimal with at least three digits after the point.
 
-## Note
+<!-- hints -->
+$e_1$ before and after: what changed?
 
-Ask the usual question of each matrix: where does it send $e_1$, and where does it send $e_2$?
+<!-- hint -->
+The blue arrows in the picture: do your angles agree with them?
+
+<!-- hint -->
+Which way round is positive on your page?
+<!-- /hints -->

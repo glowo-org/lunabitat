@@ -29,3 +29,10 @@ The origin of space is drawn at the origin of the paper, and
 
 - $P$, typed as you would write it on paper: one row per line, entries separated by spaces. The form does not show how many rows and columns it expects.
 - The point of the paper: its $x$ coordinate in the top box, its $y$ coordinate in the bottom box.
+
+<!-- hints -->
+Which column of $P$ is $P e_1$?
+
+<!-- hint -->
+How many numbers does one column of $P$ hold?
+<!-- /hints -->

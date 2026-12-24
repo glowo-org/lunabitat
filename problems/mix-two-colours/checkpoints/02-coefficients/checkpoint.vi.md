@@ -29,6 +29,6 @@ $$
 
 $a$, hệ số của $u$, và $b$, hệ số của $v$.
 
-## Ghi chú
-
-Hai vectơ bằng nhau khi các phần tử của chúng bằng nhau. Vậy phương trình vectơ này là hai phương trình bình thường, một cho các phần tử $x$ và một cho các phần tử $y$.
+<!-- hints -->
+$a$ và $b$ tạo ra phần tử $x$ của $w$ như thế nào?
+<!-- /hints -->

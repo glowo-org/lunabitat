@@ -38,6 +38,6 @@ Find the powers $a$ and $b$, and the reading $t$.
 
 $a$ (lamp U), $b$ (lamp V) and $t$ ({{ ch_t }}).
 
-## Note
-
-Each channel gives one equation. There is no $t$ in the {{ ch_1 }} and {{ ch_2 }} equations.
+<!-- hints -->
+Which channels can you use without knowing $t$?
+<!-- /hints -->

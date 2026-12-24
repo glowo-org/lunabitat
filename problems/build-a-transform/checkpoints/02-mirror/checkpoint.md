@@ -35,6 +35,12 @@ The mirror line passes through the origin. As you look at the {{ mirror.medium }
 
 Every entry has an exact form, with $\sqrt{3}$ in it where needed.
 
-## Note
+<!-- hints -->
+What angle does each basis arrow make with the line?
 
-For each basis arrow, find its angle to the line, then put its image at the same angle on the other side.
+<!-- hint -->
+The same angle on the other side: where on the circle?
+
+<!-- hint -->
+On your page, is $y$ positive or negative there?
+<!-- /hints -->

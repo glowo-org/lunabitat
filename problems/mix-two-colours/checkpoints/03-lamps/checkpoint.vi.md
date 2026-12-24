@@ -36,6 +36,6 @@ Tìm hai công suất $a$ và $b$, và số đo $t$.
 
 $a$ (đèn U), $b$ (đèn V) và $t$ (kênh {{ ct }}).
 
-## Ghi chú
-
-Mỗi kênh cho một phương trình. Phương trình của kênh {{ c1 }} và của kênh {{ c2 }} không chứa $t$.
+<!-- hints -->
+Chưa biết $t$ thì dùng được những kênh nào?
+<!-- /hints -->

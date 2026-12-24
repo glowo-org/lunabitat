@@ -44,6 +44,6 @@ $$
 
 Hãy ghi mỗi con số đúng như ma trận cho ra, kể cả khi nó âm.
 
-## Ghi chú
-
-Câu 1 không cần tính gì: hãy nhìn kỹ điểm ảnh thô. Với câu 2, hãy viết ra phần tử {{ channel_name }} của $x_1\,m_1 + x_2\,m_2 + x_3\,m_3$, rồi xem ba con số trong đó nằm ở đâu trong $M$.
+<!-- hints -->
+Về trọng số: phần tử {{ channel_name }} của $Mx$ là tổng của những gì?
+<!-- /hints -->

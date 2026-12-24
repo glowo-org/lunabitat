@@ -40,6 +40,12 @@ Bốn con số: hệ số co giãn và góc của $A$, rồi hệ số co giãn 
 
 Các hệ số co giãn có dạng chính xác. Các góc không phải số tròn: hãy gõ mỗi góc dưới dạng một biểu thức chính xác, hoặc một số thập phân có ít nhất ba chữ số sau dấu chấm.
 
-## Ghi chú
+<!-- hints -->
+$e_1$ trước và sau: những gì đã thay đổi?
 
-Hãy hỏi mỗi ma trận câu quen thuộc: nó đưa $e_1$ đi đâu, và nó đưa $e_2$ đi đâu?
+<!-- hint -->
+Các mũi tên xanh lam trong hình: góc của bạn có khớp với chúng không?
+
+<!-- hint -->
+Trên trang của bạn, quay theo chiều nào là dương?
+<!-- /hints -->

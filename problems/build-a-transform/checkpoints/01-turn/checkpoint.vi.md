@@ -43,6 +43,9 @@ Một quy trình huấn luyện quay bức ảnh quanh tâm của nó một góc
 
 Mọi phần tử đều có dạng chính xác, có $\sqrt{3}$ ở những chỗ cần.
 
-## Ghi chú
+<!-- hints -->
+Phác một hình: $e_1$ và $e_2$ quay tới đâu?
 
-Chỉ cần một hình phác là tính xong: đường tròn, và hai mũi tên trước và sau khi quay. Hãy vẽ các trục đúng như trang này vẽ, và quay các mũi tên theo chiều của mũi tên xám.
+<!-- hint -->
+Vẽ trục $y$ đúng như trên trang của bạn.
+<!-- /hints -->

@@ -43,6 +43,9 @@ The upright strokes of the writing stand straight, but its baseline is not level
 
 Every entry is a whole number or a fraction.
 
-## Note
+<!-- hints -->
+How far must $T$ slide, and which way?
 
-Find the factor first. How far does $T$ have to slide, and which of its coordinates decides how far it slides? Then ask where $e_1$ and $e_2$ go.
+<!-- hint -->
+Then where do $e_1$ and $e_2$ go?
+<!-- /hints -->

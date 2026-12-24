@@ -27,3 +27,10 @@ Phép nhân với một ma trận là một ánh xạ kiểu này. Ở đây b�
 
 - $B$, từng phần tử như khi bạn viết trên giấy: biểu mẫu có hai hàng, mỗi hàng hai ô.
 - Điểm rơi của $Q$: toạ độ $x$ ở ô trên, toạ độ $y$ ở ô dưới.
+
+<!-- hints -->
+Các cột của $B$ cho bạn biết điều gì?
+
+<!-- hint -->
+Từ $(1, 0)$ và $(1, 1)$, làm sao đi tới được $(0, 1)$?
+<!-- /hints -->

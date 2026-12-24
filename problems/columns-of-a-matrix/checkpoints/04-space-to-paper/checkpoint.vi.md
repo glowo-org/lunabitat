@@ -26,3 +26,10 @@ Gốc toạ độ của không gian được vẽ ở gốc toạ độ của t�
 
 - $P$, gõ như khi bạn viết trên giấy: mỗi hàng một dòng, các phần tử cách nhau bằng dấu cách. Biểu mẫu không cho biết nó cần bao nhiêu hàng và bao nhiêu cột.
 - Điểm trên giấy: toạ độ $x$ ở ô trên, toạ độ $y$ ở ô dưới.
+
+<!-- hints -->
+$P e_1$ là cột nào của $P$?
+
+<!-- hint -->
+Một cột của $P$ chứa mấy con số?
+<!-- /hints -->

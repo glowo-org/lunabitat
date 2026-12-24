@@ -31,6 +31,6 @@ $$
 
 $a$, the coefficient of $u$, and $b$, the coefficient of $v$.
 
-## Note
-
-Two vectors are equal when their entries are equal. So the vector equation is two ordinary equations, one for the $x$ entries and one for the $y$ entries.
+<!-- hints -->
+How do $a$ and $b$ make the $x$ entry of $w$?
+<!-- /hints -->

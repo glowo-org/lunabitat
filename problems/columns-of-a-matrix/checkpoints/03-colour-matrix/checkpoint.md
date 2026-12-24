@@ -46,6 +46,6 @@ $$
 
 Give every number exactly as the matrix produces it, also when it is negative.
 
-## Note
-
-Question 1 needs no arithmetic: look closely at the raw pixel. For question 2, write out the {{ channel }} entry of $x_1\,m_1 + x_2\,m_2 + x_3\,m_3$, and see where its three numbers are in $M$.
+<!-- hints -->
+For the weights: what adds up to the {{ channel }} entry of $Mx$?
+<!-- /hints -->

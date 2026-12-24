@@ -29,3 +29,10 @@ Multiplying by a matrix is a map of this kind. Here you go in the opposite direc
 
 - $B$, entry by entry as you would write it on paper: the form shows two rows of two boxes.
 - The landing point of $Q$: its $x$ coordinate in the top box, its $y$ coordinate in the bottom box.
+
+<!-- hints -->
+What do the columns of $B$ tell you?
+
+<!-- hint -->
+From $(1, 0)$ and $(1, 1)$, how do you reach $(0, 1)$?
+<!-- /hints -->

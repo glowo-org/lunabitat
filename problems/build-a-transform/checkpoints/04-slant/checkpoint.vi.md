@@ -41,6 +41,9 @@ Các nét dọc của chữ viết đứng thẳng, nhưng đường chân chữ
 
 Mọi phần tử đều là số nguyên hoặc phân số.
 
-## Ghi chú
+<!-- hints -->
+$T$ phải trượt bao xa, và về phía nào?
 
-Hãy tìm hệ số trước. $T$ phải trượt bao xa, và toạ độ nào của nó quyết định điều đó? Rồi hỏi xem $e_1$ và $e_2$ đi đâu.
+<!-- hint -->
+Rồi $e_1$ và $e_2$ đi đâu?
+<!-- /hints -->

@@ -33,6 +33,12 @@ Trục đối xứng đi qua gốc toạ độ. Khi bạn nhìn vào {{ words.mi
 
 Mọi phần tử đều có dạng chính xác, có $\sqrt{3}$ ở những chỗ cần.
 
-## Ghi chú
+<!-- hints -->
+Mỗi mũi tên cơ sở tạo với trục đối xứng một góc bao nhiêu?
 
-Với mỗi mũi tên cơ sở, hãy tìm góc giữa nó và trục đối xứng, rồi đặt ảnh của nó ở đúng góc đó về phía bên kia.
+<!-- hint -->
+Cũng góc đó ở phía bên kia: là chỗ nào trên đường tròn?
+
+<!-- hint -->
+Trên trang của bạn, $y$ ở chỗ đó dương hay âm?
+<!-- /hints -->
