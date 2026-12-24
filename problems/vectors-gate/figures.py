@@ -443,23 +443,3 @@ def normal_and_camera(p):
     labels += [(camera, "E", "teal"), (away, "c", "purple"), (towards, "n", "green")]
     _names(f, labels, avoid, inside=[[p["A"], p["B"], p["C"]]])
     return row(_parallelogram(p), f, _axes(view), gap=24)
-
-
-def base_and_height(p):
-    """The side of checkpoint 3 as the base, and the height onto it."""
-    Xn, Yn = p["side"]
-    X, Y, V, F = _height_parts(p)
-    lo, hi = min(X[0], Y[0], F[0]), max(X[0], Y[0], F[0])
-    f = _flat_frame([X, Y, V, F], room=260, high=48)
-    if F[0] < min(X[0], Y[0]) - 1e-9 or F[0] > max(X[0], Y[0]) + 1e-9:
-        f.segment((lo, 0), (hi, 0), FAINT["blue"], width=1.4, dashed=True)
-    f.polygon([X, Y, V], TRI, opacity=0.3, stroke=True, width=1.6)
-    f.segment(X, Y, "blue", width=3)
-    f.segment(F, V, "green", width=2.6)
-    f.right_angle(F, V, X if abs(F[0] - X[0]) > 1e-9 else Y, size=10)
-    for q in (X, Y, V):
-        f.point(q, color="ink")
-    f.point(F, color="purple", r=3.6)
-    _names(f, [(X, Xn, "ink"), (Y, Yn, "ink"), (V, p["height_from"], "ink"), (F, "F", "purple")],
-           [(X, Y), (X, V), (Y, V), (F, V), ((lo, 0), (hi, 0))], inside=[[X, Y, V]])
-    return f

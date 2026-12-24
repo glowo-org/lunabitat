@@ -11,12 +11,12 @@ reviewer: Opus 5.5
 ---
 A 3D model in a game, or the scan of a room, is a mesh: a surface made of many small flat triangles. To draw it, a renderer does a little vector work on every one of those triangles.
 
-![A small mesh. Each triangle is three points in space, joined by straight edges. An attempt gives you one triangle like the shaded one.](figure:mesh)
+![A small mesh. An attempt gives you one triangle like the shaded one.](figure:mesh)
 
-This problem is the **gate** of the block *Vectors, dot products and projections*, the first block of the linear-algebra track. The four practice problems of the block teach. The gate does not teach; it only checks. Its result tells you and the roadmap whether you know this block. If you know vectors already, skip the practice and come straight here.
+This problem is the **gate** of the block *Vectors, dot products and projections*, the first block of the linear-algebra track. Its goal is to show whether you can do this vector work without help, so its questions come without explanations. If you know vectors already, skip the practice problems of the block and start here.
 
-An attempt gives you one triangle in space: three points with small whole coordinates. Then it asks you questions about that triangle; each question needs a skill the block teaches. Nothing is explained on the way. Each question says exactly what it asks and which conventions the answer follows, and you type numbers into a form. Every attempt gets another triangle, and a question may come the other way round.
+An attempt gives you one triangle in space: three points with small whole coordinates. Every attempt gets another triangle, and a question may come the other way round.
 
 When your answer to a question does not pass, the question names the skill to work on. Do the practice problem for that skill, then come back for a new triangle.
 
-Points are written by their coordinates $(x, y, z)$. Pencil and paper are enough: the answers are fractions and square roots, and one angle, which the form lets you type as an expression.
+Points are written by their coordinates $(x, y, z)$. Pencil and paper are enough: the form takes fractions, square roots and other expressions.

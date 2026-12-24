@@ -12,9 +12,9 @@ $$
 A = ({{ A | join(', ') }}) \qquad B = ({{ B | join(', ') }}) \qquad C = ({{ C | join(', ') }})
 $$
 
-![Your triangle. The blue arrow is $B - A$ and the orange arrow is $C - A$: the two edges that leave $A$.{% if mode == "reverse" %} The green point is $P$.{% endif %}](figure:combination_givens)
+![Your triangle, with the edges $B - A$ (blue) and $C - A$ (orange) as arrows.{% if mode == "reverse" %} The green point is $P$.{% endif %}](figure:combination_givens)
 
-Stand at $A$. Walk $s$ times along the edge $B - A$, then $t$ times along the edge $C - A$. With the right two numbers $s$ and $t$, you reach any point $P$ of the triangle's plane:
+With the right two numbers $s$ and $t$, you reach any point $P$ of the triangle's plane:
 
 $$
 P = A + s\,(B - A) + t\,(C - A)
@@ -27,9 +27,9 @@ Here $s = {{ s_tex }}$ and $t = {{ t_tex }}$.
 
 The point $P$: its $x$, $y$ and $z$ coordinates, from top to bottom.
 {%- else -%}
-Here you know where the walk ends: at the point $P = ({{ P_tex | join(', ') }})$, which lies in that plane.
+Here $P = ({{ P_tex | join(', ') }})$, a point of that plane.
 
 ## What to submit
 
-The two numbers $s$ and $t$ of this $P$: $s$ multiplies $B - A$, and $t$ multiplies $C - A$.
+The two numbers $s$ and $t$ of this $P$.
 {%- endif %}
