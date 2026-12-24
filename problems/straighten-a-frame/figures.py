@@ -20,7 +20,7 @@ variant's a1 is never on an axis), and the two arrows of the overview (not whole
 import math
 from fractions import Fraction
 
-from draw import Plane, Space, Widget, canvas, fit, row, tick_step
+from draw import Plane, Space, canvas, fit, row, tick_step
 
 LINE = "#a9c1f5"   # the line along a1: a light blue under the blue arrows
 PATCH = "#6b7280"  # the piece of the plane of a1 and a2
@@ -32,14 +32,12 @@ WORDS = {
         "step1": "1. $a_1$ becomes $q_1$, of length 1", "step2": "2. $a_2$ loses its part along $q_1$",
         "step3": "3. what is left becomes $q_2$",
         "whole": "the whole picture", "units": "the unit vectors, larger",
-        "first_a1": "$a_1$ first", "first_a2": "$a_2$ first",
     },
     "vi": {
-        "raw": "mạng cho ra: sáu con số", "made": "phép quay tạo từ chúng",
-        "step1": "1. $a_1$ thành $q_1$, dài 1", "step2": "2. $a_2$ bỏ đi phần dọc theo $q_1$",
+        "raw": "mạng cho ra: sáu con số", "made": "phép quay dựng từ chúng",
+        "step1": "1. $a_1$ thành $q_1$, dài 1", "step2": "2. $a_2$ bỏ đi hình chiếu lên $q_1$",
         "step3": "3. phần còn lại thành $q_2$",
         "whole": "toàn cảnh", "units": "các vectơ đơn vị, phóng to",
-        "first_a1": "$a_1$ trước", "first_a2": "$a_2$ trước",
     },
 }
 
@@ -94,10 +92,7 @@ def _two(a1, a2):
 
 
 def _plane(p):
-    g = _two(p["plane"]["a1"], p["plane"]["a2"])
-    a1, a2 = g["a1"], g["a2"]
-    g["turn"] = 1 if a1[0] * a2[1] - a1[1] * a2[0] > 0 else -1
-    return g
+    return _two(p["plane"]["a1"], p["plane"]["a2"])
 
 
 def _space(p):
@@ -105,7 +100,6 @@ def _space(p):
     g = _two(s["a1"], s["a2"])
     q1, q2 = g["q1"], g["q2"]
     g["c"] = _cross(q1, q2)
-    g["den"] = max(v.denominator for v in q1 + q2 + g["c"])
     x = s["x"]
     g["x"] = x
     g["b"] = _add(_mul(x[0], g["a1"]), _mul(x[1], g["a2"]))
@@ -124,7 +118,8 @@ def _space(p):
 def _names(f, items, avoid, dist=12, axes=None):
     """Labels [(at, text, colour)], each placed clear of `avoid` and of the labels before it."""
     for at, text, colour in items:
-        f.label(at, text, colour, **f.place(at, text, avoid, dist=dist, axes=axes))
+        far = 6 if "times" in text else 0  # a long name needs more room
+        f.label(at, text, colour, **f.place(at, text, avoid, dist=dist + far, axes=axes))
 
 
 def _grid_plane(points, room=300, high=46, low=10, clear=26):
@@ -146,29 +141,19 @@ def _long(f, direction):
     return (tuple(_mul(-reach, direction)), tuple(_mul(reach, direction)))
 
 
-def _circle_panel(first, second, line=None, names=("q_1", "q_2"), size=92, rays=()):
-    """The circle of radius 1 with two unit vectors on it (blue, orange) and the right angle between
-    them; `line` is a direction whose line through the origin is drawn light blue; `rays`
-    [(direction, colour, name)] are thin arrows that run out of the circle, for vectors too long to
-    draw whole."""
-    f = Plane((-1.45, 1.45), (-1.45, 1.45), scale=size, pad=14)
+def _circle_panel(first, second, line):
+    """The circle of radius 1 with q1 and q2 on it (blue, orange) and the right angle between them;
+    `line` is a direction whose line through the origin is drawn light blue."""
+    f = Plane((-1.45, 1.45), (-1.45, 1.45), scale=92, pad=14)
     f.axes()
-    if line:
-        f.line((0, 0), line, LINE, width=2)
+    f.line((0, 0), line, LINE, width=2)
     f.turn_arrow((0, 0), 1, 0, 360, color="gray", width=1.1, head=False)
     circle = Plane.arc_segments((0, 0), 1, 0, 360)
     f.note((1, 0), "1", offset=(9, 13)).note((0, 1), "1", offset=(-10, -9))
     avoid = [((0, 0), first), ((0, 0), second), (1.1, -0.14), (-0.1, 1.1)] + circle
-    items = []
-    for direction, colour, name in rays:
-        tip = _mul(1.36, _unit(direction))
-        f.arrow((0, 0), tip, colour, width=1.3)
-        avoid.append(((0, 0), tuple(tip)))
-        items.append((tuple(_mul(0.93, tip)), name, colour))
     f.right_angle((0, 0), first, second)
     f.vector(first, "blue", width=2.8).vector(second, "orange", width=2.8)
-    named = [(tuple(first), names[0], "blue"), (tuple(second), names[1], "orange")] if names else []
-    _names(f, named + items, avoid)
+    _names(f, [(tuple(first), "q_1", "blue"), (tuple(second), "q_2", "orange")], avoid)
     return f
 
 
@@ -176,20 +161,27 @@ def _view(groups, normal):
     """The side from which a scene with a plane is seen. `groups` are the arrows that each drawing
     shows together, `normal` the normal of the plane. On its own `Space.best_view` only asks that a
     plane is not seen from its edge, and one that lies nearly flat is then drawn as a sliver: here how
-    open the plane looks counts as much as the arrows do. Never from straight in front of the x axis,
-    which would be drawn on the z axis."""
+    open the plane looks counts as much as the arrows do. Always from above the plane, as the floor is:
+    a reader takes a gray patch for one seen from above, and from below the turn from q1 to q2 then
+    seems to go the wrong way for the right-hand rule. Never from nearly in front of the x or the y
+    axis, which would be drawn on the z axis."""
+    up = _unit(normal if normal[2] >= 0 else _mul(-1, normal))
+
     def score(view):
-        opened = view.opens[0]
-        if opened < 0.35:  # the plane seen too nearly from its edge
+        a, e = math.radians(view.turn), math.radians(view.tilt)
+        opened = _dot(up, (-math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+        if opened < 0.35:  # the plane seen from below, or too nearly from its edge
             return None
         balance = min(opened, 0.6) + min(*view.seen, 0.6) + min(*view.gaps, 0.5) + 4 * min(*view.off_axes, 0.15)
+        balance += min(math.hypot(*view.page((1, 0, 0))), math.hypot(*view.page((0, 1, 0))), 0.4)  # no axis a stub
+        balance += 0.15 if view.turn < -60 else 0  # x towards the reader, as in textbooks, where that is as good
         return round(balance, 9), -view.tilt, -view.turn  # of equal views the lowest
 
     return Space.best_view([[_fl(v) for v in group] for group in groups], faces=[_fl(normal)], tilts=range(12, 49, 3),
-                           turns=[t for t in range(-160, -64, 5) if abs(t + 90) > 12], score=score)
+                           turns=[t for t in range(-160, 71, 5) if abs(t + 90) > 12 and abs(t) > 18], score=score)
 
 
-def _scene(points, view, room=340, cap=48.0, margin=0.6, least=1.4, step=None, also=()):
+def _scene(points, view, room=340, cap=48.0, margin=0.6, least=1.4, step=None, also=(), pad=30):
     """Space around the origin and the points, seen from `view`, with its floor and axes. The frame is
     cut to what is drawn: the points, the axes, the floor, and the points of `also` (a patch)."""
     pts = [(0.0, 0.0, 0.0)] + [_fl(q) for q in points]
@@ -199,7 +191,7 @@ def _scene(points, view, room=340, cap=48.0, margin=0.6, least=1.4, step=None, a
                                            (x0, y0, 0), (x0, y1, 0), (x1, y0, 0), (x1, y1, 0)]
     turn, tilt = view
     probe = Space(**box, turn=turn, tilt=tilt, scale=1, pad=0, fit=shown)
-    f = Space(**box, turn=turn, tilt=tilt, scale=min(cap, room / max(probe.width, probe.height)), pad=30, fit=shown)
+    f = Space(**box, turn=turn, tilt=tilt, scale=min(cap, room / max(probe.width, probe.height)), pad=pad, fit=shown)
     size = max(b - a for a, b in box.values())
     f.floor(step or (1 if size <= 14 else 2)).axes()
     return f
@@ -237,7 +229,7 @@ def _triad(g, view, third=None, ghost=None, patch=False, room=300):
     q1, q2 = _fl(g["q1"]), _fl(g["q2"])
     pts = [q1, q2] + ([_fl(third[0])] if third else []) + ([_fl(ghost[0])] if ghost else [])
     corners = _corners(q1, q2, [(1, 1)], room=0.25)
-    f = _scene(pts, view, room=room, cap=120.0, margin=0.3, least=0.6, step=1, also=corners if patch else ())
+    f = _scene(pts, view, room=room, cap=120.0, margin=0.3, least=0.6, step=1, also=corners if patch else (), pad=48)
     if patch:
         _patch(f, corners)
     avoid = [((0, 0, 0), q) for q in pts]
@@ -353,52 +345,7 @@ def plane_steps(p, lang="en"):
     avoid = [_long(f, a1), ((0, 0), a2), (foot, a2)]
     mid = tuple((s + t) / 2 for s, t in zip(foot, a2))
     _names(f, [(tuple(end), "a_1", "blue"), (a2, "a_2", "orange"), (mid, "u_2", "green")], avoid)
-    return row(f, _circle_panel(_fl(g["q1"]), _fl(g["q2"]), line=a1), gap=34, captions=[w["whole"], w["units"]])
-
-
-def _along(p):
-    """The widget's first arrow: a1 cut to its shortest whole step (a1 / gcd), which keeps q1 and the
-    part of a2 along it; and the point one such step from a2, along the line parallel to a1."""
-    a1, a2 = p["plane"]["a1"], p["plane"]["a2"]
-    k = math.gcd(*a1)
-    step = [x // k for x in a1]
-    target = min((_add(a2, step), _sub(a2, step)), key=lambda t: max(map(abs, t)))
-    return step, target
-
-
-def drag_plane(p, lang="en"):
-    """a1 cut short (`_along`) and a2 to drag, with the part of a2 along a1: the variant's own. A long
-    a1 would make the part along it too small to see."""
-    a1, target = _along(p)
-    a2 = p["plane"]["a2"]
-    reach = max(abs(t) for t in a1 + a2 + target) + 2
-    fallback = Plane(x=(-reach, reach), y=(-reach, reach), scale=300 / (2 * reach), pad=14)
-    fallback.grid(tick_step(300 / (2 * reach))).axes()
-    shadow = _mul(_dot(a1, a2) / _dot(a1, a1), a1)
-    fallback.segment(a2, shadow, "gray", width=1.2, dashed=True)
-    fallback.vector(shadow, "purple", width=4.5)
-    fallback.vector(a1, "blue", width=2.6).vector(a2, "orange", width=2.6)
-    return Widget("vectors", {"a": a1, "b": a2, "range": reach, "snap": 1, "show": ["projection"],
-                              "names": ["a₁", "a₂"]}, fallback, lang)
-
-
-def other_order(p, lang="en"):
-    """The same two vectors with a1 first, and with a2 first: two different frames."""
-    w = WORDS[lang]
-    g = _plane(p)
-    a1, a2 = g["a1"], g["a2"]
-    h = _two_float(a2, a1)
-    rays = [(a1, "blue", "a_1"), (a2, "orange", "a_2")]
-    left = _circle_panel(_fl(g["q1"]), _fl(g["q2"]), names=("q_1", "q_2"), rays=rays, size=84)
-    right = _circle_panel(h[1], h[0], names=None, rays=rays, size=84)
-    return row(left, right, gap=34, captions=[w["first_a1"], w["first_a2"]])
-
-
-def _two_float(first, second):
-    """Gram-Schmidt on two vectors in floats: the unit vector along `first`, and the bent `second`."""
-    f1 = _unit(first)
-    rest = _sub(_fl(second), _mul(_dot(f1, second), f1))
-    return f1, _unit(rest)
+    return row(f, _circle_panel(_fl(g["q1"]), _fl(g["q2"]), a1), gap=34, captions=[w["whole"], w["units"]])
 
 
 # ---- checkpoint 2: two vectors, one rotation
@@ -425,8 +372,9 @@ def frame_made(p, lang="en"):
     g = _space(p)
     view = _six_view(g)
     a1, a2, foot = _fl(g["a1"]), _fl(g["a2"]), _fl(g["part"])
-    f = _scene([a1, a2, foot], view, room=330)
-    f.line((0, 0, 0), a1, LINE, width=2)
+    ends = [_fl(_mul(t, g["q1"])) for t in (min(0, g["t12"]) - 1, max(g["t11"], g["t12"]) + 1)]
+    f = _scene([a1, a2, foot], view, room=330, also=ends)
+    f.segment(*ends, LINE, width=2)
     f.segment((0, 0, 0), foot, "purple", width=7)
     f.vector(a1, "blue", width=2.2).vector(a2, "orange", width=2.4)
     f.arrow(foot, a2, "green", width=2.4)
@@ -440,8 +388,10 @@ def frame_made(p, lang="en"):
 
 # ---- checkpoint 3: what the method remembers
 
-def _cells(g, T, lang="en"):
-    """A = Q T as three matrices of cells; T as given (numbers, or question marks)."""
+def factor_cells(p, lang="en"):
+    """A = Q T as three matrices of cells: A and the two columns found in checkpoint 2; T is the
+    field: four question marks."""
+    g = _space(p)
     A = [[g["a1"][i], g["a2"][i]] for i in range(3)]
     Q = [[g["q1"][i], g["q2"][i]] for i in range(3)]
     cw, ch = 50, 46
@@ -455,32 +405,8 @@ def _cells(g, T, lang="en"):
     f.label((x - 17, top + 1.5 * ch), "=", "ink")
     f.matrix(Q, at=(x, top), cell=(cw, ch), heads=heads_q, cols={0: "blue", 1: "orange"}, shade=0.10)
     x += 2 * cw + 28
-    f.matrix(T, at=(x, top + 0.5 * ch), cell=(cw, ch), outline=((0, 0), (1, 1)), label=None)
+    f.matrix([["?", "?"], ["?", "?"]], at=(x, top + 0.5 * ch), cell=(cw, ch), outline=((0, 0), (1, 1)), label=None)
     f.label((x + cw, top + 0.5 * ch - 14), "T", "purple")
-    return f
-
-
-def factor_cells(p, lang="en"):
-    """A and the two columns found in checkpoint 2; T is the field: four question marks."""
-    return _cells(_space(p), [["?", "?"], ["?", "?"]], lang)
-
-
-def factor_found(p, lang="en"):
-    g = _space(p)
-    return _cells(g, [[g["t11"], g["t12"]], [0, g["t22"]]], lang)
-
-
-def your_b(p, lang="en"):
-    """a1, a2 and b in space, and a piece of the plane that holds all three (givens)."""
-    g = _space(p)
-    a1, a2, b = _fl(g["a1"]), _fl(g["a2"]), _fl(g["b"])
-    view = _view([[g["a1"], g["a2"], g["b"]]], g["c"])
-    corners = _corners(g["q1"], g["q2"], [(g["t11"], 0), (g["t12"], g["t22"]), g["y"]])
-    f = _scene([a1, a2, b], view, room=360, also=corners)
-    _patch(f, corners)
-    f.vector(a1, "blue", width=2.2).vector(a2, "orange", width=2.2).vector(b, "ink", width=2.6)
-    arrows = [((0, 0, 0), a1), ((0, 0, 0), a2), ((0, 0, 0), b)]
-    _names(f, [(a1, "a_1", "blue"), (a2, "a_2", "orange"), (b, "b", "ink")], arrows, axes=True)
     return f
 
 
@@ -507,7 +433,7 @@ def frame_paper(p, lang="en"):
 # ---- checkpoint 4: a third vector
 
 def _third_view(g):
-    return _view([[g["a1"], g["a2"], g["a3"]], [g["a3"], g["part3"]], [g["a1"], g["u2"], g["c"]]], g["c"])
+    return _view([[g["a1"], g["a2"], g["a3"]], [g["a3"], g["part3"], g["u3"]], [g["a1"], g["u2"], g["c"], g["u3"]]], g["c"])
 
 
 def your_third(p, lang="en"):
@@ -565,11 +491,6 @@ def _br(x) -> str:
     return f"({_tex(x)})" if Fraction(x) < 0 else _tex(x)
 
 
-def _squares(v) -> str:
-    """The squares of the entries, added: a negative entry or a fraction in brackets."""
-    return " + ".join(f"({_tex(x)})^2" if Fraction(x) < 0 or Fraction(x).denominator > 1 else f"{_tex(x)}^2" for x in v)
-
-
 def _products(u, v) -> str:
     return " + ".join(f"{_br(a)} \\cdot {_br(b)}" for a, b in zip(u, v))
 
@@ -590,55 +511,36 @@ def _plus(c, name: str, lead: bool = False) -> str:
 
 def show(p, lang="en"):
     g, s = _plane(p), _space(p)
-    a1, a2 = g["a1"], g["a2"]
-    d = _dot(a1, a2)
+    a1 = g["a1"]
+    d = _dot(a1, g["a2"])
     k1 = {
         "t11": _tex(g["t11"]), "t12": _tex(g["t12"]), "t22": _tex(g["t22"]),
-        "q1": _texs(g["q1"]), "part": _texs(g["part"]), "u2": _texs(g["u2"]), "q2": _texs(g["q2"]),
-        "sq1": _squares(a1), "n1": _dot(a1, a1), "a1a2": d, "dots": _products(g["q1"], a2),
-        "sq2": _squares(g["u2"]), "n2": _tex(_dot(g["u2"], g["u2"])),
-        "less": _less(g["t12"], "q_1"), "part_name": _plus(g["t12"], "q_1", lead=True),
-        "check": _products(g["q1"], g["q2"]),
-        "left": g["turn"] > 0,
-        "too_much": _pair(_mul(d, a1)), "bad_rest": _pair(_sub(a2, _mul(d, a1))),
-        "turned": _pair([-g["q1"][1], g["q1"][0]]),
-        "shorter": math.gcd(*a1) > 1, "along": _pair(_along(p)[0]), "target": _pair(_along(p)[1]),
+        "q1": _texs(g["q1"]), "u2": _texs(g["u2"]), "q2": _texs(g["q2"]),
+        "dots": _products(g["q1"], g["a2"]), "less": _less(g["t12"], "q_1"),
+        "n1": _dot(a1, a1), "a1a2": d, "too_much": _pair(_mul(d, a1)),
     }
     b1, b2 = s["a1"], s["a2"]
     k2 = {
-        "den": s["den"], "t11": _tex(s["t11"]), "t12": _tex(s["t12"]), "t22": _tex(s["t22"]),
-        "q1": _texs(s["q1"]), "part": _texs(s["part"]), "u2": _texs(s["u2"]), "q2": _texs(s["q2"]),
-        "q3": _texs(s["c"]), "sq1": _squares(b1), "n1": _dot(b1, b1), "dots": _products(s["q1"], b2),
-        "sq2": _squares(s["u2"]), "n2": _tex(_dot(s["u2"], s["u2"])), "less": _less(s["t12"], "q_1"),
+        "t11": _tex(s["t11"]), "t12": _tex(s["t12"]), "t22": _tex(s["t22"]),
+        "q1": _texs(s["q1"]), "u2": _texs(s["u2"]), "q2": _texs(s["q2"]),
+        "dots": _products(s["q1"], b2), "less": _less(s["t12"], "q_1"),
         "R": [[_tex(col[i]) for col in (s["q1"], s["q2"], s["c"])] for i in range(3)],
         "Q": [[_tex(col[i]) for col in (s["q1"], s["q2"])] for i in range(3)],
         "A": [[b1[i], b2[i]] for i in range(3)],
-        "cross_first": (f"{_br(s['q1'][1])} \\cdot {_br(s['q2'][2])} - {_br(s['q1'][2])} \\cdot {_br(s['q2'][1])}"),
     }
-    x, y = s["x"], s["y"]
-    T = [[s["t11"], s["t12"]], [Fraction(0), s["t22"]]]
+    x = s["x"]
     k3 = {
-        "T": [[_tex(v) for v in r] for r in T], "x": x, "b": s["b"], "y": _texs(y),
+        "T": [[_tex(v) for v in r] for r in ([s["t11"], s["t12"]], [0, s["t22"]])],
+        "x": x, "b": s["b"], "y": _texs(s["y"]),
         "recipe": _plus(x[0], "a_1", lead=True) + " " + _plus(x[1], "a_2"),
-        "a2_recipe": _plus(s["t12"], "q_1", lead=True) + " " + _plus(s["t22"], "q_2"),
         "y_work": [f"{_tex(s['t11'])} \\cdot {_br(x[0])} + {_br(s['t12'])} \\cdot {_br(x[1])}",
                    f"{_tex(s['t22'])} \\cdot {_br(x[1])}"],
-        "dots_b": [_products(s["q1"], s["b"]), _products(s["q2"], s["b"])],
-        "transposed": [[_tex(T[j][i]) for j in range(2)] for i in range(2)],
     }
-    a3 = s["a3"]
     k4 = {
         "r13": _tex(s["r13"]), "r23": _tex(s["r23"]), "r33": _tex(s["r33"]),
-        "dots1": _products(s["q1"], a3), "dots2": _products(s["q2"], a3),
-        "part": _texs(s["part3"]), "u3": _texs(s["u3"]), "q3": _texs(s["q3"]), "cross": _texs(s["c"]),
+        "u3": _texs(s["u3"]), "q3": _texs(s["q3"]), "cross": _texs(s["c"]),
         "less": _less(s["r13"], "q_1") + " " + _less(s["r23"], "q_2"),
-        "sq3": _squares(s["u3"]), "n3": _tex(_dot(s["u3"], s["u3"])),
-        "signed": _tex(_dot(s["c"], a3)),
+        "signed": _tex(_dot(s["c"], s["a3"])),
         "Q": [[_tex(col[i]) for col in (s["q1"], s["q2"], s["q3"])] for i in range(3)],
-        "T": [[_tex(v) for v in r] for r in ([s["t11"], s["t12"], s["r13"]], [0, s["t22"], s["r23"]], [0, 0, s["r33"]])],
-        "A": [[b1[i], b2[i], a3[i]] for i in range(3)],
-        "det": _tex(-s["t11"] * s["t22"] * s["r33"]), "det_T": _tex(s["t11"] * s["t22"] * s["r33"]),
-        "det_work": f"{_tex(s['t11'])} \\cdot {_tex(s['t22'])} \\cdot {_tex(s['r33'])}",
-        "flipped": _pair([-v for v in a3]),
     }
     return {"k1": k1, "k2": k2, "k3": k3, "k4": k4}

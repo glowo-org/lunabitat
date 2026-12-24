@@ -1,17 +1,15 @@
-Một mạng nơ-ron nhìn ảnh chụp một cái cốc và phải nói cái cốc đang xoay thế nào. Câu trả lời là một phép quay (rotation): một ma trận có ba cột, mỗi cột dài 1, mỗi cột vuông góc với hai cột kia. *The Transpose Leads Back* đã kiểm tra những ma trận như vậy bằng $Q^\top Q = I$.
+Một mạng nơ-ron nhìn ảnh chụp một cái cốc và phải cho biết cái cốc đang xoay thế nào. Câu trả lời là một phép quay (rotation): một ma trận có ba cột, cột nào cũng dài 1 và vuông góc với hai cột kia.
 
-Một mạng không thể cho bạn trực tiếp một ma trận như thế. Lớp cuối của nó chỉ đưa ra các số thông thường, và không có gì buộc chín số thông thường phải qua được phép thử đó. Sau khi huấn luyện, chúng tới gần. Chúng không bao giờ đúng hẳn, và một ma trận chỉ gần là phép quay thì cũng kéo giãn thứ nó xoay.
+Mạng không thể cho bạn ngay một ma trận như thế. Lớp cuối của nó chỉ đưa ra những con số bình thường. Sau khi huấn luyện, chín con số có thể tới rất gần một phép quay, nhưng không bao giờ đúng hẳn, mà một ma trận chỉ gần đúng thì vừa quay vừa kéo giãn vật.
 
-Vì vậy người ta hỏi mạng ít hơn: sáu con số, sáu số bất kỳ. Hãy đọc chúng thành hai mũi tên trong không gian, $a_1$ và $a_2$. Rồi một công thức cố định tạo ra một phép quay từ chúng.
+Vì vậy người ta chỉ đòi hỏi ở mạng ít hơn: sáu con số bất kỳ. Hãy xem chúng là hai mũi tên trong không gian, $a_1$ và $a_2$. Từ hai mũi tên đó, một quy trình cố định dựng nên một phép quay chính xác, miễn là chúng không nằm trên cùng một đường thẳng. Ngày nay nhiều mạng ước lượng tư thế (pose network) cho ra phép quay theo cách này.
 
-![Trái: hai mũi tên, như một mạng cho ra. Chúng có độ dài nào đó, và giữa chúng có một góc nào đó. Phải: ba cột của phép quay mà công thức tạo ra từ chúng. Các mũi tên nhạt lại là $a_1$ và $a_2$.](figure:six_numbers)
+![Trái: hai mũi tên mà mạng cho ra. Phải: ba cột của phép quay mà quy trình dựng từ chúng. Hai mũi tên nhạt vẫn là $a_1$ và $a_2$.](figure:six_numbers)
 
-Hãy nhìn hình bên phải. Cột đầu $q_1$ giữ hướng của $a_1$. Mũi tên thứ hai bị bẻ hướng, cho tới khi nó vuông góc với mũi tên thứ nhất. Cả hai được đưa về độ dài 1. Cột thứ ba không tốn con số nào: nó là một tích có hướng (cross product). Hai mũi tên bất kỳ không nằm trên cùng một đường thẳng đều cho một phép quay theo cách này, và là một phép quay chính xác. Ngày nay nhiều mạng ước lượng tư thế (pose network) cho ra phép quay của chúng như vậy.
+Đó là **quy trình Gram–Schmidt (Gram–Schmidt process)**, có từ rất lâu trước mạng nơ-ron. Trong bài này bạn tự tay thực hiện nó. Mục tiêu là biến những mũi tên dài ngắn tuỳ ý, lệch nhau một góc tuỳ ý, thành những mũi tên dài 1 vuông góc với nhau, và biết quy trình giữ lại gì, bỏ đi gì ở những mũi tên bạn đưa vào.
 
-Công thức này lâu đời hơn mạng nơ-ron nhiều. Nó được gọi là **quá trình Gram–Schmidt (Gram–Schmidt process)**, và thị giác máy tính cũng dùng nó ở những chỗ khác. Nó đọc ra tư thế của một tấm đánh dấu phẳng (marker) từ phép biến đổi xạ ảnh (homography) của tấm đó. Và những con số nó gặp trên đường đi là một nửa của một phép phân tích ma trận, thứ mà khối về bình phương tối thiểu (least squares) sẽ cần.
+Bạn cần biết [hình chiếu của một vectơ lên một hướng](concept:vector-projection) và phần còn lại của vectơ đó, [tích có hướng (cross product)](concept:cross-product) (*Normals, Areas and Lines Through Points*), và [các cột trực chuẩn (orthonormal)](concept:orthogonal-matrix) với phép thử $Q^\top Q = I$ (*The Transpose Leads Back*).
 
-Trong bài này bạn chạy công thức đó bằng tay. Bạn cần phần của một vectơ dọc theo một hướng và phần còn lại của nó (*Along the Line and Away from It*), tích có hướng (*Normals, Areas and Lines Through Points*), các cột trực chuẩn (orthonormal) và phép thử $Q^\top Q = I$ (*The Transpose Leads Back*), và cách đọc một tích theo cột (*Where the Basis Lands*).
+Bạn gõ các vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác. Mọi đáp số đều là số nguyên hoặc phân số nhỏ. Phân số thì gõ nguyên dạng: `5/11`, không phải 0.4545.
 
-Bạn gõ các vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận một bộ số khác. Một mạng thật cho ra những số như 0.83 và −1.27. Số của bạn là số nguyên, được chọn sao cho mọi đáp số là số nguyên hoặc một phân số nhỏ. Hãy giữ phân số ở dạng phân số, và gõ đúng như vậy: `5/11`, không phải 0.4545.
-
-Vectơ được viết thành cột. $\lVert v \rVert$ là độ dài của $v$. Giấy và bút chì là đủ.
+Vectơ là vectơ cột, và $\lVert v \rVert$ là độ dài của $v$.
