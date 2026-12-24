@@ -37,6 +37,10 @@ $$
 
 Cả hai phải chính xác.
 
+<!-- hints -->
+Ma trận nào gặp điểm ảnh trước?
+<!-- /hints -->
+
 ## Ghi chú
 
 Bạn có thể thử lại $A$ của mình. Một điểm ảnh xám không có sắc độ, nên nó phải giữ nguyên: $A$ phải đưa $(1, 1, 1)$ tới chính $(1, 1, 1)$.

@@ -35,6 +35,9 @@ In the axes of {{ dst_name }} the same point has other coordinates, $X'$. The mo
 
 Both must be exact.
 
-## Note
+<!-- hints -->
+A point straight ahead: its numbers in both conventions?
 
-First write down the matrix $S$ that turns the coordinates of {{ src_name }} into those of {{ dst_name }}, $X' = SX$, and test it on a point that you can picture, such as a point straight in front of the camera. $S$ only moves entries and changes signs, so there is little to compute. The motion is known only in the axes of {{ src_name }}, so the way is the one of checkpoint 2. Take care which matrix stands on which side.
+<!-- hint -->
+$R$ reads {{ src_name }} numbers only. And $X'$?
+<!-- /hints -->

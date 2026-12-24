@@ -49,6 +49,9 @@ $$
 
 Both must be exact.
 
-## Note
+<!-- hints -->
+Follow $P$: out of camera 1, into what?
 
-On the way from camera 1 to camera 2 the point passes through body coordinates. For your numbers they are whole, so they make a good place to stop and check.
+<!-- hint -->
+What undoes $R_1$? Does your $X$ lead back to $X_1$?
+<!-- /hints -->

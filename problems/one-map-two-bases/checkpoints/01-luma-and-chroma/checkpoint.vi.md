@@ -37,6 +37,9 @@ Các số $c_1$, $c_2$, $c_3$ là toạ độ của điểm ảnh trong cơ sở
 
 Cả hai phải chính xác.
 
-## Ghi chú
+<!-- hints -->
+$x = Pc$: làm sao để $c$ đứng một mình?
 
-Hãy giải $Pc = x$ bằng [phép khử (elimination)](concept:elimination), như trong *Three Matches, One Affine Map*, với các chữ $r$, $g$, $b$ ở vế phải: các số đứng trước chúng chính là các hàng của $T$. Bạn có thể thử riêng từng hàng. Hàng thứ nhất tính $c_1$, nên nó phải cho 1 với điểm ảnh $p_1$, và cho 0 với các điểm ảnh $p_2$ và $p_3$.
+<!-- hint -->
+Một lần [khử (elimination)](concept:elimination), cho điểm ảnh $(r, g, b)$ bất kỳ?
+<!-- /hints -->

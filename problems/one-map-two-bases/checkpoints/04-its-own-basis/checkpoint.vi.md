@@ -36,9 +36,12 @@ $$
 - $D$, từng phần tử như bạn viết trên giấy: hai hàng, mỗi hàng hai ô.
 - Điểm mà $q$ được đưa tới, theo toạ độ $(u, v)$: toạ độ theo $u$ ở ô trên, toạ độ theo $v$ ở ô dưới.
 
-## Ghi chú
+<!-- hints -->
+$A$ đưa $u$ tới đâu?
 
-Bạn có thể thử lại $D$ bằng một phép nhân. Cột thứ nhất của nó cho biết $u$ được đưa tới đâu, viết thành một tổ hợp của $u$ và $v$. Hãy tính $Au$ rồi so sánh.
+<!-- hint -->
+$Au$ đã viết theo toạ độ $(u, v)$ chưa?
+<!-- /hints -->
 {%- else -%}
 ## Ánh xạ của bạn
 
@@ -68,7 +71,10 @@ Chương trình lưu các điểm theo toạ độ thông thường. Vì vậy n
 - $A$, từng phần tử như bạn viết trên giấy: hai hàng, mỗi hàng hai ô.
 - Điểm mà $q$ được đưa tới, theo toạ độ thông thường: toạ độ $x$ ở ô trên, toạ độ $y$ ở ô dưới.
 
-## Ghi chú
+<!-- hints -->
+Trước hết: ma trận của ánh xạ trên lưới $(u, v)$?
 
-Hãy bắt đầu từ ma trận của ánh xạ trong cơ sở $(u, v)$: các cột của nó cho biết $u$ và $v$ được đưa tới đâu. Và bạn có thể thử lại $A$ bằng một phép nhân: $Au$ phải là điểm mà $u$ được đưa tới.
+<!-- hint -->
+Ma trận đó đọc toạ độ $(u, v)$. Làm sao $x$ có toạ độ đó?
+<!-- /hints -->
 {%- endif %}

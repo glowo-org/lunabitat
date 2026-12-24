@@ -89,6 +89,10 @@ Code của bạn thì cần tư thế dẫn vào máy ảnh, $X_{\text{cam}} = R
 {% endif %}
 Mọi phần tử đều là số nguyên.
 
+<!-- hints -->
+Một phép quay: ${{ 'R' if pose.mode == 'w2c' else 'Q' }}^\top {{ 'R' if pose.mode == 'w2c' else 'Q' }}$ bằng gì?
+<!-- /hints -->
+
 ## Ghi chú
 
 Phép quay giữ nguyên độ dài, nên đáp án thứ nhất dài bằng ${{ 't' if pose.mode == 'w2c' else 'C' }}$, và đáp án thứ hai dài bằng $d$. Bạn có thể dùng điều này để kiểm tra, nhưng nó không phát hiện được ${{ '-t' if pose.mode == 'w2c' else '-C' }}$, vì vectơ này cũng có cùng độ dài.

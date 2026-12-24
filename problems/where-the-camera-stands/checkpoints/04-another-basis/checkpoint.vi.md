@@ -40,6 +40,10 @@ $$
 - Mảnh ảnh ở phần 2: bốn điểm ảnh, đặt như trong mảnh ảnh của bạn. Một điểm ảnh có thể lẻ một nửa: gõ nó như `2.5` hoặc `5/2`.
 - Độ dài: chính xác, là một số nguyên hoặc viết như `sqrt(7)`.
 
+<!-- hints -->
+Độ dài 1, vuông góc nhau: có lối tắt nào cho $c_1$?
+<!-- /hints -->
+
 ## Ghi chú
 
-Phần 1 không cần hệ phương trình nào. Hãy tính độ dài ở phần 3 từ bốn điểm ảnh một lần, rồi nhìn lại hai toạ độ mà bạn đã đặt bằng 0.
+Hãy tính độ dài ở phần 3 từ bốn điểm ảnh một lần, rồi nhìn lại hai toạ độ mà bạn đã đặt bằng 0.

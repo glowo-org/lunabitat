@@ -42,3 +42,7 @@ $$
 - Cách đi: $r_1$ ở ô trên, $r_2$ ở ô giữa và $r_3 = {{ t }}$ ở ô dưới. Hãy gõ cả $r_3$, dù nó đã được cho.
 
 Phân số thì cứ gõ nguyên dạng, ví dụ `7/3`.
+
+<!-- hints -->
+Bắt đầu từ $c$: các bước $b_3$ thay cho những bước nào?
+<!-- /hints -->

@@ -44,3 +44,7 @@ The pixel is again $q = ({{ q | join(', ') }})$, with the coordinates $c = ({{ k
 - The recipe: $r_1$ in the top box, $r_2$ in the middle and $r_3 = {{ t }}$ in the bottom box. Type $r_3$ too, although it is given.
 
 Type a fraction as it is, for example `7/3`.
+
+<!-- hints -->
+Start from $c$: what do the $b_3$ steps replace?
+<!-- /hints -->

@@ -55,6 +55,6 @@ $$
 
 Both must be exact.
 
-## Note
-
-Two conditions contain the missing entry of $r_2$ and no other unknown: its length, and its right angle with the first column. One of them leaves the sign open, and the other does not.
+<!-- hints -->
+What ties $r_2$ to $r_1$?
+<!-- /hints -->

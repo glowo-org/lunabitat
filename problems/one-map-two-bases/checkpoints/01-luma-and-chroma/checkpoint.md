@@ -39,6 +39,9 @@ The numbers $c_1$, $c_2$, $c_3$ are the coordinates of the pixel in this basis: 
 
 Both must be exact.
 
-## Note
+<!-- hints -->
+$x = Pc$: how do you get $c$ alone?
 
-Solve $Pc = x$ by [elimination](concept:elimination), as in *Three Matches, One Affine Map*, with the letters $r$, $g$, $b$ on the right-hand side: the numbers in front of them are the rows of $T$. You can test each row alone. The first row computes $c_1$, so it must give 1 for the pixel $p_1$, and 0 for the pixels $p_2$ and $p_3$.
+<!-- hint -->
+One [elimination](concept:elimination), for any pixel $(r, g, b)$?
+<!-- /hints -->

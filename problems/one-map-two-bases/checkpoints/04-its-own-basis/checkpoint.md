@@ -38,9 +38,12 @@ $$
 - $D$, entry by entry as you would write it on paper: two rows of two boxes.
 - The landing point of $q$ in $(u, v)$ coordinates: its coordinate along $u$ in the top box, its coordinate along $v$ in the bottom box.
 
-## Note
+<!-- hints -->
+Where does $A$ send $u$?
 
-You can test your $D$ with one product. Its first column says where $u$ lands, as a combination of $u$ and $v$. Compute $Au$ and compare.
+<!-- hint -->
+Is $Au$ already written in $(u, v)$?
+<!-- /hints -->
 {%- else -%}
 ## Your map
 
@@ -70,7 +73,10 @@ A program keeps its points in the usual coordinates. So it needs the usual matri
 - $A$, entry by entry as you would write it on paper: two rows of two boxes.
 - The landing point of $q$ in the usual coordinates: its $x$ coordinate in the top box, its $y$ coordinate in the bottom box.
 
-## Note
+<!-- hints -->
+First: the map's matrix on the $(u, v)$ grid?
 
-Start with the matrix of the map in the basis $(u, v)$: its columns say where $u$ and $v$ land. And you can test your $A$ with one product: $Au$ must be the point where $u$ lands.
+<!-- hint -->
+That matrix reads $(u, v)$ coordinates. How does $x$ get them?
+<!-- /hints -->
 {%- endif %}

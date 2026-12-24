@@ -42,6 +42,10 @@ $$
 - The patch of part 2: its four pixels, placed as in your patch. A pixel may come out as a half: type it as `2.5` or `5/2`.
 - The length: exact, as a whole number or written like `sqrt(7)`.
 
+<!-- hints -->
+Length 1, right angles: a shortcut for $c_1$?
+<!-- /hints -->
+
 ## Note
 
-Part 1 needs no system of equations. Compute the length of part 3 from the four pixels once, then look at the two coordinates that you set to zero.
+Compute the length of part 3 from the four pixels once, then look at the two coordinates that you set to zero.

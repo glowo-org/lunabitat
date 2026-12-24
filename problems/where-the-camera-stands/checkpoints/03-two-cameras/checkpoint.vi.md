@@ -47,6 +47,9 @@ $$
 
 Cả hai phải chính xác.
 
-## Ghi chú
+<!-- hints -->
+Đi theo $P$: ra khỏi máy ảnh 1 thì tới đâu?
 
-Trên đường từ máy ảnh 1 sang máy ảnh 2, điểm đi qua toạ độ thân. Với các số của bạn, toạ độ thân là số nguyên, nên đó là chỗ thích hợp để dừng lại kiểm tra.
+<!-- hint -->
+Cái gì hoàn tác $R_1$? $X$ của bạn có dẫn về đúng $X_1$ không?
+<!-- /hints -->

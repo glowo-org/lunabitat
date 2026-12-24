@@ -91,6 +91,10 @@ Your own code needs the pose that leads into the camera, $X_{\text{cam}} = R\,X_
 {% endif %}
 All entries are whole numbers.
 
+<!-- hints -->
+A rotation: what is ${{ 'R' if pose.mode == 'w2c' else 'Q' }}^\top {{ 'R' if pose.mode == 'w2c' else 'Q' }}$?
+<!-- /hints -->
+
 ## Note
 
 A rotation keeps lengths, so your first answer is as long as ${{ 't' if pose.mode == 'w2c' else 'C' }}$, and your second as long as $d$. Use this as a check, but it does not catch ${{ '-t' if pose.mode == 'w2c' else '-C' }}$, which has the same length too.

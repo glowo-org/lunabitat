@@ -33,6 +33,9 @@ Trong các trục của {{ dst_name }}, vẫn điểm đó có toạ độ khác
 
 Cả hai phải chính xác.
 
-## Ghi chú
+<!-- hints -->
+Một điểm ngay trước máy ảnh: hai quy ước ghi nó ra sao?
 
-Trước hết, hãy viết ra ma trận $S$ biến toạ độ theo {{ src_name }} thành toạ độ theo {{ dst_name }}, $X' = SX$, rồi thử nó với một điểm mà bạn hình dung được, chẳng hạn một điểm ở ngay trước máy ảnh. $S$ chỉ dời các phần tử sang chỗ khác và đổi dấu, nên gần như không phải tính gì. Bạn chỉ biết chuyển động trong các trục của {{ src_name }}, nên cách làm vẫn như ở checkpoint 2. Hãy cẩn thận xem ma trận nào đứng bên nào.
+<!-- hint -->
+$R$ chỉ đọc được số theo {{ src_name }}. Còn $X'$?
+<!-- /hints -->

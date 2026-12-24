@@ -53,6 +53,6 @@ $$
 
 Cả hai phải chính xác.
 
-## Ghi chú
-
-Có hai điều kiện chứa phần tử còn thiếu của $r_2$ mà không chứa ẩn nào khác: độ dài của cột này, và góc vuông giữa nó với cột thứ nhất. Một điều kiện chưa cho biết dấu, còn điều kiện kia thì có.
+<!-- hints -->
+Điều gì ràng buộc $r_2$ với $r_1$?
+<!-- /hints -->

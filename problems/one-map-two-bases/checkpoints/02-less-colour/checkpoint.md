@@ -39,6 +39,10 @@ $$
 
 Both must be exact.
 
+<!-- hints -->
+Which matrix meets the pixel first?
+<!-- /hints -->
+
 ## Note
 
 You can test your $A$. A grey pixel has no chroma, so nothing about it should change: $A$ must send $(1, 1, 1)$ to $(1, 1, 1)$.
