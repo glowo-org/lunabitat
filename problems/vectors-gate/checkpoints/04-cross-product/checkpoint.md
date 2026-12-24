@@ -14,9 +14,9 @@ $$
 
 ![Your triangle and the camera $E$ (teal).](figure:normal_givens)
 
-Two arrows of length 1 stand at a right angle to the plane of the triangle, one on each side of it. The camera is not in that plane, so exactly one of the two arrows points to the camera's side. That arrow is the **normal** $n$ of this checkpoint.
+Two arrows of length 1 stand at a right angle to the plane of the triangle, one on each side of it. The **normal** $n$ of this checkpoint is the one that points to the camera's side.
 
 ## What to submit
 
-- $n$: of length 1, at a right angle to the plane of the triangle, pointing to the side of the plane where the camera is. Its $x$, $y$ and $z$ entries go from top to bottom.
+- The normal $n$: its $x$, $y$ and $z$ entries, from top to bottom.
 - The area of the triangle.

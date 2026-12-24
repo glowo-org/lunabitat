@@ -1,22 +1,16 @@
-## Kết quả cho thấy điều gì
+## Một địa chỉ trong mặt phẳng
 
-![Mặt phẳng chứa tam giác của bạn, trải phẳng trên trang, cùng lưới ô mà hai cạnh vẽ ra. Từ $A$: ${{ s_tex }}$ lần dọc theo $B - A$ (xanh lam), rồi ${{ t_tex }}$ lần dọc theo $C - A$ (cam), tới $P$.](figure:combination_walk)
+![Mặt phẳng chứa tam giác của bạn, trải phẳng trên trang, và đường đi từ $A$ tới $P$: trước hết dọc theo $B - A$ (xanh dương), rồi dọc theo $C - A$ (cam).](figure:combination_walk)
+
+Bắt đầu từ $A$. Đi ${{ s_tex }}$ lần cạnh $B - A = ({{ show.e1 | join(', ') }})$, rồi ${{ t_tex }}$ lần cạnh $C - A = ({{ show.e2 | join(', ') }})$, và bạn tới $P = ({{ P_tex | join(', ') }})$.{% if s[0] < 0 or t[0] < 0 %} Số âm nghĩa là bạn đi ngược chiều mũi tên.{% endif %}
+
+Vậy $s$ và $t$ là một địa chỉ của $P$ trong mặt phẳng chứa tam giác. Hai số ấy cho biết $P$ ở đâu, không kém gì ba toạ độ của nó.
 
 {% if mode == "forward" -%}
-Từ $A$, bạn đã đi ${{ s_tex }}$ lần{% if s[0] < 0 %} (đi lùi, vì số này âm){% endif %} dọc theo cạnh $B - A = ({{ show.e1 | join(', ') }})$ và ${{ t_tex }}$ lần{% if t[0] < 0 %} (đi lùi, vì số này âm){% endif %} dọc theo cạnh $C - A = ({{ show.e2 | join(', ') }})$. Bạn tới điểm $P = ({{ P_tex | join(', ') }})$.
-
-Vậy hai con số này là một địa chỉ của $P$ trong mặt phẳng chứa tam giác. Chúng cho biết $P$ ở đâu, rõ ràng không kém ba toạ độ của nó.
-
-Một lượt làm bài khác có thể hỏi theo chiều ngược lại: cho $P$, và bạn tìm $s$ và $t$.
+Lỗi hay gặp ở đây là xuất phát từ gốc toạ độ. Hai cạnh chỉ cho biết từ $A$ phải đi tiếp thế nào, nên bạn phải cộng cả chính $A$ nữa.
 {%- else -%}
-$s = {{ s_tex }}$ và $t = {{ t_tex }}$: từ $A$, đi đúng chừng ấy lần dọc theo cạnh $B - A = ({{ show.e1 | join(', ') }})$ và dọc theo cạnh $C - A = ({{ show.e2 | join(', ') }})$, bạn tới $P$.
-
-Hai trong ba phương trình toạ độ là đủ để tìm hai con số, và phương trình thứ ba cũng khớp. Chính sự khớp đó là ý nghĩa của câu "$P$ nằm trong mặt phẳng". Với một điểm nằm ngoài mặt phẳng, không có cặp $s$, $t$ nào thoả cả ba phương trình.
-
-Một lượt làm bài khác có thể hỏi theo chiều ngược lại: cho $s$ và $t$, và bạn tìm $P$.
+Lỗi hay gặp ở đây là xuất phát từ gốc toạ độ. Đường đi dọc theo hai cạnh dẫn từ $A$ tới $P$, nên hãy lấy $P$ trừ $A$ trước khi tìm $s$ và $t$.
 {%- endif %}
-
-Có hai lỗi hay gặp ở đây. Lỗi thứ nhất là nhầm hai con số: $s$ đi với $B - A$, còn $t$ đi với $C - A$. Lỗi thứ hai là xuất phát từ gốc toạ độ: đường đi bắt đầu ở $A$, nên hãy trừ $A$ đi trước khi tổ hợp, rồi cộng lại sau.
 
 Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho nó là *Mixing Two Colours*.
 

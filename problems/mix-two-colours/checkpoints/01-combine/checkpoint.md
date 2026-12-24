@@ -10,14 +10,10 @@ $$
 u = \begin{bmatrix} u_x \\ u_y \end{bmatrix}
 $$
 
-The column and the arrow are the same vector. You compute with the numbers, and the arrow shows you what the computation did.
-
 You can do two things with vectors.
 
-- **Scale.** Multiply a vector by a number $c$, and every entry is multiplied by $c$. The arrow gets $c$ times as long, and a negative $c$ makes it point the opposite way.
+- **Scale.** Multiply every entry by a number $c$. The arrow gets $c$ times as long, and a negative $c$ makes it point the opposite way.
 - **Add.** Add two vectors entry by entry. With arrows: walk along $u$, then walk along $v$ from where you stopped.
-
-![Left: $u$, $3u$ and $-u$ lie on one line. Right: walk along $u$, then along $v$, and you reach $u + v$.](figure:scale_and_add)
 
 Do both at once, and you get a **linear combination** of $u$ and $v$:
 
@@ -25,7 +21,7 @@ $$
 a\,u + b\,v
 $$
 
-The numbers $a$ and $b$ are its **coefficients**. Read it as a walk: $a$ steps along $u$, then $b$ steps along $v$. A negative coefficient means steps backwards.
+The numbers $a$ and $b$ are its **coefficients**. Read it as a walk: $a$ steps along $u$, then $b$ steps along $v$, where one step is the whole arrow. A negative coefficient means steps backwards.
 
 For example, take $u = (2, 1)$ and $v = (1, -3)$, written as rows here to save space. Then
 
@@ -33,7 +29,7 @@ $$
 3u - 2v = \begin{bmatrix} 6 \\ 3 \end{bmatrix} - \begin{bmatrix} 2 \\ -6 \end{bmatrix} = \begin{bmatrix} 4 \\ 9 \end{bmatrix}
 $$
 
-![The same sum as a walk: three steps along $u$ take you to $(6, 3)$, then two steps backwards along $v$ take you to $(4, 9)$.](figure:example_walk)
+![The same sum as a walk: three steps along $u$, then two steps backwards along $v$.](figure:example_walk)
 
 ## Task
 

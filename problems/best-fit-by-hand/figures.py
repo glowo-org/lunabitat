@@ -2,7 +2,7 @@
 
 One colour for one role on every page: blue is the column a fit scales (a, the x column), orange the
 measured vector b and the column of ones, green is the fit (g a, the fitted line, a fitted value),
-purple a leftover, red a mistake, gray a guide. Measured points are ink. Briefs draw the givens
+purple a leftover, gray a guide. Measured points are ink. Briefs draw the givens
 only: a fit and its leftovers are drawn on after pages.
 
 The fixed examples are no variant's numbers: the patch of the example has two pixels (a variant's
@@ -11,7 +11,7 @@ has four), the line of the example three points (a variant's has four).
 import math
 from fractions import Fraction
 
-from draw import Plane, Widget, canvas, fit, grey, matrix, row, tick_step
+from draw import Plane, canvas, fit, grey, matrix, row, tick_step
 
 EXAMPLE_A, EXAMPLE_B = (2, 1), (5, 5)             # the two-pixel patch of checkpoint 1: g = 3, no variant's gain
 EXAMPLE_POINTS = [(0, 1), (1, 1), (2, 4)]          # the three points of checkpoints 2 and 3: y = 3/2 x + 1/2
@@ -20,14 +20,9 @@ SCATTER_PAIRS = ((0, 4), (1, 3), (0, 2))           # the pairs of them a gray li
 # the words drawn inside figures and written into sentences, by page language (D-021)
 WORDS = {
     "en": {"photo": "photo {}", "pixel 1": "pixel 1", "pixel 2": "pixel 2", "counts": ("four", "five"),
-           "rest": ("At the fourth sample its leftover is {}.", "At the other two samples its leftovers are {}."), "sums": "sums", "ratios": "ratios",
-           "gain": "gain", "squares": "sum of squares", "leftover": "the leftover",
-           "distance": "distance to the line", "about": "about {}", "or about": "{}, about {}", "and": "and"},
+           "leftover": "the leftover", "distance": "distance to the line", "or about": "{}, about {}", "and": "and"},
     "vi": {"photo": "ảnh {}", "pixel 1": "điểm ảnh 1", "pixel 2": "điểm ảnh 2", "counts": ("bốn", "năm"),
-           "rest": ("Ở mẫu thứ tư, phần dư của mặt phẳng này là {}.", "Ở hai mẫu còn lại, phần dư của mặt phẳng này lần lượt là {}."),
-           "sums": "tổng", "ratios": "tỉ số", "gain": "độ lợi", "squares": "tổng bình phương",
-           "leftover": "phần dư", "distance": "khoảng cách", "about": "khoảng {}",
-           "or about": "{}, khoảng {}", "and": "và"},
+           "leftover": "phần dư", "distance": "khoảng cách", "or about": "{}, khoảng {}", "and": "và"},
 }
 
 
@@ -41,8 +36,7 @@ def _gain(p):
     a, b = p["a"], p["b"]
     g = _dot(a, b) / _dot(a, a)
     return {"a": a, "b": b, "g": g, "left": [y - g * x for x, y in zip(a, b)],
-            "ratio": Fraction(sum(b), sum(a)), "mean": sum(Fraction(y, x) for x, y in zip(a, b)) / len(a),
-            "back": _dot(a, b) / _dot(b, b)}
+            "ratio": Fraction(sum(b), sum(a))}
 
 
 def _squares(a, b, g):
@@ -75,17 +69,6 @@ def _plane(pix, dis):
     left = [d - (u * x + v * y + h) for (x, y), d in zip(pix, dis)]
     return {"u": u, "v": v, "h": h, "left": left, "centroid": (cx, cy, cd),
             "sums": {"sxx": sxx, "sxy": sxy, "syy": syy, "sxd": sxd, "syd": syd}}
-
-
-def _through_three(pix, dis):
-    """The plane that passes through three samples exactly (Cramer's rule)."""
-    M = [[Fraction(x), Fraction(y), Fraction(1)] for x, y in pix]
-
-    def det(m):
-        return (m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
-                + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]))
-
-    return [det([[dis[i] if j == k else M[i][j] for j in range(3)] for i in range(3)]) / det(M) for k in range(3)]
 
 
 # ---- how a number is written: in a formula (LaTeX) and inside a figure (plain)
@@ -210,31 +193,6 @@ def two_patches(p, lang="en"):
     return f
 
 
-def _pairs_plane(p, room=300):
-    """The plane of the pairs (a_i, b_i), from the origin, and the pairs with the pixels at each."""
-    a, b = p["a"], p["b"]
-    x, y, s = fit([(0, 0)] + list(zip(a, b)), room=room, high=30, low=12, clear=22)
-    f = Plane((min(x[0], -1), x[1]), (min(y[0], -1), y[1]), scale=s, pad=24)
-    step = tick_step(s)
-    f.grid(step).axes(names=("a", "b"))
-    f.numbers(step)
-    at = {}
-    for k, q in enumerate(zip(a, b)):
-        at.setdefault(q, []).append(str(k + 1))
-    return f, at
-
-
-def pairs(p, lang="en"):
-    """Each pixel as the point (a_i, b_i). No line: the gain is asked for."""
-    f, at = _pairs_plane(p)
-    for q in at:
-        f.point(q, r=4.2)
-    for q, names in at.items():
-        text = ", ".join(names)
-        f.label(q, text, "ink", **f.place(q, text, list(at), dist=12))
-    return f
-
-
 def shortest_leftover(p, lang="en"):
     """The two-pixel example: the multiples g a on a line, b off it, and three leftovers."""
     w = WORDS[lang]
@@ -262,10 +220,16 @@ def shortest_leftover(p, lang="en"):
 
 
 def gain_line(p, lang="en"):
-    """The pairs again, the line b = g a through the origin and the leftovers along b."""
-    f, at = _pairs_plane(p)
-    t = _gain(p)
-    g = t["g"]
+    """Each pixel as the point (a_i, b_i), the line b = g a through the origin and the leftovers along b."""
+    a, b, g = p["a"], p["b"], _gain(p)["g"]
+    x, y, s = fit([(0, 0)] + list(zip(a, b)) + [(v, float(g * v)) for v in a], room=300, high=30, low=12, clear=22)
+    f = Plane((min(x[0], -1), x[1]), (min(y[0], -1), y[1]), scale=s, pad=24)
+    step = tick_step(s)
+    f.grid(step).axes(names=("a", "b"))
+    f.numbers(step)
+    at = {}
+    for k, q in enumerate(zip(a, b)):
+        at.setdefault(q, []).append(str(k + 1))
     f.line((0, 0), (1, g), "green", width=2)
     for q in at:
         f.segment((q[0], g * q[0]), q, "purple", width=2.6)
@@ -275,61 +239,6 @@ def gain_line(p, lang="en"):
     for q, names in at.items():
         text = ", ".join(names)
         f.label(q, text, "ink", **f.place(q, text, list(at) + lines, dist=12))
-    return f
-
-
-def drag_the_patch(p, lang="en"):
-    """The two-pixel example to hold: drag b (or a) and watch the shadow g a and the leftover."""
-    a, b = list(EXAMPLE_A), list(EXAMPLE_B)
-    reach = 7
-    shadow = [float(_dot(a, b) / _dot(a, a)) * t for t in a]
-    fallback = Plane(x=(-reach, reach), y=(-reach, reach), scale=22, pad=14)
-    fallback.grid().axes()
-    fallback.segment(b, shadow, "gray", width=1.2, dashed=True)
-    fallback.vector(shadow, "purple", width=4.5)
-    fallback.vector(a, "blue", width=2.6).vector(b, "orange", width=2.6)
-    return Widget("vectors", {"a": a, "b": b, "range": reach, "snap": 0.5, "show": ["projection"],
-                              "names": ["a", "b"]}, fallback, lang)
-
-
-def sum_of_squares(p, lang="en"):
-    """The sum of squared leftovers against the gain: a parabola, lowest at g; the two other gains on it."""
-    w = WORDS[lang]
-    t = _gain(p)
-    a, b, g = t["a"], t["b"], t["g"]
-    marks = [(t["ratio"], w["sums"]), (t["mean"], w["ratios"])]
-    reach = max(abs(float(v - g)) for v, _ in marks)
-    half = max(1.7 * reach, 0.12)
-    low, top = float(_squares(a, b, g)), float(_squares(a, b, g + Fraction(half)))
-    base = low - 0.45 * (top - low)          # the axis of the gains is drawn below the lowest point, not at 0
-    W, H, left, right, up, down = 400, 250, 56, 20, 34, 46
-    f = canvas(W, H)
-
-    def at(gain, s):
-        return (left + (float(gain) - float(g) + half) / (2 * half) * (W - left - right),
-                H - down - (s - base) / (top - base) * (H - up - down))
-
-    f.segment((left, H - down), (W - right, H - down), "gray", width=1.2)
-    f.segment((left, H - down), (left, up - 8), "gray", width=1.2)
-    f.note((W - right, H - down), w["gain"], offset=(0, 30), anchor="end")
-    f.note((left, up - 8), w["squares"], offset=(-30, -12), anchor="start")
-    curve = [at(float(g) - half + 2 * half * k / 80, float(_squares(a, b, float(g) - half + 2 * half * k / 80)))
-             for k in range(81)]
-    for u, v in zip(curve, curve[1:]):
-        f.segment(u, v, "ink", width=1.8)
-    bottom = at(g, low)
-    f.segment(bottom, (bottom[0], H - down), "green", width=1.4, dashed=True)
-    f.segment(bottom, (left, bottom[1]), "green", width=1.4, dashed=True)
-    f.note((bottom[0], H - down), _num(g), "green", offset=(0, 13))
-    f.note((left, bottom[1]), _num(Fraction(low).limit_denominator(1000)), "green", offset=(-7, 0), anchor="end")
-    spots = [at(v, float(_squares(a, b, v))) for v, _ in marks]
-    for spot in spots:
-        f.point(spot, color="red", r=4, hollow=True)
-    f.point(bottom, color="green", r=4.5)
-    for spot, (v, name) in zip(spots, marks):
-        guides = [(bottom, (bottom[0], H - down)), (bottom, (left, bottom[1]))]
-        f.label(spot, name, "red", upright=True,
-                **f.place(spot, name, [bottom] + spots + list(zip(curve, curve[1:])) + guides, dist=12))
     return f
 
 
@@ -484,15 +393,9 @@ def _show_gain(p, w):
     a, b, g, left = t["a"], t["b"], t["g"], t["left"]
     return {
         "ab": int(_dot(a, b)), "aa": int(_dot(a, a)), "ab_work": _products(a, b), "aa_work": _squared(a),
-        "g": _tex(g), "g_work": _ratio(int(_dot(a, b)), int(_dot(a, a))),
-        "ga": _texs([g * x for x in a]), "left": _texs(left), "check": _products(a, left),
-        "asks": _inline([Fraction(y, x) for x, y in zip(a, b)], w),
-        "ratio_work": _ratio(sum(b), sum(a)),
-        # the mean of the ratios: exact while its denominator is small, else a decimal that differs from g
-        "mean": f"${_tex(t['mean'])}$" if t["mean"].denominator <= 20 else w["about"].format(f"${_approx(t['mean'], g)}$"),
-        "back_work": _ratio(int(_dot(a, b)), int(_dot(b, b))), "inverse": _tex(1 / g),
+        "g_work": _ratio(int(_dot(a, b)), int(_dot(a, a))), "left": _texs(left), "check": _products(a, left),
+        "asks": _inline([Fraction(y, x) for x, y in zip(a, b)], w), "ratio_work": _ratio(sum(b), sum(a)),
         "sse": _decimal_too(_squares(a, b, g), w), "sse_ratio": _approx(_squares(a, b, t["ratio"]), _squares(a, b, g)),
-        "sse_mean": _approx(_squares(a, b, t["mean"]), _squares(a, b, g)),
         "b_sum": _terms(b), "mean_b": _tex(Fraction(sum(b), len(b))),
     }
 
@@ -504,59 +407,39 @@ def _show_line(p, w):
     sx, sy, n = sum(xs), sum(ys), len(xs)
     two_m = Fraction(ys[-1] - ys[0], xs[-1] - xs[0])
     two_q = ys[0] - two_m * xs[0]
-    slopes = [Fraction(ys[i + 1] - ys[i], xs[i + 1] - xs[i]) for i in range(n - 1)]
     return {
-        "eqs": [_formula([x, 1], ("m", "q")) + f" &= {y}" for x, y in zip(xs, ys)],
-        "A": [[x, 1] for x in xs], "N": _texs(N), "r": _texs(r),
+        "N": _texs(N), "r": _texs(r),
         "system": [_formula(N[0], ("m", "q")) + f" &= {_tex(r[0])}", _formula(N[1], ("m", "q")) + f" &= {_tex(r[1])}"],
-        "sxx": int(N[0][0]), "sx": sx, "sxy": int(r[0]), "sy": sy,
-        "sxx_work": _squared(xs), "sx_work": _terms(xs), "sxy_work": _products(xs, ys), "sy_work": _terms(ys),
-        "swapped": _texs([[n, sx], [sx, N[0][0]]]), "sx_squared": sx * sx, "sx_sy": sx * sy,
-        "m": _tex(m), "q": _tex(q), "formula": _formula([m, q], ("x", "")),
-        "rows": [{"x": x, "y": y, "fit": _tex(m * x + q), "left": _tex(e)} for x, y, e in zip(xs, ys, left)],
+        "sxx": int(N[0][0]), "sx": sx, "sxx_work": _squared(xs), "sx_squared": sx * sx,
+        "formula": _formula([m, q], ("x", "")),
         "sse": _tex(t["sse"]), "sse_work": _squared(left), "left_sum": _terms(left), "left_x": _products(xs, left),
         "centroid": [_tex(Fraction(sx, n)), _tex(Fraction(sy, n))],
         "two_formula": _formula([two_m, two_q], ("x", "")),
         "two_sse": _tex(sum((y - (two_m * x + two_q)) ** 2 for x, y in zip(xs, ys))),
-        "slopes": _inline(slopes, w), "slope_mean": _tex(sum(slopes) / len(slopes)),
-        "even": len({xs[i + 1] - xs[i] for i in range(n - 1)}) == 1,
-        "square_distances": _tex(t["sse"] / (1 + m * m)), "one_plus": _tex(1 + m * m),
     }
 
 
 def _show_plane(p, w):
     pix, dis, Q = p["pix"], p["dis"], p["Q"]
-    n = len(pix)
     t = _plane(pix, dis)
-    u, v, h, left = t["u"], t["v"], t["h"], t["left"]
+    u, v, h = t["u"], t["v"], t["h"]
     cx, cy, cd = t["centroid"]
     s = t["sums"]
     A = [[x, y, 1] for x, y in pix]
     N = [[sum(r[i] * r[j] for r in A) for j in range(3)] for i in range(3)]
     r = [sum(row_[i] * d for row_, d in zip(A, dis)) for i in range(3)]
-    three = _through_three(pix[:3], dis[:3])
-    misses = [d - (three[0] * x + three[1] * y + three[2]) for (x, y), d in zip(pix[3:], dis[3:])]
     names = ("u", "v", "h")
     return {
-        "A": A, "N": N, "r": r, "third": _formula(N[2], names) + f" = {r[2]}",
-        "u": _tex(u), "v": _tex(v), "h": _tex(h), "plane": _texs([u, v, h]),
+        "N": N, "r": r, "third": _formula(N[2], names) + f" = {r[2]}", "h": _tex(h),
         "formula": _formula([u, v, h], ("x", "y", "")),
         "at_q": _tex(u * Q[0] + v * Q[1] + h),
         "at_q_work": rf"{_bracket(u)} \cdot {Q[0]} + {_bracket(v)} \cdot {Q[1]} + {_bracket(h)}",
-        "rows": [{"x": x, "y": y, "d": d, "fit": _tex(u * x + v * y + h), "left": _tex(e),
-                  "dx": _tex(x - cx), "dy": _tex(y - cy), "dd": _tex(d - cd)} for (x, y), d, e in zip(pix, dis, left)],
-        "sse": _tex(_dot(left, left)), "left_sum": _terms(left),
+        "rows": [{"x": x, "y": y, "d": d, "dx": _tex(x - cx), "dy": _tex(y - cy), "dd": _tex(d - cd)}
+                 for (x, y), d in zip(pix, dis)],
         "cx": _tex(cx), "cy": _tex(cy), "cd": _tex(cd), "centroid_eq": _formula([cx, cy, 1], names) + f" = {_tex(cd)}",
-        "sxx": _tex(s["sxx"]), "sxy": _tex(s["sxy"]), "syy": _tex(s["syy"]), "sxd": _tex(s["sxd"]), "syd": _tex(s["syd"]),
         "centred": [_formula([s["sxx"], s["sxy"]], ("u", "v")) + f" &= {_tex(s['sxd'])}",
                     _formula([s["sxy"], s["syy"]], ("u", "v")) + f" &= {_tex(s['syd'])}"],
-        "u_alone_work": _ratio(int(s["sxd"]), int(s["sxx"])),
-        "u_work": _ratio(int(s["sxd"]), int(s["sxx"])), "v_work": _ratio(int(s["syd"]), int(s["syy"])),
-        "h_negative": h < 0,
         "h_work": rf"{_tex(cd)} - {_bracket(u)} \cdot {_tex(cx)} - {_bracket(v)} \cdot {_tex(cy)}",
-        "three_formula": _formula(three, ("x", "y", "")),
-        "three_at_q": _tex(three[0] * Q[0] + three[1] * Q[1] + three[2]),
-        "rest": w["rest"][n - 4].format(_inline(misses, w)),
     }
 
 

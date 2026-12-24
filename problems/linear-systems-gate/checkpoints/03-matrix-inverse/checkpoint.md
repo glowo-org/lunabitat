@@ -14,7 +14,7 @@ $$
 
 It sends the point $z$ of the source to $A z + t$ in the output, with $A$ in the first two columns of $G$ and $t$ in the last.
 
-To draw the output image, a loop goes over the pixels of the output. For each pixel it needs the point of the source where it reads the colour. So it works with the map that **undoes** the warp. That map has a matrix of the same shape as $G$, read the same way:
+To draw the output image, a loop goes over its pixels. For each pixel it needs the point of the source where it reads the colour, so it works with the map that **undoes** the warp. The matrix of that map has the shape of $G$ and is read the same way:
 
 $$
 N = \begin{bmatrix} B & s \end{bmatrix} \qquad \text{sends the point } w \text{ of the output to } \quad B w + s \quad \text{in the source}
@@ -24,5 +24,5 @@ $$
 
 ## What to submit
 
-- $N$, entry by entry as you would write it on paper: the form shows two rows of three boxes.
+- $N$, entry by entry as you would write it on paper.
 - The point of the source that the warp sends to the output pixel $w = ({{ pixel | join(", ") }})$: its $x$ coordinate in the top box, its $y$ coordinate in the bottom box.

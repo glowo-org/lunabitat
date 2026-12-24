@@ -41,6 +41,7 @@ gate: linear-systems-gate
 
 goal: express vectors and maps in another basis, recognise orthogonal matrices, and orthogonalise a set of vectors.
 read: 3Blue1Brown "Change of basis"; VMLS "Linear independence"; 18.06 lectures 9, 14, 17.
+gate: orthogonality-gate
 
 - basis: linear independence, basis, dimension and coordinates in a basis · after: rank-nullspace
 - change-of-basis: changing coordinates; similar matrices P⁻¹AP as one map seen in two bases · after: basis, matrix-inverse
@@ -51,6 +52,7 @@ read: 3Blue1Brown "Change of basis"; VMLS "Linear independence"; 18.06 lectures 
 
 goal: fit an overdetermined system in the least-squares sense, see the answer as a projection, and solve it stably.
 read: VMLS "Least squares", "Least squares data fitting", "Multi-objective least squares"; 18.06 lectures 15–16.
+gate: least-squares-gate
 
 - least-squares: ordinary least squares and the normal equations · after: rank-nullspace, transpose
 - projection-matrix: projection onto a column space; the residual is orthogonal to the columns · after: least-squares, vector-projection

@@ -18,7 +18,7 @@ A shadow changes only $V$. Red sits at both ends, near 0 and near 360. For gray 
 
 - $V = \max$, sáng bao nhiêu.
 - $S = (\max - \min) / \max$, thuần bao nhiêu. Màu xám có $S = 0$.
-- $H$ là một góc: đỏ 0, xanh lục 120, xanh lam 240. Bắt đầu từ kênh lớn nhất rồi đi về phía kênh lớn thứ hai một góc $60 \cdot (\mathrm{mid} - \min) / (\max - \min)$.
+- $H$ là một góc: đỏ 0, xanh lá 120, xanh dương 240. Bắt đầu từ kênh lớn nhất rồi đi về phía kênh lớn thứ hai một góc $60 \cdot (\mathrm{mid} - \min) / (\max - \min)$.
 
 Bóng râm chỉ làm đổi $V$. Màu đỏ nằm ở cả hai đầu, gần 0 và gần 360. Với điểm ảnh xám, sắc độ không có nghĩa.
 

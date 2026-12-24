@@ -15,17 +15,15 @@ $$
 
 and its elimination is on your paper: the multipliers were ${{ show.l21 }}$, ${{ show.l31 }}$ and ${{ show.l32 }}$.
 
-## Two frames
-
 In two later frames the matcher gives all three disparities:
 
 $$
 \text{frame A:} \quad b_A = {{ da | tex }} \qquad\qquad \text{frame B:} \quad b_B = {{ db | tex }}
 $$
 
-In one of the two frames, the three pixels look at one flat surface, and $Sq = b$ has solutions. In the other frame they look across an edge, such as the rim of a table, and no plane $d = u\,x + v\,y + h$ fits the three samples. The page does not say which frame is which.
+In one of the two frames, the three pixels look at one flat surface, and $Sq = b$ has solutions. In the other they look across an edge, such as the rim of a table, and no plane $d = u\,x + v\,y + h$ fits the three samples. The page does not say which frame is which.
 
-## All the solutions at once
+## From one solution to others
 
 Suppose that $q_0$ is a solution, $S q_0 = b$, and that $n$ is in the null space of $S$. Then
 
@@ -33,17 +31,7 @@ $$
 S\,(q_0 + n) = S q_0 + S n = b + 0 = b
 $$
 
-so $q_0 + n$ is a solution as well. And there are no others: if $q_1$ is any solution, then $S\,(q_1 - q_0) = b - b = 0$, so $q_1$ is $q_0$ plus a vector of the null space. In short,
-
-$$
-\text{all the solutions of } Sq = b \;=\; \text{one solution} \;+\; \text{the null space of } S
-$$
-
-The one solution can be any solution you have found. The null space belongs to $S$ alone: the right-hand side has no say in it.
-
-## A fourth sample
-
-In the frame that a plane fits, the matcher gives one more sample: the pixel $Q = ({{ Q | join(', ') }})$ has disparity ${{ dq }}$. Of all the planes through the three samples of that frame, one passes through this fourth sample too.
+so $q_0 + n$ is a solution as well, and many planes pass through the three samples. In the frame that a plane fits, the matcher gives one more sample: the pixel $Q = ({{ Q | join(', ') }})$ has disparity ${{ dq }}$. Only one of those planes passes through it too.
 
 ![The four pixels in the image, $y$ down: $p_1$, $p_2$ and $p_3$, and $Q$.](figure:four_samples)
 
@@ -59,6 +47,12 @@ In the frame that a plane fits, the matcher gives one more sample: the pixel $Q 
 - The basis of the second: each vector on a row of its own, its three entries separated by spaces. Any basis passes.
 - The plane of the third: $u$ in the top box, $v$ in the middle, $h$ in the bottom.
 
-## Note
+<!-- hints -->
+Your old multipliers, on $b_A$ and $b_B$?
 
-Take a right-hand side through the three row operations of checkpoint 3, without exchanging or rescaling a row. The gap is what its last row is left with: $0 = \text{gap}$.
+<!-- hint -->
+In the last row, $0$ equals what?
+
+<!-- hint -->
+For $Q$: from one plane that fits, how far along $n$?
+<!-- /hints -->

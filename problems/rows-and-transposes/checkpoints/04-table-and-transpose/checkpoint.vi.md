@@ -4,7 +4,7 @@ label_G: "$D^\top D$ với $D = {{ D | tex }}$: mỗi hàng một dòng, các ph
 ---
 Một bảng không nhất thiết phải chứa điểm. Số đo loại nào cũng được đưa vào bảng theo cùng một cách: mỗi hàng một mẫu (sample), mỗi cột một đại lượng đo. Bảng $D$ của bạn có ba mẫu, mỗi mẫu hai số.
 
-![Bảng $D$ của bạn. Hai cột của nó là $d_1$ (xanh lam), mọi giá trị của đại lượng thứ nhất, và $d_2$ (cam), mọi giá trị của đại lượng thứ hai.](figure:samples)
+![Bảng $D$ của bạn. Hai cột của nó là $d_1$ (xanh dương), mọi giá trị của đại lượng thứ nhất, và $d_2$ (cam), mọi giá trị của đại lượng thứ hai.](figure:samples)
 
 ## Nhiệm vụ
 

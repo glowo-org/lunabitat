@@ -2,9 +2,8 @@
 
 One colour for one role on every page: blue is the first basis vector of a pair (u, the x axis of
 a camera), orange the second (v, the y axis), teal the third (the z axis); purple is a shape that
-a map carries (a cell of a grid) and what belongs to the map itself (the axis of a turn); green is a
-point that a map carries (q and where it lands); gray marks guides and what was there before
-(dashed). The colour figures of checkpoints 1 and 2 are drawn in ink: there red, green and blue
+a map carries (a cell of a grid); green is a point that a map carries (q and where it lands); gray
+marks guides and what was there before (dashed). The colour figures of checkpoints 1 and 2 are drawn in ink: there red, green and blue
 are the data (the channels of a pixel, the swatches), and the coordinates of a pixel in another
 basis are gray bars. In the matrix figure of checkpoint 3 a row keeps its colour when its entries
 move, and an entry that changed its sign is red.
@@ -12,17 +11,15 @@ move, and an entry that changed its sign is red.
 Briefs draw the givens only: neither a coordinate, nor a converted pixel, nor a converted
 rotation, nor where the basis vectors or the point of checkpoint 4 land.
 """
-import math
 from fractions import Fraction
 
 from draw import Camera, Plane, Space, bar_scale, bars, canvas, fit, matrix, rgb, row, tick_step
 
 # fixed example numbers, none of them a variant's (variants.py keeps them out)
-YCOCG = [[1, 1, -1], [1, 0, 1], [1, -1, -1]]     # the worked example of checkpoint 1: its basis as columns
 EX_PIXEL = (0.8, 0.45, 0.2)                      # the pixel of checkpoint 2's strip, as fractions of full light
-EX_LUMA = (0.25, 0.5, 0.25)
+EX_LUMA = (0.25, 0.5, 0.25)                      # its luma weights (YCoCg's)
 EX_FACTORS = (0, 0.25, 0.75, 1, 1.5)             # none of the variants' 1/2, 2, 3, -1
-OVERVIEW_A = [[3, -2], [-1, 2]]                  # the map of the overview and of checkpoint 4's example
+OVERVIEW_A = [[3, -2], [-1, 2]]                  # the map of the overview
 OVERVIEW_U, OVERVIEW_V = (1, 1), (-2, 1)         # its own basis: A u = u, A v = 4 v
 OVERVIEW_D = [[1, 0], [0, 4]]                    # so this is its matrix in that basis
 
@@ -35,17 +32,13 @@ AXES = {
 NAMES = {"cv": "OpenCV", "gl": "OpenGL", "ros": "ROS"}  # names of software: the same in every language
 
 WORDS = {
-    "en": {"pixel_x": "your pixel $x$", "pixel_y": "your pixel $y$", "rgb": "RGB", "coordinates": "luma and chroma",
-           "less": "less", "more": "more", "luma": "luma {v}",
+    "en": {"less": "less", "more": "more",
            "in_rgb": "RGB", "in_basis": "luma, chroma", "scaled": "chroma × {s}", "back": "RGB again",
-           "before": "before", "after": "after",
            "squared": "on squared paper", "ruled": "on paper ruled along $u$ and $v$",
            "right": "right", "left": "left", "up": "up", "down": "down", "forward": "forward",
            "backward": "backward"},
-    "vi": {"pixel_x": "điểm ảnh $x$ của bạn", "pixel_y": "điểm ảnh $y$ của bạn", "rgb": "RGB",
-           "coordinates": "độ sáng và sắc độ", "less": "ít hơn", "more": "nhiều hơn", "luma": "độ sáng {v}",
-           "in_rgb": "RGB", "in_basis": "độ sáng, sắc độ", "scaled": "sắc độ × {s}", "back": "lại RGB",
-           "before": "trước", "after": "sau",
+    "vi": {"less": "ít hơn", "more": "nhiều hơn",
+           "in_rgb": "RGB", "in_basis": "độ sáng, sắc độ", "scaled": "sắc độ × {s}", "back": "về lại RGB",
            "squared": "trên giấy kẻ ô vuông", "ruled": "trên giấy kẻ dọc theo $u$ và $v$",
            "right": "sang phải", "left": "sang trái", "up": "lên", "down": "xuống", "forward": "về phía trước",
            "backward": "về phía sau"},
@@ -58,10 +51,6 @@ POINTS = {"cv": ("right", "down", "forward"), "gl": ("right", "up", "backward"),
 
 def _apply(M, v):
     return [sum(m * t for m, t in zip(r, v)) for r in M]
-
-
-def _mul(A, B):
-    return [[sum(A[i][k] * B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
 
 
 def _T(A):
@@ -122,11 +111,11 @@ def two_grids(p, lang="en"):
 
 # ---- checkpoint 1: into luma and chroma
 
-def _axis_strips(P, lang="en"):
-    """The three basis vectors of a luma-chroma space as strips of swatches: along the grey axis from
-    dark to light, along a chroma axis mid grey minus and plus the basis vector."""
+def your_axes(p, lang="en"):
+    """The three basis vectors of the variant's colour space (given) as strips of swatches: along the grey
+    axis from dark to light, along a chroma axis mid grey minus and plus the basis vector."""
     w = WORDS[lang]
-    cols = _T(P)
+    cols = _T(p["colour"]["P"])
     size, gap, left, pitch = 46, 6, 150, 70
     room = max(60, 20 + 8 * len(w["more"]))  # for the word at the right end of the arrow
     f = canvas(left + 5 * (size + gap) + room, 3 * pitch + 12)
@@ -148,32 +137,9 @@ def _axis_strips(P, lang="en"):
     return f
 
 
-def example_axes(p, lang="en"):
-    """The basis of YCoCg, the worked example."""
-    return _axis_strips(YCOCG, lang)
-
-
-def your_axes(p, lang="en"):
-    """The basis of the variant's colour space (given)."""
-    return _axis_strips(p["colour"]["P"], lang)
-
-
 def _coordinates(c, title, scale):
     """The coordinates of a pixel in another basis: gray bars, for they are no colours of light."""
     return bars(c, title, scale, names=("$c_1$", "$c_2$", "$c_3$"), colors="gray")
-
-
-def your_pixel(p, lang="en"):
-    """The pixel of checkpoint 1 (given), as a colour and as its three numbers."""
-    return bars(p["colour"]["x"], WORDS[lang]["pixel_x"], swatch=True)
-
-
-def two_lists(p, lang="en"):
-    """The same pixel as RGB numbers and as coordinates in the variant's basis."""
-    w = WORDS[lang]
-    x, c = p["colour"]["x"], p["colour"]["show"]["c"]
-    scale = bar_scale(x, c)
-    return row(bars(x, w["rgb"], scale, swatch=True), _coordinates(c, w["coordinates"], scale), between="=", gap=40)
 
 
 def recipe(p, lang="en"):
@@ -207,11 +173,6 @@ def saturation_strip(p, lang="en"):
     return f
 
 
-def second_pixel(p, lang="en"):
-    """The pixel of checkpoint 2 (given)."""
-    return bars(p["colour"]["y"], WORDS[lang]["pixel_y"], swatch=True)
-
-
 def in_act_back(p, lang="en"):
     """The pixel y through the three steps: into luma and chroma, the chroma scaled, back to RGB."""
     w = WORDS[lang]
@@ -228,18 +189,6 @@ def in_act_back(p, lang="en"):
                between="→", gap=26)
 
 
-def before_after(p, lang="en"):
-    """The pixel before and after, on one scale, with its luma as a dashed line: each bar's distance
-    from the line is multiplied by s."""
-    w = WORDS[lang]
-    sh, y = p["colour"]["show"], p["colour"]["y"]
-    out, luma = sh["out"], sh["luma_y"]
-    scale, white = bar_scale(y, out), max(y + out)
-    level = (luma, w["luma"].format(v=_num(luma)))
-    return row(bars(y, w["before"], scale, swatch=True, white=white, level=level),
-               bars(out, w["after"], scale, swatch=True, white=white, level=level), between="→", gap=40)
-
-
 # ---- checkpoint 3: two camera conventions
 
 VIEW = {"turn": -115, "tilt": 22}
@@ -252,56 +201,26 @@ def _space(v):
     return (v[0], v[2], v[1])
 
 
-def _camera(frame, arrow=None):
+def _camera(frame):
     """A camera as the pyramid of what it sees (its tip is the camera, the small triangle marks the top
-    of the image), with the three axes of a convention at its tip. `arrow` (a direction in (right, up,
-    forward)) adds one more arrow from the tip, in purple and a little longer than the axes."""
+    of the image), with the three axes of a convention at its tip."""
     reach = 1.7
     camera = Camera((0, 0, 0), [_space(v) for v in ((1, 0, 0), (0, -1, 0), (0, 0, 1))], size=1.1)
     ends = [tuple(reach * t for t in axis) for axis in AXES[frame]]
     drawn = camera.points + [_space(e) for e in ends]
-    if arrow:
-        size = math.sqrt(sum(t * t for t in arrow))
-        tip = tuple(2.2 * t / size for t in arrow)
-        drawn.append(_space(tip))
     f = Space((-2.4, 2.4), (-2.4, 2.4), (-2.4, 2.4), **VIEW, scale=70, pad=30, fit=drawn)
     lines = f.camera(camera) + [((0, 0, 0), _space(e)) for e in ends]
-    if arrow:
-        lines.append(((0, 0, 0), _space(tip)))
     for end, colour, name in zip(ends, AXIS_COLOURS, "xyz"):
         f.arrow((0, 0, 0), _space(end), colour, width=2.6)
         f.label(_space(end), name, colour, **f.place(_space(end), name, lines, dist=11))
-    if arrow:
-        f.arrow((0, 0, 0), _space(tip), "purple", width=2.4)
     f.point((0, 0, 0), color="ink", r=3.2)
     return f
-
-
-def example_conventions(p, lang="en"):
-    """The same camera with the axes of OpenCV and of OpenGL (the worked example)."""
-    return row(_camera("cv"), _camera("gl"), captions=[NAMES["cv"], NAMES["gl"]], gap=44)
 
 
 def your_conventions(p, lang="en"):
     """The same camera with the axes of the variant's two conventions (given)."""
     src, dst = p["pose"]["src"], p["pose"]["dst"]
     return row(_camera(src), _camera(dst), captions=[NAMES[src], NAMES[dst]], gap=44)
-
-
-def _turn_axis(N):
-    """A whole vector along the axis of the rotation N / den: what N - N^T holds, without a common factor."""
-    a = [N[2][1] - N[1][2], N[0][2] - N[2][0], N[1][0] - N[0][1]]
-    g = math.gcd(*(abs(t) for t in a)) or 1
-    return [t // g for t in a]
-
-
-def same_axis(p, lang="en"):
-    """The axis of the turn: one arrow in space, with its coordinates in the old axes and in the new ones."""
-    pose = p["pose"]
-    src, dst = pose["src"], pose["dst"]
-    a = _turn_axis(pose["N"])
-    physical = [sum(AXES[src][k][n] * a[k] for k in range(3)) for n in range(3)]  # a_x x + a_y y + a_z z
-    return row(_camera(src, physical), _camera(dst, physical), captions=[NAMES[src], NAMES[dst]], gap=44)
 
 
 def entries_move(p, lang="en"):
@@ -389,14 +308,11 @@ def own_before_after(p, lang="en"):
 
 def show(p, lang="en"):
     """The names of the two conventions of checkpoint 3 and the directions of their axes, in the page's
-    language, and the axis of the turn in both conventions; whether the map of checkpoint 4 lands the
-    cell on itself."""
+    language; whether the map of checkpoint 4 lands the cell on itself."""
     w = WORDS[lang]
     pose = p["pose"]
     src, dst = pose["src"], pose["dst"]
-    a = _turn_axis(pose["N"])
     return {"src_name": NAMES[src], "dst_name": NAMES[dst],
             "src_axes": [w[d] for d in POINTS[src]], "dst_axes": [w[d] for d in POINTS[dst]],
-            "turn_axis": a, "turn_axis_new": _apply(pose["show"]["S"], a),
             # checkpoint 4: a swap of u and v that lands the cell on itself, so the faint arrows lie under the new ones
             "own_same_cell": p["own"]["show"]["D"] == [[0, 1], [1, 0]]}

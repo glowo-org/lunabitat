@@ -10,9 +10,9 @@ $$
 A = ({{ A | join(', ') }}) \qquad B = ({{ B | join(', ') }}) \qquad C = ({{ C | join(', ') }})
 $$
 
-![Tam giác của bạn. Mũi tên xanh lam là $B - A$ và mũi tên cam là $C - A$: hai cạnh xuất phát từ $A$.{% if mode == "reverse" %} Điểm xanh lục là $P$.{% endif %}](figure:combination_givens)
+![Tam giác của bạn, với hai cạnh $B - A$ (xanh dương) và $C - A$ (cam) vẽ thành mũi tên.{% if mode == "reverse" %} Điểm xanh lá là $P$.{% endif %}](figure:combination_givens)
 
-Đứng ở $A$. Đi $s$ lần dọc theo cạnh $B - A$, rồi $t$ lần dọc theo cạnh $C - A$. Với đúng hai số $s$ và $t$, bạn tới được mọi điểm $P$ của mặt phẳng chứa tam giác:
+Chỉ cần chọn đúng hai số $s$ và $t$, bạn tới được bất kỳ điểm $P$ nào của mặt phẳng chứa tam giác:
 
 $$
 P = A + s\,(B - A) + t\,(C - A)
@@ -25,9 +25,9 @@ $$
 
 Điểm $P$: các toạ độ $x$, $y$ và $z$ của nó, từ trên xuống dưới.
 {%- else -%}
-Ở đây bạn biết đường đi kết thúc ở đâu: tại điểm $P = ({{ P_tex | join(', ') }})$, một điểm nằm trong mặt phẳng đó.
+Ở đây $P = ({{ P_tex | join(', ') }})$, một điểm của mặt phẳng đó.
 
 ## Cần nộp
 
-Hai số $s$ và $t$ của điểm $P$ này: $s$ nhân với $B - A$, và $t$ nhân với $C - A$.
+Hai số $s$ và $t$ của điểm $P$ này.
 {%- endif %}

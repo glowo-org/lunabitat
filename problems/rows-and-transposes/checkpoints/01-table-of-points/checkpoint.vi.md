@@ -6,7 +6,7 @@ Một bảng với mỗi hàng một điểm là một ma trận. Vậy một t�
 
 **Tích $AB$.** Phần tử của nó ở hàng $i$, cột $j$ là tích vô hướng (dot product) của hàng $i$ của $A$ và cột $j$ của $B$.
 
-![Hàng 1 của $A$ (xanh lam) gặp cột 2 của $B$ (cam): tích vô hướng của chúng là phần tử ở hàng 1, cột 2 của $AB$ (tím).](figure:product_example)
+![Hàng 1 của $A$ (xanh dương) gặp cột 2 của $B$ (cam): tích vô hướng của chúng là phần tử ở hàng 1, cột 2 của $AB$ (tím).](figure:product_example)
 
 Một hàng của $A$ gặp một cột của $B$, nên hai bên phải có cùng số phần tử. $AB$ có số hàng của $A$ và số cột của $B$. Một vectơ là một ma trận có một cột, và $Ax$ chính là tích này.
 

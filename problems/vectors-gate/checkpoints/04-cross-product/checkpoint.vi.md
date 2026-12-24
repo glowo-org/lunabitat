@@ -11,9 +11,9 @@ $$
 
 ![Tam giác của bạn và camera $E$ (xanh mòng két).](figure:normal_givens)
 
-Có hai mũi tên dài 1 vuông góc với mặt phẳng chứa tam giác, mỗi mũi tên ở một phía của nó. Camera không nằm trong mặt phẳng đó, nên đúng một trong hai mũi tên chỉ về phía có camera. Mũi tên đó là **vectơ pháp tuyến** (normal) $n$ của checkpoint này.
+Có hai mũi tên dài 1 vuông góc với mặt phẳng chứa tam giác, mỗi mũi tên ở một phía. **Vectơ pháp tuyến** (normal) $n$ của checkpoint này là mũi tên chỉ về phía có camera.
 
 ## Cần nộp
 
-- $n$: dài 1, vuông góc với mặt phẳng chứa tam giác, chỉ về phía của mặt phẳng có camera. Các thành phần $x$, $y$ và $z$ của nó đi từ trên xuống dưới.
+- Vectơ pháp tuyến $n$: các thành phần $x$, $y$ và $z$ của nó, từ trên xuống dưới.
 - Diện tích tam giác.

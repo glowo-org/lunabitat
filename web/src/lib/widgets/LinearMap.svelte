@@ -19,7 +19,7 @@
 	           and the matrix for a screen reader
 -->
 <script lang="ts">
-	import { COLOURS, SIZE, View, fmt, head, hold, shaftEnd, subscript, type Vec } from './plane';
+	import { COLOURS, SIZE, View, fmt, head, hold, nameAt, shaftEnd, subscript, type Vec } from './plane';
 
 	const ENGLISH = {
 		hint: 'Drag the tips of the two arrows (or focus one and use the arrow keys).',
@@ -127,7 +127,8 @@
 			{@const end = shaftEnd(O, tip)}
 			<line x1={O[0]} y1={O[1]} x2={end[0]} y2={end[1]} stroke={colour} stroke-width="2.6" />
 			<polygon points={head(O, tip)} fill={colour} />
-			<text x={Math.min(tip[0] + 10, SIZE - 26)} y={Math.max(tip[1] - 10, 14)} class="lbl" fill={colour}>{names[i]}</text>
+			{@const name = nameAt(O, tip, view.px(cols[1 - i]))}
+			<text x={name[0]} y={name[1]} text-anchor="middle" dominant-baseline="central" class="lbl" fill={colour}>{names[i]}</text>
 			{#if !config.fixed}
 				<circle
 					cx={tip[0]}

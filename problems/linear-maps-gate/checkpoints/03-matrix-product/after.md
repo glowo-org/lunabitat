@@ -1,22 +1,22 @@
-## What the result shows
+## The step that acts first stands next to the point
 
 $$
 M = BA = {{ show.M | tex }}
 $$
 
-The step that acts first stands next to the point. The pipeline sends $x$ to $B(Ax)$, and $B(Ax) = (BA)\,x$. {% if stated == "nested" -%}
-The line `out = B @ (A @ x)` already has this shape, so you can read the product straight off it. In words, the same pipeline is "first $A$, then $B$": the words name the two letters in the opposite order to the product.
+The pipeline sends a point $x$ to $B(Ax)$, and $B(Ax) = (BA)\,x$. So $A$, which acts first, stands on the right, next to the point.
+
+![Your patch through $A$, then through $B$. $M$ takes it to the same place in one step.{% if order_shows %} Red, dashed: where $AB$ takes it.{% endif %}](figure:both_steps)
+
+Follow the corner $Q$ of checkpoint 1. $A$ sends it to $({{ show.Aq | join(', ') }})$, and $B$ sends that point on to $\left({{ show.Mq | join(', ') }}\right)$. That is $MQ$.
+
+{% if stated == "nested" -%}
+The line `out = B @ (A @ x)` already has the two letters in the right order. The slip here is to swap them because $A$ acts first.
 {%- elif stated == "lines" -%}
-The two lines name $A$ first, and the product writes it last. Lines of code run one after the other in time, and a product of maps is read from right to left.
+The slip here is to write the two letters in the order of the two lines of code, $A$ first.
 {%- else -%}
-The words name $A$ first, and the product writes it last: a product of maps is read from right to left.
-{%- endif %}
-
-![The patch through $A$, then through $B$. $M$ takes it to the same place in one step. Red, dashed: where $AB$, the other order, takes it.](figure:both_steps)
-
-The other product, $AB$, is the pipeline that does $B$ first. It is another matrix, and it puts the patch in another place.
-
-Follow the corner $Q$ of checkpoint 1 to check your $M$. $A$ sent $Q$ to $({{ show.Aq | join(', ') }})$, and $B$ sends that point on to $\left({{ show.Mq | join(', ') }}\right)$. $MQ$ is the same place, reached in one step.
+The slip here is to write the two letters in the order in which the words name them, $A$ first.
+{%- endif %} That gives $AB$, the pipeline that does $B$ first.
 
 If this checkpoint was harder than it should be, the practice problem for it is *Order of Composition*.
 

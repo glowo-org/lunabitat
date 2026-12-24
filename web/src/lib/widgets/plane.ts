@@ -17,10 +17,13 @@ export const COLOURS = {
 export type Vec = [number, number];
 
 export class View {
-	constructor(
-		readonly range: number,
-		readonly yDown: boolean
-	) {}
+	readonly range: number;
+	readonly yDown: boolean;
+
+	constructor(range: number, yDown: boolean) {
+		this.range = range;
+		this.yDown = yDown;
+	}
 
 	get scale() {
 		return SIZE / (2 * this.range);
@@ -105,6 +108,18 @@ export function head(from: Vec, to: Vec, size = 11): string {
 	const by = to[1] - uy * s;
 	const w = s * 0.42;
 	return `${to[0]},${to[1]} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`;
+}
+
+/** Where the middle of an arrow's name goes: just past the tip, on the side away from the other arrow,
+ * so that it never covers the other tip. From `from`, in pixels, kept inside the picture. */
+export function nameAt(from: Vec, tip: Vec, other: Vec): Vec {
+	const [dx, dy] = [tip[0] - from[0], tip[1] - from[1]];
+	const len = Math.hypot(dx, dy);
+	const [ux, uy] = len < 1e-6 ? [0, -1] : [dx / len, dy / len];
+	// the side of the arrow, a quarter turn from it, that the other tip is not on
+	const side = -uy * (other[0] - from[0]) + ux * (other[1] - from[1]) > 0 ? -1 : 1;
+	const at = [tip[0] + 7 * ux - 15 * side * uy, tip[1] + 7 * uy + 15 * side * ux];
+	return [Math.min(Math.max(at[0], 16), SIZE - 16), Math.min(Math.max(at[1], 12), SIZE - 12)];
 }
 
 /** On the part of an SVG that is dragged: a finger there does not scroll the page. `touch-action` has no

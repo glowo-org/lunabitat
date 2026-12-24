@@ -17,15 +17,14 @@ frame a field of checkpoint 2 asks for, never a coordinate of the patch.
 import math
 from fractions import Fraction
 
-from draw import Camera, Plane, Space, canvas, grey, matrix, row
+from draw import Camera, Plane, Space, grey, matrix, row
 
 # fixed example numbers, none of them a variant's (variants.py keeps them out)
-EX_Q = ((0.8, 0.6), (-0.6, 0.8))      # the exact rotation of the overview and of checkpoint 1's example
+EX_Q = ((0.8, 0.6), (-0.6, 0.8))      # the overview's orthonormal pair
 EX_SLANTED = ((1.0, 0.0), (0.6, 0.8))  # the overview's pair of unit vectors that are not at a right angle
 EX_C = (2, 1)                          # the coordinates of q in both pictures of the overview
 PLAN_R = ((0.8, 0.6), (-0.6, 0.8))     # checkpoint 2's floor plan: the rows are the camera's axes
 PLAN_C = (5, 0)                        # where its camera stands; so t = -R C = (-4, 3)
-EX_PATCH = [[9, 3], [4, 2]]            # checkpoint 4's worked example: coordinates 9, 4, 3, 2
 FULL = 14                              # the pixel value drawn as white (variants.py: no pixel is brighter)
 
 HALF = Fraction(1, 2)
@@ -37,28 +36,16 @@ WORDS = {
     "en": {
         "place": ["top", "middle", "bottom"],
         "patterns": ["flat", "left–right", "top–bottom", "checker"],
-        "means": ["each column holds the mean of its two pixels", "each row holds the mean of its two pixels",
-                  "each diagonal holds the mean of its two pixels"],
-        "lost": ["the difference between the two columns is still there, and everything else is gone",
-                 "the difference between the two rows is still there, and everything else is gone",
-                 "the difference between the two diagonals is still there, and everything else is gone"],
         "slanted": "not at a right angle", "square": "at a right angle",
         "camera1": "camera 1", "camera2": "camera 2",
         "patch": "your patch", "built": "built from two", "left_out": "left out",
-        "ground": "ground",
     },
     "vi": {
         "place": ["trên cùng", "ở giữa", "dưới cùng"],
         "patterns": ["phẳng", "trái–phải", "trên–dưới", "bàn cờ"],
-        "means": ["mỗi cột chứa trung bình của hai điểm ảnh của nó", "mỗi hàng chứa trung bình của hai điểm ảnh của nó",
-                  "mỗi đường chéo chứa trung bình của hai điểm ảnh của nó"],
-        "lost": ["hiệu giữa hai cột vẫn còn, và mọi thứ khác đã mất",
-                 "hiệu giữa hai hàng vẫn còn, và mọi thứ khác đã mất",
-                 "hiệu giữa hai đường chéo vẫn còn, và mọi thứ khác đã mất"],
         "slanted": "không vuông góc", "square": "vuông góc",
         "camera1": "máy ảnh 1", "camera2": "máy ảnh 2",
         "patch": "mảnh ảnh của bạn", "built": "dựng từ hai", "left_out": "phần bỏ đi",
-        "ground": "mặt đất",
     },
 }
 
@@ -173,11 +160,6 @@ def _br(text) -> str:
     return f"({text})" if str(text).startswith("-") else str(text)
 
 
-def _products(us, vs) -> str:
-    """`3 \\cdot 2 + (-1) \\cdot 5`: a sum of products written out."""
-    return " + ".join(rf"{_br(u)} \cdot {_br(v)}" for u, v in zip(us, vs))
-
-
 def _squares(vs) -> str:
     return " + ".join(f"{_br(v)}^2" for v in vs)
 
@@ -223,10 +205,6 @@ def _root_simplified(n: int) -> str:
     if k == 1 or k * k == n:
         return _root(n)
     return rf"\sqrt{{{n}}} = {k}\sqrt{{{n // (k * k)}}}"
-
-
-def _minus(text) -> str:
-    return str(text).replace("-", "−")
 
 
 # ---- the plane: bases, circles
@@ -290,10 +268,6 @@ def _circle(columns, names, read=None):
     arrows = [((0, 0), a), ((0, 0), b)]
     if read:
         f.angle((0, 0), a, b, "purple", radius=30)
-    else:
-        same = abs(a[0] * b[0] + a[1] * b[1]) < 1e-9
-        if same:
-            f.right_angle((0, 0), a, b)
     f.vector(a, "blue", width=2.8)
     f.vector(b, "orange", width=2.8)
     if read:  # the names straight past the tips: the lengths stand beside the arrows
@@ -322,14 +296,9 @@ def _circle(columns, names, read=None):
         ta, tb = math.atan2(a[1], a[0]), math.atan2(b[1], b[0])
         gap = (tb - ta + math.pi) % (2 * math.pi) - math.pi
         spots = [(r, ta + gap * part) for r in (0.56, 0.7) for part in (0.5, 0.36, 0.64)]  # on the bisector, or a little off it
-        r, at = next((sp for sp in spots if clear(sp[0] * math.cos(sp[1]) * scale, sp[0] * math.sin(sp[1]) * scale, read[2])), spots[0])
+        r, at = next((sp for sp in spots if clear(sp[0] * math.cos(sp[1]) * scale, sp[0] * math.sin(sp[1]) * scale, read[2].replace("^\\circ", "°"))), spots[0])
         f.label((r * math.cos(at), r * math.sin(at)), read[2], "purple")
     return f
-
-
-def unit_and_square(p, lang="en"):
-    """Checkpoint 1's example: the columns of an exact rotation end on the circle, at a right angle."""
-    return _circle(EX_Q, ("q_1", "q_2"))
 
 
 def your_drift(p, lang="en"):
@@ -344,23 +313,6 @@ def drift_read(p, lang="en"):
     k = show(p, lang)["k1"]
     return _circle(((M[0][0], M[1][0]), (M[0][1], M[1][1])), ("m_1", "m_2"),
                    read=(k["len_short"][0], k["len_short"][1], k["angle"] + "^\\circ"))
-
-
-def _rotation_cells(columns, unknown=(), label="R ="):
-    """A rotation as cells, one colour per column; `unknown` cells are outlined."""
-    values = [[columns[j][i] for j in range(3)] for i in range(3)]
-    return matrix(values, cell=(58, 46), cols={0: "blue", 1: "orange", 2: "teal"}, strong=list(unknown),
-                  fills={cell: "purple" for cell in unknown}, label=label)
-
-
-def holes(p, lang="en"):
-    """Checkpoint 1's brief: the rotation with its five known entries and a question mark in the
-    four cells to find."""
-    f = p["frame"]
-    den, h = f["den"], f["hole"]
-    r1 = [Fraction(v, den) for v in f["r1"]]
-    r2 = [Fraction(v, den) if k != h else "?" for k, v in enumerate(f["r2"])]
-    return _rotation_cells([r1, r2, ["?", "?", "?"]], unknown=[(h, 1), (0, 2), (1, 2), (2, 2)])
 
 
 def your_frame(p, lang="en"):
@@ -429,7 +381,7 @@ def _seg_gap(a, b, c, d) -> float:
     return min(to_seg(a, c, d), to_seg(b, c, d), to_seg(c, a, b), to_seg(d, a, b))
 
 
-def _view(groups, turns, tilts, apart=(), long=()):
+def _view(groups, turns, tilts, apart=(), long=(), faces=()):
     """The (turn, tilt) from which the arrows of every group stand apart on the page and none is seen
     end-on. A group holds the directions of arrows that start at one point.
 
@@ -438,8 +390,9 @@ def _view(groups, turns, tilts, apart=(), long=()):
     45 per cent of its length (2, the worst: it hides in the camera's pyramid), two arrows of a group
     under 12 degrees apart on the page (1), a segment of one list that crosses a segment of the other
     or comes within 3 per cent of the drawing's size (the pair's weight), an arrow of `long` seen at under
-    70 per cent of its length (2: the camera's z axis, which its pyramid hides). Then by its blemishes, the
-    same with 55 per cent, 15 degrees and 5 per cent. Among the views with the fewest of both the best
+    70 per cent of its length (2: the camera's z axis, which its pyramid hides), a flat shape with its
+    normal in `faces` seen almost from its edge (1: the ground). Then by its blemishes, the arrows and
+    segments again with 55 per cent, 15 degrees and 5 per cent. Among the views with the fewest of both the best
     worst case wins, as without `apart`. (The worst case alone is often a flaw no view mends, such as
     a camera's axis close to the line between the two frames, and leaves the rest to chance.)"""
     def score(view):
@@ -457,15 +410,17 @@ def _view(groups, turns, tilts, apart=(), long=()):
                     + sum(weight for g, weight in crossings if g < close))
 
         hidden = sum(2 for v in long if math.hypot(*view.page(v)) < 0.7 * math.hypot(*v))
+        hidden += sum(1 for seen in view.opens if seen < 0.15)  # the ground, almost from its edge
         return -count(0.45, 12, 0.03) - hidden, -count(0.55, 15, 0.05), worst
 
-    return Space.best_view(groups, turns=turns, tilts=tilts, score=score)
+    return Space.best_view(groups, turns=turns, tilts=tilts, score=score, faces=faces)
 
 
-def _space(points, groups, room=430.0, cap=60.0, turns=None, tilts=(14, 20, 26, 32, 38), apart=(), long=()):
+def _space(points, groups, room=430.0, cap=60.0, turns=None, tilts=(14, 20, 26, 32, 38), apart=(), long=(),
+           faces=()):
     """A drawing of space cut to `points`, seen so that the arrows of each group stand apart, at most
     `room` pixels wide or tall."""
-    turn, tilt = _view(groups, turns or range(-145, -99, 5), tilts, apart, long)  # near the textbook view, from the same side
+    turn, tilt = _view(groups, turns or range(-145, -99, 5), tilts, apart, long, faces)  # near the textbook view, from the same side
     box = [(min(q[i] for q in points), max(q[i] for q in points)) for i in range(3)]
     probe = Space(*box, turn=turn, tilt=tilt, scale=1, pad=0, fit=points)
     scale = min(cap, room / max(probe.width, probe.height, 1e-9))
@@ -504,7 +459,7 @@ def _two_frames(ref, cols, at, link, ray, ray_name, room=430.0):
     far = [(P, e) for e in ends_other] + (cam_segs if ref == "world" else [])
     apart = [(near, far, 1)]
     f = _space(points, [here, there], room=room, turns=range(-175, -54, 5), tilts=(14, 20, 26, 32, 38, 44, 50),
-               apart=apart, long=[cam_axes[2]])
+               apart=apart, long=[cam_axes[2]], faces=[world_axes[2]])
 
     f.polygon(ground, "gray", opacity=0.13, stroke=False)
     lines = f.camera(camera) + [(O, e) for e in ends_ref] + [(P, e) for e in ends_other] + [(O, P), (cam_at, ray_tip)]
@@ -746,12 +701,6 @@ def _recipe(x, c):
     return row(*terms, _photo(_square(x)), captions=captions + ["$x$"], between=["+", "+", "+", "="], gap=34)
 
 
-def example_recipe(p, lang="en"):
-    """Checkpoint 4's worked example: the patch 9, 3 / 4, 2 as a sum of the four patterns."""
-    x = [v for r in EX_PATCH for v in r]
-    return _recipe(x, [int(_dot(h, x)) for h in PATTERNS])
-
-
 def your_patch(p, lang="en"):
     """Checkpoint 4's brief: the variant's patch (given)."""
     return _photo(p["patch"]["x"], size=52)
@@ -776,91 +725,46 @@ def kept_and_left_out(p, lang="en"):
 
 def show(p, lang="en"):
     """What the labels, the briefs and the after pages say in numbers: `k1` to `k4`, one per checkpoint."""
-    w = WORDS[lang]
-
     # ---- checkpoint 1
     f = p["frame"]
     den, h = f["den"], f["hole"]
     M, G, r1, r2, r3 = _frame(p)
-    m1, m2 = [M[0][0], M[1][0]], [M[0][1], M[1][1]]
-    tenths = lambda v: [_dec(Fraction(t, 10), 1) for t in v]
-    g = [[Fraction(v, 100) for v in r] for r in G]
-    lengths = [math.sqrt(G[0][0] / 100), math.sqrt(G[1][1] / 100)]
     angle = math.degrees(math.acos(G[0][1] / math.sqrt(G[0][0] * G[1][1])))
-    rows = _mul(M, _T(M))
     raw = _cross(r1, r2)
+    shown1 = _texs([Fraction(v, den) for v in r1])
     shown2 = [_tex(Fraction(v, den)) if k != h else "?" for k, v in enumerate(r2)]
     terms = [rf"{_br(r1[k])} \cdot " + ("n" if k == h else _br(r2[k])) for k in range(3)]
+    R = [[_tex(Fraction(c[i], den)) for c in (r1, r2, r3)] for i in range(3)]
     k1 = {
-        "G": [[float(v) for v in r] for r in g],
-        "work": [f"{_products(tenths(a), tenths(b))} = {_dec(_dot(a, b) / 100)}" for a, b in ((m1, m1), (m1, m2), (m2, m2))],
-        "len": [(rf"\sqrt{{{_dec(g[k][k])}}} \approx {lengths[k]:.3f}" if G[k][k] != 100 else "1") for k in (0, 1)],
-        "len_short": [f"{lengths[k]:.2f}" if G[k][k] != 100 else "1" for k in (0, 1)],
-        "unit": [G[0][0] == 100, G[1][1] == 100],
-        "long": [G[0][0] > 100, G[1][1] > 100],
-        "angle": f"{angle:.1f}", "narrow": G[0][1] > 0,
-        "rows": [[v / 100 for v in r] for r in rows],
-        "r1": _texs([Fraction(v, den) for v in r1]), "r2": shown2,
-        "r2_full": _texs([Fraction(v, den) for v in r2]),
-        "place": w["place"][h], "hole_row": h + 1,
-        "hole_eq": " + ".join(terms) + " = 0",
-        "hole_n": r2[h], "hole": _tex(Fraction(r2[h], den)),
-        "size_eq": _squares(r2) + f" = {den * den}",
-        "other_sign": _tex(Fraction(-r2[h], den)),
-        "other_dot": _tex(Fraction(_dot(r1, r2) - 2 * r1[h] * r2[h], den * den)),
-        "n1": r1, "n2": r2, "raw": raw, "n3": r3,
-        "cross_work": [rf"{_br(r1[a])} \cdot {_br(r2[b])} - {_br(r1[b])} \cdot {_br(r2[a])} = {raw[k]}"
-                       for k, (a, b) in enumerate(((1, 2), (2, 0), (0, 1)))],
+        "G": [[v / 100 for v in r] for r in G],
+        "len_short": [f"{math.sqrt(G[k][k] / 100):.2f}" if G[k][k] != 100 else "1" for k in (0, 1)],  # drift_read
+        "angle": f"{angle:.1f}",
+        "r1": shown1, "r2": shown2,
+        "R_holes": [[shown1[i], shown2[i], "?"] for i in range(3)],
+        "place": WORDS[lang]["place"][h],
+        "hole_eq": " + ".join(terms) + " = 0", "hole_n": r2[h],
+        "den2": den * den, "raw": raw,
         "r3": _texs([Fraction(v, den) for v in r3]),
-        "mirror": _texs([Fraction(-v, den) for v in r3]),
-        "N": [[c[i] for c in (r1, r2, r3)] for i in range(3)],
-        "R": [[_tex(Fraction(c[i], den)) for c in (r1, r2, r3)] for i in range(3)],
-        "third_size": _squares(r3) + f" = {den * den}",
-        "den2": den * den,
+        "R": R, "Rt": _T(R),
     }
 
     # ---- checkpoint 2
     N, pden, v, d, origin, ray = _pose(p)
-    Nt = _T(N)
-    Ntv, Ntd = _apply(Nt, v), _apply(Nt, d)
-    straight = [Fraction(-x, pden) for x in _apply(N, v)]
-    k2 = {
-        "Nt": Nt, "Ntv": Ntv, "Ntd": Ntd, "origin": origin, "ray": ray,
-        "v_work": [f"{_products(Nt[k], v)} = {Ntv[k]}" for k in range(3)],
-        "d_work": [f"{_products(Nt[k], d)} = {Ntd[k]}" for k in range(3)],
-        "minus_v": [-x for x in v],
-        "straight": _texs(straight), "straight_whole": all(x.denominator == 1 for x in straight),
-        "v_len": f"{_squares(v)} = {_dot(v, v)}", "origin_len": f"{_squares(origin)} = {_dot(origin, origin)}",
-        "d_len": f"{_squares(d)} = {_dot(d, d)}", "ray_len": f"{_squares(ray)} = {_dot(ray, ray)}",
-        "rows": [_texs([Fraction(x, pden) for x in r]) for r in N],
-        "forward": _texs([Fraction(x, pden) for x in N[2]]),
-        "back": [-x // pden for x in _apply(N, origin)],
-    }
+    k2 = {"Nt": _T(N), "origin": origin, "ray": ray, "minus_v": [-x for x in v]}
 
     # ---- checkpoint 3
     pair = p["pair"]
     R1, t1, R2, t2, X1, R12, X2 = _pair(p)
     qden = pair["den"]
     whole = lambda A: [[int(x * qden) for x in r] for r in A]
-    N12 = whole(R12)
-    W = _ints(_apply(_T(R1), _sub(X1, t1)))
-    t12 = _ints(_sub(t2, _apply(R12, t1)))
-    shifted = _sub(X1, t1)
     one, two = ((_bm, pair["S"]), (_over, pair["N"])) if pair["aligned"] == 1 else ((_over, pair["N"]), (_bm, pair["S"]))
     rot = lambda kind, A, frac: kind(A) if kind is _bm else kind(A, qden, frac)
     k3 = {
         "R1": rot(*one, "frac"), "R2": rot(*two, "frac"), "R1_small": rot(*one, "tfrac"), "R2_small": rot(*two, "tfrac"),
-        "R1t": rot(one[0], _T(one[1]), "frac"), "other": 2 if pair["aligned"] == 1 else 1,
-        "N12": N12, "Nt": _T(pair["N"]), "St": _T(pair["S"]),
-        "shifted": shifted, "W": W, "turned": _ints(_apply(R12, shifted)), "X2": _ints(X2),
-        "N12_work": [f"{_products(N12[k], shifted)} = {_dot(N12[k], shifted)}" for k in range(3)],
-        "t12": t12, "R12X1": _ints(_apply(R12, X1)),
-        "not_transposed": whole(_mul(R2, R1)), "swapped": whole(_mul(_T(R1), R2)),
-        "column": _squares([N12[k][0] for k in range(3)]) + f" = {qden * qden}",
-        "columns_dot": f"{_products([N12[k][0] for k in range(3)], [N12[k][1] for k in range(3)])} = 0",
-        "from_origin": [f"{_squares(shifted)} = {_dot(shifted, shifted)}",
-                        f"{_squares(_sub(_ints(X2), t2))} = {_dot(W, W)}"],
-        "plain": _ints(_add(_apply(R12, X1), _sub(t2, t1))),
+        "R1t": rot(one[0], _T(one[1]), "frac"),
+        "W": _ints(_apply(_T(R1), _sub(X1, t1))), "X2": _ints(X2),
+        "N12": whole(R12), "t12": _ints(_sub(t2, _apply(R12, t1))),
+        "not_transposed": whole(_mul(R2, R1)),
     }
 
     # ---- checkpoint 4
@@ -868,25 +772,14 @@ def show(p, lang="en"):
     keep = order[1]
     dropped = sorted(order[2:])
     e2 = sum(c[k] ** 2 for k in dropped)
-    total = _dot(x, x)
     names = [f"h_{k + 1}" for k in range(4)]
     k4 = {
-        "x": x, "c": c,
         "work": [rf"\tfrac12\,({_signed_sum(SIGNS[k], x)}) = {c[k]}" for k in range(4)],
-        "keep": keep + 1, "kept_name": w["patterns"][keep], "kept": [c[0], c[keep]],
-        "dropped": [k + 1 for k in dropped], "dropped_c": [c[k] for k in dropped],
-        "dropped_names": [w["patterns"][k] for k in dropped],
-        "built": _square(_nums(built)), "rest": _square(_nums(rest)),
-        "built_combo": _combo([c[0], c[keep]], [names[0], names[keep]]),
+        "keep": keep + 1, "kept": [c[0], c[keep]],
+        "built": _square(_nums(built)), "built_combo": _combo([c[0], c[keep]], [names[0], names[keep]]),
         "rest_combo": _combo([c[k] for k in dropped], [names[k] for k in dropped]),
-        "first_pixel": rf"{_br(c[0])} \cdot \tfrac12 + {_br(c[keep])} \cdot {_br(_tex(PATTERNS[keep][0]))} = {_dec(built[0], 1)}",
-        "e2": e2, "e2_work": _squares([c[k] for k in dropped]) + f" = {e2}",
         "rest_work": _squares([_dec(v, 1) for v in rest]) + f" = {e2}",
-        "error": _root(e2), "error_shown": _root_simplified(e2), "error_dec": f"{math.sqrt(e2):.3f}", "error_whole": math.isqrt(e2) ** 2 == e2,
-        "added": sum(abs(c[k]) for k in dropped),
-        "energy_x": _squares(x) + f" = {total}", "energy_c": _squares(c) + f" = {total}",
-        "kept_energy": c[0] ** 2 + c[keep] ** 2, "share": round(100 * (c[0] ** 2 + c[keep] ** 2) / total),
-        "means": w["means"][keep - 1], "lost": w["lost"][keep - 1],
-        "raw": [2 * v for v in c],
+        "e2_work": _squares([c[k] for k in dropped]) + f" = {e2}",
+        "error_shown": _root_simplified(e2), "error_dec": f"{math.sqrt(e2):.3f}", "error_whole": math.isqrt(e2) ** 2 == e2,
     }
     return {"k1": k1, "k2": k2, "k3": k3, "k4": k4}

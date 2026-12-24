@@ -2,13 +2,13 @@
 
 One warp per attempt, drawn the same way on every page of a variant. Pictures are squared paper,
 y up, coordinates counted from the centre of each image. One colour for one role: ink is a point of
-the source (the matches 1, 2, 3, a source point z); green a point of the
+the source (the matches 1, 2, 3, a source point z) and, dashed, a given column or row; green a point of the
 output (where the matches land, 1', 2', 3'; the pixel w; the one point a flat estimate reaches on
 the asked column or row, and the source points sent there); a filled area is blue when its signed
 area is positive and red when it is negative, as in *Undoing a Warp*; teal is the shift t; purple
 what is derived (A^-1 on the way back, the line every output of a flat estimate lies on); orange
-the point P or Q a question names, and the source points sent to P; gray guides (a given column or
-row, the lines of one x' or y', the unit square). Matrices are `draw.matrix` grids of cells: a
+the point P or Q a question names, and the source points sent to P; gray what
+only helps (the box of a brief, the point w - t). Matrices are `draw.matrix` grids of cells: a
 pivot `strong` (blue), a multiplier orange, a finished part `dim`. Sources and outputs that need
 their own scale are two panels side by side (`row(..., between="→")`), each framed to its points.
 
@@ -34,7 +34,7 @@ EX_MATCHES = [(-2.2, 1.2), (2.1, -1.3), (1.2, 1.4)]
 WORDS = {
     "en": {"source": "source", "output": "output",
            "signed": "signed area {v}"},
-    "vi": {"source": "ảnh nguồn", "output": "ảnh đầu ra",
+    "vi": {"source": "ảnh nguồn", "output": "ảnh ra",
            "signed": "diện tích có dấu {v}"},
 }
 
@@ -51,11 +51,6 @@ def _apply(G, q):
 
 def _det2(A):
     return A[0][0] * A[1][1] - A[0][1] * A[1][0]
-
-
-def _det3(M):
-    (a, b, c), (d, e, f), (g, h, i) = M
-    return a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
 
 
 def _lu(K):
@@ -179,28 +174,6 @@ def lu_product(p, lang="en"):
     return row(left, mid, right, between=["·", "="], gap=40, captions=["$L$", "$U$", "$K$"])
 
 
-def row_levels(p, lang="en"):
-    """The source plane with three lines of the row found: on each, x' (or y') has one value, the one
-    of a match, and the source point of that match sits on it."""
-    col = "xy".index(p["which"])
-    a, b, t = p["G"][col]
-    name = "x'" if col == 0 else "y'"
-    src = [tuple(q) for q in p["src"]]
-    f = _plane(src, 300, high=34, low=10, clear=40)
-    values = sorted(set(p["rhs"]))
-    segs = []
-    for v in values:
-        f.line_abc((a, b, t - v), "gray", width=1.3)
-        segs.append(f.visible_abc((a, b, t - v)))
-    avoid = [q for q in segs if q] + src + _axes_of(f)
-    for q in src:
-        f.point(q, color="ink", r=3.6)
-    for q, v in zip(src, p["rhs"]):
-        text = f"{name} = {_num(v)}"
-        f.label(q, text, "green", **f.place(q, text, avoid))
-    return f
-
-
 # ---- checkpoint 2: a box
 
 def your_box(p, lang="en"):
@@ -227,27 +200,6 @@ def box_and_image(p, lang="en"):
         panels.append(f)
         caps.append(w["signed"].format(v=_num(area)))
     return row(*panels, between="→", captions=caps, gap=56)
-
-
-def zoom_square(p, lang="en"):
-    """The unit square (gray, dashed) and the square the scaling makes of it, both cut into the same
-    small cells (1/d on a side for the factor n/d): the scaled square holds c^2 times as many."""
-    c = Fraction(*p["zoom"])
-    cell = Fraction(1, c.denominator)
-    side = max(float(c), 1.0)
-    scale = 150 / side
-    edge = side + 30 / scale  # room in pixels past the square, for the names of the axes
-    f = Plane(x=(-14 / scale, edge), y=(-14 / scale, edge), scale=scale, pad=16)
-    f.axes()
-    f.polygon([(0, 0), (c, 0), (c, c), (0, c)], "purple", opacity=0.2, width=1.6)
-    big = max(c, Fraction(1))
-    k = cell
-    while k < big:  # the cells, inside the larger of the two squares
-        f.segment((k, 0), (k, big), "purple" if k < c else "gray", width=0.8)
-        f.segment((0, k), (big, k), "purple" if k < c else "gray", width=0.8)
-        k += cell
-    f.polygon([(0, 0), (1, 0), (1, 1), (0, 1)], "gray", opacity=0, width=1.6, dashed=True)
-    return f
 
 
 # ---- checkpoint 3: an output pixel
@@ -317,7 +269,8 @@ def _flat(p):
 
 
 def _given_line(f, s):
-    """The column x = at or the row y = at of the output, gray and dashed, with its name."""
+    """The column x = at or the row y = at of the output, in dashed ink (gray would vanish on an axis),
+    with its name."""
     at = s["at"]
     if s["line"] == "column":
         a, b = (at, f.y0), (at, f.y1)
@@ -325,7 +278,7 @@ def _given_line(f, s):
     else:
         a, b = (f.x0, at), (f.x1, at)
         text, spot = f"y = {at}", (f.x1 - 0.9 * (f.x1 - f.x0) / 10, at)
-    f.segment(a, b, "gray", width=1.4, dashed=True)
+    f.segment(a, b, "ink", width=1.8, dashed=True)
     return (a, b), text, spot
 
 
@@ -340,7 +293,7 @@ def your_output(p, lang="en"):
     seg, text, spot = _given_line(f, s)
     f.point(P, color="orange", r=4)
     f.label(P, "P", "orange", **f.place(P, "P", [seg]))
-    f.label(spot, text, "gray", **f.place(spot, text, [seg, P]))
+    f.label(spot, text, "ink", **f.place(spot, text, [seg, P]))
     return f
 
 
@@ -363,7 +316,7 @@ def flat_estimate(p, lang="en"):
     name = f"({_num(reached[0])}, {_num(reached[1])})"
     out.label(fl(P), "P", "orange", **out.place(fl(P), "P", avoid + [fl(reached)]))
     out.label(fl(reached), name, "green", **out.place(fl(reached), name, avoid + [fl(P)]))
-    out.label(spot, text, "gray", **out.place(spot, text, avoid + [fl(P), fl(reached)]))
+    out.label(spot, text, "ink", **out.place(spot, text, avoid + [fl(P), fl(reached)]))
     # the source
     m = fl(d["member"])
     pts = [m]
@@ -405,21 +358,3 @@ def points_on_line(p, lang="en"):
     _names(f, src, ["1", "2", "3"], "ink", avoid)
     _names(f, [Q], ["Q"], "orange", avoid, r=4, hollow=True)
     return f
-
-
-# ---- the last page
-
-def triangle_areas(p, lang="en"):
-    """The triangle of the three source points and that of their landing points, in the order of the
-    matches, each filled by the sign of its signed area: det A times the first is the second."""
-    w = _words(lang)
-    panels, caps = [], []
-    for pts, names, colour in ((p["src"], ["1", "2", "3"], "ink"), (p["dst"], ["1'", "2'", "3'"], "green")):
-        pts = [tuple(q) for q in pts]
-        area = _signed_area(pts)
-        f = _plane(pts, 240, high=34, low=5, clear=20, origin=False)
-        edges = f.cycle(pts, _sign_colour(area), opacity=0.2)
-        _names(f, pts, names, colour, edges, inside=[pts])
-        panels.append(f)
-        caps.append(w["signed"].format(v=_num(area)))
-    return row(*panels, between="→", captions=caps, gap=56)

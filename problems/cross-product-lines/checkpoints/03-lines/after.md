@@ -1,53 +1,53 @@
-## What the three products said
+## "Lies on" means "perpendicular to"
+
+The line $l$ through two pixels $p$ and $q$ has $l \cdot p = 0$ and $l \cdot q = 0$. So the vector $l$ is perpendicular to both, and the cross product gives you exactly that. A pixel $x$ on two lines $l$ and $m$ is perpendicular to both of them in the same way:
+
+$$
+l = p \times q \qquad \qquad x = l \times m
+$$
 
 {% if mode == "join_first" -%}
-**Join.** $p \times q = {{ line_raw | tex }}$ is the line ${{ eq_line }}$ through $P$ and $Q$.{% if line_small %} Its entries share a factor, and ${{ line_small | tex }}$ is the same line.{% endif %}
+With your numbers, $P$ and $Q$ give the line ${{ eq_line }}$:
 
-**Meet.** With $l$ exactly as that product gave it, $l \times m = {{ meet_raw | tex }}$. Divide by the last entry, ${{ meet_raw[2] }}$, and you get the pixel ${{ meet_tex }}$.
+$$
+p \times q = {{ P_h | tex }} \times {{ Q_h | tex }} = {{ line_raw | tex }}{% if line_small %} = {{ line_factor }} {{ line_small | tex }}{% endif %}
+$$
+
+Cross it with $m$, and you get the point where the two lines meet:
+
+$$
+l \times m = {{ line_raw | tex }} \times {{ line_m | tex }} = {{ meet_raw | tex }}
+$$
+
+Divide by the last entry, ${{ meet_raw[2] }}$, and you read the pixel ${{ meet_tex }}$.
 {%- else -%}
-**Meet.** $m \times k = {{ meet_raw | tex }}$. Divide by the last entry, ${{ meet_raw[2] }}$, and you get the pixel $X = {{ meet_tex }}$.
+With your numbers, the lines $m$ and $k$ give the point where they meet:
 
-**Join.** Take that product without dividing, and cross it with $R$ written as $({{ R | join(', ') }}, 1)$. You get ${{ line_raw | tex }}$: the line ${{ eq_line }}$ through $X$ and $R$.{% if line_small %} Its entries share a factor, and ${{ line_small | tex }}$ is the same line.{% endif %}
+$$
+m \times k = {{ line_m | tex }} \times {{ line_k | tex }} = {{ meet_raw | tex }}
+$$
+
+Divide by the last entry, ${{ meet_raw[2] }}$, and you read the pixel $X = {{ meet_tex }}$. Cross the same vector, not divided, with $R$, and you get the line ${{ eq_line }}$:
+
+$$
+{{ meet_raw | tex }} \times {{ R_h | tex }} = {{ line_raw | tex }}{% if line_small %} = {{ line_factor }} {{ line_small | tex }}{% endif %}
+$$
 {%- endif %}
 
 ![Your lines again, with the line $l$ (green) and the pixel {% if mode == "join_first" %}where $l$ meets $m${% else %}$X$ where $m$ meets $k${% endif %} (green dot). The gray square is the picture.](figure:your_answer)
 
-**Parallel.** $m \times n = {{ far_raw | tex }}${% if far_factor != 1 %}, which is ${{ far_factor }}$ times ${{ (direction + [0]) | tex }}${% endif %}.
+The slip is to forget the division: the first two entries of a vector that ends in ${{ meet_raw[2] }}$ are not the pixel. The order of the factors does not matter here. Swapping them only multiplies the result by $-1$, and that is the same line or the same pixel.
 
-Three remarks.
+## When the last entry is 0
 
-- **The order did not matter.** $b \times a$ is $-(a \times b)$, and a line times $-1$ is the same line, a point times $-1$ the same point. In checkpoints 1 and 2 the sign was the answer. Here the scale is free, and the sign is part of the scale.
-- **Divide last, and only to read the pixel.** While you compute, any multiple of a homogeneous vector is as good as any other. You see the pixel once the last entry is 1. The first two entries of a vector that ends in ${{ meet_raw[2] }}$ are not the pixel.
-- **A last entry of 0 is not an error.** $m$ and $n$ are parallel, so no pixel lies on both, and the product says so: there is nothing to divide by. What is left, $({{ direction | join(', ') }})$, is the direction of the two lines. A line $a x + b y + c = 0$ runs along $(b, -a)$, perpendicular to $(a, b)$; $c$ only moves it sideways. Walk along either line for ever, and this is the direction you are heading in. Such a vector is called a **point at infinity**. With these points included, two different lines always meet in exactly one point, so code that intersects lines with a cross product needs no special case for parallel ones.
+$$
+m \times n = {{ far_raw | tex }}{% if far_factor != 1 %} = {{ far_factor }} {{ (direction + [0]) | tex }}{% endif %}
+$$
+
+There is nothing to divide by: $m$ and $n$ are parallel, and no pixel lies on both. What is left, $({{ direction | join(', ') }})$, is the direction of the two lines: a line $a x + b y + c = 0$ runs along $(b, -a)$. Such a vector is called a **point at infinity**.
 
 ![The lines $m$ and $n$ run side by side. The green arrows point along both, in the direction $({{ direction | join(', ') }})$ that $m \times n$ gives.](figure:parallel)
 
-<!-- page -->
+In a photograph taken along a straight railway track, the two rails run together, and the pixel where they would meet is their **vanishing point**. Click two pixels on each rail, and $(p_1 \times p_2) \times (p_3 \times p_4)$ is that point. If the rails are parallel in the photograph too, it ends in 0 and gives their direction, so the code needs no special case.
 
-## Where two lines of a photograph meet
-
-The two rails of a straight track never meet. In a photograph taken along the track, they do: their images are two lines that run together, and the pixel where those lines cross is the **vanishing point** of the track.
-
-![A track seen along its length. Two clicked pixels on each rail give two lines (dashed), and they meet at the vanishing point $v$, on the horizon.](figure:rails)
-
-To find it, you do exactly what you have just done. Click two pixels on each rail, $p_1, p_2$ and $p_3, p_4$. Then
-
-$$
-v = (p_1 \times p_2) \times (p_3 \times p_4)
-$$
-
-is the vanishing point: two joins and a meet, three cross products, and no special cases. If the camera looks at the track straight from the side, the rails stay parallel in the image, and $v$ comes out with a last entry of 0, as your $m \times n$ did. Nothing breaks. The vanishing point has moved to infinity, and its first two entries still give the direction of the rails in the image.
-
-This is what a camera does to parallel lines: it takes their common direction, a point at infinity of the world, and puts it at a pixel. A lot follows from this.
-
-- **The horizon.** All lines that lie in the ground and point the same way share a vanishing point. Another direction in the ground gives another vanishing point. The line through two of them, one more cross product, is the horizon of the ground.
-- **Calibration.** The vanishing points of three directions at right angles to each other, such as the edges of a building, are enough to find the focal length of the camera that took the picture, if its pixels are square.
-- **Lines as data.** The fundamental matrix of two views turns a pixel of one view into a line of the other, given as three numbers $(a, b, c)$. You now know how to read them, how to test whether a pixel lies on that line, and how to cross it with another line.
-
-Real edges are found with noise. Three lines that should pass through one vanishing point miss each other a little, and no single cross product can pick a point. The question becomes: which $x$ makes all the $l_i \cdot x$ as small as possible together? That is a least-squares problem, for a later block.
-
-## One operation
-
-- $a \times b$ is **perpendicular** to $a$ and $b$: the normal of a triangle, the line through two pixels, the point on two lines.
-- Its **length** is an area: twice the triangle's.
-- Its **sign** is a side: which face of a triangle you see, and whether a pixel is to the left or to the right of an edge.
+So one operation answered every question of this problem. The cross product is perpendicular to its two factors, its length is an area, and its direction tells you a side.

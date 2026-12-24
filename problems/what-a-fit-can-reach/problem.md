@@ -9,32 +9,24 @@ gist: "A least-squares fit as a projection, by hand: the matrix that projects a 
 composer: Fable 5.2
 reviewer: Opus 5.5
 ---
-A matcher compares a patch of one photo with a patch of another. Before it does, it removes from each patch what should not count. The best-known step is to subtract the mean brightness of the patch, so that a patch which is only brighter overall still matches. *Template Matching by ZNCC* starts like this.
+A matcher compares a patch of one photo with a patch of another. First it takes out of each patch what should not count. The best-known step is to subtract the mean, so that a patch which is only brighter overall still matches. *Template Matching by ZNCC* starts like this.
 
-Subtracting the mean looks like plain arithmetic. It is also a fit. In *The Line Nobody Is On* the mean was the one number closest to all the pixels, the simplest least-squares fit there is. What the subtraction keeps is the leftover of that fit.
+That step is a fit. In *The Line Nobody Is On* the mean was the one number closest to all the pixels, and the subtraction keeps the leftover. The glow of a lamp at the side can be fitted and taken out in the same way. But a matcher has thousands of patches. Does each one need a fit of its own?
 
-That problem looked at a fit from the side of the unknowns: a gain, a slope, an intercept. This problem looks at the same fit from the other side. Forget the unknowns for a moment and ask where the **fitted values** can be.
+![A fit with two columns, $a_1$ and $a_2$, drawn in space. Their mixes fill the gray plane. The measurements $b$ lie outside it. $p$ is the point of the plane nearest to $b$, and $e$ is the leftover.](figure:reach)
 
-![A fit with two columns, drawn in space. Every mix of the columns $a_1$ and $a_2$ lies in the gray plane. The measured vector $b$ does not. The fit can only reach the plane, so it takes the point $p$ of the plane nearest to $b$. The leftover $e$ leaves the plane at a right angle.](figure:reach)
+Look at where the fitted values can be. They are $A\,w$, a mix of the columns of $A$, so they stay in the plane of the columns, whatever the unknowns $w$ are. That plane is all the fit can **reach**. The measurements $b$ are almost never in it, so least squares takes the nearest point: their shadow $p$ on the plane.
 
-Look at the picture. The fitted values are $A\,w$, a mix of the columns of $A$. Whatever the unknowns $w$ are, such a mix stays in the plane of the columns. That plane is all the fit can reach. The measurements $b$ are almost never in it, because of noise. So least squares takes the point of the plane nearest to $b$: it drops a perpendicular from $b$ onto the plane.
-
-Dropping a perpendicular is a **projection**, and one matrix does it:
+The goal of this problem is to cast that shadow with one matrix, the same for every $b$:
 
 $$
 p = P\,b
 $$
 
-In this problem you build that matrix and use it. You will see that $P$ is made from the columns alone. It depends on where you measured, not on what you measured. That one fact explains more about fits than it seems to.
+$P$ is made of the columns alone. So you have it, and can read from it what the fit will do, before anything is measured.
 
-You need the fit with one unknown and the normal equations from *The Line Nobody Is On*, the projection onto a direction from *Along the Line and Away from It*, the inverse of a $2 \times 2$ matrix from *Undoing a Warp*, and Gram–Schmidt with its triangular factor from *Six Numbers, One Rotation*.
+You need [least squares and the normal equations](concept:least-squares) from *The Line Nobody Is On*, the [projection onto a direction](concept:vector-projection) from *Along the Line and Away from It*, the [inverse of a $2 \times 2$ matrix](concept:matrix-inverse) from *Undoing a Warp*, and [Gram–Schmidt with its triangular factor](concept:gram-schmidt) from *Six Numbers, One Rotation*.
 
-These conventions hold for the whole problem:
+A **patch** is three pixels in a row, written as a vector with the left pixel on top, so you can draw it as an arrow in space. A **leftover** is the measured value minus the fitted one, in that order. Vectors are columns.
 
-- A **patch** is three pixels in a row. It is written as a vector with three entries, the left pixel on top, so it can be drawn as an arrow in space.
-- A brightness is measured from a middle gray. A positive number is brighter than that gray, a negative number darker.
-- A **leftover** is the measured value minus the fitted one, in that order, as in *The Line Nobody Is On*. Books and libraries call it a **residual**.
-- A point of an image is $(x, y)$, with $x$ to the right and $y$ **down**.
-- Vectors are columns.
-
-You do everything by hand: you type numbers, vectors and matrices into a form, and every attempt gets other numbers. The data are whole numbers, and every answer is a whole number or a fraction. Keep the fractions as fractions, and type them as fractions too, such as `-5/16`. A box also takes a sum such as `1/3 + 1/14`. Pencil and paper are enough.
+You work with pencil and paper and type your answers into a form, and every attempt gets other numbers. Every answer is a whole number or a fraction. Type a fraction as a fraction, such as `-5/16`; a sum such as `1/3 + 1/14` works too.

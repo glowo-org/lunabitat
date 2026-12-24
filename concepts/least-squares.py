@@ -5,7 +5,7 @@ COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Least squares", "vi": "Bình phương tối thiểu (least squares)"}
-ALSO = ["linear regression", "line fit", "line fitting", "polyfit", "lstsq"]
+ALSO = ["linear regression", "line fit", "line fitting", "polyfit", "lstsq", "normal equations"]
 
 TEXT = {
     "en": r"""**Least squares** fits a line, or another model, to points: it takes the one with the smallest sum of squared errors.
@@ -16,13 +16,13 @@ $$
 \min_{m, \, q} \; \sum_{i=1}^{N} \bigl( y_i - (m x_i + q) \bigr)^2
 $$
 
-For example, the points $(1, 3)$, $(2, 1)$, $(3, 5)$, $(4, 5)$ give the line $y = x + 1$. Its squared errors are $1, 4, 1, 0$, with the sum 6. Another line, $y = x + 2$, has 10.
+For example, the points $(1, 3)$, $(2, 1)$, $(3, 5)$, $(4, 5)$ give the line $y = x + 1$. Its squared errors add up to 6; those of $y = x + 2$, to 10.
 
 ![Each error as the side of a square. No other line has a smaller total area.](figure:squares)
 
-`np.polyfit(x, y, 1)` returns $m$ and $q$. In general, `np.linalg.lstsq(A, b)[0]` does the same for $A u \approx b$, with $u$ the unknowns; for a line, $A$ has the columns $x$ and 1.
+`np.polyfit(x, y, 1)` returns $m$ and $q$. In general, the best unknowns $u$ in $A u \approx b$ (for a line, $A$ has the columns $x$ and 1) solve the **normal equations** $A^\top A\,u = A^\top b$; `np.linalg.lstsq(A, b)[0]` returns them.
 
-**The trap.** Because of the square, one error of 10 counts as much as 100 errors of 1. So a single far-away point can pull the whole line towards it.""",
+**The trap.** Squared, one error of 10 counts as much as 100 errors of 1. So a single far-away point can pull the whole line towards it.""",
     "vi": r"""**Bình phương tối thiểu** khớp một đường thẳng, hoặc một mô hình khác, với các điểm: nó chọn đường (hay mô hình) có tổng bình phương sai số nhỏ nhất.
 
 Với đường thẳng $y = m x + q$, **sai số (residual)** của một điểm là khoảng cách từ điểm đó đến đường thẳng theo phương thẳng đứng. Bình phương các sai số, cộng lại, rồi chọn $m$ và $q$ sao cho tổng nhỏ nhất:
@@ -31,11 +31,11 @@ $$
 \min_{m, \, q} \; \sum_{i=1}^{N} \bigl( y_i - (m x_i + q) \bigr)^2
 $$
 
-Ví dụ, các điểm $(1, 3)$, $(2, 1)$, $(3, 5)$, $(4, 5)$ cho đường thẳng $y = x + 1$. Bình phương các sai số của nó là $1, 4, 1, 0$, có tổng là 6. Một đường khác, ${y = x + 2}$, có tổng là 10.
+Ví dụ, các điểm $(1, 3)$, $(2, 1)$, $(3, 5)$, $(4, 5)$ cho đường thẳng $y = x + 1$. Tổng bình phương sai số của nó là 6; của đường ${y = x + 2}$ là 10.
 
 ![Mỗi sai số là cạnh của một hình vuông. Không đường thẳng nào khác có tổng diện tích nhỏ hơn.](figure:squares)
 
-`np.polyfit(x, y, 1)` trả về $m$ và $q$. Tổng quát hơn, `np.linalg.lstsq(A, b)[0]` làm điều tương tự cho $A u \approx b$, với $u$ là các ẩn; với đường thẳng, $A$ có hai cột là $x$ và 1.
+`np.polyfit(x, y, 1)` trả về $m$ và $q$. Tổng quát hơn, với $A u \approx b$ (nếu là đường thẳng thì $A$ có hai cột là $x$ và 1), các ẩn $u$ tốt nhất là nghiệm của **hệ phương trình chuẩn (normal equations)** $A^\top A\,u = A^\top b$; `np.linalg.lstsq(A, b)[0]` trả về nghiệm đó.
 
 **Chỗ dễ sai.** Vì có bình phương, một sai số bằng 10 có sức nặng ngang với 100 sai số bằng 1. Vì vậy chỉ một điểm ở rất xa cũng có thể kéo cả đường thẳng về phía nó.""",
 }

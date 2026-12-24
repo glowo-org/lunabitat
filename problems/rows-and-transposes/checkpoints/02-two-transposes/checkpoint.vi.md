@@ -12,7 +12,7 @@ $$
 A^\top = {{ At | tex }} \qquad B^\top = {{ Bt | tex }}
 $$
 
-![Mỗi ma trận lưu, và điều ánh xạ của nó làm với chữ F. Hàng 1 (xanh lam) là nơi ánh xạ đưa $e_1 = (1, 0)$ tới, và hàng 2 (cam) là nơi nó đưa $e_2 = (0, 1)$ tới.{% if flat_brief %} Một ánh xạ có thể ép chữ F gần như dẹt.{% endif %}](figure:stored_maps)
+![Mỗi ma trận lưu, và điều ánh xạ của nó làm với chữ F. Hàng 1 (xanh dương) là nơi ánh xạ đưa $e_1 = (1, 0)$ tới, và hàng 2 (cam) là nơi nó đưa $e_2 = (0, 1)$ tới.{% if flat_brief %} Một ánh xạ có thể ép chữ F gần như dẹt.{% endif %}](figure:stored_maps)
 
 ## Nhiệm vụ
 

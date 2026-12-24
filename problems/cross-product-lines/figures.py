@@ -5,21 +5,20 @@ Y - X, u = B - A, the pixel P or R), orange the second (b, the edge Z - X, v = C
 green is what a cross product gives or says (a x b, the normal n, the line l through two pixels, the
 pixel where two lines meet, the way the walk A, B, C turns); purple is an area or a given line (the
 parallelogram and the triangle, the line m and the line n parallel to it); orange is also the second
-given line k (the second factor of m x k); gray marks guides (axes, rays from the camera, the plane z = 1, the edges of a walk).
+given line k (the second factor of m x k); gray marks guides (axes, the third edge of a triangle, the
+edges of a walk).
 Screens are drawn with `y_down=True`. Briefs draw the givens only: the normal, the sense of the
 walk, the line through two pixels and the meeting point are drawn on the after pages.
 
 3D figures of a triangle pick their view with `Space.best_view` from any side (the triangle open, its
-edges and normal off the axes; the camera figure looks along the triangle's plane instead), frame a
-box that holds the triangle and the origin, and cut the frame to what is drawn; drops to the floor
-z = 0 give the depth.
+edges and normal off the axes), frame a box that holds the triangle and the origin, and cut the frame
+to what is drawn; drops to the floor z = 0 give the depth.
 """
 import math
 
 from draw import GRID, Plane, Space, fit, row, tick_step
 
 FLAT = ((3, 1), (1, 2))      # the two flat arrows of checkpoint 2 (no variant has them as B - A, C - A)
-JOIN = ((1, 2), (3, 3))      # the worked example of checkpoint 3 (variants.py keeps it out)
 
 
 # ---- arithmetic
@@ -62,9 +61,9 @@ def _num(t):
 TURNS = range(-180, 180, 5)  # any side: a triangle has no textbook view
 
 
-def _view(vectors, faces=(), min_seen=0.6):
+def _view(vectors, faces=()):
     """`Space.best_view` from any side, the axes counted as whole lines."""
-    return Space.best_view(vectors, turns=TURNS, tilts=(10, 16, 22, 28, 34, 40), faces=faces, min_seen=min_seen,
+    return Space.best_view(vectors, turns=TURNS, tilts=(10, 16, 22, 28, 34, 40), faces=faces,
                            axis_lines=True)
 
 
@@ -109,7 +108,8 @@ def _crosses(a, b, c, d):
 def _triangle_view(p):
     """One view for the triangle on the brief and on the after page: open, its three edges and its
     normal apart from each other and from the axes (`Space.best_view`), and, among the best view of
-    each eighth of the turns, the one whose triangle hides the least of the axes."""
+    each eighth of the turns, the one whose triangle hides the least of the axes. Always from the side
+    its normal points to, so that the walk X, Y, Z goes round counter-clockwise, as the pages say."""
     X, Y, Z = _order(p)
     arrows, faces = [_sub(Y, X), _sub(Z, X), _sub(Z, Y), p["cross"]], [p["cross"]]
     views = [_view(arrows, faces)]
@@ -137,6 +137,12 @@ def _triangle_view(p):
                 hits += 10 * (min(d, math.pi - d) < math.radians(25))
         return hits
 
+    def front(view):
+        """Seen from the side the normal points to: X, Y, Z go round counter-clockwise on the page."""
+        x, y, z = (Space(turn=view[0], tilt=view[1], scale=1, pad=0).project(q) for q in (X, Y, Z))
+        return (y[0] - x[0]) * (z[1] - x[1]) > (y[1] - x[1]) * (z[0] - x[0])
+
+    views = [v for v in views if front(v)]  # every variant keeps two at least
     return min(views, key=covered)  # min keeps the first of equals: the overall best when it is clear
 
 
@@ -198,7 +204,9 @@ def cross_example(p, lang="en"):
     """The worked example's two edges, the parallelogram they span, a x b standing on it, and b x a."""
     a, b = (1, 2, 0), (0, 2, 1)
     c = _cross(a, b)  # (2, -1, 2), length 3
-    f = _space([a, b, _add(a, b), c, _scale(c, -1)], _view([a, b, c], faces=[c]), size=320, high=56, margin=0.4)
+    f = _space([a, b, _add(a, b), c, _scale(c, -1)], (-110, 14), size=320, high=56,
+               margin=1.0)
+    # seen from the side a x b points to, so that the turn from a to b is counter-clockwise, as the page says
     f.axes()
     f.polygon([(0, 0, 0), a, _add(a, b), b], "purple", opacity=0.18)
     f.vector(a, "blue", width=2.6).vector(b, "orange", width=2.6)
@@ -255,47 +263,7 @@ def normal_and_area(p, lang="en"):
     return f
 
 
-def camera(p, lang="en"):
-    """After: a camera at the origin, the normal n at A, and the arrow from A to the camera. Seen along
-    the plane of the triangle (n and O - A both at nearly full length), so that the plane is a thin
-    sliver and the side of it each arrow points to shows, also when O lies almost in that plane."""
-    A = p["A"]
-    n = _unit(p["cross"], 1.6)
-    tip = _add(A, n)
-    f = _space([p["A"], p["B"], p["C"], tip], _view([n, _scale(A, -1)], min_seen=0.85))
-    drops = _stand(f, [p["A"], p["B"], p["C"]])
-    f.axes()
-    f.polygon([p["A"], p["B"], p["C"]], "purple", opacity=0.2)
-    f.arrow(A, (0, 0, 0), "gray", width=1.9, dashed=True)
-    f.arrow(A, tip, "green", width=2.8)
-    f.point((0, 0, 0), color="ink", r=4.5)
-    lines = [(p["A"], p["B"]), (p["B"], p["C"]), (p["C"], p["A"]), (A, (0, 0, 0)), (A, tip)] + drops
-    f.label((0, 0, 0), "O", "ink", **f.place((0, 0, 0), "O", lines, dist=12, axes=True))
-    _vertices(f, {"A": A}, lines)
-    f.label(tip, "n", "green", **f.place(tip, "n", lines, dist=10, axes=True))
-    return f
-
-
 # ---- checkpoint 2: three pixels
-
-def flat_cross(p, lang="en"):
-    """Two arrows lying flat in the plane z = 0; their cross product stands straight up, as tall as
-    their parallelogram is large."""
-    (ux, uy), (vx, vy) = FLAT
-    u, v = (ux, uy, 0), (vx, vy, 0)
-    d = ux * vy - uy * vx  # 5
-    f = Space(x=(-0.5, 4.5), y=(-0.5, 3.5), z=(0, d + 0.3), turn=-35, tilt=34, scale=40, pad=22)
-    f.floor()
-    f.axes()
-    f.polygon([(0, 0, 0), u, _add(u, v), v], "purple", opacity=0.2)
-    f.vector(u, "blue", width=2.6).vector(v, "orange", width=2.6)
-    f.vector((0, 0, d), "green", width=2.8)
-    o = (0, 0, 0)
-    lines = [(o, u), (o, v), (o, (0, 0, d)), (u, _add(u, v)), (v, _add(u, v))]
-    for at, colour, name in ((u, "blue", "u"), (v, "orange", "v"), ((0, 0, d), "green", "u \\times v")):
-        f.label(at, name, colour, **f.place(at, name, lines, dist=11, axes=True))
-    return f
-
 
 def paper_left(p, lang="en"):
     """On squared paper, y up: v points to the left of u, the turn from u to v is counter-clockwise,
@@ -389,57 +357,6 @@ def paper_and_screen(p, lang="en"):
 
 
 # ---- checkpoint 3: lines in a picture
-
-def _sheet(f, x=(-1.2, 3.8), y=(-0.8, 3.8)):
-    """The plane z = 1 as a gray sheet."""
-    f.polygon([(x[0], y[0], 1), (x[1], y[0], 1), (x[1], y[1], 1), (x[0], y[1], 1)], "gray", opacity=0.08, width=1)
-
-
-def ray(p, lang="en"):
-    """A pixel (x, y) put in space at (x, y, 1), on the plane z = 1; every multiple of that vector lies
-    on the ray from the origin through it, (4, 2, 2) for one. Seen nearly from the side, so that heights read."""
-    q = (2, 1, 1)
-    f = Space(x=(-0.6, 4.6), y=(-0.6, 2.6), z=(0, 2.5), turn=-40, tilt=14, scale=58, pad=22)
-    f.axes()
-    _sheet(f, (-0.6, 4.4), (-0.6, 2.4))
-    f.segment((0, 0, 0), (4.5, 2.25, 2.25), "gray", width=1.3, dashed=True)
-    f.point((0, 0, 0), color="ink", r=3.4)
-    f.point((4, 2, 2), color="blue", r=3.6, hollow=True)
-    f.point(q, color="blue", r=4.4)
-    lines = [((0, 0, 0), (4.5, 2.25, 2.25)), ((4.4, -0.6, 1), (4.4, 2.4, 1)), ((-0.6, -0.6, 1), (4.4, -0.6, 1)),
-             ((-0.6, 2.4, 1), (4.4, 2.4, 1)), ((-0.6, -0.6, 1), (-0.6, 2.4, 1))]
-    for at, text in ((q, "(2, 1, 1)"), ((4, 2, 2), "(4, 2, 2)")):
-        f.label(at, text, "blue", **f.place(at, text, lines, dist=12, axes=True))
-    f.note((4.4, -0.6, 1), "z = 1", offset=(-4, 14), anchor="end")
-    return f
-
-
-def join_in_space(p, lang="en"):
-    """The worked example: the pixels P and Q on the plane z = 1, the plane through the origin that holds
-    both rays, and l = p x q, perpendicular to it. Where that plane cuts z = 1 is the line through P and Q."""
-    P, Q = (*JOIN[0], 1), (*JOIN[1], 1)
-    l = _cross(P, Q)  # (-1, 2, -3)
-    li = _unit(l, 1.5)
-    # the image line -x + 2y - 3 = 0 on the sheet, from x = -1 to x = 4
-    a, b = (-1, 1, 1), (4, 3.5, 1)
-    box = dict(x=(-1.2, 4.2), y=(-0.6, 4), z=(-1.3, 1.2), turn=-66, tilt=26)  # by eye: fan, sheet and l open
-    drawn = [(x, y, 1) for x in (-1.2, 4.2) for y in (-0.6, 4)] + [(0, 0, -1.3), (-1.2, 0, 0), (0, -0.6, 0), (4.6, 0, 0), (0, 4.4, 0), (0, 0, 1.5), li]
-    probe = Space(**box, scale=1, pad=0, fit=drawn)
-    f = Space(**box, scale=min(60.0, 340 / max(probe.width, probe.height)), pad=24, fit=drawn)
-    f.axes()
-    _sheet(f, (-1.2, 4.2), (-0.6, 4))
-    o = (0, 0, 0)
-    f.polygon([o, a, b], "purple", opacity=0.16, stroke=False)
-    f.segment(a, b, "green", width=2.2)
-    for q in (P, Q):
-        f.segment(o, q, "gray", width=1.2, dashed=True)
-    f.vector(li, "green", width=2.6)
-    f.point(P, color="blue", r=4).point(Q, color="orange", r=4).point(o, color="ink", r=3)
-    lines = [(a, b), (o, P), (o, Q), (o, li), (o, a), (o, b)]
-    for at, colour, name in ((P, "blue", "p"), (Q, "orange", "q"), (li, "green", "l")):
-        f.label(at, name, colour, **f.place(at, name, lines, dist=11, axes=True))
-    return f
-
 
 def _foot(line, at):
     """The point of the line nearest to `at`."""
@@ -570,42 +487,9 @@ def parallel(p, lang="en"):
     return f
 
 
-def rails(p, lang="en"):
-    """A straight track seen along its length: two clicked pixels on each rail, the two lines through
-    them, and the vanishing point where they meet."""
-    f = Plane(x=(0, 16), y=(0, 10), y_down=True, scale=22, pad=14)
-    f.polygon([(0, 0), (16, 0), (16, 10), (0, 10)], "gray", opacity=0.04, width=1)
-    v = (8.6, 2.4)
-    f.segment((0, v[1]), (16, v[1]), "light", width=1.2)
-    left, right = (1.5, 10), (14.2, 10)
-    for foot in (left, right):
-        f.segment(foot, (foot[0] + 0.9 * (v[0] - foot[0]), foot[1] + 0.9 * (v[1] - foot[1])), "light", width=3.2)
-    for k in range(7):  # sleepers, closer together further away
-        t = 1 - 0.62 ** (k * 0.7 + 0.2)
-        at = lambda foot: (foot[0] + t * (v[0] - foot[0]), foot[1] + t * (v[1] - foot[1]))
-        f.segment(at(left), at(right), "light", width=2)
-    for foot in (left, right):  # the line through the two clicked pixels, from the first one on
-        f.segment((foot[0] + 0.15 * (v[0] - foot[0]), foot[1] + 0.15 * (v[1] - foot[1])), v, "green", width=1.6,
-                  dashed=True)
-    pts = []
-    for foot, colour, names in ((left, "blue", ("p_1", "p_2")), (right, "orange", ("p_3", "p_4"))):
-        for t, name in zip((0.15, 0.55), names):
-            q = (foot[0] + t * (v[0] - foot[0]), foot[1] + t * (v[1] - foot[1]))
-            f.point(q, color=colour, r=4)
-            pts.append((q, name, colour))
-    f.point(v, color="green", r=5)
-    lines = [(left, v), (right, v)]
-    for q, name, colour in pts:
-        f.label(q, name, colour, **f.place(q, name, lines, dist=12))
-    f.label(v, "v", "green", offset=(0, -14))
-    return f
-
-
 # ---- numbers the pages need that the variant does not hold (judge.py page_values)
 
 def show(p, lang="en"):
-    """Whether the camera of checkpoint 1's after page is almost in the triangle's plane (O - A less
-    than about 6 degrees from it), where the figure cannot show the side clearly."""
-    c, A = p["cross"], p["A"]
-    cos = p["facing"] / (_norm(c) * _norm(A))
-    return {"near_plane": abs(cos) < 0.1}
+    """For checkpoint 3's after page: its pixels as vectors with three entries, and the factor that the
+    entries of the line l share (1 when they share none)."""
+    return {"line_factor": math.gcd(*p["line_raw"]), **{f"{name}_h": [*p[name], 1] for name in ("P", "Q", "R") if name in p}}

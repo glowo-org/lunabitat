@@ -1,4 +1,4 @@
-import { Marked, type TokenizerAndRendererExtension, type Tokens } from 'marked';
+import { Marked, type RendererExtension, type TokenizerAndRendererExtension, type Tokens } from 'marked';
 import markedKatex from 'marked-katex-extension';
 
 // Statements may hold LaTeX: $…$ inline, $$…$$ on lines of their own (problems/AUTHORING.md).
@@ -57,7 +57,42 @@ const hints: TokenizerAndRendererExtension = {
 
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const md = new Marked(markedKatex({ throwOnError: false, nonStandard: true }), {
+const math = markedKatex({ throwOnError: false, nonStandard: true });
+const renderer = (name: string) => math.extensions!.find((e) => 'renderer' in e && e.name === name) as RendererExtension;
+const inline = renderer('inlineKatex');
+const block = renderer('blockKatex');
+const render = inline.renderer;
+const renderBlock = block.renderer;
+/** Vietnamese words in `\\text{…}`: KaTeX builds each accented letter out of pieces, and gets letters with
+ * two accents wrong. It sees another letter it leaves whole (a CJK one, which no page has), and gets the
+ * page's font (.words, app.css). */
+const LETTER = /[À-ÖØ-öø-ſƠơƯư\u1ea0-\u1eff]/g;
+const SHIFT = 0x4e00;
+const whole = <T extends Tokens.Generic>(token: T): T => ({ ...token, text: token.text.replace(LETTER, (c: string) => String.fromCharCode(SHIFT + c.charCodeAt(0))) });
+const back = (html: string) => html.replace(/[\u4e00-\u6cff]/g, (c) => String.fromCharCode(c.charCodeAt(0) - SHIFT));
+const words = (token: Tokens.Generic) => token.text.search(LETTER) >= 0;
+/** About how many signs of a formula one sees: a command counts as one, braces and spaces not at all. */
+const signs = (tex: string) => tex.replace(/\\[a-zA-Z]+|\\./g, 'x').replace(/[{}\s_^]/g, '').length;
+// a formula is marked here, and `keep` below puts it together with the signs that touch it
+inline.renderer = function (token) {
+	const html = render.call(this, whole(token));
+	return `<!--m${signs(token.text) <= 14 ? '' : '+'}-->${words(token) ? `<span class="words">${back(html as string)}</span>` : html}<!--/m-->`;
+};
+block.renderer = function (token) {
+	const html = renderBlock.call(this, whole(token));
+	return words(token) ? `<div class="words">${back(html as string)}</div>` : html;
+};
+/** A formula and the brackets and punctuation that touch it stay on one line: browsers break a line
+ * between them otherwise. A long formula may still break inside (.math.long, app.css), so the signs
+ * after it go into its last piece. */
+const keep = (html: string) =>
+	html.replace(/([([“]?)<!--m(\+?)-->([\s\S]*?)<!--\/m-->([)\]”.,;:?!%]*)/g, (_, open, long, formula, close) => {
+		if (!long) return `<span class="math">${open}${formula}${close}</span>`;
+		const inside = close ? formula.replace(/(?:<\/span>){3}\s*$/, (end: string) => `<span class="mclose">${close}</span>${end}`) : formula;
+		return `<span class="math long">${open}${inside}</span>`;
+	});
+
+const md = new Marked(math, {
 	extensions: [figure, hints],
 	renderer: {
 		/** `[words](concept:id)`: a press opens the concept in the panel beside the page (F-014). */
@@ -85,7 +120,7 @@ export function renderMarkdown(source: string, drawings: Record<string, string> 
 	shut = closed;
 	mentions = named;
 	try {
-		return md.parse(source, { async: false }) as string;
+		return keep(md.parse(source, { async: false }) as string);
 	} finally {
 		figures = {};
 		shut = new Set();

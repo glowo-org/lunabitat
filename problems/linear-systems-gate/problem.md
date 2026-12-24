@@ -9,14 +9,14 @@ gist: "Gate of the linear-systems block, by hand on one affine warp: the L of th
 composer: Fable 5.2
 reviewer: Opus 5.5
 ---
-Two frames of a video show the same scene, a moment apart. A matcher finds a few points that appear in both. Three such matches are enough to work out an **affine warp**: the map that carries every point of one image, the source, to its place in the other, the output. Video stabilisation, image registration and data augmentation use such warps, or close relatives of them.
+Two frames of a video show the same scene, a moment apart. A matcher finds a few points that appear in both. Three such matches are enough to work out an **affine warp**: a map that keeps parallel lines parallel, and carries every point of one image, the source, to its place in the other, the output. Video stabilisation uses such warps to hold a shaky picture still.
 
-![An example warp. Left: a source image with three matched points. Right: the output, where they landed (green). Straight lines stay straight, and parallel lines stay parallel.](figure:overview)
+![An example warp. Left: a source image with three matched points. Right: the output, where they landed (green).](figure:overview)
 
-This problem is the **gate** of the block *Linear systems, inverses and determinants*, the third block of the linear-algebra track. The four practice problems of the block teach. The gate does not teach: it checks, and it tells you, and the roadmap, whether you know the block well enough. If you know elimination, determinants, inverses and null spaces already, skip the practice and come straight here.
+This problem is the **gate** of the block *Linear systems, inverses and determinants*, the third block of the linear-algebra track. Its goal is to show whether you can do the linear algebra of such a warp without help, so its questions come without explanations. If you know linear systems already, skip the practice problems of the block and start here.
 
-An attempt gives you one warp, found from three matches, and asks you questions about it that use what the block teaches. Nothing is explained on the way. Each question says exactly what it asks and which conventions the answer follows, and you type numbers, vectors and matrices into a form. Every attempt gets another warp, and a question may be asked in another way.
+An attempt gives you one warp, found from three matches. Every attempt gets another warp, and a question may be asked in another way.
 
-When a question does not pass, it names the skill to work on. Do the practice problem for that skill, then come back for a new warp.
+When your answer to a question does not pass, the question names the skill to work on. Do the practice problem for that skill, then come back for a new warp.
 
-A point is written by its coordinates $(x, y)$, counted from the centre of its image, and as a column when a matrix acts on it. Pencil and paper are enough: every answer is a whole number or a fraction with a small denominator.
+A point is written by its coordinates $(x, y)$, counted from the centre of its image, and as a column when a matrix acts on it. Pencil and paper are enough. Every answer is a whole number or a fraction with a small denominator, and it must be exact: type a fraction as it is, for example `7/3`.

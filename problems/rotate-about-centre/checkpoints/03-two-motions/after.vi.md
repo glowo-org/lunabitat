@@ -28,7 +28,7 @@ $$
 t = R_{{ chain.last3 }}\,t_{{ chain.first3 }} + t_{{ chain.last3 }} = {{ chain.show.turned3 | tex }} + {{ chain.show.t_last3 | tex }} = {{ chain.show.t3 | tex }}
 $$
 
-![$t_{{ chain.first3 }}$ (mờ, nét đứt) được $R_{{ chain.last3 }}$ quay đi, rồi cộng thêm $t_{{ chain.last3 }}$: gộp lại thành $t$ (màu xanh lục).](figure:translation)
+![$t_{{ chain.first3 }}$ (mờ, nét đứt) được $R_{{ chain.last3 }}$ quay đi, rồi cộng thêm $t_{{ chain.last3 }}$: gộp lại thành $t$ (màu xanh lá).](figure:translation)
 
 Lỗi hay gặp là chỉ lấy tổng $t_A + t_B = ({{ chain.show.t_sum | join(", ") }})$. Làm vậy là quên rằng khi $R_{{ chain.last3 }}$ đến, $t_{{ chain.first3 }}$ đã là một phần vị trí của điểm, nên nó quay cùng với điểm.
 

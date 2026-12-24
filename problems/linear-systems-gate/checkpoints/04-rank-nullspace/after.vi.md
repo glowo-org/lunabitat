@@ -1,88 +1,58 @@
-## Kết quả cho thấy gì
-
 {% set s = show.second -%}
+## Vô nghiệm, hoặc cả một đường thẳng nghiệm
+
 {% if case == "landings" -%}
-Hãy nhìn $H$ trước. Hàng 2 bằng ${{ s.ratio }}$ lần hàng 1, nên $H$ có hạng (rank) 1, và cả hai cột của nó đều là bội của $({{ s.u | join(", ") }})$. Việc $H$ làm với một điểm $(x, y)$ chỉ phụ thuộc vào một con số, ${{ s.form }}$. $P$ có được chạm tới hay không là do cột thứ ba của $M$ quyết định.
+Hàng 2 của $H$ bằng ${{ s.ratio }}$ lần hàng 1, nên $H$ có **hạng** (rank) 1, và $F$ đưa điểm nào cũng tới $h$ cộng một bội của $({{ s.u | join(", ") }})$. Cả ảnh nguồn rơi vào một đường thẳng của ảnh ra, vì ba điểm rơi của các cặp điểm khớp đều nằm trên đường thẳng đó. Một điểm ngoài đường này không có điểm nguồn nào, còn một điểm trên đường này có cả một đường thẳng điểm nguồn.
+
+![$F$ đưa mọi điểm vào đường màu tím. Đường xanh lá gồm các điểm nguồn mà $F$ đưa tới điểm xanh lá{% if s.rank == 1 %}, đường màu cam gồm các điểm mà nó đưa tới $P${% else %}. Không điểm nguồn nào được đưa tới $P$ (vòng tròn rỗng){% endif %}.](figure:flat_estimate)
 
 {% if s.rank == 1 -%}
-Ở đây cột đó là $h - P = ({{ s.last | join(", ") }})$, cũng là một bội của $({{ s.u | join(", ") }})$ như hai cột kia. Vì vậy hàng 2 của $M$ vẫn bằng ${{ s.ratio }}$ lần hàng 1, phép khử chỉ để lại một phần tử trụ, và $M$ có **hạng 1**. Có hai ẩn tự do, nên một cơ sở của không gian null có **hai** vectơ: số cột trừ đi hạng, $3 - 1$. Một cách chọn:
+**$P$ của bạn nằm trên đường thẳng đó.** Cột thứ ba của $M$, $h - P = ({{ s.last | join(", ") }})$, là một bội của $({{ s.u | join(", ") }})$, như hai cột kia. Vì vậy $M$ có hạng 1, và một cơ sở của **không gian null** (null space) của nó có $3 - 1 = 2$ vectơ, chẳng hạn
 
 $$
 ({{ s.kernel[0] | join(", ") }}) \qquad \left({{ s.kernel[1] | join(", ") }}\right)
 $$
 
-Vectơ thứ nhất có $w = 0$: đó là một hướng trong ảnh nguồn mà dọc theo nó $F$ không thay đổi. Vectơ thứ hai có $w = 1$: đó là một điểm của ảnh nguồn rơi vào $P$. Vậy $P$ được chạm tới, và bởi cả một đường thẳng các điểm nguồn: điểm đó cộng với mọi bội của hướng kia. Một vectơ đơn lẻ không thể nói được cả hai điều.
+Vectơ thứ nhất có $w = 0$: nó là một hướng trong ảnh nguồn, và đi dọc theo hướng đó thì $F$ không đổi. Vectơ thứ hai có $w = 1$: nó là một điểm nguồn rơi vào $P$.
 {%- else -%}
-Ở đây cột đó là $h - P = ({{ s.last | join(", ") }})$, không phải là bội của $({{ s.u | join(", ") }})$. Vì vậy hàng 2 của $M$ không còn là bội của hàng 1, phép khử để lại phần tử trụ ở cột 1 và cột 3, và $M$ có **hạng 2**. Có một ẩn tự do, nên một cơ sở của không gian null có **một** vectơ: số cột trừ đi hạng, $3 - 2$.
-
-$$
-({{ s.kernel[0] | join(", ") }})
-$$
-
-Nó có $w = 0$: đó là một hướng trong ảnh nguồn mà dọc theo nó $F$ không thay đổi. Không bội nào của nó có $w = 1$, nên không điểm nào của ảnh nguồn rơi vào $P$. Với một $P$ khác, cột thứ ba có thể cũng là một bội của $({{ s.u | join(", ") }})$. Khi đó hạng sẽ là 1, và cơ sở sẽ có hai vectơ.
+**$P$ của bạn nằm ngoài đường thẳng đó.** Cột thứ ba của $M$, $h - P = ({{ s.last | join(", ") }})$, không phải là bội của $({{ s.u | join(", ") }})$. Vì vậy $M$ có hạng 2, và một cơ sở của **không gian null** (null space) của nó có $3 - 2 = 1$ vectơ, chẳng hạn $({{ s.kernel[0] | join(", ") }})$. Vectơ này có $w = 0$: nó là một hướng trong ảnh nguồn, và đi dọc theo hướng đó thì $F$ không đổi. Nó không phải là một điểm nguồn rơi vào $P$.
 {%- endif %}
 
-![Bên trái là ảnh nguồn, bên phải là ảnh đầu ra. Mọi đầu ra của $F$ nằm trên đường màu tím. Đường màu xanh lá bên trái chứa các điểm nguồn mà $F$ đưa tới điểm xanh lá bên phải{% if s.rank == 1 %}; đường màu cam chứa các điểm mà nó đưa tới $P${% else %}; $P$ (rỗng) nằm ngoài đường màu tím, và không điểm nào chạm tới nó{% endif %}.](figure:flat_estimate)
-
-Mọi đầu ra của $F$ đều bằng $h$ cộng một bội của $({{ s.u | join(", ") }})$. Vậy cả ảnh nguồn rơi lên một đường thẳng của ảnh đầu ra, đường màu tím. Đường này cắt {{ "cột" if second.line == "column" else "hàng" }} ${{ "x" if second.line == "column" else "y" }} = {{ second.at }}$ tại điểm $({{ s.reached | join(", ") }})$, và không cắt ở đâu khác.
-
-Các điểm nguồn được đưa tới đó là nghiệm của $H z = ({{ s.reached | join(", ") }}) - h = ({{ s.moved | join(", ") }})$. Cả hai phương trình nói cùng một điều, ${{ s.equation }}$. Với ${{ second.pin }} = {{ second.pin_value }}$, điều đó xác định ${{ s.kept }}$. Các nghiệm khác nằm dọc theo hướng mà $H$ đưa về 0:
+**{{ "Cột" if second.line == "column" else "Hàng" }} ${{ "x" if second.line == "column" else "y" }} = {{ second.at }}$** cắt đường thẳng đó tại $({{ s.reached | join(", ") }})$. Với các điểm nguồn được đưa tới đây, cả hai hàng của $H z = ({{ s.reached | join(", ") }}) - h$ đều nói cùng một điều: ${{ s.equation }}$. Một nghiệm là đáp án của bạn, và các nghiệm khác nằm dọc theo hướng mà $H$ đưa về 0:
 
 $$
 z = \left({{ s.member | join(", ") }}\right) + \lambda\,({{ s.null | join(", ") }})
 $$
 
-Một nghiệm cộng với không gian null của $H$ cho ra tất cả các nghiệm. Với một điểm đầu ra nằm ngoài đường màu tím, không có nghiệm nào.
-
-$F$ ra như vậy vì ba điểm đích của các cặp điểm khớp nằm trên một đường thẳng. Một phép biến dạng được khớp theo chúng ép dẹt cả bức ảnh lên đường thẳng đó.
+{% if s.rank == 1 -%}
+Lỗi hay gặp ở đây là dừng lại ở một vectơ cơ sở, tức hướng $({{ s.kernel[0] | join(", ") }})$. Chỉ nhìn hướng đó thì chưa biết có điểm nguồn nào rơi vào $P$ hay không.
 {%- else -%}
-![Ba điểm nguồn và $Q$ đều nằm trên đường màu xanh lá ${{ s.line }}$. Ba con số của nó tạo thành một cơ sở của không gian null của $K$.](figure:points_on_line)
-
-Ba điểm nguồn nằm trên một đường thẳng, ${{ s.line }}$. Vì vậy hàng 3 của $K$ là một tổ hợp của hàng 1 và hàng 2, phép khử để lại một hàng toàn số 0, và $K$ có **hạng 2**. Có một ẩn tự do, và không gian null có một vectơ cơ sở:
+Lỗi hay gặp ở đây là đếm theo hạng của $H$, rồi đi tìm $3 - 1 = 2$ vectơ. Không gian null ở đây là của $M$, và cột thứ ba của $M$ đã nâng hạng lên 2.
+{%- endif %}
+{%- else -%}
+Ba điểm nguồn nằm trên một đường thẳng, ${{ s.line }}$. Vì vậy $K$ chỉ có **hạng** (rank) 2, và một cơ sở của **không gian null** (null space) của nó có $3 - 2 = 1$ vectơ, chẳng hạn ba con số của đường thẳng đó:
 
 $$
 n = ({{ s.null | join(", ") }})
 $$
 
-Số chiều của nó là số cột trừ đi hạng, $3 - 2$. Vectơ này chứa ba con số của đường thẳng: $n \cdot (x_i, y_i, 1) = 0$ nói rằng điểm $i$ nằm trên đường đó.
+![Ba điểm nguồn và $Q$ đều nằm trên đường thẳng xanh lá ${{ s.line }}$.](figure:points_on_line)
 
-Sau phép khử, vế phải là $\left({{ s.z | join(", ") }}\right)$. Phần tử cuối của nó cũng bằng 0, nên hàng toàn số 0 đọc là $0 = 0$, và hệ có nghiệm. Nghiệm có ${{ second.pin }} = 0$ là $\left({{ s.member | join(", ") }}\right)$, tức là hàng $x' = {{ s.formula }}$. Các nghiệm khác nằm dọc theo không gian null:
+Khi $K$ suy biến (singular), hệ hoặc vô nghiệm, hoặc có cả một đường thẳng nghiệm. Hệ của bạn có cả một đường thẳng nghiệm: phép khử biến vế phải thành $\left({{ s.z | join(", ") }}\right)$, nên hàng toàn số 0 trở thành $0 = 0$. Một nghiệm là nghiệm có ${{ second.pin }} = 0$, và các nghiệm khác hơn kém nó một bội của $n$:
 
 $$
-r = \left({{ s.member | join(", ") }}\right) + \lambda\,({{ s.null | join(", ") }})
+r = \left({{ s.member | join(", ") }}\right) + \lambda\,n
 $$
 
-Một nghiệm cộng với không gian null cho ra tất cả các nghiệm. $Q$ nằm trên đường thẳng của ba điểm, nên $n \cdot ({{ second.Q | join(", ") }}, 1) = 0$, và phần $\lambda\,n$ không làm thay đổi $x'$ của nó. Mọi nghiệm đều cho $Q$ giá trị $x' = {{ s.k }}$. Tại một điểm nằm ngoài đường đó, các nghiệm cho những giá trị khác nhau. Ba cặp điểm khớp trên một đường thẳng chỉ cho biết các điểm của đường đó đi đâu, và không nói gì về phần còn lại của bức ảnh.
+$Q$ nằm trên đường thẳng của ba điểm, nên $n \cdot ({{ second.Q | join(", ") }}, 1) = 0$, và $\lambda\,n$ không thêm gì vào $x'$ của nó. Nghiệm nào cũng cho $Q$ giá trị $x' = {{ s.k }}$. Còn tại một điểm ngoài đường thẳng, mỗi nghiệm cho một giá trị khác: ba cặp điểm khớp nằm trên một đường thẳng không nói gì về phần còn lại của bức ảnh.
+
+Lỗi hay gặp ở đây là tính cả nghiệm có ${{ second.pin }} = 0$ là vectơ cơ sở thứ hai. $K$ đưa nó tới vế phải chứ không đưa về 0, nên nó không thuộc không gian null.
 {%- endif %}
-
-Một ma trận suy biến không có nghĩa là "vô nghiệm". Nó có nghĩa là vô nghiệm với hầu hết các vế phải, và có cả một đường thẳng nghiệm với các vế phải còn lại.
 
 Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho nó là *None, One or a Line of Them*.
 
-<!-- page -->
+## Đã xong khối này
 
-## Một câu hỏi, bốn mảnh ghép
+Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Linear systems, inverses and determinants*.
 
-Cả khối này hỏi một câu về hệ $Ax = b$: nó có bao nhiêu nghiệm, và đó là những nghiệm nào. Bốn checkpoint đã trả lời câu đó cho một phép biến dạng.
-
-**Phép khử** đã tìm ra phép biến dạng. $U$ có ba phần tử trụ, không phần tử nào bằng 0, nên mỗi hàng của $G$ là nghiệm duy nhất của hệ của nó.
-
-![Tam giác của ba điểm nguồn và tam giác của các điểm đích của chúng, các góc theo thứ tự của các cặp điểm khớp. Màu xanh dương nghĩa là diện tích có dấu dương, màu đỏ là âm.](figure:triangle_areas)
-
-**Định thức** đã có sẵn trong các cặp điểm khớp. Tích của ba phần tử trụ là $\det K = {{ show.detK }}$: gấp đôi diện tích có dấu của tam giác tạo bởi ba điểm nguồn, theo quy tắc dấu của checkpoint 2. Với ba điểm đích, con số tương ứng là ${{ show.detD }}$. Và ${{ show.detD }} / {{ show.detK_br }} = {{ show.det }}$ chính là $\det A$: phép biến dạng đã nhân diện tích của tam giác này như cách nó nhân mọi diện tích.
-
-**Ma trận nghịch đảo** tồn tại vì $\det A$ khác 0. Mỗi điểm của ảnh đầu ra có đúng một điểm nguồn, và $N$ tìm ra điểm đó.
-
-**Hạng và không gian null** vào cuộc ở nơi định thức bằng 0. {% if case == "landings" -%}
-Trong ước lượng thứ hai của bạn, chính phép biến dạng bị mất hạng. Một điểm đầu ra hoặc không có điểm nguồn nào, hoặc có cả một đường thẳng điểm nguồn, và không gian null của $M$ cho bạn biết trường hợp nào đúng với $P$. Một lượt làm bài khác có thể cho thấy kiểu hỏng còn lại: ba điểm nguồn nằm trên một đường thẳng, khi đó chính hệ phương trình để tìm phép biến dạng bị mất hạng.
-{%- else -%}
-Trong ước lượng thứ hai của bạn, hệ phương trình để tìm phép biến dạng bị mất hạng. Nó hoặc vô nghiệm, hoặc có cả một đường thẳng nghiệm, và không gian null chứa hiệu của hai nghiệm bất kỳ. Một lượt làm bài khác có thể cho thấy kiểu hỏng còn lại: ba điểm đích nằm trên một đường thẳng, khi đó hệ không có vấn đề gì nhưng phép biến dạng nó cho ra không có ma trận nghịch đảo.
-{%- endif %}
-
-Trong OpenCV, ba mảnh ghép đầu có tên riêng. `cv2.getAffineTransform` giải hệ của checkpoint 1, bằng phép khử có đổi chỗ hàng. `cv2.invertAffineTransform` tạo ra $N$ của checkpoint 3, và `cv2.warpAffine` chạy vòng lặp cần đến nó. Mảnh ghép thứ tư là lý do code ước lượng một phép biến dạng từ các cặp điểm khớp phải kiểm tra trước rằng các điểm của nó không nằm trên một đường thẳng.
-
-## Xong khối này
-
-Khi bài kiểm tra cuối khối này được chấp nhận, khối *Linear systems, inverses and determinants* đã xong.
-
-Khối tiếp theo là *Bases, change of basis and orthogonality*.
+Khối tiếp theo là *Bases, change of basis and orthogonality*, bắt đầu với bài *A Grid of Your Own*. Trong bài đó, $A z + t$ của bài kiểm tra này mang một ý nghĩa khác: $z$ là một địa chỉ trên một lưới nghiêng, các cột của $A$ là các bước đi trên lưới, còn $t$ là điểm xuất phát của lưới.

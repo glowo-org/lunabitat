@@ -8,10 +8,8 @@ $$
 A = ({{ A | join(', ') }}) \qquad B = ({{ B | join(', ') }}) \qquad C = ({{ C | join(', ') }})
 $$
 
-![Cung xanh lục đánh dấu góc tại ${{ angle_at }}$. Hình vẽ không gian làm sai lệch độ lớn của các góc, nên đừng đo nó: hãy tính nó.](figure:angle_givens)
+![Cung xanh lá đánh dấu góc tại ${{ angle_at }}$. Đừng đo góc trên hình: hình vẽ không gian làm thay đổi độ lớn của các góc.](figure:angle_givens)
 
 ## Cần nộp
 
-Góc của tam giác tại đỉnh ${{ angle_at }}$: góc giữa hai cạnh gặp nhau tại ${{ angle_at }}$, phía trong tam giác. Hãy cho nó **bằng độ**, là một số nằm giữa $0$ và $180$.
-
-Đó không phải là một số tròn.
+Góc tại đỉnh ${{ angle_at }}$, phía trong tam giác, **tính bằng độ**: một số nằm giữa $0$ và $180$. Đó không phải là một số tròn.
