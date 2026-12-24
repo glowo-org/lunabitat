@@ -9,24 +9,20 @@ gist: "Orthonormal bases by hand: the test Q^T Q = I on a drifted rotation and a
 composer: Fable 5.2
 reviewer: Opus 5.5
 ---
-*A Grid of Your Own* had a shortcut that failed. You wanted the coordinates of a point on a slanted grid, and it was tempting to take the dot product of the point with each basis vector. The numbers came out wrong, and you had to solve a system of equations.
+On the slanted grid of *A Grid of Your Own*, you had to solve a system of equations to find the coordinates of a point. A shortcut is tempting: take the dot product of the point with each arrow of the grid. On a slanted grid it gives the wrong numbers.
 
-![The same point $q = 2\,u_1 + u_2$ on two pairs of arrows of length 1. The dashed lines are dropped from $q$ at right angles onto the two directions, and each number says how far along the arrow its dashed line lands: that number is the dot product of $q$ with the arrow. Left: the dot products are 2.6 and 2.2, not 2 and 1. Right: they are exactly 2 and 1.](figure:dots_hit_or_miss)
+![The point $q = 2\,u_1 + u_2$ on two pairs of arrows of length 1. Each number is the dot product of $q$ with an arrow. Left: 2.6 and 2.2, not 2 and 1. Right: exactly 2 and 1.](figure:dots_hit_or_miss)
 
-Look at the right picture. Its two arrows have length 1, and they stand at a right angle. On such a pair the shortcut works: the coordinates of $q$ are $q \cdot u_1$ and $q \cdot u_2$, with nothing to solve. A basis like this is called **orthonormal**.
+On the right the shortcut works, with nothing to solve. The two arrows have length 1, and they stand at a right angle. A basis like this is called **orthonormal**.
 
-Put the vectors of an orthonormal basis into the columns of a matrix. Then to find coordinates in that basis you take dot products with the columns, and that is a product with the **transpose** of the matrix. In *Same Map, Other Axes* you had to work out $P^{-1}$ before you could change coordinates. For these matrices the inverse is already there: it is the transpose.
-
-Every rotation is such a matrix. So this problem is mostly about cameras. *Pinhole Camera Projection* moved a point of the world into the coordinates of a camera with a rotation and a translation:
+The axes of a camera are such a basis too. *Pinhole Camera Projection* moved a point of the world into the coordinates of a camera with a rotation and a translation:
 
 $$
 X_{\text{cam}} = R\,X_{\text{world}} + t
 $$
 
-That formula leads into the camera. Sooner or later you need the way back out of it, and for a rotation that costs nothing.
+That formula leads into the camera, and often you need the way back out. For most matrices the way back is an inverse that you have to work out. The goal of this problem is to know which matrices spare you that work, and why: when the columns are an orthonormal basis, the inverse is already there. It is the **transpose**. Every rotation is such a matrix, and image compression uses one as well.
 
-Orthonormal bases appear far from cameras too, for instance in image compression.
+You need the [transpose](concept:transpose) and the product $A^\top A$, as in *Points as Rows*, a [product of two matrices](concept:matrix-product) with its order, as in *Order of Composition*, the [cross product](concept:cross-product), as in *Normals, Areas and Lines Through Points*, and [coordinates in a basis](concept:basis), as in *A Grid of Your Own*. You work by hand: you type numbers, vectors and matrices into a form, and every attempt gets other numbers.
 
-You need the transpose and the product $A^\top A$ (*Points as Rows*), the cross product (*Normals, Areas and Lines Through Points*), a product of two matrices with its order (*Order of Composition*), and coordinates in a basis (*A Grid of Your Own*). You work by hand: you type numbers, vectors and matrices into a form, and every attempt gets other numbers.
-
-Three conventions hold everywhere. Vectors are columns, and a matrix acts on the vector to its right. A camera has the axes of OpenCV: $x$ points right, $y$ points down and $z$ points forward, the way the camera looks. The answers are whole numbers, short decimals and small fractions; type a fraction as `2/7` and a square root as `sqrt(7)`.
+Vectors are columns, and a matrix acts on the vector to its right. A camera has the axes of OpenCV: $x$ points right, $y$ points down and $z$ points forward, the way the camera looks. The answers are whole numbers, short decimals and small fractions; type a fraction as `2/7` and a square root as `sqrt(7)`.
