@@ -32,6 +32,6 @@ $$
 - $d$, thành phần $z$ của $(B - A) \times (C - A)$, với hai thừa số đúng theo thứ tự này: một số nguyên.
 - Diện tích có dấu của tam giác $ABC$ như bạn thấy trên màn hình: một số, kèm dấu của nó. Hãy nhìn bức ảnh trên màn hình và đi từ $A$ tới $B$. Diện tích mang **dấu cộng nếu $C$ nằm bên trái bạn** (khi đó $A$, $B$, $C$ đi vòng ngược chiều kim đồng hồ trên màn hình), và mang dấu trừ nếu $C$ nằm bên phải bạn.
 
-## Ghi chú
-
-Quy tắc về dấu rất dễ bị nhớ ngược. Lấy ba điểm ảnh dễ hình dung, chẳng hạn $(0, 0)$, $(1, 0)$ và $(0, 1)$, bạn kiểm tra được ngay trong vài giây.
+<!-- hints -->
+$A, B, C$ ở $(0, 0)$, $(1, 0)$, $(0, 1)$: dấu gì, và bên nào trên màn hình?
+<!-- /hints -->

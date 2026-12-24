@@ -28,6 +28,9 @@ Giờ chương trình so khớp có ba ứng viên cho truy vấn $q = ({{ q | j
 
 Mỗi số đều có một dạng chính xác.
 
-## Ghi chú
+<!-- hints -->
+$\lVert q - c_3 \rVert^2$ viết thành tích vô hướng?
 
-Với $c_3$, hãy viết bình phương khoảng cách thành một tích vô hướng, ${\lVert q - c_3 \rVert^2 = (q - c_3) \cdot (q - c_3)}$, rồi khai triển nó.
+<!-- hint -->
+Khai triển ra: những phần nào bạn đã biết?
+<!-- /hints -->

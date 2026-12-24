@@ -52,6 +52,22 @@ The lines $m$ and $n$ have no pixel in common, and yet the cross product $m \tim
 
 The point where two lines meet does not have to be a whole pixel, or lie inside the picture: its coordinates may be fractions, or negative.
 
+{% if mode == "join_first" -%}
+<!-- hints -->
+$P$ and $Q$ both lie on $l$: which two dot products are 0?
+
+<!-- hint -->
+The pixel on both $l$ and $m$: the same idea?
+<!-- /hints -->
+{%- else -%}
+<!-- hints -->
+$X$ lies on both $m$ and $k$: which two dot products are 0?
+
+<!-- hint -->
+The line through $X$ and $R$: the same idea again?
+<!-- /hints -->
+{%- endif %}
+
 ## Note
 
 School algebra finds the line and the pixel. But each of them is also a single cross product: work out which one, and why, before you submit.

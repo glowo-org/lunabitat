@@ -49,6 +49,22 @@ Hai đường thẳng $m$ và $n$ không có điểm ảnh chung nào, vậy mà
 
 Điểm mà hai đường thẳng cắt nhau không nhất thiết có toạ độ nguyên hay nằm trong bức ảnh: toạ độ của nó có thể là phân số, hoặc là số âm.
 
+{% if mode == "join_first" -%}
+<!-- hints -->
+$P$ và $Q$ đều nằm trên $l$: hai tích vô hướng nào bằng 0?
+
+<!-- hint -->
+Điểm ảnh nằm trên cả $l$ lẫn $m$: cũng ý đó?
+<!-- /hints -->
+{%- else -%}
+<!-- hints -->
+$X$ nằm trên cả $m$ lẫn $k$: hai tích vô hướng nào bằng 0?
+
+<!-- hint -->
+Đường thẳng qua $X$ và $R$: vẫn ý đó?
+<!-- /hints -->
+{%- endif %}
+
 ## Ghi chú
 
 Với đại số ở trường, bạn tìm được cả đường thẳng lẫn điểm ảnh. Nhưng mỗi thứ cũng chỉ là một tích có hướng: trước khi nộp, hãy tìm xem đó là tích nào, và vì sao.

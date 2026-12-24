@@ -30,6 +30,9 @@ The nearest candidate **by distance** has the smallest distance to $q$. The near
 
 Each has an exact form.
 
-## Note
+<!-- hints -->
+$\lVert q - c_3 \rVert^2$ as a dot product?
 
-For $c_3$, write the squared distance as a dot product, ${\lVert q - c_3 \rVert^2 = (q - c_3) \cdot (q - c_3)}$, and multiply it out.
+<!-- hint -->
+Open the brackets: which pieces do you already know?
+<!-- /hints -->

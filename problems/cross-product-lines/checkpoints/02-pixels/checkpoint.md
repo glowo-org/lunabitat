@@ -34,6 +34,6 @@ These are pixels $(x, y)$ of an image: column $x$, row $y$, with the rows counte
 - $d$, the $z$ entry of $(B - A) \times (C - A)$, with the two factors in this order: one whole number.
 - The signed area of the triangle $ABC$ as the screen shows it: one number, with its sign. Look at the image on the screen and walk from $A$ to $B$. The area has a **plus sign if $C$ is on your left** (then $A$, $B$, $C$ go round counter-clockwise on the screen), and a minus sign if $C$ is on your right.
 
-## Note
-
-A sign rule is easy to get the wrong way round. Three pixels that you can picture, such as $(0, 0)$, $(1, 0)$ and $(0, 1)$, settle it in a few seconds.
+<!-- hints -->
+$A, B, C$ at $(0, 0)$, $(1, 0)$, $(0, 1)$: which sign, and which side on the screen?
+<!-- /hints -->
