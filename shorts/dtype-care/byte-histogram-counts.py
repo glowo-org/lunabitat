@@ -42,3 +42,6 @@ WHY = {
     "en": "{{ counts[good[0]] }} and {{ counts[good[1]] }} exceed 255. The stored counts would be {{ counts[good[0]] - 256 }} and {{ counts[good[1]] - 256 }}.",
     "vi": "{{ counts[good[0]] }} và {{ counts[good[1]] }} vượt 255. Khi lưu, chúng quay vòng thành {{ counts[good[0]] - 256 }} và {{ counts[good[1]] - 256 }}.",
 }
+HINTS = [
+    {"en": "Compare each count with the `uint8` range.", "vi": "Đối chiếu từng số đếm với miền của `uint8`."},
+]

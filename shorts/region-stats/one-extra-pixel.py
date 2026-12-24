@@ -42,3 +42,6 @@ WHY = {
     "en": "Column {{ x }} is outside {{ box[0] }}–{{ box[2] }} and becomes ${{ x_change }}$. Row {{ y }} is outside {{ box[1] }}–{{ box[3] }} and becomes ${{ y_change }}$.",
     "vi": "Cột {{ x }} nằm ngoài khoảng {{ box[0] }}–{{ box[2] }} nên thành biên ${{ x_change }}$. Hàng {{ y }} nằm ngoài khoảng {{ box[1] }}–{{ box[3] }} nên thành biên ${{ y_change }}$.",
 }
+HINTS = [
+    {"en": "Column, then row: outside on which side?", "vi": "Xét cột, rồi hàng: điểm mới vượt ra phía nào?"},
+]

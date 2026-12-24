@@ -25,3 +25,7 @@ WHY = {
     "en": "Both labels fit exactly in `int32` and in the wider `int64`. Any step through `float32` turns both into the same 16 777 216.",
     "vi": "Cả hai nhãn đều giữ nguyên trong `int32` và kiểu rộng hơn là `int64`. Qua `float32` thì cả hai thành cùng một số 16 777 216.",
 }
+HINTS = [
+    {"en": "At which step could the two labels merge?", "vi": "Ở bước nào hai nhãn có thể nhập làm một?"},
+    {"en": "The type that comes out matters too.", "vi": "Kiểu số ở đầu ra cũng quan trọng."},
+]

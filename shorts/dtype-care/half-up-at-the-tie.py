@@ -33,3 +33,6 @@ WHY = {
     "en": "{{ x }} / 1000 is {{ whole }}.5, so it goes up to {{ answer }}. With integers, `({{ x }} + 500) // 1000` gives the same result.",
     "vi": "{{ x }} / 1000 bằng {{ whole }},5 nên làm tròn lên {{ answer }}. Tính bằng số nguyên, `({{ x }} + 500) // 1000` cho cùng kết quả.",
 }
+HINTS = [
+    {"en": "{{ x }} / 1000: how far past a whole number?", "vi": "{{ x }} / 1000: vượt một số nguyên bao nhiêu?"},
+]

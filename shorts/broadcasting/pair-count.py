@@ -30,3 +30,6 @@ WHY = {
     "en": "Each of the {{ n }} predicted boxes gives {{ m }} entries. That is {{ n }} × {{ m }} = {{ answer }} entries.",
     "vi": "Mỗi hộp trong {{ n }} hộp dự đoán cho {{ m }} giá trị. Có tất cả {{ n }} × {{ m }} = {{ answer }} giá trị.",
 }
+HINTS = [
+    {"en": "Picture the results as a table.", "vi": "Hình dung các kết quả thành một cái bảng."},
+]

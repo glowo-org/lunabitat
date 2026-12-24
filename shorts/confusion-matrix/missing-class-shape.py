@@ -37,3 +37,6 @@ WHY = {
     "en": "All {{ n }} classes get a row and a column. Only the first {{ seen }} of each can have nonzero counts here.",
     "vi": "Mỗi lớp trong số {{ n }} lớp có một hàng và một cột. Ở đây, chỉ {{ seen }} hàng và {{ seen }} cột đầu mới có thể chứa số khác 0.",
 }
+HINTS = [
+    {"en": "What if the next image has another class?", "vi": "Nếu ảnh tiếp theo có lớp khác thì sao?"},
+]

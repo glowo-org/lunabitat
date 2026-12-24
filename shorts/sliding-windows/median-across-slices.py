@@ -38,3 +38,6 @@ WHY = {
     "en": "Axis {{ axis }} holds the 9 values from one 3 × 3 window. Taking the median there leaves the {{ h }} × {{ w }} positions.",
     "vi": "Trục {{ axis }} chứa 9 giá trị của một cửa sổ 3 × 3. Lấy trung vị theo trục đó thì còn {{ h }} × {{ w }} vị trí.",
 }
+HINTS = [
+    {"en": "After the median, which axis should be gone?", "vi": "Lấy trung vị xong, trục nào phải biến mất?"},
+]

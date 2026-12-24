@@ -36,3 +36,6 @@ WHY = {
     "en": "The largest of the four values on the left is {{ out[0] }}. On the right it is {{ out[1] }}.",
     "vi": "Giá trị lớn nhất trong bốn ô bên trái là {{ out[0] }}. Bên phải, giá trị lớn nhất là {{ out[1] }}.",
 }
+HINTS = [
+    {"en": "Which four numbers does each window see?", "vi": "Mỗi cửa sổ thấy bốn số nào?"},
+]

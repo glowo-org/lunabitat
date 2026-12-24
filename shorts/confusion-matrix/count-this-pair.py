@@ -38,3 +38,7 @@ WHY = {
     "en": "Match the lists position by position. The pair (true {{ source }}, predicted {{ pred }}) occurs {{ answer }} times.",
     "vi": "Ghép hai dãy theo từng vị trí. Cặp (nhãn thật {{ source }}, dự đoán {{ pred }}) xuất hiện {{ answer }} lần.",
 }
+HINTS = [
+    {"en": "$M[{{ source }},{{ pred }}]$: which number is the true label?", "vi": "$M[{{ source }},{{ pred }}]$: số nào là nhãn thật?"},
+    {"en": "One pixel: the same place in both lists.", "vi": "Mỗi điểm ảnh nằm ở cùng một vị trí trong hai dãy."},
+]

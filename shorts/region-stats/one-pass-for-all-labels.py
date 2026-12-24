@@ -23,3 +23,6 @@ WHY = {
     "en": "Keep 20 boxes. A pixel of label 7 updates box 7 alone, so one scan fills all 20 boxes.",
     "vi": "Giữ riêng 20 hộp. Một điểm nhãn 7 chỉ cập nhật hộp của nhãn 7, nên một lượt quét đủ để tìm cả 20 hộp.",
 }
+HINTS = [
+    {"en": "What does each pixel already tell you?", "vi": "Mỗi điểm ảnh cho biết sẵn điều gì?"},
+]

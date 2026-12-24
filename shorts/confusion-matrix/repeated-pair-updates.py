@@ -44,3 +44,6 @@ WHY = {
     "en": "All {{ added }} index pairs point to $M[{{ i }},{{ j }}]$. Each adds 1, taking it from {{ old }} to {{ answer }}.",
     "vi": "Cả {{ added }} cặp chỉ số đều trỏ vào $M[{{ i }},{{ j }}]$. Mỗi cặp cộng 1, nên ô đó tăng từ {{ old }} lên {{ answer }}.",
 }
+HINTS = [
+    {"en": "Why `np.add.at` and not `M[truth, pred] += 1`?", "vi": "Sao lại dùng `np.add.at` mà không viết `M[truth, pred] += 1`?"},
+]

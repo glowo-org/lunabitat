@@ -45,3 +45,7 @@ WHY = {
     "en": "Use `{{ fixed }}`. The inputs to subtraction should have shapes `({{ n }}, 1)` and `(1, {{ m }})`, so the result has {{ n }} rows and {{ m }} columns.",
     "vi": "Dùng `{{ fixed }}`. Hai mảng đem trừ cần có kích thước `({{ n }}, 1)` và `(1, {{ m }})`, để kết quả có {{ n }} hàng và {{ m }} cột.",
 }
+HINTS = [
+    {"en": "`gap[i, j]`: which way does each list run?", "vi": "`gap[i, j]`: mỗi danh sách nằm theo chiều nào?"},
+    {"en": "Where does `None` put the new axis?", "vi": "`None` đặt trục mới vào chỗ nào?"},
+]

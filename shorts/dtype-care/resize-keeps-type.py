@@ -32,3 +32,6 @@ WHY = {
     "en": "The only input pixel is {{ v }} of type `{{ dtype }}`. All four output pixels copy that value and keep that type.",
     "vi": "Điểm ảnh duy nhất của ảnh vào có giá trị {{ v }}, kiểu `{{ dtype }}`. Cả bốn điểm ảnh ra đều chép giá trị ấy và giữ nguyên kiểu số.",
 }
+HINTS = [
+    {"en": "Nearest-neighbour: compute new pixels, or copy?", "vi": "Điểm gần nhất: tính điểm ảnh mới, hay chép lại?"},
+]

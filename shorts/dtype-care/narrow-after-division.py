@@ -47,3 +47,6 @@ WHY = {
     "en": "That cast turns {{ before }} into {{ wrap }}. Use `{{ fixed }}` and wait until the rounded value is {{ answer }} before putting it in `uint8`.",
     "vi": "Lệnh đổi kiểu đó biến {{ before }} thành {{ wrap }}. Dùng `{{ fixed }}` và chỉ đổi sang `uint8` khi giá trị làm tròn đã là {{ answer }}.",
 }
+HINTS = [
+    {"en": "At each cast, how large is the number?", "vi": "Ở mỗi lần đổi kiểu, số đang lớn cỡ nào?"},
+]

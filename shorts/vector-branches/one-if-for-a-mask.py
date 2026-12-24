@@ -23,3 +23,6 @@ WHY = {
     "en": "The comparison gives `[False, True]`. Python `if` needs a single true or false value, so NumPy raises an error.",
     "vi": "Phép so sánh cho `[False, True]`. Lệnh `if` của Python cần một giá trị đúng sai duy nhất, nên NumPy báo lỗi.",
 }
+HINTS = [
+    {"en": "How many answers does `d > 0` give here?", "vi": "`d > 0` ở đây cho mấy câu trả lời?"},
+]

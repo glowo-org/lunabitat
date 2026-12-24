@@ -36,3 +36,6 @@ WHY = {
     "en": "Index {{ indices[j] }} of the crop is index {{ start }} + {{ indices[j] }} = {{ source }} of the original row, which holds {{ answer }}.",
     "vi": "Chỉ số {{ indices[j] }} trong lát cắt ứng với chỉ số {{ start }} + {{ indices[j] }} = {{ source }} trong hàng ban đầu, có giá trị {{ answer }}.",
 }
+HINTS = [
+    {"en": "Where is index 0 of `crop`?", "vi": "Chỉ số 0 của `crop` nằm ở đâu?"},
+]

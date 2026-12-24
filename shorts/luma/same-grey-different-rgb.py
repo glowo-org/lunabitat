@@ -47,3 +47,7 @@ WHY = {
     "en": "The given pixel gives {{ grey }}. The two matching pixels give {{ terms[0] }} = {{ grey }} and {{ terms[1] }} = {{ grey }}.",
     "vi": "Điểm ảnh đã cho có mức xám {{ grey }}. Hai điểm ảnh cùng mức xám cho {{ terms[0] }} = {{ grey }} và {{ terms[1] }} = {{ grey }}.",
 }
+HINTS = [
+    {"en": "What number must each pixel reach?", "vi": "Mỗi điểm ảnh phải đạt đúng con số nào?"},
+    {"en": "Same channel total, same gray?", "vi": "Tổng ba kênh bằng nhau thì mức xám có bằng nhau không?"},
+]

@@ -47,3 +47,6 @@ WHY = {
     "en": "The first pixel ties at ${{ ties[0] }} = {{ high[0] | num }}$, so take {{ answer[0] }}. The second ties at ${{ ties[1] }} = {{ high[1] | num }}$, so take {{ answer[1] }}.",
     "vi": "Ở điểm đầu, ${{ ties[0] }} = {{ high[0] | num }}$ nên lấy {{ answer[0] }}. Ở điểm sau, ${{ ties[1] }} = {{ high[1] | num }}$ nên lấy {{ answer[1] }}.",
 }
+HINTS = [
+    {"en": "Which channels share the maximum in each pixel?", "vi": "Ở mỗi điểm ảnh, những kênh nào cùng lớn nhất?"},
+]

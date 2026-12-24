@@ -34,3 +34,6 @@ WHY = {
     "en": "The first window covers rows 0 to {{ k - 1 }}, and the second {{ s }} to {{ last }}. Rows {{ good | sort | join(' and ') }} fall between them.",
     "vi": "Cửa sổ đầu phủ hàng 0 đến {{ k - 1 }}, cửa sổ sau phủ hàng {{ s }} đến {{ last }}. Hàng {{ good | sort | join(' và ') }} nằm giữa hai cửa sổ.",
 }
+HINTS = [
+    {"en": "Where does each window end?", "vi": "Mỗi cửa sổ kết thúc ở hàng nào?"},
+]

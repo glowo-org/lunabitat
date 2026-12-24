@@ -37,3 +37,6 @@ WHY = {
     "en": "The true entries are at positions {{ positions[0] }} and {{ positions[1] }}, counting from 1. Take those from `a` and the others from `b` to get `{{ answer }}`.",
     "vi": "Đếm từ 1, mask có `True` ở vị trí {{ positions[0] }} và {{ positions[1] }}. Lấy hai vị trí đó từ `a` và các vị trí còn lại từ `b`, được `{{ answer }}`.",
 }
+HINTS = [
+    {"en": "`True` takes from which array?", "vi": "`True` thì lấy từ mảng nào?"},
+]

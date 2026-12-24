@@ -20,3 +20,6 @@ WHY = {
     "en": "One corner with 8 or two opposite corners with 8 both give the same maximum when the rest are smaller.",
     "vi": "Chỉ một ô góc bằng 8 hay hai ô góc đối diện cùng bằng 8 đều cho cùng kết quả nếu các ô còn lại nhỏ hơn.",
 }
+HINTS = [
+    {"en": "Picture different windows that all give 8.", "vi": "Hình dung vài cửa sổ khác nhau cùng cho ra 8."},
+]

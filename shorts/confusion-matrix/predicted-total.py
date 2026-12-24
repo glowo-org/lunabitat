@@ -39,3 +39,6 @@ WHY = {
     "en": "Column {{ label }} holds all predictions of {{ label }}. Its total is ${{ column[0] }} + {{ column[1] }} = {{ answer }}$.",
     "vi": "Cột {{ label }} chứa mọi dự đoán là lớp {{ label }}. Tổng cột là ${{ column[0] }} + {{ column[1] }} = {{ answer }}$.",
 }
+HINTS = [
+    {"en": "Which true labels can end up predicted as {{ label }}?", "vi": "Những nhãn thật nào có thể được đoán thành {{ label }}?"},
+]

@@ -48,3 +48,6 @@ WHY = {
     "en": "Label {{ label }} spans columns {{ box[0] }} to {{ box[2] }} and rows {{ box[1] }} to {{ box[3] }}. These are the four bounds.",
     "vi": "Nhãn {{ label }} trải từ cột {{ box[0] }} đến cột {{ box[2] }} và từ hàng {{ box[1] }} đến hàng {{ box[3] }}. Đó là bốn biên của hộp.",
 }
+HINTS = [
+    {"en": "Which columns does label {{ label }} touch? Which rows?", "vi": "Nhãn {{ label }} nằm ở những cột nào? Những hàng nào?"},
+]

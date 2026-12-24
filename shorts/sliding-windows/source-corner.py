@@ -33,3 +33,7 @@ WHY = {
     "en": "The window starts at row {{ i }} × {{ s }} = {{ top }}. Including that row, its {{ k }} rows end at row {{ answer }}.",
     "vi": "Cửa sổ bắt đầu ở hàng {{ i }} × {{ s }} = {{ top }}. Đếm {{ k }} hàng kể từ hàng này thì đến hàng {{ answer }}.",
 }
+HINTS = [
+    {"en": "First, where does that window start?", "vi": "Trước hết, cửa sổ đó bắt đầu ở đâu?"},
+    {"en": "The starting row is already one of the {{ k }}.", "vi": "Hàng bắt đầu đã là một trong {{ k }} hàng."},
+]

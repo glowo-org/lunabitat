@@ -30,3 +30,6 @@ WHY = {
     "en": "Visit {{ k }} rows of {{ k }} kernel entries. That is {{ k }} × {{ k }} = {{ answer }} slice additions.",
     "vi": "Duyệt {{ k }} hàng của nhân lọc, mỗi hàng có {{ k }} ô. Vậy có {{ k }} × {{ k }} = {{ answer }} lần cộng lát cắt.",
 }
+HINTS = [
+    {"en": "What does the loop walk over?", "vi": "Vòng lặp đi qua những gì?"},
+]

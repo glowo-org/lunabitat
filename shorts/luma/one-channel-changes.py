@@ -39,3 +39,6 @@ WHY = {
     "en": "The weights sum to 1, so the starting grayscale value is {{ grey }}. Channel {{ channel }} changes by {{ delta }}, moving the gray by ${{ weight | num }} \\cdot ({{ delta }}) = {{ shifted }}$ to {{ answer }}.",
     "vi": "Tổng trọng số bằng 1 nên mức xám ban đầu là {{ grey }}. Kênh {{ channel }} đổi một lượng {{ delta }}, làm mức xám đổi ${{ weight | num }} \\cdot ({{ delta }}) = {{ shifted }}$, thành {{ answer }}.",
 }
+HINTS = [
+    {"en": "One more unit of {{ channel }}: how much more $Y$?", "vi": "Kênh {{ channel }} tăng 1 thì $Y$ tăng bao nhiêu?"},
+]

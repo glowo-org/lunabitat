@@ -57,3 +57,7 @@ WHY = {
     "en": "Use `{{ fixed }}`. {% if fallback_only %}The first position has divisor 0 and must return 0, not 1.{% else %}The division runs on the whole array before `where` picks values. The first position must divide by 1 and then return 0.{% endif %}",
     "vi": "Dùng `{{ fixed }}`. {% if fallback_only %}Vị trí đầu có mẫu số 0 nên phải trả về 0, không phải 1.{% else %}Phép chia chạy trên cả mảng trước khi `where` chọn kết quả. Vị trí đầu phải chia cho 1 rồi mới lấy kết quả 0.{% endif %}",
 }
+HINTS = [
+    {"en": "The division and `where`: which runs first?", "vi": "Phép chia và `where`: cái nào chạy trước?"},
+    {"en": "Follow the first element through every line.", "vi": "Dò phần tử đầu qua từng dòng."},
+]

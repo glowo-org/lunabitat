@@ -35,3 +35,6 @@ WHY = {
     "en": "All four values are below zero. The largest entry in this window is {{ answer }}.",
     "vi": "Cả bốn giá trị đều âm. Giá trị lớn nhất trong cửa sổ này là {{ answer }}.",
 }
+HINTS = [
+    {"en": "Largest, or farthest from zero?", "vi": "Lớn nhất, hay xa số 0 nhất?"},
+]

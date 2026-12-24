@@ -31,3 +31,6 @@ WHY = {
     "en": "{{ a }} + {{ b }} = {{ total }}. The `uint8` sum wraps at 256, leaving {{ total }} − 256 = {{ answer }}.",
     "vi": "{{ a }} + {{ b }} = {{ total }}. Tổng kiểu `uint8` quay vòng ở 256, còn {{ total }} − 256 = {{ answer }}.",
 }
+HINTS = [
+    {"en": "In `uint8`, what comes after 255?", "vi": "Trong `uint8`, sau 255 là số nào?"},
+]

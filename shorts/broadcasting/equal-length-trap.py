@@ -22,3 +22,6 @@ WHY = {
     "en": "`a - b` gives `[a[0]-b[0], a[1]-b[1], a[2]-b[2]]`. Both arrays already have length 3 on their only axis.",
     "vi": "`a - b` cho `[a[0]-b[0], a[1]-b[1], a[2]-b[2]]`. Trục duy nhất của cả hai mảng đều dài 3.",
 }
+HINTS = [
+    {"en": "How many axes do `a` and `b` have?", "vi": "`a` và `b` có mấy trục?"},
+]

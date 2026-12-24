@@ -41,3 +41,7 @@ WHY = {
     "en": "`({{ rows }}, 1)` repeats across {{ cols }} columns. `(1, {{ cols }})` repeats down {{ rows }} rows.",
     "vi": "Mảng `({{ rows }}, 1)` lặp theo chiều ngang qua {{ cols }} cột. Mảng `(1, {{ cols }})` lặp theo chiều dọc qua {{ rows }} hàng.",
 }
+HINTS = [
+    {"en": "Check rows and columns one at a time.", "vi": "Xét riêng số hàng, rồi số cột."},
+    {"en": "When can two different lengths still fit?", "vi": "Khi nào hai độ dài khác nhau vẫn khớp được?"},
+]

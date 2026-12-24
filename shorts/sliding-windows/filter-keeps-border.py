@@ -17,3 +17,6 @@ WHY = {
     "en": "Each centred window can read one row or column beyond the image by copying border values. The 2 × 3 image therefore gives 2 × 3 outputs.",
     "vi": "Cửa sổ quanh mỗi điểm ảnh có thể đọc thêm một hàng hoặc một cột ngoài ảnh nhờ chép giá trị biên. Vì vậy ảnh 2 × 3 cho kết quả 2 × 3.",
 }
+HINTS = [
+    {"en": "What is the copied border for?", "vi": "Chép thêm giá trị ở biên để làm gì?"},
+]

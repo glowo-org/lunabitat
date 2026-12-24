@@ -48,3 +48,7 @@ WHY = {
     "en": "Use `{{ fixed }}`. The slice takes {% if bad == 0 %}{{ oh }} row{% else %}{{ ow }} column{% endif %} indices spaced {{ s }} apart, so use {{ step_span }} as the span from start to stop.",
     "vi": "Dùng `{{ fixed }}`. Lát cắt lấy {% if bad == 0 %}{{ oh }} chỉ số hàng{% else %}{{ ow }} chỉ số cột{% endif %}, mỗi lần cách {{ s }}. Vì vậy điểm dừng cách điểm đầu {{ step_span }}.",
 }
+HINTS = [
+    {"en": "Where must each slice stop?", "vi": "Mỗi lát cắt phải dừng ở đâu?"},
+    {"en": "With step `s`, how many indices come out?", "vi": "Với bước `s`, lấy được mấy chỉ số?"},
+]

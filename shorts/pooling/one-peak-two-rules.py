@@ -36,3 +36,6 @@ WHY = {
     "en": "The largest value is {{ peak }}. The first eight sorted values are {{ base }}, so the fifth, the median, is {{ base }}.",
     "vi": "Giá trị lớn nhất là {{ peak }}. Tám ô đầu sau khi sắp xếp đều bằng {{ base }}, nên ô thứ năm, tức trung vị, bằng {{ base }}.",
 }
+HINTS = [
+    {"en": "Sort the nine: where does {{ peak }} land?", "vi": "Sắp xếp chín số: {{ peak }} đứng ở đâu?"},
+]

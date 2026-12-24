@@ -30,3 +30,6 @@ WHY = {
     "en": "A window has {{ k }} rows of {{ k }} positions, so you stack {{ k }} × {{ k }} = {{ answer }} slices. Each slice has shape `({{ h }}, {{ w }})`.",
     "vi": "Cửa sổ có {{ k }} hàng, mỗi hàng {{ k }} vị trí, nên bạn xếp {{ k }} × {{ k }} = {{ answer }} lát cắt. Mỗi lát cắt có kích thước `({{ h }}, {{ w }})`.",
 }
+HINTS = [
+    {"en": "Look inside a single window.", "vi": "Nhìn vào bên trong một cửa sổ."},
+]

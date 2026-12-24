@@ -41,3 +41,7 @@ WHY = {
     "en": "The first in-bounds pair writes to column {{ first }} and reads column {{ read }}. Consecutive columns keep that same offset of {{ dx }}.",
     "vi": "Cặp đầu tiên nằm trong hàng ghi vào cột {{ first }} và đọc cột {{ read }}. Các cột tiếp theo giữ nguyên độ lệch {{ dx }}.",
 }
+HINTS = [
+    {"en": "Follow a single column of `out`.", "vi": "Lần theo đúng một cột của `out`."},
+    {"en": "Which `x` keeps `x + ({{ dx }})` inside the row?", "vi": "Với `x` nào thì `x + ({{ dx }})` còn nằm trong hàng?"},
+]

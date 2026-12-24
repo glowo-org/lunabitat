@@ -46,3 +46,6 @@ WHY = {
     "en": "Output row {{ zero_row }} would read row {{ zero_row + dy }} and output column {{ zero_col }} would read column {{ zero_col + dx }}. Both source indices are outside.",
     "vi": "Hàng ra {{ zero_row }} đọc hàng {{ zero_row + dy }}, còn cột ra {{ zero_col }} đọc cột {{ zero_col + dx }}. Cả hai chỉ số nguồn đều nằm ngoài ảnh.",
 }
+HINTS = [
+    {"en": "Which `y` sends `y + ({{ dy }})` off the image?", "vi": "`y` nào làm `y + ({{ dy }})` rơi ra ngoài ảnh?"},
+]

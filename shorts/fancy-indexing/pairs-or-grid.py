@@ -39,3 +39,7 @@ WHY = {
     "en": "{% if grid %}The first read keeps {{ n }} rows. The second keeps {{ n }} columns in each row, giving `{{ answer }}`.{% else %}The two lists give {{ n }} row–column pairs and one pixel per pair, giving `{{ answer }}`.{% endif %}",
     "vi": "{% if grid %}Lần đầu giữ {{ n }} hàng. Lần sau giữ {{ n }} cột trong mỗi hàng, được mảng `{{ answer }}`.{% else %}Hai mảng chỉ số tạo {{ n }} cặp hàng–cột, mỗi cặp cho một điểm ảnh, được mảng `{{ answer }}`.{% endif %}",
 }
+HINTS = [
+    {"en": "One pair of brackets, or two in a row?", "vi": "Một cặp ngoặc vuông, hay hai cặp liên tiếp?"},
+    {"en": "{% if grid %}What does `[:, cols]` keep from each row?{% else %}Two lists side by side: think of `zip`.{% endif %}", "vi": "{% if grid %}`[:, cols]` giữ lại gì trong mỗi hàng?{% else %}Hai danh sách đi song song: nghĩ đến `zip`.{% endif %}"},
+]

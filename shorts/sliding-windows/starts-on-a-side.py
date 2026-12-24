@@ -30,3 +30,7 @@ WHY = {
     "en": "Start at 0 and step by {{ s }} through column {{ last }}, where the window ends at column {{ end }}. That gives {{ answer }} full windows.",
     "vi": "Bắt đầu ở 0, bước {{ s }} cột đến cột {{ last }}, nơi cửa sổ kết thúc ở cột {{ end }}. Có {{ answer }} cửa sổ nằm trọn bên trong.",
 }
+HINTS = [
+    {"en": "Picture the columns where windows start.", "vi": "Hình dung các cột mà cửa sổ bắt đầu."},
+    {"en": "Does the last window stay inside?", "vi": "Cửa sổ cuối có còn nằm trọn bên trong?"},
+]

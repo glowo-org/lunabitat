@@ -33,3 +33,6 @@ WHY = {
     "en": "The 1 repeats along the axis of length 1. It adds 1 to all {{ answer }} pixels in that {% if offset[0] == 1 %}column{% else %}row{% endif %}.",
     "vi": "Số 1 lặp dọc theo trục có độ dài 1. Nó cộng thêm 1 vào cả {{ answer }} điểm ảnh trong {% if offset[0] == 1 %}cột{% else %}hàng{% endif %} đó.",
 }
+HINTS = [
+    {"en": "Which axis of the small array gets stretched?", "vi": "Trục nào của mảng nhỏ được kéo dài ra?"},
+]

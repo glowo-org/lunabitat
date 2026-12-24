@@ -41,3 +41,6 @@ WHY = {
     "en": "Only {{ right[0] }} and {{ right[1] }} have two true entries. {{ a_only }} is false in `b` and {{ b_only }} is false in `a`.",
     "vi": "Chỉ {{ right[0] }} và {{ right[1] }} có `True` ở cả hai mask. Điểm {{ a_only }} có `False` trong `b`, còn {{ b_only }} có `False` trong `a`.",
 }
+HINTS = [
+    {"en": "`a` and `b`, one position at a time.", "vi": "`a` và `b`: xét từng vị trí một."},
+]

@@ -41,3 +41,6 @@ WHY = {
     "en": "The centre uses {{ row[1] }} and the {{ side_en }} neighbour uses {{ row[read] }}. The two slice contributions add to {{ a }} × {{ row[1] }} + {{ b }} × {{ row[read] }} = {{ answer }}.",
     "vi": "Ô giữa lấy {{ row[1] }}, ô {{ side_vi }} lấy {{ row[read] }}. Cộng đóng góp từ hai lát cắt được {{ a }} × {{ row[1] }} + {{ b }} × {{ row[read] }} = {{ answer }}.",
 }
+HINTS = [
+    {"en": "Which pixel sits under each weight?", "vi": "Mỗi trọng số nằm trên điểm ảnh nào?"},
+]

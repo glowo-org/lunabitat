@@ -32,3 +32,6 @@ WHY = {
     "en": "Axis ({{ axis }} has length 4 in `{{ shape | join(', ') }})`. Taking its maximum leaves one gap for every pair of boxes.",
     "vi": "Trục ({{ axis }} của mảng `{{ shape | join(', ') }})` dài 4. Lấy giá trị lớn nhất theo trục đó thì mỗi cặp hộp còn một độ chênh.",
 }
+HINTS = [
+    {"en": "After `max`, which axis should be gone?", "vi": "Sau `max`, trục nào phải biến mất?"},
+]

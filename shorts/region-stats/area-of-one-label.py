@@ -43,3 +43,6 @@ WHY = {
     "en": "The map has {{ answer }} entries equal to {{ label }}. Each contributes one pixel to its area.",
     "vi": "Có {{ answer }} ô mang nhãn {{ label }}. Mỗi ô góp một điểm ảnh vào diện tích vùng.",
 }
+HINTS = [
+    {"en": "A region's area: its box, or its pixels?", "vi": "Diện tích vùng: tính cả hộp, hay chỉ điểm ảnh của vùng?"},
+]

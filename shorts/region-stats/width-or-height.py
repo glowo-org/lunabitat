@@ -38,3 +38,7 @@ WHY = {
     "en": "Count from {{ lo }} through {{ hi }}, including both ends: ${{ hi }} - {{ lo }} + 1 = {{ answer }}$.",
     "vi": "Đếm từ {{ lo }} đến {{ hi }}, kể cả hai đầu: ${{ hi }} - {{ lo }} + 1 = {{ answer }}$.",
 }
+HINTS = [
+    {"en": "{% if width %}Width{% else %}Height{% endif %}: which two of the four numbers?", "vi": "{% if width %}Chiều rộng{% else %}Chiều cao{% endif %}: cần hai số nào trong bốn số?"},
+    {"en": "{% if width %}A box with $x_0 = x_1$: how wide?{% else %}A box with $y_0 = y_1$: how tall?{% endif %}", "vi": "{% if width %}Hộp có $x_0 = x_1$ thì rộng mấy cột?{% else %}Hộp có $y_0 = y_1$ thì cao mấy hàng?{% endif %}"},
+]

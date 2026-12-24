@@ -19,3 +19,7 @@ WHY = {
     "en": "B has zero matches among two true pixels, so its IoU is $0/2 = 0$. C has zero pixels in both maps and gets 1.",
     "vi": "B có hai điểm ảnh thật, không điểm nào được đoán đúng, nên IoU là $0/2 = 0$. C vắng ở cả hai bản đồ nên nhận 1.",
 }
+HINTS = [
+    {"en": "For B and C: look at row and column.", "vi": "Lớp B và C: xem cả hàng lẫn cột."},
+    {"en": "No hits: is the union empty too?", "vi": "Không đoán đúng điểm nào: phần hợp có rỗng không?"},
+]

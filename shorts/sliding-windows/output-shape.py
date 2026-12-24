@@ -34,3 +34,7 @@ WHY = {
     "en": "The top row can be 0 through {{ h - k }} and the left column 0 through {{ w - k }}. That makes {{ oh }} row starts and {{ ow }} column starts.",
     "vi": "Hàng trên cùng có thể từ 0 đến {{ h - k }}, cột trái nhất từ 0 đến {{ w - k }}. Vậy có {{ oh }} vị trí theo hàng và {{ ow }} vị trí theo cột.",
 }
+HINTS = [
+    {"en": "How many places can the window start?", "vi": "Cửa sổ có thể bắt đầu ở bao nhiêu chỗ?"},
+    {"en": "Where is the last start that still fits?", "vi": "Chỗ bắt đầu cuối cùng còn vừa là ở đâu?"},
+]

@@ -48,3 +48,6 @@ WHY = {
     "en": "Replacing {{ keep[0][0] }} with {{ peak }} ties the old maximum. Lowering {{ keep[1][0] }} to {{ keep[1][1] }} also leaves the original {{ peak }} in place.",
     "vi": "Thay {{ keep[0][0] }} bằng {{ peak }} tạo thêm một ô bằng giá trị lớn nhất cũ. Hạ {{ keep[1][0] }} xuống {{ keep[1][1] }} cũng giữ nguyên ô {{ peak }} ban đầu.",
 }
+HINTS = [
+    {"en": "Only one value of the window gets out.", "vi": "Cả cửa sổ chỉ có một giá trị đi ra."},
+]

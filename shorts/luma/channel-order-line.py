@@ -44,3 +44,6 @@ WHY = {
     "en": "In {{ order }} order, channel {{ channel }} is at index {{ slot }}. For `p = {{ pixel }}` it must read {{ value }}.",
     "vi": "Theo thứ tự {{ order }}, kênh {{ channel }} nằm ở chỉ số {{ slot }}. Với `p = {{ pixel }}`, dòng đó phải lấy giá trị {{ value }}.",
 }
+HINTS = [
+    {"en": "{{ order }}: which letter sits at 0, 1, 2?", "vi": "{{ order }}: chữ nào ở chỉ số 0, 1, 2?"},
+]

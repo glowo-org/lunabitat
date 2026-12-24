@@ -37,3 +37,7 @@ WHY = {
     "en": "The {{ n }} indices select {{ n }} rows in their given order. Each row still has {{ w }} columns.",
     "vi": "{{ n }} chỉ số chọn {{ n }} hàng theo đúng thứ tự đã cho. Mỗi hàng vẫn có {{ w }} cột.",
 }
+HINTS = [
+    {"en": "One index list: which axis does it pick?", "vi": "Chỉ một danh sách chỉ số: nó chọn theo trục nào?"},
+    {"en": "And an index that appears twice?", "vi": "Còn một chỉ số xuất hiện hai lần thì sao?"},
+]

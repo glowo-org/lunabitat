@@ -52,3 +52,7 @@ WHY = {
     "en": "The {{ corner }} corner is `S[{{ subscripts }}]` for each query. Use `{{ fixed }}` so the row and column indices use those bounds.",
     "vi": "Với mỗi truy vấn, góc {{ corner_vi }} là `S[{{ subscripts }}]`. Dùng `{{ fixed }}` để hai chỉ số hàng và cột dùng đúng các cận đó.",
 }
+HINTS = [
+    {"en": "Which two bounds meet at the {{ corner }} corner?", "vi": "Góc {{ corner_vi }} nằm ở hai cận nào?"},
+    {"en": "Columns of `rects` are counted from 0.", "vi": "Các cột của `rects` được đếm từ 0."},
+]

@@ -37,3 +37,6 @@ WHY = {
     "en": "A keeps 0.3 of its red for {{ grey[0] }}, B keeps 0.6 of its green for {{ grey[1] }}, and C keeps 0.1 of its blue for {{ grey[2] }}.",
     "vi": "A lấy 0.3 lần kênh đỏ, ra {{ grey[0] }}. B lấy 0.6 lần kênh xanh lục, ra {{ grey[1] }}. C lấy 0.1 lần kênh xanh lam, ra {{ grey[2] }}.",
 }
+HINTS = [
+    {"en": "Same level in red, green, blue: equally bright?", "vi": "Cùng một mức ở đỏ, xanh lục, xanh lam: có sáng như nhau không?"},
+]

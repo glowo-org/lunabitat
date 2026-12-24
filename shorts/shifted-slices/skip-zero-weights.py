@@ -25,3 +25,6 @@ WHY = {
     "en": "The top-left and bottom-middle weights are 0. Each of their image slices is multiplied by 0 before adding, so it contributes nothing.",
     "vi": "Trọng số của ô trên cùng bên trái và ô giữa hàng cuối đều bằng 0. Hai lát cắt này được nhân với 0 trước khi cộng, nên không đóng góp gì.",
 }
+HINTS = [
+    {"en": "What is each slice multiplied by?", "vi": "Mỗi lát cắt được nhân với số nào?"},
+]

@@ -36,3 +36,7 @@ WHY = {
     "en": "Position {{ j }} of the lists gives row {{ y }} and column {{ x }}. That reads `a[{{ y }}, {{ x }}] = {{ answer }}`.",
     "vi": "Vị trí {{ j }} trong hai danh sách cho hàng {{ y }} và cột {{ x }}. Vậy ta đọc `a[{{ y }}, {{ x }}] = {{ answer }}`.",
 }
+HINTS = [
+    {"en": "How do the two index lists combine?", "vi": "Hai danh sách chỉ số kết hợp thế nào?"},
+    {"en": "Think of Python's `zip`.", "vi": "Nghĩ đến `zip` của Python."},
+]

@@ -44,3 +44,7 @@ WHY = {
     "en": "The largest entry off the diagonal is $M[{{ source }},{{ target }}] = {{ count }}$. It counts true {{ source }} pixels predicted as {{ target }}.",
     "vi": "Ô lớn nhất ngoài đường chéo là $M[{{ source }},{{ target }}] = {{ count }}$. Ô này đếm số điểm ảnh lớp {{ source }} bị đoán thành lớp {{ target }}.",
 }
+HINTS = [
+    {"en": "Which cells are mistakes at all?", "vi": "Những ô nào mới là đoán nhầm?"},
+    {"en": "$M[i,j]$: which index is the true class?", "vi": "$M[i,j]$: chỉ số nào là lớp thật?"},
+]

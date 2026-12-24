@@ -40,3 +40,6 @@ WHY = {
     "en": "{% if answer %}Both masks are false at {{ 'position' if answer == 1 else 'positions' }} {{ fallback | join(', ') }}, counting from 1. Only there does the result take 3.{% else %}At every position at least one mask is true, so none of the six results takes 3.{% endif %}",
     "vi": "{% if answer %}Cả hai mask đều là `False` ở vị trí {{ fallback | join(', ') }}, đếm từ 1. Chỉ ở đó kết quả mới bằng 3.{% else %}Ở mỗi vị trí đều có ít nhất một mask là `True`, nên cả sáu kết quả đều khác 3.{% endif %}",
 }
+HINTS = [
+    {"en": "When does a pixel fall through to 3?", "vi": "Khi nào một điểm ảnh rơi xuống tới số 3?"},
+]

@@ -41,3 +41,6 @@ WHY = {
     "en": "The true differences are {{ differences | join(', ') }} in order. Only {{ differences[good[0]] }} and {{ differences[good[1]] }} are below 0 and wrap around.",
     "vi": "Các hiệu chính xác lần lượt là {{ differences | join(', ') }}. Chỉ {{ differences[good[0]] }} và {{ differences[good[1]] }} nhỏ hơn 0, nên bị quay vòng.",
 }
+HINTS = [
+    {"en": "Think about the sign of each difference.", "vi": "Để ý dấu của từng hiệu."},
+]

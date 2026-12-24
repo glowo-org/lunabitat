@@ -35,3 +35,6 @@ WHY = {
     "en": "The diagonal gives ${{ a }} + {{ d }} = {{ correct }}$ correct predictions out of 10, so the fraction is {{ answer | num }}.",
     "vi": "Đường chéo cho ${{ a }} + {{ d }} = {{ correct }}$ dự đoán đúng trên tổng số 10, nên tỉ lệ là {{ answer | num }}.",
 }
+HINTS = [
+    {"en": "Which cells hold the correct predictions?", "vi": "Dự đoán đúng nằm ở những ô nào?"},
+]

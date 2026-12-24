@@ -54,3 +54,7 @@ WHY = {
     "en": "The weighted sums $Y$ are {{ ya | num }} for A and {{ yb | num }} for B. The largest channels $V$ are {{ va | num }} for A and {{ vb | num }} for B.",
     "vi": "Tổng có trọng số $Y$ của A là {{ ya | num }}, của B là {{ yb | num }}. Giá trị kênh lớn nhất $V$ của A là {{ va | num }}, của B là {{ vb | num }}.",
 }
+HINTS = [
+    {"en": "$Y$ mixes all the channels. What does $V$ take?", "vi": "$Y$ trộn cả ba kênh. Còn $V$ lấy gì?"},
+    {"en": "A gray pixel's $Y$: any sum needed?", "vi": "$Y$ của điểm xám: có cần phải tính không?"},
+]

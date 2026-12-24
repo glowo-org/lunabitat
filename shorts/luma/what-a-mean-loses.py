@@ -20,3 +20,6 @@ WHY = {
     "en": "Both pixels have a channel sum of 90, so the mean gives $90/3 = 30$ for both.",
     "vi": "Tổng ba kênh của cả hai điểm ảnh đều bằng 90, nên đều có trung bình là $90/3 = 30$.",
 }
+HINTS = [
+    {"en": "What weight does a mean give each channel?", "vi": "Phép trung bình cho mỗi kênh trọng số bao nhiêu?"},
+]

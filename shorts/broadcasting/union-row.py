@@ -54,3 +54,6 @@ WHY = {
     "en": "Add {{ a }} to all four box areas and subtract their overlaps. The union areas are {{ unions | join(', ') }}, in order.",
     "vi": "Cộng {{ a }} vào cả bốn diện tích hộp rồi trừ phần chồng lấn tương ứng. Diện tích hợp lần lượt là {{ unions | join(', ') }}.",
 }
+HINTS = [
+    {"en": "Two areas added: what is counted twice?", "vi": "Cộng hai diện tích thì phần nào bị đếm hai lần?"},
+]

@@ -60,3 +60,7 @@ WHY = {
     "en": "Use `{{ fixed }}`. For example, two pixels at (column 4, row 0) and (column 7, row 2) give `{{ bound }} = {{ want }}`.",
     "vi": "Dùng `{{ fixed }}`. Chẳng hạn, với hai điểm ảnh ở (cột 4, hàng 0) và (cột 7, hàng 2), ta có `{{ bound }} = {{ want }}`.",
 }
+HINTS = [
+    {"en": "`x0`, `y1`: what does each name tell you?", "vi": "`x0`, `y1`: mỗi cái tên cho biết điều gì?"},
+    {"en": "`min` or `max`? Column or row?", "vi": "`min` hay `max`? Cột hay hàng?"},
+]

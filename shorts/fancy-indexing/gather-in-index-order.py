@@ -35,3 +35,6 @@ WHY = {
     "en": "Read positions {{ indices | join(', ') }} in that order. Their values are {{ answer | join(', ') }}.",
     "vi": "Đọc lần lượt các vị trí {{ indices | join(', ') }}. Giá trị tương ứng là {{ answer | join(', ') }}.",
 }
+HINTS = [
+    {"en": "What decides the order of the result?", "vi": "Cái gì quyết định thứ tự của kết quả?"},
+]

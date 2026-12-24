@@ -48,3 +48,6 @@ WHY = {
     "en": "Use `{{ fixed }}`. The original `image[0, 0]` is at `pad[1, 1]`, so the offsets start the slice at `pad[{{ row }}, {{ col }}]`.",
     "vi": "Dùng `{{ fixed }}`. Điểm ảnh gốc `image[0, 0]` nằm ở `pad[1, 1]`, nên sau khi cộng độ lệch, lát cắt bắt đầu ở `pad[{{ row }}, {{ col }}]`.",
 }
+HINTS = [
+    {"en": "Where does `image[0, 0]` sit inside `pad`?", "vi": "`image[0, 0]` nằm ở đâu trong `pad`?"},
+]

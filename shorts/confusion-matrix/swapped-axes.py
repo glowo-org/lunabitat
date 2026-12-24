@@ -45,3 +45,7 @@ WHY = {
     "en": "$M[{{ i }},{{ j }}]$ takes the old $M[{{ j }},{{ i }}]$, which is {{ entry }}. Row {{ i }} takes column {{ i }} and its total, {{ column }}.",
     "vi": "$M[{{ i }},{{ j }}]$ lấy giá trị {{ entry }} từ ô $M[{{ j }},{{ i }}]$ cũ. Hàng {{ i }} lấy từ cột {{ i }} nên có tổng là {{ column }}.",
 }
+HINTS = [
+    {"en": "The new row {{ i }}: where did it come from?", "vi": "Hàng {{ i }} mới từ đâu mà ra?"},
+    {"en": "Which two entries trade places?", "vi": "Hai phần tử nào đổi chỗ cho nhau?"},
+]

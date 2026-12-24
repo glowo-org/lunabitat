@@ -37,3 +37,6 @@ WHY = {
     "en": "{{ den }} × {{ answer }} equals {{ num }} exactly. Integer division gives row {{ answer }}, even though the floating-point result is a little smaller.",
     "vi": "{{ den }} × {{ answer }} bằng đúng {{ num }}. Phép chia nguyên cho hàng {{ answer }}, dù kết quả tính bằng số thực thấp hơn một chút.",
 }
+HINTS = [
+    {"en": "`//` between integers: any rounding error?", "vi": "`//` giữa hai số nguyên có sai số làm tròn không?"},
+]
