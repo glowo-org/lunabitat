@@ -37,7 +37,9 @@ test('a formula stays with the brackets and punctuation that touch it, and only 
 	const html = renderMarkdown('The point ($p$), on $l$. Then $a x + b y + c = 3 x + 4 y - 12$, and *so $q$* on.');
 	assert.match(html, /The point <span class="math">\(<span class="katex">.*?<\/span>\),<\/span> on <span class="math">/);
 	assert.match(html, /<\/span>\.<\/span> Then <span class="math long"><span class="katex">/);
-	assert.match(html, /<\/span>,<\/span> and <em>so <span class="math">/);
+	assert.match(html, / and <em>so <span class="math">/);
+	// a long one takes the comma into its last piece, which does not break
+	assert.match(html, /<span class="mclose">,<\/span><\/span><\/span><\/span><\/span> and <em>/);
 	assert.doesNotMatch(html, /<!--/);
 	assert.match(renderMarkdown('$$\nx = 1\n$$'), /^(?!.*class="math)/s);
 });

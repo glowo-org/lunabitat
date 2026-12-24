@@ -67,10 +67,14 @@ inline.renderer = function (token) {
 	return `<!--m${signs((token as Tokens.Generic & { text: string }).text) <= 14 ? '' : '+'}-->${render.call(this, token)}<!--/m-->`;
 };
 /** A formula and the brackets and punctuation that touch it stay on one line: browsers break a line
- * between them otherwise. A long formula may still break inside (.math.long, app.css). */
+ * between them otherwise. A long formula may still break inside (.math.long, app.css), so the signs
+ * after it go into its last piece. */
 const keep = (html: string) =>
-	html.replace(/([([“]?)<!--m(\+?)-->([\s\S]*?)<!--\/m-->([)\]”.,;:?!%]*)/g, (_, open, long, formula, close) =>
-		`<span class="math${long ? ' long' : ''}">${open}${formula}${close}</span>`);
+	html.replace(/([([“]?)<!--m(\+?)-->([\s\S]*?)<!--\/m-->([)\]”.,;:?!%]*)/g, (_, open, long, formula, close) => {
+		if (!long) return `<span class="math">${open}${formula}${close}</span>`;
+		const inside = close ? formula.replace(/(?:<\/span>){3}\s*$/, (end: string) => `<span class="mclose">${close}</span>${end}`) : formula;
+		return `<span class="math long">${open}${inside}</span>`;
+	});
 
 const md = new Marked(math, {
 	extensions: [figure, hints],
