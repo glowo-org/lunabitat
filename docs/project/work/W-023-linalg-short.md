@@ -35,8 +35,8 @@ Job 1 of W-026. **The owner approved** `split-along-a-line`, `rows-and-transpose
 **Up to 8 agents at once for these 22 problems** (the owner, 2026-12-24; elsewhere it stays 3). Reviewers still one at a time.
 
 **Where it stands (2026-12-24, night)**: all 17 practice problems and `vectors-gate` are written short in English; `data/drafts/linalg-batch-1/agents.txt` has who wrote what, what is reviewed, and the order of what comes next; the prompts are in `data/drafts/linalg-batch-<n>/`.
-- Batch 1 (`descriptor-angles`, `cross-product-lines`, `vectors-gate`): reviewed, translated, committed; the hints of the first two are written and being reviewed. **The owner reads `vectors-gate`, then the other four gates follow it** (what the reviewer says of gates: `data/drafts/linalg-batch-1/review-vectors-gate.md`).
-- Batch 2 (`eliminate-by-hand`, `area-scale-and-inverse`, `count-the-solutions`): reviewed; phase 2 running.
+- Batch 1 (`descriptor-angles`, `cross-product-lines`, `vectors-gate`): **finished, committed, for the owner to try on the dev web**. When they have read `vectors-gate`, the other four gates follow it (what the reviewer says of gates: `data/drafts/linalg-batch-1/review-vectors-gate.md`).
+- Batch 2 (`eliminate-by-hand`, `area-scale-and-inverse`, `count-the-solutions`): reviewed, translated, committed; hints being written, then their review (`5-hints-review.md`).
 - Batches 3 (`mix-two-colours`, `columns-of-a-matrix`, `build-a-transform`), 4 (`coordinates-in-a-basis`, `one-map-two-bases`, `where-the-camera-stands`), 5 (`straighten-a-frame`, `best-fit-by-hand`, `what-a-fit-can-reach`), 6 (`damped-and-weighted`, `lu-partial-pivoting`, `response-curve-fit`): wait for the reviewer, one batch at a time.
 - Found on the way: 3D figures seen from behind show a left-hand rule (`area-scale-and-inverse`, on production too). Every reviewer checks for it now.
 
