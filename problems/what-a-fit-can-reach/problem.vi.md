@@ -14,7 +14,7 @@ $$
 
 $P$ chỉ được tạo từ các cột. Vì vậy bạn có nó trước khi đo bất cứ thứ gì, và chỉ cần nhìn vào nó là biết phép khớp sẽ làm gì.
 
-Bạn cần biết [bình phương tối thiểu (least squares) và hệ phương trình chuẩn (normal equations)](concept:least-squares), như trong *The Line Nobody Is On*; [hình chiếu lên một hướng](concept:vector-projection), như trong *Along the Line and Away from It*; [nghịch đảo của một ma trận $2 \times 2$](concept:matrix-inverse), như trong *Undoing a Warp*; và [Gram–Schmidt cùng nhân tử tam giác của nó](concept:gram-schmidt), như trong *Six Numbers, One Rotation*.
+Bạn cần biết [bình phương tối thiểu (least squares) và hệ phương trình chuẩn (normal equations)](concept:least-squares), như trong *The Line Nobody Is On*; [hình chiếu lên một hướng](concept:vector-projection), như trong *Along the Line and Away from It*; [nghịch đảo của một ma trận $2 \times 2$](concept:matrix-inverse), như trong *Undoing a Warp*; và [Gram–Schmidt cùng thừa số tam giác của nó](concept:gram-schmidt), như trong *Six Numbers, One Rotation*.
 
 Một **mảnh ảnh** ở đây là ba điểm ảnh liền nhau trên một hàng, viết thành một vectơ với điểm ảnh bên trái ở trên cùng, nên bạn vẽ được nó thành một mũi tên trong không gian. **Phần dư** là giá trị đo được trừ đi giá trị khớp, theo đúng thứ tự đó. Vectơ là cột.
 

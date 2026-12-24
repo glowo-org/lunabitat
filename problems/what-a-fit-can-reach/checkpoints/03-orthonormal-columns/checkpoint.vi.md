@@ -13,7 +13,7 @@ $$
 
 ![Hai mẫu và mảnh ảnh của bạn, vẫn như ở checkpoint 2.](figure:two_given)
 
-## Hai nhân tử $Q$ và $R$
+## Hai thừa số $Q$ và $R$
 
 Đặt $q_1$ và $q_2$ làm các cột của một ma trận $Q$. Nhân tử tam giác đi cùng với nó được gọi là $T$ trong bài kia, vì ở đó $R$ là phép quay. Ở mọi nơi khác, nó được gọi là $R$:
 
