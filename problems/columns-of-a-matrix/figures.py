@@ -2,15 +2,14 @@
 
 One colour for one role on every page: blue is e_1 and the first column, orange e_2 and the second,
 teal e_3 and the third; green is a point that is carried along (x and Ax, Q and where it lands, the
-far corner of the box); purple is something derived (the point (1, 1), the entry a row and a column
-share, the shape on the sheet, the points a drawing cannot tell apart); red is a mistake. Two
-figures stand apart: in `rubber_sheet` u is purple and v teal, and in the wire diagrams only the
-channels carry red, green and blue. Briefs draw the givens only: what a field asks for is drawn on
-after pages.
+far corner of the box); purple is something derived (the point (1, 1), the shape on the sheet); red is
+a mistake. Two figures stand apart: in `rubber_sheet` u is purple and v teal, and in the wire diagram
+only the channels carry red, green and blue. Briefs draw the givens only: what a field asks for is
+drawn on after pages.
 """
 import math
 
-from draw import Plane, Space, Widget, bar_scale, bars, fit, row, tick_step
+from draw import Plane, Space, Widget, bars, fit, row, tick_step
 
 EXAMPLE = [[2, 1], [-1, 3]]  # the worked example of checkpoint 1 (variants.py keeps it out of A)
 EXAMPLE_X = [3, -2]
@@ -18,14 +17,10 @@ SHEET = [[2, -1], [1, 1]]    # the map of the overview's house and of checkpoint
 CHANNELS = ("red", "green", "blue")
 # the words drawn inside the colour figures, by page language (D-021); the R, G, B under the bars stay
 WORDS = {
-    "en": {"red": "red", "green": "green", "blue": "blue", "wavelength": "wavelength of the light →",
-           "pixels": "{} pixels", "red light": "red light", "a lot": "a lot", "a little": "a little",
-           "pure": "pure {}", "pure corrected": "pure {}, corrected", "your raw": "your raw pixel",
-           "raw": "raw", "corrected": "corrected", "grey raw": "grey, raw", "grey corrected": "grey, corrected"},
-    "vi": {"red": "đỏ", "green": "xanh lục", "blue": "xanh lam", "wavelength": "bước sóng của ánh sáng →",
-           "pixels": "{}", "red light": "ánh sáng đỏ", "a lot": "mạnh", "a little": "yếu",
-           "pure": "{} thuần", "pure corrected": "{} thuần, sau hiệu chỉnh", "your raw": "điểm ảnh thô của bạn",
-           "raw": "thô", "corrected": "sau hiệu chỉnh", "grey raw": "xám, thô", "grey corrected": "xám, sau hiệu chỉnh"},
+    "en": {"red": "red", "green": "green", "blue": "blue", "pure": "pure {}", "your raw": "your raw pixel",
+           "raw": "raw", "corrected": "corrected"},
+    "vi": {"red": "đỏ", "green": "xanh lục", "blue": "xanh lam", "pure": "{} thuần", "your raw": "điểm ảnh thô của bạn",
+           "raw": "thô", "corrected": "sau hiệu chỉnh"},
 }
 FAINT = {"blue": "#a9c1f5", "orange": "#f6b896"}  # a column under the walk that goes along it
 F_SHAPE = [[0.2, 0.1], [0.2, 0.9], [0.8, 0.9], [0.8, 0.7], [0.4, 0.7], [0.4, 0.58], [0.7, 0.58], [0.7, 0.4],
@@ -61,39 +56,6 @@ def _sheet(f, m1, m2, opacity=0.2):
         for cy in (f.y0, f.y1):
             far = max(far, abs(cx * m2[1] - cy * m2[0]) / abs(det), abs(m1[0] * cy - m1[1] * cx) / abs(det))
     f.grid_image([[m1[0], m2[0]], [m1[1], m2[1]]], step=n, reach=math.ceil(far / n) + 1, opacity=opacity)
-
-
-def _before_after(coefficients, columns, names, point, image):
-    """Two planes: the walk to a point along e_1 and e_2 on the unit squares, and the same walk along the
-    two columns of a matrix on the sheet they draw. `names` are the columns', `point` and `image` the
-    labels of the point and of where it lands. The two arrows themselves lie faint under the walk."""
-    c, (m1, m2) = coefficients, columns
-    i, j = (min(0, c[0]), max(0, c[0])), (min(0, c[1]), max(0, c[1]))  # the cells the walk goes round
-    one = (0, 1)                                                       # and the first cell, drawn as well
-
-    x, y, s = fit([(i[0], j[0]), (i[1], j[1]), (1, 1)], room=150, high=26, clear=22)
-    left = Plane(x, y, scale=s, pad=24)
-    left.grid().axes()
-    left.lattice((1, 0), (0, 1), i, j)
-    left.polygon([(0, 0), (1, 0), (1, 1), (0, 1)], "blue", opacity=0.12, stroke=False)
-    left.vector([1, 0], FAINT["blue"], width=5).vector([0, 1], FAINT["orange"], width=5)
-    left.walk([(c[0], [1, 0], "blue", _times(c[0], "e_1")), (c[1], [0, 1], "orange", _times(c[1], "e_2"))],
-              avoid=[((0, 0), (1, 0)), ((0, 0), (0, 1))], end=("green", point))
-
-    corner = [m1[0] + m2[0], m1[1] + m2[1]]
-    probe = Plane()
-    reach = probe.lattice(m1, m2, i, j) + probe.lattice(m1, m2, one, one)
-    x, y, s = fit(reach, room=330, high=24, low=5.5, clear=20)
-    right = Plane(x, y, scale=s, pad=24)
-    _sheet(right, m1, m2)
-    right.axes()
-    right.numbers(tick_step(s))
-    right.lattice(m1, m2, i, j)
-    right.polygon([(0, 0), m1, corner, m2], "blue", opacity=0.14, stroke=False)
-    right.vector(m1, FAINT["blue"], width=5).vector(m2, FAINT["orange"], width=5)
-    right.walk([(c[0], m1, "blue", _times(c[0], names[0])), (c[1], m2, "orange", _times(c[1], names[1]))],
-               width=1.4 if s < 12 else 1.8, avoid=[((0, 0), m1), ((0, 0), m2)], end=("green", image))
-    return row(left, right, between="→", gap=40)
 
 
 # ---- the overview
@@ -149,8 +111,35 @@ def your_columns(p):
 
 
 def same_recipe(p):
-    """x on the basis vectors, and Ax on the columns: the same coefficients."""
-    return _before_after(p["x"], [p["a1"], p["a2"]], ("a_1", "a_2"), "x", "Ax")
+    """Two planes: the walk to x along e_1 and e_2 on the unit squares, and the walk to Ax, with the same
+    coefficients, along the columns of A on the sheet they draw. The arrows themselves lie faint under it."""
+    c, m1, m2 = p["x"], p["a1"], p["a2"]
+    i, j = (min(0, c[0]), max(0, c[0])), (min(0, c[1]), max(0, c[1]))  # the cells the walk goes round
+    one = (0, 1)                                                       # and the first cell, drawn as well
+
+    x, y, s = fit([(i[0], j[0]), (i[1], j[1]), (1, 1)], room=150, high=26, clear=22)
+    left = Plane(x, y, scale=s, pad=24)
+    left.grid().axes()
+    left.lattice((1, 0), (0, 1), i, j)
+    left.polygon([(0, 0), (1, 0), (1, 1), (0, 1)], "blue", opacity=0.12, stroke=False)
+    left.vector([1, 0], FAINT["blue"], width=5).vector([0, 1], FAINT["orange"], width=5)
+    left.walk([(c[0], [1, 0], "blue", _times(c[0], "e_1")), (c[1], [0, 1], "orange", _times(c[1], "e_2"))],
+              avoid=[((0, 0), (1, 0)), ((0, 0), (0, 1))], end=("green", "x"))
+
+    corner = [m1[0] + m2[0], m1[1] + m2[1]]
+    probe = Plane()
+    reach = probe.lattice(m1, m2, i, j) + probe.lattice(m1, m2, one, one)
+    x, y, s = fit(reach, room=330, high=24, low=5.5, clear=20)
+    right = Plane(x, y, scale=s, pad=24)
+    _sheet(right, m1, m2)
+    right.axes()
+    right.numbers(tick_step(s))
+    right.lattice(m1, m2, i, j)
+    right.polygon([(0, 0), m1, corner, m2], "blue", opacity=0.14, stroke=False)
+    right.vector(m1, FAINT["blue"], width=5).vector(m2, FAINT["orange"], width=5)
+    right.walk([(c[0], m1, "blue", _times(c[0], "a_1")), (c[1], m2, "orange", _times(c[1], "a_2"))],
+               width=1.4 if s < 12 else 1.8, avoid=[((0, 0), m1), ((0, 0), m2)], end=("green", "Ax"))
+    return row(left, right, between="→", gap=40)
 
 
 def drag_the_map(p, lang="en"):
@@ -165,7 +154,7 @@ def drag_the_map(p, lang="en"):
     f.polygon([_apply(p["A"], q) for q in F_SHAPE], "purple", opacity=0.18)
     f.vector(a1, "blue", width=2.6).vector(a2, "orange", width=2.6)
     return Widget("linear-map", {"matrix": p["A"], "range": reach, "snap": 1, "shape": F_SHAPE,
-                                 "names": ["a_1", "a_2"], "readout": ["matrix"]}, f, lang)
+                                 "names": ["a_1", "a_2"], "readout": ["matrix"], "flip": False}, f, lang)
 
 
 # ---- checkpoint 2: from a map to its matrix
@@ -237,37 +226,7 @@ def stacked_rows(p):
     return f
 
 
-def parallelogram_walk(p):
-    """The unit square and the parallelogram it becomes, and Q's walk on both sheets."""
-    return _before_after(p["Q"], [p["b1"], p["b2"]], ("b_1", "b_2"), "Q", "BQ")
-
-
 # ---- checkpoint 3: a colour-correction matrix
-
-def sensor_bands(p, lang="en"):
-    """Three overlapping bands: how strongly each kind of pixel reacts along the spectrum."""
-    w = WORDS[lang]
-    f = Plane(x=(0, 10.6), y=(-0.55, 3.1), scale=44, pad=10)
-    f.arrow((0.2, 0), (10.4, 0), "gray", width=1.2)
-    f.note((0.2, 0), w["wavelength"], offset=(0, 14), anchor="start")
-    bands = (("blue", 3.1), ("green", 5.2), ("red", 7.3))
-
-    def answer(centre, t):
-        return 2.4 * math.exp(-((t - centre) ** 2) / (2 * 1.05 ** 2))
-
-    for name, centre in bands:
-        curve = [(0.2 + 10.2 * k / 102, answer(centre, 0.2 + 10.2 * k / 102)) for k in range(103)]
-        f.polygon([(0.2, 0)] + curve + [(10.4, 0)], name, opacity=0.14, width=1.8)
-        f.note((centre, 2.4), w["pixels"].format(w[name]), name, offset=(0, -12))
-    light = 7.7
-    f.segment((light, 0), (light, answer(7.3, light)), "ink", width=1.2, dashed=True)
-    f.note((light, 0), w["red light"], "ink", offset=(0, 14))
-    f.point((light, answer(7.3, light)), color="red")
-    f.note((light, answer(7.3, light)), w["a lot"], "red", offset=(10, 4), anchor="start")
-    f.point((light, answer(5.2, light)), color="green")
-    f.note((light, answer(5.2, light)), w["a little"], "green", offset=(10, -8), anchor="start")
-    return f
-
 
 def your_pixels(p, lang="en"):
     """The two raw pixels of the task (givens), as colours and as numbers."""
@@ -275,13 +234,11 @@ def your_pixels(p, lang="en"):
     return row(bars(p["pure"], w["pure"].format(w[p["colour"]]), swatch=True), bars(p["raw"], w["your raw"], swatch=True), gap=36)
 
 
-def _wires(p, fan_out, lang="en"):
-    """Raw channels on the left, corrected ones on the right. `fan_out`: the wires that leave the pure
-    colour of the task, with column j on them; otherwise the wires that enter the task's channel, with
-    row i. The wires are ink and the one the two fans share is purple: red, green and blue are for the
-    channels only."""
-    M, j, i = p["M"], p["j"], p["i"]
-    w = WORDS[lang]
+def row_fan(p, lang="en"):
+    """What the corrected `channel` uses: the raw channels on the left, the corrected ones on the right,
+    and row i on the three wires that enter the channel. The wires are ink: red, green and blue are for
+    the channels only."""
+    M, i, w = p["M"], p["i"], WORDS[lang]
     f = Plane(x=(0, 330), y=(0, 196), scale=1, pad=0)
     ys = (146, 92, 38)
     xl, xr = 96, 234
@@ -289,15 +246,10 @@ def _wires(p, fan_out, lang="en"):
     f.note((xr, 182), w["corrected"], "ink")
     for a in range(3):
         for b in range(3):
-            chosen = (a == j) if fan_out else (b == i)
-            if not chosen:
+            if b != i:
                 f.segment((xl + 12, ys[a]), (xr - 12, ys[b]), "light", width=1)
     for a in range(3):
-        for b in range(3):
-            if (a == j) if fan_out else (b == i):
-                colour = "purple" if (a == j and b == i) else "ink"
-                f.arrow((xl + 12, ys[a]), (xr - 13, ys[b]), colour, str(M[b][a]), width=2.2,
-                        label_at=0.74 if fan_out else 0.26, side="left")
+        f.arrow((xl + 12, ys[a]), (xr - 13, ys[i]), "ink", str(M[i][a]), width=2.2, label_at=0.26, side="left")
     for k, name in enumerate(CHANNELS):
         f.point((xl, ys[k]), color=name, r=8)
         f.point((xr, ys[k]), color=name, r=8)
@@ -306,49 +258,18 @@ def _wires(p, fan_out, lang="en"):
     return f
 
 
-def column_fan(p, lang="en"):
-    """Where raw `colour` goes: column j on its three wires, and the colour that comes out."""
-    w = WORDS[lang]
-    return row(_wires(p, True, lang), bars(p["column"], w["pure corrected"].format(w[p["colour"]]), swatch=True), gap=20)
-
-
-def row_fan(p, lang="en"):
-    """What the corrected `channel` listens to: row i on its three wires."""
-    return _wires(p, False, lang)
-
-
-def grey_stays(p, lang="en"):
-    """A grey pixel through M: every row sums to 1, so it comes out as it went in."""
-    grey, w = [5, 5, 5], WORDS[lang]
-    return row(bars(grey, w["grey raw"], (9, 0), swatch=True, white=9),
-               bars(_apply(p["M"], grey), w["grey corrected"], (9, 0), swatch=True, white=9), between="→", gap=44)
-
-
-def corrected_pixel(p, lang="en"):
-    """The raw pixel and M times it, bars and swatches on one scale."""
-    scale, w = bar_scale(p["raw"], p["M_raw"]), WORDS[lang]
-    return row(bars(p["raw"], w["raw"], scale, swatch=True), bars(p["M_raw"], w["corrected"], scale, swatch=True),
-               between="→", gap=44)
-
-
 # ---- checkpoint 4: from space to paper
 
 HIDDEN = (0, 1, 0)  # the corner of the box that the view of `_box` hides, in units of the box
 VIEW = {"turn": -32, "tilt": 26}
 
 
-def _box(corner, show, along=None):
+def _box(corner, show):
     """The box from the origin to `corner` in space, seen so that the origin is its near left corner and
     `corner` its far right one, on top. The three edges behind the box are dashed. `show`: "basis" for
-    the three basis vectors at the origin, "walk" for the walk to the corner along three edges, "line"
-    for the line through the corner in the direction `along`."""
+    the three basis vectors at the origin, "walk" for the walk to the corner along three edges."""
     c = corner
     box = {"x": (0, c[0] + 1), "y": (0, c[1] + 1.5), "z": (0, c[2] + 1)}
-    if show == "line":  # a piece of the line, 3.2 units to either side of the corner, and room for it
-        size = math.sqrt(sum(t * t for t in along))
-        at = lambda s: tuple(c[k] + s * along[k] / size for k in range(3))
-        for k, axis in enumerate("xyz"):
-            box[axis] = (min(0, at(-3.2)[k], at(3.2)[k]) - 0.3, max(box[axis][1], at(-3.2)[k], at(3.2)[k]) + 0.3)
     probe = Space(**box, **VIEW, scale=1, pad=0)
     f = Space(**box, **VIEW, scale=min(50.0, 290 / max(probe.width, probe.height)), pad=30)
     # the three axes where they leave the box (inside it they are its edges); y leaves it at the back
@@ -368,17 +289,12 @@ def _box(corner, show, along=None):
     if show == "walk":
         f.walk([(c[0], (1, 0, 0), "blue", _times(c[0], "e_1")), (c[1], (0, 1, 0), "orange", _times(c[1], "e_2")),
                 (c[2], (0, 0, 1), "teal", _times(c[2], "e_3"))], width=2.0, avoid=lines)
-    elif show == "basis":
+    else:
         basis = [((1, 0, 0), "blue", "e_1"), ((0, 1, 0), "orange", "e_2"), ((0, 0, 1), "teal", "e_3")]
         lines += [((0, 0, 0), v) for v, _, _ in basis]
         for v, colour, name in basis:
             f.vector(v, colour, width=2.8)
             f.label(v, name, colour, **f.place(v, name, lines, dist=10))
-    else:
-        f.segment(at(-3.2), at(3.2), "purple", width=1.8, dashed=True)
-        lines.append((at(-3.2), at(3.2)))
-        for s in (-1.9, 1.9):  # two more of its points
-            f.point(at(s), color="purple", hollow=True, r=4)
     f.point(c, color="green")
     f.label(c, _pair(c), "green", **f.place(c, _pair(c), lines))
     return f
@@ -396,12 +312,12 @@ def _edges(c):
             if a < b and sum(1 for s, t in zip(a, b) if s != t) == 1]
 
 
-def _paper(p, room=300):
+def _paper(p):
     """The paper with the whole box as the drawing shows it (dashed: the edges that are dashed in
     space), and the lines a label keeps clear of."""
     P, c = p["P"], p["corner"]
     edges = [(_apply(P, a), _apply(P, b), hidden) for a, b, hidden in _edges(c)]
-    x, y, s = fit([e[0] for e in edges] + [e[1] for e in edges], room=room, high=26, low=6, clear=26)
+    x, y, s = fit([e[0] for e in edges] + [e[1] for e in edges], room=300, high=26, low=6, clear=26)
     wider = math.ceil(56 / s)  # room beside the box for the labels
     paper = Plane((x[0] - wider, x[1] + wider), y, scale=s, pad=30)
     step = tick_step(s)
@@ -436,19 +352,6 @@ def box_drawn(p):
     return row(_box(c, "walk"), paper, between="→", gap=48)
 
 
-def same_point(p):
-    """What the drawing loses: a line of space through the far corner, all of it drawn on one point.
-    Its direction is the one the drawing sends to (0, 0): the cross product of the two rows of P."""
-    (a, b, c), (d, e, f) = p["P"]
-    n = [b * f - c * e, c * d - a * f, a * e - b * d]
-    g = math.gcd(*(abs(t) for t in n))
-    paper, outline = _paper(p, room=240)
-    paper.point(p["drawn"], color="purple", hollow=True, r=8)
-    paper.point(p["drawn"], color="green")
-    paper.label(p["drawn"], _pair(p["drawn"]), "green", **paper.place(p["drawn"], _pair(p["drawn"]), outline, dist=16))
-    return row(_box(p["corner"], "line", [t // g for t in n]), paper, between="→", gap=48)
-
-
 # ---- numbers the pages need that the variant does not hold (judge.py page_values)
 
 def _thin(u, v):
@@ -458,14 +361,6 @@ def _thin(u, v):
 
 
 def show(p, lang="en"):
-    """Numbers the pages need, and the names of the task's colours in the page's language."""
-    P = p["P"]
-    n = [P[0][1] * P[1][2] - P[0][2] * P[1][1], P[0][2] * P[1][0] - P[0][0] * P[1][2],
-         P[0][0] * P[1][1] - P[0][1] * P[1][0]]
-    g = math.gcd(*n) or 1
-    lost = [v // g for v in n]
+    """What the pages need: a warning for a thin sheet, and the task's colours in the page's language."""
     w = WORDS[lang]
-    return {"thin_a": _thin(p["a1"], p["a2"]), "thin_b": _thin(p["b1"], p["b2"]),
-            "lost": lost, "lost_end": [c + d for c, d in zip(p["corner"], lost)],
-            "colour_name": w[p["colour"]], "channel_name": w[p["channel"]],
-            "negative_names": [w[c] for c in p["negatives"]]}
+    return {"thin_a": _thin(p["a1"], p["a2"]), "colour_name": w[p["colour"]], "channel_name": w[p["channel"]]}

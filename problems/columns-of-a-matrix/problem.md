@@ -9,12 +9,12 @@ gist: "A matrix read by hand as a map: a matrix times a vector, the 2x2 matrix o
 composer: Fable 5.2
 reviewer: Opus 5.5
 ---
-Rotate a photo. Correct the colours of a raw sensor. Project a scene onto an image. Run one layer of a network. Each of these is a **matrix** times a vector, done once for every pixel or every point.
+Rotate a photo. Correct the colours of a raw sensor. Project a scene onto an image. Each of these is a **matrix** times a vector, once for every pixel or point.
 
 ![One matrix, applied to every point of the sheet: the house and the grid under it move together.](figure:house)
 
-Vision code is full of matrices, and most of them are easier to read than to compute. If you know where to look, you can see what a matrix does without computing anything.
+Vision code is full of matrices, but all you see there is a table of numbers, not what it does to the picture. The goal of this problem is to read that table: to know what its numbers stand for, so that you see what a matrix does without computing anything, and can write one yourself.
 
-This problem shows you where to look. It is the first problem on matrices of the linear-algebra track. You need two things from the vector problems: linear combinations (*Mixing Two Colours*) and the dot product. You do everything by hand, with small whole numbers: you type a few numbers into a form, and every attempt gets new numbers.
+This is the first problem on matrices. You need [linear combinations](concept:linear-combination), as in *Mixing Two Colours*, and the [dot product](concept:dot-product), as in *Nearest by Distance, Nearest by Angle*. You do everything by hand, with small whole numbers, and type the answers into a form. Every attempt gets new numbers.
 
-Vectors are written as columns. Points are written by their coordinates, such as $(x, y)$, with $x$ to the right and $y$ up. The pages draw the pictures for you; for the rest, pencil and squared paper are enough.
+Vectors are columns, but inside a sentence they are written like points, $(x, y)$, to save space. In the plane, $x$ goes to the right and $y$ up.
