@@ -35,8 +35,8 @@ def check(p):
 
 
 ASK = {
-    "en": "What is the cosine similarity of $a = ({{ a | join(', ') }})$ and $b = ({{ b | join(', ') }})$?",
-    "vi": "Độ tương đồng cosin của $a = ({{ a | join(', ') }})$ và $b = ({{ b | join(', ') }})$ bằng bao nhiêu?",
+    "en": "The cosine similarity of two vectors is the cosine of the angle between them. What is it for $a = ({{ a | join(', ') }})$ and $b = ({{ b | join(', ') }})$?",
+    "vi": "Độ tương đồng cosin của hai vectơ là cosin của góc giữa chúng. Với $a = ({{ a | join(', ') }})$ và $b = ({{ b | join(', ') }})$, nó bằng bao nhiêu?",
 }
 ANSWER = "cos"
 SLIPS = [

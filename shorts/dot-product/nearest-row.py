@@ -34,8 +34,8 @@ def check(p):
 
 
 ASK = {
-    "en": r"The four rows of $A$ are descriptors, and $x$ is one more. All five vectors have length 1. $Ax = {{ y | tex }}$. Which row makes the smallest angle with $x$?",
-    "vi": r"Bốn hàng của $A$ là bốn bộ mô tả, và $x$ là một bộ mô tả nữa. Cả năm vectơ đều có độ dài 1. $Ax = {{ y | tex }}$. Hàng nào tạo với $x$ góc nhỏ nhất?",
+    "en": r"The matrix $A$ has four rows. Each row is a vector of length 1, and $x$ has length 1 too. $Ax = {{ y | tex }}$. Which row makes the smallest angle with $x$?",
+    "vi": r"Ma trận $A$ có bốn hàng. Mỗi hàng là một vectơ có độ dài 1, và $x$ cũng có độ dài 1. $Ax = {{ y | tex }}$. Hàng nào tạo với $x$ góc nhỏ nhất?",
 }
 RIGHT = {"en": "row {{ rows[0] }}", "vi": "hàng {{ rows[0] }}"}
 WRONG = [
@@ -44,8 +44,8 @@ WRONG = [
     ({"en": "row {{ rows[3] }}", "vi": "hàng {{ rows[3] }}"}, {"en": "The cosine of this row is only {{ small | num }}. A smaller cosine means a larger angle.", "vi": "Cosin của hàng này chỉ là {{ small | num }}. Cosin nhỏ hơn nghĩa là góc lớn hơn."}),
 ]
 WHY = {
-    "en": "Each entry of $Ax$ is the dot product of one row with $x$. All lengths are 1, so it is also the cosine of the angle. The largest cosine, {{ best | num }}, belongs to the smallest angle.",
-    "vi": "Mỗi phần tử của $Ax$ là tích vô hướng của một hàng với $x$. Mọi độ dài đều bằng 1, nên nó cũng là cosin của góc. Cosin lớn nhất, {{ best | num }}, ứng với góc nhỏ nhất.",
+    "en": "Each entry of $Ax$ is the dot product of one row with $x$: their two lengths times the cosine of the angle. Both lengths are 1, so the entry is the cosine. The largest cosine, {{ best | num }}, belongs to the smallest angle.",
+    "vi": "Mỗi phần tử của $Ax$ là tích vô hướng của một hàng với $x$, tức là hai độ dài nhân với cosin của góc. Cả hai độ dài đều bằng 1, nên phần tử đó chính là cosin. Cosin lớn nhất, {{ best | num }}, ứng với góc nhỏ nhất.",
 }
 HINTS = [
     {"en": "What does each entry of $Ax$ tell you about one row and $x$?",

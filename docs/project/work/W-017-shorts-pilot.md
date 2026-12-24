@@ -6,7 +6,7 @@ summary: The 10-30 second questions of F-012 are built and live with 98 question
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021]
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 **Goal**: F-012 option A. Serves F-005.
 
@@ -27,7 +27,13 @@ updated: 2026-12-23
 - A skill that has a concept of its name in `concepts/` needs no `_summary.py` (settled 2026-12-23): `broadcasting`, `connected-components`, `convolution-theorem`, `cross-correlation`, `dot-product`, `histogram`, `homogeneous-coordinates`, `least-squares`.
 - New since the last brief: `ALSO` in a summary; everything written for agents is in English; a gate no longer makes a skill learnt (F-010), so fewer skills may be asked than before.
 
+**Reported by the owner on production** (read from `short_reports` over SSH, read-only, 2026-12-23), both right:
+- `dot-product/nearest-row`: "what is a descriptor?" The question used a concept they had never met, and neither it nor See why explained it, so they could not even understand what was asked. It has nothing to do with knowing the dot product, which they do (the owner, 2026-12-24). Same word in `more-contrast`; `nearest-by-which-ruler` had "query" and "candidates" from there.
+- `histogram/uneven-first-bin`: the reason, "every integer below 256 divided by 5", reads two ways.
+Mended on the branch `claude/shorts-reports`, pushed with a PR on the owner's word: those four, and `cosine-of-a-pair` says what a cosine similarity is. An Opus reader at xhigh, told to read as somebody who had solved `split-along-a-line` and nothing else on dot products, answered 25 of 25 and found six more places such a learner could not follow, which two reviewers without that role had passed. [Propose to the owner before the next batch: `shorts-review.md` and `shorts-reread.md` ask for every term of a question that is not explained in it, nor in See why, nor sure to have been met.] The questions of all 21 skills were then read for concepts their reader may not have met: no other. D-023, which blamed the way skills are counted, was a wrong diagnosis of mine and is rejected.
+
 **What was learnt**:
+- A question may use only concepts its reader has met for certain; any other is left out, or explained where it stands. Blind readers who know everything do not notice such a word.
 - A second reader pays for code as well as for text: the widgets looked right at rest, and the faults came after two or three presses, at the end of a slider, or with a finger. A fix can bring a fault back (`disabled` drops the focus), so the one who applies walks the page again.
 - An AC weeks ago does not mean the idea stuck: the owner had forgotten opening, and the question did not say plainly what was there.
 - GPT-6.2 Sol against Opus (small sample): no wrong key from either; questions that had to be fixed 3 of 16 against 14 of 87. GPT is weaker at figures, which it cannot see, and at keys that stand out. A review of 16 questions costs two thirds of one of 63.
