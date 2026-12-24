@@ -2,7 +2,7 @@
 // one PNG per page, for composers and reviewers who read images. Needs the dev server up
 // (`web-dev` in .claude/launch.json) and a Chromium-family browser (Chrome, Chromium, Brave; or $CHROME).
 //
-//   node web/scripts/proof-sheet.mjs <slug> [--v N] [--lang vi] [--page K] [--out DIR] [--height PX] [--base URL]
+//   node web/scripts/proof-sheet.mjs <slug> [--v N] [--lang vi] [--page K[,K…]] [--out DIR] [--height PX] [--base URL]
 //
 // Without --page, every page of variant N (default 0): the overview, then each checkpoint's brief
 // and after pages, each screenshot as tall as the page. Prints the files written.
@@ -28,7 +28,7 @@ const res = await fetch(sheet);
 if (!res.ok) throw new Error(`${sheet}: ${res.status} (is the dev server up?)`);
 const html = await res.text();
 const count = Number(/data-count="(\d+)"/.exec(html)?.[1] ?? 0);
-const pages = opt('page') !== undefined ? [Number(opt('page'))] : [...Array(count).keys()];
+const pages = opt('page') !== undefined ? opt('page').split(',').map(Number) : [...Array(count).keys()];
 
 // A Chromium-family browser: $CHROME, else the first of these on the PATH.
 const browser =
