@@ -2,54 +2,23 @@
 id: W-023
 kind: work
 title: The linear-algebra problems finished (D-022, F-014, F-015)
-summary: 3 of the 25 linear-algebra problems are finished and approved by the owner; 22 are left (18 on main, 4 on their own branch) and go through the same passes in batches, before anything new goes online.
+summary: All 25 linear-algebra problems are short, in both languages, with concepts linked and hints where one goes astray; on the branch claude/linalg-rest, which waits for the owner's word to go online.
 level: tech
-status: active
-links: [D-022, F-010, F-014, F-015, W-016, W-021, W-026]
-updated: 2026-12-24
+status: blocked
+links: [D-022, F-010, F-014, F-015, W-021, W-026]
+updated: 2026-12-25
 ---
-Job 1 of W-026. **The owner approved** `split-along-a-line`, `rows-and-transposes` and `rotate-about-centre` as they are on the site (2026-12-24): they are the model. Branch for the rest: `claude/linalg-rest` (local, from `claude/shorts-hints`, PR 61).
+Job 1 of W-026. **Waits for the owner**: the PR of `claude/linalg-rest` (local, `main` merged into it), and the rating of `response-curve-fit` (1500 as picked; 1400 proposed).
 
-**The passes, in the order the owner asked for them**, and where the 25 stand:
+**Done** (2026-12-24 and 25), 22 problems after the three models (`split-along-a-line`, `rows-and-transposes`, `rotate-about-centre`): shortened by one agent each (Opus, high), reviewed in seven batches (Opus, xhigh, one at a time), corrected and translated by the writers, hints by Sonnet (high), reviewed again. The 20 with steps went from 87,000 to 48,500 words of English. The four that were not on `main` (`orthogonality-gate`, `damped-and-weighted`, `response-curve-fit`, `least-squares-gate`) are in git here; the branch `claude/linalg-last-four` holds their old form only.
+- **Eight new concepts**: `unit-circle`, `cross-product`, `elimination`, `matrix-inverse`, `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`; `least-squares` states the normal equations.
+- **A gate** has no hints, and no concept links on its overview and briefs (the owner). The five read as one series; the owner says what they think when they take one.
+- **On the site**: a formula keeps its punctuation, Vietnamese words in a formula keep their letters whole, the names of a widget's arrows stand on their outer sides.
+- **One Vietnamese word for one thing**: xanh dương / xanh lá, cặp điểm khớp, phép dịch (shift), phép tịnh tiến (translation), phép dời hình (rigid motion), ảnh ra, thừa số, quy trình Gram–Schmidt. `data/drafts/tools/terms.py` counts them.
 
-| Pass | Done | Left |
-|---|---|---|
-| 1. Figures, a plainer voice, Vietnamese (D-020, D-021) | 25 | 0 |
-| 2. Short: each page its own lesson, about half as long (D-022) | 3 | 22 |
-| 3. Concepts as buttons; what the opening says one needs to know is linked right there | 3 | 22 |
-| 4. The opening says the goal of the whole problem, one idea, no list of steps | 3 | 22 |
-| 5. Other problems named by title are links with the learner's progress | 25 (automatic) | 0 |
-| 6. Hints: one idea in a few words, right after the question; not in a gate | 3 | 17 |
+**What the reviews taught** (to put into the briefs, with the owner's yes):
+- 3D figures were seen from behind in four problems, which shows a left-hand rule: check the side with numbers.
+- Writers cut the briefs too far, the method with them: two thirds is the aim, and a step nobody can start is worse than one sentence too many.
+- In every batch of hints one or two failed in the same two ways: the honest answer leads to a wrong result or a longer road, or the hint says what `after.md` says.
 
-**The 22**, in the order of the roadmap (words now):
-- vectors: `mix-two-colours` 2471, `descriptor-angles` 2045, `cross-product-lines` 4185, gate `vectors-gate` 1984
-- linear maps: `columns-of-a-matrix` 4074, `build-a-transform` 4537, gate `linear-maps-gate` 2327
-- linear systems: `eliminate-by-hand` 4119, `area-scale-and-inverse` 6351, `count-the-solutions` 6588, `lu-partial-pivoting` 1454 (one page), gate `linear-systems-gate` 3212
-- orthogonality: `coordinates-in-a-basis` 4628, `one-map-two-bases` 5271, `where-the-camera-stands` 6394, `straighten-a-frame` 4288, gate `orthogonality-gate` 3982 (*)
-- least squares: `best-fit-by-hand` 5053, `what-a-fit-can-reach` 5916, `damped-and-weighted` 6454 (*), `response-curve-fit` 2354 (one page, *), gate `least-squares-gate` 3138 (*)
-
-(*) not on `main`: W-016. The owner has solved `mix-two-colours`, `columns-of-a-matrix`, `build-a-transform`; next on their way are `descriptor-angles`, `cross-product-lines`, the gates of the first two blocks, then linear systems [so start with those].
-
-**How** (`problems/briefs/`, the row "Shorten a problem with steps" of its README): batches of three; one agent per problem shortens (Opus, high), a fresh one reviews the batch (Opus, xhigh), the writers apply it and translate, a Sonnet agent (high) solves and writes the hints, an Opus agent (xhigh) reviews them. The two one-page problems take `shorten.md`. Before phase 1: grep each title in the bank and send the writer the facts other problems quote.
-
-**Up to 8 agents at once for these 22 problems** (the owner, 2026-12-24; elsewhere it stays 3). Reviewers still one at a time.
-
-**Where it stands (2026-12-24, night)**: all 22 are written short in English. `data/drafts/linalg-batch-1/agents.txt` has who wrote what, what is reviewed, and the order of what comes next; the prompts are in `data/drafts/linalg-batch-<n>/`. One reviewer at a time (the owner did not lift the rule when asked).
-- **Finished and committed**: batch 1 (`descriptor-angles`, `cross-product-lines`, `vectors-gate`) and batch 2 (`eliminate-by-hand`, `area-scale-and-inverse`, `count-the-solutions`).
-- Batch 3 (`mix-two-colours`, `columns-of-a-matrix`, `build-a-transform`): reviewed, translated, committed; its hints wait for their review.
-- Batch 4 (`coordinates-in-a-basis`, `one-map-two-bases`, `where-the-camera-stands`, and four concepts): being reviewed.
-- Wait for the reviewer: batch 5 (`straighten-a-frame`, `best-fit-by-hand`, `what-a-fit-can-reach`), batch 7 (the other four gates; the owner, 2026-12-24: they need not wait for a word on `vectors-gate`, remarks come when they take a gate), batch 6 (`damped-and-weighted`, `lu-partial-pivoting`, `response-curve-fit`).
-- After a review: the writers apply it and translate (phase 2), then a Sonnet agent writes the hints (not for gates), then their review. At the end: `verify` of the whole bank, a look at the web, then ask the owner for the PR.
-- Found on the way: 3D figures seen from behind show a left-hand rule (`area-scale-and-inverse`, on production too). Every reviewer checks for it now.
-
-**Concepts the bank lacked** are written beside (row "Shorten a problem that is already on prod" of the briefs' README: one agent for the concepts, links added in phase 2): `unit-circle`, `cross-product`, `elimination`, `matrix-inverse`; and `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`, which later overviews name as needed (the first four are reviewed with batch 2, the others with batch 4). They serve "See why" of future Shorts too, so those skills need no `_summary.py`.
-
-**A gate has no hints, and no concept links on its overview and briefs** (the owner, 2026-12-24): it checks whether a block is solid, and a concept says how to do what it checks. Its pages after may link. So pass 6 is for 17 of the 22, and pass 3 of a gate is about its pages after.
-
-**Traps**
-- `show(p)` values that only cut text used break the old `*.vi.md` until phase 2.
-- The owner has not solved most of these: do not tell in chat what checkpoints or hints say.
-- `response-curve-fit`: `solve` returns R before the curve on purpose (W-016).
-- Dev server only with `preview_start web-dev-lan`; it stops between sessions.
-
-**Tools**: `problems/briefs/tools/` (`count-steps.py`, `cdp.mjs`); on the dev machine `data/drafts/tools/` (`press-links.mjs`, `verify-parts.sh`: the whole bank in five parallel parts, about 3 minutes).
+**After the merge**: the agents' notes are in `data/drafts/linalg-batch-<n>/`; delete the branch `claude/linalg-last-four`; `proof-sheet.mjs` should wait for the fonts and use one browser for all pages (asked for five times).
