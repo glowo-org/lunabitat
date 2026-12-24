@@ -32,7 +32,7 @@ $(AB)^\top$, hai hàng, mỗi hàng hai ô, từng phần tử như bạn viết
 Một phần tử của $(AB)^\top$: hàng nào gặp cột nào?
 
 <!-- hint -->
-Các hàng của $A$ nằm ở đâu trong $A^\top$?
+Các hàng của $A$ nằm ở đâu trong $A^\top$? Còn các cột của $B$ trong $B^\top$?
 <!-- /hints -->
 
 ## Ghi chú

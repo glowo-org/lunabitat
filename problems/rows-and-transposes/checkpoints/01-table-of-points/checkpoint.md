@@ -42,7 +42,7 @@ $Q$, three rows of two boxes: row $i$ holds the point $M p_i$, with $x$ on the l
 One number of $Q$: which row of $M$ meets which row of $P$?
 
 <!-- hint -->
-$P$ on the left, or on the right?
+Row $i$ of $Q$ comes from row $i$ of $P$. So on which side does $P$ stand?
 <!-- /hints -->
 
 ## Note

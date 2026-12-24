@@ -34,7 +34,7 @@ $(AB)^\top$, two rows of two boxes, entry by entry as you would write it on pape
 One entry of $(AB)^\top$: which row meets which column?
 
 <!-- hint -->
-Where are the rows of $A$ in $A^\top$?
+Where are the rows of $A$ in $A^\top$? And the columns of $B$ in $B^\top$?
 <!-- /hints -->
 
 ## Note

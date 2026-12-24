@@ -44,6 +44,6 @@ Try $A$ as the origin.
 The angle between $FQ$ and the line?
 
 <!-- hint -->
-So which dot product is 0?
+A right angle: which dot product is 0, and what is still unknown in it?
 <!-- /hints -->
 {%- endif %}

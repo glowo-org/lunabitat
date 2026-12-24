@@ -48,5 +48,5 @@ WHY = {
 }
 HINTS = [
     {"en": "`max` or `min`?", "vi": "`max` hay `min`?"},
-    {"en": "And two boxes with a gap?", "vi": "Hai hộp cách nhau thì sao?"},
+    {"en": "Two boxes with a gap: how long should the shared part be?", "vi": "Hai hộp cách nhau thì phần chung phải dài bao nhiêu?"},
 ]

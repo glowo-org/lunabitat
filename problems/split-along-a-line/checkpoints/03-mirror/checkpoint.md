@@ -39,13 +39,13 @@ The line still passes through $A = ({{ A | join(', ') }})$ and $B = ({{ B | join
 What does the mirror do to $p$? And to $r$?
 
 <!-- hint -->
-The midpoint of $QQ'$?
+For $Q'$: the foot of the perpendicular is the midpoint of $QQ'$.
 <!-- /hints -->
 {%- else -%}
 <!-- hints -->
 What does the mirror do to $p$? And to $r$?
 
 <!-- hint -->
-For $R'$: $A$ as the origin, once more.
+For $R'$: $A$ as the origin once more. And at the end, back again.
 <!-- /hints -->
 {%- endif %}

@@ -40,7 +40,7 @@ $Q$, ba hàng, mỗi hàng hai ô: hàng $i$ chứa điểm $M p_i$, với $x$ b
 Một số của $Q$: hàng nào của $M$ gặp hàng nào của $P$?
 
 <!-- hint -->
-$P$ đứng bên trái hay bên phải?
+Hàng $i$ của $Q$ đến từ hàng $i$ của $P$. Vậy $P$ đứng bên nào?
 <!-- /hints -->
 
 ## Ghi chú

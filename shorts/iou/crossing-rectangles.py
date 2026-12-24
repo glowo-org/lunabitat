@@ -46,5 +46,5 @@ WHY = {
 }
 HINTS = [
     {"en": "The shared part: from where to where?", "vi": "Phần giao: từ đâu đến đâu?"},
-    {"en": "A + B counts something twice.", "vi": "A + B đếm phần nào hai lần?"},
+    {"en": "The two areas added count the shared part twice.", "vi": "Cộng hai diện tích thì phần giao bị đếm hai lần."},
 ]

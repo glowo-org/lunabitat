@@ -20,6 +20,6 @@ updated: 2026-12-24
 
 **Cách làm**:
 - Nút Hint mở từng gợi ý một, như Shorts, một đến ba gợi ý.
-- **Gợi ý thật ngắn** (bạn chọn 2026-12-24, cho cả bài lẫn Shorts): để lộ một ý, vài từ khoá để kích, không cần câu dẫn. Đọc mơ hồ cũng được, miễn là người học hình dung ra và liên kết được với lời giải; họ vẫn phải suy luận. Mẫu của bạn: "chân đường vuông góc của Q trên AB?", rồi "thử đặt hệ quy chiếu khi A là gốc toạ độ".
+- **Gợi ý thật ngắn** (bạn chọn 2026-12-24, cho cả bài lẫn Shorts): để lộ một ý, vài từ khoá để kích, không cần câu dẫn. Đọc mơ hồ cũng được, miễn là người học hình dung ra và liên kết được với lời giải; họ vẫn phải suy luận. Gợi ý 2 được dài hơn chút, vì phải mở tới nó nghĩa là câu đủ khó; không chặn cứng số từ. Mẫu của bạn: "chân đường vuông góc của Q trên AB?", rồi "thử đặt hệ quy chiếu khi A là gốc toạ độ".
 - Chỉ viết cho chỗ khó hoặc dễ chệch hướng. Ghi chú nào thật ra là gợi ý thì chuyển vào nút.
 - Làm thử ở ba bài đại số đã viết gọn (`split-along-a-line`, `rows-and-transposes`, `rotate-about-centre`), bạn duyệt rồi mới làm tiếp.

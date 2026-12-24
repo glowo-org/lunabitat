@@ -18,6 +18,6 @@ An Opus reviewer (xhigh) solved every checkpoint first, all right, and its patch
 
 **The owner's judgement** (2026-12-24): the first hints were too long and explained too much. A hint shows one idea in a few words (F-015). Rewritten by the orchestrator after the owner's two examples: the three problems, and `shorts/iou` as a trial for Shorts. No agent has read the new ones.
 
-**Waits for the owner**: whether the short ones are right. Then: the hints of the other 20 skills of Shorts, 154 questions, by a Sonnet agent with the new `problems/briefs/shorts-hints.md`, reviewed; `MAX_WORDS["hint"]` in `judge/shorts.py` down from 35 to 15; the prompts in `data/drafts/hints/` into `problems/briefs/`; a line on hints in the brief of W-023.
+**Waits for the owner**: whether the short ones are right. Then: the hints of the other 20 skills of Shorts, 154 questions, by a Sonnet agent with the new `problems/briefs/shorts-hints.md`, reviewed; no hard limit on the length (the owner: the second hint may be longer), the 35 words of verify stay; the prompts in `data/drafts/hints/` into `problems/briefs/`; a line on hints in the brief of W-023.
 
 **Traps**: `rows-and-transposes` is what the owner solves next: do not tell in chat what its checkpoints or hints say. A variant may ask the other way round (`mode`), so a block of hints stands inside each branch.

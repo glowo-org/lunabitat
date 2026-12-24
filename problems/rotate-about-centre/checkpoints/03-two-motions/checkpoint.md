@@ -51,5 +51,5 @@ The program has a million points to move, so it should multiply the two matrices
 Follow one point $X$ through both.
 
 <!-- hint -->
-At the end, what multiplies $X$? What is left?
+Put the whole result of the first in the place of $X$. What multiplies $X$ now, and what is left?
 <!-- /hints -->

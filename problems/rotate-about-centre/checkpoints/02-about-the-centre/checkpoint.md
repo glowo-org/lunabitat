@@ -44,5 +44,5 @@ $M$, entry by entry as you would write it on paper, the last row included.
 Which step meets the pixel first?
 
 <!-- hint -->
-Where must $M$ send the centre?
+The centre must stay where it is. Where does your $M$ send it?
 <!-- /hints -->

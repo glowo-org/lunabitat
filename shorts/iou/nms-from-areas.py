@@ -45,5 +45,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Which box is taken first?", "vi": "Hộp nào được lấy trước?"},
-    {"en": "The IoU against the threshold?", "vi": "IoU so với ngưỡng?"},
+    {"en": "The IoU is one area over the other. Is it above the threshold?", "vi": "IoU là diện tích này chia cho diện tích kia. Nó có vượt ngưỡng không?"},
 ]

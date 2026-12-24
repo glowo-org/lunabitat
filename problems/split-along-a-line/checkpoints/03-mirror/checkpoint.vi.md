@@ -37,13 +37,13 @@ Hãy tìm ảnh đối xứng $m$ của $v$ qua đường thẳng đi qua gốc 
 Tấm gương làm gì với $p$? Với $r$?
 
 <!-- hint -->
-Trung điểm của $QQ'$?
+Với $Q'$: chân đường vuông góc là trung điểm của $QQ'$.
 <!-- /hints -->
 {%- else -%}
 <!-- hints -->
 Tấm gương làm gì với $p$? Với $r$?
 
 <!-- hint -->
-Với $R'$: lại lấy $A$ làm gốc toạ độ.
+Với $R'$: lại lấy $A$ làm gốc toạ độ. Xong thì nhớ dời về.
 <!-- /hints -->
 {%- endif %}

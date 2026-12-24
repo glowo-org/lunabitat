@@ -191,7 +191,7 @@ PAGE_BREAK = re.compile(r"^\s*<!--\s*page\s*-->\s*$", re.M)
 HINTS = re.compile(r"^<!-- hints -->[ \t]*\n(.*?)^<!-- /hints -->[ \t]*$", re.M | re.S)  # F-015
 HINT = re.compile(r"^<!-- hint -->[ \t]*$", re.M)
 HINT_MARK = re.compile(r"<!--\s*/?\s*hints?\s*-->")
-HINT_WORDS = 15  # an idea, not an explanation; a formula is one word
+HINT_WORDS = 35  # as for Shorts: only to catch an explanation; good ones are much shorter
 
 
 def translated(path: Path, lang: str) -> Path:

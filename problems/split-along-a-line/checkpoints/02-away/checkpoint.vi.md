@@ -42,6 +42,6 @@ Thử đặt hệ quy chiếu khi $A$ là gốc toạ độ.
 Góc giữa $FQ$ và đường thẳng?
 
 <!-- hint -->
-Vậy tích vô hướng nào bằng 0?
+Góc vuông: tích vô hướng nào bằng 0, và trong đó còn ẩn nào?
 <!-- /hints -->
 {%- endif %}

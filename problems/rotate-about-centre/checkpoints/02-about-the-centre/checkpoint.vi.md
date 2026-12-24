@@ -42,5 +42,5 @@ $M$, điền từng phần tử như khi bạn viết ra giấy, kể cả hàng
 Bước nào gặp điểm ảnh trước?
 
 <!-- hint -->
-$M$ phải đưa tâm tới đâu?
+Tâm phải đứng yên. $M$ của bạn đưa nó tới đâu?
 <!-- /hints -->
