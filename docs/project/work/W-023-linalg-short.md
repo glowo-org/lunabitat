@@ -19,7 +19,7 @@ Job 1 of W-026. **The owner approved** `split-along-a-line`, `rows-and-transpose
 | 3. Concepts as buttons; what the opening says one needs to know is linked right there | 3 | 22 |
 | 4. The opening says the goal of the whole problem, one idea, no list of steps | 3 | 22 |
 | 5. Other problems named by title are links with the learner's progress | 25 (automatic) | 0 |
-| 6. Hints: one idea in a few words, right after the question | 3 | 22 |
+| 6. Hints: one idea in a few words, right after the question; not in a gate | 3 | 17 |
 
 **The 22**, in the order of the roadmap (words now):
 - vectors: `mix-two-colours` 2471, `descriptor-angles` 2045, `cross-product-lines` 4185, gate `vectors-gate` 1984
@@ -32,7 +32,7 @@ Job 1 of W-026. **The owner approved** `split-along-a-line`, `rows-and-transpose
 
 **How** (`problems/briefs/`, the row "Shorten a problem with steps" of its README): batches of three; one agent per problem shortens (Opus, high), a fresh one reviews the batch (Opus, xhigh), the writers apply it and translate, a Sonnet agent (high) solves and writes the hints, an Opus agent (xhigh) reviews them. The two one-page problems take `shorten.md`. Before phase 1: grep each title in the bank and send the writer the facts other problems quote.
 
-**To ask the owner with the first batch**: hints in a gate? [none: it checks a block, and a hint would check something else].
+**No hints in a gate** (the owner, 2026-12-24): it checks whether a block is solid. So pass 6 is for 17 of the 22.
 
 **Traps**
 - `show(p)` values that only cut text used break the old `*.vi.md` until phase 2.
