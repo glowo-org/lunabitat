@@ -1,36 +1,43 @@
 ---
 id: W-023
 kind: work
-title: The linear-algebra problems made short (D-022)
-summary: A trial on three linear-algebra problems is done and on main (PR 54); the owner judges it, then its brief for multi-step problems is saved and the other problems follow, the four of PR 53 among them.
+title: The linear-algebra problems finished (D-022, F-014, F-015)
+summary: 3 of the 25 linear-algebra problems are finished and approved by the owner; 22 are left (18 on main, 4 on their own branch) and go through the same passes in batches, before anything new goes online.
 level: tech
-status: blocked
-links: [D-022, F-010, F-014, W-016, W-021]
-updated: 2026-12-23
+status: active
+links: [D-022, F-010, F-014, F-015, W-016, W-021, W-026]
+updated: 2026-12-24
 ---
-**Goal**: the owner (2026-12-22, night): no linear-algebra problem had been shortened yet. They chose the two practice problems of `matrix-product` to judge, the skill they learn next, and `split-along-a-line`, which they were solving.
+Job 1 of W-026. **The owner approved** `split-along-a-line`, `rows-and-transposes` and `rotate-about-centre` as they are on the site (2026-12-24): they are the model. Branch for the rest: `claude/linalg-rest` (local, from `claude/shorts-hints`, PR 61).
 
-**Trial, on `main`** (PR 54), words and figures: `split-along-a-line` 2448 to 1515, 20 to 14; `rows-and-transposes` 4243 to 2017, 17 to 9; `rotate-about-centre` 4810 to 2479, 18 to 10. New concept `dot-product`. Numbers, answers and locked variants are unchanged.
+**The passes, in the order the owner asked for them**, and where the 25 stand:
 
-**The owner's judgement** (2026-12-23): `split-along-a-line`, solved, is good. `rows-and-transposes`, only its first page read so far, had two faults:
-1. It says "You need the dot product, and a matrix times a vector" and links neither. So: what a page says the learner needs to know is a button there, whatever its rating.
-2. It gives the setting and never says what the problem is for or what one does in it, as `split-along-a-line` does ("In this problem you make that move by hand"). So: one sentence of that kind, still without listing the checkpoints.
-   The first try ("where the transpose belongs, and what it does to a product of matrices and to a dot product") was turned down the same day: its second half comes from nowhere for somebody who has not started, and says neither what it is nor why to learn it. It was the list of checkpoints in disguise. The opening shows the whole picture, the most general one, and the goal; the details are found on the way. The second try, one goal ("know where each `.T` goes, and why"), is approved: it is the model for the others.
-3. Wished for: a problem named on a page is a link that opens in a new tab, with a mark for solved, tried or not done.
+| Pass | Done | Left |
+|---|---|---|
+| 1. Figures, a plainer voice, Vietnamese (D-020, D-021) | 25 | 0 |
+| 2. Short: each page its own lesson, about half as long (D-022) | 3 | 22 |
+| 3. Concepts as buttons; what the opening says one needs to know is linked right there | 3 | 22 |
+| 4. The opening says the goal of the whole problem, one idea, no list of steps | 3 | 22 |
+| 5. Other problems named by title are links with the learner's progress | 25 (automatic) | 0 |
+| 6. Hints: one idea in a few words, right after the question | 3 | 22 |
 
-**From solving `split-along-a-line`** (2026-12-24): on checkpoint 2, the distance from a point to a line through $A$ and $B$, the owner got it right by a long way round (the equation of the line, a parallel through the origin, a minimum by derivatives) and wished for a hint button as in Shorts: F-015, proposed. The page's `## Note` ("move every point by the same vector") held the idea, at the bottom, and did not say that the split of the first half does the job.
+**The 22**, in the order of the roadmap (words now):
+- vectors: `mix-two-colours` 2471, `descriptor-angles` 2045, `cross-product-lines` 4185, gate `vectors-gate` 1984
+- linear maps: `columns-of-a-matrix` 4074, `build-a-transform` 4537, gate `linear-maps-gate` 2327
+- linear systems: `eliminate-by-hand` 4119, `area-scale-and-inverse` 6351, `count-the-solutions` 6588, `lu-partial-pivoting` 1454 (one page), gate `linear-systems-gate` 3212
+- orthogonality: `coordinates-in-a-basis` 4628, `one-map-two-bases` 5271, `where-the-camera-stands` 6394, `straighten-a-frame` 4288, gate `orthogonality-gate` 3982 (*)
+- least squares: `best-fit-by-hand` 5053, `what-a-fit-can-reach` 5916, `damped-and-weighted` 6454 (*), `response-curve-fit` 2354 (one page, *), gate `least-squares-gate` 3138 (*)
 
-**Done** on the branch `claude/problem-links` (2026-12-23, pushed with a PR on the owner's word): 3 for every page (`*Title*` in italics, as all 466 mentions are written; `web/src/lib/server/mentions.ts`), 1 and 2 on `rows-and-transposes`, 1 on `rotate-about-centre` (its rule $(AB)x = A(Bx)$ is left to the link to the problem: the concept `matrix-product` tells the lesson of checkpoint 1). Both rules are in the trial brief and in `problems/AUTHORING.md`. The other linear-algebra problems still say "You need …" without buttons: they get them when they are shortened. The rest of `rows-and-transposes` and `rotate-about-centre` still **wait for the owner's judgement**.
+(*) not on `main`: W-016. The owner has solved `mix-two-colours`, `columns-of-a-matrix`, `build-a-transform`; next on their way are `descriptor-angles`, `cross-product-lines`, the gates of the first two blocks, then linear systems [so start with those].
 
-**The brief is new**: `shorten-steps.md`, `shorten-steps-review.md`, `count-steps.py` in `data/drafts/briefs-steps/` on the dev machine; once the owner approves the three, into `problems/briefs/` with the prompts as sent (this session's transcript, 2026-12-22, 22:40 to 23:10) and a row in its README. These problems were long from the start, so the page itself is the measure: about two thirds for a brief, half for a page after, one lesson and one figure or two per page.
+**How** (`problems/briefs/`, the row "Shorten a problem with steps" of its README): batches of three; one agent per problem shortens (Opus, high), a fresh one reviews the batch (Opus, xhigh), the writers apply it and translate, a Sonnet agent (high) solves and writes the hints, an Opus agent (xhigh) reviews them. The two one-page problems take `shorten.md`. Before phase 1: grep each title in the bank and send the writer the facts other problems quote.
+
+**To ask the owner with the first batch**: hints in a gate? [none: it checks a block, and a hint would check something else].
 
 **Traps**
-- Other problems quote a problem's results by its title: grep the title in the bank first, and give the writer the list of facts that must stay.
-- `show(p)` values that only cut text used also break the old `*.vi.md` until phase 2.
-- One reviewer per one or two problems; let it work two variants by hand from the briefs.
+- `show(p)` values that only cut text used break the old `*.vi.md` until phase 2.
+- The owner has not solved most of these: do not tell in chat what checkpoints or hints say.
+- `response-curve-fit`: `solve` returns R before the curve on purpose (W-016).
+- Dev server only with `preview_start web-dev-lan`; it stops between sessions.
 
-**Next, on the owner's word**: the other linear-algebra problems on `main`: `columns-of-a-matrix`, `mix-two-colours`, `descriptor-angles`, `build-a-transform`, `coordinates-in-a-basis`, `eliminate-by-hand`, `best-fit-by-hand`, `area-scale-and-inverse`, `cross-product-lines`, `one-map-two-bases`, `where-the-camera-stands`, `count-the-solutions`, `straighten-a-frame`, `what-a-fit-can-reach`, `lu-partial-pivoting`, and the gates `vectors-gate`, `linear-maps-gate`, `linear-systems-gate`; then the four of W-016, which go on `main` only once they are short (the owner, 2026-12-23). `response-curve-fit` (2354 words, one page) and other one-page ones take `shorten.md`, measured against their own text.
-
-Before the next new problem is composed, propose a line on D-022 for `problems/briefs/compose.md`, which predates it.
-
-**Tools on the dev machine**, `data/drafts/tools/`: `cdp.mjs` drives a headless browser signed in as the test account (`ANON=1` signed out), `press-links.mjs` opens every concept of the pages named, `verify-parts.sh` checks the whole bank in five parallel parts (about 3 minutes). `web-dev-lan` in `.claude/launch.json` (not committed) serves the LAN, on the owner's request.
+**Tools**: `problems/briefs/tools/` (`count-steps.py`, `cdp.mjs`); on the dev machine `data/drafts/tools/` (`press-links.mjs`, `verify-parts.sh`: the whole bank in five parallel parts, about 3 minutes).
