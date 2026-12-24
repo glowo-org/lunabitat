@@ -35,7 +35,7 @@ SLIPS = [
                  "vi": "Bạn đếm nhãn thật {{ pred }} bị đoán thành {{ source }}, tức là cặp ngược lại."}),
 ]
 WHY = {
-    "en": "Match the lists position by position. The pair (true {{ source }}, predicted {{ pred }}) occurs {{ answer }} times.",
+    "en": "Match the lists position by position. The pair (true {{ source }}, predicted {{ pred }}) occurs {{ answer }} time{% if answer != 1 %}s{% endif %}.",
     "vi": "Ghép hai dãy theo từng vị trí. Cặp (nhãn thật {{ source }}, dự đoán {{ pred }}) xuất hiện {{ answer }} lần.",
 }
 HINTS = [

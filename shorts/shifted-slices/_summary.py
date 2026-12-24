@@ -16,9 +16,9 @@ The entry $(d_y, d_x)$ from the centre reads `image[y+dy, x+dx]` for every outpu
 **The trap.** Reading from the right ($d_x = 1$) moves the picture left, and the last column gets the padding.
 
 ![](figure:try)""",
-    "vi": r"""**Lát cắt lệch** giúp lọc ảnh mà không phải lặp qua từng điểm ảnh: với mỗi ô trong $k^2$ ô của nhân lọc, cộng cả một lát cắt của ảnh nhân với trọng số của ô đó. Trọng số 0 thì bỏ qua.
+    "vi": r"""**Lát cắt lệch** giúp lọc ảnh mà không phải lặp qua từng điểm ảnh: với mỗi ô trong $k^2$ ô của kernel, cộng cả một lát cắt của ảnh nhân với trọng số của ô đó. Trọng số 0 thì bỏ qua.
 
-Ô lệch $(d_y, d_x)$ so với tâm đọc `image[y+dy, x+dx]` cho mọi vị trí ra `[y, x]` ([không lật nhân lọc](concept:cross-correlation)). Khi đệm $r$ điểm ảnh, `image[0, 0]` nằm ở `pad[r, r]`, nên lát cắt là
+Ô lệch $(d_y, d_x)$ so với tâm đọc `image[y+dy, x+dx]` cho mọi vị trí ra `[y, x]` ([không lật kernel](concept:cross-correlation)). Khi đệm $r$ điểm ảnh, `image[0, 0]` nằm ở `pad[r, r]`, nên lát cắt là
 
 `pad[r+dy:r+dy+h, r+dx:r+dx+w]`
 
@@ -30,8 +30,8 @@ The entry $(d_y, d_x)$ from the centre reads `image[y+dy, x+dx]` for every outpu
 LABELS = {
     "en": {"entry": "kernel entry dy, dx", "pad": "pad", "part": "part", "image": "from the image", "zero": "padding",
            "hint": "Choose an entry of the kernel. The purple frame is the slice it reads."},
-    "vi": {"entry": "ô của nhân lọc dy, dx", "pad": "pad", "part": "part", "image": "từ ảnh", "zero": "phần đệm",
-           "hint": "Chọn một ô của nhân lọc. Khung tím là lát cắt mà ô đó đọc."},
+    "vi": {"entry": "ô của kernel dy, dx", "pad": "pad", "part": "part", "image": "từ ảnh", "zero": "phần đệm",
+           "hint": "Chọn một ô của kernel. Khung tím là lát cắt mà ô đó đọc."},
 }
 
 

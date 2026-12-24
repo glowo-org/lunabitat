@@ -1,4 +1,4 @@
-"""Count one entry per pair from two box lists."""
+"""Count the entries when a column meets a one-dimensional array."""
 KIND = "number"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
@@ -10,26 +10,25 @@ def make(rng):
 
 
 def check(p):
-    from itertools import product
+    import numpy as np
 
-    pairs = list(product(range(p["n"]), range(p["m"])))
-    assert len(pairs) == p["answer"]
+    assert (np.zeros((p["n"], 1)) - np.zeros(p["m"])).size == p["answer"]
     assert len({p["answer"], p["listed"], p["matched"]}) == 3
 
 
 ASK = {
-    "en": "Compare each of {{ n }} predicted boxes with each of {{ m }} labelled boxes. Store one number per pair. How many numbers do you store?",
-    "vi": "So sánh từng hộp trong {{ n }} hộp dự đoán với từng hộp trong {{ m }} hộp đã gán nhãn. Lưu một số cho mỗi cặp. Bạn lưu bao nhiêu số?",
+    "en": "`a` has shape `({{ n }}, 1)` and `b` has shape `({{ m }},)`. How many numbers does `a - b` hold?",
+    "vi": "`a` có kích thước `({{ n }}, 1)`, còn `b` có kích thước `({{ m }},)`. Mảng `a - b` chứa bao nhiêu số?",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("listed", {"en": "That counts the boxes themselves. Each predicted box pairs with all {{ m }} labelled boxes.", "vi": "Đó là số hộp. Mỗi hộp dự đoán được ghép với cả {{ m }} hộp đã gán nhãn."}),
-    ("matched", {"en": "That stops after pairing the boxes at matching indices. The other pairs also have entries.", "vi": "Cách này chỉ đếm các cặp có cùng chỉ số. Những cặp còn lại cũng có giá trị riêng."}),
+    ("listed", {"en": "That counts the numbers that go in. Each number of `a` meets all {{ m }} numbers of `b`.", "vi": "Đó là số phần tử của hai mảng cộng lại. Mỗi số của `a` được ghép với cả {{ m }} số của `b`."}),
+    ("matched", {"en": "That pairs the numbers one by one. `a` is a column, so each of its numbers meets all of `b`.", "vi": "Cách này ghép từng số với một số. `a` là một cột, nên mỗi số của nó được ghép với cả `b`."}),
 ]
 WHY = {
-    "en": "Each of the {{ n }} predicted boxes gives {{ m }} entries. That is {{ n }} × {{ m }} = {{ answer }} entries.",
-    "vi": "Mỗi hộp trong {{ n }} hộp dự đoán cho {{ m }} giá trị. Có tất cả {{ n }} × {{ m }} = {{ answer }} giá trị.",
+    "en": "The missing axis of `b` counts as 1, so `({{ n }}, 1)` meets `(1, {{ m }})`. The result has shape `({{ n }}, {{ m }})`: {{ n }} × {{ m }} = {{ answer }} numbers.",
+    "vi": "Trục bị thiếu của `b` được coi là dài 1, nên `({{ n }}, 1)` gặp `(1, {{ m }})`. Kết quả có kích thước `({{ n }}, {{ m }})`: {{ n }} × {{ m }} = {{ answer }} số.",
 }
 HINTS = [
-    {"en": "Picture the results as a table.", "vi": "Hình dung các kết quả thành một cái bảng."},
+    {"en": "`b` is one axis short. How long does that axis count as?", "vi": "`b` thiếu một trục. Trục đó được coi là dài bao nhiêu?"},
 ]

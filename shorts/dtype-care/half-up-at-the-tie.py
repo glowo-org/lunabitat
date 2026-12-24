@@ -22,16 +22,16 @@ def check(p):
 
 
 ASK = {
-    "en": "The weighted sum for a grey pixel is {{ x }} before dividing by 1000. Round to the nearest integer, taking the higher integer at an exact half. What value is stored?",
+    "en": "The weighted sum for a gray pixel is {{ x }} before dividing by 1000. Round to the nearest integer, taking the higher integer at an exact half. What value is stored?",
     "vi": "Tổng có trọng số của một điểm ảnh xám là {{ x }} trước khi chia cho 1000. Làm tròn đến số nguyên gần nhất, đúng nửa thì lấy số lớn hơn. Kết quả lưu bao nhiêu?",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("whole", {"en": "This leaves the lower integer, but an exact half goes up here.", "vi": "Đây là số nguyên phía dưới. Đúng nửa thì quy tắc của bài làm tròn lên."}),
+    ("whole", {"en": "That is what `np.round` gives: it sends an exact half to the even number. Here a half goes up.", "vi": "Đó là kết quả của `np.round`: đúng nửa thì nó làm tròn về số chẵn. Ở đây đúng nửa thì làm tròn lên."}),
 ]
 WHY = {
     "en": "{{ x }} / 1000 is {{ whole }}.5, so it goes up to {{ answer }}. With integers, `({{ x }} + 500) // 1000` gives the same result.",
-    "vi": "{{ x }} / 1000 bằng {{ whole }},5 nên làm tròn lên {{ answer }}. Tính bằng số nguyên, `({{ x }} + 500) // 1000` cho cùng kết quả.",
+    "vi": "{{ x }} / 1000 bằng {{ whole }}.5 nên làm tròn lên {{ answer }}. Tính bằng số nguyên, `({{ x }} + 500) // 1000` cho cùng kết quả.",
 }
 HINTS = [
     {"en": "{{ x }} / 1000: how far past a whole number?", "vi": "{{ x }} / 1000: vượt một số nguyên bao nhiêu?"},

@@ -26,8 +26,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Subtract pixels `b={{ b }}` from `a={{ a }}` using `uint8` (0 to 255). At which indices does `a - b` fail to store the exact difference? Tick all.",
-    "vi": "Trừ các điểm ảnh `b={{ b }}` khỏi `a={{ a }}` bằng `uint8` (0 đến 255). Ở những chỉ số nào `a - b` không lưu được hiệu chính xác? Chọn tất cả.",
+    "en": "Pixels `a={{ a }}` and `b={{ b }}` have type `uint8` (0 to 255). At which indices does `a - b` not store the exact difference? Tick all.",
+    "vi": "Các điểm ảnh `a={{ a }}` và `b={{ b }}` có kiểu `uint8` (0 đến 255). Ở những chỉ số nào `a - b` không lưu được hiệu chính xác? Chọn tất cả.",
 }
 RIGHT = ["`{{ good[0] }}`", "`{{ good[1] }}`"]
 WRONG = [

@@ -8,10 +8,11 @@ ALSO = ["hsv"]
 def make(rng):
     channel = int(rng.integers(3))
     weight = [3, 6, 1][channel]
-    level = int(rng.choice([n for n in range(1, 10) if n != weight]))
-    grey_p, grey_q = level / 10, weight / 10
+    top = int(rng.choice([5, 10]))
+    level = int(rng.choice([n for n in range(1, 10) if n != top and 10 * n != weight * top]))
+    grey_p, grey_q = level / 10, weight * top / 100
     grey_rgb = [grey_p] * 3
-    pure_rgb = [int(i == channel) for i in range(3)]
+    pure_rgb = [(1 if top == 10 else 0.5) if i == channel else 0 for i in range(3)]
     # Rotate the labels so either pixel can win either comparison.
     if rng.integers(2):
         a, b, a_y, b_y = grey_rgb, pure_rgb, grey_p, grey_q

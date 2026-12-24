@@ -9,7 +9,7 @@ def make(rng):
     a, b, c, d = rng.permutation([peak, peak - 1, peak - 3, peak - 4]).tolist()
     tile = [[a, b], [c, d]]
     return {"tile": tile, "answer": max(a, b, c, d),
-            "mean": (a + b + c + d) // 4, "zero": 0}
+            "mean": (a + b + c + d) // 4, "zero": 0, "far": min(a, b, c, d)}
 
 
 def check(p):
@@ -30,6 +30,8 @@ SLIPS = [
               "vi": "Nếu khởi tạo giá trị lớn nhất bằng 0, bạn đã tính cả một giá trị không có trong cửa sổ."}),
     ("mean", {"en": "That is the mean of the window. Max pooling keeps the largest entry.",
               "vi": "Đó là trung bình của cửa sổ. Max pooling giữ giá trị lớn nhất."}),
+    ("far", {"en": "That one is farthest from zero, which makes it the smallest of the four.",
+             "vi": "Đó là giá trị xa số 0 nhất, tức là nhỏ nhất trong bốn giá trị."}),
 ]
 WHY = {
     "en": "All four values are below zero. The largest entry in this window is {{ answer }}.",

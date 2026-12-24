@@ -5,7 +5,7 @@ COMPOSER = "GPT-6.2 Sol"
 
 ASK = {
     "en": "A 3 × 3 kernel on a 4 × 4 image has rows `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Use the kernel as written, without flipping it. Which slices can always be skipped? Tick all.",
-    "vi": "Nhân lọc 3 × 3 trên ảnh 4 × 4 có ba hàng `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Giữ nguyên chiều của nhân lọc. Những lát cắt nào luôn có thể bỏ qua? Chọn tất cả.",
+    "vi": "Kernel 3 × 3 trên ảnh 4 × 4 có ba hàng `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Giữ nguyên chiều của kernel. Những lát cắt nào luôn có thể bỏ qua? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "The top-left entry's slice", "vi": "Lát cắt ứng với ô trên cùng bên trái"},

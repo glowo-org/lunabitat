@@ -28,7 +28,7 @@ def check(p):
 
 
 ASK = {
-    "en": "A label has an inclusive box $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$. Add a pixel of that label at column {{ x }}, row {{ y }}. Which bounds change? Tick all.",
+    "en": "A label has the box $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$, last column and row included. Add a pixel of that label at column {{ x }}, row {{ y }}. Which bounds change? Tick all.",
     "vi": "Một nhãn có hộp $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$ gồm cả hàng và cột cuối. Thêm một điểm ảnh cùng nhãn ở cột {{ x }}, hàng {{ y }}. Biên nào thay đổi? Chọn tất cả.",
 }
 RIGHT = ["${{ x_change }}$", "${{ y_change }}$"]

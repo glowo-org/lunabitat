@@ -12,7 +12,7 @@ def make(rng):
     old_right = peak if old >= 2 else base
     new_right = peak if new >= 2 else base
     return {"base": base, "peak": peak, "old": old, "new": new,
-            "before": old_right, "after": new_right, "zero": 0, "answer": new_right - old_right}
+            "before": old_right, "after": new_right, "zero": 0, "answer": new_right - old_right, "back": old_right - new_right}
 
 
 def check(p):
@@ -28,13 +28,14 @@ def check(p):
 
 
 ASK = {
-    "en": "A $2 \\times 4$ map is all {{ base }} except a {{ peak }} in column {{ old }}. Move that peak to column {{ new }}. With $2 \\times 2$ max pooling, stride 2 and indices from 0, subtract the old right output from the new one.",
-    "vi": "Ảnh $2 \\times 4$ toàn số {{ base }}, trừ một ô {{ peak }} ở cột {{ old }}. Dời đỉnh sang cột {{ new }}. Với max pooling $2 \\times 2$, bước 2, cột đánh số từ 0, lấy kết quả mới trừ kết quả cũ ở cửa sổ bên phải.",
+    "en": "A $2 \\times 4$ image is all {{ base }} except one {{ peak }}, in column {{ old }}. That {{ peak }} moves to column {{ new }}. With $2 \\times 2$ max pooling, stride 2 and columns counted from 0, by how much does the output of the right window change (new minus old)?",
+    "vi": "Ảnh $2 \\times 4$ toàn số {{ base }}, trừ một ô {{ peak }} ở cột {{ old }}. Dời ô {{ peak }} đó sang cột {{ new }}. Với max pooling $2 \\times 2$, bước 2, cột đánh số từ 0, kết quả ở cửa sổ bên phải đổi bao nhiêu (mới trừ cũ)?",
 }
 ANSWER = "answer"
 SLIPS = [
     ("zero", {"en": "Moving within one window can leave its maximum unchanged. This move crosses into another window.",
               "vi": "Dời trong cùng cửa sổ có thể giữ nguyên giá trị lớn nhất. Lần này đỉnh đi sang cửa sổ khác."}),
+    ("back", {"en": "That is the old output minus the new one.", "vi": "Đó là kết quả cũ trừ kết quả mới."}),
 ]
 WHY = {
     "en": "The right window covers columns 2 and 3. Its maximum goes from {{ before }} to {{ after }}, a change of {{ answer }}.",

@@ -16,7 +16,7 @@ Copying pixels keeps their type.""",
     "vi": r"""**Chọn kiểu dữ liệu** là tìm kiểu chứa được mọi giá trị trong lúc tính, không chỉ kết quả cuối.
 
 - `uint8` chứa từ 0 đến 255, vượt ra ngoài thì **quay vòng** mà không báo lỗi: $250 + 10$ thành 4, $3 - 5$ thành 254. Hãy tính bằng `int32`, cuối cùng mới đổi về `uint8`.
-- **Số nguyên luôn chính xác**: `a//b` làm tròn xuống, `(a+b//2)//b` làm tròn đến số gần nhất, đúng nửa thì lên. [Số thực](concept:float-precision) có thể rơi ngay dưới một số nguyên, làm tròn xuống sẽ thiếu 1.
+- **Số nguyên luôn chính xác**: `a//b` làm tròn xuống, `(a+b//2)//b` làm tròn đến số gần nhất, đúng nửa thì làm tròn lên. [Số thực](concept:float-precision) có thể rơi ngay dưới một số nguyên, làm tròn xuống sẽ thiếu 1.
 - Trên $2^{24}$, `float32` nhập một số cặp số nguyên liền nhau làm một. Đổi kiểu trở lại không tách được chúng.
 
 Chép điểm ảnh thì giữ nguyên kiểu.""",

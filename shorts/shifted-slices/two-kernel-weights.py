@@ -30,11 +30,11 @@ def check(p):
 
 ASK = {
     "en": "An image row is `{{ row }}`. The kernel's centre weighs {{ a }} and its immediate {{ side_en }} neighbour weighs {{ b }}. All other weights are zero. Without flipping the kernel, what output replaces the middle pixel?",
-    "vi": "Một hàng ảnh là `{{ row }}`. Tâm của nhân lọc có trọng số {{ a }}, ô ngay {{ side_vi }} có trọng số {{ b }}. Các trọng số khác bằng 0. Giữ nguyên chiều của nhân lọc, kết quả ở điểm ảnh giữa là bao nhiêu?",
+    "vi": "Một hàng ảnh là `{{ row }}`. Tâm của kernel có trọng số {{ a }}, ô ngay {{ side_vi }} có trọng số {{ b }}. Các trọng số khác bằng 0. Giữ nguyên chiều của kernel, kết quả ở điểm ảnh giữa là bao nhiêu?",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("flipped", {"en": "That uses the neighbour on the other side, as if the kernel were flipped.", "vi": "Cách này lấy điểm ảnh ở phía kia, như thể đã lật nhân lọc."}),
+    ("flipped", {"en": "That uses the neighbour on the other side, as if the kernel were flipped.", "vi": "Cách này lấy điểm ảnh ở phía kia, như thể đã lật kernel."}),
     ("centre", {"en": "That is the contribution from the centre alone. The neighbour has a nonzero weight too.", "vi": "Đó mới là phần đóng góp của ô giữa. Ô bên cạnh cũng có trọng số khác 0."}),
 ]
 WHY = {

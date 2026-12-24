@@ -43,14 +43,14 @@ def check(p):
 
 
 ASK = {
-    "en": "Each row of `rects` is `[y0, x0, y1, x1]` for a half-open rectangle. Gather the {{ corner }} corner of each rectangle from the integral image `S`, using the bounds directly. Which line takes the wrong query column?",
-    "vi": "Mỗi hàng của `rects` là `[y0, x0, y1, x1]` của một hình chữ nhật với cận cuối không tính. Hãy lấy góc {{ corner_vi }} của mỗi hình từ ảnh tích phân `S`, dùng đúng các cận đó. Dòng nào lấy sai cột?",
+    "en": "Each row of `rects` is `[y0, x0, y1, x1]`, for the rectangle `image[y0:y1, x0:x1]`. Read the integral image `S` at the {{ corner }} corner of every rectangle, with these bounds as they are. Which line takes the wrong column of `rects`?",
+    "vi": "Mỗi hàng của `rects` là `[y0, x0, y1, x1]`, ứng với hình chữ nhật `image[y0:y1, x0:x1]`. Cần đọc ảnh tích phân `S` tại góc {{ corner_vi }} của mọi hình, dùng nguyên các cận đó. Dòng nào lấy sai cột của `rects`?",
 }
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
 BAD = "bad"
 WHY = {
-    "en": "The {{ corner }} corner is `S[{{ subscripts }}]` for each query. Use `{{ fixed }}` so the row and column indices use those bounds.",
-    "vi": "Với mỗi truy vấn, góc {{ corner_vi }} là `S[{{ subscripts }}]`. Dùng `{{ fixed }}` để hai chỉ số hàng và cột dùng đúng các cận đó.",
+    "en": "The {{ corner }} corner of a rectangle is `S[{{ subscripts }}]`, so use `{{ fixed }}`. The columns of `rects` hold `y0`, `x0`, `y1`, `x1`.",
+    "vi": "Góc {{ corner_vi }} của một hình là `S[{{ subscripts }}]`, nên dùng `{{ fixed }}`. Các cột của `rects` lần lượt là `y0`, `x0`, `y1`, `x1`.",
 }
 HINTS = [
     {"en": "Which two bounds meet at the {{ corner }} corner?", "vi": "Góc {{ corner_vi }} nằm ở hai cận nào?"},

@@ -6,7 +6,7 @@ TITLE = {"en": "Branches on arrays", "vi": "Rẽ nhánh trên mảng"}
 ALSO = ["np.where", "np.select", "boolean mask", "vectorized if", "conditional selection"]
 
 TEXT = {
-    "en": r"""**Branching on an array** picks each element's value by a mask. A Python `if` decides once, so an array there raises an error.
+    "en": r"""**Branching on an array** picks each element's value by a mask. A Python `if` decides once: an array of several values raises an error.
 
 - `np.where(mask, a, b)` takes `a` where `True`, else `b`.
 - `np.where(m1, a, np.where(m2, b, c))`: the first true mask wins, like `elif`.
@@ -17,7 +17,7 @@ TEXT = {
 `safe = np.where(d > 0, d, 1)`
 
 `np.where(d > 0, n / safe, 0)`""",
-    "vi": r"""**Rẽ nhánh trên mảng** là dùng mask để chọn giá trị cho từng phần tử. `if` của Python chỉ quyết định một lần, nên đưa cả mảng vào thì báo lỗi.
+    "vi": r"""**Rẽ nhánh trên mảng** là dùng mask để chọn giá trị cho từng phần tử. `if` của Python chỉ quyết định một lần, nên đưa mảng nhiều phần tử vào thì báo lỗi.
 
 - `np.where(mask, a, b)` lấy `a` ở nơi mask là `True`, còn lại lấy `b`.
 - `np.where(m1, a, np.where(m2, b, c))`: mask nào `True` trước thì được chọn, như `elif`.

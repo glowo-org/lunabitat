@@ -20,8 +20,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The gaps between box coordinates are in an array of shape `({{ shape | join(', ') }})`. The axis of length 4 holds the four coordinate gaps for each pair. Which axis should `max` take, counting from 0?",
-    "vi": "Mảng `({{ shape | join(', ') }})` chứa độ chênh giữa các tọa độ hộp. Trục dài 4 chứa bốn độ chênh của mỗi cặp hộp. Lấy `max` theo trục nào, đếm từ 0?",
+    "en": "An array of shape `({{ shape | join(', ') }})` holds four coordinate gaps for each pair of boxes from two lists. To get the largest gap of each pair, along which axis do you take `max`, counting from 0?",
+    "vi": "Mảng `({{ shape | join(', ') }})` chứa bốn độ chênh toạ độ cho mỗi cặp hộp lấy từ hai danh sách. Muốn có độ chênh lớn nhất của mỗi cặp thì lấy `max` theo trục nào, đếm từ 0?",
 }
 RIGHT = "`axis={{ axis }}`"
 WRONG = [
@@ -29,8 +29,8 @@ WRONG = [
     ("`axis={{ wrong[1] }}`", {"en": "This takes a maximum across boxes in the other list, mixing different pairs.", "vi": "Cách này lấy giá trị lớn nhất qua các hộp trong danh sách còn lại, làm lẫn các cặp."}),
 ]
 WHY = {
-    "en": "Axis ({{ axis }} has length 4 in `{{ shape | join(', ') }})`. Taking its maximum leaves one gap for every pair of boxes.",
-    "vi": "Trục ({{ axis }} của mảng `{{ shape | join(', ') }})` dài 4. Lấy giá trị lớn nhất theo trục đó thì mỗi cặp hộp còn một độ chênh.",
+    "en": "Axis {{ axis }} of `({{ shape | join(', ') }})` has length 4. Taking its maximum leaves one gap for every pair of boxes.",
+    "vi": "Trục {{ axis }} của mảng `({{ shape | join(', ') }})` dài 4. Lấy giá trị lớn nhất theo trục đó thì mỗi cặp hộp còn một độ chênh.",
 }
 HINTS = [
     {"en": "After `max`, which axis should be gone?", "vi": "Sau `max`, trục nào phải biến mất?"},

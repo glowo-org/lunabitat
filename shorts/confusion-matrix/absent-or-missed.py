@@ -5,8 +5,8 @@ COMPOSER = "GPT-6.2 Sol"
 ALSO = ["segmentation-metrics"]
 
 ASK = {
-    "en": "Rows are true classes A, B, C and columns are predictions in that order. The matrix is $M = {{ [[4, 0, 0], [2, 0, 0], [0, 0, 0]] | tex }}$. IoU is 1 for a class missing from both maps. Tick all true scores.",
-    "vi": "Hàng là lớp thật A, B, C. Cột là lớp dự đoán theo cùng thứ tự. Ma trận là $M = {{ [[4, 0, 0], [2, 0, 0], [0, 0, 0]] | tex }}$. IoU bằng 1 nếu lớp vắng ở cả hai bản đồ. Chọn các điểm đúng.",
+    "en": "A true and a predicted label map give $M = {{ [[4, 0, 0], [2, 0, 0], [0, 0, 0]] | tex }}$. Rows are the true classes A, B, C, columns the predicted ones. A class in neither map gets IoU 1. Which scores are right? Tick all.",
+    "vi": "So bản đồ nhãn thật với bản đồ dự đoán được $M = {{ [[4, 0, 0], [2, 0, 0], [0, 0, 0]] | tex }}$. Hàng là lớp thật A, B, C, cột là lớp dự đoán theo cùng thứ tự. Lớp vắng ở cả hai bản đồ có IoU bằng 1. Những giá trị IoU nào đúng? Chọn tất cả.",
 }
 RIGHT = ["$\\mathrm{IoU}_B = 0$", "$\\mathrm{IoU}_C = 1$"]
 WRONG = [

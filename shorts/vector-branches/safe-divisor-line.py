@@ -59,5 +59,5 @@ WHY = {
 }
 HINTS = [
     {"en": "The division and `where`: which runs first?", "vi": "Phép chia và `where`: cái nào chạy trước?"},
-    {"en": "Follow the first element through every line.", "vi": "Dò phần tử đầu qua từng dòng."},
+    {"en": "Where `d` is 0: what goes into the division, and what comes out?", "vi": "Ở chỗ `d` bằng 0: số nào đi vào phép chia, số nào đi ra?"},
 ]

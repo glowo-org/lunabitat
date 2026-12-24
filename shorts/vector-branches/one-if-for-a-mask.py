@@ -7,8 +7,8 @@ ASK = {
     "en": "`d` is a NumPy array with values `[0, 2]`. You want to branch separately on `d > 0` at each pixel. What happens if you write a single Python `if d > 0:`?",
     "vi": "`d` là mảng NumPy có giá trị `[0, 2]`. Bạn muốn chọn nhánh theo `d > 0` riêng cho từng điểm ảnh. Nếu dùng một lệnh Python `if d > 0:` thì sao?",
 }
-RIGHT = {"en": "It raises an error because the condition is an array.",
-         "vi": "Lệnh báo lỗi vì điều kiện là một mảng."}
+RIGHT = {"en": "It raises an error because the condition has more than one value.",
+         "vi": "Lệnh báo lỗi vì điều kiện có nhiều hơn một giá trị."}
 WRONG = [
     ({"en": "It runs the branch only for the second pixel.",
       "vi": "Lệnh chỉ chạy nhánh đó cho điểm ảnh thứ hai."},

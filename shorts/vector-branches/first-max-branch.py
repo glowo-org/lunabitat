@@ -32,8 +32,8 @@ def check(p):
 
 
 ASK = {
-    "en": "HSV hue uses the first channel in R, G, B order that equals the largest value. For RGB pixels $({{ pixels[0] | join(', ') }})$ and $({{ pixels[1] | join(', ') }})$, which branch supplies the hue for each?",
-    "vi": "Khi tính sắc độ HSV, lấy kênh đầu tiên theo thứ tự R, G, B có giá trị lớn nhất. Với hai điểm ảnh RGB $({{ pixels[0] | join(', ') }})$ và $({{ pixels[1] | join(', ') }})$, mỗi điểm lấy sắc độ từ nhánh nào?",
+    "en": "HSV hue uses the first channel in R, G, B order that equals the largest value. For RGB pixels $({{ pixels[0] | map('num') | join(', ') }})$ and $({{ pixels[1] | map('num') | join(', ') }})$, which channel decides the hue of each?",
+    "vi": "Khi tính sắc độ HSV, lấy kênh đầu tiên theo thứ tự R, G, B có giá trị lớn nhất. Với hai điểm ảnh RGB $({{ pixels[0] | map('num') | join(', ') }})$ và $({{ pixels[1] | map('num') | join(', ') }})$, sắc độ của mỗi điểm tính theo kênh nào?",
 }
 RIGHT = "{{ answer | join(', ') }}"
 WRONG = [

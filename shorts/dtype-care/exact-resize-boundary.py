@@ -25,8 +25,8 @@ def check(p):
 
 
 ASK = {
-    "en": "For nearest resize, the exact input row is `{{ num }} // {{ den }}`. A float calculation gave {{ approx }} before rounding down. Which row should the resize copy?",
-    "vi": "Khi đổi cỡ theo điểm gần nhất, chỉ số hàng vào chính xác là `{{ num }} // {{ den }}`. Phép tính số thực cho {{ approx }} trước khi làm tròn xuống. Cần chép hàng nào?",
+    "en": "For nearest resize, the input row is ${{ num }}/{{ den }}$ rounded down. Computed in floats, in a few steps, it came out as {{ approx }}. Which row should the resize copy?",
+    "vi": "Khi đổi cỡ theo điểm gần nhất, chỉ số hàng vào là ${{ num }}/{{ den }}$ làm tròn xuống. Tính bằng số thực qua vài bước thì được {{ approx }}. Cần chép hàng nào?",
 }
 RIGHT = "{{ answer }}"
 WRONG = [

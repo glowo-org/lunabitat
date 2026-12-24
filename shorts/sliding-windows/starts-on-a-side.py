@@ -9,7 +9,7 @@ def make(rng):
     steps = int(rng.integers(1, 5))
     n = k + s * steps + int(rng.integers(1, s))
     return {"n": n, "k": k, "s": s, "last": steps * s, "end": steps * s + k - 1,
-            "next": (steps + 1) * s, "answer": (n - k) // s + 1,
+            "next": (steps + 1) * s, "jumps": steps, "answer": (n - k) // s + 1,
             "rounded_up": (n - k + s - 1) // s + 1}
 
 
@@ -25,6 +25,7 @@ ASK = {
 ANSWER = "answer"
 SLIPS = [
     ("rounded_up", {"en": "That counts the start at {{ next }} too, but the window there runs past the edge.", "vi": "Cách này đếm cả vị trí bắt đầu ở cột {{ next }}, nơi cửa sổ vượt ra ngoài mép."}),
+    ("jumps", {"en": "That counts the jumps. The window at column 0 comes before the first jump.", "vi": "Đó là số lần tiến. Trước lần tiến đầu tiên đã có cửa sổ ở cột 0."}),
 ]
 WHY = {
     "en": "Start at 0 and step by {{ s }} through column {{ last }}, where the window ends at column {{ end }}. That gives {{ answer }} full windows.",
@@ -32,5 +33,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Picture the columns where windows start.", "vi": "Hình dung các cột mà cửa sổ bắt đầu."},
-    {"en": "Does the last window stay inside?", "vi": "Cửa sổ cuối có còn nằm trọn bên trong?"},
+    {"en": "Does the last window stay inside?", "vi": "Cửa sổ cuối có còn nằm trọn bên trong không?"},
 ]

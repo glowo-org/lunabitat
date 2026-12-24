@@ -40,7 +40,7 @@ def check(p):
 
 ASK = {
     "en": "Windows step by `s={{ s }}`. Output shape is `(oh, ow)=({{ oh }}, {{ ow }})`. The code should gather offset `(dy, dx)=({{ dy }}, {{ dx }})` from each window. Which line is wrong? `slice(start, stop, step)` sets the slice bounds and step.",
-    "vi": "Các cửa sổ cách nhau `s={{ s }}`. Kết quả có kích thước `(oh, ow)=({{ oh }}, {{ ow }})`. Mã cần lấy vị trí lệch `(dy, dx)=({{ dy }}, {{ dx }})` từ từng cửa sổ. Dòng nào sai? `slice(start, stop, step)` đặt điểm đầu, điểm dừng và bước lấy mẫu.",
+    "vi": "Các cửa sổ cách nhau `s={{ s }}`. Kết quả có kích thước `(oh, ow)=({{ oh }}, {{ ow }})`. Đoạn mã cần lấy vị trí lệch `(dy, dx)=({{ dy }}, {{ dx }})` từ từng cửa sổ. Dòng nào sai? `slice(start, stop, step)` đặt điểm đầu, điểm dừng và bước lấy mẫu.",
 }
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
 BAD = "bad"

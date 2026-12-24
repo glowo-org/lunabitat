@@ -26,12 +26,12 @@ ASK = {
 RIGHT = "`({{ shape | join(', ') }})`"
 WRONG = [
     ("`({{ swapped | join(', ') }})`", {"en": "That swaps the first two axes. Only `a` has more than one entry on the first axis.", "vi": "Cách này đổi chỗ hai trục đầu. Chỉ `a` có nhiều hơn một phần tử trên trục đầu."}),
-    ("`({{ dropped | join(', ') }})`", {"en": "There is still a difference for each of the four coordinates, so the last axis stays.", "vi": "Mỗi tọa độ trong bốn tọa độ vẫn cho một hiệu, nên trục cuối còn nguyên."}),
-    ("`({{ extra | join(', ') }})`", {"en": "The four coordinates match one by one. They do not form another set of pairs.", "vi": "Bốn tọa độ được ghép tương ứng từng cặp, không ghép mọi tọa độ với nhau."}),
+    ("`({{ dropped | join(', ') }})`", {"en": "There is still a difference for each of the four coordinates, so the last axis stays.", "vi": "Mỗi toạ độ trong bốn toạ độ vẫn cho một hiệu, nên trục cuối còn nguyên."}),
+    ("`({{ extra | join(', ') }})`", {"en": "The four coordinates match one by one. They do not form another set of pairs.", "vi": "Bốn toạ độ được ghép tương ứng từng cặp, không ghép mọi toạ độ với nhau."}),
 ]
 WHY = {
     "en": "The first axis grows to {{ a[0] }} and the second to {{ b[1] }}. The last stays at 4 because both arrays already have four coordinates there.",
-    "vi": "Trục đầu có {{ a[0] }} phần tử, trục thứ hai có {{ b[1] }}. Trục cuối vẫn có 4 vì cả hai mảng đều có bốn tọa độ trên trục này.",
+    "vi": "Trục đầu có {{ a[0] }} phần tử, trục thứ hai có {{ b[1] }}. Trục cuối vẫn có 4 vì cả hai mảng đều có bốn toạ độ trên trục này.",
 }
 HINTS = [
     {"en": "Line the two shapes up, axis by axis.", "vi": "Đặt hai kích thước thẳng hàng, so từng trục."},

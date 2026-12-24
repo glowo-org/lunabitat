@@ -9,7 +9,7 @@ ASK = {
 }
 RIGHT = [
     {"en": "`image[rows, cols]` raises an error.", "vi": "`image[rows, cols]` báo lỗi."},
-    {"en": "`image[rows][:, cols]` reads column 4 twice.", "vi": "`image[rows][:, cols]` đọc cột 4 hai lần."},
+    {"en": "`image[rows][:, cols]` gives 6 pixels.", "vi": "`image[rows][:, cols]` cho 6 điểm ảnh."},
 ]
 WRONG = [
     (
@@ -22,10 +22,10 @@ WRONG = [
     ),
 ]
 WHY = {
-    "en": "Two row indices cannot pair with three column indices here. The two separate reads instead take columns 1, 3 and 4 from both rows 0 and 2.",
-    "vi": "Ở đây hai chỉ số hàng không ghép cặp được với ba chỉ số cột. Hai lần lấy chỉ số riêng sẽ lấy các cột 1, 3 và 4 ở cả hàng 0 lẫn hàng 2.",
+    "en": "Two row indices cannot pair with three column indices here. The two separate reads take columns 1, 3 and 4 of both rows 0 and 2: 6 pixels.",
+    "vi": "Ở đây hai chỉ số hàng không ghép cặp được với ba chỉ số cột. Hai lần lấy chỉ số riêng sẽ lấy các cột 1, 3 và 4 ở cả hàng 0 lẫn hàng 2: 6 điểm ảnh.",
 }
 HINTS = [
-    {"en": "`[rows, cols]` and `[rows][:, cols]`: the same?", "vi": "`[rows, cols]` và `[rows][:, cols]`: có giống nhau?"},
+    {"en": "`[rows, cols]` and `[rows][:, cols]`: the same?", "vi": "`[rows, cols]` và `[rows][:, cols]`: có giống nhau không?"},
     {"en": "Shapes `(2,)` and `(3,)`: do they broadcast?", "vi": "Kích thước `(2,)` và `(3,)` có broadcast được không?"},
 ]

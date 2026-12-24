@@ -1,4 +1,4 @@
-"""Find the entries and totals after swapping rows and columns."""
+"""Read a confusion matrix whose rows are the predicted classes."""
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
@@ -26,26 +26,26 @@ def check(p):
 
 
 ASK = {
-    "en": "Swap rows and columns in $M = {{ table | tex }}$. Indices start at 0. Which statements about the new matrix are true? Tick all.",
-    "vi": "Đổi hàng thành cột trong $M = {{ table | tex }}$. Chỉ số bắt đầu từ 0. Những câu nào đúng về ma trận mới? Chọn tất cả.",
+    "en": "$M = {{ table | tex }}$ has true classes on rows and predicted classes on columns. Another tool gives the same counts as $T$, with predicted classes on rows. Indices start at 0. Which statements are true? Tick all.",
+    "vi": "$M = {{ table | tex }}$ có hàng là lớp thật, cột là lớp dự đoán. Một công cụ khác cho cùng các số đếm này trong $T$, nhưng hàng là lớp dự đoán. Chỉ số bắt đầu từ 0. Những câu nào đúng? Chọn tất cả.",
 }
 RIGHT = [
-    "$M[{{ i }},{{ j }}] = {{ entry }}$",
-    {"en": "Row {{ i }} sums to {{ column }}.", "vi": "Tổng hàng {{ i }} bằng {{ column }}."},
+    "$T[{{ i }},{{ j }}] = {{ entry }}$",
+    {"en": "Row {{ i }} of $T$ sums to {{ column }}.", "vi": "Tổng hàng {{ i }} của $T$ bằng {{ column }}."},
 ]
 WRONG = [
-    ("$M[{{ i }},{{ j }}] = {{ old_entry }}$",
-     {"en": "That is the old entry. The new entry comes from the opposite side of the diagonal.",
-      "vi": "Đó là ô cũ. Ô mới lấy giá trị từ phía đối diện qua đường chéo."}),
-    ({"en": "Row {{ i }} sums to {{ row }}.", "vi": "Tổng hàng {{ i }} bằng {{ row }}."},
-     {"en": "That is the old row total. The new row is the old column.",
-      "vi": "Đó là tổng của hàng cũ. Hàng mới lấy từ cột cũ."}),
+    ("$T[{{ i }},{{ j }}] = {{ old_entry }}$",
+     {"en": "That is $M[{{ i }},{{ j }}]$. In $T$ the predicted class comes first.",
+      "vi": "Đó là $M[{{ i }},{{ j }}]$. Trong $T$, lớp dự đoán đứng trước."}),
+    ({"en": "Row {{ i }} of $T$ sums to {{ row }}.", "vi": "Tổng hàng {{ i }} của $T$ bằng {{ row }}."},
+     {"en": "That is the total of row {{ i }} of $M$. Row {{ i }} of $T$ is column {{ i }} of $M$.",
+      "vi": "Đó là tổng hàng {{ i }} của $M$. Hàng {{ i }} của $T$ là cột {{ i }} của $M$."}),
 ]
 WHY = {
-    "en": "$M[{{ i }},{{ j }}]$ takes the old $M[{{ j }},{{ i }}]$, which is {{ entry }}. Row {{ i }} takes column {{ i }} and its total, {{ column }}.",
-    "vi": "$M[{{ i }},{{ j }}]$ lấy giá trị {{ entry }} từ ô $M[{{ j }},{{ i }}]$ cũ. Hàng {{ i }} lấy từ cột {{ i }} nên có tổng là {{ column }}.",
+    "en": "$T$ is $M$ with rows and columns swapped. So $T[{{ i }},{{ j }}] = M[{{ j }},{{ i }}] = {{ entry }}$, and row {{ i }} of $T$ is column {{ i }} of $M$, with total {{ column }}.",
+    "vi": "$T$ là $M$ đổi hàng thành cột. Vậy $T[{{ i }},{{ j }}] = M[{{ j }},{{ i }}] = {{ entry }}$, và hàng {{ i }} của $T$ là cột {{ i }} của $M$, có tổng {{ column }}.",
 }
 HINTS = [
-    {"en": "The new row {{ i }}: where did it come from?", "vi": "Hàng {{ i }} mới từ đâu mà ra?"},
+    {"en": "Row {{ i }} of $T$: where is it in $M$?", "vi": "Hàng {{ i }} của $T$ nằm ở đâu trong $M$?"},
     {"en": "Which two entries trade places?", "vi": "Hai phần tử nào đổi chỗ cho nhau?"},
 ]

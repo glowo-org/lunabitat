@@ -26,7 +26,7 @@ ASK = {
 }
 ANSWER = "answer"
 SLIPS = [
-    ("top", {"en": "That is the top row. Move down another {{ k - 1 }} rows to reach the bottom.", "vi": "Đó là hàng trên cùng. Đi xuống thêm {{ k - 1 }} hàng mới tới đáy cửa sổ."}),
+    ("top", {"en": "That is the top row. Move down another {{ k - 1 }} row{% if k > 2 %}s{% endif %} to reach the bottom.", "vi": "Đó là hàng trên cùng. Đi xuống thêm {{ k - 1 }} hàng mới tới đáy cửa sổ."}),
     ("stride_one", {"en": "That uses a step of 1. The top row advances by {{ s }} each time.", "vi": "Cách này dùng bước 1. Hàng trên cùng tiến {{ s }} hàng mỗi lần."}),
 ]
 WHY = {

@@ -1,59 +1,48 @@
-"""Use a broadcast row of box areas to find which unions meet a threshold."""
-KIND = "multi"
+"""Read one entry of the union areas of two lists of boxes, computed by broadcasting."""
+KIND = "number"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
 ALSO = ["iou"]
 
 
 def make(rng):
-    from numpy import array
-
-    area = int(rng.integers(4, 9))
-    extra = (rng.permutation(4) + int(rng.integers(1, 4))).tolist()
-    overlap = rng.integers(0, 3, 4).tolist()
-    other = [x + i for x, i in zip(extra, overlap)]
-    cutoff = sorted(extra)[2]
-    unions = (area + array(other) - overlap).tolist()
-    good = [i for i, u in enumerate(unions) if u < area + cutoff]
-    bad = [i for i, u in enumerate(unions) if u >= area + cutoff]
-    return {
-        "a": area, "areas": other, "overlap": overlap, "unions": unions,
-        "limit": area + cutoff, "good": good, "bad": bad,
-        "rejected": [unions[i] for i in bad],
-    }
+    while True:
+        a = rng.choice(range(3, 10), 2, replace=False).tolist()
+        b = rng.choice(range(3, 10), 3, replace=False).tolist()
+        inter = rng.integers(1, 3, (2, 3)).tolist()
+        i, j = int(rng.integers(2)), int(rng.integers(3))
+        both = a[i] + b[j]
+        answer, other = both - inter[i][j], a[1 - i] + b[j] - inter[i][j]
+        if other != both:
+            return {"a": a, "b": b, "inter": inter, "i": i, "j": j, "both": both, "other": other, "answer": answer}
 
 
 def check(p):
-    a = set(range(p["a"]))
-    boxes = [set(range(i)) | set(range(p["a"], p["a"] + b - i)) for b, i in zip(p["areas"], p["overlap"])]
-    sizes = [len(a | b) for b in boxes]
-    assert sizes == p["unions"]
-    assert p["good"] == [i for i, size in enumerate(sizes) if size < p["limit"]]
-    assert p["bad"] == [i for i, size in enumerate(sizes) if size >= p["limit"]]
+    import numpy as np
+
+    i, j = p["i"], p["j"]
+    u = np.array(p["a"])[:, None] + np.array(p["b"]) - np.array(p["inter"])
+    assert u.shape == (2, 3) and u[i, j] == p["answer"]
+    shared = p["inter"][i][j]
+    first = set(range(p["a"][i]))
+    second = set(range(p["a"][i] - shared, p["a"][i] - shared + p["b"][j]))
+    assert len(first & second) == shared and len(first | second) == p["answer"]
+    assert len({p["answer"], p["both"], p["other"]}) == 3
 
 
 ASK = {
-    "en": "One box has area {{ a }}. Four other boxes have areas `{{ areas }}` and overlap it by areas `{{ overlap }}`, in the same order. Which of the four gives a union area below {{ limit }}? Tick all.",
-    "vi": "Một hộp có diện tích {{ a }}. Bốn hộp khác có diện tích `{{ areas }}` và chồng lên hộp đó với diện tích `{{ overlap }}` theo cùng thứ tự. Hộp nào trong bốn hộp cho diện tích hợp nhỏ hơn {{ limit }}? Chọn tất cả.",
+    "en": "Two lists of boxes have areas `a = {{ a }}` and `b = {{ b }}`. The overlaps are `inter = {{ inter }}`. The union areas are `u = a[:, None] + b - inter`. What is `u[{{ i }}, {{ j }}]`?",
+    "vi": "Hai danh sách hộp có diện tích `a = {{ a }}` và `b = {{ b }}`. Diện tích phần chồng lấn của từng cặp là `inter = {{ inter }}`. Diện tích hợp là `u = a[:, None] + b - inter`. `u[{{ i }}, {{ j }}]` bằng bao nhiêu?",
 }
-RIGHT = [
-    {"en": "Box {{ good[0] + 1 }}", "vi": "Hộp {{ good[0] + 1 }}"},
-    {"en": "Box {{ good[1] + 1 }}", "vi": "Hộp {{ good[1] + 1 }}"},
-]
-WRONG = [
-    (
-        {"en": f"Box {{{{ bad[{i}] + 1 }}}}", "vi": f"Hộp {{{{ bad[{i}] + 1 }}}}"},
-        {
-            "en": "This union has area {{ rejected[%d] }}, which is at least {{ limit }}." % i,
-            "vi": "Diện tích hợp của cặp này là {{ rejected[%d] }}, từ {{ limit }} trở lên." % i,
-        },
-    )
-    for i in range(2)
+ANSWER = "answer"
+SLIPS = [
+    ("both", {"en": "That leaves out `- inter`, so the overlap is counted twice.", "vi": "Bạn quên trừ `inter`, nên phần chồng lấn bị đếm hai lần."}),
+    ("other", {"en": "That takes the other area of `a`. Row {{ i }} of `u` belongs to `a[{{ i }}]`.", "vi": "Bạn lấy nhầm diện tích trong `a`. Hàng {{ i }} của `u` ứng với `a[{{ i }}]`."}),
 ]
 WHY = {
-    "en": "Add {{ a }} to all four box areas and subtract their overlaps. The union areas are {{ unions | join(', ') }}, in order.",
-    "vi": "Cộng {{ a }} vào cả bốn diện tích hộp rồi trừ phần chồng lấn tương ứng. Diện tích hợp lần lượt là {{ unions | join(', ') }}.",
+    "en": "`a[:, None]` is a column: row {{ i }} uses `a[{{ i }}]`, and column {{ j }} uses `b[{{ j }}]`. So {{ a[i] }} + {{ b[j] }} − {{ inter[i][j] }} = {{ answer }}.",
+    "vi": "`a[:, None]` là một cột: hàng {{ i }} dùng `a[{{ i }}]`, cột {{ j }} dùng `b[{{ j }}]`. Vậy {{ a[i] }} + {{ b[j] }} − {{ inter[i][j] }} = {{ answer }}.",
 }
 HINTS = [
-    {"en": "Two areas added: what is counted twice?", "vi": "Cộng hai diện tích thì phần nào bị đếm hai lần?"},
+    {"en": "What do all numbers in row {{ i }} of `u` share?", "vi": "Các số ở hàng {{ i }} của `u` có chung điều gì?"},
 ]
