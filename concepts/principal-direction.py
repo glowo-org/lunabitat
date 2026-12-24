@@ -10,7 +10,7 @@ ALSO = ["PCA", "principal component", "principal component analysis", "principal
 TEXT = {
     "en": r"""The **principal direction** of a cloud of points is the direction along which it spreads the most. It is the eigenvector of the [covariance matrix](concept:covariance) with the largest eigenvalue.
 
-An **eigenvector** of a matrix is a direction that the matrix only stretches, and the **eigenvalue** is by how much. Here the eigenvalue is the variance of the points along that direction.
+An **[eigenvector](concept:eigenpairs)** of a matrix is a direction that the matrix only stretches, and the **eigenvalue** is by how much. Here the eigenvalue is the variance of the points along that direction.
 
 ![The cloud's mean, its principal direction (green) and the other one (orange). Each arrow is one standard deviation long.](figure:cloud)
 
@@ -29,7 +29,7 @@ The first column, at a right angle, is the direction of the smallest spread.
 **The trap.** The sign is arbitrary: $(2, 1)$ and $(-2, -1)$ are the same direction. And one far-away point can turn it.""",
     "vi": r"""**Hướng chính** của một đám điểm là hướng mà đám điểm trải rộng nhất. Nó là vectơ riêng ứng với trị riêng lớn nhất của [ma trận hiệp phương sai](concept:covariance).
 
-**Vectơ riêng (eigenvector)** của một ma trận là một hướng mà ma trận chỉ kéo giãn chứ không làm lệch đi, còn **trị riêng (eigenvalue)** là số lần kéo giãn. Ở đây, trị riêng là phương sai của các điểm dọc theo hướng đó.
+**[Vectơ riêng (eigenvector)](concept:eigenpairs)** của một ma trận là một hướng mà ma trận chỉ kéo giãn chứ không làm lệch đi, còn **trị riêng (eigenvalue)** là số lần kéo giãn. Ở đây, trị riêng là phương sai của các điểm dọc theo hướng đó.
 
 ![Trung bình của đám điểm, hướng chính (xanh lá) và hướng còn lại (cam). Mỗi mũi tên dài bằng một độ lệch chuẩn.](figure:cloud)
 
