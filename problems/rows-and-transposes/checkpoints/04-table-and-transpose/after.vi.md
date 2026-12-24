@@ -26,6 +26,6 @@ $D^\top D$ được gọi là **ma trận Gram (Gram matrix)** của các cột 
 
 Trong $D D^\top$, các hàng của $D$ gặp các hàng: nó so sánh các mẫu, và ở đây nó có ba hàng và ba cột. $D^\top D$ so sánh các đại lượng đo, và luôn là hai nhân hai dù bảng có bao nhiêu mẫu.
 
-Thị giác máy tính dùng điều này: xếp gradient độ sáng $(I_x, I_y)$ của mọi điểm ảnh trong một cửa sổ nhỏ thành các hàng của một bảng $D$. Khi đó $D^\top D$ là **tenxơ cấu trúc (structure tensor)**, bốn con số mà *Harris Corner Response* dựa vào để phân biệt một góc (corner) với một cạnh (edge).
+Thị giác máy tính dùng điều này: xếp gradient độ sáng $(I_x, I_y)$ của mọi điểm ảnh trong một cửa sổ nhỏ thành các hàng của một bảng $D$. Khi đó $D^\top D$ là **tensor cấu trúc (structure tensor)**, bốn con số mà *Harris Corner Response* dựa vào để phân biệt một góc (corner) với một cạnh (edge).
 
 Khi không chắc `.T` đặt ở đâu, hãy hỏi hàng nào phải gặp cột nào.
