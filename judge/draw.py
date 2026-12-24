@@ -33,6 +33,9 @@ earlier labels (`f.label(at, text, colour, **f.place(at, text, avoid))`); `Plane
 combination step by step; `Plane.lattice(m1, m2, i, j)` the cells of the grid two arrows draw (`sheet`, `lattice` and `walk` take `start=`
 for a grid or walk that starts elsewhere, and `walk` fractional runs);
 `Plane.turn_arrow(centre, radius, start, end)` a curved arrow for the sense of a turn;
+`Plane.ellipse(centre, u, v)` the ellipse centre + cos t u + sin t v (its half-axes, or the columns of a matrix that
+maps the unit circle there), `ellipse_segments` its outline for `avoid`, `Plane.level(M, k)` the level curve x^T M x = k
+(ellipse, two lines, hyperbola) and `Plane.form_axes(M)` the eigenvalues and directions of a symmetric 2x2 matrix;
 `Plane.right_angle(vertex, a, b)` a square mark that shrinks with short legs; `angle(..., clamp=True)`
 keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the frame (a band);
 `Plane.line_abc((a, b, c))` the line a x + b y + c = 0; `Plane.sheet(u, v)` the grid two arrows draw across the whole plane, thinned where it would hatch;
@@ -427,16 +430,77 @@ class Plane(_Drawing):
         dash = ' stroke-dasharray="5 4"' if dashed else ""
         shape = (f'<polygon points="{" ".join(f"{_n(x)},{_n(y)}" for x, y in pts)}" fill="{colour(color)}" '
                  f'fill-opacity="{opacity}"{s}{dash} stroke-linejoin="round"/>')
-        if clip:
-            x0, y0 = self.pad, self.pad
-            x1, y1 = self.width - self.pad, self.height - self.pad
-            key = hashlib.sha1(f"{shape}{x0}{y0}{x1}{y1}".encode()).hexdigest()[:10]  # stable: same figure, same id
-            shape = (f'<clipPath id="c{key}"><rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}"/>'
-                     f'</clipPath><g clip-path="url(#c{key})">{shape}</g>')
-        self._add(1, shape)
+        self._add(1, self._framed(shape) if clip else shape)
         if label:
             cx, cy = sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
             self._label((cx, cy), label, color)
+        return self
+
+    def _framed(self, shape: str) -> str:
+        """The shape, cut at the edge of the frame."""
+        x0, y0 = self.pad, self.pad
+        x1, y1 = self.width - self.pad, self.height - self.pad
+        key = hashlib.sha1(f"{shape}{x0}{y0}{x1}{y1}".encode()).hexdigest()[:10]  # stable: same figure, same id
+        return (f'<clipPath id="c{key}"><rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}"/>'
+                f'</clipPath><g clip-path="url(#c{key})">{shape}</g>')
+
+    @staticmethod
+    def ellipse_points(centre, u, v, n: int = 72) -> list:
+        """Points around the ellipse centre + cos t u + sin t v. `u` and `v` are its two half-axes when they
+        are perpendicular; any two vectors give the image of the unit circle under the matrix [u v]."""
+        turns = [2 * math.pi * i / n for i in range(n)]
+        return [tuple(c + math.cos(t) * a + math.sin(t) * b for c, a, b in zip(centre, u, v)) for t in turns]
+
+    @classmethod
+    def ellipse_segments(cls, centre, u, v, n: int = 24) -> list:
+        """The outline of `ellipse` as short segments, for the `avoid` of `place`."""
+        pts = cls.ellipse_points(centre, u, v, n)
+        return list(zip(pts, pts[1:] + pts[:1]))
+
+    def ellipse(self, centre, u, v, color: str = "blue", opacity: float = 0.1, width: float = 1.6, dashed=False,
+                clip: bool = False):
+        """The ellipse centre + cos t u + sin t v (see `ellipse_points`); a circle for two perpendicular
+        vectors of one length. `opacity=0` leaves it empty. In `Space`, an ellipse lying in space."""
+        return self.polygon(self.ellipse_points(centre, u, v), color, opacity, width=width, dashed=dashed, clip=clip)
+
+    @staticmethod
+    def form_axes(M) -> list:
+        """The symmetric 2x2 matrix M as [(value, unit direction), ...], the smaller value first: the eigen-axes
+        of the form x^T M x. The half-axes of the ellipse x^T M x = k are direction * sqrt(k / value)."""
+        (a, b), (_, d) = ((float(x) for x in r) for r in M)
+        mid, r = (a + d) / 2, math.hypot((a - d) / 2, b)
+        t = math.atan2(2 * b, a - d) / 2 if r > 1e-12 else 0.0  # the direction of the larger value
+        return [(mid - r, (-math.sin(t), math.cos(t))), (mid + r, (math.cos(t), math.sin(t)))]
+
+    def level(self, M, k: float, color: str = "blue", width: float = 1.4, dashed=False, centre=(0, 0)):
+        """The level curve x^T M x = k of a symmetric 2x2 form, cut at the frame: an ellipse, two parallel lines
+        (one eigenvalue 0) or the two branches of a hyperbola. Nothing where the form never takes the value k."""
+        (l1, q1), (l2, q2) = self.form_axes(M)
+        if abs(k) < 1e-12:
+            return self
+        small = 1e-9 * max(abs(l1), abs(l2), 1e-30)
+        axes = sorted(((l / k, q) for l, q in ((l1, q1), (l2, q2))), key=lambda e: -e[0])
+        (s1, e1), (s2, e2) = axes
+        if s1 * abs(k) <= small:
+            return self
+        at = lambda x, y: tuple(c + x * p + y * q for c, p, q in zip(centre, e1, e2))
+        r1 = 1 / math.sqrt(s1)
+        if s2 * abs(k) > small:
+            r2 = 1 / math.sqrt(s2)
+            return self.ellipse(centre, tuple(r1 * x for x in e1), tuple(r2 * x for x in e2), color, 0, width, dashed, clip=True)
+        far = 2 * max(self.width, self.height) / self.s + math.hypot(*centre)
+        dash = ' stroke-dasharray="5 4"' if dashed else ""
+        for side in (1, -1):
+            if s2 * abs(k) < -small:
+                r2 = 1 / math.sqrt(-s2)
+                top = math.asinh(far / r2)
+                ts = [top * i / 40 for i in range(-40, 41)]
+                pts = [at(side * r1 * math.cosh(t), r2 * math.sinh(t)) for t in ts]
+            else:
+                pts = [at(side * r1, -far), at(side * r1, far)]
+            path = " ".join(f"{_n(x)},{_n(y)}" for x, y in map(self.px, pts))
+            self._add(2, self._framed(f'<polyline points="{path}" fill="none" stroke="{colour(color)}" '
+                                      f'stroke-width="{width}"{dash} stroke-linejoin="round"/>'))
         return self
 
     def right_angle(self, vertex, a, b, color: str = "gray", size: float = 9):
