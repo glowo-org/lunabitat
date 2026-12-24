@@ -31,3 +31,7 @@ For the angle, one fact helps. The **trace** of a square matrix is the sum of it
 
 - The axis: three entries, the first coordinate in the top box. Any arrow on the axis passes, in either sense, except the zero vector.
 - $\cos\theta$: one number, exact. Type a fraction as `3/4`.
+
+<!-- hints -->
+A turn by $\theta$ about $e_3$: what is its trace?
+<!-- /hints -->

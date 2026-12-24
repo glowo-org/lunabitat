@@ -39,3 +39,7 @@ Bộ phát hiện mất dấu vật ở khung hình 0, khi vật có trạng th�
 - Trạng thái đứng yên: vị trí ở ô trên, vận tốc ở ô dưới.
 
 Cả ba phải chính xác.
+
+<!-- hints -->
+$F$ làm gì với $v_1$? Còn với $v_2$?
+<!-- /hints -->

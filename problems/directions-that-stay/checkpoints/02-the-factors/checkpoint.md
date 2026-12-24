@@ -42,6 +42,6 @@ $$
 
 All four are whole numbers and must be exact.
 
-## Note
-
-One of the two eigenvalues is the factor that you found in checkpoint 1.
+<!-- hints -->
+Checkpoint 1 already gave you one eigenvalue.
+<!-- /hints -->

@@ -33,3 +33,10 @@ $$
 Two entries for each eigenvector, the first coordinate in the top box.
 
 Any arrow on the right line passes, except the zero vector: $(5, -1)$, $(-10, 2)$ and $(1, -\tfrac15)$ would all be the same answer.
+
+<!-- hints -->
+The rows of $A - \lambda_1 I$, as equations for $v_1$?
+
+<!-- hint -->
+Does the second equation say anything new?
+<!-- /hints -->

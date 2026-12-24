@@ -31,3 +31,10 @@ Tìm $S^{ {{ st.n }} }$, ma trận đưa trạng thái của máy ảnh ở mộ
 ## Cần nộp
 
 $S^{ {{ st.n }} }$: hai hàng, mỗi hàng hai ô. Các phần tử của nó có mẫu số lớn, nên hãy gõ chúng dưới dạng biểu thức, chẳng hạn `5*(3/7)^6 + 2/3*(1/9)^6`. Chúng phải chính xác.
+
+<!-- hints -->
+Trong cơ sở các vectơ riêng, $S$ thành ma trận gì?
+
+<!-- hint -->
+Các cột của $S^n$: $(1, 0)$ và $(0, 1)$ đi tới đâu?
+<!-- /hints -->

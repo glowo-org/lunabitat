@@ -29,3 +29,10 @@ $$
 Mỗi vectơ riêng hai phần tử, toạ độ thứ nhất ở ô trên.
 
 Mọi mũi tên trên đúng đường thẳng đều được chấp nhận, trừ vectơ không: $(5, -1)$, $(-10, 2)$ và $(1, -\tfrac15)$ đều được coi là cùng một đáp án.
+
+<!-- hints -->
+Viết các hàng của $A - \lambda_1 I$ thành phương trình cho $v_1$?
+
+<!-- hint -->
+Phương trình thứ hai có nói thêm điều gì mới không?
+<!-- /hints -->

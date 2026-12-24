@@ -33,3 +33,10 @@ Find $S^{ {{ st.n }} }$, the matrix that takes the state of your camera at any f
 ## What to submit
 
 $S^{ {{ st.n }} }$: two rows of two boxes. Its entries have large denominators, so type them as expressions, such as `5*(3/7)^6 + 2/3*(1/9)^6`. They must be exact.
+
+<!-- hints -->
+In the basis of its eigenvectors, what matrix is $S$?
+
+<!-- hint -->
+The columns of $S^n$: where do $(1, 0)$ and $(0, 1)$ go?
+<!-- /hints -->

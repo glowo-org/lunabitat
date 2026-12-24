@@ -36,3 +36,10 @@ Làm mờ là làm mất chi tiết. **Chi tiết (detail)** của một điểm
 - $f$: một số. Nó âm nếu các chi tiết đã đổi dấu.
 
 Cả hai phải chính xác.
+
+<!-- hints -->
+Ba điểm ảnh bằng nhau qua một lượt thì thành gì?
+
+<!-- hint -->
+Còn riêng phần chi tiết, qua một lượt thì thành gì?
+<!-- /hints -->

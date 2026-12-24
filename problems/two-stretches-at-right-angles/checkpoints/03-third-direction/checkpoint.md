@@ -32,3 +32,10 @@ $$
 - $q_3$: an eigenvector of the third eigenvalue, with its entries for $x$, $y$ and $t$ from top to bottom. Any length and either sign pass.
 - $\lambda_1$, $\lambda_2$, $\lambda_3$: the eigenvalues of $q_1$, $q_2$ and $q_3$, in this order from top to bottom.
 - The flow $(u, v)$, with $u$ at the top. It is exact: type a fraction as `7/3`.
+
+<!-- hints -->
+What angle does $q_3$ make with $q_1$ and $q_2$?
+
+<!-- hint -->
+And $\lambda_1$: what does $T$ do to $q_1$?
+<!-- /hints -->

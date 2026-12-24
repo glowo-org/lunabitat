@@ -29,3 +29,10 @@ $$
 - $q_3$: một vectơ riêng ứng với trị riêng thứ ba, với các phần tử theo $x$, $y$ và $t$ từ trên xuống dưới. Độ dài nào và dấu nào cũng được chấp nhận.
 - $\lambda_1$, $\lambda_2$, $\lambda_3$: các trị riêng ứng với $q_1$, $q_2$ và $q_3$, theo thứ tự này từ trên xuống dưới.
 - Luồng $(u, v)$, với $u$ ở ô trên. Đáp án là số chính xác: gõ phân số như `7/3`.
+
+<!-- hints -->
+$q_3$ hợp với $q_1$ và $q_2$ góc bao nhiêu độ?
+
+<!-- hint -->
+Còn $\lambda_1$: $T$ làm gì với $q_1$?
+<!-- /hints -->

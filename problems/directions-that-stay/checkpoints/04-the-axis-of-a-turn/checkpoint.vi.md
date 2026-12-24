@@ -28,3 +28,7 @@ $$
 
 - Trục: ba phần tử, toạ độ thứ nhất ở ô trên cùng. Mọi mũi tên trên trục đều được chấp nhận, theo chiều nào cũng được, trừ vectơ không.
 - $\cos\theta$: một số, chính xác. Gõ phân số như `3/4`.
+
+<!-- hints -->
+Phép quay một góc $\theta$ quanh $e_3$: vết của nó là gì?
+<!-- /hints -->

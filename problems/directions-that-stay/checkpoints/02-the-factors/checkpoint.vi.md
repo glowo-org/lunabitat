@@ -39,6 +39,6 @@ $$
 
 Cả bốn số đều là số nguyên và phải chính xác.
 
-## Ghi chú
-
-Một trong hai trị riêng là hệ số mà bạn đã tìm được ở checkpoint 1.
+<!-- hints -->
+Checkpoint 1 đã cho bạn sẵn một trị riêng.
+<!-- /hints -->

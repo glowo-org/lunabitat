@@ -41,3 +41,7 @@ For the state at frame {{ tr.n }} you could apply $F$ {{ tr.n }} times. In the b
 - The state at rest: the position in the top box, the velocity in the bottom box.
 
 All three must be exact.
+
+<!-- hints -->
+What does $F$ do to $v_1$? And to $v_2$?
+<!-- /hints -->

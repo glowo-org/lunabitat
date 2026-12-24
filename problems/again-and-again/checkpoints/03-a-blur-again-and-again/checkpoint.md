@@ -38,3 +38,10 @@ A blur removes detail. The **detail** of a pixel is its value minus the mean of 
 - $f$: one number. It is negative if the details have changed their signs.
 
 Both must be exact.
+
+<!-- hints -->
+What does one pass do to three equal pixels?
+
+<!-- hint -->
+And what does it do to the details alone?
+<!-- /hints -->
