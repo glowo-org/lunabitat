@@ -1,7 +1,7 @@
 """Read one entry of the union areas of two lists of boxes, computed by broadcasting."""
 KIND = "number"
 SECONDS = 25
-COMPOSER = "GPT-6.2 Sol"
+COMPOSER = "Opus 5.6"
 ALSO = ["iou"]
 
 

@@ -1,7 +1,7 @@
 """Count the entries when a column meets a one-dimensional array."""
 KIND = "number"
 SECONDS = 15
-COMPOSER = "GPT-6.2 Sol"
+COMPOSER = "Opus 5.6"
 
 
 def make(rng):
