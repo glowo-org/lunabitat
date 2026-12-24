@@ -5,33 +5,11 @@ fields: [M, w]
 label_M: "{% if own.mode == 'forward' %}The matrix $D$ of the map in the basis $u = ({{ own.u | join(', ') }})$, $v = ({{ own.v | join(', ') }})$, for the map with the usual matrix $A = {{ own.A | tex }}${% else %}The usual matrix $A$ of the map that sends $u = ({{ own.u | join(', ') }})$ to ${{ own.lands[0] }}$ and $v = ({{ own.v | join(', ') }})$ to ${{ own.lands[1] }}${% endif %}: entry by entry as you would write it on paper"
 label_w: "{% if own.mode == 'forward' %}The $(u, v)$ coordinates of the point where $q = ({{ own.x | join(', ') }})$ lands: the coordinate along $u$ in the top box, the one along $v$ in the bottom box{% else %}The point where $q = {{ own.show.x_recipe }}$ lands, in the usual coordinates: its $x$ coordinate in the top box, its $y$ coordinate in the bottom box{% endif %}"
 ---
-## The columns of a matrix, in any basis
-
-*Where the Basis Lands* gave you one sentence for reading a matrix: its columns are the places where $e_1$ and $e_2$ land. That sentence works in every basis.
+The columns of a matrix are the places where $e_1$ and $e_2$ land (*Where the Basis Lands*). That works in every basis.
 
 Take a basis $u$, $v$ of the plane. The **matrix of a map in the basis $(u, v)$** has two columns: where $u$ lands and where $v$ lands, both written in $(u, v)$ coordinates. This matrix takes the $(u, v)$ coordinates of a point and gives the $(u, v)$ coordinates of the point where it lands.
 
-Look again at the map of the opening picture:
-
-![The map of the opening picture, on squared paper and on paper ruled along $u = (1, 1)$ and $v = (-2, 1)$.](figure:two_grids)
-
-On squared paper its matrix is $A$. Apply $A$ to the two basis vectors:
-
-$$
-A = \begin{bmatrix} 3 & -2 \\ -1 & 2 \end{bmatrix} \qquad A u = \begin{bmatrix} 1 \\ 1 \end{bmatrix} = u \qquad A v = \begin{bmatrix} -8 \\ 4 \end{bmatrix} = 4\,v
-$$
-
-So $u$ lands on $1\,u + 0\,v$, and $v$ lands on $0\,u + 4\,v$. These coordinates are the columns of the matrix of the map in the basis $(u, v)$:
-
-$$
-D = \begin{bmatrix} 1 & 0 \\ 0 & 4 \end{bmatrix}
-$$
-
-The route of the last two checkpoints gives the same matrix. Write $u$ and $v$ as the columns of $P$. To apply the map to $(u, v)$ coordinates, convert them into the usual coordinates with $P$, apply $A$, and convert back with $P^{-1}$:
-
-$$
-D = P^{-1} A\,P
-$$
+In the opening picture, $u$ lands on $1\,u + 0\,v$ and $v$ lands on $0\,u + 4\,v$. So the columns there are $(1, 0)$ and $(0, 4)$.
 
 {% if own.mode == "forward" -%}
 ## Your map
@@ -42,13 +20,13 @@ $$
 A = {{ own.A | tex }}
 $$
 
-Somebody tells you that it is easier to understand in the basis
+It is easier to understand in the basis
 
 $$
 u = {{ own.u | tex }} \qquad v = {{ own.v | tex }}
 $$
 
-![Your basis $u$, $v$ and one cell of the grid that it draws, shaded. The cell and the point $q$ are shown before the map: where they land is not drawn.](figure:your_basis)
+![Your basis $u$, $v$ and one cell of the grid that it draws, shaded. The cell and the point $q$ are shown before the map.](figure:your_basis)
 
 ## Task
 
@@ -78,9 +56,9 @@ $$
 u \ \longmapsto\ {{ own.lands[0] }} \qquad\qquad v \ \longmapsto\ {{ own.lands[1] }}
 $$
 
-![Your basis and the grid that it draws, with one cell shaded. The cell and the point $q$ are shown before the map: where they land is not drawn.](figure:your_basis)
+![Your basis and the grid that it draws, with one cell shaded. The cell and the point $q$ are shown before the map.](figure:your_basis)
 
-A program cannot use the map in this form. It keeps its points in the usual coordinates, so it needs the usual matrix: the matrix $A$ for which $Ax$ is the landing point of $x$, with both written in the usual coordinates.
+A program keeps its points in the usual coordinates. So it needs the usual matrix: the matrix $A$ for which $Ax$ is the landing point of $x$, with both written in the usual coordinates.
 
 ## Task
 
@@ -94,5 +72,5 @@ A program cannot use the map in this form. It keeps its points in the usual coor
 
 ## Note
 
-Start with the matrix of the map in the basis $(u, v)$. You can read it from the two lines $u \mapsto \dots$ and $v \mapsto \dots$: their coefficients are its columns. And you can test your $A$ with one product: $Au$ must be the point where $u$ lands.
+Start with the matrix of the map in the basis $(u, v)$: its columns say where $u$ and $v$ land. And you can test your $A$ with one product: $Au$ must be the point where $u$ lands.
 {%- endif %}
