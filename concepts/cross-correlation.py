@@ -8,7 +8,7 @@ TITLE = {"en": "Cross-correlation", "vi": "Tương quan chéo (cross-correlation
 ALSO = ["convolution", "kernel", "filter", "sliding window"]
 
 TEXT = {
-    "en": r"""**Cross-correlation** slides a small grid of weights, the **kernel**, over an image. At each place, the output adds up the pixels under the kernel times their weights.
+    "en": r"""**Cross-correlation** slides a small grid of weights, the **kernel**, over an image. At each place, the output is the sum of pixel times weight.
 
 For a 3×3 kernel $k$ on an image $x$, with $a$ and $b$ going from $-1$ to $1$ around the kernel's centre:
 
@@ -18,7 +18,7 @@ $$
 
 ![$1 \cdot 2 + 2 \cdot 4 + 3 \cdot 1 = 13$: from the window (purple) to one place of the output (green).](figure:one_window)
 
-One bright pixel gives the kernel turned by half a turn.
+One white pixel (1) on black gives the kernel turned by half a turn.
 
 **At the border** the kernel sticks out of the image. Either keep only the places where it fits, as in the picture, and the output is smaller, or add pixels around the image (**padding**). The page says which.
 
@@ -33,7 +33,7 @@ $$
 
 ![$1 \cdot 2 + 2 \cdot 4 + 3 \cdot 1 = 13$: từ cửa sổ (tím) đến một vị trí của kết quả (xanh lá).](figure:one_window)
 
-Một điểm sáng duy nhất cho ra kernel quay nửa vòng.
+Một điểm ảnh trắng (1) duy nhất trên nền đen cho ra kernel quay nửa vòng.
 
 **Ở biên ảnh**, kernel thò ra ngoài. Khi đó, hoặc chỉ giữ những vị trí mà kernel nằm trọn trong ảnh, như trong hình (kết quả nhỏ hơn ảnh), hoặc thêm điểm ảnh quanh ảnh, gọi là **phần đệm (padding)**. Mỗi trang sẽ nói rõ dùng cách nào.
 

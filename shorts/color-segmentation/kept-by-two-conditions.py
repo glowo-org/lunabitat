@@ -45,7 +45,7 @@ WRONG = [
     (rgb("wrong[2]"), {"en": rgb("wrong[2]") + ": one other channel, at {{ near | num }}, is too close to $R$.", "vi": rgb("wrong[2]") + ": có một kênh khác bằng {{ near | num }}, quá gần $R$."}),
 ]
 WHY = {
-    "en": "Bright alone would let white in, red alone would let dark red in. A pixel has to pass both, and it has to beat the larger of $G$ and $B$.",
+    "en": "Bright alone would let white in, red alone would let dark red in. A pixel has to pass both, and its $R$ has to be far above the larger of $G$ and $B$.",
     "vi": "Chỉ xét sáng thì màu trắng lọt vào, chỉ xét đỏ thì đỏ sẫm lọt vào. Điểm ảnh phải đạt cả hai, và $R$ phải vượt xa kênh lớn hơn trong $G$ và $B$.",
 }
 HINTS = [

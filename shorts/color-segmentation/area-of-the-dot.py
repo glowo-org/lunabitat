@@ -17,8 +17,8 @@ STEPS = [
     {"en": "count the white pixels", "vi": "đếm số điểm ảnh trắng"},
 ]
 WHY = {
-    "en": "First turn colour into one number, then into a mask. Erosion wipes out the single pixels, and dilation gives the dot its size back. Dilating first would make the specks grow and stay.",
-    "vi": "Trước hết đổi màu thành một con số, rồi thành mask. Phép co xoá các điểm lẻ, phép giãn trả lại kích thước cho chấm đỏ. Nếu giãn trước thì các điểm lẻ nở ra và ở lại.",
+    "en": "First turn colour into one number, then into a mask. Erosion wipes out the single pixels, and dilation gives the dot its size back. Dilating first makes each speck $3 \\times 3$, and the erosion only brings it back to one pixel.",
+    "vi": "Trước hết đổi màu thành một con số, rồi thành mask. Phép co xoá các điểm lẻ, phép giãn trả lại kích thước cho chấm đỏ. Nếu giãn trước thì mỗi điểm lẻ nở thành $3 \\times 3$, và phép co chỉ đưa nó về lại một điểm.",
 }
 HINTS = [
     {"en": "What does each step need as input?", "vi": "Mỗi bước cần đầu vào là gì?"},

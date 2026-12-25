@@ -60,5 +60,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Each line: what goes in, what should come out?", "vi": "Mỗi dòng: lấy gì vào, phải cho ra gì?"},
-    {"en": "Which pixels end up in `small`?", "vi": "Cuối cùng `small` gồm những điểm ảnh nào?"},
+    {"en": "One pixel of `small`: which pixels of `image` is it made from?", "vi": "Một điểm ảnh của `small` được tính từ những điểm nào của `image`?"},
 ]

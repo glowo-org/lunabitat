@@ -36,5 +36,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Each level: what share of the one before?", "vi": "Mỗi tầng bằng bao nhiêu phần của tầng trước?"},
-    {"en": "The shares get smaller and smaller: where does their sum stop?", "vi": "Các phần cứ nhỏ dần: tổng của chúng tiến tới đâu?"},
+    {"en": "As shares of the image, they get smaller and smaller: where does their sum stop?", "vi": "So với ảnh gốc, các phần cứ nhỏ dần: tổng của chúng tiến tới đâu?"},
 ]

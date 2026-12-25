@@ -34,7 +34,7 @@ For the next level, **blur**, then keep rows and columns 0, 2, 4, …: half the 
 
 LABELS = {
     "en": {"image": "image", "bare": "halved without a blur", "blurred": "blurred before each halving", "columns": "{n} columns", "width": "stripe width",
-           "times": "halvings", "pixel": "1 small pixel = {n} columns", "stripe": "1 stripe = {n} × 1 small pixel",
+           "times": "halvings", "pixel": "1 small pixel = {n} columns", "stripe": "1 stripe, in small pixels: {n}",
            "hint": "Orange dots: the columns that are kept. Make the stripes finer, or halve again."},
     "vi": {"image": "ảnh gốc", "bare": "giảm nửa, không làm mờ", "blurred": "làm mờ trước mỗi lần giảm nửa", "columns": "{n} cột", "width": "độ rộng sọc",
            "times": "số lần giảm nửa", "pixel": "1 điểm ảnh nhỏ = {n} cột", "stripe": "1 sọc = {n} điểm ảnh nhỏ",

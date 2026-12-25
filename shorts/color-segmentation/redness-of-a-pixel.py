@@ -10,7 +10,8 @@ def make(rng):
         # the answer first: with three channels drawn at random it is 0.1 more often than not
         answer, top = int(rng.integers(1, 7)), int(rng.integers(2, 9))
         r, low = answer + top, int(rng.integers(1, top))
-        g, b = (top, low) if rng.integers(2) else (low, top)
+        # the order follows from the numbers, so no version is another one with G and B swapped
+        g, b = (top, low) if (answer + low) % 2 else (low, top)
         out = {"answer": answer, "low": r - low, "both": r - g - b}
         if 6 <= r <= 10 and out["both"] != 0:
             return {"r": r / 10, "g": g / 10, "b": b / 10, "top": max(g, b) / 10, **{k: v / 10 for k, v in out.items()}}

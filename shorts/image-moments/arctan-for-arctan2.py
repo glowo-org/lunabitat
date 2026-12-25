@@ -26,17 +26,17 @@ def check(p):
 
 
 ASK = {
-    "en": "A bar's angle from the $x$ axis, between $-90^\\circ$ and $90^\\circ$, is `0.5 * arctan2(a, b)`. Here $a = 2\\mu_{11}$, and $b = \\mu_{20} - \\mu_{02}$: spread along $x$ minus spread along $y$. You write `0.5 * arctan(a / b)`. Which angles come out wrong? Tick all.",
-    "vi": "Góc của một thanh, từ $-90^\\circ$ đến $90^\\circ$ so với trục $x$, là `0.5 * arctan2(a, b)`. Ở đây $a = 2\\mu_{11}$, còn $b = \\mu_{20} - \\mu_{02}$: độ trải của thanh theo $x$ trừ độ trải theo $y$. Bạn lại viết `0.5 * arctan(a / b)`. Những góc nào sẽ bị tính sai? Chọn tất cả.",
+    "en": "A bar's angle, $-90^\\circ$ to $90^\\circ$ from the $x$ axis, is `0.5 * arctan2(a, b)`. $a$ tells how it leans, $b$ is its spread along $x$ minus that along $y$. You write `0.5 * arctan(a / b)`. Which angles come out wrong? Tick all.",
+    "vi": "Góc của một thanh so với trục $x$ (từ $-90^\\circ$ đến $90^\\circ$) là `0.5 * arctan2(a, b)`. $a$ cho biết thanh nghiêng về phía nào, $b$ là độ trải của thanh theo $x$ trừ độ trải theo $y$. Bạn lại viết `0.5 * arctan(a / b)`. Những góc nào sẽ bị tính sai? Chọn tất cả.",
 }
 RIGHT = ["${{ steep[0] }}^\\circ$", "${{ steep[1] }}^\\circ$"]
 WRONG = [("${{ level[%d] }}^\\circ$" % k, {"en": "${{ level[%d] }}^\\circ$ is between $-45^\\circ$ and $45^\\circ$. There $b > 0$, and both formulas agree." % k,
                                          "vi": "${{ level[%d] }}^\\circ$ nằm giữa $-45^\\circ$ và $45^\\circ$. Ở đó $b > 0$, và hai công thức cho cùng kết quả." % k}) for k in range(3)]
 WHY = {
-    "en": "`arctan` stays between $-90^\\circ$ and $90^\\circ$, so half of it never passes $45^\\circ$ either way. Steeper bars need the sign of $b$, which $a / b$ loses.",
-    "vi": "`arctan` chỉ cho góc từ $-90^\\circ$ đến $90^\\circ$, nên một nửa của nó không bao giờ vượt $45^\\circ$ về phía nào. Thanh dốc hơn cần đến dấu của $b$, mà $a / b$ làm mất dấu này.",
+    "en": "`arctan` stays between $-90^\\circ$ and $90^\\circ$, so half of it never passes $45^\\circ$ either way. Steeper bars need the sign of $b = \\mu_{20} - \\mu_{02}$, which $a / b$ loses.",
+    "vi": "`arctan` chỉ cho góc từ $-90^\\circ$ đến $90^\\circ$, nên một nửa của nó không bao giờ vượt $45^\\circ$ về phía nào. Thanh dốc hơn cần đến dấu của $b = \\mu_{20} - \\mu_{02}$, mà $a / b$ làm mất dấu này.",
 }
 HINTS = [
-    {"en": "Different pairs of signs, same quotient.", "vi": "Dấu của hai số khác nhau mà thương vẫn như nhau."},
-    {"en": "When is $b$ negative, and what bar is that?", "vi": "$b$ âm khi nào, và đó là thanh trông ra sao?"},
+    {"en": "Different pairs of signs, same quotient.", "vi": "Hai cặp dấu khác nhau, cùng một thương."},
+    {"en": "When is $b$ negative, and what bar is that?", "vi": "$b$ âm khi nào, và khi đó thanh trông ra sao?"},
 ]

@@ -11,15 +11,15 @@ ASK = {
 }
 RIGHT = "$N / r^2$"
 WRONG = [
-    ("$N / r$", {"en": "Twice as large means 4 times the pixels but only 2 times the distance. This number doubles.", "vi": "Hình to gấp đôi thì số điểm ảnh gấp 4 nhưng khoảng cách chỉ gấp 2. Số này tăng gấp đôi."}),
+    ("$N / r$", {"en": "Twice as wide and high means 4 times the pixels but only 2 times the distance. This number doubles.", "vi": "Rộng và cao gấp đôi thì số điểm ảnh gấp 4 nhưng khoảng cách chỉ gấp 2. Số này tăng gấp đôi."}),
     ({"en": "$N$ / area of its bounding box, with sides along rows and columns", "vi": "$N$ / diện tích hộp bao, có cạnh theo hàng và cột"}, {"en": "The box changes as the shape turns: a square fills all of it, but only half when turned by $45^\\circ$.", "vi": "Hộp bao thay đổi khi hình xoay: hình vuông lấp đầy hộp, nhưng xoay $45^\\circ$ thì chỉ còn một nửa."}),
     ({"en": "the angle of its long axis", "vi": "góc của trục dài"}, {"en": "Size leaves that angle alone, but it turns with the shape.", "vi": "Phóng to thì góc này không đổi, nhưng nó xoay theo hình."}),
 ]
 WHY = {
-    "en": "Make the shape 3 times as large: $N$ grows 9 times, and so does $r^2$. A turn changes neither the number of pixels nor their distances from the centroid.",
-    "vi": "Phóng hình to gấp 3: $N$ gấp 9 lần, và $r^2$ cũng vậy. Còn khi xoay thì cả số điểm ảnh lẫn khoảng cách tới trọng tâm đều không đổi.",
+    "en": "Make the shape 3 times as wide and high: $N$ grows 9 times, and so does $r^2$. A turn changes neither the number of pixels nor their distances from the centroid.",
+    "vi": "Phóng hình rộng và cao gấp 3: $N$ gấp 9 lần, và $r^2$ cũng vậy. Còn khi xoay thì cả số điểm ảnh lẫn khoảng cách tới trọng tâm đều không đổi.",
 }
 HINTS = [
-    {"en": "Twice as large: what grows how fast?", "vi": "Phóng to gấp đôi: cái gì tăng nhanh cỡ nào?"},
+    {"en": "Twice as wide and high: what grows how fast?", "vi": "Rộng và cao gấp đôi: cái gì tăng mấy lần?"},
     {"en": "And what does turning change?", "vi": "Còn xoay hình thì cái gì đổi?"},
 ]

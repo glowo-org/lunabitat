@@ -55,5 +55,5 @@ BAD = "bad"
 WHY = {"en": "It should be `{{ fixed }}`. {{ en }}", "vi": "Dòng đúng là `{{ fixed }}`. {{ vi }}"}
 HINTS = [
     {"en": "Centroid first, then moments, then the angle.", "vi": "Trước là trọng tâm, rồi các momen, rồi góc."},
-    {"en": "Picture a tilted bar far from the corner.", "vi": "Hình dung một thanh nghiêng, nằm xa góc ảnh."},
+    {"en": "Picture a tilted bar far from pixel (0, 0).", "vi": "Hình dung một thanh nghiêng, nằm xa điểm ảnh (0, 0)."},
 ]

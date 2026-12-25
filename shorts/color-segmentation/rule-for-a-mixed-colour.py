@@ -48,5 +48,5 @@ WHY = {
 }
 HINTS = [
     {"en": "In {{ en }}, which channels are high, which low?", "vi": "Màu {{ vi }}: kênh nào cao, kênh nào thấp?"},
-    {"en": "Two high channels: is one of them enough?", "vi": "Hai kênh cao: chỉ cần một trong hai có đủ không?"},
+    {"en": "Two high channels: is one of them enough?", "vi": "Hai kênh cao: chỉ một kênh cao thì đã đủ chưa?"},
 ]
