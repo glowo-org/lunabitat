@@ -1,6 +1,6 @@
 ## Reviewing a new linear-algebra problem (blocks 6–8, M-007, D-022)
 
-Repo `/home/glowo/Programming/lunabitat`, branch `{branch}`. A Fable composer has just written ONE new problem in `problems/<slug>/`: pages in the tutor voice, answer checkpoints with variants (or code), `ref.py`, `wrong/`, `figures.py`. Edit nothing. Report your findings; a fresh agent applies them and then translates the problem into Vietnamese.
+Repo `/home/glowo/Programming/lunabitat`, branch `{branch}`. A composer has just written ONE new problem in `problems/<slug>/`: pages in the tutor voice, answer checkpoints with variants (or code), `ref.py`, `wrong/`, `figures.py`. Edit nothing. Report your findings; a fresh agent applies them and then translates the problem into Vietnamese.
 
 ### What the problem was meant to be
 The owner picked it from the ideas in `{scratchpad}/ideas-blocks-6-8.md`; read its section. Where the composer departed from that section, judge whether the change is right. The composer's report explains what it changed, and I will paste it to you.

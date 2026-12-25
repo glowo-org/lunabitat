@@ -8,13 +8,13 @@ status: active
 links: [W-017, W-021, W-027, D-024, D-028, D-029, D-030, F-004]
 updated: 2026-12-26
 ---
-The one place for the order. The owner chose it on 2026-12-26 (D-029, A). Tell the owner which brief is used before each batch; ask before pushing. At most 3 agents at once, one reviewer at a time.
+The one place for the order. The owner chose it on 2026-12-26 (D-029, A) and moved the CV problems forward the same day. Tell the owner which brief is used before each batch; ask before pushing. At most 3 agents at once, one reviewer at a time.
 
 1. **The merged maps** (W-027, under way): the merge, a review by another agent, then the owner. With them D-024 is written anew: which blocks get problems first.
 2. **After the yes, today's bank moves over**, in one release: the maps, the table from the old skills to the new, the roadmap page (D-030), the code that knows tiers. What it touches: W-027.
-3. **Ideas for the first new blocks** (`problems/briefs/ideas.md`), the owner picks, then `compose.md`. Both briefs, and those for Shorts, speak of computer vision and linear algebra alone: their new wording needs the owner's yes, and a small batch tried first. With it go two house rules that name vision alone, right for the problems of today: the opening of a statement (`problems/AUTHORING.md` §2) and "Tie it to vision" (`shorts/README.md`).
-4. **More Shorts** (W-017) for what the owner learns next, while the others wait.
-5. **The CV problems not yet short** (W-021): 44, once the owner has said whether the last thirteen are right.
+3. **The CV problems not yet short** (W-021): 44, now, before any new problem (the owner, 2026-12-26).
+4. **Ideas for the first new blocks** (`problems/briefs/ideas.md`), the owner picks, then `compose.md`. Both briefs, and those for Shorts, speak of computer vision and linear algebra alone: their new wording needs the owner's yes, and a small batch tried first. With it go two house rules that name vision alone, right for the problems of today: the opening of a statement (`problems/AUTHORING.md` §2) and "Tie it to vision" (`shorts/README.md`).
+5. **More Shorts** (W-017) for what the owner learns next, while the others wait.
 
 Not placed: problems on the owner's own photos (F-004, deferred by D-028), and the Today page, the part of D-019 not built (D-017; a sketch in R-001).
 

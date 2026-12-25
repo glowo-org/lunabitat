@@ -28,7 +28,7 @@ Follow it. Where a detail turns out wrong or impractical when you build it (exac
 - The nearest problems that your section names.
 
 ### What to write
-- **Frontmatter**: `subject: linalg`, no tier, your rating, tags, `similar:`, `skills:`, `gist:` (one line), and `composer: Fable 5.2`.
+- **Frontmatter**: `subject: linalg`, no tier, your rating, tags, `similar:`, `skills:`, `gist:` (one line), and `composer: Opus 5.6`.
 - **Checkpoints** (answer kind):
   - `fields:`, a `label_<f>` for each field saying exactly what to type, `up_to_<f>` or `shape_<f>` where needed;
   - every page says what to submit and what passes.
