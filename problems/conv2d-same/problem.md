@@ -4,12 +4,14 @@ subject: signals
 rating: 900
 tags: [filtering, convolution, vectorization]
 skills: [convolution-2d, boundary-handling, sliding-window-views]
+after_ac: [shifted-slices]
 gist: Same-size 2D cross-correlation with an odd kernel and zero padding.
 composer: Opus 5.5
+reviewer: Opus 5.6
 tolerance: 1e-6
 samples: [0, 9]
 ---
-What computer vision and deep learning call "convolution" is really **cross-correlation**: slide the kernel over the image, multiply element-wise and sum, **without flipping the kernel**. It is the operation inside every Conv layer of a CNN.
+What computer vision and deep learning call "convolution" is really **cross-correlation**: slide a small grid of weights, the **kernel**, over the image, multiply element-wise and sum, **without flipping the kernel**. It is the operation inside every Conv layer of a CNN.
 
 For an image $I$ of shape `(H, W)` and a kernel $K$ of shape `(k, k)` with odd $k$, let $r = \lfloor k / 2 \rfloor$:
 
@@ -18,6 +20,8 @@ $$
 $$
 
 Pixels outside the image count as 0 (zero padding), so the output has the same size as the input.
+
+![One output pixel, at the left border: $6 + 1 + 2 - 5 - 1 + 4 = 7$. The kernel lies on the purple window as it is, not flipped. The gray cells are outside the image and count as 0.](figure:one_pixel)
 
 ## Task
 
@@ -38,4 +42,4 @@ solve(image, kernel)  # [[2, 0], [4, 0]]: each pixel takes the value of its righ
 
 ## Note
 
-Four nested loops are too slow for a 512×512 image. Loop over the $k \times k$ kernel positions instead, adding a whole shifted slice of the image each time.
+Four nested loops are too slow for a 512×512 image, and one NumPy call per pixel is slow too. [Shifted slices](concept:shifted-slices) avoid both.
