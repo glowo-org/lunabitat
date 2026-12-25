@@ -8,7 +8,7 @@ status: active
 links: [W-017, W-021, W-027, D-024, D-028, D-029, D-030, F-004]
 updated: 2026-12-26
 ---
-The one place for the order. It is a proposal, option A of D-029: until the owner answers, go on with 1 and 4 only, which the owner has asked for already. Tell the owner which brief is used before each batch; ask before pushing. At most 3 agents at once, one reviewer at a time.
+The one place for the order. The owner chose it on 2026-12-26 (D-029, A). Tell the owner which brief is used before each batch; ask before pushing. At most 3 agents at once, one reviewer at a time.
 
 1. **The merged maps** (W-027, under way): the merge, a review by another agent, then the owner. With them D-024 is written anew: which blocks get problems first.
 2. **After the yes, today's bank moves over**, in one release: the maps, the table from the old skills to the new, the roadmap page (D-030), the code that knows tiers. What it touches: W-027.
@@ -16,7 +16,7 @@ The one place for the order. It is a proposal, option A of D-029: until the owne
 4. **More Shorts** (W-017) for what the owner learns next, while the others wait.
 5. **The CV problems not yet short** (W-021): 44, once the owner has said whether the last thirteen are right.
 
-Not placed: problems on the owner's own photos (F-004, D-028), and the Today page, the part of D-019 not built (D-017; a sketch in R-001).
+Not placed: problems on the owner's own photos (F-004, deferred by D-028), and the Today page, the part of D-019 not built (D-017; a sketch in R-001).
 
 **Waits for the owner** besides the proposals (asked 2026-12-25, nothing hangs on it)
 - Two lines for the approved briefs, learnt from 22 problems: (a) `shorten-steps.md` and its review: 3D figures were seen from behind in four problems, which shows a left-hand rule: check the side with numbers (`draw.View(turn, tilt).page`); (b) `shorten-steps.md`: writers cut briefs to a third and the method with them: two thirds is the aim, and a step nobody can start is worse than one sentence too many. The prompt for a gate (`data/drafts/linalg-batch-7/1-*.md`, model `problems/vectors-gate/`) goes into `problems/briefs/` with them.

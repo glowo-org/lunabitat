@@ -2,9 +2,9 @@
 id: D-028
 kind: decision
 title: v2 và v3 tên gì, gồm những gì, sau khi đổi trục
-summary: v2 mang tên "Tầng 3–4" và v3 ghi các môn nền chỉ vì CV, cả hai không còn đúng; đề xuất khép v2 với những gì đã có và cho v3 ôm bản đồ ba đích.
+summary: v2 mang tên "Tầng 3–4" và v3 ghi các môn nền chỉ vì CV, cả hai không còn đúng; khép v2 với những gì đã có, và v3 ôm bản đồ ba đích.
 level: owner
-status: proposed
+status: accepted
 links: [D-025, D-026, D-027, F-004, v2, v3]
 updated: 2026-12-26
 ---
@@ -18,3 +18,5 @@ updated: 2026-12-26
 - C. **Chỉ đổi tên**, giữ cả hai cùng mở; F-004 vẫn chờ trong v2. Ít việc nhất, nhưng v2 không có điểm kết thúc.
 
 **Recommendation**: A. Chỉ còn một phiên bản mở, với một điểm kết thúc nhìn thấy được.
+
+**Owner chọn**: A (2026-12-26).

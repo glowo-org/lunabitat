@@ -2,9 +2,9 @@
 id: D-029
 kind: decision
 title: Thứ tự làm tiếp, theo trục mới
-summary: Thứ tự ở D-019 dừng giữa chừng vì viết cho CV là đích duy nhất; đề xuất xong bản đồ mới và chuyển kho sang trước, rồi soạn bài cho những khối mới đầu tiên.
+summary: Thứ tự ở D-019 dừng giữa chừng vì viết cho CV là đích duy nhất; xong bản đồ mới và chuyển kho sang trước, rồi mới soạn bài cho những khối mới đầu tiên.
 level: owner
-status: proposed
+status: accepted
 supersedes: D-019
 links: [D-020, D-025, D-027, D-028, D-030]
 updated: 2026-12-26
@@ -21,3 +21,5 @@ updated: 2026-12-26
 **Recommendation**: A. Bản đồ quyết định bài nào cần soạn, và chuyển kho sớm thì ít thứ phải chuyển nhất.
 
 **Hỏi riêng sau**: khối nào soạn đầu tiên (D-024 bản viết lại); trang Hôm nay, phần của D-019 chưa làm.
+
+**Owner chọn**: A (2026-12-26).
