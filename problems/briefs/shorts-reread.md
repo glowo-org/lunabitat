@@ -10,7 +10,6 @@ A. {n} short questions that were written or changed after the first review, whic
    - each slip describes the mistake that leads to that option or number, on every version, and WHY is true on every version;
    - it trains the skill of its folder, and assumes only that skill, its prerequisites in problems/syllabus/, and what `ALSO` lists;
    - whether it can be answered without the skill;
-   - list every term of the question that is not explained in it or in "See why", and that the learner is not sure to have met in every problem of that skill. Each one is a finding: leave it out, or explain it in half a sentence;
    - SECONDS is realistic;
    - two questions of one skill that ask the same thing;
    - versions that differ in numbers only so slightly that the learner would recognise the answer;

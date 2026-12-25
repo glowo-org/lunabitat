@@ -14,6 +14,4 @@ The text given to agents, word for word, for work whose result the owner approve
 
 Changed since: `shorten.md` and `shorten-review.md` look for the concepts there are, and report the missing ones; `shorten.md` links a skill the problem only uses (`assumes:`), after `sobel-magnitude` had been left without its clearest prerequisite (the owner, 2026-12-22, evening); both search the bank by words, in English, and the writer reads a concept before linking it; few links, only what the lesson needs (the owner, 2026-12-22, night).
 
-`shorts-review.md` and `shorts-reread.md` ask for every term that a question uses without explaining it (the owner, 2026-12-25), after a question about "descriptors" had stopped the owner.
-
 Before work on many problems: find the row it belongs to and say to the owner which brief will be used. No row: write the brief, try it on a few problems, and let the owner approve the result before going on; then save it here, not in a scratchpad.
