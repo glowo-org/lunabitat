@@ -7,7 +7,8 @@
 // Without --page, every page of variant N (default 0): the overview, then each checkpoint's brief
 // and after pages, each screenshot as tall as the page. Prints the files written.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const args = process.argv.slice(2);
@@ -42,10 +43,17 @@ const browser =
 		}
 	});
 if (!browser) throw new Error('no Chromium-family browser found; set CHROME');
+// The browser makes a new profile for every call and leaves the profile's cache behind (3.6 MB each
+// time), so the caches of this run go into one folder that is removed at the end. A profile of our
+// own (--user-data-dir) is no way out: with it --dump-dom does not return.
+const cache = mkdtempSync(path.join(tmpdir(), 'proof-sheet-'));
+process.on('exit', () => rmSync(cache, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => process.exit(1));
 const chrome = (extra, url) =>
 	execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=6000', ...extra, url], {
 		stdio: ['ignore', 'pipe', 'ignore'],
 		timeout: 60_000,
+		env: { ...process.env, XDG_CACHE_HOME: cache },
 		encoding: 'utf8'
 	});
 
