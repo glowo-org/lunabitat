@@ -1,6 +1,6 @@
 # Syllabus
 
-What Lunabitat trains, and the one vocabulary of skills that problems declare (D-013). It is one file per subject in `problems/syllabus/`: `cv.md` (computer vision, the destination) and the foundations it leans on (D-016): `linalg.md` (linear algebra). Every `skills:` entry in a `problem.md` (or `checkpoint.md`) must be a skill id from one of them, or `judge.py verify` fails. Add a skill there before a problem uses it. Rename one only together with every problem that uses it. Ids are unique across all subjects, so a skill can move between files without touching a problem.
+What Lunabitat trains, and the one vocabulary of skills that problems declare (D-013). It is one file per subject in `problems/syllabus/`: `cv.md` (computer vision, the destination) and the foundations it leans on (D-016): `linalg.md` (linear algebra), `signals.md` (signals and systems), `calculus.md`, `probability.md` and `ml.md` (machine learning). Every `skills:` entry in a `problem.md` (or `checkpoint.md`) must be a skill id from one of them, or `judge.py verify` fails. Add a skill there before a problem uses it. Rename one only together with every problem that uses it. Ids are unique across all subjects, so a skill can move between files without touching a problem.
 
 `uv run judge/judge.py coverage` shows how many problems train each skill, so a skill with none is a gap waiting for a problem. `uv run judge/judge.py catalog` lists every problem on one line. How problems get written: `problems/AUTHORING.md`.
 
