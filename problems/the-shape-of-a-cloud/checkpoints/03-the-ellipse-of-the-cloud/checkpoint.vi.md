@@ -33,3 +33,7 @@ $$
 - Hai phương sai: số lớn nhất ở ô trên, số nhỏ nhất ở ô dưới.
 - Hướng: vectơ nào nằm dọc theo hướng đó cũng được, độ dài nào và dấu nào cũng được chấp nhận. $x$ ở ô trên và $y$ ở ô dưới.
 - Hai bán trục: bán trục dài ở ô trên, bán trục ngắn ở ô dưới. Gõ căn bậc hai như `sqrt(23)`.
+
+<!-- hints -->
+Những hướng nào mà $C$ chỉ kéo giãn?
+<!-- /hints -->

@@ -46,3 +46,13 @@ and each of these two has a larger eigenvalue than the third.
 - The normal: any vector along it, of any length and with either sign. Its $x$ goes in the top box.
 - $d$: one number, for the unit normal whose last entry is positive. Type a fraction as `23/4`.
 - The root mean square distance, in centimetres: one number. Type a root as `sqrt(5/7)`.
+
+<!-- hints -->
+Which way do the points of a flat board spread least?
+
+<!-- hint -->
+For $d$: where is the middle of the cloud?
+
+<!-- hint -->
+With a sign, the six distances are scores. Can $C$ give their variance?
+<!-- /hints -->

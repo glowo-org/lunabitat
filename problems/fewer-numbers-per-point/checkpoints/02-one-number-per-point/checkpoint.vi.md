@@ -41,3 +41,10 @@ và phương sai (variance) của đám điểm của bạn dọc theo $q_1$ là
 - Các số đo: {{ cloud.n }} con số, theo thứ tự các hàng của $P$. Dấu của chúng đi theo dấu của $q_1$: với $-q_1$ thì mọi số đo đều đổi dấu, và danh sách đó cũng được chấp nhận. Danh sách chỉ đổi dấu một vài số thì không được.{% if not two.rational %} Phần tử có căn bậc hai thì cứ gõ nguyên dạng, chẳng hạn `-7/sqrt(34)`.{% endif %}
 - Điểm ảnh dựng lại: $a$ ở ô trên và $b$ ở ô dưới. Gõ phân số như `23/4`.
 - Sai số bình phương trung bình: một số.
+
+<!-- hints -->
+Về sai số: $\mu$, một điểm ảnh, điểm ảnh dựng lại của nó. Tam giác gì?
+
+<!-- hint -->
+Trung bình của mọi $\lVert r_i \rVert^2$: $C$ có cho bạn biết không?
+<!-- /hints -->

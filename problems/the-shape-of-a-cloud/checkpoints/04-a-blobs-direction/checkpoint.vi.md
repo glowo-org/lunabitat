@@ -23,3 +23,10 @@ Hai điều cho biết đốm nằm thế nào:
 
 - Trục dài: vectơ nào nằm dọc theo nó cũng được, độ dài nào và dấu nào cũng được chấp nhận. $x$ ở ô trên và $y$ ở ô dưới, với $y$ tính theo chiều đi xuống.
 - Tỉ số: một số. Gõ phân số như `7/3`.
+
+<!-- hints -->
+Ra phân số? Hai đáp án của bạn có nhất thiết cần chính $C$ không?
+
+<!-- hint -->
+Gấp đôi $C$: cái gì đổi, cái gì giữ nguyên?
+<!-- /hints -->

@@ -46,3 +46,10 @@ The numbers $c_1$, $c_2$, $c_3$ are the **coordinates** of the pixel in the axes
 - The new pixel: red in the top box, green in the middle, blue in the bottom box.
 
 For your pixel all six numbers are whole.
+
+<!-- hints -->
+For $c$: how much of $q_2$ lies along $q_1$? And of $x - \mu$?
+
+<!-- hint -->
+For the step: is $\lambda_1$ a variance, or a standard deviation?
+<!-- /hints -->

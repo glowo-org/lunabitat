@@ -39,3 +39,10 @@ Trước khi nộp, hãy tính bình phương độ dài của $z_a$ và $z_b$. 
 
 - $W$: hai hàng, mỗi hàng hai ô. Các phần tử của nó là phân số; gõ như `5/3`.
 - $z_a$ và $z_b$: phần tử thứ nhất ở ô trên, phần tử thứ hai ở ô dưới.
+
+<!-- hints -->
+Dọc theo mỗi trục của đám điểm, một sigma dài mấy điểm ảnh?
+
+<!-- hint -->
+$W$ gồm hai lớp nào, như trong *Two Stretches at Right Angles*?
+<!-- /hints -->

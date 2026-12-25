@@ -37,3 +37,10 @@ For each of your two detections, find the square of its plain distance from $\mu
 - The squared Mahalanobis distances, in the same order. Type a fraction as `47/12`. You need not reduce it.
 
 The squares are asked so that no answer has a root.
+
+<!-- hints -->
+At the example's $(8, 0)$, what is the equation's left side?
+
+<!-- hint -->
+Take $p$ on the ellipse and double $p - \mu$. Left side?
+<!-- /hints -->

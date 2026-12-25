@@ -44,3 +44,10 @@ and the variance of your cloud along $q_1$ is $\lambda_1 = {{ cloud.lam1 }}$.
 - The scores: {{ cloud.n }} numbers, in the order of the rows of $P$. They take the sign of $q_1$: with $-q_1$ every score changes its sign, and that list passes too. A list with only some of its signs changed does not pass.{% if not two.rational %} Type an entry with a square root as it is, for example `-7/sqrt(34)`.{% endif %}
 - The rebuilt pixel: its $a$ in the top box and its $b$ in the bottom box. Type a fraction as `23/4`.
 - The mean squared error: one number.
+
+<!-- hints -->
+For the error: $\mu$, a pixel, its rebuilt pixel. What triangle?
+
+<!-- hint -->
+The mean of all $\lVert r_i \rVert^2$: can $C$ tell you?
+<!-- /hints -->

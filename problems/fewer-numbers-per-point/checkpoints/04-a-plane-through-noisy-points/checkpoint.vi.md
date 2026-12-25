@@ -43,3 +43,13 @@ và mỗi vectơ trong hai vectơ này có trị riêng (eigenvalue) lớn hơn 
 - Pháp tuyến: vectơ nào nằm dọc theo nó cũng được, độ dài nào và dấu nào cũng được chấp nhận. $x$ ở ô trên cùng.
 - $d$: một số, ứng với pháp tuyến đơn vị có phần tử cuối dương. Gõ phân số như `23/4`.
 - Căn bậc hai của trung bình bình phương khoảng cách, tính bằng xentimét: một số. Gõ căn bậc hai như `sqrt(5/7)`.
+
+<!-- hints -->
+Các điểm của một tấm bảng phẳng trải rộng ít nhất theo hướng nào?
+
+<!-- hint -->
+Với $d$: tâm của đám điểm nằm ở đâu?
+
+<!-- hint -->
+Kèm dấu, sáu khoảng cách là các số đo. $C$ có cho ra phương sai của chúng không?
+<!-- /hints -->

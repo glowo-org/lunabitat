@@ -46,3 +46,10 @@ The predicted position moves in this way, and so does every place of the cloud. 
 
 - $u$: the entry along $q_1$ in the top box, the entry along $q_2$ in the bottom box. Type an entry such as $\frac{3}{\sqrt{13}}$ as `3/sqrt(13)`.
 - The squared distance of $g$: one number.
+
+<!-- hints -->
+Where was $g$ before the camera zoomed?
+
+<!-- hint -->
+What does the zoom do to the half-axes of the cloud's ellipse?
+<!-- /hints -->

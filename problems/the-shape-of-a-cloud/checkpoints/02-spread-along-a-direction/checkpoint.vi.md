@@ -36,3 +36,10 @@ Tìm phương sai của đám điểm của bạn dọc theo $d_1$, và dọc th
 ## Cần nộp
 
 Mỗi hướng một số. Gõ phân số như `23/4`.
+
+<!-- hints -->
+Bình phương một số đo, với $r_i = (u, v)$. Những gì hiện ra?
+
+<!-- hint -->
+Trung bình của chúng trên mọi điểm: bạn đã gặp các số này chưa?
+<!-- /hints -->

@@ -35,3 +35,10 @@ Với mỗi phát hiện trong hai phát hiện của bạn, tìm bình phương
 - Bình phương hai khoảng cách Mahalanobis, theo cùng thứ tự. Gõ phân số như `47/12`. Bạn không cần rút gọn.
 
 Đề hỏi bình phương để không đáp án nào có căn bậc hai.
+
+<!-- hints -->
+Tại $(8, 0)$ trong ví dụ, vế trái phương trình hình elip bằng mấy?
+
+<!-- hint -->
+Lấy $p$ trên hình elip rồi gấp đôi $p - \mu$. Vế trái thành mấy?
+<!-- /hints -->

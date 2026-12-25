@@ -44,3 +44,10 @@ Vị trí dự đoán dời đi như vậy, và mọi vị trí của đám đi�
 
 - $u$: phần tử dọc theo $q_1$ ở ô trên, phần tử dọc theo $q_2$ ở ô dưới. Gõ một phần tử như $\frac{3}{\sqrt{13}}$ là `3/sqrt(13)`.
 - Bình phương khoảng cách của $g$: một số.
+
+<!-- hints -->
+Trước khi máy ảnh zoom, $g$ nằm ở đâu?
+
+<!-- hint -->
+Phép zoom làm gì với hai bán trục của hình elip của đám điểm?
+<!-- /hints -->

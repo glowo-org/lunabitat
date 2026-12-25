@@ -44,3 +44,10 @@ Các số $c_1$, $c_2$, $c_3$ là **toạ độ** của điểm ảnh theo các 
 - Điểm ảnh mới: đỏ ở ô trên, xanh lá ở ô giữa, xanh dương ở ô dưới.
 
 Với điểm ảnh của bạn, cả sáu con số đều là số nguyên.
+
+<!-- hints -->
+Với $c$: phần của $q_2$ dọc theo $q_1$ là bao nhiêu? Còn của $x - \mu$?
+
+<!-- hint -->
+Về bước dời: $\lambda_1$ là phương sai, hay độ lệch chuẩn?
+<!-- /hints -->

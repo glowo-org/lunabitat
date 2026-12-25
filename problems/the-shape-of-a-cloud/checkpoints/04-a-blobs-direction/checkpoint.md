@@ -26,3 +26,10 @@ Two things describe how the blob lies:
 
 - The long axis: any vector along it, of any length and with either sign. Its $x$ goes in the top box and its $y$ in the bottom box, with $y$ counted downwards.
 - The ratio: one number. Type a fraction as `7/3`.
+
+<!-- hints -->
+Fractions? Do your two answers need $C$ itself?
+
+<!-- hint -->
+Twice $C$: what changes, and what stays?
+<!-- /hints -->

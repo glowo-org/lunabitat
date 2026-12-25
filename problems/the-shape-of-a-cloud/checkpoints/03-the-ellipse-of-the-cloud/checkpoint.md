@@ -36,3 +36,7 @@ In checkpoint 2 you measured two directions. Along $d_1$ the variance is ${{ sh.
 - The two variances: the largest in the top box, the smallest in the bottom box.
 - The direction: any vector along it, of any length and with either sign. Its $x$ goes in the top box and its $y$ in the bottom box.
 - The half-axes: the long one in the top box, the short one in the bottom box. Type a root as `sqrt(23)`.
+
+<!-- hints -->
+Which directions does $C$ only stretch?
+<!-- /hints -->

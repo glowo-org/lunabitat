@@ -41,3 +41,10 @@ Before you submit, compute the squared lengths of $z_a$ and $z_b$. Have you seen
 
 - $W$: two rows of two boxes. Its entries are fractions; type one as `5/3`.
 - $z_a$ and $z_b$: the first entry in the top box, the second in the bottom box.
+
+<!-- hints -->
+How many pixels is one sigma along each axis of the cloud?
+
+<!-- hint -->
+Which two layers make $W$, as in *Two Stretches at Right Angles*?
+<!-- /hints -->

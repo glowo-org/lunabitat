@@ -38,3 +38,10 @@ Find the variance of your cloud along $d_1$, and along $d_2$.
 ## What to submit
 
 One number for each direction. Type a fraction as `23/4`.
+
+<!-- hints -->
+Square one score, with $r_i = (u, v)$. What appears?
+
+<!-- hint -->
+Their means over all points: seen these numbers already?
+<!-- /hints -->
