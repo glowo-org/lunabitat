@@ -87,6 +87,7 @@ gate: svd-gate
 
 goal: summarise a point cloud by its covariance, find its principal directions, and whiten it.
 read: Shlens, *A tutorial on principal component analysis* (https://arxiv.org/abs/1404.1100).
+gate: pca-gate
 
 - covariance-matrix: centring data, and the covariance matrix as an ellipse · after: quadratic-forms, transpose
 - pca: principal components by eigendecomposition or SVD; explained variance · after: covariance-matrix, svd
