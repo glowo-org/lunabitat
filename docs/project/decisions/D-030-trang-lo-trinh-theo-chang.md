@@ -4,7 +4,7 @@ kind: decision
 title: Trang lộ trình khi có chặng
 summary: F-010 vẽ thẳng các khối của từng môn; bản đồ mới có thêm chặng, nhiều khối hơn hẳn và Bits & Bobs, nên cần chọn cách vẽ và lúc nào thì một chặng là xong.
 level: owner
-status: proposed
+status: accepted
 area: web
 links: [F-010, D-026, D-027]
 updated: 2026-12-26
@@ -19,3 +19,5 @@ updated: 2026-12-26
 - C. **Như A, thêm bài chốt cho cả chặng.** Chắc hơn, nhưng thêm vài chục bài lớn phải soạn.
 
 **Recommendation**: A. Giữ cách bạn đang quen, thêm đúng một tầm nhìn rộng hơn; C có thể thêm sau.
+
+**Owner chọn**: A (2026-12-26).

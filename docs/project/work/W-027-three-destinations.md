@@ -2,7 +2,7 @@
 id: W-027
 kind: work
 title: New maps for three destinations, and the bank moved to them
-summary: The new maps are merged and reviewed and wait for the owner; then they go into the repository, and the bank, the progress and the roadmap page move over to them.
+summary: The owner has approved the new maps and the roadmap page; the maps, the code without tiers and the bank move over on this branch, in one release.
 level: tech
 status: active
 links: [D-024, D-025, D-026, D-027, D-030, F-010, W-026]
@@ -22,7 +22,13 @@ What the owner decided: D-025 (three destinations, seven foundations, Bits & Bob
 
 **Round 2 is done** (2026-12-26): merged by one Opus agent, reviewed and corrected by another; **the result is `data/drafts/maps-2/final/`** (git-ignored: ten maps, `bits-and-bobs.md`, `path.md`, `from-today.json`; `check.py` there; reports beside it). 32 core stages with 363 skills, 24 branches with 191, Bits & Bobs with 44 in 9 groups. RL is reached after 19 skills, CV after 34, generative modeling after 124. Nothing on the ten maps builds on Bits & Bobs. All 116 used skills have an heir; `from-today.json` also has a key `problems`, to be read before the table: 13 problems that the table alone would tag wrongly. Seven of eight gates fit a new block exactly; `linear-systems-gate` lacks a step for `column-space-and-rank`; `pca-gate` and its four practice problems move to `probability` (`subject:`, and a page that speaks of linear algebra); `vectors-gate` and `orthogonality-gate` name old titles.
 
-**Waits for the owner** (page `ban-do-cuoi.html` sent): (1) the maps as a whole, with seven skills taken out of the core as the reviewer advises (`normalizing-flows`, `posterior-collapse`, `losses-as-likelihoods`, `log-density-along-a-flow`, `wiener-filter`, `best-of-n-policy`, `diffusion-inversion`; where each goes: `report-review.md`) and four added (the natural gradient in `deep-learning/5`; graph networks, Gaussian processes, t-SNE and UMAP in Bits & Bobs); (2) D-030, the roadmap page. Kept on the reviewer's advice: `cv/6`, and `cv/3` in the core. Then: the maps into `problems/syllabus/` and the bank moved over.
+**The owner approved the maps and D-030 A (2026-12-26)**: with seven skills out of the core (`normalizing-flows`, `posterior-collapse`, `losses-as-likelihoods`, `log-density-along-a-flow`, `wiener-filter`, `best-of-n-policy`, `diffusion-inversion`; where each goes: `report-review.md`) and four added (the natural gradient in `deep-learning/5`; graph networks, Gaussian processes, t-SNE and UMAP in Bits & Bobs). `cv/6` stays, `cv/3` stays core.
+
+**Under way**, on this branch, one release at the end (briefs and state: `data/drafts/move/`):
+1. An agent makes these changes in `maps-2/final/`.
+2. An agent changes the code: stages and Bits & Bobs in the syllabus, the roadmap page (D-030), no tiers (D-026).
+3. After both: an agent moves the bank: the maps into `problems/syllabus/`, tags of the problems, folders of the short questions, gates, and a database migration for what the learner has done.
+4. A reviewer; the whole bank verified, walks through the site; then the owner is asked before a push. No PR of this branch before all of it is in.
 
 **Next**: a review by a fresh agent, then the owner. Nothing in `problems/syllabus/` changes before the yes.
 
