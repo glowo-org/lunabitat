@@ -356,6 +356,10 @@
 	.options.multi {
 		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 	}
+	/* a line of code keeps the spaces it starts with: the body of a loop stands in */
+	.options.line :global(code) {
+		white-space: pre-wrap;
+	}
 	.options.pictures {
 		grid-template-columns: repeat(2, 1fr);
 	}

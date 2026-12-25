@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { type Box, gaussian, hsv, inWindow, maxPool, nearest, overlap, place, shiftedSlices, source, split, table, windowCount, windowValues } from './calc.ts';
+import { type Box, gaussian, halve, hsv, inWindow, maxPool, moments, nearest, overlap, place, redness, shiftedSlices, source, split, stripes, table, windowCount, windowValues } from './calc.ts';
 
 const near = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
 
@@ -136,4 +136,82 @@ test('shifted slices copy exactly the pixels whose source is inside', () => {
 			if (inside) assert.equal(from[0] + (x - out[0]), x + d);
 		}
 	}
+});
+
+const mask = (...rows: string[]) => rows.map((row) => [...row].map((c) => c === '#'));
+
+test('moments: the example of blob-moments, and bars at every lean', () => {
+	const flat = moments(mask('.....', '.....', '#####', '.....', '.....'));
+	assert.deepEqual(flat, { n: 5, cx: 2, cy: 2, mu20: 10, mu02: 0, mu11: 0, theta: 0, sigma: Math.SQRT2 });
+	near(moments(mask('.#.', '.#.', '.#.')).theta, Math.PI / 2);
+	const down = moments(mask('#..', '.#.', '..#'));
+	near(down.theta, Math.PI / 4); // down to the right: positive
+	assert.equal(down.mu11, 2);
+	const up = moments(mask('..#', '.#.', '#..'));
+	near(up.theta, -Math.PI / 4);
+	assert.equal(up.mu11, -2);
+	near(moments(mask('#.', '..', '.#')).theta, Math.atan(2)); // steeper than 45 degrees: arctan of the quotient fails
+});
+
+test('moments against their definition, and the axis against a search over all angles', () => {
+	let seed = 7;
+	const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+	for (let round = 0; round < 60; round++) {
+		const m = Array.from({ length: 6 }, () => Array.from({ length: 8 }, () => next() < 0.3));
+		const at = m.flatMap((row, y) => row.flatMap((on, x) => (on ? [[x, y]] : [])));
+		if (!at.length) continue;
+		const mean = (f: (x: number, y: number) => number) => at.reduce((s, [x, y]) => s + f(x, y), 0) / at.length;
+		const cx = mean((x) => x), cy = mean((_, y) => y);
+		const got = moments(m);
+		near(got.cx, cx);
+		near(got.cy, cy);
+		near(got.mu20, at.length * mean((x) => (x - cx) ** 2));
+		near(got.mu02, at.length * mean((_, y) => (y - cy) ** 2));
+		near(got.mu11, at.length * mean((x, y) => (x - cx) * (y - cy)));
+		if (Number.isNaN(got.theta)) continue;
+		const along = (t: number) => mean((x, y) => ((x - cx) * Math.cos(t) + (y - cy) * Math.sin(t)) ** 2);
+		near(got.sigma ** 2, along(got.theta));
+		for (let d = -90; d < 90; d++) assert.ok(along((d * Math.PI) / 180) <= along(got.theta) + 1e-9);
+		const moved = moments([Array(9).fill(false), ...m.map((row) => [false, ...row])]);
+		near(moved.cx, cx + 1);
+		near(moved.cy, cy + 1);
+		assert.deepEqual([moved.mu20, moved.mu02, moved.mu11, moved.theta], [got.mu20, got.mu02, got.mu11, got.theta]);
+	}
+});
+
+test('no long axis: nothing, one pixel, a square, a plus', () => {
+	const none = moments(mask('...', '...'));
+	assert.equal(none.n, 0);
+	assert.ok(Number.isNaN(none.cx) && Number.isNaN(none.theta));
+	for (const m of [mask('...', '.#.'), mask('.##', '.##'), mask('.#.', '###', '.#.')]) assert.ok(Number.isNaN(moments(m).theta));
+	assert.deepEqual([moments(mask('...', '.#.')).cx, moments(mask('...', '.#.')).cy], [1, 1]);
+});
+
+test('redness: above the larger of the other two, and no trailing digits', () => {
+	assert.deepEqual([[1, 0.1, 0.1], [0.5, 0.1, 0.1], [1, 1, 1], [1, 0.9, 0.1], [0.9, 0.2, 0.4], [0.3, 0.4, 0.5]].map(redness), [0.9, 0.4, 0, 0.1, 0.5, -0.2]);
+});
+
+test('halving: the middle row of the example of gaussian-pyramid, the border folded in, odd lengths rounded up', () => {
+	// 256 in the middle of 5 x 5: the pass down the middle column leaves 256 * 6 / 16 in this row
+	assert.deepEqual(halve([0, 0, 96, 0, 0], 1, true), [12, 36, 12]);
+	assert.deepEqual(halve([0, 16, 0, 0, 0, 0], 1, true), [8, 4, 0]);
+	assert.deepEqual(halve([5, 1, 7, 2, 9], 1, false), [5, 7, 9]);
+	assert.deepEqual([1, 2, 3].map((t) => halve(Array(43).fill(3), t, true)), [22, 11, 6].map((n) => Array(n).fill(3)));
+	const row = stripes(5, 0, 80);
+	assert.deepEqual(halve(row, 0, true), row);
+	assert.deepEqual(row.slice(0, 11), [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0]);
+	assert.deepEqual(stripes(3, -7, 4), [1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1]);
+	assert.deepEqual(halve(row, 3, false), row.filter((_, x) => x % 8 === 0));
+});
+
+test('stripes narrower than a small pixel: false or plain without the blur, gray with it', () => {
+	assert.ok(halve(stripes(1, 0, 80), 1, false).every((v) => v === 0));
+	assert.ok(halve(stripes(1, 0, 80), 1, true).every((v) => v === 0.5));
+	// true stripes repeat every 6 columns; without the blur they seem to repeat every 3 * 4 = 12
+	assert.deepEqual(halve(stripes(3, 0, 80), 2, false).slice(0, 6), [0, 1, 0, 0, 1, 0]);
+	for (let times = 1; times <= 3; times++)
+		for (let width = 1; width < 2 ** times; width++) {
+			const inner = halve(stripes(width, 0, 80), times, true).slice(1, -1);
+			assert.ok(Math.max(...inner) - Math.min(...inner) < 0.3, `${width} wide, ${times} times: ${inner}`);
+		}
 });

@@ -50,6 +50,9 @@
 		font-weight: 400;
 		margin-left: 0.8rem;
 	}
+	li :global(code) {
+		white-space: pre-wrap;
+	}
 	li :global(.figure) {
 		display: inline-block;
 		margin: 0;
