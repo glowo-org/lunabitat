@@ -1,4 +1,4 @@
-"""shifted-slices, in short: what See why opens, with a kernel whose entries each show their slice."""
+"""shifted-slices: a filter as a sum of shifted copies of the array, with a kernel whose entries each show their slice."""
 from draw import Widget
 
 COMPOSER = "Opus 5.6"

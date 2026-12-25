@@ -1,4 +1,4 @@
-"""luma, in short: what See why opens."""
+"""luma: one gray value out of red, green and blue, green weighing most."""
 
 COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"

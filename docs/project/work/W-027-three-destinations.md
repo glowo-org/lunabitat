@@ -24,13 +24,13 @@ What the owner decided: D-025 (three destinations, seven foundations, Bits & Bob
 
 **The owner approved the maps and D-030 A (2026-12-26)**: with seven skills out of the core (`normalizing-flows`, `posterior-collapse`, `losses-as-likelihoods`, `log-density-along-a-flow`, `wiener-filter`, `best-of-n-policy`, `diffusion-inversion`; where each goes: `report-review.md`) and four added (the natural gradient in `deep-learning/5`; graph networks, Gaussian processes, t-SNE and UMAP in Bits & Bobs). `cv/6` stays, `cv/3` stays core. Later the same day the owner put `diffusion-inversion`, first dropped, into Bits & Bobs (a group of its own, `inverting-a-generator`).
 
-**Under way**, on this branch, one release at the end (briefs and state: `data/drafts/move/`):
-1. An agent makes these changes in `maps-2/final/`.
-2. An agent changes the code: stages and Bits & Bobs in the syllabus, the roadmap page (D-030), no tiers (D-026).
-3. After both: an agent moves the bank: the maps into `problems/syllabus/`, tags of the problems, folders of the short questions, gates, and a database migration for what the learner has done.
-4. A reviewer; the whole bank verified, walks through the site; then the owner is asked before a push. No PR of this branch before all of it is in.
+**Under way**, on this branch, one release at the end (briefs, reports and state: `data/drafts/move/`, `agents.txt` first):
+1. Done and committed: the maps in `problems/syllabus/`, the code, the bank with its migration (`web/migrations/013_new_maps.sql`), the summaries that were missing.
+2. Running: the last step of `linear-systems-gate` (5a), a review of code, bank and migration (6a).
+3. Then: a review of that step and of the five summaries (6b; they have no `REVIEWER` line yet), the whole bank verified, walks through the site.
+4. Then the owner is asked: the push and the PR; a look at production, read-only, for skills that will no longer show as learnt; a backup of production before the migration.
 
-**Next**: a review by a fresh agent, then the owner. Nothing in `problems/syllabus/` changes before the yes.
+**Waits for the owner**: `data/drafts/move/scratch-5b/briefs-ids.patch`, 30 lines in 8 files of `problems/briefs/`: old paths and names of skills to the new ones, no other word.
 
 **After the yes, in one release** (verify refuses a CV problem without a tier and a skill the syllabus lacks, so the parts cannot go one by one)
 - `problems/syllabus/`: the new maps in place of the old, stages in the format (`problems/SYLLABUS.md`), Bits & Bobs without them. CV topics have no goal and no gate today; blocks need a goal.
@@ -41,5 +41,4 @@ What the owner decided: D-025 (three destinations, seven foundations, Bits & Bob
 - Documents: `CLAUDE.md`, `README.md`, `problems/SYLLABUS.md`, `problems/AUTHORING.md`, M-007, R-001.
 
 **Traps**
-- This branch, `claude/roadmaps`, also holds the old draft of D-024 (four subject files marked DRAFT, ten skills moved out of `cv.md`). Merged into `main` as it is, the draft would show on the site: replace it or take it out first.
 - Every problem must fit the owner's card (16 GB): small models trained from nothing, larger ones only tuned in part.
