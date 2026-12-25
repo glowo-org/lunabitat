@@ -6,7 +6,7 @@ mem_mb: 6144
 samples: [0]
 sample_expected: false
 ---
-Twenty runes the backbone has never seen, and this time **eight pictures of each**: 160 training pictures. One thing has changed, and it is not the runes. It is the pen.
+Twenty runes the backbone has never seen, and this time **eight pictures of each**: 160 training pictures. One thing has changed, and it is not the runes. It is the pen. Here you find out what to do when the backbone's features no longer fit your pictures.
 
 Every stroke is now **hollow**: where the chalk drew a solid stroke, this pen draws only its outline, a thin bright line around a dark middle, 2.4 to 3.6 pixels from one side of the outline to the other. Strokes that meet share one outline, so a rune is a single closed shape. The stray strokes are drawn with the same pen. Everything else is as before: the wobble, the sizes, the turning, the light and the noise.
 
@@ -14,25 +14,22 @@ Every stroke is now **hollow**: where the chalk drew a solid stroke, this pen dr
 
 Download this checkpoint's sample test. Its `.npz` holds the 160 training pictures and, as `_test_images` and `_test_labels`, 2000 labelled test pictures to measure on.
 
-1. Run your checkpoint 1 solution on it as it is. It returns a linear layer for the backbone's features: compute the features of the test pictures yourself and measure that layer's accuracy.
-2. Look at the nearest neighbours again: for a few test pictures, the training pictures whose features are closest.
-3. Train the scratch network of the experiment in checkpoint 1 on the 160 pictures.
+Run your checkpoint 1 solution on it as it is. It returns a linear layer for the backbone's features: compute the features of the test pictures yourself and measure that layer's accuracy. Then try to find a better layer.
 
 <!-- page -->
 
 If you ran the experiment, you saw something like this.
 
-- **The frozen backbone still knows something, and not enough.** The reference of checkpoint 1, as it is, gets 75% to 79% on the three tests here. In chalk it got 98% with fewer pictures.
-- **A better layer on top does not rescue it.** Trained on shifted copies of the pictures, so that 160 of them go further, a linear layer on the frozen features reaches 81% to 84%. A stronger weight decay, or five such layers averaged into one: none of it gets past 85%.
-- **From scratch, as before:** 67% to 73% with the recipe of the experiment.
+- **The frozen backbone still knows something, and not enough.** The reference of checkpoint 1, as it is, gets 75% to 79%. In chalk it got 98% with fewer pictures.
+- **A better layer on top does not rescue it.** Trained on shifted copies of the pictures, it reaches 81% to 84%, and nothing we tried gets past 85%.
 
-The backbone learnt from chalk. A hollow stroke is two thin bright lines with dark between, and what it sets off in the network is not what a solid stroke sets off. A linear layer can weigh the 128 features differently. It cannot change what they respond to.
+The backbone learnt from chalk. A hollow stroke is two thin bright lines with dark between, and it does not set off in the network what a solid stroke does. A linear layer can weigh the 128 features differently. It cannot change what they respond to.
 
-Yet most of what the backbone knows is still true. A rune is still strokes joined at the points of a grid, a wobble still does not matter, and a stray stroke is still not part of it. What is wrong sits inside the network, where a new last layer cannot reach.
+Yet most of what the backbone knows is still true: a rune is still strokes joined at the points of a grid, and a stray stroke is still not part of it. What is wrong sits inside the network, where a new last layer cannot reach.
 
 ## Fine-tuning
 
-So do not freeze it. Build the backbone as a PyTorch module, load the weights you were given, put a new linear layer with 20 outputs on top, and then **train all of it** on the 160 pictures, by the same loss and the same kind of loop as any network. The pretrained weights are no longer the network. They are where its training starts. This is **fine-tuning**, and it is what most papers mean when they say a model was "initialised from ImageNet".
+So do not freeze it. Load the weights you were given, put a new linear layer with 20 outputs on top, and then **train all of it** on the 160 pictures, by the same loss and the same kind of loop as any network. The pretrained weights are no longer the network. They are where its training starts. This is **fine-tuning**.
 
 ## Handing it in
 
@@ -68,11 +65,11 @@ Besides the test pictures and their labels, the sample's `.npz` holds `_frozen_p
 
 ## Note
 
-- **Two kinds of weights.** The new last layer starts from nothing and has everything to learn. The backbone's weights start from 560 000 pictures' worth of training and should move only as far as the new pen asks. One learning rate has to suit both, or each gets its own: an optimiser takes a list of groups, `[{"params": head.parameters(), "lr": ...}, {"params": body.parameters(), "lr": ...}]`. Either can pass. Measure what a rate ten times larger and ten times smaller than yours does before you settle.
+- **Two kinds of weights.** The new last layer starts from nothing and has everything to learn. The backbone's weights should move only as far as the new pen asks. One [learning rate](concept:stochastic-gradient-descent) has to suit both, or each gets its own: an optimiser takes a list of groups, `[{"params": head.parameters(), "lr": ...}, {"params": body.parameters(), "lr": ...}]`. Either can pass. Measure what a rate ten times larger and ten times smaller than yours does before you settle.
 - A pretrained start does not make 160 pictures many, and now every weight is free to fit them. What helped a network trained from scratch not to memorise its pictures still helps.
-- A `BatchNorm2d` in a fine-tuned network can be run in two ways while it is trained: in `train()` mode it normalises with the statistics of each batch and moves its running mean and variance towards those of the new pictures; in `eval()` mode it keeps the statistics that came with the backbone while the weights around it change. Try both. Either way, what the judge uses is what is in `.running_mean` and `.running_var` when you pack.
-- Those two are **buffers**, not parameters: `model.parameters()` does not list them, `model.state_dict()` does.
-- **Check the hand-in before you submit.** Run the judge's forward pass yourself on your flat array, for the sample's test pictures (unpack it into a fresh module in `eval()` mode, or write the pass in numpy), and compare with the scores of the model you trained, in `eval()` mode. They must agree to about three digits (the judge works in float64, PyTorch in float32), and the predicted classes on all but a picture or two. If the accuracy of the model you trained is fine in `train()` mode and poor in `eval()` mode, look at the statistics.
+- While you fine-tune, a `BatchNorm2d` can stay in `train()` mode, where it moves its running mean and variance towards those of the new pictures, or in `eval()` mode, where it keeps those that came with the backbone. Try both.
+- The running mean and variance are **buffers**, not parameters: `model.parameters()` does not list them, `model.state_dict()` does.
+- **Check the hand-in before you submit.** Run the judge's forward pass yourself on your flat array, for the sample's test pictures, and compare with the scores of the model you trained, in `eval()` mode. They must agree to about three digits. If the accuracy of that model is fine in `train()` mode and poor in `eval()` mode, look at the statistics.
 - The reference trains everything with one learning rate, on shifted copies of the pictures, for 100 epochs. It takes one to three seconds per test and gets 92% to 94%.
-- **Other ways over the bar.** The judge sees 100 452 numbers, not how you made them, and fine-tuning the whole backbone is not the only way to 87%. Fine-tuning only its last block gets 88% to 91%. Training from scratch passes as well, in nearly every run, once it is tuned: not with the recipe of the experiment, but with three times the epochs, batches of 16, a learning rate of 0.01 and thirty times PyTorch's usual weight decay it reaches 88% to 92%. In everything we tried, a backbone whose convolutions are handed back as they came stayed under the bar, 86% at best, whatever the last layer and whatever was done to the normalisation layers. The pages after this checkpoint put the numbers side by side.
-- The result page draws the sample test: the test pictures your network got wrong, class by class, beside what the frozen backbone with a linear layer gets on the same pictures.
+- The judge sees 100 452 numbers, not how you made them. Fine-tuning only the last block passes too (88% to 91%), and so does training from scratch in nearly every run, once it is tuned. In everything we tried, a backbone whose convolutions are handed back as they came stayed under the bar.
+- The result page draws the test pictures your network got wrong, beside what the frozen backbone with a linear layer gets on the same pictures.

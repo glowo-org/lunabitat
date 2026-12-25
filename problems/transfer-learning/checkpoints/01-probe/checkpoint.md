@@ -6,34 +6,27 @@ mem_mb: 6144
 samples: [0]
 sample_expected: false
 ---
-Twenty runes the backbone has never seen, in chalk, and **five pictures of each**: 100 training pictures. That is all the labelled data there is.
+Twenty runes the backbone has never seen, in chalk, and **five pictures of each**: 100 training pictures. That is all the labelled data there is. Here you find out how far the backbone's features get you with so little.
 
 ## Try what you already have
 
 Before you touch the backbone, find out what 100 pictures are worth without it. Download this checkpoint's sample test: its `.npz` holds the 100 training pictures and, as `_test_images` and `_test_labels`, 1000 labelled test pictures to measure on.
 
-Train a CNN on the 100 pictures **from scratch**, the way `linear-to-cnn` taught it:
+Train a CNN on the 100 pictures **from scratch**, as in *From a Linear Classifier to a CNN*:
 
 - the network: the backbone's own architecture with fresh weights as PyTorch draws them (four blocks of `Conv2d(…, 3, padding=1, bias=False)`, `BatchNorm2d` and ReLU with 16, 32, 64 and 128 channels, a 2×2 max pool after each of the first three, a global max pool) and an `nn.Linear(128, 20)` on top;
 - the training: `AdamW` with a `OneCycleLR` schedule up to 0.002, batches of 32, 100 epochs, every batch rolled by a random shift of up to 4 pixels each way.
 
-Then:
-
-1. measure its accuracy on the 100 training pictures and on the 1000 test pictures;
-2. train it once more without the shifts, and measure again;
-3. try to do better: more epochs, a wider network, another learning rate.
+Then measure its accuracy on the 100 training pictures and on the 1000 test pictures, and try to do better: more epochs, a wider network, another learning rate.
 
 <!-- page -->
 
 If you ran the experiment, you saw something like this.
 
-- **It knows its 100 pictures and little else.** Every training picture right, and about 60% to 70% of the test pictures, depending on the test.
-- **Without the shifts it has learnt nothing that carries over**: 15% to 19%, where guessing gets 5%.
-- **Pushing helps, and it takes a lot of pushing.** Three times the epochs, batches of 16, a learning rate of 0.01 and a weight decay of 0.3, thirty times PyTorch's usual, reach 89% to 92%. Five such networks averaged get 94%. That is the best we found from scratch.
+- **It knows its 100 pictures and little else**: every training picture right, and about 60% to 70% of the test pictures.
+- **Tuning helps, and it takes a lot of it.** The best single network we found from scratch gets 89% to 92%, with three times the epochs, batches of 16, a learning rate of 0.01 and thirty times PyTorch's usual weight decay.
 
-The network has about 100 000 weights and 100 pictures to set them by. Nothing in 100 pictures says that a rune with its corner a little out of place is the same rune, that a stray stroke is not part of it, or that a thick stroke and a thin one mean the same. A network can only learn that from examples of it, and 100 pictures hold few.
-
-The backbone has seen it happen. It was trained on 560 000 pictures, and what it had to learn from them was not only its 200 runes: it was what a stroke is, how strokes meet, and what to ignore. None of that is about those 200 runes in particular.
+Nothing in 100 pictures says that a rune with its corner a little out of place is the same rune, or that a stray stroke is not part of it. A network can only learn that from examples, and the backbone has seen 560 000. What it had to learn from them was not only its 200 runes: it was what a stroke is, how strokes meet, and what to ignore.
 
 ## A classifier on borrowed features
 
@@ -44,7 +37,7 @@ f = backbone(image)        # the 128 features, computed as the overview says, wi
 z = f @ W + c              # 20 class scores; the prediction is argmax(z)
 ```
 
-`W` has shape `(128, 20)` and `c` has shape `(20,)`. They are the only numbers the judge does not have, and you hand them in. This is the linear classifier of `linear-to-cnn`, with 128 features in the place of 400 pixels. Papers call a linear layer trained on the features of a frozen network a **linear probe**.
+`W` has shape `(128, 20)` and `c` has shape `(20,)`. They are the only numbers the judge does not have, and you hand them in. A linear layer trained on the features of a frozen network is called a **linear probe**.
 
 ## Task
 
@@ -76,13 +69,11 @@ One value through a normalisation layer of the backbone. With $\gamma = 1.5$, $\
 
 $$1.5 \cdot \frac{2 - 0.5}{\sqrt{0.25 + 0.00001}} + 0.1 = 4.59991$$
 
-and the ReLU after it leaves that as it is. Had the layer used the mean and variance of the batch in front of it instead, the answer would depend on the other pictures of the batch.
-
 ## Note
 
-- **Check the loading before you train anything.** Build the backbone as a PyTorch module, copy the numbers into it, and compare its features of the sample's training pictures with `_train_features`. They must agree to three or four digits (the judge works in float64, PyTorch in float32). If they do not, look at three things: the scaling of the picture, `image / 51 - 1` and no other; the order of the four vectors of a normalisation layer; and whether the model is in `eval()` mode.
-- A module is in training mode until you call `model.eval()`. In training mode a `BatchNorm2d` ignores the running mean and variance you loaded, normalises with the statistics of the batch in front of it, and moves its record towards them (a tenth of the way per batch, PyTorch's default momentum). On these pictures the features it then puts out happen to stay close to the right ones, and the slip costs little here; do not count on that anywhere else. The second checkpoint comes back to it.
-- The features never change, so compute them once: everything this checkpoint trains, it trains on an array of shape `(100, 128)`. With all 100 rows in every step that takes a fraction of a second.
+- **Check the loading before you train anything.** Build the backbone as a PyTorch module, copy the numbers into it, and compare its features of the sample's training pictures with `_train_features`. They must agree to three or four digits (the judge works in float64, PyTorch in float32). If they do not, look at the scaling of the picture, at the order of the four vectors of a normalisation layer, and at whether the model is in `eval()` mode.
+- A module is in training mode until you call `model.eval()`. In training mode a `BatchNorm2d` ignores the running mean and variance you loaded and normalises with the statistics of the batch in front of it. The slip costs little here; do not count on that anywhere else.
+- The features never change, so compute them once: everything this checkpoint trains, it trains on an array of shape `(100, 128)`.
 - `nn.Linear(128, 20)` keeps its weights as `(20, 128)`. The judge wants `W` as `(128, 20)`: transpose, do not reshape.
-- **What gets over the bar.** The judge sees 2580 numbers, not how you found them. Softmax regression from zero weights on the features as they come is what the reference does: about 98%. Ridge regression on one-hot labels does as well with a strong penalty ($\lambda$ around 100 here; at $\lambda = 1$ it gets 86%, since 128 features and 100 pictures leave least squares free to fit noise). Scaling every feature to mean 0 and spread 1 first, and folding that into `W` and `c` afterwards, costs about two points here and still passes. Classifying by the nearest class mean of the features (also a linear layer) lands between 90% and 94%: over the bar on some tests and under it on others.
-- The result page draws the sample test: the test pictures your layer got wrong, class by class, and two rows that compare the pixels of a picture with its features. Look at those two rows also when you pass.
+- The judge sees 2580 numbers, not how you found them. The reference trains a [softmax regression](concept:softmax-and-cross-entropy) from zero weights on the features as they come, and gets about 98%.
+- The result page draws the test pictures your layer got wrong, and two rows that compare the pixels of a picture with its features. Look at those two rows also when you pass.
