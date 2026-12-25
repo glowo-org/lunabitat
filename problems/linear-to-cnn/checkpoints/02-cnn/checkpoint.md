@@ -24,9 +24,9 @@ What did one weight mean when the glyph was always in the middle, and what can i
 
 <!-- page -->
 
-If you ran the experiment, you saw it: every training picture right, and about one test picture in ten, which is what guessing gets. The templates are noise with the ghosts of a few training glyphs in it. Each weight has learnt that its pixel was bright in some training picture of the class, and in a test picture the glyph is somewhere else.
+If you ran the experiment, you saw it: every training picture right, and about one test picture in ten, which is what guessing gets. Each weight has learnt that its pixel was bright in some training picture of the class, and in a test picture the glyph is somewhere else.
 
-The glyph can be in hundreds of places, and you have 25 examples of each class. A model that must learn every glyph at every place separately will never see enough of them. You need a model that learns what a stroke, a corner or an arrowhead looks like **once** and finds it wherever it turns up, and then answers "which glyph?" without caring where.
+The glyph can be in hundreds of places, and you have 25 examples of each class: too few to learn every glyph at every place separately. You need a model that learns what a stroke, a corner or an arrowhead looks like **once** and finds it wherever it turns up, and then answers "which glyph?" without caring where.
 
 ## Task
 
@@ -48,9 +48,9 @@ Training on a GPU is not exactly repeatable: the same code scores a few tenths o
 
 ## Note
 
-- The reference takes a second or two per test and scores about 99%. Twenty seconds are plenty for a plain training loop on the GPU. They are not enough to train on the CPU, or to search for hyperparameters inside `solve`.
+- The reference takes a second or two per test and scores about 99%. Twenty seconds are plenty for a plain training loop on the GPU, but not for the CPU, or for a search for hyperparameters inside `solve`.
 - A convolution applies the same weights at every position, so its output says *where* each pattern was found, and moves when the picture moves. Somewhere between the last feature map and the ten scores, the *where* has to be thrown away.
-- With 25 pictures per class there is little to hold back for validation. Measure on the sample's 2000 labelled test pictures instead, and compare with the accuracy on the pictures you train on: 100% against 85% is a model that memorises pictures, and more epochs make that worse, not better. One run is one draw: train again with another seed before you trust a number, good or bad.
+- Measure on the sample's 2000 labelled test pictures, and compare with the accuracy on the pictures you train on: 100% against 85% is a model that memorises pictures (**overfitting**), and more epochs make that worse, not better.
 - The cheapest cure for too few examples is to make more out of the ones you have. Which changes to a picture leave its class alone here, and which do not? (A quarter turn makes an arrow pointing up an arrow pointing right.)
-- If a network with the right ending and enough variety in its training pictures still stalls around 95–96%, look at how the scale of its activations changes from one layer to the next, and from the first training step to the last. What would keep it steady?
-- 250 pictures of 48×48 fit on the GPU as one tensor: index your batches out of it rather than feeding them from the CPU one at a time.
+- If a network with the right ending and enough variety in its training pictures still stalls around 95–96%, look at how the scale of its activations changes from layer to layer and during training. What would keep it steady?
+- 250 pictures of 48×48 fit on the GPU as one tensor: index your batches out of it.
