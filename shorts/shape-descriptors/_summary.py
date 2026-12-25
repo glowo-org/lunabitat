@@ -4,9 +4,10 @@ import math
 from draw import canvas
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Shape descriptors", "vi": "Số đo hình dạng (shape descriptor)"}
-ALSO = ["shape features", "invariant feature", "shape invariants", "circularity", "compactness"]
+ALSO = ["shape features", "invariant feature", "shape invariants"]
 
 TEXT = {
     "en": r"""A **shape descriptor** is a number that tells shapes apart and ignores their place, size and rotation.

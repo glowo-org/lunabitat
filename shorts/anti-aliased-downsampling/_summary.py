@@ -2,6 +2,7 @@
 from draw import Widget
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Blur before you shrink", "vi": "Làm mờ trước khi thu nhỏ"}
 ALSO = ["anti-aliasing", "antialiasing", "downsampling", "subsampling", "decimation"]
@@ -32,12 +33,12 @@ To halve: blur with $(1, 4, 6, 4, 1) / 16$ along the rows, then the columns, the
 LABELS = {
     "en": {"image": "image", "bare": "halved without a blur", "blurred": "blurred before each halving", "columns": "{n} columns", "width": "stripe width",
            "times": "halvings", "pixel": "1 small pixel = {n} columns", "stripe": "1 stripe, in small pixels: {n}",
-           "hint": "Orange dots: the columns that are kept. Make the stripes wider: when do both rows show them?"},
+           "hint": "Orange dots: the columns that are kept. Make the stripes wider: when do both small images show them?"},
     "vi": {"image": "ảnh gốc", "bare": "giảm nửa, không làm mờ", "blurred": "làm mờ trước mỗi lần giảm nửa", "columns": "{n} cột", "width": "độ rộng sọc",
            "times": "số lần giảm nửa", "pixel": "1 điểm ảnh nhỏ = {n} cột", "stripe": "1 sọc = {n} điểm ảnh nhỏ",
-           "hint": "Chấm cam: các cột được giữ lại. Thử cho sọc rộng hơn: khi nào cả hai dải đều còn thấy sọc?"},
+           "hint": "Chấm cam: các cột được giữ lại. Thử cho sọc rộng hơn: khi nào cả hai ảnh nhỏ đều còn thấy sọc?"},
 }
 
 
 def figures(p, lang):
-    return {"try": Widget("halving", {"columns": 80, "width": 1, "widths": [1, 8], "times": 1, "labels": LABELS[lang]})}
+    return {"try": Widget("halving", {"columns": 80, "width": 1, "widths": [1, 16], "times": 1, "labels": LABELS[lang]})}
