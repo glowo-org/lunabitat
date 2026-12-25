@@ -5,11 +5,15 @@ rating: 1200
 tags: [color, vectorization]
 similar: [rgb-to-gray]
 skills: [color-spaces, vectorized-conditionals]
+after_ac: [vectorized-conditionals]
 gist: Convert an RGB image to HSV, hue in degrees.
 composer: Opus 5.5
+reviewer: Opus 5.6
 samples: [0, 6]
 ---
-RGB mixes colour and brightness together. **HSV** separates them: hue (which colour), saturation (how pure), value (how bright). Thresholding on hue is the standard way to pick out "everything green" under changing light.
+RGB mixes colour and brightness together: in a shadow, all three numbers drop. **HSV** separates them: hue (which colour), saturation (how pure), value (how bright). The shadow now changes only the value. So thresholding on hue is the standard way to pick out "everything green" under changing light.
+
+![Left, the colours of the Example and one more green: the angle is the hue, the distance from the centre the saturation. Right, that green in light and in shade: $R, G, B$ are halved, $H$ and $S$ stay.](figure:light_and_shade)
 
 For a pixel with $R, G, B$ in $[0, 1]$, let $\mathrm{mx} = \max(R, G, B)$, $\mathrm{mn} = \min(R, G, B)$, $d = \mathrm{mx} - \mathrm{mn}$:
 
@@ -42,4 +46,6 @@ solve(np.array([[[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [0.5, 0.5, 0.5]]]))
 
 ## Note
 
-Compute all three hue formulas for every pixel, then choose with `np.where` (or boolean masks). Python's `%` and numpy's `np.mod` return a non-negative result for a positive divisor, which is exactly what the R case needs.
+A Python `if` for each pixel is slow on a large image; numpy can [choose for all pixels at once](concept:vectorized-conditionals).
+
+Python's `%` and numpy's `np.mod` return a non-negative result for a positive divisor, which is exactly what the R case needs. `np.fmod` keeps the minus sign.
