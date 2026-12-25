@@ -4,7 +4,7 @@ kind: reference
 title: v3 technical sketch (skill graph, variants, memory, answer kinds)
 summary: How v3 was sketched on 2026-12-10 (D-017, D-018, F-010, F-011), with what is built since and what is not.
 level: tech
-links: [D-017, D-018, D-027, F-010, F-011, W-027]
+links: [D-017, D-018, D-027, F-010, F-011]
 updated: 2026-12-26
 ---
 Written while proposing v3; the owner then picked the recommended option everywhere. Built parts point to where they are described now; the rest is still a sketch.
@@ -12,7 +12,7 @@ Written while proposing v3; the owner then picked the recommended option everywh
 ## Skill graph and roadmaps (F-010)
 
 - Built: one syllabus file per subject, prerequisites across subjects, blocks with a goal, reading and a gate. Format: `problems/SYLLABUS.md`; parser and checks: `judge/catalog.py`; page: `web/src/lib/server/roadmap.ts`.
-- To change under W-027: a level of stages above the blocks (D-027), a subject without stages (Bits & Bobs), and no tiers on CV topics and problems (D-026).
+- Since 2026-12-26 (PR 66): a level of stages above the blocks (D-027), a subject without stages (Bits & Bobs), no tiers (D-026).
 
 ## Variants (F-011)
 

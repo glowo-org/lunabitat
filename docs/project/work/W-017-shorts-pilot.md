@@ -5,7 +5,7 @@ title: Short questions (F-012), the bank goes on growing
 summary: 278 short questions, on 41 skills of the new maps; next, Opus writes for what the owner learns next.
 level: tech
 status: active
-links: [F-012, M-009, F-005, D-017, D-021, W-026, W-027]
+links: [F-012, M-009, F-005, D-017, D-021, W-026]
 updated: 2026-12-26
 ---
 **Goal**: F-012 option A. Serves F-005. Rules and who does what: `shorts/README.md`; format: `judge/shorts.py`; prompts: `problems/briefs/shorts-*.md`; page `/shorts`, proof sheet `/dev/shorts`; memory rules M-009.
@@ -15,7 +15,7 @@ updated: 2026-12-26
 **Next** (job 4 of W-026), by Opus 5.6 now that GPT is done, where pictures help:
 - what the owner learns next: `cross-product`, `elimination`, `determinant`, `matrix-inverse`, `rank-nullspace`; in CV `image-gradient`, `intensity-stretch`, `laplacian`, `homogeneous-coordinates`, `pinhole-camera`. Read production again first (solved problems, `short_reports`), over SSH, read-only.
 - A skill with a concept of its name in `concepts/` needs no `_summary.py`: now also `cross-product`, `elimination`, `matrix-inverse`, `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`.
-- The skills get new names with the new maps (D-027): what is written before goes over with the table of W-027.
+- The skills have the names of the new maps (D-027) since 2026-12-26; a question that moved keeps its numbers by `SEED`.
 
 **Models** (the owner, 2026-12-23): author and summaries Opus 5.6, high; who answers first and writes the hints Sonnet 5.6, high; reviewer and second reader Opus 5.6, xhigh. One agent, one job, one after the other. The page names only the model that wrote a question.
 
