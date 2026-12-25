@@ -53,4 +53,4 @@ If this checkpoint was harder than it should be, the practice problem for it is 
 
 ## Next
 
-One more frame, and what a matrix can still reach.
+One more frame and one more matrix: which vectors can it reach?

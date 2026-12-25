@@ -479,24 +479,27 @@ def pivot_columns(p, lang="en"):
     3, and those columns of the matrix itself (blue bands) are a basis of its column space."""
     d = _fifth(p)
     name = "$K$" if p["case"] == "landings" else "$T$"
-    left = matrix(d["M"], cols={c: "blue" for c in d["cols"]})
+    left = matrix(d["M"], cell=(52, 44), cols={c: "blue" for c in d["cols"]})
     zero_rows = [(i, j) for i in range(len(d["cells"]), 3) for j in range(3)]
-    right = matrix(d["U"], fills={c: "blue" for c in d["cells"]}, strong=d["cells"], dim=zero_rows)
+    right = matrix(d["U"], cell=(52, 44), fills={c: "blue" for c in d["cells"]}, strong=d["cells"], dim=zero_rows)
     return row(left, right, between="→", gap=48, captions=[name, _words(lang)["eliminated"]])
 
 
 def _beside_line(f, at, text, normal, others=(), lines=()):
-    """Where the label of a point on a slanted line goes, as `offset` and `anchor` for `label`: off
-    the line at a right angle, on one of its two sides, running away from it, so it never meets the
-    line. Of the two sides and two distances, the nearest one that is clearest of the other points
-    (`others`), of other segments (`lines`) and of the labels placed before, and then of the axes.
-    `normal` is a unit normal of the line on the page (y down). `Plane.place` knows no line to stay
-    beside; the box goes where `place` keeps its own, so later labels stay off this one."""
+    """Where the label of a point on a slanted line goes, as `offset` and `anchor` for `label`: on one
+    of the two sides of the line, off it at a right angle and running away from it, or straight above
+    or below the point (a little aside, too), so far that its box stays off the line. Of these spots,
+    the nearest one that is clearest of the other points (`others`), of other segments (`lines`) and of
+    the labels placed before, and then of the axes. `normal` is a unit normal of the line on the page
+    (y down). `Plane.place` has eight fixed directions, and on a flat line near the centre all its
+    clear ones lie across an axis; the box goes where `place` keeps its own, so later labels stay off
+    this one."""
     X, Y = f.px(at)
     ox, oy = f.px((0, 0))
     w, h = 7.6 * len(text.replace("_", "")) + 4, 16.0
     taken = f.__dict__.setdefault("_taken", [])
-    dots = [f.px(q) for q in others]
+    points = [f.px(q) for q in others]
+    dots = list(points)
     for a, b in lines:
         (x0, y0), (x1, y1) = f.px(a), f.px(b)
         n = max(2, int(math.hypot(x1 - x0, y1 - y0) / 5))
@@ -507,21 +510,31 @@ def _beside_line(f, at, text, normal, others=(), lines=()):
         dy = max(other[1] - box[3], box[1] - other[3], 0)
         return math.hypot(dx, dy)
 
-    best = None
+    spots = []                                                   # (x, y, anchor), from the point
     for dist in (14, 26):
-        for side in (1, -1):
-            nx, ny = side * normal[0], side * normal[1]
-            anchor = "start" if nx > 0 else "end"
-            dx = max(abs(nx) * dist, 7) * (1 if nx > 0 else -1)      # sideways by 7 px at least
-            x0 = X + dx - (w if anchor == "end" else 0)
-            box = (x0, Y + ny * dist - h / 2, x0 + w, Y + ny * dist + h / 2)
-            hard = min([gap(box, b) or -30 for b in taken] + [gap(box, (x, y, x, y)) for x, y in dots]
-                       + [box[0] - 3, box[1] - 3, f.width - 3 - box[2], f.height - f.pad - box[3]])
-            # a label along the x axis is struck through, one across the y axis only cut once
-            along, across = gap(box, (0, oy, f.width, oy)), gap(box, (ox, 0, ox, f.height))
-            score = min(hard, 8.0) + 0.5 * min(along, 8.0) + 0.2 * min(across, 8.0)
-            if best is None or score > best[0] + 1e-9:
-                best = (score, box, (dx, ny * dist), anchor)
+        for nx, ny in (normal, (-normal[0], -normal[1])):
+            side = 1 if nx > 0 else -1
+            spots.append((side * max(abs(nx) * dist, 7), ny * dist, "start" if nx > 0 else "end"))   # sideways by 7 px at least
+    slope = -normal[0] / normal[1] if abs(normal[1]) > 0.7 else None
+    if slope is not None:                                        # a flat line: above and below it there is room
+        for aside in (0, 10, -10, 20, -20):
+            for side in (1, -1):
+                spots.append((aside, slope * aside + side * (abs(slope) * w / 2 + h / 2 + 5), "middle"))
+
+    best = None
+    for dx, dy, anchor in spots:
+        x0 = X + dx - {"start": 0, "middle": w / 2, "end": w}[anchor]
+        box = (x0, Y + dy - h / 2, x0 + w, Y + dy + h / 2)
+        hard = min([gap(box, b) or -30 for b in taken] + [gap(box, (x, y, x, y)) for x, y in dots]
+                   + [box[0] - 3, box[1] - 3, f.width - 3 - box[2], f.height - f.pad - box[3]])
+        own = gap(box, (X, Y, X, Y))
+        # a label along the x axis is struck through, one across the y axis only cut once
+        along, across = gap(box, (0, oy, f.width, oy)), gap(box, (ox, 0, ox, f.height))
+        score = min(hard, 8.0) + 0.5 * min(along, 8.0) + 0.2 * min(across, 8.0)
+        if own + 6 > min([gap(box, (x, y, x, y)) for x, y in points] + [99.0]):   # it would read as the other point's
+            score -= 20
+        if best is None or score > best[0] + 1e-9:
+            best = (score, box, (dx, dy), anchor)
     taken.append(best[1])
     return {"offset": best[2], "anchor": best[3]}
 
@@ -552,7 +565,7 @@ def along_the_line(p, lang="en"):
     third one is the k that the system reaches."""
     d = _fifth(p)
     src = [tuple(q) for q in p["third"]["src"]]
-    f = _plane(src, 360, high=30, low=9, clear=84)       # room for a label beside the outermost points
+    f = _plane(src, 420, high=30, low=9, clear=72)       # room for a label beside the outermost points
     f.line((0, 0), src[0], "green", width=2)
     values = list(d["b"]) + [d["k"]]
     for q in src:
@@ -570,7 +583,12 @@ def reached_line(p, lang="en"):
     d = _fifth(p)
     fl = lambda q: tuple(float(v) for v in q)
     h, reached = fl(d["h"]), (float(d["at"]), float(d["k"]))
-    f = _plane([h, reached], 320, high=30, low=5, clear=84)
+    for clear in (72, 90, 110):                       # the first frame whose axis names the line does not run through
+        f = _plane([h, reached], 400, high=30, low=5, clear=clear)
+        (x0, y0), (x1, y1) = (f.px(q) for q in f.visible(h, reached))
+        dots = [(x0 + (x1 - x0) * i / 80, y0 + (y1 - y0) * i / 80) for i in range(81)]
+        if all(math.hypot(x - n[0], y - n[1]) > 14 for n in f._axis_names() if n for x, y in dots):
+            break
     f.line(h, reached, "purple", width=2)
     column = _column(f, d["at"], top=reached[1] < (f.y0 + f.y1) / 2)      # its name at the end far from the point
     f.point(h, color="purple", r=3.6)

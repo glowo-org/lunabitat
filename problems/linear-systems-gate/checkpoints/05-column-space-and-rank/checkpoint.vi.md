@@ -4,7 +4,7 @@ label_reach: "Một cơ sở của không gian cột của {% if case == 'landin
 label_k: "{% if case == 'landings' %}Giá trị duy nhất của $k$ để $K r = {{ third.rhs | tex }}$ có nghiệm{% else %}Giá trị duy nhất của $k$ để $T$ chạm tới vectơ $({{ third.at }}, k, 1)$, tức điểm $({{ third.at }}, k)$ của ảnh ra{% endif %}"
 ---
 {% if case == "landings" -%}
-Thêm một khung hình nữa, bộ so khớp lại trả về ba cặp điểm khớp, nhưng nó đã làm mất giá trị $x'$ của cặp thứ ba. Các điểm nguồn của chúng là
+Một khung hình sau đó, bộ so khớp lại trả về ba cặp điểm khớp, nhưng lần này nó làm mất giá trị $x'$ của cặp thứ ba. Các điểm nguồn của chúng là
 
 $$
 ({{ third.src[0] | join(", ") }}) \qquad ({{ third.src[1] | join(", ") }}) \qquad ({{ third.src[2] | join(", ") }})
@@ -25,7 +25,7 @@ $$
 - Một **cơ sở của không gian cột** (basis of the column space) của $K$. Viết mỗi vectơ trên một hàng riêng, các thành phần cách nhau bằng dấu cách. Cơ sở có bao nhiêu vectơ cũng là một phần của đáp án, và cơ sở nào của đúng không gian đó cũng được chấp nhận.
 - Hệ có nghiệm với đúng một giá trị của $k$. Hãy cho biết giá trị $k$ đó.
 {%- else -%}
-Thêm một khung hình nữa, bộ ước lượng lại trả về một phép biến dạng. Thêm hàng $(0, 0, 1)$ vào dưới hai hàng của nó, ta được ma trận
+Một khung hình sau đó, bộ ước lượng lại trả về một phép biến dạng. Thêm hàng $(0, 0, 1)$ vào dưới hai hàng của nó, ta được ma trận
 
 $$
 T = {{ third.matrix | tex }}

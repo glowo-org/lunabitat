@@ -53,4 +53,4 @@ Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho 
 
 ## Tiếp theo
 
-Thêm một khung hình nữa, và những gì một ma trận vẫn còn chạm tới được.
+Thêm một khung hình, thêm một ma trận: nó chạm tới được những vectơ nào?
