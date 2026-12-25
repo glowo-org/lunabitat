@@ -549,7 +549,11 @@ def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limit
     first_wa: tuple[int, str] | None = None
     current = None  # (test index, wall clock deadline)
     deadline = time.monotonic() + grace
-    buf = ""
+    # Several messages can arrive while a test is being checked. All of them are taken off the pipe at
+    # once and handled in turn before the next wait: a message left in a buffer would not wake
+    # select, and a slow test would run against the deadline of the test before it.
+    waiting: list[bytes] = []
+    partial = b""
 
     def finish(verdict: str, **extra) -> dict:
         if proc.poll() is None:
@@ -559,7 +563,7 @@ def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limit
 
     while True:
         timeout = deadline - time.monotonic() if deadline else None
-        if timeout is not None and timeout <= 0:
+        if not waiting and timeout is not None and timeout <= 0:
             if current is not None:
                 peak = _peak_mb(proc.pid)
                 if peak > float(problem["mem_mb"]):
@@ -568,16 +572,18 @@ def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limit
                 results.append({"test": current, "verdict": "TLE", "time": limits[current] if limits else None})
                 return finish("TLE", failed_test=current)
             return finish("RTE", failed_test=0, detail="the solution took too long to load")
-        events = sel.select(timeout)
-        if not events:
+        if not waiting:
+            if not sel.select(timeout):
+                continue
+            chunk = os.read(proc.stdout.fileno(), 65536)
+            if not chunk:
+                break
+            *waiting, partial = (partial + chunk).split(b"\n")
             continue
-        chunk = proc.stdout.readline()
-        if chunk == "":
-            break
-        buf = chunk.strip()
-        if not buf:
+        line = waiting.pop(0).strip()
+        if not line:
             continue
-        msg = json.loads(buf)
+        msg = json.loads(line)
         i = msg["test"]
         if msg["status"] == "start":
             current = i

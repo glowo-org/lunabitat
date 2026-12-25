@@ -1,7 +1,7 @@
 ---
 title: A Fit That Must Not Square
 subject: linalg
-rating: 1500
+rating: 1400
 tags: [linear-algebra, least-squares, vectorization]
 similar: [what-a-fit-can-reach, best-fit-by-hand, straighten-a-frame, lu-partial-pivoting, homography-dlt, lucas-kanade]
 skills: [qr-least-squares]

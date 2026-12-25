@@ -32,4 +32,4 @@ If this checkpoint was harder than it should be, the practice problem for it is 
 
 With this gate accepted, the block *Least squares* is behind you.
 
-The next block is *Eigenvalues and eigenvectors*. They say, from the matrix $A^\top A$ alone, whether a window can be tracked at all. *Harris Corner Response* is built on that idea.
+The next block is *Eigenvalues and eigenvectors*, and it starts with *Directions That Stay*. Eigenvalues say, from the matrix $A^\top A$ alone, whether a window can be tracked at all. *Harris Corner Response* is built on that idea.

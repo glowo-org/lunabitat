@@ -25,4 +25,4 @@ updated: 2026-12-22
 3. Bài đã có trên prod: chữ không quá 1,5 lần bản đó; một hình, nhiều nhất hai, chỉ vẽ trọng tâm. Bài mới thì cân nhắc sao cho phù hợp.
 4. Thuật toán giải được bài (Andrew, bọc quà) được nhắc tên; phần giải nghĩa chỉ mở sau khi bài được AC.
 
-Bạn duyệt bản thí điểm hai bài ngày 2026-12-22. Khái niệm mở ở panel bên phải thay cho cửa sổ nổi; bố cục ở F-014. 13 bài đại số tuyến tính bạn đã duyệt giữ nguyên; bạn đổi ý này tối 2026-12-22: chúng cũng cần viết gọn, thử ba bài trước (W-023).
+Bạn duyệt bản thí điểm hai bài ngày 2026-12-22. Khái niệm mở ở panel bên phải thay cho cửa sổ nổi; bố cục ở F-014. 13 bài đại số tuyến tính bạn đã duyệt giữ nguyên; bạn đổi ý này tối 2026-12-22: chúng cũng cần viết gọn, thử ba bài trước. Cả 25 bài xong ngày 2026-12-25 (PR 62).

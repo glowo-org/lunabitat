@@ -63,6 +63,7 @@ gate: least-squares-gate
 
 goal: find and interpret eigenvalues and eigenvectors, diagonalise to take powers, and read a symmetric matrix as an ellipse.
 read: 3Blue1Brown "Eigenvectors and eigenvalues", "A quick trick for computing eigenvalues"; 18.06 lectures 21–22, 25–27.
+gate: eigen-gate
 
 - eigenpairs: eigenvalues and eigenvectors; the characteristic polynomial of small matrices · after: determinant, rank-nullspace
 - diagonalization: A = VΛV⁻¹, matrix powers, linear recurrences and Markov chains · after: eigenpairs, change-of-basis
@@ -74,6 +75,7 @@ read: 3Blue1Brown "Eigenvectors and eigenvalues", "A quick trick for computing e
 
 goal: decompose any matrix as rotate, scale, rotate, approximate it with low rank, and solve homogeneous and ill-conditioned problems with it.
 read: 18.06 lecture 29; 18.065 lectures 6–9.
+gate: svd-gate
 
 - svd: A = UΣVᵀ as rotate, scale, rotate; singular values from AᵀA · after: symmetric-eigen
 - low-rank-approximation: the truncated SVD as the best rank-k approximation (Eckart–Young) · after: svd
@@ -85,6 +87,7 @@ read: 18.06 lecture 29; 18.065 lectures 6–9.
 
 goal: summarise a point cloud by its covariance, find its principal directions, and whiten it.
 read: Shlens, *A tutorial on principal component analysis* (https://arxiv.org/abs/1404.1100).
+gate: pca-gate
 
 - covariance-matrix: centring data, and the covariance matrix as an ellipse · after: quadratic-forms, transpose
 - pca: principal components by eigendecomposition or SVD; explained variance · after: covariance-matrix, svd

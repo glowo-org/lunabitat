@@ -2,15 +2,26 @@
 id: W-026
 kind: work
 title: What the owner wants next, in order (2026-12-24)
-summary: Four jobs in the owner's order - finish the other linear-algebra problems (W-023), widen linear algebra, more Shorts by GPT and then Opus (W-017), roadmaps for signals, calculus, ML and probability with a look at misplaced CV skills.
+summary: Jobs 1 and 2 are done, the 16 problems of eigen, SVD and PCA wait on their branch for the owner's yes to a PR; then Shorts by Opus, then roadmaps for the other subjects.
 level: tech
 status: active
-links: [W-023, W-017, D-016, D-019, F-010]
-updated: 2026-12-24
+links: [W-017, W-021, D-016, D-019, D-022, F-010, F-015]
+updated: 2026-12-25
 ---
-Set by the owner on 2026-12-24, to start after a compaction, in this order. Tell the owner which brief is used before each batch; ask before pushing.
+Set by the owner on 2026-12-24, in this order; on 2026-12-25, before a compaction: "go on with W-026". Tell the owner which brief is used before each batch; ask before pushing. **Back to 3 agents at once** (the 8 were for the 22 problems), one reviewer at a time.
 
-1. **Finish the linear-algebra problems** before they go online: done, W-023; PR 62 waits for the owner to merge it.
-2. **Widen linear algebra**: the blocks `eigen` (5 skills), `svd` (5, of which only `svd-least-squares` has problems, two of CV) and `pca` (3) are empty and have no gate. M-007: Fable proposes ideas, the owner picks, Fable composes with `problems/briefs/compose.md`. That brief predates D-022: first propose the lines it lacks (short pages, the goal in the opening, concepts linked, hints), and wait for a yes.
-3. **More Shorts** (W-017): GPT first, Opus only after GPT is done. The prompts for GPT are ready.
+1. **Done** (PR 62, merged 2026-12-25): every linear-algebra problem is short, with concepts, hints and new Vietnamese. Deployed, with PR 63.
+2. **Done 2026-12-25, on the branch `claude/linalg-eigen`: linear algebra is widened.** 16 new problems that the owner picked: `eigen` (four and `eigen-gate`), `svd` (five and `svd-gate`), `pca` (three by hand, `eigen-patches` in code, and `pca-gate`). Each in both languages, reviewed, with reviewed hints where a problem has steps and is no gate. With them: five concepts (`eigenpairs`, `structure-tensor`, `symmetric-eigen`, `quadratic-forms`, `svd`), ellipses in `draw.py`, a judge that no longer times out a correct solution after fast tests, `proof-sheet.mjs` that cleans up after itself, `response-curve-fit` at 1400. The whole bank is verified, every new problem walked through the web. **The PR waits for the owner's yes.** Prompts, reports and reviews: `data/drafts/blocks-6-8/` (`agents.txt` says who did what). The owner chose the situations of each batch before it was composed; 5 agents at once was for this job only: 3 again now.
+3. **More Shorts** by Opus (W-017): GPT's part is done, so this may start; the owner put it after job 2.
 4. **Propose roadmaps** (blocks and skills, `problems/SYLLABUS.md`) for signals and systems, calculus, ML, probability and statistics: a proposal in the owner's language, by D-016 (what CV needs comes first), then their choice. **With it, look through `problems/syllabus/cv.md`** for skills or blocks that belong to ML or another subject. To look at first: the block `learning` (`linear-classifier`, `backprop`, `training-loop`, `generalization`), `kmeans`, the scores of `evaluation` (ML); the block `frequency`, `cross-correlation`, `separable-filter` (signals). Precedent: `least-squares`, `svd-least-squares` and `pca` moved from CV to `linalg` with their ids, and the CV problems that train them count in both.
+
+**Waits for the owner** (asked 2026-12-25, no answer yet, nothing hangs on it)
+- Two lines for the approved briefs, learnt from the 22 problems: (a) `shorten-steps.md` and its review: 3D figures were seen from behind in four problems, which shows a left-hand rule: check the side with numbers (`draw.View(turn, tilt).page`); (b) `shorten-steps.md`: writers cut briefs to a third and the method with them: two thirds is the aim, and a step nobody can start is worse than one sentence too many. The prompt for a gate (`data/drafts/linalg-batch-7/1-*.md`, model `problems/vectors-gate/`) goes into `problems/briefs/` with them.
+- Branches that can go on their word: every merged `claude/*` and `gpt/*` on GitHub and here (`claude/linalg-last-four` too: its four problems are on `main` in their short form).
+- Lines for `compose.md` and `compose-review.md`, learnt from the 16 problems (what the reviewers found again and again; the prompts in `data/drafts/blocks-6-8/` already said most of it by hand): (a) a brief says what a thing is, never how it is had: formulas that leave only arithmetic go to the page after; (b) no typing example is an answer of any variant, up to sign; (c) try the lazy methods on every variant (a symmetric matrix where a transpose is asked, the mean direction, the farthest sample, equal diagonal entries); (d) a sentence with a count or a comparison is checked by a script on all variants; (e) the taken numbers are read from the locks as committed.
+- The syllabus says `svd · after: symmetric-eigen`; the new problems use quadratic forms too: `after: symmetric-eigen, quadratic-forms`.
+- Helpers for `judge/draw.py` that several composers wrote for themselves (a window of shaded pixels with gradients, coloured squares and Lab colours, names set outside a ring, the lines of a small system): the list in `agents.txt`.
+
+**Remarks on the gates** come when the owner takes one: then all eight change alike.
+
+**Tools of the last job** (dev machine, git-ignored): `data/drafts/linalg-batch-<n>/` the prompts as sent, `agents.txt` in `-1/` who did what; `data/drafts/tools/`: `split-review.py` (a report from the transcript, one file per problem), `brief-sheet.py` (briefs without the pages after), `scan-pages.mjs` (every page for broken formulas), `terms.py` and `one-word.py` (Vietnamese terms), `verify-parts.sh`. To mend some day: `proof-sheet.mjs` takes a picture before the fonts are there now and then, and starts a browser for every page.
