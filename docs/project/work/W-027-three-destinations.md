@@ -2,7 +2,7 @@
 id: W-027
 kind: work
 title: Three destinations instead of one, and no tiers
-summary: The owner adds reinforcement learning for large models and generative modeling as destinations beside CV and drops the tiers; Fable and Opus each build all ten maps anew, in stages, blocks and skills, and the final maps are put together from both.
+summary: Three destinations, seven foundations and Bits & Bobs, in stages, blocks and skills, and no tiers; Fable and Opus built all maps anew, and the two sets are being merged.
 level: tech
 status: active
 links: [D-001, D-016, D-019, D-024, F-010, W-026]
@@ -25,7 +25,9 @@ updated: 2026-12-25
 - *Fable is better in*: the core of the foundations, cut finer and with everything one practises (transposes, orthogonal matrices, integrals), standard names one can look up, pretrained representations before detection, inverse problems.
 - *Neither has*: the classical image analysis of today's bank (thresholds, morphology, connected components, integral image, Hough, shape): 11 problems train nothing else; with the NumPy skills, 28 skills of today have no place, among them 12 with 90 short questions. Nor what a master's course may take for granted though no destination uses it (trees, support vector machines, recurrent networks, learning theory in Fable's).
 
-**Proposed to the owner, waits for the answer**: no second round; one agent merges by rules (stages and branches after Opus, core skills and names after Fable), another reviews. To choose: (1) classical image analysis as an optional stage of CV; (2) an optional stage of ML for what courses assume; (3) video and world models as a branch. Then: where the skills of today go, how the roadmap page shows stages, and the points under "What it touches". Nothing in `problems/syllabus/` changes before the final maps are approved.
+**The owner's choice** (2026-12-26): no second round; the two sets are merged (stages and branches after Opus, core skills and names after Fable), one agent merges, another reviews. **Classical image analysis stays, and what master's courses take for granted comes in, but not as optional stages: an eleventh subject in the manner of *Bits & Bobs* gathers such skills, without stages, related ones in groups. Skills that have no place on the main maps and are too good to drop may go there too. Video and world models are left out.**
+
+**Under way**: round 2, the merge (`data/drafts/maps-2/`). Rules set for it: an id of today that a problem or a short question uses is kept, so that no progress is lost; a block of today with a gate stays whole; nothing on the ten maps builds on Bits & Bobs. Then a review, then the owner. After the owner's yes: `problems/syllabus/`, the roadmap page (stages), and the points under "What it touches". Nothing in `problems/syllabus/` changes before.
 
 **Proposed in chat**: two new subjects, *deep learning* (cut out of ML: networks, training, attention, fine-tuning, running large models) and *language models* (tokens, autoregression, decoding, pretraining, instruction tuning); one small one, *tools* (NumPy, PyTorch), cut out of CV. No subject of their own, but blocks: sampling and Monte Carlo, Markov chains and random walks, latent variables (probability); differential equations, constraints (calculus). The basics of RL belong to the RL destination. Left out: control theory, game theory, measure theory, graphs.
 
