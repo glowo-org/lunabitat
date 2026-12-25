@@ -76,7 +76,8 @@ def _eval(node: ast.AST) -> float:
         return _UNARY[type(node.op)](_eval(node.operand))
     if isinstance(node, ast.BinOp) and type(node.op) in _BINARY:
         left, right = _eval(node.left), _eval(node.right)
-        if isinstance(node.op, ast.Pow) and (abs(right) > 64 or abs(left) > 1e6):
+        # a square of a long number is fine; a result of more than 300 digits is not (whole numbers never overflow)
+        if isinstance(node.op, ast.Pow) and (abs(right) > 64 or abs(left) > 1 and abs(right) * math.log10(abs(left)) > 300):
             raise AnswerError("a power is too large")
         return _BINARY[type(node.op)](left, right)
     if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _FUNCS
