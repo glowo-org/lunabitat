@@ -6,9 +6,9 @@ mem_mb: 6144
 samples: [0]
 sample_expected: false
 ---
-The most direct way to get coordinates out of a network is to ask for them. In **coordinate regression**, convolution layers turn the picture into feature maps, the last feature map is flattened into one long vector, and linear layers turn that vector into eight numbers: $x$ and $y$ of the four corners. The loss compares the eight outputs with the eight true numbers. The first deep networks for body pose and for face landmarks worked this way.
+The most direct way to get coordinates out of a network is to ask for them. In **coordinate regression**, convolution layers turn the picture into feature maps, the last feature map is flattened into one long vector, and linear layers turn that vector into eight numbers: $x$ and $y$ of the four corners. The loss compares them with the eight true numbers.
 
-It is almost the classifier of `linear-to-cnn`, with coordinates where the class scores were and one difference in the ending. That classifier pooled its last feature map into one number per feature, because it was asked *which glyph* and not *where*. Here the last feature map is flattened whole, so every cell of it gets weights of its own in the linear layer that follows.
+The classifier of *From a Linear Classifier to a CNN* pooled its last feature map into one number per feature, because it was asked *which glyph* and not *where*. Here the map is flattened whole, so every cell of it gets weights of its own in the linear layer that follows.
 
 ## Task
 
@@ -45,7 +45,7 @@ Three of the four corners are found: 7.0 is not within 6 pixels.
 
 ## Note
 
-- $x$ is the column and $y$ is the row, while numpy indexes a picture as `image[y, x]`. A network trained on the two in the wrong order learns without complaint and hands back every corner mirrored in the diagonal of the picture. Draw a few predictions on their pictures before you trust a number.
+- $x$ is the column and $y$ is the row, while numpy indexes a picture as `image[y, x]`. A network trained on the two in the wrong order learns without complaint. Draw a few predictions on their pictures before you trust a number.
 - Normalise the pictures before the first layer: subtract the mean of the training pixels and divide by their standard deviation. Whatever scale you train the coordinates on, return pixels.
 - This is a regression: the last layer has no activation after it, and the loss is a distance between numbers. L1, smooth L1 and the squared error all get past this bar.
 - The reference takes about 12 seconds per test on an idle GPU and finds about 97% of the corners. The bar is loose on purpose: this checkpoint is about getting a training pipeline for points to work from end to end.
