@@ -44,3 +44,10 @@ $$
 
 - Điểm ảnh của lối tắt với $A$: $x$ ở ô trên, $y$ ở ô dưới. Phân số thì gõ ở dạng phân số, chẳng hạn `9/7`.
 - Vectơ đơn vị với $B$: ba thành phần từ trên xuống dưới. Dấu nào cũng được. Thành phần có căn bậc hai thì cứ gõ nguyên dạng, chẳng hạn `2/sqrt(31)`.
+
+<!-- hints -->
+Với $B$: cứ để cả ba thành phần của $p$ là ẩn.
+
+<!-- hint -->
+Trong hệ của bạn, chỉ hai hàng đầu thì chưa đủ.
+<!-- /hints -->

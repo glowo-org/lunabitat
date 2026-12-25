@@ -12,7 +12,7 @@ $$
 
 ![Ba máy ảnh của bạn, với các đường ngắm (line of sight) đi qua điểm: máy ảnh 1 xanh dương, máy ảnh 2 cam, máy ảnh 3 xanh mòng két.](figure:three_units)
 
-Hai máy ảnh là đủ để tìm ra điểm. Hãy lấy máy ảnh 1 và 2, **cặp rộng**: hai đường ngắm của chúng cắt nhau theo góc ${{ k2.wide.angle }}°$. Hoặc lấy máy ảnh 1 và 3, **cặp hẹp**: hai đường ngắm của chúng cắt nhau theo góc chỉ ${{ k2.narrow.angle }}°$. Mỗi cặp có ma trận của nó, mỗi hàng là một máy ảnh:
+Hai máy ảnh là đủ để tìm ra điểm. Hãy lấy máy ảnh 1 và 2, **cặp rộng**: hai đường ngắm của chúng cắt nhau theo góc khoảng ${{ k2.wide.angle }}°$. Hoặc lấy máy ảnh 1 và 3, **cặp hẹp**: hai đường ngắm của chúng cắt nhau theo góc chỉ khoảng ${{ k2.narrow.angle }}°$. Mỗi cặp có ma trận của nó, mỗi hàng là một máy ảnh:
 
 $$
 A_{\text{wide}} = {{ k2.wide.A | tex }} \qquad A_{\text{narrow}} = {{ k2.narrow.A | tex }}
@@ -28,4 +28,11 @@ Rồi một số đọc (reading) bị sai: máy ảnh 3 đọc dư ${{ k2.eps }
 - $\kappa(A_{\text{narrow}})$.
 - Điểm của cặp hẹp dời đi bao xa: độ dài của $\delta X$ với sai số $\delta b = (0,\ {{ k2.eps }})$.
 
-Mỗi đáp án là một số nguyên, một phân số hoặc một số thập phân.
+Mỗi đáp án là một số nguyên, một phân số hoặc một số thập phân, và phải chính xác. Hai góc ở trên đã được làm tròn: đừng dùng chúng để tính.
+
+<!-- hints -->
+Với hai số $\kappa$: các hàng có độ dài 1. Tích nào dùng được điều đó?
+
+<!-- hint -->
+$A$ và $A^\top$ có cùng các trị kỳ dị.
+<!-- /hints -->

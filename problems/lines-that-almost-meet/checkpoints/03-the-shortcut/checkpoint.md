@@ -47,3 +47,10 @@ $$
 
 - The pixel of the shortcut for $A$: $x$ in the top box, $y$ in the bottom box. Type a fraction as a fraction, such as `9/7`.
 - The unit vector for $B$: three entries from top to bottom. Either sign passes. Type an entry with a square root as it is, for example `2/sqrt(31)`.
+
+<!-- hints -->
+For $B$: keep all three entries of $p$ unknown.
+
+<!-- hint -->
+In your system, the first two rows are not enough.
+<!-- /hints -->

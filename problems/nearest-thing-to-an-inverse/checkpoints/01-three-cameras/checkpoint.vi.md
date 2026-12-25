@@ -23,3 +23,10 @@ Các máy ảnh của bạn nhìn theo ba hướng khác nhau, nên hệ này c�
 
 - $A^+$: hai hàng, mỗi hàng ba phần tử. Hầu hết các phần tử là phân số: gõ phân số như `5/11`.
 - Điểm $A^+ b$: $x$ ở ô trên, $y$ ở ô dưới.
+
+<!-- hints -->
+Khi $X$ đứng một mình, cái gì đứng trước $b$?
+
+<!-- hint -->
+Cái gì hoàn tác ma trận đứng trước $X$?
+<!-- /hints -->

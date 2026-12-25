@@ -41,3 +41,7 @@ $$
 - $\kappa(A^\top A)$. Nếu có từ ba máy ảnh trở lên, bạn sẽ dùng bình phương tối thiểu (least squares), và hệ phương trình chuẩn (normal equations) chứa $A^\top A$ ở chỗ của $A$. Vì vậy số điều kiện của nó cũng quan trọng.
 
 Mỗi đáp án là một số nguyên, một phân số hoặc một số thập phân.
+
+<!-- hints -->
+Với $\kappa(A^\top A)$: $A^\top A$ làm gì với mỗi $v_i$?
+<!-- /hints -->

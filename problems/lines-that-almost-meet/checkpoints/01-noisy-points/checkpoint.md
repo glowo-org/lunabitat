@@ -43,3 +43,10 @@ A line through all four points would have $Dn = 0$. Your points allow that for $
 
 - The line as $(a, b, c)$ with $a^2 + b^2 = 1$, in the coordinates of the image: $a$ in the top box, $c$ in the bottom box. Either sign passes, because $(a, b, c)$ and $(-a, -b, -c)$ are the same line. Type an entry with a square root as it is, for example `2/sqrt(31)` or `-45/sqrt(31)`.
 - The sum of the four squared distances, over all lines through $\bar P$: its smallest value in the top box, its largest value in the bottom box.
+
+<!-- hints -->
+What does $D$ do to the circle of unit vectors $n$?
+
+<!-- hint -->
+Which $2 \times 2$ matrix knows every $\lVert Dn \rVert$?
+<!-- /hints -->

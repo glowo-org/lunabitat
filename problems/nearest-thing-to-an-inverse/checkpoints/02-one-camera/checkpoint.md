@@ -23,3 +23,10 @@ You may use one fact: the shortest point is a mix of the two rows of $P$, so $X 
 
 - $P^+$: three rows of two entries. Type a fraction as `5/11`.
 - The point $P^+ p$: $x$ in the top box, $y$ in the middle, $z$ in the bottom box.
+
+<!-- hints -->
+What must the camera report for $P^\top c$?
+
+<!-- hint -->
+Which matrix takes $p$ to $c$? And $c$ to $X$?
+<!-- /hints -->

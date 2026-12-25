@@ -35,3 +35,10 @@ Ma trận $G = A^\top A$ có ba hàng, nên các trị riêng (eigenvalue) của
 - $G$: ba hàng, mỗi hàng ba ô, từng phần tử như khi viết trên giấy.
 - Điểm ảnh: $x$ ở ô trên, $y$ ở ô dưới. Phân số thì gõ ở dạng phân số, chẳng hạn `9/7`.
 - $Ap$ với vectơ đơn vị $p$: bốn số, cho $l_1$ đến $l_4$ từ trên xuống dưới. Thành phần có căn bậc hai thì cứ gõ nguyên dạng, chẳng hạn `2/sqrt(31)`. Dấu nào cũng được, vì $p$ và $-p$ đại diện cho cùng một điểm ảnh.
+
+<!-- hints -->
+Với các điểm có nhiễu, $n$ là gì của $D^\top D$?
+
+<!-- hint -->
+Biết trị riêng rồi, hệ phương trình nào cho ra $p$?
+<!-- /hints -->

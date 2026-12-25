@@ -5,7 +5,7 @@ fields: [Ap, X, d]
 up_to_d: scale
 label_Ap: "The pseudo-inverse $A^+$ of $A = {{ S | tex }}$: two rows of three entries"
 label_X: "The point $A^+ b$ for $b = {{ r | tex }}$: $x$ in the top box, $y$ in the bottom box"
-label_d: "A direction $d$ of the scene, not the zero vector, that is at a right angle to $A^+ b$ whatever the readings $b$ are: $x$ in the top box. Any length passes"
+label_d: "A direction $d$ of the scene, not the zero vector, that is at a right angle to $A^+ b$ whatever the readings $b$ are: $x$ in the top box, $y$ in the bottom box. Any length passes"
 ---
 Back to the view from above, and to three cameras. This time they stand side by side and all look the same way. A camera with more zoom has a longer row: its reading changes faster from one line of sight to the next.
 
@@ -35,3 +35,10 @@ $$
 - $A^+$: two rows of three entries. Every entry is a fraction, without a square root: type one as `3/70`.
 - The point $A^+ b$: $x$ in the top box, $y$ in the bottom box.
 - A direction $d$ of the scene that $A^+$ never answers with: a vector $d$, not the zero vector, with $d \cdot (A^+ b) = 0$ for every $b$. Any length and either sign pass.
+
+<!-- hints -->
+How many singular values of $A$ are not 0?
+
+<!-- hint -->
+$A$ is one column times one row.
+<!-- /hints -->

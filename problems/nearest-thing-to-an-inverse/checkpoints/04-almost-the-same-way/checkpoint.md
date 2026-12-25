@@ -35,3 +35,7 @@ Both answers are for the readings that came, $b$, not for $b_0$.
 - The cut answer, $V\,\Sigma^+_{\text{cut}}\,U^\top b$, in the same order.
 
 Each number is whole or has one digit after the point.
+
+<!-- hints -->
+What does $U^\top$ make of $b$?
+<!-- /hints -->

@@ -36,3 +36,10 @@ The new numbers are $x_i' = (x_i - t) / s$, and the matrix gets the rows $(x_i',
 - $\kappa$ of the raw matrix, with the rows $(x_i,\ 1)$. It is large and not a round number: type a decimal with at least six digits, or an expression with `sqrt(...)`. One of the two eigenvalues is tiny. If your calculator shows 0 for it, the calculator has run out of digits: find it in another way.
 - $\kappa$ after centring only, that is with $s = 1$.
 - The three normalised numbers $x_1'$, $x_2'$, $x_3'$, for the $s$ that brings $\kappa$ to exactly 1. They hold a root: type one as `-2/sqrt(11/3)`.
+
+<!-- hints -->
+What do the two eigenvalues multiply to?
+
+<!-- hint -->
+After centring, how long is each column?
+<!-- /hints -->

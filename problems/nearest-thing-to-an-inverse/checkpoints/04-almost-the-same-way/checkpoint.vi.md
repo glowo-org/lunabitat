@@ -33,3 +33,7 @@ Cả hai đáp án đều tính cho các số đọc nhận được, $b$, khôn
 - Đáp án đã cắt, $V\,\Sigma^+_{\text{cut}}\,U^\top b$, theo cùng thứ tự.
 
 Mỗi số là số nguyên hoặc có một chữ số sau dấu chấm.
+
+<!-- hints -->
+$U^\top$ biến $b$ thành gì?
+<!-- /hints -->

@@ -38,3 +38,10 @@ The matrix $G = A^\top A$ has three rows, so its eigenvalues are the roots of a 
 - $G$: three rows of three boxes, entry by entry as you would write it on paper.
 - The pixel: $x$ in the top box, $y$ in the bottom box. Type a fraction as a fraction, such as `9/7`.
 - $Ap$ for the unit vector $p$: four numbers, for $l_1$ to $l_4$ from top to bottom. Type an entry with a square root as it is, for example `2/sqrt(31)`. Either sign passes, because $p$ and $-p$ stand for the same pixel.
+
+<!-- hints -->
+For the noisy points, what was $n$ to $D^\top D$?
+
+<!-- hint -->
+With the eigenvalue known, which linear system gives $p$?
+<!-- /hints -->

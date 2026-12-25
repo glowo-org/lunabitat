@@ -43,3 +43,7 @@ $$
 - $\kappa(A^\top A)$. With three cameras or more you would use least squares, and the normal equations hold $A^\top A$ in the place of $A$. So its condition number matters too.
 
 Every answer is a whole number, a fraction or a decimal.
+
+<!-- hints -->
+For $\kappa(A^\top A)$: what does $A^\top A$ do to each $v_i$?
+<!-- /hints -->

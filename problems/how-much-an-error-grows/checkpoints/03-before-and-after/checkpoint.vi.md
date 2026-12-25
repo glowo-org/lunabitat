@@ -34,3 +34,10 @@ Các số mới là $x_i' = (x_i - t) / s$, và ma trận có các hàng $(x_i',
 - $\kappa$ của ma trận thô, với các hàng $(x_i,\ 1)$. Nó lớn và không phải là số tròn: gõ một số thập phân có ít nhất sáu chữ số, hoặc một biểu thức có `sqrt(...)`. Một trong hai trị riêng rất nhỏ. Nếu máy tính cầm tay của bạn hiện 0 cho nó, tức là máy đã hết chữ số: hãy tìm nó bằng cách khác.
 - $\kappa$ khi chỉ dời tâm, tức là với $s = 1$.
 - Ba số đã chuẩn hoá $x_1'$, $x_2'$, $x_3'$, với $s$ đưa $\kappa$ về đúng 1. Chúng có căn bậc hai: gõ như `-2/sqrt(11/3)`.
+
+<!-- hints -->
+Hai trị riêng nhân lại bằng gì?
+
+<!-- hint -->
+Dời tâm xong, mỗi cột dài bao nhiêu?
+<!-- /hints -->

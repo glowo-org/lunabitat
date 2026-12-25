@@ -14,7 +14,7 @@ $$
 
 ![Your three cameras with their lines of sight through the point: camera 1 is blue, camera 2 orange, camera 3 teal.](figure:three_units)
 
-Two cameras are enough to find the point. Take cameras 1 and 2, the **wide pair**: their lines of sight cross at ${{ k2.wide.angle }}°$. Or take cameras 1 and 3, the **narrow pair**: their lines of sight cross at only ${{ k2.narrow.angle }}°$. Each pair has its matrix, one camera per row:
+Two cameras are enough to find the point. Take cameras 1 and 2, the **wide pair**: their lines of sight cross at about ${{ k2.wide.angle }}°$. Or take cameras 1 and 3, the **narrow pair**: their lines of sight cross at only about ${{ k2.narrow.angle }}°$. Each pair has its matrix, one camera per row:
 
 $$
 A_{\text{wide}} = {{ k2.wide.A | tex }} \qquad A_{\text{narrow}} = {{ k2.narrow.A | tex }}
@@ -30,4 +30,11 @@ Then one reading goes wrong: camera 3 reads ${{ k2.eps }}$ too much, and camera 
 - $\kappa(A_{\text{narrow}})$.
 - How far the point of the narrow pair moves: the length of $\delta X$ for the error $\delta b = (0,\ {{ k2.eps }})$.
 
-Every answer is a whole number, a fraction or a decimal.
+Every answer is a whole number, a fraction or a decimal, and must be exact. The two angles above are rounded: do not compute with them.
+
+<!-- hints -->
+For the two $\kappa$: the rows have length 1. Which product uses that?
+
+<!-- hint -->
+$A$ and $A^\top$ have the same singular values.
+<!-- /hints -->

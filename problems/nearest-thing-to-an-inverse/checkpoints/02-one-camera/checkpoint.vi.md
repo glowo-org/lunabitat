@@ -21,3 +21,10 @@ Bạn được dùng một điều cho sẵn: điểm ngắn nhất là một t�
 
 - $P^+$: ba hàng, mỗi hàng hai phần tử. Gõ phân số như `5/11`.
 - Điểm $P^+ p$: $x$ ở ô trên, $y$ ở ô giữa, $z$ ở ô dưới.
+
+<!-- hints -->
+Với $P^\top c$, máy ảnh phải báo lại gì?
+
+<!-- hint -->
+Ma trận nào đưa $p$ tới $c$? Rồi $c$ tới $X$?
+<!-- /hints -->

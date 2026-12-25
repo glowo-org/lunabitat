@@ -40,3 +40,10 @@ Một đường thẳng qua cả bốn điểm sẽ có $Dn = 0$. Với các đi
 
 - Đường thẳng, viết là $(a, b, c)$ với $a^2 + b^2 = 1$, theo toạ độ của bức ảnh: $a$ ở ô trên cùng, $c$ ở ô dưới cùng. Dấu nào cũng được, vì $(a, b, c)$ và $(-a, -b, -c)$ là cùng một đường thẳng. Thành phần có căn bậc hai thì cứ gõ nguyên dạng, chẳng hạn `2/sqrt(31)` hay `-45/sqrt(31)`.
 - Tổng của bốn bình phương khoảng cách, xét mọi đường thẳng qua $\bar P$: giá trị nhỏ nhất ở ô trên, giá trị lớn nhất ở ô dưới.
+
+<!-- hints -->
+$D$ làm gì với đường tròn gồm các vectơ đơn vị $n$?
+
+<!-- hint -->
+Ma trận $2 \times 2$ nào cho biết mọi $\lVert Dn \rVert$?
+<!-- /hints -->

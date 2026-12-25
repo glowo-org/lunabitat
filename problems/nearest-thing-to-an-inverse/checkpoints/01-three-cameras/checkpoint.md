@@ -25,3 +25,10 @@ Your cameras look in three different directions, so this has one solution for ev
 
 - $A^+$: two rows of three entries. Most entries are fractions: type one as `5/11`.
 - The point $A^+ b$: $x$ in the top box, $y$ in the bottom box.
+
+<!-- hints -->
+What stands in front of $b$, once $X$ is alone?
+
+<!-- hint -->
+What undoes the matrix in front of $X$?
+<!-- /hints -->
