@@ -2,7 +2,7 @@
 id: W-017
 kind: work
 title: Short questions (F-012), the bank goes on growing
-summary: 278 short questions on 36 skills; the first 46 by Opus wait on their branch for the owner's yes to a PR; next, Opus writes for what the owner learns next.
+summary: 278 short questions on 36 skills; the first 46 by Opus are in a PR; next, Opus writes for what the owner learns next.
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021, W-026]
@@ -17,7 +17,7 @@ updated: 2026-12-25
 - what the owner learns next: `cross-product`, `elimination`, `determinant`, `matrix-inverse`, `rank-nullspace`; in CV `image-gradient`, `intensity-stretch`, `laplacian`, `homogeneous-coordinates`, `pinhole-camera`. Read production again first (solved problems, `short_reports`), over SSH, read-only.
 - A skill with a concept of its name in `concepts/` needs no `_summary.py`: now also `cross-product`, `elimination`, `matrix-inverse`, `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`.
 
-**Done 2026-12-25** on the branch `claude/shorts-opus-1`: the first line of that list, 46 questions by two Opus authors, with hints, four summaries and three widgets, reviewed and read a second time, all answered through the dev web. The briefs as sent, with every report: `data/drafts/shorts-opus-1/`. **Its PR waits for the owner's yes.** The reviewers' briefs stay as they were: that a question explains every concept its reader may not have met is in `shorts/README.md`, which they read (the owner, 2026-12-25). Left as seen: `color-segmentation/rule-for-a-mixed-colour` is yellow in 6 of 12 versions, `image-pyramid/one-level-in-code` has its last line wrong in 3 of 6.
+**Done 2026-12-25** on the branch `claude/shorts-opus-1`: the first line of that list, 46 questions by two Opus authors, with hints, four summaries and three widgets, reviewed and read a second time, all answered through the dev web. The briefs as sent, with every report: `data/drafts/shorts-opus-1/`. Its PR is open (the owner's yes, 2026-12-25). The reviewers' briefs stay as they were: that a question explains every concept its reader may not have met is in `shorts/README.md`, which they read (the owner, 2026-12-25). Left as seen: `color-segmentation/rule-for-a-mixed-colour` is yellow in 6 of 12 versions, `image-pyramid/one-level-in-code` has its last line wrong in 3 of 6.
 
 **Models** (the owner, 2026-12-23): author and summaries Opus 5.6, high; who answers first and writes the hints Sonnet 5.6, high; reviewer and second reader Opus 5.6, xhigh. One agent, one job, one after the other. The page names only the model that wrote a question.
 
