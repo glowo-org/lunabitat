@@ -63,6 +63,7 @@ gate: least-squares-gate
 
 goal: find and interpret eigenvalues and eigenvectors, diagonalise to take powers, and read a symmetric matrix as an ellipse.
 read: 3Blue1Brown "Eigenvectors and eigenvalues", "A quick trick for computing eigenvalues"; 18.06 lectures 21–22, 25–27.
+gate: eigen-gate
 
 - eigenpairs: eigenvalues and eigenvectors; the characteristic polynomial of small matrices · after: determinant, rank-nullspace
 - diagonalization: A = VΛV⁻¹, matrix powers, linear recurrences and Markov chains · after: eigenpairs, change-of-basis
