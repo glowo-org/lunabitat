@@ -2,9 +2,9 @@
 id: W-027
 kind: work
 title: Three destinations instead of one, and no tiers
-summary: The owner adds reinforcement learning for large models and generative modeling as destinations beside CV and drops the tiers; the roadmap is being talked over, nothing is changed yet.
+summary: The owner adds reinforcement learning for large models and generative modeling as destinations beside CV and drops the tiers; Fable and Opus each build all ten maps anew, in stages, blocks and skills, and the final maps are put together from both.
 level: tech
-status: blocked
+status: active
 links: [D-001, D-016, D-019, D-024, F-010, W-026]
 updated: 2026-12-25
 ---
@@ -12,7 +12,14 @@ updated: 2026-12-25
 
 **The owner, the same day**: "large models" means image generators too, not language models alone. So the two new destinations meet: tuning an image generator by rewards.
 
-**Blocked on**: the owner's yes to the set of subjects and to the outline of the two destinations, both made in chat (below).
+**The owner, later that day** (what was proposed below is agreed, but for the tools)
+- Two more foundations: *deep learning* and *language models*. So ten subjects: three destinations (CV, RL for large models, generative modeling) and seven foundations (linear algebra, calculus, probability, signals, ML, deep learning, language models).
+- **No subject for tools**: NumPy and PyTorch are learnt on the way in the other subjects; questions on how the tools work may join the Shorts later.
+- The destinations lead into **research**: from the foundations to the core of what research works on.
+- Every subject is cut into large **stages** (chặng), under them blocks, under those skills. From basic to advanced; after that stages that go deeper, turn into one niche of research, or cross several subjects.
+- **Two agents, Fable 5.2 and Opus 5.6, effort xhigh, each build the full map of every subject, CV and linear algebra too, from nothing: they do not read the maps there are.** Perhaps a second round with the same two, if the brief has to change. Then the final maps are put together and everything is brought up to date.
+
+**Under way**: round 1. Brief, checker and results: `data/drafts/maps-1/` (git-ignored). Nothing in `problems/syllabus/` changes before the final maps are approved. To settle when they are put together: where the skills of today go (ids that problems, shorts and concepts use, those of the topic `numpy` among them), how the roadmap page shows stages, and the points under "What it touches".
 
 **Proposed in chat**: two new subjects, *deep learning* (cut out of ML: networks, training, attention, fine-tuning, running large models) and *language models* (tokens, autoregression, decoding, pretraining, instruction tuning); one small one, *tools* (NumPy, PyTorch), cut out of CV. No subject of their own, but blocks: sampling and Monte Carlo, Markov chains and random walks, latent variables (probability); differential equations, constraints (calculus). The basics of RL belong to the RL destination. Left out: control theory, game theory, measure theory, graphs.
 
