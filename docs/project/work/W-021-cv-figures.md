@@ -19,7 +19,7 @@ updated: 2026-12-26
 - A claim about how something works in a prompt gets copied into a page: check it first (two were wrong, on homogeneous coordinates and on RANSAC; writer and reviewer caught them).
 - Afterwards: read the Vietnamese ("hãy tìm", not "hãy cho"; "toạ độ"; "điểm ảnh"), add `reviewer:`, verify, `e2e-problems.mjs`, press every link signed out, one commit per problem.
 
-**Under way** (branch `claude/cv-short`, cut from `claude/roadmaps`; prompts, reports and state in `data/drafts/cv-short/`, `agents.txt` first): 15 problems without training that the owner has not solved, easiest first, with `shorten.md` in batches of five; then the seven that train a model, with `shorten-steps.md` where they have checkpoints (all but `mlp-backprop`); then the 22 already solved. At most 3 agents at once, one reviewer at a time. Commits stay here until the owner says push.
+**Under way** (branch `claude/cv-short`, cut from `claude/roadmaps`; prompts, reports and state in `data/drafts/cv-short/`, `agents.txt` first): 15 problems without training that the owner has not solved, easiest first, with `shorten.md` in batches of five; then the seven that train a model, with `shorten-steps.md` where they have checkpoints (all but `mlp-backprop`); then the 22 already solved. At most 5 agents at once for this work (the owner, 2026-12-26; 3 elsewhere), one reviewer at a time. Commits stay here until the owner says push.
 
 **Asked, no answer yet** (my proposal in brackets):
 0. To ask before the next batch: `shorten.md` still says that what a much easier problem teaches is named without a link; the owner's word on `rows-and-transposes` suggests an exception for what the page says one needs to know [add it].
