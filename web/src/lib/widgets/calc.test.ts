@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { type Box, gaussian, hsv, inWindow, maxPool, moments, nearest, overlap, place, redness, shiftedSlices, source, split, table, windowCount, windowValues } from './calc.ts';
+import { type Box, gaussian, halve, hsv, inWindow, maxPool, moments, nearest, overlap, place, redness, shiftedSlices, source, split, stripes, table, windowCount, windowValues } from './calc.ts';
 
 const near = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
 
@@ -189,4 +189,29 @@ test('no long axis: nothing, one pixel, a square, a plus', () => {
 
 test('redness: above the larger of the other two, and no trailing digits', () => {
 	assert.deepEqual([[1, 0.1, 0.1], [0.5, 0.1, 0.1], [1, 1, 1], [1, 0.9, 0.1], [0.9, 0.2, 0.4], [0.3, 0.4, 0.5]].map(redness), [0.9, 0.4, 0, 0.1, 0.5, -0.2]);
+});
+
+test('halving: the middle row of the example of gaussian-pyramid, the border folded in, odd lengths rounded up', () => {
+	// 256 in the middle of 5 x 5: the pass down the middle column leaves 256 * 6 / 16 in this row
+	assert.deepEqual(halve([0, 0, 96, 0, 0], 1, true), [12, 36, 12]);
+	assert.deepEqual(halve([0, 16, 0, 0, 0, 0], 1, true), [8, 4, 0]);
+	assert.deepEqual(halve([5, 1, 7, 2, 9], 1, false), [5, 7, 9]);
+	assert.deepEqual([1, 2, 3].map((t) => halve(Array(43).fill(3), t, true)), [22, 11, 6].map((n) => Array(n).fill(3)));
+	const row = stripes(5, 0, 80);
+	assert.deepEqual(halve(row, 0, true), row);
+	assert.deepEqual(row.slice(0, 11), [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0]);
+	assert.deepEqual(stripes(3, -7, 4), [1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1]);
+	assert.deepEqual(halve(row, 3, false), row.filter((_, x) => x % 8 === 0));
+});
+
+test('stripes narrower than a small pixel: false or plain without the blur, gray with it', () => {
+	assert.ok(halve(stripes(1, 0, 80), 1, false).every((v) => v === 0));
+	assert.ok(halve(stripes(1, 0, 80), 1, true).every((v) => v === 0.5));
+	// true stripes repeat every 6 columns; without the blur they seem to repeat every 3 * 4 = 12
+	assert.deepEqual(halve(stripes(3, 0, 80), 2, false).slice(0, 6), [0, 1, 0, 0, 1, 0]);
+	for (let times = 1; times <= 3; times++)
+		for (let width = 1; width < 2 ** times; width++) {
+			const inner = halve(stripes(width, 0, 80), times, true).slice(1, -1);
+			assert.ok(Math.max(...inner) - Math.min(...inner) < 0.3, `${width} wide, ${times} times: ${inner}`);
+		}
 });

@@ -3,6 +3,7 @@ import type { Attachment } from 'svelte/attachments';
 import BoxIou from './BoxIou.svelte';
 import ColorRule from './ColorRule.svelte';
 import Gaussian from './Gaussian.svelte';
+import Halving from './Halving.svelte';
 import Hsv from './Hsv.svelte';
 import IntegralImage from './IntegralImage.svelte';
 import LinearMap from './LinearMap.svelte';
@@ -25,6 +26,7 @@ const KINDS: Record<string, Component<{ config: any }>> = {
 	'box-iou': BoxIou,
 	'color-rule': ColorRule,
 	gaussian: Gaussian,
+	halving: Halving,
 	hsv: Hsv,
 	'integral-image': IntegralImage,
 	'linear-map': LinearMap,
