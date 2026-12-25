@@ -1,4 +1,4 @@
-Nhiều thuật toán (phát hiện đặc trưng, luồng quang học, trộn ảnh) xem một ảnh ở nhiều tỉ lệ. **Kim tự tháp Gauss (Gaussian pyramid)** tạo ra các tỉ lệ đó bằng cách làm mờ rồi giảm nửa kích thước, lặp đi lặp lại. Phải làm mờ trước: nếu cứ thế giảm nửa, các sọc mịn sẽ biến thành những sọc thô không hề có trong ảnh: đó là **răng cưa (aliasing)**.
+Nhiều thuật toán (phát hiện đặc trưng, luồng quang học, trộn ảnh) xem một ảnh ở nhiều tỉ lệ. **Kim tự tháp Gauss (Gaussian pyramid)** tạo ra các tỉ lệ đó bằng cách làm mờ rồi giảm nửa kích thước, lặp đi lặp lại. Phải làm mờ trước: nếu cứ thế giảm nửa, các sọc mịn sẽ biến thành những sọc thô không hề có trong ảnh. Đó là **răng cưa (aliasing)**.
 
 ![Giảm nửa mà không làm mờ thì sọc trở nên thô hơn, thậm chí còn nghiêng về phía ngược lại. Làm mờ trước thì những sọc quá mịn so với ảnh nhỏ nhoà thành màu xám.](figure:halved)
 
