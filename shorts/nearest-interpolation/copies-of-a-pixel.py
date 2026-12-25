@@ -34,3 +34,7 @@ WHY = {
     "en": "Rows grow {{ a }} times and columns {{ b }} times. So each input pixel becomes a block of ${{ a }} \\times {{ b }} = {{ answer }}$ equal pixels.",
     "vi": "Số hàng tăng {{ a }} lần, số cột tăng {{ b }} lần. Nên mỗi điểm ảnh vào thành một khối ${{ a }} \\times {{ b }} = {{ answer }}$ điểm ảnh giống nhau.",
 }
+HINTS = [
+    {"en": "How many times does each side grow?", "vi": "Mỗi chiều tăng mấy lần?"},
+    {"en": "What shape do one pixel's copies make?", "vi": "Các bản sao của một điểm ảnh xếp thành hình gì?"},
+]

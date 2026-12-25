@@ -35,3 +35,7 @@ WHY = {
     "en": "`arctan` stays between $-90^\\circ$ and $90^\\circ$, so half of it never passes $45^\\circ$ either way. Steeper bars need the sign of $b$, which $a / b$ loses.",
     "vi": "`arctan` chỉ cho góc từ $-90^\\circ$ đến $90^\\circ$, nên một nửa của nó không bao giờ vượt $45^\\circ$ về phía nào. Thanh dốc hơn cần đến dấu của $b$, mà $a / b$ làm mất dấu này.",
 }
+HINTS = [
+    {"en": "Different pairs of signs, same quotient.", "vi": "Dấu của hai số khác nhau mà thương vẫn như nhau."},
+    {"en": "When is $b$ negative, and what bar is that?", "vi": "$b$ âm khi nào, và đó là thanh trông ra sao?"},
+]

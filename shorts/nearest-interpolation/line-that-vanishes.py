@@ -30,3 +30,6 @@ WHY = {
     "en": "The output has {{ n_out }} columns and each copies one input column. The other ${{ n_in }} - {{ n_out }} = {{ answer }}$ are never read, so a line there is lost.",
     "vi": "Ảnh ra có {{ n_out }} cột, mỗi cột chép một cột vào. ${{ n_in }} - {{ n_out }} = {{ answer }}$ cột còn lại không bao giờ được đọc, nên đường trắng nằm ở đó sẽ mất.",
 }
+HINTS = [
+    {"en": "Which input columns are ever read?", "vi": "Những cột vào nào được đọc đến?"},
+]

@@ -36,3 +36,6 @@ WHY = {
     "en": "{% if both %}Highlights are not red and the patches are not bright, so only the dot is in both masks. That is why the rule for the dot asks for both.{% else %}${{ dot }} + {{ white }} + {{ dull }} = {{ answer }}$: the dot once, and everything that each mask let in by mistake.{% endif %}",
     "vi": "{% if both %}Đốm trắng thì không đỏ, mảng đỏ sẫm thì không sáng, nên chỉ chấm đỏ có trong cả hai mask. Vì vậy quy tắc tìm chấm đỏ đòi cả hai điều kiện.{% else %}${{ dot }} + {{ white }} + {{ dull }} = {{ answer }}$: chấm đỏ tính một lần, cộng với mọi thứ mà từng mask để lọt vào.{% endif %}",
 }
+HINTS = [
+    {"en": "Which pixels are in both masks?", "vi": "Những điểm ảnh nào có trong cả hai mask?"},
+]

@@ -36,3 +36,6 @@ WHY = {
     "en": "The threshold must lie above the reddest patch pixel, {{ patch[1] | num }}, and below the least red dot pixel, {{ dot[0] | num }}. Lower lets the patch in, higher eats into the dot.",
     "vi": "Ngưỡng phải nằm trên điểm đỏ nhất của mảng xỉn, {{ patch[1] | num }}, và dưới điểm kém đỏ nhất của chấm, {{ dot[0] | num }}. Thấp hơn thì mảng xỉn lọt vào, cao hơn thì chấm bị mất dần.",
 }
+HINTS = [
+    {"en": "Dot and patch: where is the gap?", "vi": "Chấm đỏ và mảng xỉn: khoảng trống nằm ở đâu?"},
+]

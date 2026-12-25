@@ -39,3 +39,6 @@ WHY = {
     "en": r"The centroid is the mean over all white pixels: $\tfrac{ {{ along | join(' + ') }} }{4} = {{ answer | num }}$.",
     "vi": r"Trọng tâm là trung bình trên mọi điểm ảnh trắng: $\tfrac{ {{ along | join(' + ') }} }{4} = {{ answer | num }}$.",
 }
+HINTS = [
+    {"en": "An average of which number in each pair?", "vi": "Trung bình của số nào trong mỗi cặp?"},
+]

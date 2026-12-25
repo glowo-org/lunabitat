@@ -31,3 +31,6 @@ WHY = {
     "en": "${{ r | num }} - {{ top | num }} = {{ answer | num }}$. Red is at least this much above each of the other two channels.",
     "vi": "${{ r | num }} - {{ top | num }} = {{ answer | num }}$. Kênh đỏ cao hơn mỗi kênh kia ít nhất chừng đó.",
 }
+HINTS = [
+    {"en": "Here `np.maximum(g, b)` is just one number.", "vi": "Ở đây `np.maximum(g, b)` chỉ là một con số."},
+]

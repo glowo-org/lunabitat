@@ -33,3 +33,7 @@ WHY = {
     "en": r"The new pixel is {{ away }} columns away and is one of {{ all }} pixels. So it pulls the centroid by $\tfrac{ {{ away }} }{ {{ all }} } = {{ pull }}$.",
     "vi": r"Điểm mới cách trọng tâm cũ {{ away }} cột và là một trong {{ all }} điểm ảnh. Nên nó kéo trọng tâm đi $\tfrac{ {{ away }} }{ {{ all }} } = {{ pull }}$ cột.",
 }
+HINTS = [
+    {"en": "{{ n }} pixels against one.", "vi": "{{ n }} điểm ảnh chọi một."},
+    {"en": "Its distance is shared among how many pixels?", "vi": "Độ lệch của nó được chia cho bao nhiêu điểm ảnh?"},
+]

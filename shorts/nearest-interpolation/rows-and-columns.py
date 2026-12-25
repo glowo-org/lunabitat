@@ -54,3 +54,7 @@ ASK = {
 LINES = ["`{{ lines[%d] }}`" % k for k in range(4)]
 BAD = "bad"
 WHY = {"en": "It should be `{{ fixed }}`. {{ en }}", "vi": "Dòng đúng là `{{ fixed }}`. {{ vi }}"}
+HINTS = [
+    {"en": "Which names count rows, which count columns?", "vi": "Tên nào đếm hàng, tên nào đếm cột?"},
+    {"en": "Follow the sizes through each line.", "vi": "Theo dõi các kích thước qua từng dòng."},
+]

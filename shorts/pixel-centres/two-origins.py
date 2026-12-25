@@ -30,3 +30,6 @@ WHY = {
     "en": "The centre of pixel 0 is 0.5 in A and 0 in B. So A's number is always B's number plus 0.5: ${{ given | num }} {{ '-' if to_centre else '+' }} 0.5 = {{ answer | num }}$.",
     "vi": "Tâm của điểm ảnh 0 là 0.5 trong A và là 0 trong B. Nên số của A luôn bằng số của B cộng 0.5: ${{ given | num }} {{ '-' if to_centre else '+' }} 0.5 = {{ answer | num }}$.",
 }
+HINTS = [
+    {"en": "In A, where is the centre of pixel 0?", "vi": "Trong A, tâm của điểm ảnh 0 ở đâu?"},
+]

@@ -79,3 +79,6 @@ ASK = {
 RIGHT = "![](figure:r0)"
 WRONG = [("![](figure:r%d)" % (k + 1), {"en": "{{ slip_en[%d] }}" % k, "vi": "{{ slip_vi[%d] }}" % k}) for k in range(3)]
 WHY = {"en": "{{ en }}", "vi": "{{ vi }}"}
+HINTS = [
+    {"en": "What number does each colour get?", "vi": "Mỗi màu cho ra con số nào?"},
+]

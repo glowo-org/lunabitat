@@ -52,3 +52,7 @@ ASK = {
 LINES = ["`{{ lines[%d] }}`" % k for k in range(5)]
 BAD = "bad"
 WHY = {"en": "It should be `{{ fixed }}`. {{ en }}", "vi": "Dòng đúng là `{{ fixed }}`. {{ vi }}"}
+HINTS = [
+    {"en": "Centroid first, then moments, then the angle.", "vi": "Trước là trọng tâm, rồi độ trải, rồi góc."},
+    {"en": "Picture a tilted bar far from the corner.", "vi": "Hình dung một thanh nghiêng, nằm xa góc ảnh."},
+]

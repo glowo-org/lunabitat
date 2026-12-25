@@ -45,3 +45,7 @@ WHY = {
     "en": r"Both ${{ a }}$ and ${{ b }}$ must be far above ${{ c }}$, so test the smaller of them: ${{ least | num }} - {{ low | num }}$ here. White and gray give 0.",
     "vi": r"Cả ${{ a }}$ lẫn ${{ b }}$ phải cao hơn hẳn ${{ c }}$, nên hãy xét kênh nhỏ hơn trong hai kênh: ở đây là ${{ least | num }} - {{ low | num }}$. Trắng và xám cho 0.",
 }
+HINTS = [
+    {"en": "In {{ en }}, which channels are high, which low?", "vi": "Màu {{ vi }}: kênh nào cao, kênh nào thấp?"},
+    {"en": "Two high channels: is one of them enough?", "vi": "Hai kênh cao: chỉ cần một trong hai có đủ không?"},
+]

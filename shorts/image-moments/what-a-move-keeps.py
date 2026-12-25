@@ -54,3 +54,7 @@ WHY = {
     "en": "The centroid moves with the shape, so ${{ a }} - c_{{ a }}$ is the same for every pixel. Whatever is built from such differences, the angle too, ignores where the shape is.",
     "vi": "Trọng tâm đi theo hình, nên ${{ a }} - c_{{ a }}$ của từng điểm ảnh vẫn như cũ. Những gì tính từ các hiệu này, kể cả góc, đều không phụ thuộc vị trí của hình.",
 }
+HINTS = [
+    {"en": "Measured from the image, or from the shape?", "vi": "Đo theo ảnh, hay đo theo chính hình đó?"},
+    {"en": "Moved {{ en }}: does $x$ or $y$ change?", "vi": "Dời {{ vi }} thì $x$ hay $y$ thay đổi?"},
+]

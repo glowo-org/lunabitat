@@ -19,3 +19,7 @@ WHY = {
     "en": "First turn colour into one number, then into a mask. Erosion wipes out the single pixels, and dilation gives the dot its size back. Dilating first would make the specks grow and stay.",
     "vi": "Trước hết đổi màu thành một con số, rồi thành mask. Phép co xoá các điểm lẻ, phép giãn trả lại kích thước cho chấm đỏ. Nếu giãn trước thì các điểm lẻ nở ra và ở lại.",
 }
+HINTS = [
+    {"en": "What does each step need as input?", "vi": "Mỗi bước cần đầu vào là gì?"},
+    {"en": "Which removes a lone pixel: erode or dilate?", "vi": "Phép nào xoá được điểm ảnh lẻ: co hay giãn?"},
+]

@@ -71,3 +71,7 @@ Hình nào có ${{ first }}$ và ${{ second }}$?""",
 RIGHT = "![](figure:r0)"
 WRONG = [("![](figure:r%d)" % k, {"en": "{{ en[%d] }}" % k, "vi": "{{ vi[%d] }}" % k}) for k in (1, 2, 3)]
 WHY = {"en": "{{ en[0] }}", "vi": "{{ vi[0] }}"}
+HINTS = [
+    {"en": r"$\mu_{20}$: spread across. $\mu_{02}$: spread down.", "vi": r"$\mu_{20}$: độ trải ngang. $\mu_{02}$: độ trải dọc."},
+    {"en": r"$\mu_{11}$: as $x$ grows, where does $y$ go?", "vi": r"$\mu_{11}$: khi $x$ tăng thì $y$ đi đâu?"},
+]

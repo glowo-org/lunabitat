@@ -46,3 +46,7 @@ WHY = {
     "en": "The tail makes the box {{ tail }} pixels longer, so its middle moves half of that. The centroid hardly moves: {{ n * n }} of the {{ n * n + tail }} pixels are in the square.",
     "vi": "Cái đuôi làm hộp bao dài thêm {{ tail }} điểm ảnh, nên điểm giữa hộp dời đi một nửa số đó. Trọng tâm thì gần như đứng yên: {{ n * n }} trong {{ n * n + tail }} điểm ảnh thuộc hình vuông.",
 }
+HINTS = [
+    {"en": "What moves the box, and what moves the centroid?", "vi": "Cái gì làm hộp bao đổi, cái gì kéo trọng tâm?"},
+    {"en": "{{ tail }} pixels against {{ n * n }}.", "vi": "{{ tail }} điểm ảnh so với {{ n * n }}."},
+]

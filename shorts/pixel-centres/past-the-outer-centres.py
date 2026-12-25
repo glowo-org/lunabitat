@@ -34,3 +34,7 @@ WHY = {
     "en": r"Output pixel {{ right[0] }} falls at $\tfrac{ {{ right[0] }} + 0.5 }{ {{ s }} } - 0.5 = {{ right_at[0] | num }}$, before the first centre at 0. The other end mirrors this. Bilinear resizing clips such positions to the border pixel.",
     "vi": r"Điểm ảnh ra số {{ right[0] }} rơi vào $\tfrac{ {{ right[0] }} + 0.5 }{ {{ s }} } - 0.5 = {{ right_at[0] | num }}$, trước tâm đầu ở 0. Đầu kia đối xứng y như vậy. Khi nội suy bilinear, các vị trí này được kéo về điểm ảnh ở biên.",
 }
+HINTS = [
+    {"en": "Where does each output centre land?", "vi": "Mỗi tâm ra rơi vào đâu?"},
+    {"en": "The first input centre is not at the edge.", "vi": "Tâm đầu tiên của ảnh vào không nằm ngay ở mép."},
+]

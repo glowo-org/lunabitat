@@ -49,3 +49,7 @@ ASK = {
 LINES = ["`{{ lines[%d] }}`" % k for k in range(5)]
 BAD = "bad"
 WHY = {"en": "It should be `{{ fixed }}`. {{ en }}", "vi": "Dòng đúng là `{{ fixed }}`. {{ vi }}"}
+HINTS = [
+    {"en": "Push a few colours through the lines.", "vi": "Cho vài màu chạy thử qua các dòng."},
+    {"en": "Bright red, white, yellow: which should pass?", "vi": "Đỏ tươi, trắng, vàng: màu nào phải được giữ?"},
+]

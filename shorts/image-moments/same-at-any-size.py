@@ -17,3 +17,7 @@ WHY = {
     "en": "Make the shape 3 times as large: $N$ grows 9 times, and so does $r^2$. A turn changes neither the number of pixels nor their distances from the centroid.",
     "vi": "Phóng hình to gấp 3: $N$ gấp 9 lần, và $r^2$ cũng vậy. Còn khi xoay thì cả số điểm ảnh lẫn khoảng cách tới trọng tâm đều không đổi.",
 }
+HINTS = [
+    {"en": "Twice as large: what grows how fast?", "vi": "Phóng to gấp đôi: cái gì tăng nhanh cỡ nào?"},
+    {"en": "And what does turning change?", "vi": "Còn xoay hình thì cái gì đổi?"},
+]

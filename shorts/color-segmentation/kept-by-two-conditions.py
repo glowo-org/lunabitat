@@ -47,3 +47,6 @@ WHY = {
     "en": "Bright alone would let white in, red alone would let dark red in. A pixel has to pass both, and it has to beat the larger of $G$ and $B$.",
     "vi": "Chỉ xét sáng thì màu trắng lọt vào, chỉ xét đỏ thì đỏ sẫm lọt vào. Điểm ảnh phải đạt cả hai, và $R$ phải vượt xa kênh lớn hơn trong $G$ và $B$.",
 }
+HINTS = [
+    {"en": "$R$, and the larger of the other two.", "vi": "$R$, và kênh lớn hơn trong hai kênh còn lại."},
+]
