@@ -1,6 +1,6 @@
 // What the widgets of the skill summaries work out, apart from their drawing, so that it can be tested
 // (calc.test.ts). The conventions are those of the problems: rgb-to-hsv, gaussian-blur, otsu-threshold,
-// integral-image, nearest-resize, box-iou, max-pool, conv2d-same.
+// integral-image, nearest-resize, box-iou, max-pool, conv2d-same, blob-moments, find-red-dot.
 
 /** Hue in degrees (0 for a gray), saturation and value of channels in 0..1. */
 export function hsv([r, g, b]: number[]): { h: number; s: number; v: number } {
@@ -92,3 +92,23 @@ export function shiftedSlices(n: number, d: number): { out: [number, number]; fr
 	const b = Math.min(n, n - d);
 	return { out: [a, b], from: [a + d, b + d] };
 }
+
+export type Moments = { n: number; cx: number; cy: number; mu20: number; mu02: number; mu11: number; theta: number; sigma: number };
+/** Centroid and central moments of the pixels that are on; x is the column, y the row, counted down. `theta`
+ * is the angle of the long axis in radians, in (-pi/2, pi/2] and positive downwards, NaN where the spread is
+ * the same in every direction; `sigma` is the standard deviation along that axis. No pixels: NaN. */
+export function moments(mask: boolean[][]): Moments {
+	let n = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+	mask.forEach((row, y) => row.forEach((on, x) => {
+		if (on) (n += 1), (sx += x), (sy += y), (sxx += x * x), (syy += y * y), (sxy += x * y);
+	}));
+	// n times each moment is a whole number, so that a tie is exact
+	const a = n * sxx - sx * sx;
+	const b = n * syy - sy * sy;
+	const c = n * sxy - sx * sy;
+	const gap = Math.hypot(2 * c, a - b);
+	return { n, cx: sx / n, cy: sy / n, mu20: a / n, mu02: b / n, mu11: c / n, theta: gap ? 0.5 * Math.atan2(2 * c, a - b) : NaN, sigma: Math.sqrt((a + b + gap) / 2) / n };
+}
+
+/** How far red stands above both other channels, to 9 decimals: 0.9 - 0.4 is 0.5. */
+export const redness = ([r, g, b]: number[]) => Math.round((r - Math.max(g, b)) * 1e9) / 1e9;

@@ -1,11 +1,13 @@
 import { mount, unmount, type Component } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import BoxIou from './BoxIou.svelte';
+import ColorRule from './ColorRule.svelte';
 import Gaussian from './Gaussian.svelte';
 import Hsv from './Hsv.svelte';
 import IntegralImage from './IntegralImage.svelte';
 import LinearMap from './LinearMap.svelte';
 import Mix from './Mix.svelte';
+import Moments from './Moments.svelte';
 import Morphology from './Morphology.svelte';
 import Otsu from './Otsu.svelte';
 import Pooling from './Pooling.svelte';
@@ -21,11 +23,13 @@ import Vectors from './Vectors.svelte';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const KINDS: Record<string, Component<{ config: any }>> = {
 	'box-iou': BoxIou,
+	'color-rule': ColorRule,
 	gaussian: Gaussian,
 	hsv: Hsv,
 	'integral-image': IntegralImage,
 	'linear-map': LinearMap,
 	mix: Mix,
+	moments: Moments,
 	morphology: Morphology,
 	otsu: Otsu,
 	pooling: Pooling,
