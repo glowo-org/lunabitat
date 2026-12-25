@@ -46,3 +46,7 @@ WHY = {
     "en": "The kernel is not flipped, so its positive weights must lie on the brighter side, here the {{ bright }}. The output is $4 \\cdot {{ high }} - 4 \\cdot {{ low }} = {{ value }}$.",
     "vi": "Kernel không bị lật, nên các trọng số dương phải nằm ở phía sáng hơn, ở đây là {{ bright_vi }}. Kết quả là $4 \\cdot {{ high }} - 4 \\cdot {{ low }} = {{ value }}$.",
 }
+HINTS = [
+    {"en": "Which kernels can see this edge at all?", "vi": "Kernel nào thấy được ranh giới này?"},
+    {"en": "Which side should their positive weights be on?", "vi": "Các trọng số dương của chúng nên nằm ở phía nào?"},
+]

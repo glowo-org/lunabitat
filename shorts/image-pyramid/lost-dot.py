@@ -46,3 +46,7 @@ WHY = {
     "en": "Blurring first lets every pixel leave something in the ones that are kept. Without it, a pixel counts only if its row and column are both even: {% if kept %}this one was lucky.{% else %}this one is lost.{% endif %}",
     "vi": "Làm mờ trước thì điểm ảnh nào cũng để lại một phần trong các điểm được giữ. Không làm mờ trước thì một điểm chỉ được tính khi cả hàng lẫn cột của nó đều chẵn: {% if kept %}điểm này gặp may.{% else %}điểm này bị mất.{% endif %}",
 }
+HINTS = [
+    {"en": "Which pixels does halving throw away?", "vi": "Khi giảm một nửa, điểm ảnh nào bị bỏ đi?"},
+    {"en": "Blur first: how far does the dot spread?", "vi": "Làm mờ trước: điểm trắng lan ra xa đến đâu?"},
+]

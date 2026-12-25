@@ -57,3 +57,7 @@ WHY = {
     "en": "It should be `{{ fixed }}`. {% if slip == 'odd' %}`1::2` keeps rows and columns 1, 3, 5, ….{% elif slip == 'no_blur' %}This halves the original, so the blur is never used.{% elif slip == 'crop' %}This cuts out the top left quarter instead of taking every second pixel.{% elif slip == 'lost_pass' %}The second pass must go on from `a`, or the first one is lost.{% elif slip == 'early' %}As it stands, it already drops every second column, and the last line halves the columns once more.{% else %}A kernel of 5 weights reaches 2 pixels to each side.{% endif %}",
     "vi": "Dòng đúng là `{{ fixed }}`. {% if slip == 'odd' %}`1::2` giữ các hàng và cột 1, 3, 5, ….{% elif slip == 'no_blur' %}Dòng này lấy từ ảnh gốc, nên phần làm mờ không hề được dùng.{% elif slip == 'crop' %}Dòng này cắt lấy góc phần tư trên bên trái, chứ không lấy cách một điểm.{% elif slip == 'lost_pass' %}Lượt sau phải làm tiếp từ `a`, nếu không thì lượt đầu bị bỏ mất.{% elif slip == 'early' %}Viết như trên thì đã bỏ một nửa số cột, rồi dòng cuối lại bỏ thêm một nửa số cột còn lại.{% else %}Kernel có 5 trọng số thì với ra 2 điểm ảnh về mỗi phía.{% endif %}",
 }
+HINTS = [
+    {"en": "Follow the shape of the array, line by line.", "vi": "Lần theo kích thước của mảng qua từng dòng."},
+    {"en": "Which pixels end up in `small`?", "vi": "Cuối cùng `small` gồm những điểm ảnh nào?"},
+]

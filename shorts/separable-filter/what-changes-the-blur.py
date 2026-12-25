@@ -23,3 +23,7 @@ WHY = {
     "en": "Each direction needs one pass, and the second must build on the first. Both passes along the rows never mix pixels of different rows; a second pass on the original loses the first.",
     "vi": "Mỗi hướng cần một lượt, và lượt sau phải làm tiếp trên kết quả của lượt đầu. Chạy cả hai lượt theo hàng thì các hàng không bao giờ trộn vào nhau; quay lại ảnh gốc thì lượt đầu mất tác dụng.",
 }
+HINTS = [
+    {"en": "Which neighbours must each pixel end up mixing?", "vi": "Cuối cùng, mỗi điểm ảnh phải trộn với những điểm lân cận nào?"},
+    {"en": "Where does the second pass read from?", "vi": "Lượt sau đọc giá trị từ đâu?"},
+]

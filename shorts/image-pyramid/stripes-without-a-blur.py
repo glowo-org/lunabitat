@@ -35,3 +35,6 @@ WHY = {
     "en": "{% if pattern == 'board' %}Where row and column are both even, the chessboard{% else %}Every even-numbered {{ 'column' if pattern == 'columns' else 'row' }}{% endif %} is {{ 'white' if white else 'black' }}, and only those pixels are kept. The fine pattern turns into something false: aliasing. A blur first would give the true average, grey.",
     "vi": "{% if pattern == 'board' %}Mọi ô có hàng và cột cùng chẵn{% else %}Mọi {{ 'cột' if pattern == 'columns' else 'hàng' }} chẵn{% endif %} đều màu {{ 'trắng' if white else 'đen' }}, và chỉ các điểm ảnh ở đó được giữ. Hoa văn mịn biến thành thứ không có thật: hiện tượng aliasing. Làm mờ trước thì được đúng mức trung bình, màu xám.",
 }
+HINTS = [
+    {"en": "Look only at the pixels you keep.", "vi": "Chỉ nhìn vào những điểm ảnh được giữ lại."},
+]

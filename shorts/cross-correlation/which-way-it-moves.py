@@ -59,3 +59,7 @@ WHY = {
     "en": "Each output pixel copies the input pixel {{ from_en }}. So everything in the picture moves {{ en[0] }}.",
     "vi": "Mỗi điểm ảnh ra chép điểm ảnh vào ở {{ from_vi }} nó. Vì vậy mọi thứ trong hình dịch {{ vi[0] }}.",
 }
+HINTS = [
+    {"en": "One output pixel: where does it read from?", "vi": "Một điểm ảnh ra: nó đọc giá trị từ đâu?"},
+    {"en": "Try one white dot: where does it end up?", "vi": "Thử với một chấm trắng: nó sẽ nằm ở đâu?"},
+]

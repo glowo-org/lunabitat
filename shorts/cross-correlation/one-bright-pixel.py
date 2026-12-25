@@ -48,3 +48,7 @@ WHY = {
     "en": "The output pixel to the left of the centre has the white pixel under its **right** weight. The same holds for every direction, so $K$ comes out turned by half a turn.",
     "vi": "Với điểm ảnh ra nằm bên trái tâm, điểm trắng rơi vào trọng số bên **phải** của kernel. Hướng nào cũng vậy, nên $K$ hiện ra sau khi quay nửa vòng.",
 }
+HINTS = [
+    {"en": "Pick one output pixel beside the centre.", "vi": "Chọn một điểm ảnh ra nằm cạnh tâm."},
+    {"en": "Which weight of $K$ lies on the white pixel there?", "vi": "Ở đó, trọng số nào của $K$ rơi vào điểm trắng?"},
+]

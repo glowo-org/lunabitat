@@ -22,3 +22,7 @@ WHY = {
     "en": "The smallest of the row minima is the smallest of all, and the same goes for the largest. The mean works because every row has the same number of pixels.",
     "vi": "Số nhỏ nhất trong các giá trị nhỏ nhất của từng hàng cũng là số nhỏ nhất của cả hình vuông, và giá trị lớn nhất cũng vậy. Trung bình đúng vì hàng nào cũng có số điểm ảnh như nhau.",
 }
+HINTS = [
+    {"en": "Does one number per row keep enough?", "vi": "Mỗi hàng chỉ còn một số, vậy đã đủ chưa?"},
+    {"en": "Try to break it with rows of 0s and 1s.", "vi": "Thử tìm phản ví dụ bằng các hàng gồm số 0 và 1."},
+]

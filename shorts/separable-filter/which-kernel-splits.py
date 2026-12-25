@@ -46,3 +46,7 @@ WHY = {
     "en": "Two passes give a column of weights times a row of weights. So every row of the kernel is a multiple of one row, here $({{ r | join(', ') }})$ times ${{ c[0] }}$, ${{ c[1] }}$ and ${{ c[2] }}$.",
     "vi": "Hai lượt 1D cho ra một cột trọng số nhân với một hàng trọng số. Nên mọi hàng của kernel đều là bội của cùng một hàng, ở đây là $({{ r | join(', ') }})$ nhân với ${{ c[0] }}$, ${{ c[1] }}$ và ${{ c[2] }}$.",
 }
+HINTS = [
+    {"en": "What does a column times a row look like?", "vi": "Một cột nhân một hàng trông thế nào?"},
+    {"en": "How are its rows related to each other?", "vi": "Các hàng của nó liên hệ với nhau ra sao?"},
+]

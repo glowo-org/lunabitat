@@ -37,3 +37,7 @@ WHY = {
     "en": "On a flat area, the first pass multiplies the value by ${{ a }}$, the sum of its weights, and the second by ${{ b }}$. Together: ${{ a }} \\cdot {{ b }} = {{ answer }}$.",
     "vi": "Trên vùng phẳng, lượt đầu nhân giá trị với ${{ a }}$, là tổng các trọng số của nó, và lượt sau nhân với ${{ b }}$. Tất cả là ${{ a }} \\cdot {{ b }} = {{ answer }}$.",
 }
+HINTS = [
+    {"en": "What does each pass do to a flat area?", "vi": "Mỗi lượt làm gì với một vùng phẳng?"},
+    {"en": "Pass two starts from what pass one gave.", "vi": "Lượt sau bắt đầu từ kết quả của lượt đầu."},
+]

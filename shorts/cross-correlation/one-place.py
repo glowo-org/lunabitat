@@ -40,3 +40,7 @@ WHY = {
     "en": "Each weight multiplies the pixel in the same place, and the products are added: ${{ a }} \\cdot {{ under[0] }} + ({{ b }}) \\cdot {{ under[1] }} = {{ answer }}$. The zeros add nothing.",
     "vi": "Mỗi trọng số nhân với điểm ảnh ở cùng vị trí, rồi cộng các tích lại: ${{ a }} \\cdot {{ under[0] }} + ({{ b }}) \\cdot {{ under[1] }} = {{ answer }}$. Các số 0 không góp gì.",
 }
+HINTS = [
+    {"en": "Which pixels lie under the two non-zero weights?", "vi": "Điểm ảnh nào nằm dưới hai trọng số khác 0?"},
+    {"en": "One weight is negative.", "vi": "Có một trọng số âm."},
+]

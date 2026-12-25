@@ -52,3 +52,7 @@ WHY = {
     "en": "The first pass makes each dot 3 pixels wide. The second makes that whole piece 3 pixels high. Together they are one maximum over a $3 \\times 3$ square.",
     "vi": "Lượt đầu làm mỗi chấm rộng 3 điểm ảnh. Lượt sau làm cả đoạn đó cao 3 điểm ảnh. Hai lượt gộp lại chính là lấy giá trị lớn nhất trên hình vuông $3 \\times 3$.",
 }
+HINTS = [
+    {"en": "Follow one white pixel through both passes.", "vi": "Lần theo một điểm trắng qua cả hai lượt."},
+    {"en": "After the first pass, what is there to spread?", "vi": "Sau lượt đầu, có những gì để lan tiếp?"},
+]

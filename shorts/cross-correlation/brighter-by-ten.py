@@ -34,3 +34,7 @@ WHY = {
     "en": "Every weight meets {{ d }} more, so the output changes by {{ d }} times the sum of the weights: ${{ d }} \\cdot {{ total }} = {{ answer }}$.{% if total == 0 %} Such a kernel sees only differences between pixels.{% endif %}",
     "vi": "Mỗi trọng số gặp thêm {{ d }}, nên kết quả thay đổi một lượng bằng {{ d }} nhân với tổng các trọng số: ${{ d }} \\cdot {{ total }} = {{ answer }}$.{% if total == 0 %} Kernel như vậy chỉ thấy chỗ khác nhau giữa các điểm ảnh.{% endif %}",
 }
+HINTS = [
+    {"en": "The extra {{ d }} alone: what comes out of $K$?", "vi": "Riêng phần cộng thêm {{ d }}: qua $K$ thì ra gì?"},
+    {"en": "The total of all the weights, signs included.", "vi": "Tổng của mọi trọng số, tính cả dấu."},
+]

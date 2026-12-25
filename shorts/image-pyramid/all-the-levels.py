@@ -33,3 +33,7 @@ WHY = {
     "en": "Each level has a quarter of the pixels of the one before, and $\\tfrac14 + \\tfrac1{16} + \\tfrac1{64} + \\dots = \\tfrac13$. A whole pyramid costs only a third more than the image: ${{ n }} / 3 = {{ answer }}$.",
     "vi": "Mỗi tầng có số điểm ảnh bằng một phần tư tầng trước, và $\\tfrac14 + \\tfrac1{16} + \\tfrac1{64} + \\dots = \\tfrac13$. Cả kim tự tháp chỉ tốn thêm một phần ba so với ảnh gốc: ${{ n }} / 3 = {{ answer }}$.",
 }
+HINTS = [
+    {"en": "Each level: what share of the one before?", "vi": "Mỗi tầng bằng bao nhiêu phần của tầng trước?"},
+    {"en": "Where does the whole shrinking sum stop?", "vi": "Cả tổng nhỏ dần đó tiến tới đâu?"},
+]

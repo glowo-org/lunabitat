@@ -57,3 +57,7 @@ WHY = {
     "en": "{% if slip == 'pad_rows' %}A pass along the rows needs extra columns, left and right: `((0, 0), (r, r))`.{% elif slip == 'first_axis' %}A pass along the rows shifts the columns: `p[:, i : i+w]`.{% elif slip == 'first_short' %}The kernel reaches `r` pixels to both sides, so there are `2*r + 1` weights to add.{% elif slip == 'restart' %}The second pass must go on from `a`. Starting from `image` again throws the first pass away.{% elif slip == 'pad_cols' %}A pass along the columns needs extra rows, above and below: `((r, r), (0, 0))`.{% else %}This runs along the rows again. A pass along the columns shifts the rows: `p[i : i+h, :]`.{% endif %}",
     "vi": "{% if slip == 'pad_rows' %}Lượt theo hàng cần thêm cột ở bên trái và bên phải: `((0, 0), (r, r))`.{% elif slip == 'first_axis' %}Lượt theo hàng thì phải dịch theo cột: `p[:, i : i+w]`.{% elif slip == 'first_short' %}Kernel với ra `r` điểm ảnh về cả hai phía, nên phải cộng đủ `2*r + 1` trọng số.{% elif slip == 'restart' %}Lượt sau phải làm tiếp từ `a`. Bắt đầu lại từ `image` là bỏ mất lượt đầu.{% elif slip == 'pad_cols' %}Lượt theo cột cần thêm hàng ở phía trên và phía dưới: `((r, r), (0, 0))`.{% else %}Dòng này lại chạy theo hàng. Lượt theo cột thì phải dịch theo hàng: `p[i : i+h, :]`.{% endif %}",
 }
+HINTS = [
+    {"en": "Each pass: along which axis are the neighbours?", "vi": "Mỗi lượt: các điểm lân cận nằm theo trục nào?"},
+    {"en": "Each line: what goes in, which axis, how far?", "vi": "Mỗi dòng: lấy gì vào, theo trục nào, đi bao xa?"},
+]

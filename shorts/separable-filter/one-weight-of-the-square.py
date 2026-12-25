@@ -45,3 +45,7 @@ WHY = {
     "en": "The kernel is the column of weights times the row of weights. A pixel there is multiplied by ${{ along }}$ in the row pass and by ${{ down }}$ in the column pass: ${{ along }} \\cdot {{ down }} = {{ answer }}$.",
     "vi": "Kernel đó là cột trọng số nhân với hàng trọng số. Điểm ảnh ở chỗ đó được nhân với ${{ along }}$ trong lượt theo hàng và với ${{ down }}$ trong lượt theo cột: ${{ along }} \\cdot {{ down }} = {{ answer }}$.",
 }
+HINTS = [
+    {"en": "A column of weights times a row of weights.", "vi": "Một cột trọng số nhân một hàng trọng số."},
+    {"en": "Which weight of each pass lands {{ place_en }}?", "vi": "Trọng số {{ place_vi }} lấy số nào của mỗi lượt?"},
+]

@@ -62,3 +62,7 @@ WHY = {
     "en": "The kept pixel is at row $2 \\cdot {{ i }} = {{ 2 * i }}$, column $2 \\cdot {{ j }} = {{ 2 * j }}$ of the blurred image. The blur reaches 2 pixels from there in every direction.",
     "vi": "Điểm được giữ nằm ở hàng $2 \\cdot {{ i }} = {{ 2 * i }}$, cột $2 \\cdot {{ j }} = {{ 2 * j }}$ của ảnh đã làm mờ. Từ đó, phép làm mờ với ra 2 điểm ảnh về mỗi phía.",
 }
+HINTS = [
+    {"en": "Where was row {{ i }} before halving?", "vi": "Trước khi giảm nửa, hàng {{ i }} nằm ở đâu?"},
+    {"en": r"How far does a $5 \times 5$ kernel reach?", "vi": r"Kernel $5 \times 5$ với ra xa đến đâu?"},
+]

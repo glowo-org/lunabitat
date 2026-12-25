@@ -56,3 +56,7 @@ WHY = {
     "en": "The two flips together are half a turn: each weight changes places with the one straight across the centre. Both give the same when those pairs are equal.",
     "vi": "Hai lần lật gộp lại là quay nửa vòng: mỗi trọng số đổi chỗ với trọng số đối diện nó qua tâm. Hai phép cho cùng kết quả khi từng cặp như vậy bằng nhau.",
 }
+HINTS = [
+    {"en": "When does flipping leave a kernel unchanged?", "vi": "Khi nào lật xong kernel vẫn y như cũ?"},
+    {"en": "Where does each weight land after both flips?", "vi": "Sau cả hai lần lật, mỗi trọng số rơi vào đâu?"},
+]

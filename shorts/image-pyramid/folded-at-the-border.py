@@ -33,3 +33,7 @@ WHY = {
     "en": "Around column 0, the mirror puts a second {{ v }} at the same distance on the left. Both have weight {{ weight }}: $2 \\cdot {{ weight }} \\cdot {{ v }} / 16 = {{ answer }}$.",
     "vi": "Quanh cột 0, phép phản chiếu đặt thêm một số {{ v }} ở bên trái, cách đúng bằng ấy. Cả hai đều có trọng số {{ weight }}: $2 \\cdot {{ weight }} \\cdot {{ v }} / 16 = {{ answer }}$.",
 }
+HINTS = [
+    {"en": "What does the mirror put left of column 0?", "vi": "Phép phản chiếu đặt gì ở bên trái cột 0?"},
+    {"en": "Which of the five weights meet a {{ v }}?", "vi": "Trong năm trọng số, cái nào gặp số {{ v }}?"},
+]

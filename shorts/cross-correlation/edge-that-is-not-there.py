@@ -38,3 +38,7 @@ WHY = {
     "en": "The {{ 'negative' if sign > 0 else 'positive' }} weights lie on padded zeros, so only ${{ sign }}, {{ 2 * sign }}, {{ sign }}$ count: ${{ 4 * sign }} \\cdot {{ v }} = {{ answer }}$. Zero padding makes an edge that is not in the image.",
     "vi": "Các trọng số {{ 'âm' if sign > 0 else 'dương' }} nằm trên các số 0 của phần đệm, nên chỉ còn ${{ sign }}, {{ 2 * sign }}, {{ sign }}$: ${{ 4 * sign }} \\cdot {{ v }} = {{ answer }}$. Đệm 0 tạo ra một cạnh không có thật trong ảnh.",
 }
+HINTS = [
+    {"en": "Part of the kernel hangs outside the image.", "vi": "Một phần kernel thò ra ngoài ảnh."},
+    {"en": "Which weights still meet a {{ v }}?", "vi": "Trọng số nào còn gặp số {{ v }}?"},
+]

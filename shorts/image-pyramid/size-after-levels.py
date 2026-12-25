@@ -35,3 +35,6 @@ WHY = {
     "en": "Row 0 always stays, so half of an odd number rounds up, at every level: ${{ steps | join(' \\\\to ') }}$.",
     "vi": "Hàng 0 luôn được giữ, nên một nửa của số lẻ thì làm tròn lên, ở tầng nào cũng vậy: ${{ steps | join(' \\\\to ') }}$.",
 }
+HINTS = [
+    {"en": "Is the last row kept? Check every level.", "vi": "Hàng cuối có được giữ không? Xét ở từng tầng."},
+]

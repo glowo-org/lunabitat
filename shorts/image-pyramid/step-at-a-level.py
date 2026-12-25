@@ -31,3 +31,7 @@ WHY = {
     "en": "Each level halves every length, so one pixel at level {{ level }} is $2^{{ level }} = {{ scale }}$ pixels wide in the image: ${{ step }} \\cdot {{ scale }} = {{ answer }}$.",
     "vi": "Mỗi tầng giảm mọi độ dài đi một nửa, nên một điểm ảnh ở tầng {{ level }} rộng bằng $2^{{ level }} = {{ scale }}$ điểm ảnh trong ảnh gốc: ${{ step }} \\cdot {{ scale }} = {{ answer }}$.",
 }
+HINTS = [
+    {"en": "How wide is one pixel of level {{ level }}?", "vi": "Một điểm ảnh ở tầng {{ level }} rộng bằng bao nhiêu?"},
+    {"en": "Count the halvings from level 0.", "vi": "Đếm số lần giảm nửa kể từ tầng 0."},
+]
