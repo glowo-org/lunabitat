@@ -75,6 +75,7 @@ gate: eigen-gate
 
 goal: decompose any matrix as rotate, scale, rotate, approximate it with low rank, and solve homogeneous and ill-conditioned problems with it.
 read: 18.06 lecture 29; 18.065 lectures 6–9.
+gate: svd-gate
 
 - svd: A = UΣVᵀ as rotate, scale, rotate; singular values from AᵀA · after: symmetric-eigen
 - low-rank-approximation: the truncated SVD as the best rank-k approximation (Eckart–Young) · after: svd
