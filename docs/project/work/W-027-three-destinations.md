@@ -10,9 +10,16 @@ updated: 2026-12-25
 ---
 **The owner, 2026-12-25**: CV was the one destination, and that runs through all the docs. Two more now, side by side or helping each other: **reinforcement learning for large models** and **generative modeling**. The **tiers of CV go**: they are only problems with other aims and lessons, or another format to submit. The roadmap grows and changes with it. The draft (D-024) is **not approved**; it is to be talked over. First question: are subjects needed beyond signals, calculus, probability and ML?
 
-**Blocked on**: the owner's answer to the proposal of subjects made in chat (below).
+**The owner, the same day**: "large models" means image generators too, not language models alone. So the two new destinations meet: tuning an image generator by rewards.
+
+**Blocked on**: the owner's yes to the set of subjects and to the outline of the two destinations, both made in chat (below).
 
 **Proposed in chat**: two new subjects, *deep learning* (cut out of ML: networks, training, attention, fine-tuning, running large models) and *language models* (tokens, autoregression, decoding, pretraining, instruction tuning); one small one, *tools* (NumPy, PyTorch), cut out of CV. No subject of their own, but blocks: sampling and Monte Carlo, Markov chains and random walks, latent variables (probability); differential equations, constraints (calculus). The basics of RL belong to the RL destination. Left out: control theory, game theory, measure theory, graphs.
+
+**Outline of the destinations, made in chat**
+- *RL for large models*: (1) states, actions, rewards, values; (2) policy gradients, baselines, actor and critic; (3) small safe steps: ratios, clipping, KL (PPO); (4) where rewards come from: preferences, checkable answers, reward hacking; (5) language models: PPO, GRPO, and DPO without RL; (6) image generators: denoising as a chain of decisions, preferences on images. Block 6 needs diffusion from the other destination.
+- *Generative modeling*: (1) likelihood and autoregression; (2) latent variables: VAE; (3) flows and GANs; (4) diffusion: adding and taking away noise, the score; (5) sampling: differential equations, flow matching, fewer steps; (6) steering: conditions, guidance, text to image; (7) measuring what was generated.
+- Every problem must fit the owner's card (16 GB): small models trained from nothing, larger ones only tuned in part.
 
 **What it touches** (`--impact D-001 D-016`; carried out only after the owner's go-ahead)
 - STORY.md: the axis names CV alone and calls the other subjects its foundation: a draft for the owner to confirm.
