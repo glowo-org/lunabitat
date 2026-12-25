@@ -6,13 +6,19 @@ tags: [segmentation, graphs, bfs]
 skills: [connected-components]
 gist: Label the 4-connected components of a binary mask, numbered by first pixel in raster order.
 composer: Opus 5.5
+reviewer: Opus 5.6
 label_maps: [expected]
 samples: [0, 9]
+after_ac: [breadth-first-search]
 ---
-After thresholding, the next step is almost always "find the separate blobs". Label every **4-connected** component of foreground pixels: two foreground pixels are connected if they share an edge (up, down, left, right), not just a corner.
+After thresholding, the next step is almost always "find the separate blobs". The mask only says which pixels are foreground, not which of them belong together. To count the blobs, or to measure each one, you first have to tell them apart.
+
+Label every **4-connected component** of the foreground. Two foreground pixels are in the same component if you can walk from one to the other over foreground pixels, each step going up, down, left or right. A step across a corner does not count.
 
 - Background pixels get label 0.
-- Components get labels $1, 2, \dots, K$ in the order their **first pixel** appears in raster order (row by row, left to right).
+- Components get labels $1, 2, \dots, K$ in the order their **first pixel** appears in raster order (row by row from the top, left to right in each row).
+
+![The labels of the Example below, with the first pixel of each component outlined. Components 2 and 4 touch only at the circled corner, so they are separate.](figure:labels)
 
 ## Task
 
@@ -37,4 +43,4 @@ solve(mask)
 
 ## Note
 
-A breadth-first search from each unlabelled foreground pixel works. Scanning pixels in raster order and starting a new label at each unlabelled one gives the required numbering for free. Keep the queue in a `collections.deque` and the labels in a Python list of lists if numpy indexing per pixel feels slow.
+A [breadth-first search](concept:breadth-first-search) from one pixel of a component finds all the others. Keep its queue in a `collections.deque`, and the labels in a Python list of lists if numpy indexing per pixel feels slow.
