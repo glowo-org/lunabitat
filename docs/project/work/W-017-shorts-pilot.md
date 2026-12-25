@@ -17,6 +17,8 @@ updated: 2026-12-25
 - what the owner learns next: `cross-product`, `elimination`, `determinant`, `matrix-inverse`, `rank-nullspace`; in CV `image-gradient`, `intensity-stretch`, `laplacian`, `homogeneous-coordinates`, `pinhole-camera`. Read production again first (solved problems, `short_reports`), over SSH, read-only.
 - A skill with a concept of its name in `concepts/` needs no `_summary.py`: now also `cross-product`, `elimination`, `matrix-inverse`, `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`.
 
+**Under way** (2026-12-25, branch `claude/shorts-opus-1`, cut from `claude/linalg-eigen`): the first line of the list, 46 questions by two Opus authors, 8 each for `cross-correlation`, `separable-filter`, `image-pyramid`, `image-moments`, `color-segmentation`, 4 more for `nearest-interpolation`, 2 for `pixel-centres`. The briefs as sent: `data/drafts/shorts-opus-1/`. Then hints, four summaries, review, second reading; at most 3 agents.
+
 **Models** (the owner, 2026-12-23): author and summaries Opus 5.6, high; who answers first and writes the hints Sonnet 5.6, high; reviewer and second reader Opus 5.6, xhigh. One agent, one job, one after the other. The page names only the model that wrote a question.
 
 **To propose before the next batch**: `shorts-review.md` and `shorts-reread.md` ask for every term of a question that is not explained in it, nor in See why, nor sure to have been met (the owner could not follow `nearest-row`: "what is a descriptor?").
