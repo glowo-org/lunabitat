@@ -7,7 +7,7 @@ level: owner
 status: accepted
 area: ops
 links: [D-009]
-updated: 2026-11-25
+updated: 2026-12-26
 ---
 - Laptop bật lên được 3 phút thì kéo một bản sao, sau đó cứ 6 giờ kéo một lần. Laptop tắt thì không sao lưu; lần bật sau sẽ kéo bù.
 - Bản sao gồm toàn bộ database (tài khoản, bài nộp, code đã nộp) và thư mục ảnh của bài nộp. Đề và code của web đã có trên GitHub.

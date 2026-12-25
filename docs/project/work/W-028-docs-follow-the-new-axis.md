@@ -2,19 +2,19 @@
 id: W-028
 kind: work
 title: The docs follow the new axis
-summary: Since CV is no longer the one destination and the tiers go, one agent goes through all docs and brings them up to date, another reviews; the owner has approved the new STORY.md.
+summary: The docs are brought up to date with the new STORY.md by one agent, uncommitted; next a fresh reviewer, then the owner's answers to D-028, D-029 and D-030.
 level: tech
 status: active
-links: [W-027, W-026, W-005, W-021, D-001, D-016, D-019, D-024, F-010]
+links: [W-026, W-027, D-025, D-026, D-027, D-028, D-029, D-030]
 updated: 2026-12-26
 ---
-**The owner, 2026-12-26**: the main axis has changed, so the docs are to be gone through and made consistent: what to change, take out or add; the plan and the work in progress too, as proposals where they are the owner's. Not by hand in the session that talks with the owner: one agent does it, another reviews. **Before that, a new STORY.md is proposed to the owner and approved.**
+**The owner, 2026-12-26**: the main axis has changed, so the docs are to be gone through and made consistent, the plan and the work in progress too, as proposals where they are the owner's. One agent does it, another reviews.
 
-**STORY.md is approved and written** (the owner, 2026-12-26). Under way: the agent that brings the docs up to date; its brief is `data/drafts/docs-update/brief.md`.
+**Done**: STORY.md approved and written. The agent's pass (Opus 5.6, high; brief `data/drafts/docs-update/brief.md`): D-025 to D-027 record what the owner decided and supersede D-016 and D-001; D-028 to D-030 are proposed; the order of work is in W-026; W-005 is closed; D-023 and IS-003 are archived.
 
-**Then**
-1. STORY.md as approved, with the date of the yes on top.
-2. A brief for the agent (Opus 5.6, high), a fresh reviewer after it (Opus 5.6, xhigh). In scope: `docs/project/` whole, `CLAUDE.md`, `problems/SYLLABUS.md` and `AUTHORING.md` where they speak of one destination or of tiers; not `problems/syllabus/`, which waits for the merged maps (W-027), and no code.
-3. What the owner has decided is written as decisions: three destinations, seven foundations and Bits & Bobs, stages; no tiers. They supersede D-016 and D-001; D-019 and D-024 are written anew or retired. The names and scopes of v2 and v3, and the plan in W-026, come as proposals.
-4. Work left lying: W-005 (tiers 3–4), W-021 (CV problems made short), W-017, W-026: go on, change or close.
-5. The repository is public: nothing about the owner's studies beyond what the approved STORY says.
+**Next**
+1. A fresh reviewer (Opus 5.6, xhigh), its findings applied, a commit (the archiving in one of its own).
+2. The proposals to the owner. On a yes: D-028 changes the names and scopes of v2 and v3, and F-004; D-029 supersedes D-019; D-030 changes F-010.
+3. Then this item goes.
+
+**Left for that**: v2, v3 and accepted owner items (F-004, F-009, F-010, D-006, D-010, D-011, D-015, D-020; the ideas I-003 and I-004) still say "tầng" or CV as the goal. D-026 says how to read them; their text is the owner's.

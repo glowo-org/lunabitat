@@ -2,22 +2,20 @@
 id: W-017
 kind: work
 title: Short questions (F-012), the bank goes on growing
-summary: 278 short questions on 36 skills; the first 46 by Opus are in a PR; next, Opus writes for what the owner learns next.
+summary: 278 short questions on 36 skills are on the site; next, Opus writes for what the owner learns next.
 level: tech
 status: active
-links: [F-012, M-009, F-005, D-017, D-021, W-026]
-updated: 2026-12-25
+links: [F-012, M-009, F-005, D-017, D-021, W-026, W-027]
+updated: 2026-12-26
 ---
 **Goal**: F-012 option A. Serves F-005. Rules and who does what: `shorts/README.md`; format: `judge/shorts.py`; prompts: `problems/briefs/shorts-*.md`; page `/shorts`, proof sheet `/dev/shorts`; memory rules M-009.
 
-**Done**: PRs 46 to 50, 56, 57, 59, 61, and 63 (2026-12-25: 70 questions on ten skills by GPT-6.2 Sol, two of them and one more written anew by Opus, hints, nine summaries, three widgets).
+**Done**: PRs 46 to 50, 56, 57, 59, 61, 63 (70 questions by GPT-6.2 Sol) and 65 (2026-12-25, the first 46 by Opus 5.6). The briefs of the last batch as sent, with every report: `data/drafts/shorts-opus-1/`. Left as seen: `color-segmentation/rule-for-a-mixed-colour` is yellow in 6 of 12 versions, `image-pyramid/one-level-in-code` has its last line wrong in 3 of 6.
 
-**Next, job 3 of W-026** (the owner, 2026-12-24), by Opus 5.6 now that GPT is done, where pictures help:
-- learnt, without a question: none left of those known on 2026-12-24;
+**Next** (job 4 of W-026), by Opus 5.6 now that GPT is done, where pictures help:
 - what the owner learns next: `cross-product`, `elimination`, `determinant`, `matrix-inverse`, `rank-nullspace`; in CV `image-gradient`, `intensity-stretch`, `laplacian`, `homogeneous-coordinates`, `pinhole-camera`. Read production again first (solved problems, `short_reports`), over SSH, read-only.
 - A skill with a concept of its name in `concepts/` needs no `_summary.py`: now also `cross-product`, `elimination`, `matrix-inverse`, `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`.
-
-**Done 2026-12-25** on the branch `claude/shorts-opus-1`: the first line of that list, 46 questions by two Opus authors, with hints, four summaries and three widgets, reviewed and read a second time, all answered through the dev web. The briefs as sent, with every report: `data/drafts/shorts-opus-1/`. Its PR is open (the owner's yes, 2026-12-25). The reviewers' briefs stay as they were: that a question explains every concept its reader may not have met is in `shorts/README.md`, which they read (the owner, 2026-12-25). Left as seen: `color-segmentation/rule-for-a-mixed-colour` is yellow in 6 of 12 versions, `image-pyramid/one-level-in-code` has its last line wrong in 3 of 6.
+- The skills get new names with the new maps (D-027): what is written before goes over with the table of W-027.
 
 **Models** (the owner, 2026-12-23): author and summaries Opus 5.6, high; who answers first and writes the hints Sonnet 5.6, high; reviewer and second reader Opus 5.6, xhigh. One agent, one job, one after the other. The page names only the model that wrote a question.
 

@@ -1,6 +1,6 @@
 # Lunabitat
 
-A Codeforces-style practice judge for computer vision. Problems live in `problems/`, the judge in `judge/`, the web app in `web/` (SvelteKit).
+A Codeforces-style practice judge for AI, from the foundations (linear algebra first) to computer vision, reinforcement learning for large models and generative modeling. So far it has problems on computer vision and linear algebra. Problems live in `problems/`, the judge in `judge/`, the web app in `web/` (SvelteKit).
 
 ## Run it
 

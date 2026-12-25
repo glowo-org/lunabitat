@@ -7,9 +7,9 @@ level: owner
 status: accepted
 area: compute
 links: [D-010, M-001]
-updated: 2026-11-26
+updated: 2026-12-26
 ---
-- Bài nộp vào hàng chờ. Máy nào đang bật và chạy được bài đó thì nhận ngay,, vì database báo ngay cho các máy (và mỗi máy tự xem lại 30 giây một lần).
+- Bài nộp vào hàng chờ. Máy nào đang bật và chạy được bài đó thì nhận ngay, vì database báo ngay cho các máy (và mỗi máy tự xem lại 30 giây một lần).
 - Bài thường: laptop nhận ngay, desktop đợi 2 giây, Pi5 đợi 5 giây (máy nào tắt thì máy sau nhận). Bài cần GPU: desktop nhận ngay. Đề có `needs: [gpu]` chỉ máy có GPU nhận; trang bài nộp ghi "Waiting for a machine with: gpu" khi chưa có máy đó.
 - Lúc desktop đang bận việc của bạn, nó chỉ nhận bài cần GPU, để thời gian đo không bị chậm oan.
 - Một bài chỉ thuộc về một máy. Máy tắt giữa chừng thì sau khoảng một phút bài về hàng chờ; máy tắt đúng cách thì trả bài ngay.

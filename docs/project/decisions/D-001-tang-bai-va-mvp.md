@@ -4,8 +4,8 @@ kind: decision
 title: Chia bài thành 4 tầng, bắt đầu từ tầng 1–2
 summary: Bài chia theo mức gần CP: cài đặt thuật toán, pipeline cổ điển, huấn luyện mô hình nhỏ, bài data thật; bản đầu chỉ làm tầng 1–2.
 level: owner
-status: accepted
-updated: 2026-11-14
+status: superseded
+updated: 2026-12-26
 ---
 **Problem**: CV không phải bài nào cũng chấm AC/WA tuyệt đối được, và làm hết mọi loại ngay từ đầu thì lâu mới có thứ để luyện.
 

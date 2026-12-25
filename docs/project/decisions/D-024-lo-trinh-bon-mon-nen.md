@@ -2,14 +2,14 @@
 id: D-024
 kind: decision
 title: Lộ trình tín hiệu, giải tích, xác suất, ML, và thứ tự soạn
-summary: Bản nháp 24 khối, 92 kỹ năng cho bốn môn nền; mười kỹ năng CV chuyển sang đó; soạn thành năm đợt, đề xuất bắt đầu bằng tín hiệu.
+summary: Bản nháp cũ cho bốn môn nền, viết khi chỉ CV là đích; sẽ viết lại khi có bản đồ gộp của mọi môn, chưa cần trả lời.
 level: owner
 status: proposed
 area: problems
-links: [D-016, D-019, F-010, W-026, W-027]
-updated: 2026-12-25
+links: [D-016, D-019, D-025, F-010, W-027]
+updated: 2026-12-26
 ---
-**Đang bàn lại** (2026-12-25): bạn thêm hai đích, học tăng cường cho mô hình lớn và mô hình sinh, và bỏ tầng của CV (W-027). Bản dưới đây viết khi chỉ có CV là đích.
+**Đang bàn lại, chưa cần chọn chữ cái nào** (2026-12-25): bản dưới đây viết khi chỉ có CV là đích. Có bản đồ gộp thì mục này được viết lại (D-025, W-027).
 
 **Problem**: Đại số tuyến tính đã đủ tám khối. Bốn môn nền còn lại chưa có bản đồ. Lộ trình CV còn lẫn kỹ năng của môn khác, như Fourier, huấn luyện mạng, k-means.
 
