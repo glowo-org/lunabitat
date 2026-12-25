@@ -1,6 +1,6 @@
 ---
 title: Harris Corner Response
-tier: 1
+subject: cv
 rating: 1500
 tags: [features, corners, gradient]
 similar: [sobel-magnitude, box-filter]

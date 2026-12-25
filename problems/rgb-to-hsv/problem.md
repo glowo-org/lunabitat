@@ -1,6 +1,6 @@
 ---
 title: RGB to HSV
-tier: 1
+subject: cv
 rating: 1200
 tags: [color, vectorization]
 similar: [rgb-to-gray]

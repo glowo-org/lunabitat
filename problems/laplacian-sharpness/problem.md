@@ -1,6 +1,6 @@
 ---
 title: Blur Detection by Laplacian Variance
-tier: 1
+subject: cv
 rating: 1000
 tags: [quality, filtering, edges]
 similar: [sobel-magnitude, conv2d-same]

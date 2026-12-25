@@ -3,7 +3,7 @@
 	import AttemptVerdict from '$lib/AttemptVerdict.svelte';
 	import Rating from '$lib/Rating.svelte';
 	import SampleTests from '$lib/SampleTests.svelte';
-	import { placeOf } from '$lib/subjects';
+	import { subjectName } from '$lib/subjects';
 	import Verdict from '$lib/Verdict.svelte';
 	import type { PageProps } from './$types';
 
@@ -26,7 +26,7 @@
 		<header>
 			<h1>{data.problem.title}</h1>
 			<p class="muted">
-				{placeOf(data.problem)} · rating <Rating rating={data.problem.rating} />
+				{subjectName(data.problem.subject)} · rating <Rating rating={data.problem.rating} />
 				{#if runsCode}
 					· allowed libraries:
 					{#each ['numpy', ...data.problem.libraries] as lib (lib)}

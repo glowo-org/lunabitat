@@ -1,6 +1,6 @@
 ---
 title: Find the Laser Dot
-tier: 2
+subject: cv
 rating: 1000
 libraries: [opencv]
 tags: [pipeline, color, segmentation, moments]

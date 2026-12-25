@@ -1,6 +1,6 @@
 ---
 title: Affine Warp
-tier: 1
+subject: cv
 rating: 1500
 tags: [geometry, interpolation, resampling]
 similar: [bilinear-resize, homography-dlt]

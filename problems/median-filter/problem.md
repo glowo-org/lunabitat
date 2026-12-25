@@ -1,6 +1,6 @@
 ---
 title: Median Filter
-tier: 1
+subject: cv
 rating: 1200
 tags: [filtering, nonlinear, denoising]
 similar: [box-filter]

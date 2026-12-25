@@ -1,6 +1,6 @@
 ---
 title: Template Matching by SSD
-tier: 1
+subject: cv
 rating: 1300
 tags: [matching, correlation, fft]
 similar: [conv2d-same, rectangle-sums]

@@ -19,7 +19,7 @@ export async function listOpen(userId: number): Promise<OpenProblem[]> {
 		return [{
 			slug,
 			title: p.title,
-			subject: p.subject ?? 'cv',
+			subject: p.subject,
 			solved: solved.has(slug),
 			attempt: a ? { id: a.id, passed: a.passed, checkpoints: a.checkpoints } : null
 		}];

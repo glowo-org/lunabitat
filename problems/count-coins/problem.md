@@ -1,6 +1,6 @@
 ---
 title: Count the Coins
-tier: 2
+subject: cv
 libraries: [opencv]
 rating: 1300
 tags: [pipeline, segmentation, thresholding, connected-components]

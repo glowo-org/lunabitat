@@ -1,6 +1,6 @@
 ---
 title: Integral Image
-tier: 1
+subject: cv
 rating: 800
 tags: [integral-image, prefix-sums]
 skills: [integral-image]

@@ -1,6 +1,6 @@
 ---
 title: Canny Edges
-tier: 1
+subject: cv
 rating: 1700
 tags: [edges, gradient, hysteresis]
 similar: [sobel-magnitude, harris-response, connected-components]

@@ -1,6 +1,6 @@
 ---
 title: Circle, Square or Triangle
-tier: 2
+subject: cv
 libraries: [opencv]
 rating: 1400
 tags: [pipeline, shape, moments, classification]

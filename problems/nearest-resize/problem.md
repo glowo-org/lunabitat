@@ -1,6 +1,6 @@
 ---
 title: Nearest-Neighbour Resize
-tier: 1
+subject: cv
 rating: 900
 tags: [geometry, resampling]
 similar: [bilinear-resize]

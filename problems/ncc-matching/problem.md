@@ -1,6 +1,6 @@
 ---
 title: Template Matching by ZNCC
-tier: 1
+subject: cv
 rating: 1500
 tags: [matching, correlation, fft]
 similar: [template-ssd, ssim]

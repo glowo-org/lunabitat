@@ -1,6 +1,6 @@
 ---
 title: A Backbone Someone Else Trained
-tier: 3
+subject: cv
 rating: 1700
 tags: [learning, cnn]
 similar: [linear-to-cnn, batchnorm-deep-net]

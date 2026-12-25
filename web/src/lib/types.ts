@@ -21,14 +21,37 @@ export type Checkpoint = {
 	skills?: string[];
 };
 
-/** A topic of the syllabus (judge.py syllabus): a block of a subject (F-010), or a CV topic with its tier. */
-export type Topic = {
+/** The learning maps (judge.py syllabus, D-027): subjects cut into stages, stages into blocks, blocks into skills. */
+export type Syllabus = {
+	subjects: Subject[];
+	stages: Stage[];
+	blocks: Block[];
+	/** The core stages in the order to take them, a step at a time (problems/syllabus/path.md). */
+	way: string[][];
+};
+/** `extra` is Bits & Bobs: groups for the taking, without stages. */
+export type Subject = { id: string; title: string; kind: 'destination' | 'foundation' | 'extra' | null; serves: string | null; aim: string | null };
+export type Stage = {
+	/** `cv/1`: the subject and the number. */
 	id: string;
 	subject: string;
+	n: number;
 	title: string;
-	tier: number | null;
+	/** A stage that is not `core` is a branch, which nobody has to take. */
+	kind: 'core' | 'deep' | 'niche' | 'crossing' | null;
+	/** The stages to have done before, from any subject. */
+	needs: string[];
 	goal: string | null;
 	read: string | null;
+};
+export type Block = {
+	id: string;
+	subject: string;
+	/** Null for a group of Bits & Bobs. */
+	stage: string | null;
+	title: string;
+	goal: string | null;
+	train: string | null;
 	gate: string | null;
 	skills: Record<string, { text: string; after: string[] }>;
 };
@@ -47,10 +70,8 @@ export type AnswerField = {
 export type Problem = {
 	slug: string;
 	title: string;
-	/** CV problems only (D-001); a problem of another subject has none (D-016). */
-	tier?: number;
-	/** The syllabus file its skills come from (problems/syllabus/), cv when absent. */
-	subject?: string;
+	/** The subject it stands under (a file of problems/syllabus/). */
+	subject: string;
 	rating: number;
 	tags: string[];
 	similar?: string[];
@@ -196,16 +217,18 @@ export type Attempt = {
 /** A row of a submissions list: a one-step submission, or a whole attempt (D-014). */
 export type Entry = { kind: 'submission'; at: string; submission: Submission } | { kind: 'attempt'; at: string; attempt: Attempt };
 
-// ---- the roadmap (F-010): built by lib/server/roadmap.ts
+// ---- the roadmap (F-010, D-030): drawn by lib/roadmap/roadmap.ts
 
 /** What the practice problems of a skill say; a block's gate says nothing about it. */
 export type SkillState = 'practised' | 'tried' | 'open' | 'gap';
 /** learnt: its gate is passed. */
-export type TopicState = 'learnt' | 'progress' | 'ready' | 'waiting' | 'coming';
+export type BlockState = 'learnt' | 'progress' | 'ready' | 'waiting' | 'coming';
+/** done: every gate in it is passed; blocks may still be without one. */
+export type StageState = 'done' | 'progress' | 'ready' | 'coming';
 
 export type RoadmapSkill = {
 	id: string;
-	topic: string;
+	block: string;
 	text: string;
 	after: string[];
 	/** Skills that list this one in their `after`: what it opens the way to. */
@@ -215,30 +238,35 @@ export type RoadmapSkill = {
 	problems: string[];
 };
 
-export type RoadmapTopic = {
-	id: string;
-	subject: string;
-	title: string;
-	tier: number | null;
-	goal: string | null;
-	gate: string | null;
+export type RoadmapBlock = Omit<Block, 'skills' | 'train'> & {
 	/** passed, or stopped at a skill (the latest attempt has a wrong answer it has not mended) */
-	gateResult: { passed: true } | { passed: false; skill: string | null } | null;
-	state: TopicState;
+	gateResult: GateResult | null;
+	state: BlockState;
 	/** The blocks of the same subject it builds on directly that are not learnt yet (a soft lock: it stays open). */
 	waitsOn: string[];
-	/** Topics of other subjects it builds on (a CV topic on linear algebra). */
+	/** Blocks of other subjects it builds on. */
 	uses: string[];
 	skills: string[];
 };
+export type GateResult = { passed: true } | { passed: false; skill: string | null };
+
+export type RoadmapStage = Stage & {
+	state: StageState;
+	blocks: string[];
+	/** How many of its blocks have a gate, and how many of those are passed. */
+	gates: number;
+	passed: number;
+};
 
 export type Roadmap = {
-	subjects: string[];
-	topics: RoadmapTopic[];
+	/** In the order of the maps. `stage` is the one to open: the first with something left to do. `start` is the skill to show first. */
+	subjects: { id: string; kind: Subject['kind']; aim: string | null; stage: string | null; start: string | null }[];
+	stages: Record<string, RoadmapStage>;
+	blocks: Record<string, RoadmapBlock>;
 	skills: Record<string, RoadmapSkill>;
 	problems: Record<string, { title: string; rating: number; status: 'ac' | 'tried' | 'none' }>;
-	/** Per subject, the skill to show first: where a gate stopped, else one being worked on, else the next to start. */
-	starts: Record<string, string | null>;
+	/** The block to go on with, the first on the way with something left to do, and the problem to do there (its gate, once the skills are practised). */
+	next: { block: string; problem: string } | null;
 };
 
 /** One version of a short question (F-012) in one language, as `judge.py shorts` renders it. */

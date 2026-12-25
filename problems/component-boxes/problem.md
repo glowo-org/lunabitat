@@ -1,6 +1,6 @@
 ---
 title: Bounding Boxes of Labels
-tier: 1
+subject: cv
 rating: 1100
 tags: [segmentation, vectorization, detection]
 similar: [connected-components]

@@ -1,6 +1,6 @@
 ---
 title: Bilinear Bayer Demosaicing
-tier: 1
+subject: cv
 rating: 1500
 tags: [color, camera, interpolation]
 similar: [conv2d-same]

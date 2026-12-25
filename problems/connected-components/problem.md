@@ -1,6 +1,6 @@
 ---
 title: Connected Components
-tier: 1
+subject: cv
 rating: 1500
 tags: [segmentation, graphs, bfs]
 skills: [connected-components]

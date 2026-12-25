@@ -1,6 +1,6 @@
 ---
 title: Histogram Equalization
-tier: 1
+subject: cv
 rating: 1300
 tags: [intensity, histogram]
 skills: [histogram-cdf, histogram, lookup-table]

@@ -1,6 +1,6 @@
 ---
 title: Binary Opening
-tier: 1
+subject: cv
 rating: 1200
 tags: [morphology, separable]
 similar: [box-filter, median-filter]

@@ -1,6 +1,6 @@
 ---
 title: Backward Pass of a Convolution Layer
-tier: 1
+subject: cv
 rating: 1700
 tags: [cnn, convolution, gradients, vectorization]
 similar: [conv2d-same, max-pool, linear-to-cnn]

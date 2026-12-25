@@ -1,6 +1,6 @@
 ---
 title: Count the Lines of Text
-tier: 2
+subject: cv
 rating: 1300
 libraries: [opencv]
 tags: [pipeline, documents, projection]

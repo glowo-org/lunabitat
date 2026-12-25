@@ -1,6 +1,6 @@
 ---
 title: Separable Gaussian Blur
-tier: 1
+subject: cv
 rating: 1100
 tags: [filtering, gaussian, separable]
 similar: [gaussian-kernel, conv2d-same]

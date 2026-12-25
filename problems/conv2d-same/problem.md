@@ -1,6 +1,6 @@
 ---
 title: Same-Size 2D Convolution
-tier: 1
+subject: cv
 rating: 900
 tags: [filtering, convolution, vectorization]
 skills: [cross-correlation, border-handling, shifted-slices]

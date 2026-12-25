@@ -1,6 +1,6 @@
 ---
 title: Colour Histogram
-tier: 1
+subject: cv
 rating: 800
 tags: [color, histogram, vectorization]
 skills: [histogram, scatter-add]

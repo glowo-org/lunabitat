@@ -139,7 +139,7 @@ export function deliverable(c: Checkpoint) {
 	return { index: c.index, title: c.title, kind: c.kind, entry: c.entry, signature: signatureOf(c), time_budget: c.time_budget, needs: c.needs, libraries: c.libraries };
 }
 
-export type Filters = { q: string; tag: string; min: number | null; max: number | null; status: string };
+export type Filters = { q: string; subject: string; tag: string; min: number | null; max: number | null; status: string };
 
 export type Sort = 'newest' | 'oldest' | 'easiest' | 'hardest';
 const SORTS: Sort[] = ['newest', 'oldest', 'easiest', 'hardest'];
@@ -164,6 +164,7 @@ export function readFilters(params: URLSearchParams): Filters {
 	};
 	return {
 		q: params.get('q')?.trim() ?? '',
+		subject: params.get('subject') ?? '',
 		tag: params.get('tag') ?? '',
 		min: num('min'),
 		max: num('max'),
@@ -176,6 +177,7 @@ export function applyFilters(list: Problem[], f: Filters, solved: Set<string>): 
 	return list.filter(
 		(p) =>
 			(!q || p.title.toLowerCase().includes(q) || p.slug.includes(q)) &&
+			(!f.subject || p.subject === f.subject) &&
 			(!f.tag || p.tags.includes(f.tag)) &&
 			(f.min === null || p.rating >= f.min) &&
 			(f.max === null || p.rating <= f.max) &&

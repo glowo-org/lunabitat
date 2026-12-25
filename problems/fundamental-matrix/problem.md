@@ -1,6 +1,6 @@
 ---
 title: Fundamental Matrix from Point Matches
-tier: 1
+subject: cv
 rating: 1700
 tags: [geometry, stereo, linear-algebra, svd]
 similar: [homography-dlt, camera-projection]

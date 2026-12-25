@@ -1,6 +1,6 @@
 ---
 title: Undistort Points
-tier: 1
+subject: cv
 rating: 1500
 tags: [camera, geometry, iterative]
 similar: [camera-projection, homography-dlt]

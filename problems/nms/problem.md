@@ -1,6 +1,6 @@
 ---
 title: Non-Maximum Suppression
-tier: 1
+subject: cv
 rating: 1200
 tags: [detection, greedy]
 similar: [box-iou]

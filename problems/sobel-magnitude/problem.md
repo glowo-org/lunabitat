@@ -1,6 +1,6 @@
 ---
 title: Sobel Gradient Magnitude
-tier: 1
+subject: cv
 rating: 900
 tags: [filtering, edges, gradient]
 similar: [conv2d-same]

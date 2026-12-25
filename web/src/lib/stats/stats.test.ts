@@ -105,3 +105,15 @@ test('today shows sittings of short questions and each problem once', () => {
 	assert.deepEqual(s.days.at(-1)!.counts, [3, 0, 0]);
 	assert.deepEqual(s.skills.subjects.map((x) => [x.id, x.counts.at(-1)]), [['cv', 1], ['linalg', 1]]);
 });
+
+test('skills over time follow the order of the maps, whichever was learnt first', () => {
+	const day = dayOf(at('2026-12-18T09:00'));
+	const works = [work(day - 2, 'c'), work(day - 1, 'b'), work(day, 'a'), work(day, 'gone')];
+	const s = statistics({ ...input('2026-12-18T22:00', [run('one', 'AC', '2026-12-16T09:00')], [], works), subjects: { a: 'cv', b: 'linalg', c: 'bits-and-bobs' } });
+	assert.deepEqual(s.skills.subjects, [
+		{ id: 'cv', counts: [0, 0, 1] },
+		{ id: 'linalg', counts: [0, 1, 1] },
+		{ id: 'bits-and-bobs', counts: [1, 1, 1] },
+		{ id: 'other', counts: [0, 0, 1] } // a skill the maps no longer have
+	]);
+});

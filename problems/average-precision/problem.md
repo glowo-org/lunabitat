@@ -1,6 +1,6 @@
 ---
 title: Average Precision
-tier: 1
+subject: cv
 rating: 1500
 tags: [detection, metrics, sorting]
 similar: [nms, box-iou, confusion-matrix]

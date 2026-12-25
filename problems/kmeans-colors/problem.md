@@ -1,6 +1,6 @@
 ---
 title: K-Means Colour Quantisation
-tier: 1
+subject: cv
 rating: 1200
 tags: [segmentation, clustering, color]
 similar: [color-histogram, otsu-threshold, box-iou]

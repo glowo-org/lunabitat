@@ -1,6 +1,6 @@
 ---
 title: Boxes Around Glyphs
-tier: 3
+subject: cv
 rating: 1800
 tags: [detection, cnn, learning]
 similar: [average-precision, nms, keypoint-heatmaps]

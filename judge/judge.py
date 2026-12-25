@@ -24,13 +24,14 @@
     python3 judge/judge.py concept-catalog --page <slug>    the concepts a problem links, and those it names without a link
     python3 judge/judge.py concept <id>…              a concept in full, in English
     python3 judge/judge.py envs [--prune]             build every problem's environment; --prune drops unused ones
-    python3 judge/judge.py catalog                    every problem on one line: slug, tier, rating, skills, gist
-    python3 judge/judge.py coverage                   problems per skill of the syllabus (problems/syllabus/); gaps (D-013)
-    python3 judge/judge.py syllabus                   the syllabus as JSON: topics (blocks), their goal, reading, gate and skills
+    python3 judge/judge.py catalog                    every problem on one line: slug, subject, rating, skills, gist
+    python3 judge/judge.py coverage [subject…]        problems per skill of the syllabus (problems/syllabus/); gaps (D-013)
+    python3 judge/judge.py syllabus                   the learning maps as JSON (D-027): subjects, stages, blocks with their gate
+                                                      and skills, and the way through the core stages (judge/catalog.py)
 
 A problem lives in problems/<slug>/:
     problem.md   frontmatter + statement (markdown); the frontmatter holds title, `subject:` (a file
-                 of problems/syllabus/, default cv), tier (CV problems only, D-016), rating, tags,
+                 of problems/syllabus/, required), rating, tags,
                  similar, `skills: [id, ...]` (ids from problems/syllabus/) and `gist:` (one line:
                  what the problem computes), which verify requires (judge/catalog.py, D-013), plus
                  `composer:` (the model that wrote it, required) and `reviewer:` (the one that
@@ -1307,11 +1308,10 @@ def main(argv: list[str]) -> int:
         print(catalog.catalog(list_problems()))
         return 0
     if argv[0] == "coverage":
-        print(catalog.coverage(list_problems(), SYLLABUS))
+        print(catalog.coverage(list_problems(), SYLLABUS, argv[1:]))
         return 0
-    if argv[0] == "syllabus":  # the roadmap's topics: blocks and CV topics, with goal, reading, gate and skills
-        topics, _ = catalog.load_syllabus(SYLLABUS)
-        print(json.dumps([{k: v for k, v in t.items() if k != "where"} for t in topics], ensure_ascii=False))
+    if argv[0] == "syllabus":  # what the roadmap draws
+        print(json.dumps(catalog.load_syllabus(SYLLABUS)[0], ensure_ascii=False))
         return 0
     if argv[0] == "shorts":
         print(json.dumps(shorts.bank(SHORTS, argv[1:]), ensure_ascii=False))
@@ -1361,10 +1361,10 @@ def main(argv: list[str]) -> int:
 
 def look_up_concepts(command: str, args: list[str]) -> int:
     """`concept-catalog [words…] [--page slug]` and `concept <id>…`: how those who write pages find a concept."""
-    topics, _ = catalog.load_syllabus(SYLLABUS)
+    syllabus, _ = catalog.load_syllabus(SYLLABUS)
     texts = {p["slug"]: [f.read_text(encoding="utf8") for f in _pages(p["slug"])] for p in list_problems()}
     bank = concepts.Bank(CONCEPTS, SHORTS, {s: set(concepts.links(*ts)) for s, ts in texts.items()},
-                         {s: i["text"] for t in topics for s, i in t["skills"].items()})
+                         {s: i["text"] for s, i in catalog.all_skills(syllabus).items()})
     if command == "concept":
         if unknown := [a for a in args if a not in bank.all] or ([] if args else ["(no id)"]):
             print(f"no concept {', '.join(unknown)}; `concept-catalog <words>` finds one", file=sys.stderr)
@@ -1382,7 +1382,7 @@ def look_up_concepts(command: str, args: list[str]) -> int:
         parsed = [parse_frontmatter(t) for t in texts[page]]
         own = {s for meta, _ in parsed for s in catalog.skills_of(meta)}
         rated = sorted((p.get("rating") or 0, p["slug"], p["skills"]) for p in list_problems()
-                       if p["slug"] not in {page, *catalog.gates_of(topics)})
+                       if p["slug"] not in {page, *catalog.gates_of(syllabus)})
         print(bank.named(f"{page} ({parsed[0][0].get('rating')})", [body for _, body in parsed], own,
                          lambda s: next((f"{slug} {rating}" for rating, slug, skills in rated if s in skills), "")))
     if words or not page:
@@ -1392,8 +1392,8 @@ def look_up_concepts(command: str, args: list[str]) -> int:
 
 def verify_shorts(only: list[str]) -> bool:
     """The short questions: judge/shorts.py says what each must hold to."""
-    topics, _ = catalog.load_syllabus(SYLLABUS)
-    return shorts.verify(SHORTS, {s for t in topics for s in t["skills"]}, CONCEPTS, only)
+    syllabus, _ = catalog.load_syllabus(SYLLABUS)
+    return shorts.verify(SHORTS, set(catalog.all_skills(syllabus)), CONCEPTS, only)
 
 
 if __name__ == "__main__":

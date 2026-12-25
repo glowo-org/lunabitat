@@ -1,6 +1,6 @@
 ---
 title: Lucas–Kanade Flow
-tier: 1
+subject: cv
 rating: 1600
 tags: [motion, gradient, least-squares]
 similar: [harris-response, image-shift]

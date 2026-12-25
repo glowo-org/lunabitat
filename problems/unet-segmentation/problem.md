@@ -1,6 +1,6 @@
 ---
 title: Segmenting Scenes Pixel by Pixel
-tier: 3
+subject: cv
 rating: 1700
 tags: [segmentation, cnn, learning]
 similar: [linear-to-cnn, segmentation-iou, keypoint-heatmaps]

@@ -1,6 +1,6 @@
 ---
 title: Max Pooling
-tier: 1
+subject: cv
 rating: 1000
 tags: [cnn, pooling, vectorization]
 similar: [median-filter]

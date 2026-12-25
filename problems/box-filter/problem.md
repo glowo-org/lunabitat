@@ -1,6 +1,6 @@
 ---
 title: Box Filter in Linear Time
-tier: 1
+subject: cv
 rating: 1000
 tags: [filtering, integral-image, prefix-sums]
 similar: [conv2d-same]

@@ -1,6 +1,6 @@
 ---
 title: A Hidden Layer by Hand
-tier: 3
+subject: cv
 rating: 1500
 tags: [learning, classification, neural-networks, gradients]
 similar: [linear-to-cnn, conv-backward]

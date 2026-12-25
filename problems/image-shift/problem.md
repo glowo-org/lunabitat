@@ -1,6 +1,6 @@
 ---
 title: Find the Shift
-tier: 2
+subject: cv
 rating: 1300
 tags: [pipeline, registration, fft, correlation]
 similar: [template-ssd]

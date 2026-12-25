@@ -1,6 +1,6 @@
 ---
 title: Blob Centroid and Orientation
-tier: 1
+subject: cv
 rating: 1200
 tags: [moments, shape, geometry]
 similar: [connected-components]

@@ -1,6 +1,6 @@
 ---
 title: Find the Document Corners
-tier: 2
+subject: cv
 libraries: [opencv]
 rating: 1500
 tags: [pipeline, segmentation, geometry]

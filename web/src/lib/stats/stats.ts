@@ -2,6 +2,7 @@
 // the history, the page draws it. Days are learner days (`dayOf`: they turn at 4 a.m. in Vietnam).
 import { dayOf, replayDays, type SkillMemory, type Work } from '../memory/replay.ts';
 import type { ShortAnswer } from '../memory/shorts.ts';
+import { bySubject } from '../subjects.ts';
 
 export type Run = { slug: string; checkpoint: number; attempt_id: number | null; checkpoints: number | null; verdict: string; created_at: Date };
 export type Answer = ShortAnswer & { at: number };
@@ -158,12 +159,13 @@ export function statistics({ now, runs, answers, worksUntil, after, subjects, pr
 
 	// skills: learnt by subject, and how many of them had not faded, each day since the first
 	const at = memoryAt(works, after);
-	const names = [...new Set([...at(today).keys()].map((id) => subjects[id] ?? 'cv'))].sort((a, b) => Number(b === 'cv') - Number(a === 'cv'));
+	const of = (id: string) => subjects[id] ?? 'other';
+	const names = [...new Set([...at(today).keys()].map(of))].sort(bySubject);
 	const counts = names.map(() => [] as number[]);
 	const fresh: number[] = [];
 	for (let d = start; d <= today; d++) {
 		const m = [...at(d)];
-		names.forEach((name, i) => counts[i].push(m.filter(([id]) => (subjects[id] ?? 'cv') === name).length));
+		names.forEach((name, i) => counts[i].push(m.filter(([id]) => of(id) === name).length));
 		fresh.push(m.filter(([, s]) => s.fadesOn >= d).length);
 	}
 	const left = [...at(today).values()].map((m) => m.fadesOn - today);

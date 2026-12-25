@@ -1,6 +1,6 @@
 ---
 title: RGB to Grayscale
-tier: 1
+subject: cv
 rating: 800
 tags: [color, intensity]
 skills: [luma, dtype-care]

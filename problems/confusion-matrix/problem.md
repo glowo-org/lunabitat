@@ -1,6 +1,6 @@
 ---
 title: Confusion Matrix
-tier: 1
+subject: cv
 rating: 800
 tags: [metrics, classification, vectorization]
 skills: [confusion-matrix, scatter-add]

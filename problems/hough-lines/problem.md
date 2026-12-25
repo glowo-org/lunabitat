@@ -1,6 +1,6 @@
 ---
 title: Hough Line Accumulator
-tier: 1
+subject: cv
 rating: 1600
 tags: [features, lines, voting]
 skills: [hough-transform, scatter-add]

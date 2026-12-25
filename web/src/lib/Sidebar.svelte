@@ -3,7 +3,7 @@
 	// account. Folded, only the button that brings it back is left; on a phone it is a bar on top that opens downwards.
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { GROUPS } from '$lib/subjects';
+	import { bySubject, subjectName } from '$lib/subjects';
 	import type { ContentLang, OpenProblem } from '$lib/types';
 
 	let { user, lang, open, folded, onremove }: {
@@ -36,10 +36,9 @@
 		{ href: '/stats', label: 'Statistics', icon: 'M3 13V8M8 13V3M13 13V6' }
 	];
 
-	let groups = $derived([
-		...GROUPS.map((g) => ({ ...g, problems: open.filter((p) => p.subject === g.id) })),
-		{ id: 'other', label: 'Other', problems: open.filter((p) => !GROUPS.some((g) => g.id === p.subject)) }
-	].filter((g) => g.problems.length));
+	let groups = $derived(
+		[...new Set(open.map((p) => p.subject))].sort(bySubject).map((id) => ({ id, label: subjectName(id), problems: open.filter((p) => p.subject === id) }))
+	);
 	let here = $derived(page.params.slug ?? page.data.submission?.slug ?? null);
 
 	// The content language (D-021): one switch for every problem that has a translation.

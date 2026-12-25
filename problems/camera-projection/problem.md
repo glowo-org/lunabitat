@@ -1,6 +1,6 @@
 ---
 title: Pinhole Camera Projection
-tier: 1
+subject: cv
 rating: 1100
 tags: [geometry, camera, 3d]
 skills: [pinhole-camera, homogeneous-coordinates]

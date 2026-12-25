@@ -1,6 +1,6 @@
 ---
 title: From a Linear Classifier to a CNN
-tier: 3
+subject: cv
 rating: 1700
 tags: [learning, cnn, classification]
 similar: [classify-shapes, max-pool]

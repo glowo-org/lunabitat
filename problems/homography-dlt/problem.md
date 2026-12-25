@@ -1,6 +1,6 @@
 ---
 title: Homography from Point Matches
-tier: 1
+subject: cv
 rating: 1600
 tags: [geometry, homography, linear-algebra, svd]
 skills: [homography, svd-least-squares, point-normalization, homogeneous-coordinates]

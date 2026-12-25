@@ -1,6 +1,6 @@
 ---
 title: Gaussian Pyramid
-tier: 1
+subject: cv
 rating: 1100
 tags: [multiscale, filtering, resampling]
 similar: [gaussian-blur, nearest-resize]

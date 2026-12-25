@@ -1,6 +1,6 @@
 ---
 title: Rectangle Sums
-tier: 1
+subject: cv
 rating: 900
 tags: [integral-image, prefix-sums, vectorization]
 similar: [box-filter]

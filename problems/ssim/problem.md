@@ -1,6 +1,6 @@
 ---
 title: Structural Similarity (SSIM)
-tier: 1
+subject: cv
 rating: 1400
 tags: [metrics, quality, filtering]
 similar: [box-filter]

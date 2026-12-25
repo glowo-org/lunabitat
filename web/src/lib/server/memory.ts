@@ -4,7 +4,7 @@ import { shortsWorks, type ShortAnswer, type ShortKind, type Sure } from '$lib/m
 import type { Problem, Verdict } from '$lib/types';
 import { db } from './db';
 import { listProblems } from './problems';
-import { gateSlugs, listTopics } from './syllabus';
+import { gateSlugs, getSyllabus } from './syllabus';
 
 export type Row = { slug: string; checkpoint: number; attempt_id: number | null; checkpoints: number | null; verdict: Verdict; created_at: Date };
 
@@ -72,7 +72,7 @@ export async function shortAnswers(userId: number): Promise<(ShortAnswer & { at:
 
 /** What each skill of the syllabus builds on. */
 export async function buildsOn(): Promise<Record<string, string[]>> {
-	return Object.fromEntries((await listTopics()).flatMap((t) => Object.entries(t.skills).map(([id, k]) => [id, k.after])));
+	return Object.fromEntries((await getSyllabus()).blocks.flatMap((b) => Object.entries(b.skills).map(([id, k]) => [id, k.after])));
 }
 
 export async function memoryOf(userId: number, answers?: ShortAnswer[]): Promise<Map<string, SkillMemory>> {

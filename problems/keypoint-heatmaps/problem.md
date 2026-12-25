@@ -1,6 +1,6 @@
 ---
 title: Locating Keypoints with a CNN
-tier: 3
+subject: cv
 rating: 1700
 tags: [keypoints, cnn, learning, localization]
 similar: [document-corners, linear-to-cnn, unet-segmentation]

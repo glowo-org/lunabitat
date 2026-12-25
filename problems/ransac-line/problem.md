@@ -1,6 +1,6 @@
 ---
 title: Robust Line Fitting
-tier: 2
+subject: cv
 rating: 1400
 tags: [pipeline, ransac, robust-estimation, geometry]
 similar: [hough-lines]

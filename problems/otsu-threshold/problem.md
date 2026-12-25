@@ -1,6 +1,6 @@
 ---
 title: Otsu's Threshold
-tier: 1
+subject: cv
 rating: 1300
 tags: [segmentation, histogram, thresholding]
 similar: [histogram-equalization]

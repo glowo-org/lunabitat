@@ -1,6 +1,6 @@
 ---
 title: Bilinear Resize
-tier: 1
+subject: cv
 rating: 1400
 tags: [geometry, interpolation, resampling]
 skills: [bilinear-interpolation, pixel-centres, inverse-mapping, fancy-indexing]

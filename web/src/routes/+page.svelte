@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Rating from '$lib/Rating.svelte';
-	import { placeOf } from '$lib/subjects';
+	import { subjectName } from '$lib/subjects';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -41,7 +41,7 @@
 				<tr>
 					<th class="status"></th>
 					<th>Name</th>
-					<th class="num">Tier</th>
+					<th class="subject">Subject</th>
 					<th class="num">Rating</th>
 				</tr>
 			</thead>
@@ -57,7 +57,7 @@
 								{#each p.tags as t (t)}<a class="tag" href={href('/', { tag: t, sort: data.sort })}>{t}</a>{/each}
 							</div>
 						</td>
-						<td class="num">{placeOf(p, true)}</td>
+						<td class="subject">{subjectName(p.subject)}</td>
 						<td class="num"><Rating rating={p.rating} /></td>
 					</tr>
 				{:else}
@@ -74,6 +74,17 @@
 			<label>
 				Search
 				<input name="q" value={data.filters.q} placeholder="name" />
+			</label>
+			<label>
+				Subject
+				<select name="subject" value={data.filters.subject}>
+					<option value="">any</option>
+					{#each data.subjects as g (g.label)}
+						<optgroup label={g.label}>
+							{#each g.ids as id (id)}<option value={id}>{subjectName(id)}</option>{/each}
+						</optgroup>
+					{/each}
+				</select>
 			</label>
 			<label>
 				Tag
@@ -149,6 +160,13 @@
 	.num {
 		width: 5rem;
 		text-align: center;
+	}
+	.subject {
+		width: 11rem;
+		text-align: left;
+	}
+	td.subject {
+		font-size: 0.93em;
 	}
 	.ok {
 		color: var(--ok);

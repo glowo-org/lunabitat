@@ -1,6 +1,6 @@
 ---
 title: Gaussian Kernel
-tier: 1
+subject: cv
 rating: 900
 tags: [filtering, gaussian]
 skills: [gaussian-kernel]

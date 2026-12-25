@@ -1,6 +1,6 @@
 ---
 title: Batch Normalisation, by Hand and in a Deep Network
-tier: 3
+subject: cv
 rating: 1600
 tags: [learning, cnn]
 similar: [mlp-backprop, conv-backward, linear-to-cnn]

@@ -1,6 +1,6 @@
 ---
 title: Depth from Two Cameras
-tier: 2
+subject: cv
 rating: 1500
 tags: [stereo, matching, pipeline]
 similar: [ncc-matching, template-ssd, image-shift]

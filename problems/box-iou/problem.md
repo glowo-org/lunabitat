@@ -1,6 +1,6 @@
 ---
 title: IoU of Two Box Sets
-tier: 1
+subject: cv
 rating: 800
 tags: [detection, geometry, vectorization]
 skills: [iou, broadcasting]

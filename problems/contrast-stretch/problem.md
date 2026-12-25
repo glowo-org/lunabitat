@@ -1,6 +1,6 @@
 ---
 title: Percentile Contrast Stretch
-tier: 1
+subject: cv
 rating: 900
 tags: [intensity, normalization]
 similar: [histogram-equalization]
