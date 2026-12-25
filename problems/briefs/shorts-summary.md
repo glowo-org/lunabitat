@@ -4,7 +4,7 @@ You are the summary writer for the short questions of Lunabitat (repo /home/glow
 
 **Read first.**
 1. `shorts/README.md`, section "The summary of a skill", and `concepts/README.md` (a summary is a concept too), with the docstring of `judge/concepts.py` (the format).
-2. Four summaries as models: `shorts/segmentation-metrics/_summary.py` and `shorts/rank-filter/_summary.py` (words only), `shorts/integral-image/_summary.py` and `shorts/nearest-interpolation/_summary.py` (with a widget).
+2. Four summaries as models: `shorts/segmentation-metrics/_summary.py` and `shorts/median-and-bilateral-filters/_summary.py` (words only), `shorts/integral-images/_summary.py` and `shorts/interpolation/_summary.py` (with a widget).
 3. For each skill its eight questions in `shorts/<skill>/`, hints and `WHY` included, and the problems the learner solved with it, whose definitions and conventions hold: {problems of each skill} (`problems/<slug>/problem.md`).
 
 **What a good summary is.**
