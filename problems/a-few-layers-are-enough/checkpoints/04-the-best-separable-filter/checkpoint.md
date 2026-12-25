@@ -29,3 +29,10 @@ The third eigenvalue of $K$ is 0.
 
 - $K_1$: the kernel of one layer that is closest to $K$ in the Frobenius norm. Three rows of three entries, each a whole number or a fraction.
 - $\lVert K - K_1 \rVert_F$: the distance from your kernel to $K_1$, the root of the sum of the nine squared differences.
+
+<!-- hints -->
+Which layers of $K$ do $a$ and $b$ give?
+
+<!-- hint -->
+Drop one layer: how far from $K$ are you then?
+<!-- /hints -->

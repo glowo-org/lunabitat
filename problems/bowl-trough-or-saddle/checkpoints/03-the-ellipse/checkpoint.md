@@ -35,3 +35,10 @@ And here is the window behind your matrix: {{ sh.windows }} pixels, each with it
 - The farthest point: $u$ in the top box and $v$ in the bottom box. The ellipse has two such points, opposite each other, and either passes.
 
 Type a root as it is: $\tfrac{3}{\sqrt{34}}$ is `3/sqrt(34)`.
+
+<!-- hints -->
+In which direction does $E$ rise most slowly?
+
+<!-- hint -->
+A shift $r$ times as long: what happens to $E$?
+<!-- /hints -->

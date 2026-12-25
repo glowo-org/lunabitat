@@ -27,3 +27,10 @@ Một bước $X$ có độ dài 1 trong không gian được vẽ thành mũi t
 - $\sigma_1$ ở ô trên và $\sigma_2$ ở ô dưới. Trị kỳ dị có thể là một căn bậc hai: gõ nó như `sqrt(41)`.
 - Vectơ của không gian: ba phần tử từ trên xuống dưới. Độ dài nào và dấu nào cũng được chấp nhận, trừ vectơ không.
 - Hướng trong ảnh: hai phần tử, $x$ ở ô trên. Độ dài nào và dấu nào cũng được chấp nhận.
+
+<!-- hints -->
+$P$ và $P^\top$ nhân được theo hai thứ tự.
+
+<!-- hint -->
+Trước đây, tích nào trong hai tích có các $u$ làm vectơ riêng?
+<!-- /hints -->

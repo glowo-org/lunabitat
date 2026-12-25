@@ -36,3 +36,7 @@ Four vectors, each with its $x$ entry in the top box and its $y$ entry in the bo
 - $A v_1$ and $A v_2$, as long as they come out.
 
 Each of the four may point either way: both ends of a diameter are stretched alike, so either sign passes, for each vector on its own. Type an entry with a square root as it is, for example `3/sqrt(17)` or `-5/sqrt(17)`.
+
+<!-- hints -->
+*Bowl, Trough or Saddle*: which unit shifts cost most and least?
+<!-- /hints -->

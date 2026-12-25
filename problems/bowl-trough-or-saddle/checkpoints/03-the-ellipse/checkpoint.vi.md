@@ -32,3 +32,10 @@ Và đây là cửa sổ đã cho ra ma trận của bạn: {{ sh.windows }} đi
 - Điểm xa nhất: $u$ ở ô trên và $v$ ở ô dưới. Hình elip có hai điểm như vậy, đối diện nhau, và điểm nào cũng được chấp nhận.
 
 Căn bậc hai thì cứ gõ nguyên dạng: $\tfrac{3}{\sqrt{34}}$ là `3/sqrt(34)`.
+
+<!-- hints -->
+$E$ tăng chậm nhất theo hướng nào?
+
+<!-- hint -->
+Phép dịch dài gấp $r$ lần thì $E$ thay đổi ra sao?
+<!-- /hints -->

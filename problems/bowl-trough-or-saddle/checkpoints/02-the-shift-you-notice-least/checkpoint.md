@@ -37,3 +37,10 @@ Over all unit shifts $d$, find
 - The shift: $u$ in the top box and $v$ in the bottom box. It must have length 1. Its opposite has the same error, and passes too.
 
 Type a root as it is: $\tfrac{3}{\sqrt{34}}$ is `3/sqrt(34)`.
+
+<!-- hints -->
+What is $E$ in terms of $s$ and $t$?
+
+<!-- hint -->
+What does length 1 ask of $s$ and $t$?
+<!-- /hints -->

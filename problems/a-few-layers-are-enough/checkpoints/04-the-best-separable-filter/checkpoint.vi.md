@@ -27,3 +27,10 @@ Trị riêng (eigenvalue) thứ ba của $K$ là 0.
 
 - $K_1$: kernel một lớp gần $K$ nhất theo chuẩn Frobenius (Frobenius norm). Ba hàng, mỗi hàng ba phần tử, mỗi phần tử là một số nguyên hoặc một phân số.
 - $\lVert K - K_1 \rVert_F$: khoảng cách từ kernel của bạn tới $K_1$, tức căn bậc hai của tổng bình phương chín hiệu.
+
+<!-- hints -->
+$a$ và $b$ cho những lớp nào của $K$?
+
+<!-- hint -->
+Bỏ đi một lớp thì còn cách $K$ bao xa?
+<!-- /hints -->

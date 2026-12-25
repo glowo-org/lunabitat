@@ -33,3 +33,10 @@ Với mảnh ảnh của bạn, $\sigma_1^2$ và $\sigma_2^2$ là số nguyên.
 - $A_1$: hai hàng, mỗi hàng ba phần tử. Trong đó không còn căn bậc hai nào: mỗi phần tử là một số nguyên hoặc một phân số.
 - $\lVert A - A_1 \rVert_F^2$: bình phương khoảng cách từ mảnh ảnh của bạn tới lớp thứ nhất của nó. Vì đã bình phương nên không phải lấy căn.
 - $\lVert A_1 \rVert_F^2 \,/\, \lVert A \rVert_F^2$: tỉ lệ của mảnh ảnh mà lớp thứ nhất giữ lại, một số từ 0 đến 1.
+
+<!-- hints -->
+$A$ và $A^\top$ nhân được theo hai thứ tự.
+
+<!-- hint -->
+Mỗi cột của $A_1$ là một cái bóng. Trên đường thẳng nào?
+<!-- /hints -->

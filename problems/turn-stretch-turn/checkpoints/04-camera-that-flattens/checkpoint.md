@@ -31,3 +31,10 @@ One thing is new. The camera flattens space: the whole line of space along which
 - $\sigma_1$ in the top box and $\sigma_2$ in the bottom box. A singular value may be a square root: type it as `sqrt(41)`.
 - The vector of space: three entries from top to bottom. Any length and either sign pass, but not the zero vector.
 - The direction in the image: two entries, $x$ at the top. Any length and either sign pass.
+
+<!-- hints -->
+$P$ and $P^\top$ multiply in two orders.
+
+<!-- hint -->
+Earlier, which of the two products had the $u$'s as eigenvectors?
+<!-- /hints -->

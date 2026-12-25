@@ -34,3 +34,10 @@ A length has a square root in it, so work with its square: $\lVert Ax \rVert^2 =
 
 - $G$: two rows of two boxes, entry by entry as you would write it on paper.
 - The singular values: $\sigma_1$, the largest stretch, in the top box and $\sigma_2$ in the bottom box. For your $A$ both are whole numbers.
+
+<!-- hints -->
+Can you find $G$ inside $(Ax) \cdot (Ax)$?
+
+<!-- hint -->
+Which error in *Bowl, Trough or Saddle* looked like this?
+<!-- /hints -->

@@ -35,3 +35,10 @@ For your patch, $\sigma_1^2$ and $\sigma_2^2$ are whole numbers.
 - $A_1$: two rows of three entries. No square root is left in it: every entry is a whole number or a fraction.
 - $\lVert A - A_1 \rVert_F^2$: the squared distance from your patch to its first layer. It is squared, so there is no root to take.
 - $\lVert A_1 \rVert_F^2 \,/\, \lVert A \rVert_F^2$: the share of the patch that the first layer keeps, a number between 0 and 1.
+
+<!-- hints -->
+$A$ and $A^\top$ multiply in two orders.
+
+<!-- hint -->
+Each column of $A_1$ is a shadow. On which line?
+<!-- /hints -->

@@ -29,3 +29,10 @@ Viết ma trận $B$ của cả phép biến dạng: ma trận sao cho $Bx$ là 
 ## Cần nộp
 
 $B$: hai hàng, mỗi hàng hai ô, từng phần tử như khi viết trên giấy. Cả bốn phần tử đều là số nguyên: các căn bậc hai triệt tiêu nhau.
+
+<!-- hints -->
+Sau cả ba bước, $v_1$ kết thúc ở đâu?
+
+<!-- hint -->
+Trong $e_1$ có bao nhiêu $v_1$ và bao nhiêu $v_2$?
+<!-- /hints -->

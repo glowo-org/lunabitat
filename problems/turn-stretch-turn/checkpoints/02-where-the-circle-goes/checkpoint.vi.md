@@ -30,3 +30,7 @@ Bốn vectơ, mỗi vectơ có phần tử $x$ ở ô trên và phần tử $y$ 
 - $A v_1$ và $A v_2$, tính ra dài bao nhiêu thì để nguyên bấy nhiêu.
 
 Mỗi vectơ trong bốn vectơ có thể chỉ theo chiều nào cũng được: hai đầu của một đường kính bị kéo giãn như nhau, nên dấu nào cũng được chấp nhận, xét riêng cho từng vectơ. Phần tử có căn bậc hai thì cứ gõ nguyên dạng, chẳng hạn `3/sqrt(17)` hoặc `-5/sqrt(17)`.
+
+<!-- hints -->
+*Bowl, Trough or Saddle*: phép dịch đơn vị nào cho sai số lớn nhất, nhỏ nhất?
+<!-- /hints -->

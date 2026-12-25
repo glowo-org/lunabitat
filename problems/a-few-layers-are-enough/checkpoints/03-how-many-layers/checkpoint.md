@@ -33,3 +33,10 @@ So $A_4$ is the patch itself. The distance between two patches is the Frobenius 
 
 - The pixel in row {{ stack.at[0] }} and column {{ stack.at[1] }} of $A_2$, the picture of two layers. If it is not a whole number, type it as a decimal or as a fraction: a half is `0.5` or `1/2`.
 - The three distances $\lVert A - A_1 \rVert_F$, $\lVert A - A_2 \rVert_F$ and $\lVert A - A_3 \rVert_F$, from top to bottom. Each is exact: a whole number, or a root typed like `sqrt(29)` or `3*sqrt(7)`.
+
+<!-- hints -->
+Which layers are left in $A - A_k$?
+
+<!-- hint -->
+The angle between two layers, as vectors of 16 pixels?
+<!-- /hints -->

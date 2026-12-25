@@ -34,3 +34,10 @@ Trong mọi phép dịch đơn vị $d$, hãy tìm
 - Phép dịch: $u$ ở ô trên và $v$ ở ô dưới. Nó phải có độ dài 1. Phép dịch ngược lại có cùng sai số, và cũng được chấp nhận.
 
 Căn bậc hai thì cứ gõ nguyên dạng: $\tfrac{3}{\sqrt{34}}$ là `3/sqrt(34)`.
+
+<!-- hints -->
+Viết $E$ theo $s$ và $t$ thì được gì?
+
+<!-- hint -->
+Độ dài 1 đòi hỏi gì ở $s$ và $t$?
+<!-- /hints -->

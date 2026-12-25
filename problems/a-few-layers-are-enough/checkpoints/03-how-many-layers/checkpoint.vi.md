@@ -31,3 +31,10 @@ Vậy $A_4$ chính là mảnh ảnh. Khoảng cách giữa hai mảnh ảnh là 
 
 - Điểm ảnh ở hàng {{ stack.at[0] }}, cột {{ stack.at[1] }} của $A_2$, hình gồm hai lớp. Nếu nó không phải là số nguyên, hãy gõ dạng số thập phân hoặc phân số: một nửa là `0.5` hoặc `1/2`.
 - Ba khoảng cách $\lVert A - A_1 \rVert_F$, $\lVert A - A_2 \rVert_F$ và $\lVert A - A_3 \rVert_F$, từ trên xuống dưới. Mỗi khoảng cách là số chính xác: một số nguyên, hoặc một căn bậc hai gõ như `sqrt(29)` hay `3*sqrt(7)`.
+
+<!-- hints -->
+Trong $A - A_k$ còn lại những lớp nào?
+
+<!-- hint -->
+Góc giữa hai lớp, coi mỗi lớp là một vectơ 16 điểm ảnh?
+<!-- /hints -->

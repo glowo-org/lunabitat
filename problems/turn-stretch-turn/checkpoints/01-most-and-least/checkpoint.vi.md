@@ -32,3 +32,10 @@ $$
 
 - $G$: hai hàng, mỗi hàng hai ô, từng phần tử như khi viết trên giấy.
 - Các trị kỳ dị: $\sigma_1$, hệ số kéo giãn lớn nhất, ở ô trên và $\sigma_2$ ở ô dưới. Với ma trận $A$ của bạn, cả hai đều là số nguyên.
+
+<!-- hints -->
+Bạn có thấy $G$ nằm trong $(Ax) \cdot (Ax)$ không?
+
+<!-- hint -->
+Sai số nào trong *Bowl, Trough or Saddle* trông giống thế này?
+<!-- /hints -->

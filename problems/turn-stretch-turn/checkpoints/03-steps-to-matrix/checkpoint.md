@@ -31,3 +31,10 @@ Write the matrix $B$ of the whole warp: the matrix for which $Bx$ is the place w
 ## What to submit
 
 $B$: two rows of two boxes, entry by entry as you would write it on paper. All four entries are whole numbers: the square roots cancel.
+
+<!-- hints -->
+Where does $v_1$ end up after all three steps?
+
+<!-- hint -->
+How much of $v_1$ and of $v_2$ is in $e_1$?
+<!-- /hints -->
