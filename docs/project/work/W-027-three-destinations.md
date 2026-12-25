@@ -27,10 +27,10 @@ What the owner decided: D-025 (three destinations, seven foundations, Bits & Bob
 **Under way**, on this branch, one release at the end (briefs, reports and state: `data/drafts/move/`, `agents.txt` first):
 1. Done and committed: the maps in `problems/syllabus/`, the code, the bank with its migration (`web/migrations/013_new_maps.sql`), the summaries that were missing, the fifth step of `linear-systems-gate`, the new names and paths in `problems/briefs/` (the owner's yes, 2026-12-26).
 2. Reviewed by three fresh agents, their patches applied: a stage is done only when every block has passed its gate (D-030), a subject follows the way. The migration held in every trial; if a question file changes, make it anew with `data/drafts/move/review-6a/migration.py`.
-3. Verified: all 101 problems (11 GPU checkpoints skipped), questions, concepts, every page in both languages, six problems and the Shorts page walked on the dev web.
-4. Then the owner is asked: a backup of production, the push and the PR. Nobody practises during the deploy: the old web reads the new files for some minutes.
+3. Verified: all 101 problems (11 GPU checkpoints skipped), questions, concepts, every page in both languages, seven problems and the Shorts page walked on the dev web.
+4. The owner said yes to the backup, the push and the PR (2026-12-26); the merge is the owner's. Nobody practises during the deploy: the old web reads the new files for some minutes. After it: look at the site, `pnpm migrate` for `lunabitat_dev`, this item closed, D-024 written anew.
 
-**Production was read on 2026-12-26 with the owner's yes, nothing written**: no skill is lost by the move, the migration knows every stored answer. No backup on the desktop, none on the Pi (D-009 keeps them on the laptop, not looked at): take one with `pg_dump` over ssh before the migration.
+**Production was read on 2026-12-26 with the owner's yes, nothing written**: no skill is lost by the move, the migration knows every stored answer. A backup was taken and read back before the PR; whether those of D-009 run on the laptop is still open (W-026).
 
 **The owner's choice** (2026-12-26): `color-spaces` and `histograms-and-tone-curves` stay as they are, each two things in one, although Shorts may then ask about the half that was not learnt (F-012).
 
