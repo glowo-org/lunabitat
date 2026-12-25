@@ -2,7 +2,7 @@
 id: W-027
 kind: work
 title: New maps for three destinations, and the bank moved to them
-summary: Fable and Opus each built all maps anew; the two sets are being merged. After a review and the owner's yes, today's bank, the roadmap page and the code that knows tiers move to them.
+summary: The new maps are merged and reviewed and wait for the owner; then they go into the repository, and the bank, the progress and the roadmap page move over to them.
 level: tech
 status: active
 links: [D-024, D-025, D-026, D-027, D-030, F-010, W-026]
@@ -20,7 +20,9 @@ What the owner decided: D-025 (three destinations, seven foundations, Bits & Bob
 
 **Agreed when the subjects were chosen** (2026-12-25), to hold the merged maps against: blocks, not subjects, for sampling and Monte Carlo, Markov chains and latent variables (probability), differential equations and constraints (calculus); the basics of RL belong to the RL destination; left out are control theory, game theory, measure theory and graphs.
 
-**Under way**: round 2, the merge (`data/drafts/maps-2/`), one agent (Opus 5.6, xhigh). `merged/from-today.json` is the table from the old skills to the new ones. Nothing on the ten maps builds on Bits & Bobs.
+**Round 2 is done** (2026-12-26): merged by one Opus agent, reviewed and corrected by another; **the result is `data/drafts/maps-2/final/`** (git-ignored: ten maps, `bits-and-bobs.md`, `path.md`, `from-today.json`; `check.py` there; reports beside it). 32 core stages with 363 skills, 24 branches with 191, Bits & Bobs with 44 in 9 groups. RL is reached after 19 skills, CV after 34, generative modeling after 124. Nothing on the ten maps builds on Bits & Bobs. All 116 used skills have an heir; `from-today.json` also has a key `problems`, to be read before the table: 13 problems that the table alone would tag wrongly. Seven of eight gates fit a new block exactly; `linear-systems-gate` lacks a step for `column-space-and-rank`; `pca-gate` and its four practice problems move to `probability` (`subject:`, and a page that speaks of linear algebra); `vectors-gate` and `orthogonality-gate` name old titles.
+
+**Waits for the owner** (page `ban-do-cuoi.html` sent): (1) the maps as a whole, with seven skills taken out of the core as the reviewer advises (`normalizing-flows`, `posterior-collapse`, `losses-as-likelihoods`, `log-density-along-a-flow`, `wiener-filter`, `best-of-n-policy`, `diffusion-inversion`; where each goes: `report-review.md`) and four added (the natural gradient in `deep-learning/5`; graph networks, Gaussian processes, t-SNE and UMAP in Bits & Bobs); (2) D-030, the roadmap page. Kept on the reviewer's advice: `cv/6`, and `cv/3` in the core. Then: the maps into `problems/syllabus/` and the bank moved over.
 
 **Next**: a review by a fresh agent, then the owner. Nothing in `problems/syllabus/` changes before the yes.
 
