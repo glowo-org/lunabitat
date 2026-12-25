@@ -2,9 +2,9 @@
 id: W-021
 kind: work
 title: The CV problems made short, with a figure, concepts and Vietnamese (D-022)
-summary: Fifteen of 59 CV problems are done and on main (PR 52); the other 44 are under way since 2026-12-26, on the branch claude/cv-short, before any new problem (W-026).
+summary: All 59 CV problems are short, with a figure, concepts and Vietnamese; the last 44 wait on the branch claude/cv-short for the owner's word on the push.
 level: tech
-status: active
+status: blocked
 links: [D-020, D-021, D-022, F-014, M-007, W-026]
 updated: 2026-12-26
 ---
@@ -19,11 +19,8 @@ updated: 2026-12-26
 - A claim about how something works in a prompt gets copied into a page: check it first (two were wrong, on homogeneous coordinates and on RANSAC; writer and reviewer caught them).
 - Afterwards: read the Vietnamese ("hãy tìm", not "hãy cho"; "toạ độ"; "điểm ảnh"), add `reviewer:`, verify, `e2e-problems.mjs`, press every link signed out, one commit per problem.
 
-**Under way** (branch `claude/cv-short`, cut from `claude/roadmaps`; prompts, reports and state in `data/drafts/cv-short/`, `agents.txt` first): 15 problems without training that the owner has not solved, easiest first, with `shorten.md` in batches of five; then the seven that train a model, with `shorten-steps.md` where they have checkpoints (all but `mlp-backprop`); then the 22 already solved. At most 5 agents at once for this work (the owner, 2026-12-26; 3 elsewhere), one reviewer at a time. Commits stay here until the owner says push.
+**Done on the branch `claude/cv-short`** (2026-12-26, one night): the other 44, in eight batches, each written by one agent, reviewed by a fresh one, corrected and translated by the first; one commit per problem; 12 new concepts. Verified: every problem, every page in both languages, all walked on the dev web but `unet-segmentation`, whose last step needs the paid grader. Prompts, reviews, reports, what was found on the way: `data/drafts/cv-short/` (`agents.txt`, `findings.md`), the pages as they were in `before/` and `*.main.md`.
 
-**Asked, no answer yet** (my proposal in brackets):
-0. To ask before the next batch: `shorten.md` still says that what a much easier problem teaches is named without a link; the owner's word on `rows-and-transposes` suggests an exception for what the page says one needs to know [add it].
-1. `histogram-equalization`: no test catches `np.round`, which the page warns of; it passes all 9 [add `[[10, 20, 30, 30, 30, 30, 30]]` and a wrong solution].
-2. Helpers for `judge/draw.py` and verify that agents asked for [add them before the next batch]: a pixel array as an embedded picture and as grey cells, a histogram, a chart with two scales; a wrapped caption of `row(...)` needs about 19 px between its lines; `Space.camera` without the small triangle; `Plane.place` telling when every spot is bad; a check for words cut off at the edge of a drawing; `verify <slug>` printing only that problem's complaints. Full list: `data/drafts/briefs-pr42/draw-wishes.md`.
+**Waits for the owner**: the push and the PR; IS-004 (tests); the lines for the briefs in W-026. When merged, this item goes.
 
 Small facts left alone: some points of `ransac-line` lie just outside [0, 100] (-0.44 to 100.9), as the noise of `template-ssd` just outside [0, 1]. `/home/glowo/Programming/lunabitat-nhap/` holds a first attempt the owner set aside: take nothing from it, and do not name it to agents.
