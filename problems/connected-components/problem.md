@@ -1,6 +1,6 @@
 ---
 title: Connected Components
-subject: cv
+subject: bits-and-bobs
 rating: 1500
 tags: [segmentation, graphs, bfs]
 skills: [connected-components]

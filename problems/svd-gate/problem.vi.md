@@ -4,7 +4,7 @@ Một bộ theo dõi (tracker) bám theo một điểm trong video. Nó giữ m�
 
 Vì vậy bộ theo dõi phải biết cửa sổ của nó thấy được gì và không thấy được gì. Nó xếp gradient của các điểm ảnh vào một ma trận. Nhìn vào các con số của ma trận này thì chưa biết được cửa sổ thấy gì. Phân tích trị kỳ dị (singular value decomposition) của nó thì cho biết điều đó.
 
-Đây là **bài kiểm tra cuối khối** (gate) của khối *Singular value decomposition*, khối thứ bảy của lộ trình đại số tuyến tính. Mục tiêu của bài là cho biết bạn đã tự phân tích được một ma trận như vậy, và tự làm việc được với các phần của nó, mà không cần trợ giúp hay chưa. Vì thế các câu hỏi không kèm lời giải thích nào. Nếu đã biết phân tích trị kỳ dị rồi, bạn có thể bỏ qua các bài luyện tập của khối và bắt đầu ngay từ đây.
+Đây là **bài kiểm tra cuối khối** (gate) của khối *The singular value decomposition*, khối thứ bảy của lộ trình đại số tuyến tính. Mục tiêu của bài là cho biết bạn đã tự phân tích được một ma trận như vậy, và tự làm việc được với các phần của nó, mà không cần trợ giúp hay chưa. Vì thế các câu hỏi không kèm lời giải thích nào. Nếu đã biết phân tích trị kỳ dị rồi, bạn có thể bỏ qua các bài luyện tập của khối và bắt đầu ngay từ đây.
 
 Mỗi lượt làm bài cho bạn hai cửa sổ, mỗi cửa sổ có ba điểm ảnh, và lượt sau bạn nhận những cửa sổ khác. Khi câu trả lời của bạn cho một câu hỏi không đạt, câu hỏi đó sẽ nêu tên kỹ năng cần luyện thêm. Hãy làm bài luyện tập của kỹ năng đó, rồi quay lại với những cửa sổ mới.
 

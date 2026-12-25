@@ -6,7 +6,7 @@ Rồi khung hình tới, và bộ phát hiện (detector) tìm thấy hai ngư�
 
 Một cái thước đo bằng điểm ảnh coi mọi hướng như nhau. Đám điểm thì trải rộng theo hướng này và hẹp theo hướng khác. Mục tiêu của bài này là một khoảng cách biết đám điểm trải ra thế nào: đơn vị của nó là chính đám điểm, nên "xa" nghĩa là xa đối với đám điểm này. Các bộ theo dõi như DeepSORT dùng nó để loại những người được phát hiện ở quá xa.
 
-Bạn cần biết ma trận hiệp phương sai của một đám điểm, các [hướng chính (principal direction)](concept:principal-direction) và hình elip của nó, như trong *The Shape of a Cloud*, [nghịch đảo (inverse)](concept:matrix-inverse) của một ma trận hai hàng hai cột, và các trị riêng (eigenvalue) cùng các [vectơ riêng (eigenvector) đơn vị của ma trận đối xứng](concept:symmetric-eigen), như trong *Two Stretches at Right Angles*. Bạn tính bằng tay: bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
+Bạn cần biết ma trận hiệp phương sai của một đám điểm, các [hướng chính (principal direction)](concept:principal-direction) và hình elip của nó, như trong *The Shape of a Cloud*, [nghịch đảo (inverse)](concept:matrix-inverse) của một ma trận hai hàng hai cột, và các trị riêng (eigenvalue) cùng các [vectơ riêng (eigenvector) đơn vị của ma trận đối xứng](concept:spectral-theorem), như trong *Two Stretches at Right Angles*. Bạn tính bằng tay: bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
 
 Các quy ước sau dùng cho cả bài:
 

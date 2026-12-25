@@ -22,7 +22,7 @@ But you believe something before you look at the data. The motion is probably sm
 
 The goal of this problem is to put such beliefs into the fit, so that every window gets an answer. Where the data cannot decide, your belief decides. Fits like these are called **weighted** and **damped** (or **regularised**) least squares. They sound like new methods. You will find that they are the least squares you know, on a system with an equation changed or a few equations added.
 
-You need [least squares and its normal equations](concept:least-squares) from *The Line Nobody Is On*, the [projection onto a direction](concept:vector-projection) from *Along the Line and Away from It*, and a system with [a whole line of solutions](concept:rank-nullspace) from *None, One or a Line of Them*.
+You need [least squares and its normal equations](concept:least-squares) from *The Line Nobody Is On*, the [projection onto a direction](concept:vector-projection) from *Along the Line and Away from It*, and a system with [a whole line of solutions](concept:null-space) from *None, One or a Line of Them*.
 
 These conventions hold for the whole problem:
 

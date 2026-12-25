@@ -1,5 +1,5 @@
 <!--
-	Two boxes to move on a grid, with their intersection, union and IoU (shorts/iou).
+	Two boxes to move on a grid, with their intersection, union and IoU (shorts/intersection-over-union).
 	Config (judge/draw.py Widget "box-iou"): size [columns, rows]; a, b [x1, y1, x2, y2] in whole cells,
 	y down (b is drawn over a, so b is the smaller one); labels { width, height, intersection, union,
 	reset, plane, hint }

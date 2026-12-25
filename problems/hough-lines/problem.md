@@ -1,9 +1,9 @@
 ---
 title: Hough Line Accumulator
-subject: cv
+subject: bits-and-bobs
 rating: 1600
 tags: [features, lines, voting]
-skills: [hough-transform, scatter-add]
+skills: [hough-transform, grouped-reductions]
 gist: Build the (rho, theta) Hough vote accumulator of an edge map.
 composer: Opus 5.5
 tolerance: 0

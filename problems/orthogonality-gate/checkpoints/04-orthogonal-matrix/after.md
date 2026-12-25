@@ -40,6 +40,6 @@ If this checkpoint was harder than it should be, the practice problem for it is 
 
 ## The block is done
 
-With this gate accepted, the block *Bases, change of basis and orthogonality* is behind you.
+With this gate accepted, the block *Bases and orthogonality* is behind you.
 
 The next block is *Least squares*, and it starts with *The Line Nobody Is On*. The factor $T$ of this gate comes back in *What a Fit Can Reach*, under its usual name $R$: with it, a fit becomes a system that is already triangular.

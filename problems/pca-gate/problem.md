@@ -1,10 +1,10 @@
 ---
 title: One Colour Cluster, Checked
-subject: linalg
+subject: probability
 rating: 1400
 tags: [linear-algebra, color, matching]
 similar: [the-shape-of-a-cloud, fewer-numbers-per-point, distance-in-units-of-spread, eigen-patches, find-red-dot]
-skills: [covariance-matrix, pca, whitening]
+skills: [covariance-matrix, principal-component-analysis, whitening]
 gist: "Gate of the block on covariance and principal components, by hand on one cluster of an object's colour in the chroma plane: the mean and the covariance matrix of its samples, the first principal direction with its share of the variance and a new pixel rebuilt from its one score, and the symmetric whitening matrix with the squared Mahalanobis distances of two pixels of a new frame."
 composer: Fable 5.2
 reviewer: Opus 5.6
@@ -15,7 +15,7 @@ The samples do not all have one colour. Light, shadow and the surface change the
 
 ![The samples of an object's colour (dots) and three pixels of a new frame (squares), each drawn in its own colour.](figure:cluster)
 
-This problem is the **gate** of the block *Covariance and principal components*, the eighth and last block of the linear-algebra track. Its goal is to show whether you can put such a cluster into a few numbers, and work with them, without help. So its questions come without explanations. If you know covariance matrices and principal components already, skip the practice problems of the block and start here.
+This problem is the **gate** of the block *Covariance and principal components* of the probability track. Its goal is to show whether you can put such a cluster into a few numbers, and work with them, without help. So its questions come without explanations. If you know covariance matrices and principal components already, skip the practice problems of the block and start here.
 
 An attempt gives you one cluster, and every attempt gets another one. When your answer to a question does not pass, the question names the skill to work on. Do the practice problem for that skill, then come back for a new cluster.
 

@@ -4,7 +4,7 @@ subject: linalg
 rating: 1000
 tags: [linear-algebra, geometry]
 similar: [warp-affine, homography-dlt]
-skills: [elimination]
+skills: [gaussian-elimination]
 gist: "Gaussian elimination by hand on the 3x3 system of an affine map through three point matches: the multipliers and the matrix after the first step, the upper-triangular U and its pivots, one row of the map by back substitution, then L and the other row by two triangular solves."
 composer: Fable 5.2
 reviewer: Opus 5.5
@@ -17,7 +17,7 @@ OpenCV does this with `cv2.getAffineTransform`: three point matches go in, a map
 
 **Elimination** takes the unknowns out of the equations, one after the other, until one stands alone. The goal of this problem is to do this by hand, as libraries do it, and to keep the part of the work that can be used again: a second system with the same three points then costs far less.
 
-You need a [matrix times a vector](concept:matrix-vector) (*Where the Basis Lands*) and the [product of two matrices](concept:matrix-product) (*Points as Rows*).
+You need a [matrix times a vector](concept:matrix-vector-product) (*Where the Basis Lands*) and the [product of two matrices](concept:matrix-multiplication) (*Points as Rows*).
 
 ## The map
 

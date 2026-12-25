@@ -20,7 +20,7 @@ $$
 
 For example, $\sum I_x I_y = 2 \cdot 0 + 1 \cdot (-1) + 2 \cdot 1 + 0 \cdot 1 = 1$.
 
-With one gradient per row in the table $G$, this is one product with its [transpose](concept:transpose):
+With one gradient per row in the table $G$, this is one product with its [transpose](concept:matrix-transpose):
 
 $$
 M = G^\top G
@@ -43,7 +43,7 @@ $$
 
 Chẳng hạn, $\sum I_x I_y = 2 \cdot 0 + 1 \cdot (-1) + 2 \cdot 1 + 0 \cdot 1 = 1$.
 
-Khi mỗi hàng của bảng $G$ là một gradient, tất cả chỉ là một phép nhân $G$ với [chuyển vị (transpose)](concept:transpose) của nó:
+Khi mỗi hàng của bảng $G$ là một gradient, tất cả chỉ là một phép nhân $G$ với [chuyển vị (transpose)](concept:matrix-transpose) của nó:
 
 $$
 M = G^\top G

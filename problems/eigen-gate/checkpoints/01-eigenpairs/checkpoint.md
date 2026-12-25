@@ -1,7 +1,7 @@
 ---
 title: "Eigenvectors: what the warp only stretches"
 kind: answer
-skills: [eigenpairs]
+skills: [eigenvalues-and-eigenvectors]
 fields: [lams, v1, v2]
 up_to_lams: order
 up_to_v1: scale

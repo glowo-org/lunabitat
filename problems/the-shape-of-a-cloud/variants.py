@@ -152,8 +152,8 @@ BLOBS = (("A", 0), ("C", 1), ("E", 4), ("B", 5), ("D", 0), ("F", 1), ("H", 4), (
          ("B", 4), ("D", 5), ("F", 0), ("H", 1), ("A", 3), ("C", 4), ("E", 5), ("B", 0), ("D", 1), ("F", 4),
          ("H", 5), ("A", 6), ("C", 5), ("E", 0), ("B", 1), ("D", 4), ("F", 5), ("H", 0), ("A", 1), ("A", 4))
 
-# the examples of the concepts `symmetric-eigen` (7, 2, 4, and 9, 2, 6 before it), `quadratic-forms`
-# (8, -6, 17), `principal-direction` (5, 2, 2) and `covariance` (5/2, 9/4, 7/2, never whole): no
+# the examples of the concepts `spectral-theorem` (7, 2, 4, and 9, 2, 6 before it), `quadratic-forms`
+# (8, -6, 17), `principal-direction` (5, 2, 2) and `covariance-and-correlation` (5/2, 9/4, 7/2, never whole): no
 # variant's C, nor their mirrors and sign flips: (a, b, c), compared by `_class`. The last is the
 # X^T X of the three points that the brief of checkpoint 1 works through
 EXAMPLES = ((7, 2, 4), (9, 2, 6), (8, 6, 17), (5, 2, 2), (8, 10, 14))

@@ -1,0 +1,24 @@
+"""Erosion of the white as dilation of the black."""
+KIND = "choice"
+SECONDS = 15
+SEED = "morphology/seen-from-the-black"
+COMPOSER = "Opus 5.5"
+REVIEWER = "Opus 5.5"
+
+ASK = {
+    "en": "A white object has a black hole in it. You apply an **erosion** to the white. What happens to the black, the hole included?",
+    "vi": "Một vật trắng có một lỗ đen bên trong. Bạn dùng **phép co (erosion)** cho phần trắng. Phần đen, kể cả cái lỗ, sẽ thế nào?",
+}
+RIGHT = {"en": "it grows", "vi": "nó to ra"}
+WRONG = [
+    ({"en": "it shrinks too", "vi": "nó cũng nhỏ đi"}, {"en": "Both cannot shrink: every pixel is either white or black.", "vi": "Không thể cả hai cùng nhỏ đi: điểm ảnh nào cũng hoặc trắng hoặc đen."}),
+    ({"en": "it stays as it is", "vi": "nó giữ nguyên"}, {"en": "The white that is lost turns black.", "vi": "Phần trắng mất đi trở thành đen."}),
+    ({"en": "the hole fills up", "vi": "cái lỗ được lấp"}, {"en": "The white around the hole loses a layer, so the hole gets larger.", "vi": "Phần trắng quanh lỗ mất một lớp, nên lỗ to ra."}),
+]
+WHY = {
+    "en": "A pixel turns black as soon as the square around it holds a black one: that is the rule of dilation, applied to black.",
+    "vi": "Một điểm ảnh thành đen ngay khi hình vuông quanh nó có một điểm đen: đó chính là quy tắc của phép giãn (dilation), áp dụng cho màu đen.",
+}
+HINTS = [
+    {"en": "The white pixels that are lost: what colour now?", "vi": "Những điểm trắng bị mất giờ mang màu gì?"},
+]

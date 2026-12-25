@@ -4,7 +4,7 @@ subject: linalg
 rating: 1200
 tags: [linear-algebra, geometry]
 similar: [columns-of-a-matrix, build-a-transform, rotate-about-centre, rows-and-transposes]
-skills: [matrix-vector, transforms-2d, matrix-product, transpose]
+skills: [matrix-vector-product, plane-transformations, matrix-multiplication, matrix-transpose]
 gist: "Gate of the linear-maps block, by hand on one two-step pipeline of the plane: a matrix read off the images of two points and applied to a corner, the matrix of a turn, a mirror or a shear told in words on a screen with y down, both steps as one product, and the matrix that runs them in the other order on points stored as rows."
 composer: Fable 5.2
 reviewer: Opus 5.5

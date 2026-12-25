@@ -1,10 +1,10 @@
 ---
 title: Segmenting Scenes Pixel by Pixel
-subject: cv
+subject: deep-learning
 rating: 1700
 tags: [segmentation, cnn, learning]
 similar: [linear-to-cnn, segmentation-iou, keypoint-heatmaps]
-skills: [encoder-decoder, segmentation-metrics, cnn-training]
+skills: [u-net, semantic-segmentation]
 composer: Fable 5.2
 reviewer: Opus 5.5
 gist: Segment synthetic scenes per pixel with a network trained in PyTorch within a GPU time budget, first an encoder-decoder without skips on discs, squares and stars (mean IoU 0.93), then with thin wires and specks added, where the encoder-decoder of checkpoint 1 falls short and skip connections reach the bar (0.96), then explain in writing why the skips keep thin wires whole (graded by an AI model against a public rubric).

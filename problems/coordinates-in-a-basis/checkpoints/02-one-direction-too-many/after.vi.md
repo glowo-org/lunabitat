@@ -22,7 +22,7 @@ $$
 \begin{bmatrix} r_1 \\ r_2 \\ r_3 \end{bmatrix} = {{ k2.base | tex }} + s\,{{ k2.null | tex }}
 $$
 
-Đây chính là đường thẳng nghiệm trong *None, One or a Line of Them*: một nghiệm cộng với [không gian null (null space)](concept:rank-nullspace) của ma trận có các cột $b_1$, $b_2$, $b_3$. Vòng kín của bạn sinh ra không gian null đó.
+Đây chính là đường thẳng nghiệm trong *None, One or a Line of Them*: một nghiệm cộng với [không gian null (null space)](concept:null-space) của ma trận có các cột $b_1$, $b_2$, $b_3$. Vòng kín của bạn sinh ra không gian null đó.
 
 ## Thế nào là một cơ sở
 

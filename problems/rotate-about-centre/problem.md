@@ -4,7 +4,7 @@ subject: linalg
 rating: 1200
 tags: [linear-algebra, geometry, camera]
 similar: [rows-and-transposes, build-a-transform, warp-affine, camera-projection]
-skills: [matrix-product, homogeneous-coordinates]
+skills: [matrix-multiplication, homogeneous-coordinates]
 assumes: [homogeneous-coordinates]
 gist: "Products as chains of maps, by hand: a stretch and a rotation multiplied in both orders, the 3x3 homogeneous matrix of a turn about an image centre, two rigid motions of space made into one rotation and one translation, and a point followed through the chain."
 composer: Fable 5.2
@@ -16,6 +16,6 @@ Vision rarely uses one map alone. An augmentation pipeline stretches a photo, th
 
 The two steps are the same; only their order differs, and the pictures do not match. That is where the bugs are: swap two factors and the code still runs, the shapes still fit, and the wrong numbers look as good as the right ones.
 
-You need the [matrices of rotations and stretches](concept:transforms-2d), as in *Rotation, Scale, Shear, Mirror*, and the rule $(AB)x = A(Bx)$ of *Points as Rows*. You work with pencil and paper: you type matrices and points into a form, and every attempt gets other numbers. Most answers are whole numbers; the others are fractions with 5 below the line.
+You need the [matrices of rotations and stretches](concept:plane-transformations), as in *Rotation, Scale, Shear, Mirror*, and the rule $(AB)x = A(Bx)$ of *Points as Rows*. You work with pencil and paper: you type matrices and points into a form, and every attempt gets other numbers. Most answers are whole numbers; the others are fractions with 5 below the line.
 
 Vectors are columns, and a matrix acts on the vector to its right. Every rotation comes as a matrix, with all its entries: you never have to find an angle or the direction of a turn. Read each page for the order in which its maps act: it changes from page to page and from one attempt to the next.

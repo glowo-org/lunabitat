@@ -3,7 +3,7 @@ title: RGB to Grayscale
 subject: cv
 rating: 800
 tags: [color, intensity]
-skills: [luma, dtype-care]
+skills: [color-spaces, integer-and-float-dtypes]
 gist: BT.601 luma of a uint8 RGB image in exact integer arithmetic.
 composer: Opus 5.5
 tolerance: 0

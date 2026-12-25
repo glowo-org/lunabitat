@@ -16,11 +16,11 @@ Look at a patch of striped cloth under a lamp. Every row of the patch shows the 
 
 Such a patch is cheap to keep. Store the stripes once, as a row, and the light on each row, as a column: 7 numbers for 12 pixels. For a patch of 64 by 64 pixels it is 128 numbers in the place of 4096. A table of numbers that is one column times one row is a **layer**.
 
-The weights of a [filter](concept:cross-correlation) are a table of numbers too. When that table is a layer, the filter runs much faster.
+The weights of a [filter](concept:convolution-2d) are a table of numbers too. When that table is a layer, the filter runs much faster.
 
 The trouble is that a patch of a real photo is not one layer, and the weights of many useful filters are not one layer either. But every table of numbers is a **sum** of layers. The singular value decomposition finds them, and it gives each layer a strength, its singular value. Often a few strong layers hold nearly all of the table. The goal of this problem is to cut a table down to its strongest layers, and to know exactly what the cut costs.
 
-You need the [singular value decomposition](concept:svd) of a small matrix by hand, as in *Turn, Stretch, Turn*, and the [eigenvectors of a symmetric matrix](concept:symmetric-eigen), as in *Two Stretches at Right Angles*. You type numbers, vectors and matrices into a form, and every attempt gets other numbers.
+You need the [singular value decomposition](concept:svd) of a small matrix by hand, as in *Turn, Stretch, Turn*, and the [eigenvectors of a symmetric matrix](concept:spectral-theorem), as in *Two Stretches at Right Angles*. You type numbers, vectors and matrices into a form, and every attempt gets other numbers.
 
 These conventions hold for the whole problem:
 

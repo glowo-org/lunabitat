@@ -4,13 +4,13 @@ subject: cv
 rating: 1300
 tags: [matching, correlation, fft]
 similar: [conv2d-same, rectangle-sums]
-skills: [template-matching, convolution-theorem, integral-image]
+skills: [template-matching, convolution-theorem, integral-images]
 gist: Sum of squared differences between a template and the image at every valid position.
 composer: Opus 5.5
 reviewer: Opus 5.5
 tolerance: 1e-6
 samples: [0, 6]
-assumes: [integral-image]
+assumes: [integral-images]
 after_ac: [convolution-theorem]
 ---
 **Template matching** finds a small patch in an image, say a button in a screenshot. Slide this **template** over the image and score every position; the best score is where the patch most likely is.
@@ -48,4 +48,4 @@ solve(image, template)  # [[32, 18], [2, 0]]
 
 Scoring each window alone is too slow: a 256×256 template on a 512×512 image takes over four billion squares.
 
-Expand the square: $\sum (I - T)^2 = \sum I^2 - 2 \cdot \sum I \cdot T + \sum T^2$. The first term is a box sum ([integral image](concept:integral-image)), the last is a constant, and the middle one is a [cross-correlation](concept:cross-correlation), which the FFT computes for all positions at once ([convolution theorem](concept:convolution-theorem)).
+Expand the square: $\sum (I - T)^2 = \sum I^2 - 2 \cdot \sum I \cdot T + \sum T^2$. The first term is a box sum ([integral image](concept:integral-images)), the last is a constant, and the middle one is a [cross-correlation](concept:convolution-2d), which the FFT computes for all positions at once ([convolution theorem](concept:convolution-theorem)).

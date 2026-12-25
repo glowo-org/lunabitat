@@ -22,7 +22,7 @@ $$
 \begin{bmatrix} r_1 \\ r_2 \\ r_3 \end{bmatrix} = {{ k2.base | tex }} + s\,{{ k2.null | tex }}
 $$
 
-This is the line of solutions of *None, One or a Line of Them*: one solution plus the [null space](concept:rank-nullspace) of the matrix with the columns $b_1$, $b_2$, $b_3$. Your loop spans that null space.
+This is the line of solutions of *None, One or a Line of Them*: one solution plus the [null space](concept:null-space) of the matrix with the columns $b_1$, $b_2$, $b_3$. Your loop spans that null space.
 
 ## What makes a basis
 

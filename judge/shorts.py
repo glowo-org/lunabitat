@@ -9,6 +9,9 @@ docstring says in one line what it asks. It sets:
     ALSO = ["dot-product"]       optional, other skills it needs: it is asked once all are learnt
     COMPOSER = "Opus 5.5"        who wrote it; REVIEWER once someone checked it
     COUNT = 12           optional, how many versions `make` draws
+    SEED = "luma/pure-colour-order"    only in a question that was moved or renamed: the first name it had.
+                         Its versions and the order of its options are drawn from the name, so with this
+                         they stay as they were reviewed, and as the learner's answers were stored
 
     def make(rng) -> dict        optional, the numbers of one version (a numpy Generator)
     def check(p)                 required with make: asserts that the key is right and that no other
@@ -84,10 +87,15 @@ def _module(path: Path):
     return mod
 
 
-def _rng(path: Path, index: int, salt: int = 0):
+def _seed(path: Path, mod) -> str:
+    """The name a question draws its numbers from: its own, or the one it had before it was moved."""
+    return getattr(mod, "SEED", name(path))
+
+
+def _rng(name: str, index: int, salt: int = 0):
     import numpy as np
 
-    seed = int.from_bytes(hashlib.sha256(name(path).encode()).digest()[:4], "big")
+    seed = int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], "big")
     return np.random.default_rng([seed, index, salt])
 
 
@@ -109,7 +117,7 @@ def _draw(path: Path, mod) -> list[dict]:
         return [{}]
     n, found = int(getattr(mod, "COUNT", COUNT)), {}
     for index in range(20 * n):
-        p = templates.plain(mod.make(_rng(path, index)))
+        p = templates.plain(mod.make(_rng(_seed(path, mod), index)))
         found.setdefault(json.dumps(p, sort_keys=True), p)
         if len(found) == n:
             break
@@ -126,7 +134,7 @@ def _version(path: Path, mod, index: int, p: dict) -> dict:
         right = [mod.RIGHT] if kind == "choice" else list(mod.RIGHT)
         wrong = [_pair(w) for w in mod.WRONG]
         entries = [(t, None) for t in right] + wrong
-        order = [int(i) for i in _rng(path, index, 1).permutation(len(entries))]
+        order = [int(i) for i in _rng(_seed(path, mod), index, 1).permutation(len(entries))]
         texts = [entries[i][0] for i in order]
         slips = [entries[i][1] for i in order]
         key = sorted(k for k, i in enumerate(order) if i < len(right))
@@ -134,7 +142,7 @@ def _version(path: Path, mod, index: int, p: dict) -> dict:
         n = len(mod.STEPS)
         salt, order = 1, list(range(n))
         while order == list(range(n)):
-            order = [int(i) for i in _rng(path, index, salt).permutation(n)]
+            order = [int(i) for i in _rng(_seed(path, mod), index, salt).permutation(n)]
             salt += 1
         texts = [mod.STEPS[i] for i in order]
         key = [order.index(i) for i in range(n)]  # the shown steps, in the order to tap them
@@ -211,6 +219,8 @@ def errors(path: Path, skills: set[str]) -> list[str]:
     for s in [q["skill"], *q["also"]]:
         if s not in skills:
             say(f"{s} is not a skill of the syllabus")
+    if hasattr(mod, "SEED") and (mod.SEED == name(path) or not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", str(mod.SEED))):
+        say("SEED is the name it had before it was moved, `<skill>/<name>`; without one it draws from its own")
     if not q["gist"]:
         say("no docstring: one line on what it asks")
     if not q["composer"]:
@@ -276,10 +286,22 @@ def errors(path: Path, skills: set[str]) -> list[str]:
     return out
 
 
+def shared_seeds(root: Path, chosen: list[Path]) -> list[str]:
+    """Questions that draw from one seed: a SEED copied into a new file, or a new file under the old name of a moved one."""
+    by: dict[str, list[Path]] = {}
+    for f in files(root):
+        try:
+            by.setdefault(str(_seed(f, _module(f))), []).append(f)
+        except Exception:  # noqa: BLE001, S112 -- errors() reports a file that does not load
+            continue
+    return [f"{' and '.join(name(f) for f in fs)} draw from one seed, {seed}: a new question has no SEED and no name that another has as its SEED"
+            for seed, fs in by.items() if len(fs) > 1 and set(fs) & set(chosen)]
+
+
 def verify(root: Path, skills: set[str], concepts: Path, only: list[str] = []) -> bool:
     found = files(root, only)
     folders = sorted({f.parent for f in found})
-    bad = [e for f in found for e in errors(f, skills)] + [
+    bad = [e for f in found for e in errors(f, skills)] + shared_seeds(root, found) + [
         f"{d.name}: no {SUMMARY}, which See why opens" for d in folders if not (d / SUMMARY).is_file() and not (concepts / f"{d.name}.py").is_file()]
     for e in bad:
         print(f"shorts: {e}")

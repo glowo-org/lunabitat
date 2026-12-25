@@ -12,6 +12,6 @@ Nhìn ma trận thứ nhất, bạn không biết được gì nhiều. Ma trậ
 
 Trong thị giác máy tính, thường thì bạn biết một ánh xạ trong bộ trục này, nhưng các con số bạn có lại viết theo bộ trục khác. Mục tiêu của bài này là tìm ma trận của chính ánh xạ đó trong bộ trục mà bạn cần. Lúc nào cũng làm theo một cách: chuyển sang cơ sở mà ở đó bạn đã biết ánh xạ, áp dụng ánh xạ ở đó, rồi chuyển về.
 
-Bạn cần biết [toạ độ trong một cơ sở](concept:basis), như trong *A Grid of Your Own*, [ma trận nghịch đảo (inverse)](concept:matrix-inverse), như trong *Undoing a Warp*, và [tích các ma trận](concept:matrix-product) cùng thứ tự của các thừa số, như trong *Order of Composition*. Bạn tính bằng tay rồi gõ các vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận một bộ số khác.
+Bạn cần biết [toạ độ trong một cơ sở](concept:basis-and-dimension), như trong *A Grid of Your Own*, [ma trận nghịch đảo (inverse)](concept:matrix-inverse), như trong *Undoing a Warp*, và [tích các ma trận](concept:matrix-multiplication) cùng thứ tự của các thừa số, như trong *Order of Composition*. Bạn tính bằng tay rồi gõ các vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận một bộ số khác.
 
 Vectơ là vectơ cột, và ma trận tác động lên vectơ đứng bên phải nó. Các vectơ của một cơ sở luôn được viết thành các **cột** của một ma trận, gọi là $P$. Đáp án là số nguyên và phân số nhỏ; gõ phân số như `2/3`.

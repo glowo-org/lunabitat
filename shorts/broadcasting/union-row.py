@@ -3,7 +3,7 @@ KIND = "number"
 SECONDS = 25
 COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
-ALSO = ["iou"]
+ALSO = ["intersection-over-union"]
 
 
 def make(rng):

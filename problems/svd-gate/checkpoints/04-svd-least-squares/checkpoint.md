@@ -1,7 +1,7 @@
 ---
 title: "Homogeneous least squares: the flow a window reads weakest"
 kind: answer
-skills: [svd-least-squares]
+skills: [homogeneous-least-squares]
 fields: [d, miss]
 up_to_d: sign
 up_to_miss: sign

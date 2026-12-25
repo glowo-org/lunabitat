@@ -22,6 +22,6 @@ Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho 
 
 ## Đã xong khối này
 
-Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Vectors, dot products and projections*.
+Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Vectors and dot products*.
 
 Khối tiếp theo là *Matrices as linear maps*, bắt đầu với bài *Where the Basis Lands*. Ý đầu tiên của bài đó chính là checkpoint 1 của bài kiểm tra này, viết theo một cách khác. Hãy xếp hai cạnh thành hai cột của một ma trận: khi đó ${s\,(B - A) + t\,(C - A)}$ là ma trận đó nhân với vectơ $(s, t)$.

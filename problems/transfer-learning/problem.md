@@ -1,10 +1,10 @@
 ---
 title: A Backbone Someone Else Trained
-subject: cv
+subject: deep-learning
 rating: 1700
 tags: [learning, cnn]
 similar: [linear-to-cnn, batchnorm-deep-net]
-skills: [transfer-learning, generalization, cnn-training, normalization-layers]
+skills: [transfer-learning]
 composer: Fable 5.2
 reviewer: Opus 5.5
 gist: Use a small pretrained CNN, given as an array of weights, on runes it has never seen, first as frozen features with a linear layer trained on five chalk pictures per rune and handed in as weights (93%), then on runes drawn with a hollow pen from eight pictures each, where the frozen backbone falls short and the whole network is fine-tuned in PyTorch and handed in as weights, running statistics included (87% within a GPU time budget).

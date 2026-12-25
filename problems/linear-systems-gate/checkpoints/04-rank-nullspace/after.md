@@ -55,4 +55,4 @@ If this checkpoint was harder than it should be, the practice problem for it is 
 
 With this gate accepted, the block *Linear systems, inverses and determinants* is behind you.
 
-The next block is *Bases, change of basis and orthogonality*, and it starts with *A Grid of Your Own*. There, the $A z + t$ of this gate gets another meaning: $z$ is an address on a slanted grid, the columns of $A$ are the steps of the grid, and $t$ is the point where it starts.
+The next block is *Bases and orthogonality*, and it starts with *A Grid of Your Own*. There, the $A z + t$ of this gate gets another meaning: $z$ is an address on a slanted grid, the columns of $A$ are the steps of the grid, and $t$ is the point where it starts.

@@ -6,7 +6,7 @@ Gần như mọi phép đo trong thị giác máy tính đều như vậy: số 
 
 Mục tiêu của bài này là tự tay tìm ra chính xác đáp án tốt nhất đó, và hiểu vì sao không đáp án nào khác tốt hơn. Nghe thì như phải dò trong vô số đường thẳng. Thật ra không cần: những sai lệch mà đường thẳng tốt nhất để lại tuân theo một quy tắc đơn giản, và quy tắc đó dẫn bạn thẳng tới nó. Dù bạn đo thứ gì, quy tắc vẫn không đổi. Phương pháp này tên là **bình phương tối thiểu (least squares)**: làm cho tổng bình phương các sai lệch nhỏ nhất có thể.
 
-Bạn cần biết [phép chiếu](concept:vector-projection) của bài *Along the Line and Away from It*, phép [chuyển vị (transpose)](concept:transpose) và tích $D^\top D$ của bài *Points as Rows*, và [phép khử (elimination)](concept:elimination) của bài *Three Matches, One Affine Map*.
+Bạn cần biết [phép chiếu](concept:vector-projection) của bài *Along the Line and Away from It*, phép [chuyển vị (transpose)](concept:matrix-transpose) và tích $D^\top D$ của bài *Points as Rows*, và [phép khử (elimination)](concept:gaussian-elimination) của bài *Three Matches, One Affine Map*.
 
 Phần sai lệch ở mỗi phép đo gọi là **phần dư (leftover)**: giá trị đo được trừ đi giá trị mà phép khớp cho ra, theo đúng thứ tự đó. Sách và thư viện gọi nó là **residual**. Vectơ được viết thành cột.
 

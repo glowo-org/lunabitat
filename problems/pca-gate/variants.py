@@ -177,8 +177,8 @@ PLAN = ((1, "ad"), (18, "bu"), (5, "au"), (9, "bd"), (0, "au"), (7, "bd"), (13, 
 
 # covariance matrices that the learner has beside a page or has worked on, as (a, b, c) of
 # [[a, b], [b, c]], compared up to the sign of b, the order of the diagonal and a common factor:
-# the concepts `symmetric-eigen` (7 2 4, and 9 2 6 before it), `quadratic-forms` (8 -6 17),
-# `principal-direction` (5 2 2), `covariance` (2.5 2.25 3.5), `svd` (8 2 5) and `matrix-inverse`
+# the concepts `spectral-theorem` (7 2 4, and 9 2 6 before it), `quadratic-forms` (8 -6 17),
+# `principal-direction` (5 2 2), `covariance-and-correlation` (2.5 2.25 3.5), `svd` (8 2 5) and `matrix-inverse`
 # (3 1 4 2, not symmetric: its diagonal and one entry beside it)
 EXAMPLES = ((7, 2, 4), (9, 2, 6), (8, 6, 17), (5, 2, 2), (10, 9, 14), (8, 2, 5), (3, 1, 2), (3, 4, 2))
 # the clouds of the-shape-of-a-cloud, of fewer-numbers-per-point and the tracks of

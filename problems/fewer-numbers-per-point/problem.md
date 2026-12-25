@@ -1,10 +1,10 @@
 ---
 title: Fewer Numbers per Point
-subject: linalg
+subject: probability
 rating: 1400
 tags: [linear-algebra, color, geometry, 3d]
 similar: [the-shape-of-a-cloud, a-few-layers-are-enough, one-map-two-bases, lines-that-almost-meet, best-fit-by-hand, ransac-line, kmeans-colors]
-skills: [pca, covariance-matrix]
+skills: [principal-component-analysis, covariance-matrix]
 gist: "Principal component analysis by hand: the first principal direction of a small cloud of chroma points with its variance and its share of the total, every point kept as one score and rebuilt from it with the mean squared error, a pixel's coordinates in the eigen-axes of a colour covariance matrix and a step along the first, and the plane of best fit through six noisy points of space with their root mean square distance."
 composer: Fable 5.2
 reviewer: Opus 5.6
@@ -21,7 +21,7 @@ The goal of this problem is to find the few directions along which the points of
 
 Vision uses it wherever a point has more numbers than it needs: for the colours of pixels, for small patches of an image, for the descriptors of keypoints, and for points of space that lie almost on a plane.
 
-You need the [covariance matrix](concept:covariance) of a cloud of points and the variance of the cloud along a direction, both as in *The Shape of a Cloud*. You also need the unit [eigenvectors of a symmetric matrix](concept:symmetric-eigen), as in *Two Stretches at Right Angles*. You type numbers and vectors into a form, and every attempt gets other numbers.
+You need the [covariance matrix](concept:covariance-and-correlation) of a cloud of points and the variance of the cloud along a direction, both as in *The Shape of a Cloud*. You also need the unit [eigenvectors of a symmetric matrix](concept:spectral-theorem), as in *Two Stretches at Right Angles*. You type numbers and vectors into a form, and every attempt gets other numbers.
 
 These conventions hold for the whole problem:
 

@@ -12,7 +12,7 @@ TEXT = {
 
 ![Seen from the side ($y$ is not drawn): all multiples lie on one line through 0, and dividing by $w$ goes to $w = 1$.](figure:one_line)
 
-**Why.** A shift becomes a [matrix product](concept:matrix-vector), as [rotation and scaling](concept:transforms-2d) already are. Here $(3, 2)$ is shifted by $(5, -1)$:
+**Why.** A shift becomes a [matrix product](concept:matrix-vector-product), as [rotation and scaling](concept:plane-transformations) already are. Here $(3, 2)$ is shifted by $(5, -1)$:
 
 $$
 \begin{bmatrix} 1 & 0 & 5 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 8 \\ 1 \\ 1 \end{bmatrix}
@@ -27,7 +27,7 @@ In space, a point is $(x, y, z, 1)$, and a [rigid transform](concept:rigid-trans
 
 ![Nhìn từ bên cạnh (không vẽ $y$): mọi bội nằm trên một đường thẳng qua 0, và chia cho $w$ là đi tới $w = 1$.](figure:one_line)
 
-**Để làm gì.** Phép tịnh tiến trở thành một [phép nhân ma trận](concept:matrix-vector), như [phép quay và phép co giãn](concept:transforms-2d) vốn đã thế. Ở đây $(3, 2)$ được tịnh tiến theo $(5, -1)$:
+**Để làm gì.** Phép tịnh tiến trở thành một [phép nhân ma trận](concept:matrix-vector-product), như [phép quay và phép co giãn](concept:plane-transformations) vốn đã thế. Ở đây $(3, 2)$ được tịnh tiến theo $(5, -1)$:
 
 $$
 \begin{bmatrix} 1 & 0 & 5 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 8 \\ 1 \\ 1 \end{bmatrix}

@@ -55,4 +55,4 @@ Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho 
 
 Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Linear systems, inverses and determinants*.
 
-Khối tiếp theo là *Bases, change of basis and orthogonality*, bắt đầu với bài *A Grid of Your Own*. Trong bài đó, $A z + t$ của bài kiểm tra này mang một ý nghĩa khác: $z$ là một địa chỉ trên một lưới nghiêng, các cột của $A$ là các bước đi trên lưới, còn $t$ là điểm xuất phát của lưới.
+Khối tiếp theo là *Bases and orthogonality*, bắt đầu với bài *A Grid of Your Own*. Trong bài đó, $A z + t$ của bài kiểm tra này mang một ý nghĩa khác: $z$ là một địa chỉ trên một lưới nghiêng, các cột của $A$ là các bước đi trên lưới, còn $t$ là điểm xuất phát của lưới.

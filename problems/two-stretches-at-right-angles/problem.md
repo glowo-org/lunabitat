@@ -4,8 +4,8 @@ subject: linalg
 rating: 1300
 tags: [linear-algebra, features, motion]
 similar: [directions-that-stay, harris-response, lucas-kanade, rows-and-transposes, damped-and-weighted]
-skills: [symmetric-eigen, eigenpairs]
-assumes: [eigenpairs]
+skills: [spectral-theorem, eigenvalues-and-eigenvectors]
+assumes: [eigenvalues-and-eigenvectors]
 gist: "A symmetric matrix taken apart by hand, on the structure tensor of a three-pixel window: its eigenvalues and unit eigenvectors, the two layers that add up to it, the third eigenvector of a 3x3 video tensor from the two that are given, with the flow it holds, the Shi–Tomasi scores of an edge and a corner, and the Harris response of one of the two."
 composer: Fable 5.2
 reviewer: Opus 5.6
@@ -20,7 +20,7 @@ It has the **gradients** of the pixels: $(I_x, I_y)$ says how fast the brightnes
 
 $M$ is **symmetric**: it equals its own transpose. A symmetric matrix is a very simple map. It stretches the plane along two directions that stand at a right angle, each by its own factor, and it does nothing else. The goal of this problem is to take a symmetric matrix apart into such stretches by hand, and to read from the factors what a structure tensor says about its window.
 
-The directions that a map only stretches are its eigenvectors, and the factors are its eigenvalues. You should already know how to find the [eigenvalues and eigenvectors](concept:eigenpairs) of a matrix with two rows, as in *Directions That Stay*. You type numbers, vectors and matrices into a form, and every attempt gets other windows.
+The directions that a map only stretches are its eigenvectors, and the factors are its eigenvalues. You should already know how to find the [eigenvalues and eigenvectors](concept:eigenvalues-and-eigenvectors) of a matrix with two rows, as in *Directions That Stay*. You type numbers, vectors and matrices into a form, and every attempt gets other windows.
 
 These conventions hold for the whole problem:
 

@@ -75,7 +75,7 @@ Checkpoint 4
 
 Fixed examples of the pages, which no variant has: the plus-shaped blur [[0, 3, 0], [3, 3, 3],
 [0, 3, 0]] and its multiples (d = 0 and e = f is rejected); the matrices of the concepts `svd` and
-`symmetric-eigen` ([[8, 2], [2, 5]], [[7, 2], [2, 4]] and their mirrors are never A A^T of `photo`).
+`spectral-theorem` ([[8, 2], [2, 5]], [[7, 2], [2, 4]] and their mirrors are never A A^T of `photo`).
 
 The 30 variants are drawn together, in index order from one fixed seed, so that they differ in
 substance (`seen`): no two share the column or the row of `stripes`; the pixels of `photo` up to

@@ -12,7 +12,7 @@ Mảnh ảnh bị kéo giãn nhiều nhất theo hướng nào, và bao nhiêu? 
 
 *Two Stretches at Right Angles* đọc một ma trận đối xứng như hai phép kéo giãn theo hai hướng vuông góc với nhau. Ma trận $A$ này không đối xứng, nhưng cũng đơn giản gần như thế. Ma trận nào cũng quay mặt phẳng, kéo giãn nó dọc theo hai trục, rồi quay nó thêm lần nữa; một trong hai phép quay có thể kèm theo phép lật (flip), như trong gương. Mục tiêu của bài này là tự tay tách một ma trận thành ba bước đó, để từ một ma trận bất kỳ, bạn đọc được nó kéo giãn bao nhiêu và theo những hướng nào.
 
-Bạn cần biết các trị riêng (eigenvalue) và các [vectơ riêng (eigenvector) đơn vị của ma trận đối xứng](concept:symmetric-eigen), như trong *Two Stretches at Right Angles*, cùng giá trị nhỏ nhất và lớn nhất của một [dạng toàn phương (quadratic form)](concept:quadratic-forms) trên các vectơ đơn vị, như trong *Bowl, Trough or Saddle*. Bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
+Bạn cần biết các trị riêng (eigenvalue) và các [vectơ riêng (eigenvector) đơn vị của ma trận đối xứng](concept:spectral-theorem), như trong *Two Stretches at Right Angles*, cùng giá trị nhỏ nhất và lớn nhất của một [dạng toàn phương (quadratic form)](concept:quadratic-forms) trên các vectơ đơn vị, như trong *Bowl, Trough or Saddle*. Bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
 
 Các quy ước sau dùng cho cả bài:
 

@@ -1,7 +1,7 @@
 ---
 title: "Pseudo-inverse: from readings back to a flow"
 kind: answer
-skills: [pseudo-inverse]
+skills: [pseudoinverse]
 fields: [Ap, f, f1]
 label_Ap: "The pseudo-inverse $A^+$ of $A = {{ A | tex }}$: two rows of three. You may reduce its fractions or not"
 label_f: "The flow $f = A^+ b$ for $b = {{ b | tex }}$: $u$ in the top box, $v$ in the bottom box"

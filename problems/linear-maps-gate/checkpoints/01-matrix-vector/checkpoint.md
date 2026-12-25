@@ -1,7 +1,7 @@
 ---
 title: "Matrix times vector: the first step"
 kind: answer
-skills: [matrix-vector]
+skills: [matrix-vector-product]
 fields: [A, q]
 label_A: "The matrix $A$ of the linear map that sends $({{ u1 | join(', ') }})$ to $({{ w1 | join(', ') }})$ and $({{ u2 | join(', ') }})$ to $({{ w2 | join(', ') }})$, entry by entry as you would write it on paper"
 label_q: "The point where that map sends the corner $Q = ({{ corner | join(', ') }})$: its $x$ coordinate in the top box, its $y$ coordinate in the bottom box"

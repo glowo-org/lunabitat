@@ -8,7 +8,7 @@ $$
 
 The bottom row of $R\,w = Q^\top b$ says ${{ k3.row2 }}${% if k3.r22 != 1 %}, so $w_2 = {{ k3.w2 }}${% endif %}. The top row says ${{ k3.row1 }}$, so $w_1 = {{ k3.w1 }}$. This mix of your patterns, ${{ k3.mix }}$, is $({{ k2.p | join(',\\ ') }})$: the fitted patch $p$ of checkpoint 2.
 
-Why is it the same fit? Put $A = QR$ into the normal equations. The [transpose](concept:transpose) of $QR$ is $R^\top Q^\top$, and the columns of $Q$ are orthonormal, so $Q^\top Q = I$:
+Why is it the same fit? Put $A = QR$ into the normal equations. The [transpose](concept:matrix-transpose) of $QR$ is $R^\top Q^\top$, and the columns of $Q$ are orthonormal, so $Q^\top Q = I$:
 
 $$
 R^\top Q^\top Q\,R\,w = R^\top Q^\top b \quad\Longrightarrow\quad R^\top R\,w = R^\top Q^\top b

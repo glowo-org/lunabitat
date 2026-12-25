@@ -17,6 +17,6 @@ So vision often needs $A^n x$: one map $A$, applied $n$ times to a vector $x$. Y
 
 The goal of this problem is to say what a map does when it is applied again and again, without multiplying again and again: where a vector is after any number of steps, and what is left of it in the long run. The eigenvectors of the map make this possible.
 
-You need [eigenvalues and eigenvectors](concept:eigenpairs) of a small matrix, as in *Directions That Stay*, and [coordinates in a basis](concept:basis), which the [inverse](concept:matrix-inverse) of the basis matrix gives, as in *Same Map, Other Axes*. You type numbers, vectors and matrices into a form, and every attempt gets other numbers.
+You need [eigenvalues and eigenvectors](concept:eigenvalues-and-eigenvectors) of a small matrix, as in *Directions That Stay*, and [coordinates in a basis](concept:basis-and-dimension), which the [inverse](concept:matrix-inverse) of the basis matrix gives, as in *Same Map, Other Axes*. You type numbers, vectors and matrices into a form, and every attempt gets other numbers.
 
 Vectors are columns, and a matrix acts on the vector to its right. Many answers are powers of fractions. You do not have to multiply them out: an entry may be an expression with `+ - * / ^`, such as `2/3` or `5*(3/7)^4`.

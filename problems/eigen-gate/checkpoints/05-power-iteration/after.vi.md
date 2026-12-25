@@ -26,4 +26,4 @@ Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho 
 
 Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Eigenvalues and eigenvectors*.
 
-Khối tiếp theo là *Singular value decomposition*, tức phân tích trị kỳ dị, bắt đầu với bài *Turn, Stretch, Turn*. Phép biến dạng (warp) $W$ của bạn không đối xứng, nên hai hướng mà nó giữ nguyên không vuông góc với nhau. Khối tiếp theo cho thấy ma trận nào, đối xứng (symmetric) hay không, cũng có hai hướng vuông góc với nhau mà sau khi qua ma trận vẫn vuông góc với nhau. Bạn tìm ra chúng nhờ một ma trận đối xứng, nên mọi điều bạn đã làm với $M$ sẽ trở lại.
+Khối tiếp theo là *The singular value decomposition*, tức phân tích trị kỳ dị, bắt đầu với bài *Turn, Stretch, Turn*. Phép biến dạng (warp) $W$ của bạn không đối xứng, nên hai hướng mà nó giữ nguyên không vuông góc với nhau. Khối tiếp theo cho thấy ma trận nào, đối xứng (symmetric) hay không, cũng có hai hướng vuông góc với nhau mà sau khi qua ma trận vẫn vuông góc với nhau. Bạn tìm ra chúng nhờ một ma trận đối xứng, nên mọi điều bạn đã làm với $M$ sẽ trở lại.

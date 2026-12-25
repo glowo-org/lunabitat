@@ -26,8 +26,8 @@ Lỗi hay gặp ở đây là dừng lại ở $C^{-1}$ và gõ nó vào chỗ c
 
 Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho nó là *Distance in Units of Spread*.
 
-## Khối cuối cùng
+## Đã xong khối này
 
-Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Covariance and principal components*. Đây là khối cuối cùng trong tám khối của lộ trình đại số tuyến tính.
+Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Covariance and principal components*.
 
 Giờ bạn có thể gói một đám điểm vào một trung bình và một ma trận hiệp phương sai (covariance matrix), tìm các hướng mà dọc theo đó nó trải rộng nhiều nhất và ít nhất, và đo khoảng cách bằng chính đám điểm. Hai bài thị giác máy tính dùng đến hai điều đầu. *Robust Line Fitting* trước hết tìm những điểm nằm gần một đường thẳng, rồi đặt đường thẳng đi qua trung bình của chúng, dọc theo hướng chính thứ nhất (first principal direction) của chúng. *Blob Centroid and Orientation* tìm trục dài của một hình từ ba tổng lấy trên các điểm ảnh của nó: đó là các phần tử của ma trận hiệp phương sai của chúng, trước khi chia cho $N$.

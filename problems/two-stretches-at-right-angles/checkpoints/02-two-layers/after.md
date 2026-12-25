@@ -14,7 +14,7 @@ $$
 M = \lambda_1\, q_1 q_1^\top + \lambda_2\, q_2 q_2^\top
 $$
 
-**Two stretches at right angles, and nothing else.** Put $q_1$ and $q_2$ into the columns of a matrix $Q$ and the eigenvalues on the diagonal of $\Lambda$, and the same sum is one product, $M = Q \Lambda Q^\top$. It is the $V \Lambda V^{-1}$ of *Again and Again* with an inverse that costs nothing: $Q$ is an [orthogonal matrix](concept:orthogonal-matrix), so $Q^{-1} = Q^\top$.
+**Two stretches at right angles, and nothing else.** Put $q_1$ and $q_2$ into the columns of a matrix $Q$ and the eigenvalues on the diagonal of $\Lambda$, and the same sum is one product, $M = Q \Lambda Q^\top$. It is the $V \Lambda V^{-1}$ of *Again and Again* with an inverse that costs nothing: $Q$ is an [orthogonal matrix](concept:orthogonal-matrices), so $Q^{-1} = Q^\top$.
 
 ## The slip
 

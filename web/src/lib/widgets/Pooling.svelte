@@ -1,6 +1,6 @@
 <!--
 	Max pooling: a window that steps over a small map, the value it keeps and those it drops, beside the
-	output with its place in it (shorts/pooling). It moves as SlidingWindow.svelte does.
+	output with its place in it (shorts/pooling-and-strides). It moves as SlidingWindow.svelte does.
 	Config (judge/draw.py Widget "pooling"): map (rows of whole numbers); k, s to start with; at [i, j], the
 	window shown first; k_range, s_range [smallest, largest]; labels { k, s, map, output, window, kept,
 	dropped, outside, reset, hint }

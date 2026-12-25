@@ -135,7 +135,7 @@ PRACTICE_WARPS = (
     (3, -3, -1, 5), (4, -1, -2, 5), (4, 1, 2, 5), (4, 2, 1, 5), (4, 4, -2, -5), (4, 4, 1, 4),
     (5, -4, 6, -6), (5, -3, 1, 1), (5, -2, -4, -2), (5, 2, -4, -4), (5, 3, -1, 1), (6, -1, 4, 1),
 )
-# the examples of the concepts `eigenpairs` and `svd`, which stand open beside other problems
+# the examples of the concepts `eigenvalues-and-eigenvectors` and `svd`, which stand open beside other problems
 CONCEPT_WARPS = ((3, -2, 2, -2), (2, -1, 2, 2))
 
 # symmetric matrices, each as (a, b, c) for [[a, b], [b, c]].
@@ -174,7 +174,7 @@ T_BOWL = (
     (34, -6, 18), (34, 6, 18), (34, 12, 16), (36, -12, 29), (36, 12, 29), (37, -16, 13), (40, -18, 25), (40, -10, 25),
     (40, 18, 25), (41, -12, 9),
 )
-# the examples of the concepts `symmetric-eigen` and `quadratic-forms` (the second with k = 20), the
+# the examples of the concepts `spectral-theorem` and `quadratic-forms` (the second with k = 20), the
 # worked quotient of *Again and Again* and the edge and the corner of the opening of *Two Stretches
 # at Right Angles*:
 T_EXAMPLES = ((7, 2, 4), (8, -6, 17), (4, 1, 1), (36, 18, 9), (21, 10, 21))

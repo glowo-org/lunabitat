@@ -2,7 +2,7 @@ Hai tấm ảnh chụp cùng một cảnh, cách nhau một chút thời gian, v
 
 `b` là `a` bị dời đi một số nguyên điểm ảnh theo mỗi chiều, cộng thêm nhiễu: $b[y, x] \approx a[y + d_y, x + d_x]$ ở mọi chỗ mà cả hai vị trí đều nằm trong ảnh. Hãy tìm $(d_y, d_x)$.
 
-Khi ảnh bị dời, mỗi sóng trong [biến đổi Fourier (Fourier transform)](concept:fourier-transform) của nó giữ nguyên biên độ, chỉ có pha thay đổi. Vì vậy, hãy chia bỏ biên độ rồi so sánh các pha:
+Khi ảnh bị dời, mỗi sóng trong [biến đổi Fourier (Fourier transform)](concept:discrete-fourier-transform) của nó giữ nguyên biên độ, chỉ có pha thay đổi. Vì vậy, hãy chia bỏ biên độ rồi so sánh các pha:
 
 $$
 r = F^{-1}\!\left(\frac{F_a \cdot \overline{F_b}}{|F_a \cdot \overline{F_b}|}\right)

@@ -4,7 +4,7 @@ subject: linalg
 rating: 800
 tags: [linear-algebra, color]
 similar: [rgb-to-gray, kmeans-colors]
-skills: [linear-combination]
+skills: [linear-combinations]
 gist: "Linear combinations of two vectors by hand: compute one, find the two coefficients of a 2D target, then the powers of two coloured lamps that give two RGB channels and the third channel they force."
 composer: Fable 5.2
 reviewer: Opus 5.5

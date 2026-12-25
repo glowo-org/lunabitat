@@ -23,7 +23,7 @@ In which direction is the patch stretched most, and how much? A detector marked 
 
 *Two Stretches at Right Angles* read a symmetric matrix as two stretches along directions at a right angle. This $A$ is not symmetric, and it is nearly as simple. Every matrix turns the plane, stretches it along the two axes, and turns it again; one of the turns may come with a flip, as in a mirror. The goal of this problem is to take a matrix apart into these three steps by hand, so that you can read from any matrix how much it stretches, and in which directions.
 
-You need the eigenvalues and the unit [eigenvectors of a symmetric matrix](concept:symmetric-eigen), as in *Two Stretches at Right Angles*, and the smallest and the largest value of a [quadratic form](concept:quadratic-forms) on unit vectors, as in *Bowl, Trough or Saddle*. You type numbers, vectors and matrices into a form, and every attempt gets other numbers.
+You need the eigenvalues and the unit [eigenvectors of a symmetric matrix](concept:spectral-theorem), as in *Two Stretches at Right Angles*, and the smallest and the largest value of a [quadratic form](concept:quadratic-forms) on unit vectors, as in *Bowl, Trough or Saddle*. You type numbers, vectors and matrices into a form, and every attempt gets other numbers.
 
 These conventions hold for the whole problem:
 

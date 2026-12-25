@@ -115,7 +115,7 @@ PLAN = (
     ("1-2", "y", "up", 6, 4), ("1-2", "x", "down", 7, 3), ("1-1", "equal", "down", 7, 1),
 )
 
-# the matrices of the concepts `symmetric-eigen` (7, 2, 4, and 9, 2, 6 before it), `quadratic-forms`
+# the matrices of the concepts `spectral-theorem` (7, 2, 4, and 9, 2, 6 before it), `quadratic-forms`
 # (8, -6, 17) and `matrix-inverse` (3, 1, 4, 2, not symmetric: its diagonal and one entry beside it),
 # as (a, b, c), compared up to the sign of b and the order of the diagonal
 EXAMPLES = ((7, 2, 4), (9, 2, 6), (8, 6, 17), (3, 1, 2), (3, 4, 2))

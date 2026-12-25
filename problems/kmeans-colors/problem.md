@@ -1,10 +1,10 @@
 ---
 title: K-Means Colour Quantisation
-subject: cv
+subject: ml
 rating: 1200
 tags: [segmentation, clustering, color]
 similar: [color-histogram, otsu-threshold, box-iou]
-skills: [kmeans, broadcasting]
+skills: [k-means, broadcasting]
 assumes: [broadcasting]
 gist: Lloyd's k-means on the RGB pixels of an image, from given centres for a fixed number of iterations; each pixel painted with the mean colour of its cluster.
 composer: Fable 5.2

@@ -4,7 +4,7 @@ subject: cv
 rating: 1700
 tags: [geometry, stereo, linear-algebra, svd]
 similar: [homography-dlt, camera-projection]
-skills: [epipolar-geometry, svd-least-squares, point-normalization]
+skills: [epipolar-geometry, homogeneous-least-squares]
 gist: Estimate the fundamental matrix from 8 to 500 noisy point matches with the normalised 8-point algorithm, rank 2 enforced.
 composer: Fable 5.2
 reviewer: Opus 5.5

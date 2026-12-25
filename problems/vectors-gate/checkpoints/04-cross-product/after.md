@@ -22,6 +22,6 @@ If this checkpoint was harder than it should be, the practice problem for it is 
 
 ## The block is done
 
-With this gate accepted, the block *Vectors, dot products and projections* is behind you.
+With this gate accepted, the block *Vectors and dot products* is behind you.
 
 The next block is *Matrices as linear maps*, and it starts with *Where the Basis Lands*. Its first idea is checkpoint 1 of this gate, written another way. Put the two edges side by side as the columns of a matrix: then ${s\,(B - A) + t\,(C - A)}$ is that matrix times the vector $(s, t)$.

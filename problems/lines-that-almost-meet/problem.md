@@ -4,7 +4,7 @@ subject: linalg
 rating: 1400
 tags: [linear-algebra, geometry, least-squares]
 similar: [turn-stretch-turn, count-the-solutions, best-fit-by-hand, homography-dlt, fundamental-matrix, ransac-line]
-skills: [svd-least-squares]
+skills: [homogeneous-least-squares]
 gist: "Homogeneous least squares by hand: the line with the smallest sum of squared distances from four noisy edge points, the best common point of four lines that almost meet as the unit vector with the smallest |Ap|, and why fixing the last entry to 1 gives another pixel and cannot give a point at infinity."
 composer: Fable 5.2
 reviewer: Opus 5.6
@@ -19,7 +19,7 @@ Now $Ap = 0$ has one answer only, $p = 0$, and that is no pixel. So ask for less
 
 The goal of this problem is to find, by hand, the $p$ of length 1 that brings $Ap$ closest to zero when no pixel makes it zero. Measured numbers are never exact, so vision meets this question again and again. Programs that compute a homography or a fundamental matrix from noisy matches answer it with one call of `np.linalg.svd`, which shows nothing of how.
 
-You need the [singular value decomposition](concept:svd) of a small matrix, as in *Turn, Stretch, Turn*, the unit [eigenvectors of a symmetric matrix](concept:symmetric-eigen), as in *Two Stretches at Right Angles*, and pixels and lines in [homogeneous coordinates](concept:homogeneous-coordinates). You type numbers, vectors and matrices into a form, and every attempt gets other numbers.
+You need the [singular value decomposition](concept:svd) of a small matrix, as in *Turn, Stretch, Turn*, the unit [eigenvectors of a symmetric matrix](concept:spectral-theorem), as in *Two Stretches at Right Angles*, and pixels and lines in [homogeneous coordinates](concept:homogeneous-coordinates). You type numbers, vectors and matrices into a form, and every attempt gets other numbers.
 
 These conventions hold for the whole problem:
 

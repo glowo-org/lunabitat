@@ -1,7 +1,7 @@
 """Ax as one cosine per row: which row of A points most like x."""
 KIND = "choice"
 SECONDS = 20
-ALSO = ["matrix-vector"]
+ALSO = ["matrix-vector-product"]
 COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 

@@ -3,8 +3,8 @@ title: Histogram Equalization
 subject: cv
 rating: 1300
 tags: [intensity, histogram]
-skills: [histogram-cdf, histogram, lookup-table]
-assumes: [histogram]
+skills: [histograms-and-tone-curves, fancy-indexing]
+assumes: [histograms-and-tone-curves]
 gist: Histogram equalization of a uint8 image through its CDF, exact to the pixel.
 composer: Opus 5.5
 reviewer: Opus 5.5
@@ -19,7 +19,7 @@ Dark or washed-out images have their grey levels crammed into a narrow range. **
 
 For a `uint8` image with $N$ pixels:
 
-1. In the [histogram](concept:histogram), $\mathrm{hist}[v]$ is the number of pixels with value $v$; $\mathrm{cdf}[v] = \mathrm{hist}[0] + \dots + \mathrm{hist}[v]$.
+1. In the [histogram](concept:histograms-and-tone-curves), $\mathrm{hist}[v]$ is the number of pixels with value $v$; $\mathrm{cdf}[v] = \mathrm{hist}[0] + \dots + \mathrm{hist}[v]$.
 2. $\mathrm{cdf}_\text{min}$ is the **smallest non-zero** value of $\mathrm{cdf}$. Subtracting it sends the darkest level of the image to 0.
 3. Each pixel $v$ becomes $\operatorname{round}\!\left(\frac{\mathrm{cdf}[v] - \mathrm{cdf}_\text{min}}{N - \mathrm{cdf}_\text{min}} \cdot 255\right)$, where $\operatorname{round}(x)$ is $\lfloor x + 0.5 \rfloor$, not `np.round`.
 4. If all pixels are equal ($N = \mathrm{cdf}_\text{min}$), return the image unchanged.

@@ -1,11 +1,11 @@
 ---
 title: Find the Laser Dot
-subject: cv
+subject: bits-and-bobs
 rating: 1000
 libraries: [opencv]
 tags: [pipeline, color, segmentation, moments]
 similar: [blob-moments, rgb-to-hsv]
-skills: [color-segmentation, image-moments]
+skills: [color-thresholding]
 gist: Locate a small saturated red laser dot among white highlights and dull red patches, within 2 pixels.
 composer: Opus 5.5
 tables: [expected]

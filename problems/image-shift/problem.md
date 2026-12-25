@@ -1,10 +1,10 @@
 ---
 title: Find the Shift
-subject: cv
+subject: bits-and-bobs
 rating: 1300
 tags: [pipeline, registration, fft, correlation]
 similar: [template-ssd]
-skills: [phase-correlation, fft]
+skills: [phase-correlation]
 gist: Recover the exact integer translation between two noisy shifted images.
 composer: Opus 5.5
 reviewer: Opus 5.6
@@ -15,7 +15,7 @@ Two photos of the same scene were taken a moment apart and the camera moved a li
 
 `b` is `a` shifted by an integer offset, plus noise: $b[y, x] \approx a[y + d_y, x + d_x]$ wherever both are inside the image. Find $(d_y, d_x)$.
 
-A shift leaves the strength of every wave in the image's [Fourier transform](concept:fourier-transform) alone and only turns its phase. So divide out the strengths and compare phases:
+A shift leaves the strength of every wave in the image's [Fourier transform](concept:discrete-fourier-transform) alone and only turns its phase. So divide out the strengths and compare phases:
 
 $$
 r = F^{-1}\!\left(\frac{F_a \cdot \overline{F_b}}{|F_a \cdot \overline{F_b}|}\right)

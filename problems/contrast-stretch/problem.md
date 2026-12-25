@@ -4,7 +4,7 @@ subject: cv
 rating: 900
 tags: [intensity, normalization]
 similar: [histogram-equalization]
-skills: [intensity-stretch]
+skills: [histograms-and-tone-curves]
 gist: Percentile contrast stretch of a grey image to [0, 1], clipping the extremes.
 composer: Opus 5.5
 reviewer: Opus 5.5

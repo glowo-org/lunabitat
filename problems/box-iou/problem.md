@@ -3,7 +3,7 @@ title: IoU of Two Box Sets
 subject: cv
 rating: 800
 tags: [detection, geometry, vectorization]
-skills: [iou, broadcasting]
+skills: [intersection-over-union, broadcasting]
 gist: Pairwise IoU matrix between two sets of axis-aligned boxes.
 composer: Opus 5.5
 tolerance: 1e-6

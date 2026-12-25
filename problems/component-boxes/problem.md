@@ -1,10 +1,10 @@
 ---
 title: Bounding Boxes of Labels
-subject: cv
+subject: bits-and-bobs
 rating: 1100
 tags: [segmentation, vectorization, detection]
 similar: [connected-components]
-skills: [region-stats, scatter-add]
+skills: [region-properties, grouped-reductions]
 gist: Inclusive bounding box of every label of a label map, all in one pass.
 composer: Opus 5.5
 tolerance: 0

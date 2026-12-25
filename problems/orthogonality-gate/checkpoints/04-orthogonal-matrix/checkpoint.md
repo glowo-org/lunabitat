@@ -1,7 +1,7 @@
 ---
 title: "Orthogonal matrices: where the camera stands"
 kind: answer
-skills: [orthogonal-matrix]
+skills: [orthogonal-matrices]
 fields: [origin, point]
 label_origin: "{% if pose.mode == 'into' %}The place of the camera in marker coordinates, for the pose $X_c = R\,X_m + t$ with $R = \tfrac{1}{ {{ k4.den }} } {{ k4.N | tex }}$ and $t = ({{ pose.v | join(', ') }})${% else %}The corner $o$ of the marker in camera coordinates, for the pose $X_c = R\,(X_m - C)$ with $R = \tfrac{1}{ {{ k4.den }} } {{ k4.N | tex }}$ and $C = ({{ pose.v | join(', ') }})${% endif %}: its three entries from top to bottom"
 label_point: "The marker coordinates of the point $P$ that has the camera coordinates $({{ pose.P | join(', ') }})$: its three entries from top to bottom"

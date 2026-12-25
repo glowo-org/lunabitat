@@ -4,7 +4,7 @@ subject: cv
 rating: 1700
 tags: [keypoints, cnn, learning, localization]
 similar: [document-corners, linear-to-cnn, unet-segmentation]
-skills: [keypoint-heatmaps, cnn-training, generalization]
+skills: [keypoint-heatmaps, u-net, data-augmentation]
 composer: Fable 5.2
 reviewer: Opus 5.5
 gist: Train CNNs in PyTorch that locate the four corners of a card among clutter, first by regressing the coordinates (85% within 6 px), then as heatmaps read with a soft-argmax (85% within 0.5 px), within a GPU time budget.

@@ -36,6 +36,6 @@ Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho 
 
 ## Đã xong khối này
 
-Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Singular value decomposition*.
+Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *The singular value decomposition*.
 
-Khối tiếp theo là *Covariance and principal components*, tức hiệp phương sai và các thành phần chính, bắt đầu với bài *The Shape of a Cloud*. Hãy nhìn lại đầu mũi tên của ba gradient trong cửa sổ thứ nhất, như một đám điểm trong mặt phẳng. $A^\top A$ cho biết đám điểm đó trải rộng bao nhiêu theo mỗi hướng: nhiều nhất dọc theo $v_1$, nơi tổng bình phương bằng $\sigma_1^2$, và ít nhất dọc theo $v_2$. Khối tiếp theo hỏi đúng điều này với một đám điểm bất kỳ. Nó đo từ trung bình của đám điểm, và lấy trung bình của các bình phương chứ không phải tổng của chúng.
+Tiếp nối từ đây là khối *Covariance and principal components* của lộ trình xác suất, tức hiệp phương sai và các thành phần chính, bắt đầu với bài *The Shape of a Cloud*. Hãy nhìn lại đầu mũi tên của ba gradient trong cửa sổ thứ nhất, như một đám điểm trong mặt phẳng. $A^\top A$ cho biết đám điểm đó trải rộng bao nhiêu theo mỗi hướng: nhiều nhất dọc theo $v_1$, nơi tổng bình phương bằng $\sigma_1^2$, và ít nhất dọc theo $v_2$. Khối đó hỏi đúng điều này với một đám điểm bất kỳ. Nó đo từ trung bình của đám điểm, và lấy trung bình của các bình phương chứ không phải tổng của chúng.

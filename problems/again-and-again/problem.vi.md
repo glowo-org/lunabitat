@@ -6,6 +6,6 @@ Vì vậy, thị giác máy tính thường cần $A^n x$: một ánh xạ (map)
 
 Mục tiêu của bài này là nói được một ánh xạ làm gì khi nó được áp dụng nhiều lần liên tiếp, mà không phải nhân đi nhân lại: sau một số bước bất kỳ thì vectơ ở đâu, và về lâu dài thì nó còn lại gì. Các vectơ riêng của ánh xạ giúp bạn làm được điều đó.
 
-Bạn cần biết [trị riêng và vectơ riêng (eigenvalue, eigenvector)](concept:eigenpairs) của một ma trận nhỏ, như trong *Directions That Stay*, và [toạ độ trong một cơ sở](concept:basis), tính được nhờ [nghịch đảo (inverse)](concept:matrix-inverse) của ma trận cơ sở, như trong *Same Map, Other Axes*. Bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận một bộ số khác.
+Bạn cần biết [trị riêng và vectơ riêng (eigenvalue, eigenvector)](concept:eigenvalues-and-eigenvectors) của một ma trận nhỏ, như trong *Directions That Stay*, và [toạ độ trong một cơ sở](concept:basis-and-dimension), tính được nhờ [nghịch đảo (inverse)](concept:matrix-inverse) của ma trận cơ sở, như trong *Same Map, Other Axes*. Bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận một bộ số khác.
 
 Vectơ là vectơ cột, và ma trận tác động lên vectơ đứng bên phải nó. Nhiều đáp án là luỹ thừa của phân số. Bạn không phải nhân chúng ra: mỗi ô có thể là một biểu thức với `+ - * / ^`, chẳng hạn `2/3` hoặc `5*(3/7)^4`.

@@ -4,7 +4,7 @@ subject: cv
 rating: 1200
 tags: [detection, greedy]
 similar: [box-iou]
-skills: [nms, iou]
+skills: [non-maximum-suppression, intersection-over-union]
 gist: Greedy non-maximum suppression of scored boxes, returning the kept indices in order.
 composer: Opus 5.5
 tables: [boxes]

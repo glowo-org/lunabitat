@@ -47,7 +47,7 @@ that side in a textbook view.
 
 Numbers the concepts show stay out: the concept `svd` works [[2, -1], [2, 2]] by hand, so no A or B
 has entries of the sizes 1, 2, 2, 2 or a multiple of them (its mirrors, sign flips and scaled copies).
-The symmetric matrices of `symmetric-eigen` and `quadratic-forms` have the eigenvalues 8, 3 and 20, 5:
+The symmetric matrices of `spectral-theorem` and `quadratic-forms` have the eigenvalues 8, 3 and 20, 5:
 an A^T A never has them (its eigenvalues are squares), and no P P^T may.
 
 The 30 variants are drawn together so that they differ in substance (`seen`). No two of the sixty
@@ -182,7 +182,7 @@ def _camera(r1, r2):
     l1, l2 = (trace + root) // 2, (trace - root) // 2             # sigma_1^2 > sigma_2^2 > 0
     if l1 > 40 or 2 * l1 < 3 * l2:                   # small enough by hand; an ellipse that is not nearly round
         return None
-    if (l1, l2) in ((8, 3), (20, 5)):                # the eigenvalues that the concepts `symmetric-eigen` and
+    if (l1, l2) in ((8, 3), (20, 5)):                # the eigenvalues that the concepts `spectral-theorem` and
         return None                                  # `quadratic-forms` work by hand, open beside the pages
     look = [r1[1] * r2[2] - r1[2] * r2[1], r1[2] * r2[0] - r1[0] * r2[2], r1[0] * r2[1] - r1[1] * r2[0]]
     # The camera stands on the side of r1 x r2 (image: y up). Here that is in front of the scene (x > 0) and

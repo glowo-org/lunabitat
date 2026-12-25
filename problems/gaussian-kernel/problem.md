@@ -3,7 +3,7 @@ title: Gaussian Kernel
 subject: cv
 rating: 900
 tags: [filtering, gaussian]
-skills: [gaussian-kernel]
+skills: [gaussian-blur]
 gist: Build a normalised 2D Gaussian kernel of odd size.
 composer: Opus 5.5
 tolerance: 1e-9

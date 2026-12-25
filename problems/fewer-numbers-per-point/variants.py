@@ -159,7 +159,7 @@ PLAN = ((5, "xd"), (16, "yu"), (10, "xu"), (23, "yd"), (0, "yd"), (26, "xu"), (1
 MAX_CHROMA = 20       # of a pixel, in size
 
 # covariance matrices that the learner has beside the page or has just worked on, as (smaller
-# diagonal entry, larger one, size of the other): the concepts `symmetric-eigen` (7 2 4), `svd`
+# diagonal entry, larger one, size of the other): the concepts `spectral-theorem` (7 2 4), `svd`
 # (8 2 5), `principal-direction` (5 2 2), `quadratic-forms` (8 6 17), and the 27 clouds of
 # the-shape-of-a-cloud
 TAKEN = {(4, 7, 2), (5, 8, 2), (2, 5, 2), (8, 17, 6), (6, 9, 2), (8, 14, 10),

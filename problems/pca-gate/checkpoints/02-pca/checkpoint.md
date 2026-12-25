@@ -1,7 +1,7 @@
 ---
 title: "Principal components: one number for a pixel"
 kind: answer
-skills: [pca]
+skills: [principal-component-analysis]
 fields: [pc1, share, back]
 up_to_pc1: sign
 label_pc1: "The first principal direction $q_1$ of the cluster with $C = {{ sh.C }}$: a unit vector, its $a$ in the top box and its $b$ in the bottom box. Either sign passes"

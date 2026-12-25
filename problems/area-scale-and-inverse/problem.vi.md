@@ -6,6 +6,6 @@ Không phải ánh xạ nào cũng có đường quay về. Hãy nhìn ba ánh x
 
 Chỉ cần một con số để phân biệt ba ánh xạ này: **định thức (determinant)**. Nó cho biết ánh xạ nhân diện tích lên bao nhiêu lần, và có lật hình hay không. Mục tiêu của bài này là nhìn vào con số đó mà biết ánh xạ làm gì với bức ảnh và có đường quay về hay không, rồi tự viết ra đường quay về ấy, tức **ma trận nghịch đảo (inverse)**.
 
-Bạn cần biết [ma trận của các phép quay, kéo giãn và lật](concept:transforms-2d), như trong *Rotation, Scale, Shear, Mirror*, [tích của hai ma trận](concept:matrix-product), như trong *Order of Composition*, cùng [tích có hướng (cross product)](concept:cross-product) và diện tích có dấu của *Normals, Areas and Lines Through Points*. Bạn tính bằng bút chì và giấy rồi gõ đáp số vào một biểu mẫu; mỗi lượt làm bài nhận những con số khác. Đáp số là số nguyên, phân số có mẫu nhỏ, và có một lần là bội của $\pi$.
+Bạn cần biết [ma trận của các phép quay, kéo giãn và lật](concept:plane-transformations), như trong *Rotation, Scale, Shear, Mirror*, [tích của hai ma trận](concept:matrix-multiplication), như trong *Order of Composition*, cùng [tích có hướng (cross product)](concept:cross-product) và diện tích có dấu của *Normals, Areas and Lines Through Points*. Bạn tính bằng bút chì và giấy rồi gõ đáp số vào một biểu mẫu; mỗi lượt làm bài nhận những con số khác. Đáp số là số nguyên, phân số có mẫu nhỏ, và có một lần là bội của $\pi$.
 
 Vectơ là vectơ cột, và ma trận tác động lên vectơ đứng bên phải nó.

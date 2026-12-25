@@ -2,7 +2,7 @@
 
 - **độ sáng**: hai giá trị trung bình;
 - **độ tương phản**: hai [phương sai (variance)](concept:variance);
-- **cấu trúc**: hai ảnh có cùng tăng, cùng giảm hay không, tức [hiệp phương sai (covariance)](concept:covariance) của chúng.
+- **cấu trúc**: hai ảnh có cùng tăng, cùng giảm hay không, tức [hiệp phương sai (covariance)](concept:covariance-and-correlation) của chúng.
 
 SSIM bằng 1 khi hai ảnh giống hệt nhau, và là thước đo chất lượng tiêu chuẩn cho khử nhiễu, nén ảnh và siêu phân giải (super-resolution).
 

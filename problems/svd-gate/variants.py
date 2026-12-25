@@ -72,7 +72,7 @@ mirror image of one of them (the pixels in another order, a gradient turned roun
 exchanged, a column with the other sign). Their kinds are written out below (TAKEN), as far as their
 A^T A has two whole eigenvalues: the others cannot come up here. *Lines That Almost Meet* and *How
 Much an Error Grows* have no matrix of this shape. The symmetric matrices that the concepts
-`symmetric-eigen`, `quadratic-forms`, `svd` (the A^T A of its example) and `principal-direction` work
+`spectral-theorem`, `quadratic-forms`, `svd` (the A^T A of its example) and `principal-direction` work
 by hand are no A^T A and no B^T B here (CONCEPT_GRAMS), nor a mirror image of one.
 
 The 30 variants are drawn together, in index order from one fixed seed, so that they differ in

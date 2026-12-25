@@ -1,11 +1,11 @@
 ---
 title: Count the Coins
-subject: cv
+subject: bits-and-bobs
 libraries: [opencv]
 rating: 1300
 tags: [pipeline, segmentation, thresholding, connected-components]
 similar: [otsu-threshold, connected-components]
-skills: [foreground-mask, connected-components, noise-rejection]
+skills: [classical-segmentation-pipelines, connected-components]
 gist: Count bright coins on an unevenly lit table with noise and small crumbs.
 composer: Opus 5.5
 reviewer: Opus 5.5
@@ -35,4 +35,4 @@ A test passes if the count is exact on at least 95% of its images.
 
 A typical pipeline: threshold (a global one works here, but think about why uneven lighting could break it), label [connected components](concept:connected-components), then reject components too small to be a coin.
 
-The tier-1 problems `otsu-threshold` and `connected-components` are the building blocks. [Otsu's method](concept:otsu) is one way to choose a threshold; think about what it does when an image has few coins, or none.
+The problems `otsu-threshold` and `connected-components` are the building blocks. [Otsu's method](concept:otsu-threshold) is one way to choose a threshold; think about what it does when an image has few coins, or none.

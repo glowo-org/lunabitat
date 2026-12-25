@@ -4,7 +4,7 @@ subject: cv
 rating: 1100
 tags: [filtering, gaussian, separable]
 similar: [gaussian-kernel, conv2d-same]
-skills: [gaussian-kernel, separable-filter, border-handling]
+skills: [gaussian-blur, separable-filters, boundary-handling]
 gist: Gaussian blur as two 1D passes with radius ceil(3σ) and reflect-101 borders.
 composer: Opus 5.5
 tolerance: 1e-6

@@ -4,7 +4,7 @@ subject: cv
 rating: 900
 tags: [geometry, resampling]
 similar: [bilinear-resize]
-skills: [nearest-interpolation, pixel-centres, dtype-care]
+skills: [image-resizing, interpolation, fancy-indexing]
 gist: Nearest-neighbour resize with half-pixel centres, exact in integer arithmetic, any dtype.
 composer: Opus 5.5
 tolerance: 0

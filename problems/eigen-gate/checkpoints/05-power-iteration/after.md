@@ -26,4 +26,4 @@ If this checkpoint was harder than it should be, the practice problem for it is 
 
 With this gate accepted, the block *Eigenvalues and eigenvectors* is behind you.
 
-The next block is *Singular value decomposition*, and it starts with *Turn, Stretch, Turn*. Your warp $W$ is not symmetric, so the two directions that it keeps do not stand at a right angle. The next block shows that every matrix, symmetric or not, has two directions at a right angle that stay at a right angle. You find them with a symmetric matrix, so everything you did with $M$ comes back.
+The next block is *The singular value decomposition*, and it starts with *Turn, Stretch, Turn*. Your warp $W$ is not symmetric, so the two directions that it keeps do not stand at a right angle. The next block shows that every matrix, symmetric or not, has two directions at a right angle that stay at a right angle. You find them with a symmetric matrix, so everything you did with $M$ comes back.

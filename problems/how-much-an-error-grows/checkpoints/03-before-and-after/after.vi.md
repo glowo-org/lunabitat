@@ -42,4 +42,4 @@ Khi còn thô, $q$ là độ cao của đường thẳng ở $x = 0$, cách các
 
 ## Luyện gì tiếp theo
 
-Giờ bạn nói được một ma trận để cho sai số lớn lên bao nhiêu, điều đó đến từ đâu, và khi nào thì sửa được. Đó là kỹ năng cuối cùng của khối này. Tiếp theo là bài kiểm tra của khối, *One Window, Factored*.
+Giờ bạn nói được một ma trận để cho sai số lớn lên bao nhiêu, điều đó đến từ đâu, và khi nào thì sửa được. Tiếp theo là bài kiểm tra của khối này, *One Window, Factored*.

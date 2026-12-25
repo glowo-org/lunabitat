@@ -1,7 +1,7 @@
 ---
 title: "A symmetric matrix: the two directions of the patch"
 kind: answer
-skills: [symmetric-eigen]
+skills: [spectral-theorem]
 fields: [lams, q1, q2, L1]
 up_to_lams: order
 up_to_q1: sign

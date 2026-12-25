@@ -1,10 +1,10 @@
 ---
 title: Gaussian Pyramid
-subject: cv
+subject: signals
 rating: 1100
 tags: [multiscale, filtering, resampling]
 similar: [gaussian-blur, nearest-resize]
-skills: [image-pyramid, separable-filter, border-handling]
+skills: [anti-aliased-downsampling, image-pyramids, separable-filters, boundary-handling]
 gist: Reduce an image several levels with the 5-tap blur and 2x subsampling (pyrDown).
 composer: Opus 5.5
 tolerance: 1e-9

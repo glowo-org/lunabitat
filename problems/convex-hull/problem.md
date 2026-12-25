@@ -1,6 +1,6 @@
 ---
 title: Convex Hull of a Shape
-subject: cv
+subject: bits-and-bobs
 rating: 1300
 tags: [geometry, shape, sorting]
 similar: [blob-moments, classify-shapes]

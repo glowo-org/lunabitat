@@ -4,7 +4,7 @@ Each step is a matrix. The step that acts first stands next to $x$, on the right
 
 - **The last step** puts $e_1$ on $u_1$ and $e_2$ on $u_2$. Its matrix has these landing places as its columns, as in *Where the Basis Lands*: call it $U$.
 - **The stretch** is the diagonal matrix $\Sigma$, with ${{ b_s1 }}$ and ${{ b_s2 }}$ on its diagonal.
-- **The first step** goes the other way: it puts $v_1$ on $e_1$. The matrix $V$ with the columns $v_1$ and $v_2$ puts $e_1$ on $v_1$, so the step is $V^{-1}$. And $V$ is an [orthogonal matrix](concept:orthogonal-matrix), so its inverse is its transpose: $V^\top$, with $v_1$ and $v_2$ as its **rows**.
+- **The first step** goes the other way: it puts $v_1$ on $e_1$. The matrix $V$ with the columns $v_1$ and $v_2$ puts $e_1$ on $v_1$, so the step is $V^{-1}$. And $V$ is an [orthogonal matrix](concept:orthogonal-matrices), so its inverse is its transpose: $V^\top$, with $v_1$ and $v_2$ as its **rows**.
 
 $$
 B = U\,\Sigma\,V^\top = {{ b_U_tex }} {{ b_S | tex }} \cdot {{ b_Vt_tex }} = {{ b_B | tex }}

@@ -6,7 +6,7 @@ OpenCV làm việc này bằng `cv2.getAffineTransform`: đưa vào ba cặp đi
 
 **Phép khử (elimination)** loại dần từng ẩn khỏi các phương trình, cho tới khi có một phương trình chỉ còn một ẩn. Mục tiêu của bài này là tự tay làm việc đó, đúng như các thư viện vẫn làm, và giữ lại phần tính toán dùng lại được: nhờ vậy, giải thêm một hệ nữa với cùng ba điểm ấy sẽ đỡ tốn công hơn nhiều.
 
-Bạn cần biết [ma trận nhân vectơ](concept:matrix-vector) (*Where the Basis Lands*) và [tích của hai ma trận](concept:matrix-product) (*Points as Rows*).
+Bạn cần biết [ma trận nhân vectơ](concept:matrix-vector-product) (*Where the Basis Lands*) và [tích của hai ma trận](concept:matrix-multiplication) (*Points as Rows*).
 
 ## Ánh xạ
 

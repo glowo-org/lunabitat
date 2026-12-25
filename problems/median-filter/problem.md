@@ -4,7 +4,7 @@ subject: cv
 rating: 1200
 tags: [filtering, nonlinear, denoising]
 similar: [box-filter]
-skills: [rank-filter, border-handling, sliding-windows]
+skills: [median-and-bilateral-filters, boundary-handling, sliding-window-views]
 gist: Median filter of radius 1 or 2 with replicate padding.
 composer: Opus 5.5
 tolerance: 1e-9

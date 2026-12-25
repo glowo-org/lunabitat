@@ -4,7 +4,7 @@ Laplacian cho đáp ứng (response) khác 0 ở chỗ độ sáng thay đổi k
 
 ![Cùng một cạnh (edge), lúc nét và lúc mờ: một hàng điểm ảnh, dưới mỗi điểm ảnh bên trong là đáp ứng của nó. Các hàng phía trên và phía dưới cũng giống hệt.](figure:one_edge)
 
-[Trượt](concept:cross-correlation) kernel Laplacian 3×3 `[[0, 1, 0], [1, -4, 1], [0, 1, 0]]` chỉ trên các điểm ảnh **bên trong** (các hàng $1, \dots, H-2$, các cột $1, \dots, W-2$), không thêm phần đệm (padding), rồi trả về phương sai tổng thể (population variance), tức là chia cho số phần tử, của các đáp ứng.
+[Trượt](concept:convolution-2d) kernel Laplacian 3×3 `[[0, 1, 0], [1, -4, 1], [0, 1, 0]]` chỉ trên các điểm ảnh **bên trong** (các hàng $1, \dots, H-2$, các cột $1, \dots, W-2$), không thêm phần đệm (padding), rồi trả về phương sai tổng thể (population variance), tức là chia cho số phần tử, của các đáp ứng.
 
 ## Nhiệm vụ
 

@@ -1,10 +1,10 @@
 ---
 title: Max Pooling
-subject: cv
+subject: deep-learning
 rating: 1000
 tags: [cnn, pooling, vectorization]
 similar: [median-filter]
-skills: [pooling, sliding-windows]
+skills: [pooling-and-strides, sliding-window-views]
 gist: 2D max pooling with window k and stride s over valid windows only.
 composer: Opus 5.5
 tolerance: 0

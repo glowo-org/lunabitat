@@ -40,6 +40,6 @@ Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho 
 
 ## Đã xong khối này
 
-Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Bases, change of basis and orthogonality*.
+Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Bases and orthogonality*.
 
 Khối tiếp theo là *Least squares*, bắt đầu với bài *The Line Nobody Is On*. Bạn sẽ gặp lại thừa số $T$ của bài kiểm tra này trong *What a Fit Can Reach*, dưới cái tên thường gặp là $R$: nhờ nó, phép khớp trở thành một hệ phương trình đã có sẵn dạng tam giác.

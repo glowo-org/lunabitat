@@ -20,7 +20,7 @@ $$
 M = \begin{bmatrix} 8 & -6 \\ -6 & 17 \end{bmatrix}, \quad 8 x_1^2 - 12 x_1 x_2 + 17 x_2^2
 $$
 
-**Along the eigenvectors, the cross term disappears.** With the [unit eigenvectors](concept:symmetric-eigen) $q_1$, $q_2$ of $M$, and $s = q_1 \cdot x$, $t = q_2 \cdot x$:
+**Along the eigenvectors, the cross term disappears.** With the [unit eigenvectors](concept:spectral-theorem) $q_1$, $q_2$ of $M$, and $s = q_1 \cdot x$, $t = q_2 \cdot x$:
 
 $$
 x^\top M x = \lambda_1 s^2 + \lambda_2 t^2
@@ -51,7 +51,7 @@ $$
 M = \begin{bmatrix} 8 & -6 \\ -6 & 17 \end{bmatrix}, \quad 8 x_1^2 - 12 x_1 x_2 + 17 x_2^2
 $$
 
-**Dọc theo các vectơ riêng, số hạng chéo biến mất.** Với $q_1$, $q_2$ là các [vectơ riêng có độ dài 1](concept:symmetric-eigen) của $M$, và $s = q_1 \cdot x$, $t = q_2 \cdot x$:
+**Dọc theo các vectơ riêng, số hạng chéo biến mất.** Với $q_1$, $q_2$ là các [vectơ riêng có độ dài 1](concept:spectral-theorem) của $M$, và $s = q_1 \cdot x$, $t = q_2 \cdot x$:
 
 $$
 x^\top M x = \lambda_1 s^2 + \lambda_2 t^2

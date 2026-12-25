@@ -4,7 +4,7 @@ subject: linalg
 rating: 1300
 tags: [linear-algebra, geometry]
 similar: [eliminate-by-hand, area-scale-and-inverse, count-the-solutions, lu-partial-pivoting, warp-affine]
-skills: [elimination, determinant, matrix-inverse, rank-nullspace]
+skills: [gaussian-elimination, determinant, matrix-inverse, null-space]
 gist: "Gate of the linear-systems block, by hand on one affine warp: the L of the LU factorisation of the system of three point matches and one row of the warp, the signed area of a warped box and the area factor after a scaling of the output, the 2x3 matrix of the way back and the source of an output pixel, then a second estimate that went wrong, its null space and what it still fixes."
 composer: Fable 5.2
 reviewer: Opus 5.5

@@ -8,7 +8,7 @@ TITLE = {"en": "Convolution theorem", "vi": "Định lý tích chập (convoluti
 ALSO = ["fast convolution"]
 
 TEXT = {
-    "en": r"""The **convolution theorem** says that a convolution over a whole image becomes one multiplication per frequency after a [Fourier transform](concept:fourier-transform) $\mathcal{F}$, which writes the image as a sum of waves:
+    "en": r"""The **convolution theorem** says that a convolution over a whole image becomes one multiplication per frequency after a [Fourier transform](concept:discrete-fourier-transform) $\mathcal{F}$, which writes the image as a sum of waves:
 
 $$
 \mathcal{F}(x * k) = \mathcal{F}(x) \cdot \mathcal{F}(k)
@@ -18,14 +18,14 @@ $$
 2. Transform both with the fast Fourier transform (FFT).
 3. Multiply them and transform back.
 
-For a [cross-correlation](concept:cross-correlation), take the complex conjugate of $\mathcal{F}(k)$. Each output then lands on the first pixel of its window; with a flipped kernel instead, on the last.
+For a [cross-correlation](concept:convolution-2d), take the complex conjugate of $\mathcal{F}(k)$. Each output then lands on the first pixel of its window; with a flipped kernel instead, on the last.
 
 **Cost.** $O(N \log N)$ for $N$ pixels, against $O(NK)$ for sliding a kernel of $K$ cells: the FFT wins for large kernels.
 
 **The trap.** The FFT treats the image as if it repeated, so a kernel that sticks out at one border reads from the opposite one. So pad an image side $n$ and a kernel side $m$ to $n + m - 1$.
 
 ![A kernel that adds a pixel and the next one, at the last pixel.](figure:wrap)""",
-    "vi": r"""**Định lý tích chập (convolution theorem)** nói rằng tích chập (convolution) trên cả ảnh trở thành một phép nhân cho mỗi tần số, sau khi qua [biến đổi Fourier (Fourier transform)](concept:fourier-transform) $\mathcal{F}$, tức là viết ảnh thành tổng của các sóng:
+    "vi": r"""**Định lý tích chập (convolution theorem)** nói rằng tích chập (convolution) trên cả ảnh trở thành một phép nhân cho mỗi tần số, sau khi qua [biến đổi Fourier (Fourier transform)](concept:discrete-fourier-transform) $\mathcal{F}$, tức là viết ảnh thành tổng của các sóng:
 
 $$
 \mathcal{F}(x * k) = \mathcal{F}(x) \cdot \mathcal{F}(k)
@@ -35,7 +35,7 @@ $$
 2. Biến đổi cả hai bằng thuật toán biến đổi Fourier nhanh (FFT).
 3. Nhân chúng với nhau rồi biến đổi ngược lại.
 
-Với [tương quan chéo (cross-correlation)](concept:cross-correlation), lấy liên hợp phức (complex conjugate) của $\mathcal{F}(k)$. Khi đó mỗi kết quả nằm ở điểm ảnh đầu tiên của cửa sổ; còn nếu lật kernel thay cho cách này thì nằm ở điểm ảnh cuối cùng.
+Với [tương quan chéo (cross-correlation)](concept:convolution-2d), lấy liên hợp phức (complex conjugate) của $\mathcal{F}(k)$. Khi đó mỗi kết quả nằm ở điểm ảnh đầu tiên của cửa sổ; còn nếu lật kernel thay cho cách này thì nằm ở điểm ảnh cuối cùng.
 
 **Chi phí.** $O(N \log N)$ với $N$ điểm ảnh, so với $O(NK)$ khi trượt một kernel có $K$ ô: FFT nhanh hơn khi kernel lớn.
 

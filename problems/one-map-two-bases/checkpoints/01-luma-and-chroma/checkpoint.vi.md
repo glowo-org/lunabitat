@@ -41,5 +41,5 @@ Cả hai phải chính xác.
 $x = Pc$: làm sao để $c$ đứng một mình?
 
 <!-- hint -->
-Một lần [khử (elimination)](concept:elimination), cho điểm ảnh $(r, g, b)$ bất kỳ?
+Một lần [khử (elimination)](concept:gaussian-elimination), cho điểm ảnh $(r, g, b)$ bất kỳ?
 <!-- /hints -->

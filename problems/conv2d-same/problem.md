@@ -1,9 +1,9 @@
 ---
 title: Same-Size 2D Convolution
-subject: cv
+subject: signals
 rating: 900
 tags: [filtering, convolution, vectorization]
-skills: [cross-correlation, border-handling, shifted-slices]
+skills: [convolution-2d, boundary-handling, sliding-window-views]
 gist: Same-size 2D cross-correlation with an odd kernel and zero padding.
 composer: Opus 5.5
 tolerance: 1e-6
