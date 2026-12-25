@@ -223,7 +223,7 @@ export type Entry = { kind: 'submission'; at: string; submission: Submission } |
 export type SkillState = 'practised' | 'tried' | 'open' | 'gap';
 /** learnt: its gate is passed. */
 export type BlockState = 'learnt' | 'progress' | 'ready' | 'waiting' | 'coming';
-/** done: every gate in it is passed; blocks may still be without one. */
+/** done: every block in it is learnt, so never while one of them has no gate yet. */
 export type StageState = 'done' | 'progress' | 'ready' | 'coming';
 
 export type RoadmapSkill = {
@@ -259,7 +259,7 @@ export type RoadmapStage = Stage & {
 };
 
 export type Roadmap = {
-	/** In the order of the maps. `stage` is the one to open: the first with something left to do. `start` is the skill to show first. */
+	/** In the order of the maps. `stage` is the one to open: the first on the way with something left to do. `start` is the skill to show first. */
 	subjects: { id: string; kind: Subject['kind']; aim: string | null; stage: string | null; start: string | null }[];
 	stages: Record<string, RoadmapStage>;
 	blocks: Record<string, RoadmapBlock>;

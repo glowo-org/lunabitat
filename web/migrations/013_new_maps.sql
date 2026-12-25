@@ -4,7 +4,10 @@
 -- keeps its numbers (SEED, judge/shorts.py), so `version` and `answer` still say what was asked and answered.
 -- `rev` is the hash of the question file, which sets a reported question aside until the file changes: where it was
 -- the current one it stays so, since only the place of the file and its skills changed. An older or empty one stays.
--- The last three questions named here without a hash were deleted long ago; their answers still count.
+-- The three questions named here without a hash were deleted long ago; their answers still count.
+-- "I never learnt this" silences every earlier answer on the skill of its question. Where the questions of one old
+-- skill are now about several, the report follows its own question, and the answers it silenced on the others get
+-- `void`, so that they do not come back.
 -- All in one statement, so that no row is read twice, and a second run changes nothing. Rows of a question that is
 -- not named here are left as they are, with a warning.
 do $$
@@ -293,10 +296,20 @@ begin
 		('vector-projection/mirror-image', 'vector-projection/mirror-image', '{vector-projection}', 'ca28f21e9359', 'ca28f21e9359'),
 		('vector-projection/true-of-every-split', 'vector-projection/true-of-every-split', '{vector-projection}', 'ed2d51d48b85', 'ed2d51d48b85'),
 		('vector-projection/where-the-shadow-ends', 'vector-projection/where-the-shadow-ends', '{vector-projection}', '1623c64408ec', '1623c64408ec')
+	), silenced as (
+		select a.id
+		from short_answers a
+			join moved m on m.old = a.question
+			join short_reports r on r.user_id = a.user_id and r.reason = 'unlearnt' and r.skill = a.skills[1] and r.created_at >= a.created_at
+			join moved n on n.old = r.question
+		where (n.skills::text[])[1] <> (m.skills::text[])[1]
 	), answers as (
-		update short_answers a set question = m.new, skills = coalesce(m.skills::text[], a.skills)
+		update short_answers a
+		set question = m.new,
+			skills = coalesce(m.skills::text[], a.skills),
+			void = a.void or a.id in (select id from silenced)
 		from moved m
-		where a.question = m.old and (m.old <> m.new or a.skills <> coalesce(m.skills::text[], a.skills))
+		where a.question = m.old and (m.old <> m.new or a.skills <> coalesce(m.skills::text[], a.skills) or a.id in (select id from silenced))
 	), reports as (
 		update short_reports r
 		set question = m.new,

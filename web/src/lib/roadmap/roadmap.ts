@@ -1,7 +1,7 @@
 // The roadmap (F-010, D-030): the learning maps with what the learner has done on them. Each skill is
 // coloured by its practice problems. A gate counts for its block alone: passed, the block is learnt, and
-// its skills keep the colour their own problems gave them. A stage is done once every gate in it is
-// passed. Nothing is locked: what is still missing is said. Pure: server/roadmap.ts reads the history.
+// its skills keep the colour their own problems gave them. A stage is done once every block in it is
+// learnt; one without a gate yet keeps it open. Nothing is locked: what is still missing is said. Pure: server/roadmap.ts reads the history.
 import type { Block, BlockState, GateResult, Roadmap, RoadmapBlock, RoadmapStage, SkillState, StageState, Syllabus } from '../types.ts';
 
 export type Input = {
@@ -76,7 +76,7 @@ export function drawRoadmap({ syllabus, problems, solved, attempted, results }: 
 		const gated = own.filter((b) => b.gate);
 		const passed = gated.filter((b) => b.state === 'learnt').length;
 		const state: StageState = own.every((b) => b.state === 'coming') ? 'coming'
-			: gated.length && passed === gated.length ? 'done'
+			: passed === own.length ? 'done'
 			: own.some((b) => b.state === 'learnt' || b.state === 'progress') ? 'progress' : 'ready';
 		stages[s.id] = { ...s, state, blocks: own.map((b) => b.id), gates: gated.length, passed };
 	}
@@ -84,8 +84,12 @@ export function drawRoadmap({ syllabus, problems, solved, attempted, results }: 
 	const ways = syllabus.way.flat();
 	const next = ways.flatMap((s) => stages[s]?.blocks ?? []).map((id) => blocks[id]).find((b) => !!task(b, skills, solved)) ?? null;
 
+	// the way may take the stages of a subject out of their numbers (cv/3 before cv/2); the branches come after it
+	const turn = new Map(ways.map((s, i) => [s, i]));
 	const subjects = syllabus.subjects.map(({ id, kind, aim }) => {
-		const own = inOrder(syllabus.stages.filter((s) => s.subject === id)).map((s) => stages[s.id]);
+		const own = inOrder(syllabus.stages.filter((s) => s.subject === id))
+			.sort((a, b) => (turn.get(a.id) ?? ways.length) - (turn.get(b.id) ?? ways.length))
+			.map((s) => stages[s.id]);
 		const all = own.length ? own.flatMap((s) => s.blocks) : plan.filter((b) => b.subject === id).map((b) => b.id);
 		const on = all.map((b) => blocks[b]).find((b) => task(b, skills, solved)) ?? blocks[all[0]];
 		return { id, kind, aim, stage: on?.stage ?? null, start: on ? startOf(on, skills) : null };

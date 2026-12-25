@@ -84,10 +84,6 @@
 	function practised(ids: string[]) {
 		return ids.filter((id) => map.skills[id].state === 'practised').length;
 	}
-	function kicker(s: RoadmapStage) {
-		// done as far as it can be checked: some of its blocks have no gate yet
-		return s.state === 'done' && s.gates < s.blocks.length ? { ...STAGE.done, text: 'Done so far' } : STAGE[s.state];
-	}
 	function note(s: RoadmapStage) {
 		const ids = s.blocks.flatMap((b) => map.blocks[b].skills);
 		if (s.state === 'coming') return `${s.blocks.length} blocks, ${ids.length} skills`;
@@ -153,7 +149,7 @@
 	{#if here?.aim}<p class="muted small">Where the core leads: {here.aim}</p>{/if}
 </div>
 <div class="layout">
-	<Stages {map} {subject} {kicker} {note} about isOpen={(id) => opened[id] ?? id === here?.stage} ontoggle={(id, open) => (opened[id] = open)}>
+	<Stages {map} {subject} kicker={(s) => STAGE[s.state]} {note} about isOpen={(id) => opened[id] ?? id === here?.stage} ontoggle={(id, open) => (opened[id] = open)}>
 		{#snippet row(b, n)}
 			<div class="row" id="block-{b.id}">
 				<div class="label">

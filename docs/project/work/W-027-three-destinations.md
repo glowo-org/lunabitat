@@ -26,9 +26,12 @@ What the owner decided: D-025 (three destinations, seven foundations, Bits & Bob
 
 **Under way**, on this branch, one release at the end (briefs, reports and state: `data/drafts/move/`, `agents.txt` first):
 1. Done and committed: the maps in `problems/syllabus/`, the code, the bank with its migration (`web/migrations/013_new_maps.sql`), the summaries that were missing, and the new names and paths in `problems/briefs/` (the owner's yes, 2026-12-26).
-2. Running: the last step of `linear-systems-gate` (5a), a review of code, bank and migration (6a).
+2. The review of code, bank and migration (6a) is back, its patch applied: a stage is done only when every block has passed its gate (D-030), a subject follows the way. The migration held in every trial; regenerate it only with `data/drafts/move/review-6a/migration.py`. Running: the last step of `linear-systems-gate` (5a).
+   Still to do from it: three questions on cut windows move (`clip-the-window` and `count-at-a-side` to `local-statistics`, `ignore-outside-in-opening` to `morphological-operations`), the split below, new hashes; the counts in `PROJECT.md` and W-017.
 3. Then: a review of that step and of the five summaries (6b; they have no `REVIEWER` line yet), the whole bank verified, walks through the site.
 4. Then the owner is asked: the push and the PR; a look at production, read-only, for skills that will no longer show as learnt; a backup of production before the migration.
+
+**Waits for the owner**: two merged skills ask what was never learnt (against F-012): whoever solved only `rgb-to-gray` gets questions on HSV, whoever solved only `contrast-stretch` gets questions on bins. Recommended (A): split each in two, `color-spaces` into gray and HSV, `histograms-and-tone-curves` into histograms and tone curves; the block `pixels-and-color` goes from 3 to 5 skills, the core from 356 to 358. B: leave them.
 
 **After the yes, in one release** (verify refuses a CV problem without a tier and a skill the syllabus lacks, so the parts cannot go one by one)
 - `problems/syllabus/`: the new maps in place of the old, stages in the format (`problems/SYLLABUS.md`), Bits & Bobs without them. CV topics have no goal and no gate today; blocks need a goal.

@@ -72,11 +72,18 @@ test('a block without a gate is over when nothing in it is left to practise', ()
 	assert.deepEqual(m.next, { block: 'see', problem: 'p-pixel' }); // the way goes on in another subject
 });
 
-test('a stage is done when every gate in it is passed, and never without one', () => {
-	const m = draw([], [['vectors-gate', { passed: true }]]);
-	assert.deepEqual([m.stages['linalg/1'].state, m.stages['linalg/1'].gates, m.stages['linalg/1'].passed], ['done', 1, 1]);
+test('a stage is done when every block in it has its gate passed, and never while one has none', () => {
+	const m = draw([], [['vectors-gate', { passed: true }], ['systems-gate', { passed: true }]]);
+	assert.deepEqual([m.stages['linalg/1'].state, m.stages['linalg/1'].gates, m.stages['linalg/1'].passed], ['progress', 1, 1]);
+	assert.equal(m.stages['linalg/2'].state, 'done');
 	assert.deepEqual([m.stages['cv/3'].state, m.stages['cv/2'].state], ['coming', 'coming']);
 	assert.equal(draw([], [], ['easy-mix']).stages['linalg/1'].state, 'progress');
+});
+
+test('a subject begins where the way does, also when the way leaves the order of its stages', () => {
+	const later = { ...syllabus, way: [['linalg/2'], ['linalg/1', 'cv/1'], ['cv/3']] };
+	const m = drawRoadmap({ syllabus: later, problems, solved: new Set(), attempted: new Set(), results: new Map() });
+	assert.deepEqual([m.next?.block, m.subjects[1].stage, m.subjects[1].start], ['systems', 'linalg/2', 'solve']);
 });
 
 test('with all done there is nowhere to go on, and Bits & Bobs is never the next thing', () => {
