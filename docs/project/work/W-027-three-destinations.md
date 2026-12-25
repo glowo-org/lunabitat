@@ -1,0 +1,21 @@
+---
+id: W-027
+kind: work
+title: Three destinations instead of one, and no tiers
+summary: The owner adds reinforcement learning for large models and generative modeling as destinations beside CV and drops the tiers; the roadmap is being talked over, nothing is changed yet.
+level: tech
+status: blocked
+links: [D-001, D-016, D-019, D-024, F-010, W-026]
+updated: 2026-12-25
+---
+**The owner, 2026-12-25**: CV was the one destination, and that runs through all the docs. Two more now, side by side or helping each other: **reinforcement learning for large models** and **generative modeling**. The **tiers of CV go**: they are only problems with other aims and lessons, or another format to submit. The roadmap grows and changes with it. The draft (D-024) is **not approved**; it is to be talked over. First question: are subjects needed beyond signals, calculus, probability and ML?
+
+**Blocked on**: the owner's answer to the proposal of subjects made in chat (below).
+
+**Proposed in chat**: two new subjects, *deep learning* (cut out of ML: networks, training, attention, fine-tuning, running large models) and *language models* (tokens, autoregression, decoding, pretraining, instruction tuning); one small one, *tools* (NumPy, PyTorch), cut out of CV. No subject of their own, but blocks: sampling and Monte Carlo, Markov chains and random walks, latent variables (probability); differential equations, constraints (calculus). The basics of RL belong to the RL destination. Left out: control theory, game theory, measure theory, graphs.
+
+**What it touches** (`--impact D-001 D-016`; carried out only after the owner's go-ahead)
+- STORY.md: the axis names CV alone and calls the other subjects its foundation: a draft for the owner to confirm.
+- D-016 (CV is the destination) and D-001 (four tiers) get decisions that supersede them; D-019 (order) and D-024 (draft roadmap) are written anew; D-024 left out reinforcement learning and differential equations, which was right for CV alone.
+- PROJECT.md; the names and scopes of v2 ("tiers 3–4") and v3; F-004, F-009, F-010, D-010, D-011, D-015, M-001 speak of tiers.
+- Code: `tier:` in 60 problems and in the topics of `cv.md`, checks in `judge/catalog.py`, `judge/judge.py`, and in the web the roadmap, `subjects.ts`, `types.ts`, `memory/shorts.ts`. CV topics have no goal and no gate, as the blocks of the other subjects have.

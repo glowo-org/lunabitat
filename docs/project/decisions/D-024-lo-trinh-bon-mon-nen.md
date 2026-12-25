@@ -6,9 +6,11 @@ summary: Bản nháp 24 khối, 92 kỹ năng cho bốn môn nền; mười kỹ
 level: owner
 status: proposed
 area: problems
-links: [D-016, D-019, F-010, W-026]
+links: [D-016, D-019, F-010, W-026, W-027]
 updated: 2026-12-25
 ---
+**Đang bàn lại** (2026-12-25): bạn thêm hai đích, học tăng cường cho mô hình lớn và mô hình sinh, và bỏ tầng của CV (W-027). Bản dưới đây viết khi chỉ có CV là đích.
+
 **Problem**: Đại số tuyến tính đã đủ tám khối. Bốn môn nền còn lại chưa có bản đồ. Lộ trình CV còn lẫn kỹ năng của môn khác, như Fourier, huấn luyện mạng, k-means.
 
 **Story**: "đến lúc đọc paper thì hiểu được vì sao người ta thiết kế như vậy"; môn nào có mặt cũng vì CV cần đến nó.
