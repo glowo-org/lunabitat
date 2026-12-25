@@ -4,15 +4,19 @@ subject: ml
 rating: 800
 tags: [metrics, classification, vectorization]
 skills: [confusion-matrix, grouped-reductions]
+after_ac: [grouped-reductions]
 gist: Confusion matrix of integer class labels against predictions.
 composer: Opus 5.5
+reviewer: Opus 5.6
 tolerance: 0
 tables: [expected]
 samples: [0, 2]
 ---
-Before trusting a classifier's accuracy, look at its **confusion matrix**: which classes it mixes up, and how often. It is the starting point of precision, recall and per-class IoU.
+Accuracy says how often a classifier is right, but not what it gets wrong. The **confusion matrix** shows which classes it mixes up, and how often. It is the starting point of precision, recall and per-class IoU.
 
-$M[i, j]$ is the number of samples whose true class is $i$ and predicted class is $j$. The diagonal holds the correct predictions.
+$M[i, j]$ is the number of samples whose true class is $i$ and predicted class is $j$: rows are the true class, columns the predicted one. The diagonal holds the correct predictions; every other cell counts one kind of mistake.
+
+![The Example below: each sample adds 1 to one cell. Sample $e$, of class 2 but predicted as 0, counts in row 2, column 0.](figure:pairs)
 
 ## Task
 
@@ -34,4 +38,4 @@ solve(np.array([0, 0, 1, 2, 2]), np.array([0, 1, 1, 2, 0]), 3)
 
 ## Note
 
-Each pair $(i, j)$ is one number `i * num_classes + j`; a single `np.bincount` counts them all.
+A Python loop over five million samples is too slow. One [scatter-add](concept:grouped-reductions) counts all the pairs; the same pair can come many times, and every time must count.
