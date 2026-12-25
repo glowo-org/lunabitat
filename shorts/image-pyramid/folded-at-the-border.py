@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 30
 ALSO = ["border-handling"]
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 COUNT = 10
 
 

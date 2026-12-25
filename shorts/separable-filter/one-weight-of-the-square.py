@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 PLACES = {
     (0, 1): ("in the middle of the top row", "ở giữa hàng trên cùng"), (0, 2): ("in the top right corner", "ở góc trên bên phải"),

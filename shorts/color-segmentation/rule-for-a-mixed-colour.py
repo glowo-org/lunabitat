@@ -2,9 +2,10 @@
 KIND = "choice"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 #: name, the two high channels, the low one
-TARGETS = [("yellow", "vàng", "R", "G", "B"), ("magenta", "tím hồng (magenta)", "R", "B", "G"), ("cyan", "xanh lơ (cyan)", "G", "B", "R")]
+TARGETS = [("yellow", "vàng", "R", "G", "B"), ("magenta", "hồng tím (magenta)", "R", "B", "G"), ("cyan", "xanh lơ (cyan)", "G", "B", "R")]
 NAMES = {"R": ("red", "đỏ"), "G": ("green", "xanh lá"), "B": ("blue", "xanh dương")}
 
 

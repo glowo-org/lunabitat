@@ -2,6 +2,7 @@
 from draw import canvas
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Separable filter", "vi": "Bộ lọc tách được (separable)"}
 ALSO = ["separable convolution", "separable kernel", "two-pass filter"]
@@ -12,7 +13,7 @@ TEXT = {
 ![Column times row: $2 \cdot 4 = 8$.](figure:product)
 
 - Every row of the 2D kernel is a multiple of one row, or it does not split.
-- Its sum is the column's sum times the row's.
+- Its weights sum to the column's sum times the row's.
 - Minimum, maximum and mean split too, a median does not.
 
 **The trap.** Along the rows, the neighbours are in other **columns**: pad left and right, slice `p[:, i:i+w]`.""",
@@ -21,7 +22,7 @@ TEXT = {
 ![Cột nhân hàng: $2 \cdot 4 = 8$.](figure:product)
 
 - Mọi hàng của kernel 2D đều là bội của cùng một hàng. Kernel không như vậy thì không tách được.
-- Tổng của nó bằng tổng của cột nhân với tổng của hàng.
+- Tổng các trọng số của nó bằng tổng của cột nhân với tổng của hàng.
 - Giá trị nhỏ nhất, giá trị lớn nhất và trung bình cũng tách được, trung vị thì không.
 
 **Chỗ dễ sai.** Ở lượt theo hàng, các điểm lân cận nằm ở **cột** khác: đệm bên trái và bên phải, cắt `p[:, i:i+w]`.""",

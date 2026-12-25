@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 COUNT = 6
 
 
@@ -26,14 +27,14 @@ RIGHT = {"en": "all {{ 'white' if white else 'black' }}", "vi": "toàn màu {{ '
 WRONG = [
     ({"en": "all {{ 'black' if white else 'white' }}", "vi": "toàn màu {{ 'đen' if white else 'trắng' }}"},
      {"en": "Pixel (0, 0) is kept, and it is {{ 'white' if white else 'black' }}.", "vi": "Điểm ảnh (0, 0) được giữ lại, và nó màu {{ 'trắng' if white else 'đen' }}."}),
-    ({"en": "an even grey", "vi": "một màu xám đều"},
+    ({"en": "all gray", "vi": "toàn màu xám"},
      {"en": "Blurring first would give that. Here every kept pixel is copied as it is, black or white.", "vi": "Làm mờ trước thì mới ra như vậy. Ở đây mỗi điểm được giữ lại chép nguyên giá trị, đen hoặc trắng."}),
     ({"en": "the same pattern, with fewer {{ 'squares' if pattern == 'board' else 'stripes' }}", "vi": "hoa văn như cũ, chỉ ít {{ 'ô' if pattern == 'board' else 'sọc' }} hơn"},
      {"en": "Two neighbours in the small image were two pixels apart in the large one, and those have the same colour.", "vi": "Hai điểm cạnh nhau trong ảnh nhỏ vốn cách nhau hai điểm ảnh trong ảnh lớn, mà hai điểm như thế cùng màu."}),
 ]
 WHY = {
-    "en": "{% if pattern == 'board' %}Where row and column are both even, the chessboard{% else %}Every even-numbered {{ 'column' if pattern == 'columns' else 'row' }}{% endif %} is {{ 'white' if white else 'black' }}, and only those pixels are kept. The fine pattern turns into something false: aliasing. A blur first would give the true average, grey.",
-    "vi": "{% if pattern == 'board' %}Mọi ô có hàng và cột cùng chẵn{% else %}Mọi {{ 'cột' if pattern == 'columns' else 'hàng' }} chẵn{% endif %} đều màu {{ 'trắng' if white else 'đen' }}, và chỉ các điểm ảnh ở đó được giữ. Hoa văn mịn biến thành thứ không có thật: hiện tượng aliasing. Làm mờ trước thì được đúng mức trung bình, màu xám.",
+    "en": "{% if pattern == 'board' %}Where row and column are both even, the chessboard{% else %}Every even-numbered {{ 'column' if pattern == 'columns' else 'row' }}{% endif %} is {{ 'white' if white else 'black' }}, and only those pixels are kept. The fine pattern turns into something false: aliasing. A blur first would give the true average, gray.",
+    "vi": "{% if pattern == 'board' %}Mọi ô có hàng và cột cùng chẵn{% else %}Mọi {{ 'cột' if pattern == 'columns' else 'hàng' }} chẵn{% endif %} đều màu {{ 'trắng' if white else 'đen' }}, và chỉ các điểm ảnh ở đó được giữ. Hoa văn mịn biến thành thứ không có thật: hiện tượng răng cưa (aliasing). Làm mờ trước thì được đúng mức trung bình, màu xám.",
 }
 HINTS = [
     {"en": "Look only at the pixels you keep.", "vi": "Chỉ nhìn vào những điểm ảnh được giữ lại."},

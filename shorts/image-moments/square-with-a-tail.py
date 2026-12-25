@@ -3,6 +3,7 @@ ALSO = ["region-stats"]
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 #: where the tail points: that side in words, the opposite side
 SIDES = {"right": ("right", "left", "phải", "trái"), "left": ("left", "right", "trái", "phải"),
@@ -43,8 +44,8 @@ WRONG = [
     ({"en": "at the same point", "vi": "trùng với điểm đó"}, {"en": "The box depends only on the outermost pixels. The centroid counts every pixel.", "vi": "Hộp bao chỉ phụ thuộc các điểm ảnh ngoài cùng. Trọng tâm thì tính mọi điểm ảnh."}),
 ]
 WHY = {
-    "en": "The tail makes the box {{ tail }} pixels longer, so its middle moves half of that. The centroid hardly moves: {{ n * n }} of the {{ n * n + tail }} pixels are in the square.",
-    "vi": "Cái đuôi làm hộp bao dài thêm {{ tail }} điểm ảnh, nên điểm giữa hộp dời đi một nửa số đó. Trọng tâm thì gần như đứng yên: {{ n * n }} trong {{ n * n + tail }} điểm ảnh thuộc hình vuông.",
+    "en": "The tail makes the box {{ tail }} pixels longer, so its middle moves half of that. The centroid moves much less: {{ n * n }} of the {{ n * n + tail }} pixels are in the square.",
+    "vi": "Cái đuôi làm hộp bao dài thêm {{ tail }} điểm ảnh, nên điểm giữa hộp dời đi một nửa số đó. Trọng tâm thì dời ít hơn nhiều: {{ n * n }} trong {{ n * n + tail }} điểm ảnh thuộc hình vuông.",
 }
 HINTS = [
     {"en": "What moves the box, and what moves the centroid?", "vi": "Cái gì làm hộp bao đổi, cái gì kéo trọng tâm?"},

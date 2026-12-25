@@ -3,11 +3,11 @@ KIND = "line"
 SECONDS = 30
 ALSO = ["shifted-slices"]
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 RIGHT_CODE = ["p = np.pad(image, r)", "for dy, dx in np.ndindex(k, k):", "    part = p[dy : dy + h, dx : dx + w]", "    out += K[dy, dx] * part"]
 BUGS = {
     "flip_k": (3, "    out += K[k - 1 - dy, k - 1 - dx] * part"),
-    "flip_back": (3, "    out += K[-1 - dy, -1 - dx] * part"),
     "swap": (3, "    out += K[dx, dy] * part"),
     "keep": (3, "    out = K[dy, dx] * part"),
     "flip_part": (2, "    part = p[2*r-dy : 2*r-dy+h, 2*r-dx : 2*r-dx+w]"),
@@ -15,7 +15,7 @@ BUGS = {
     "half": (1, "for dy, dx in np.ndindex(r, r):"),
     "pad": (0, "p = np.pad(image, k)"),
 }
-COUNT = 8
+COUNT = 7
 
 
 def make(rng):
@@ -50,8 +50,8 @@ ASK = {
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[3] }}`"]
 BAD = "bad"
 WHY = {
-    "en": "It should be `{{ fixed }}`. {% if slip in ('flip_k', 'flip_back', 'flip_part') %}As it stands, each weight meets the pixel on the opposite side: the kernel is flipped, which is convolution.{% elif slip == 'swap' %}`dy` counts rows and `dx` columns, so `K[dx, dy]` uses the transposed kernel.{% elif slip == 'keep' %}The output is the sum over all weights, and `=` keeps only the last one.{% elif slip == 'still' %}This slice never moves, so every weight meets the same pixel.{% elif slip == 'half' %}Every weight needs its turn, and there are `k` × `k` of them.{% else %}At `dy = dx = r`, the centre weight, the slice must be the image itself, so the padding is `r` wide.{% endif %}",
-    "vi": "Dòng đúng là `{{ fixed }}`. {% if slip in ('flip_k', 'flip_back', 'flip_part') %}Viết như trên thì mỗi trọng số gặp điểm ảnh ở phía đối diện: kernel bị lật, tức là tích chập.{% elif slip == 'swap' %}`dy` đếm hàng, `dx` đếm cột, nên `K[dx, dy]` dùng nhầm kernel chuyển vị.{% elif slip == 'keep' %}Kết quả là tổng trên mọi trọng số, còn `=` chỉ giữ lại trọng số cuối.{% elif slip == 'still' %}Lát cắt này đứng yên, nên trọng số nào cũng gặp cùng một điểm ảnh.{% elif slip == 'half' %}Trọng số nào cũng phải đến lượt, mà có `k` × `k` trọng số.{% else %}Tại `dy = dx = r`, tức trọng số ở tâm, lát cắt phải là chính ảnh gốc, nên phần đệm rộng `r`.{% endif %}",
+    "en": "It should be `{{ fixed }}`. {% if slip in ('flip_k', 'flip_part') %}As it stands, each weight meets the pixel on the opposite side: the kernel is flipped, which is convolution.{% elif slip == 'swap' %}`dy` counts rows and `dx` columns, so `K[dx, dy]` uses the transposed kernel.{% elif slip == 'keep' %}The output is the sum over all weights, and `=` keeps only the last one.{% elif slip == 'still' %}This slice never moves, so every weight meets the same pixel.{% elif slip == 'half' %}Every weight needs its turn, and there are `k` × `k` of them.{% else %}At `dy = dx = r`, the centre weight, the slice must be the image itself, so the padding is `r` wide.{% endif %}",
+    "vi": "Dòng đúng là `{{ fixed }}`. {% if slip in ('flip_k', 'flip_part') %}Viết như trên thì mỗi trọng số gặp điểm ảnh ở phía đối diện: kernel bị lật, tức là tích chập.{% elif slip == 'swap' %}`dy` đếm hàng, `dx` đếm cột, nên `K[dx, dy]` dùng nhầm kernel chuyển vị.{% elif slip == 'keep' %}Kết quả là tổng trên mọi trọng số, còn `=` chỉ giữ lại trọng số cuối.{% elif slip == 'still' %}Lát cắt này đứng yên, nên trọng số nào cũng gặp cùng một điểm ảnh.{% elif slip == 'half' %}Trọng số nào cũng phải đến lượt, mà có `k` × `k` trọng số.{% else %}Tại `dy = dx = r`, tức trọng số ở tâm, lát cắt phải là chính ảnh gốc, nên phần đệm rộng `r`.{% endif %}",
 }
 HINTS = [
     {"en": "Each weight meets which pixel of the image?", "vi": "Mỗi trọng số gặp điểm ảnh nào của ảnh?"},

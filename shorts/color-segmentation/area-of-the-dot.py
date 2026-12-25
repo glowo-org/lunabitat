@@ -3,10 +3,11 @@ ALSO = ["morphology"]
 KIND = "order"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 ASK = {
-    "en": "A large red dot lies on a gray wall. Noise has turned a few single wall pixels red too. Put the steps in order to find how many pixels the dot has.",
-    "vi": "Trên bức tường xám có một chấm đỏ lớn. Nhiễu làm vài điểm ảnh lẻ của tường cũng thành đỏ. Xếp các bước theo đúng thứ tự để biết chấm đỏ có bao nhiêu điểm ảnh.",
+    "en": "A large red dot lies on a gray wall. Noise has turned a few single wall pixels red too. Put the steps in order to find about how many pixels the dot has.",
+    "vi": "Trên bức tường xám có một chấm đỏ lớn. Nhiễu làm vài điểm ảnh lẻ của tường cũng thành đỏ. Xếp các bước theo đúng thứ tự để biết chấm đỏ có khoảng bao nhiêu điểm ảnh.",
 }
 STEPS = [
     {"en": r"at every pixel, compute $R - \max(G, B)$", "vi": r"tại mỗi điểm ảnh, tính $R - \max(G, B)$"},

@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 ASK = {
     "en": "You need one value for a $3 \\times 3$ square of pixels. You compute it for each of the 3 rows, then compute it again on those 3 results. For which values is this always right? Tick all.",

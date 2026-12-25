@@ -2,6 +2,7 @@
 from draw import Widget
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Colour segmentation", "vi": "Phân vùng theo màu"}
 ALSO = ["color thresholding", "colour thresholding", "color mask", "colour mask", "cv2.inRange"]

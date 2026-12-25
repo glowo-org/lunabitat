@@ -4,6 +4,7 @@ from draw import bitmap
 KIND = "choice"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 H, W = 6, 9
 

@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 COUNT = 8
 
 
@@ -35,5 +36,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Each level: what share of the one before?", "vi": "Mỗi tầng bằng bao nhiêu phần của tầng trước?"},
-    {"en": "Where does the whole shrinking sum stop?", "vi": "Cả tổng nhỏ dần đó tiến tới đâu?"},
+    {"en": "The shares get smaller and smaller: where does their sum stop?", "vi": "Các phần cứ nhỏ dần: tổng của chúng tiến tới đâu?"},
 ]

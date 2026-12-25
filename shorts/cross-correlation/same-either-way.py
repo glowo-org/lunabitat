@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 SAME = [
     [[1, 2, 1], [2, 4, 2], [1, 2, 1]],
@@ -43,7 +44,7 @@ def check(p):
 
 ASK = {
     "en": "Convolution flips the kernel top to bottom and left to right, then slides it. Cross-correlation slides it as it stands. For which kernels do both give the same result on every image? Tick all.",
-    "vi": "Tích chập (convolution) lật kernel, cả trên xuống dưới lẫn trái sang phải, rồi mới trượt. Tương quan chéo (cross-correlation) trượt kernel để nguyên. Với kernel nào, hai phép cho cùng kết quả trên mọi ảnh? Chọn tất cả.",
+    "vi": "Tích chập (convolution) lật kernel, cả trên xuống dưới lẫn trái sang phải, rồi mới trượt. Tương quan chéo (cross-correlation) để nguyên kernel mà trượt. Với kernel nào, hai phép cho cùng kết quả trên mọi ảnh? Chọn tất cả.",
 }
 RIGHT = ["${{ same[0] | tex }}$", "${{ same[1] | tex }}$"]
 WRONG = [

@@ -4,6 +4,7 @@ from draw import bitmap, canvas, rgb
 KIND = "choice"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 H, W = 7, 13
 COLOURS = {"wall": (0.3, 0.4, 0.5), "dot": (1, 0.1, 0.1), "white": (1, 1, 1), "dull": (0.5, 0.1, 0.1)}

@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 RIGHT_CODE = [
     'p = np.pad(image, ((0, 0), (r, r)), mode="reflect")',

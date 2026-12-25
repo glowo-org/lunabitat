@@ -8,7 +8,7 @@ TITLE = {"en": "Cross-correlation", "vi": "Tương quan chéo (cross-correlation
 ALSO = ["convolution", "kernel", "filter", "sliding window"]
 
 TEXT = {
-    "en": r"""**Cross-correlation** slides a small grid of weights, the **kernel**, over an image and, at each place, adds up the pixels under it times their weights. The sum is the output at that place.
+    "en": r"""**Cross-correlation** slides a small grid of weights, the **kernel**, over an image. At each place, the output adds up the pixels under the kernel times their weights.
 
 For a 3×3 kernel $k$ on an image $x$, with $a$ and $b$ going from $-1$ to $1$ around the kernel's centre:
 
@@ -18,10 +18,12 @@ $$
 
 ![$1 \cdot 2 + 2 \cdot 4 + 3 \cdot 1 = 13$: from the window (purple) to one place of the output (green).](figure:one_window)
 
+One bright pixel gives the kernel turned by half a turn.
+
 **At the border** the kernel sticks out of the image. Either keep only the places where it fits, as in the picture, and the output is smaller, or add pixels around the image (**padding**). The page says which.
 
 **The trap.** **Convolution** is the same with the kernel flipped first, top to bottom and left to right: here the diagonal 1, 2, 3 becomes 3, 2, 1. If that leaves the kernel unchanged, as with a [Gaussian blur](concept:gaussian-kernel), the two agree. The "convolution" of neural networks does not flip.""",
-    "vi": r"""**Tương quan chéo** trượt một bảng trọng số nhỏ, gọi là **kernel**, trên ảnh và, tại mỗi vị trí, cộng các điểm ảnh nằm dưới nó sau khi nhân với trọng số tương ứng. Tổng đó là kết quả tại vị trí ấy.
+    "vi": r"""**Tương quan chéo** trượt một bảng trọng số nhỏ, gọi là **kernel**, trên ảnh. Tại mỗi vị trí, kết quả là tổng các điểm ảnh nằm dưới kernel, mỗi điểm nhân với trọng số tương ứng.
 
 Với kernel $k$ cỡ 3×3 và ảnh $x$, trong đó $a$ và $b$ chạy từ $-1$ đến $1$ quanh tâm của kernel:
 
@@ -30,6 +32,8 @@ y[i, j] = \sum_{a, b} k[a, b] \cdot x[i + a,\ j + b]
 $$
 
 ![$1 \cdot 2 + 2 \cdot 4 + 3 \cdot 1 = 13$: từ cửa sổ (tím) đến một vị trí của kết quả (xanh lá).](figure:one_window)
+
+Một điểm sáng duy nhất cho ra kernel quay nửa vòng.
 
 **Ở biên ảnh**, kernel thò ra ngoài. Khi đó, hoặc chỉ giữ những vị trí mà kernel nằm trọn trong ảnh, như trong hình (kết quả nhỏ hơn ảnh), hoặc thêm điểm ảnh quanh ảnh, gọi là **phần đệm (padding)**. Mỗi trang sẽ nói rõ dùng cách nào.
 

@@ -1,7 +1,7 @@
 """nearest-interpolation, in short: what See why opens."""
 from draw import Widget
 
-TITLE = {"en": "Nearest-neighbour interpolation", "vi": "Nội suy lân cận gần nhất"}
+TITLE = {"en": "Nearest-neighbour interpolation", "vi": "Nội suy điểm gần nhất (nearest)"}
 ALSO = ["nearest neighbour", "nearest neighbor", "resampling"]
 
 TEXT = {
@@ -9,14 +9,14 @@ TEXT = {
 
 $$\lfloor (i + 0.5) \cdot \tfrac{n_{in}}{n_{out}} \rfloor$$
 
-It only copies, so no new value appears. That makes photos blocky, and it is what label masks need: the average of class 1 and class 3 would be class 2, which is not there.
+Rows and columns each use their own $n_{in}$ and $n_{out}$. It only copies, so no new value appears. That makes photos blocky, and it is what label masks need: the average of class 1 and class 3 would be class 2, which is not there.
 
 ![](figure:try)""",
     "vi": r"""Điểm ảnh ra số $i$ chép điểm ảnh vào mà tâm của nó rơi vào:
 
 $$\lfloor (i + 0.5) \cdot \tfrac{n_{in}}{n_{out}} \rfloor$$
 
-Nó chỉ chép, nên không có giá trị mới nào xuất hiện. Vì vậy ảnh chụp bị vỡ khối, nhưng mask nhãn lại cần đúng như thế: trung bình của lớp 1 và lớp 3 sẽ là lớp 2, một lớp không hề có ở đó.
+Hàng và cột, mỗi chiều dùng $n_{in}$ và $n_{out}$ của riêng nó. Phép này chỉ chép, nên không có giá trị mới nào xuất hiện. Vì vậy ảnh chụp bị vỡ khối, nhưng mask nhãn lại cần đúng như thế: trung bình của lớp 1 và lớp 3 sẽ là lớp 2, một lớp không hề có ở đó.
 
 ![](figure:try)""",
 }

@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -29,7 +30,7 @@ def check(p):
 
 
 ASK = {
-    "en": "A black image has one white pixel, in row {{ y }}, column {{ x }}. A keeps rows and columns 0, 2, 4, …, then blurs with a $5 \\times 5$ Gaussian. B blurs first, then keeps those. Which small image still shows a trace of the white pixel?",
+    "en": "A black image has one white pixel, in row {{ y }}, column {{ x }}. Method A keeps rows and columns 0, 2, 4, …, then blurs ($5 \\times 5$ Gaussian). Method B blurs first, then keeps those. Which small image still shows a trace of the white pixel?",
     "vi": "Một ảnh toàn đen, trừ một điểm ảnh trắng ở hàng {{ y }}, cột {{ x }}. Cách A: giữ các hàng và cột 0, 2, 4, …, rồi làm mờ bằng kernel Gauss $5 \\times 5$. Cách B: làm mờ trước, rồi mới giữ các hàng và cột đó. Ảnh nhỏ nào còn dấu vết của điểm trắng?",
 }
 RIGHT = {"en": "{{ 'both' if kept else 'only the one from B' }}", "vi": "{{ 'cả hai' if kept else 'chỉ ảnh của B' }}"}

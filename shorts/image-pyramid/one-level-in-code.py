@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 RIGHT_CODE = [
     'p = np.pad(image, 2, mode="reflect")',
@@ -58,6 +59,6 @@ WHY = {
     "vi": "Dòng đúng là `{{ fixed }}`. {% if slip == 'odd' %}`1::2` giữ các hàng và cột 1, 3, 5, ….{% elif slip == 'no_blur' %}Dòng này lấy từ ảnh gốc, nên phần làm mờ không hề được dùng.{% elif slip == 'crop' %}Dòng này cắt lấy góc phần tư trên bên trái, chứ không lấy cách một điểm.{% elif slip == 'lost_pass' %}Lượt sau phải làm tiếp từ `a`, nếu không thì lượt đầu bị bỏ mất.{% elif slip == 'early' %}Viết như trên thì đã bỏ một nửa số cột, rồi dòng cuối lại bỏ thêm một nửa số cột còn lại.{% else %}Kernel có 5 trọng số thì với ra 2 điểm ảnh về mỗi phía.{% endif %}",
 }
 HINTS = [
-    {"en": "Follow the shape of the array, line by line.", "vi": "Lần theo kích thước của mảng qua từng dòng."},
+    {"en": "Each line: what goes in, what should come out?", "vi": "Mỗi dòng: lấy gì vào, phải cho ra gì?"},
     {"en": "Which pixels end up in `small`?", "vi": "Cuối cùng `small` gồm những điểm ảnh nào?"},
 ]

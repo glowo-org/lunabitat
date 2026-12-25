@@ -2,6 +2,7 @@
 from draw import Widget, bitmap
 
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 TITLE = {"en": "Image moments", "vi": "Momen của hình"}
 ALSO = ["central moments", "centroid", "center of mass", "centre of mass", "major axis", "blob orientation"]
@@ -43,8 +44,8 @@ MASK = [
     "...........",
 ]
 LABELS = {
-    "en": {"centroid": "centroid", "none": "no long axis", "reset": "Reset", "hint": "Press a pixel to switch it on or off. Add one far away, or make the shape lean the other way."},
-    "vi": {"centroid": "trọng tâm", "none": "không có trục dài", "reset": "Làm lại", "hint": "Bấm vào một điểm ảnh để bật hoặc tắt nó. Thử thêm một điểm ở xa, hoặc cho hình nghiêng về phía kia."},
+    "en": {"centroid": "centroid", "none": "no long axis", "reset": "Reset", "hint": "Blue: the long axis. Press a pixel to switch it on or off: add one far away, or make the shape lean the other way."},
+    "vi": {"centroid": "trọng tâm", "none": "không có trục dài", "reset": "Làm lại", "hint": "Đường xanh dương: trục dài. Bấm vào một điểm ảnh để bật hoặc tắt nó: thử thêm một điểm ở xa, hoặc cho hình nghiêng về phía kia."},
 }
 
 

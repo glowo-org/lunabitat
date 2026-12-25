@@ -1,7 +1,9 @@
 """The measure that stays the same when a shape turns and grows."""
+ALSO = ["shape-invariants"]
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 ASK = {
     "en": "A white shape has $N$ pixels, and its farthest pixel lies at distance $r$ from the centroid. Which number stays about the same when the shape is turned by any angle and made larger?",
@@ -10,7 +12,7 @@ ASK = {
 RIGHT = "$N / r^2$"
 WRONG = [
     ("$N / r$", {"en": "Twice as large means 4 times the pixels but only 2 times the distance. This number doubles.", "vi": "Hình to gấp đôi thì số điểm ảnh gấp 4 nhưng khoảng cách chỉ gấp 2. Số này tăng gấp đôi."}),
-    ({"en": "$N$ / area of its bounding box", "vi": "$N$ / diện tích hộp bao"}, {"en": "The box changes as the shape turns: a square fills all of it, but only half when turned by $45^\\circ$.", "vi": "Hộp bao thay đổi khi hình xoay: hình vuông lấp đầy hộp, nhưng xoay $45^\\circ$ thì chỉ còn một nửa."}),
+    ({"en": "$N$ / area of its bounding box, with sides along rows and columns", "vi": "$N$ / diện tích hộp bao, có cạnh theo hàng và cột"}, {"en": "The box changes as the shape turns: a square fills all of it, but only half when turned by $45^\\circ$.", "vi": "Hộp bao thay đổi khi hình xoay: hình vuông lấp đầy hộp, nhưng xoay $45^\\circ$ thì chỉ còn một nửa."}),
     ({"en": "the angle of its long axis", "vi": "góc của trục dài"}, {"en": "Size leaves that angle alone, but it turns with the shape.", "vi": "Phóng to thì góc này không đổi, nhưng nó xoay theo hình."}),
 ]
 WHY = {

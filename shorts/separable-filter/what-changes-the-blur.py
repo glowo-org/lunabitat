@@ -2,10 +2,11 @@
 KIND = "multi"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 ASK = {
-    "en": "A Gaussian blur runs as two 1D passes: along the rows, then along the columns of that result. Which of these can give a **different** image? Tick all.",
-    "vi": "Phép làm mờ Gauss chạy thành hai lượt 1D: theo hàng, rồi theo cột trên kết quả đó. Cách làm nào dưới đây có thể cho ra ảnh **khác**? Chọn tất cả.",
+    "en": "A Gaussian blur, the same in both directions, runs as two 1D passes: along the rows, then along the columns of that result. Which of these can give a **different** image? Tick all.",
+    "vi": "Một phép làm mờ Gauss, như nhau theo cả hai hướng, chạy thành hai lượt 1D: theo hàng, rồi theo cột trên kết quả đó. Cách làm nào dưới đây có thể cho ra ảnh **khác**? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "running both passes along the rows", "vi": "chạy cả hai lượt theo hàng"},

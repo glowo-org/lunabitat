@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 25
 ALSO = ["morphology"]
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -35,7 +36,7 @@ SLIPS = [
 ]
 WHY = {
     "en": "Along a row, {{ (k - 1) // 2 }} white pixel{{ 's' if k > 3 }} at each end {{ 'have' if k > 3 else 'has' }} black in the window. That leaves ${{ w }} - {{ k - 1 }} = {{ left }}$ in each of the {{ h }} rows: ${{ left }} \\cdot {{ h }} = {{ answer }}$.",
-    "vi": "Trong mỗi hàng, {{ (k - 1) // 2 }} điểm ảnh trắng ở mỗi đầu có màu đen trong cửa sổ. Mỗi hàng còn ${{ w }} - {{ k - 1 }} = {{ left }}$ điểm, và có {{ h }} hàng: ${{ left }} \\cdot {{ h }} = {{ answer }}$.",
+    "vi": "Trong mỗi hàng, cửa sổ của {{ (k - 1) // 2 }} điểm ảnh trắng ở mỗi đầu chạm vào nền đen. Mỗi hàng còn ${{ w }} - {{ k - 1 }} = {{ left }}$ điểm, và có {{ h }} hàng: ${{ left }} \\cdot {{ h }} = {{ answer }}$.",
 }
 HINTS = [
     {"en": "A pass along rows: what can shrink?", "vi": "Lượt theo hàng: chiều nào co lại được?"},

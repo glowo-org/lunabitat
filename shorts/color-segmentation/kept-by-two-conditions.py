@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -39,7 +40,7 @@ ASK = {
 }
 RIGHT = [rgb("right[0]"), rgb("right[1]")]
 WRONG = [
-    (rgb("wrong[0]"), {"en": rgb("wrong[0]") + " is almost white: $R$ is high, but so are $G$ and $B$.", "vi": rgb("wrong[0]") + " gần như trắng: $R$ cao, nhưng $G$ và $B$ cũng cao."}),
+    (rgb("wrong[0]"), {"en": rgb("wrong[0]") + " is white or close to it: $R$ is high, but so are $G$ and $B$.", "vi": rgb("wrong[0]") + " trắng hoặc gần như trắng: $R$ cao, nhưng $G$ và $B$ cũng cao."}),
     (rgb("wrong[1]"), {"en": rgb("wrong[1]") + " is red enough, but its $R$ is not above 0.8.", "vi": rgb("wrong[1]") + " đủ đỏ, nhưng $R$ của nó không vượt 0.8."}),
     (rgb("wrong[2]"), {"en": rgb("wrong[2]") + ": one other channel, at {{ near | num }}, is too close to $R$.", "vi": rgb("wrong[2]") + ": có một kênh khác bằng {{ near | num }}, quá gần $R$."}),
 ]

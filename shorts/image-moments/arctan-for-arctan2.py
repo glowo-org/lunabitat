@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -25,8 +26,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The angle of a bar, between $-90^\\circ$ and $90^\\circ$ from the $x$ axis, is `0.5 * arctan2(a, b)` with $a = 2\\mu_{11}$ and $b = \\mu_{20} - \\mu_{02}$. You write `0.5 * arctan(a / b)` instead. Which of these angles come out wrong? Tick all.",
-    "vi": "Góc của một thanh, từ $-90^\\circ$ đến $90^\\circ$ so với trục $x$, là `0.5 * arctan2(a, b)`, với $a = 2\\mu_{11}$ và $b = \\mu_{20} - \\mu_{02}$. Bạn lại viết `0.5 * arctan(a / b)`. Những góc nào sẽ bị tính sai? Chọn tất cả.",
+    "en": "A bar's angle from the $x$ axis, between $-90^\\circ$ and $90^\\circ$, is `0.5 * arctan2(a, b)`. Here $a = 2\\mu_{11}$, and $b = \\mu_{20} - \\mu_{02}$: spread along $x$ minus spread along $y$. You write `0.5 * arctan(a / b)`. Which angles come out wrong? Tick all.",
+    "vi": "Góc của một thanh, từ $-90^\\circ$ đến $90^\\circ$ so với trục $x$, là `0.5 * arctan2(a, b)`. Ở đây $a = 2\\mu_{11}$, còn $b = \\mu_{20} - \\mu_{02}$: độ trải của thanh theo $x$ trừ độ trải theo $y$. Bạn lại viết `0.5 * arctan(a / b)`. Những góc nào sẽ bị tính sai? Chọn tất cả.",
 }
 RIGHT = ["${{ steep[0] }}^\\circ$", "${{ steep[1] }}^\\circ$"]
 WRONG = [("${{ level[%d] }}^\\circ$" % k, {"en": "${{ level[%d] }}^\\circ$ is between $-45^\\circ$ and $45^\\circ$. There $b > 0$, and both formulas agree." % k,

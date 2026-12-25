@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 COUNT = 8
 
 # where the 1 stands (row, column) and how the image then moves, as (down, right)

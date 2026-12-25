@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "Opus 5.6"
+REVIEWER = "Opus 5.6"
 
 # (side weight, centre weight): the sums are 0, 2, 3 and 4
 KERNELS = [(-1, 4), (1, -4), (-1, 6), (-1, 7), (1, -2), (1, -1), (-1, 8)]
