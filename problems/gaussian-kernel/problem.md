@@ -4,12 +4,14 @@ subject: cv
 rating: 900
 tags: [filtering, gaussian]
 skills: [gaussian-blur]
+after_ac: [separable-filters]
 gist: Build a normalised 2D Gaussian kernel of odd size.
 composer: Opus 5.5
+reviewer: Opus 5.6
 tolerance: 1e-9
 samples: [0, 3]
 ---
-The Gaussian kernel is the workhorse of smoothing: it blurs noise while treating every direction the same. Build one.
+Smoothing replaces each pixel by a weighted average of the pixels around it, so noise gets weaker. The usual weights are the **Gaussian kernel**: the middle pixel counts most, and the weight of a neighbour falls with its distance, the same in every direction. Build one.
 
 For an odd `size` and $r = \lfloor \texttt{size} / 2 \rfloor$, the unnormalised kernel is
 
@@ -17,7 +19,9 @@ $$
 g[i, j] = \exp\!\left(-\frac{(i - r)^2 + (j - r)^2}{2\sigma^2}\right) \qquad \text{for } i, j \in [0, \texttt{size})
 $$
 
-Return it **normalised** so that its entries sum to 1.
+Return it **normalised** so that its entries sum to 1: then smoothing makes the image neither brighter nor darker.
+
+![Two 5 by 5 kernels (rounded), lighter where the weight is larger, with the middle row of each as bars below. Both kernels sum to 1; the larger $\sigma$ spreads the weight wider.](figure:two_widths)
 
 ## Task
 
@@ -39,4 +43,6 @@ solve(3, 1.0)
 
 ## Note
 
-The 2D Gaussian is the outer product of two 1D Gaussians. That is why a Gaussian blur can be done as two cheap 1D passes (see `gaussian-blur`).
+The textbook factor $1 / (2\pi\sigma^2)$ does not normalise this kernel: it is right for the whole continuous Gaussian, not for a few samples of it.
+
+The Gaussian is a [separable filter](concept:separable-filters), which makes blurring with it cheap. Next: *Separable Gaussian Blur*.
