@@ -1,26 +1,36 @@
-"""hsv, in short: what See why opens."""
+"""color-spaces, in short: what See why opens, with a colour to change and its hue, saturation and value."""
 from draw import Widget
 
-TITLE = {"en": "HSV", "vi": "HSV"}
-ALSO = ["hue", "saturation", "colour space", "color space"]
+COMPOSER = "Opus 5.6"
+
+TITLE = {"en": "Gray and HSV", "vi": "Mức xám và HSV"}
+ALSO = ["HSV", "hue", "saturation", "colour space", "color space"]
 
 TEXT = {
-    "en": r"""HSV separates the colour from the brightness. Sort $R, G, B$ into $\max$, $\mathrm{mid}$, $\min$:
+    "en": r"""A **colour space** is a way to write a colour as numbers.
+
+**Gray** ([luma](concept:luma)) keeps the brightness: $Y = 0.299R + 0.587G + 0.114B$, roughly 0.3, 0.6, 0.1. The weights sum to 1 and follow the colour, not the position: BGR stores blue first.
+
+**HSV** sorts the channels:
 
 - $V = \max$, how bright.
-- $S = (\max - \min) / \max$, how pure. Gray has 0.
-- $H$ is an angle: red 0, green 120, blue 240. Start at the largest channel and move towards the second largest by $60 \cdot (\mathrm{mid} - \min) / (\max - \min)$.
+- $S = (\max - \min) / \max$, how pure.
+- $H$ is an angle: red 0, green 120, blue 240. From the largest channel, go $60 \cdot (\mathrm{mid} - \min) / (\max - \min)$ towards the middle one.
 
-A shadow changes only $V$. Red sits at both ends, near 0 and near 360. For gray pixels the hue means nothing.
+A shadow changes only $V$. Red is near 0 and 360. Gray has no hue.
 
 ![](figure:try)""",
-    "vi": r"""HSV tách màu ra khỏi độ sáng. Xếp $R, G, B$ thành $\max$, $\mathrm{mid}$, $\min$:
+    "vi": r"""**Không gian màu** là một cách ghi màu bằng các con số.
+
+**Mức xám** ([luma](concept:luma)) chỉ giữ độ sáng: $Y = 0.299R + 0.587G + 0.114B$, làm tròn là 0.3, 0.6, 0.1. Các trọng số cộng lại bằng 1 và đi theo màu, không theo vị trí: BGR lưu xanh dương trước.
+
+**HSV** xếp ba kênh theo độ lớn:
 
 - $V = \max$, sáng bao nhiêu.
-- $S = (\max - \min) / \max$, thuần bao nhiêu. Màu xám có $S = 0$.
-- $H$ là một góc: đỏ 0, xanh lá 120, xanh dương 240. Bắt đầu từ kênh lớn nhất rồi đi về phía kênh lớn thứ hai một góc $60 \cdot (\mathrm{mid} - \min) / (\max - \min)$.
+- $S = (\max - \min) / \max$, thuần bao nhiêu.
+- $H$ là một góc: đỏ 0, xanh lá 120, xanh dương 240. Từ góc của kênh lớn nhất, đi $60 \cdot (\mathrm{mid} - \min) / (\max - \min)$ độ về phía kênh ở giữa.
 
-Bóng râm chỉ làm đổi $V$. Màu đỏ nằm ở cả hai đầu, gần 0 và gần 360. Với điểm ảnh xám, sắc độ không có nghĩa.
+Bóng râm chỉ làm đổi $V$. Màu đỏ ở gần 0 và gần 360. Màu xám không có sắc độ.
 
 ![](figure:try)""",
 }
