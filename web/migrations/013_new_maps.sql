@@ -15,9 +15,9 @@ declare
 	unknown text;
 begin
 	with moved (old, new, skills, old_rev, new_rev) as (values
-		('border-handling/clip-the-window', 'boundary-handling/clip-the-window', '{boundary-handling}', '0415dfd62f71', '21bee5e6a944'),
-		('border-handling/count-at-a-side', 'boundary-handling/count-at-a-side', '{boundary-handling}', '74ae9be74c0a', 'c30ae4834cd3'),
-		('border-handling/ignore-outside-in-opening', 'boundary-handling/ignore-outside-in-opening', '{boundary-handling,morphological-operations}', '54d1d5eed2b1', 'ba5db72bfe7b'),
+		('border-handling/clip-the-window', 'local-statistics/clip-the-window', '{local-statistics}', '0415dfd62f71', '21bee5e6a944'),
+		('border-handling/count-at-a-side', 'local-statistics/count-at-a-side', '{local-statistics}', '74ae9be74c0a', 'c30ae4834cd3'),
+		('border-handling/ignore-outside-in-opening', 'morphological-operations/ignore-outside-in-opening', '{morphological-operations}', '54d1d5eed2b1', 'ec03ca7026e3'),
 		('border-handling/reflect-two-out', 'boundary-handling/reflect-two-out', '{boundary-handling}', '64ab2e1d8b8e', '155311da234e'),
 		('border-handling/replicate-a-row', 'boundary-handling/replicate-a-row', '{boundary-handling}', 'f03f3fc8fa2e', 'faf087acbd01'),
 		('border-handling/right-neighbour-at-the-edge', 'boundary-handling/right-neighbour-at-the-edge', '{boundary-handling,convolution-2d}', 'c817667bad02', 'c325dd267f72'),

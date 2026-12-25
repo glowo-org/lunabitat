@@ -4,7 +4,6 @@ SECONDS = 20
 SEED = "border-handling/ignore-outside-in-opening"
 COMPOSER = "GPT-6.2 Sol"
 REVIEWER = "Opus 5.6"
-ALSO = ["morphological-operations"]
 
 
 def make(rng):

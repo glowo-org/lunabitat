@@ -2,7 +2,7 @@
 id: W-017
 kind: work
 title: Short questions (F-012), the bank goes on growing
-summary: 278 short questions on 36 skills are on the site; next, Opus writes for what the owner learns next.
+summary: 278 short questions, on 41 skills of the new maps; next, Opus writes for what the owner learns next.
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021, W-026, W-027]
