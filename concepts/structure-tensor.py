@@ -10,7 +10,7 @@ ALSO = ["second moment matrix", "autocorrelation matrix", "auto-correlation matr
 TEXT = {
     "en": r"""The **structure tensor** of a window is a $2 \times 2$ matrix that gathers the gradients of all its pixels.
 
-The **gradient** of a pixel is $(I_x, I_y)$: how fast the brightness grows to the right and downwards. (With $y$ up, $I_y$ and $\sum I_x I_y$ change sign.) Take the products at each pixel, then sum each over the window:
+The [gradient](concept:image-gradients) of a pixel is $(I_x, I_y)$: how fast the brightness grows to the right and downwards. (With $y$ up, $I_y$ and $\sum I_x I_y$ change sign.) Take the products at each pixel, then sum each over the window:
 
 $$
 M = \begin{bmatrix} \sum I_x^2 & \sum I_x I_y \\ \sum I_x I_y & \sum I_y^2 \end{bmatrix}
@@ -33,7 +33,7 @@ An image has one such matrix per pixel, for the window around it. Some methods g
 **The trap.** Sum the products, do not multiply the sums: $\sum I_x \cdot \sum I_y = 5 \cdot 1 = 5$, not 1.""",
     "vi": r"""**Tensor cấu trúc (structure tensor)** của một cửa sổ là một ma trận $2 \times 2$ gom gradient của mọi điểm ảnh trong cửa sổ đó.
 
-**Gradient** của một điểm ảnh là $(I_x, I_y)$: độ sáng tăng nhanh bao nhiêu khi đi sang phải và khi đi xuống. (Nếu $y$ hướng lên, $I_y$ và $\sum I_x I_y$ đổi dấu.) Tính các tích tại từng điểm ảnh, rồi cộng mỗi tích trên cả cửa sổ:
+[Gradient](concept:image-gradients) của một điểm ảnh là $(I_x, I_y)$: độ sáng tăng nhanh bao nhiêu khi đi sang phải và khi đi xuống. (Nếu $y$ hướng lên, $I_y$ và $\sum I_x I_y$ đổi dấu.) Tính các tích tại từng điểm ảnh, rồi cộng mỗi tích trên cả cửa sổ:
 
 $$
 M = \begin{bmatrix} \sum I_x^2 & \sum I_x I_y \\ \sum I_x I_y & \sum I_y^2 \end{bmatrix}
