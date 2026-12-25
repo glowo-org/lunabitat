@@ -51,8 +51,6 @@ The slip here is to count the solution with ${{ second.pin }} = 0$ as a second b
 
 If this checkpoint was harder than it should be, the practice problem for it is *None, One or a Line of Them*.
 
-## The block is done
+## Next
 
-With this gate accepted, the block *Linear systems, inverses and determinants* is behind you.
-
-The next block is *Bases and orthogonality*, and it starts with *A Grid of Your Own*. There, the $A z + t$ of this gate gets another meaning: $z$ is an address on a slanted grid, the columns of $A$ are the steps of the grid, and $t$ is the point where it starts.
+One more frame, and what a matrix can still reach.
