@@ -1,5 +1,5 @@
 // Answers every short question of the skills named, right and wrong, through the running dev web as the dev test
-// account, then removes those answers: SKILLS="iou histogram" node --env-file=web/.env problems/briefs/tools/walk-shorts.mjs
+// account, then removes those answers: SKILLS="intersection-over-union histograms-and-tone-curves" node --env-file=web/.env problems/briefs/tools/walk-shorts.mjs
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 const base = process.env.BASE ?? 'http://localhost:5173';

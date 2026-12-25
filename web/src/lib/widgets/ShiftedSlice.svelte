@@ -1,6 +1,6 @@
 <!--
 	One entry of a 3 × 3 kernel, and the slice of the padded image that it reads for every output pixel at
-	once (shorts/shifted-slices).
+	once (concepts/shifted-slices.py).
 	Config (judge/draw.py Widget "shifted-slice"): image (rows of whole numbers); at [dy, dx], the entry
 	shown first, each -1, 0 or 1; labels { entry, pad, part, image, zero, hint }
 -->

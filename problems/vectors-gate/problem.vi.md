@@ -2,7 +2,7 @@ Một mô hình 3D trong trò chơi, hay bản quét 3D của một căn phòng,
 
 ![Một lưới tam giác nhỏ. Mỗi lượt làm bài cho bạn một tam giác giống như tam giác được tô đậm.](figure:mesh)
 
-Đây là **bài kiểm tra cuối khối** (gate) của khối *Vectors, dot products and projections*, khối đầu tiên của lộ trình đại số tuyến tính. Mục tiêu của bài là cho biết bạn đã tự làm được những phép tính vectơ ấy mà không cần trợ giúp hay chưa. Vì thế các câu hỏi không kèm lời giải thích nào. Nếu đã biết vectơ rồi, bạn có thể bỏ qua các bài luyện tập của khối và bắt đầu ngay từ đây.
+Đây là **bài kiểm tra cuối khối** (gate) của khối *Vectors and dot products*, khối đầu tiên của lộ trình đại số tuyến tính. Mục tiêu của bài là cho biết bạn đã tự làm được những phép tính vectơ ấy mà không cần trợ giúp hay chưa. Vì thế các câu hỏi không kèm lời giải thích nào. Nếu đã biết vectơ rồi, bạn có thể bỏ qua các bài luyện tập của khối và bắt đầu ngay từ đây.
 
 Mỗi lượt làm bài cho bạn một tam giác trong không gian: ba điểm có toạ độ là những số nguyên nhỏ. Lượt sau, bạn nhận một tam giác khác, và một câu hỏi có thể được hỏi theo chiều ngược lại.
 

@@ -8,7 +8,7 @@ $$
 c = {{ one.c | tex }} \qquad r^\top = \begin{bmatrix} {{ one.r | join(' & ') }} \end{bmatrix}
 $$
 
-**Trong một lớp (layer), mọi hàng đều là bội của cùng một hàng, và mọi cột đều là bội của cùng một cột.** Ở đây hàng 2 là ${{ one.c[1] }}\,r^\top$, hàng 3 là ${{ one.c[2] }}\,r^\top$, và cột 2 bằng ${{ one.col_ratio }}$ lần cột 1. Phép khử sẽ chỉ để lại một phần tử trụ (pivot): một lớp là một ma trận có [hạng (rank) 1](concept:rank-nullspace).
+**Trong một lớp (layer), mọi hàng đều là bội của cùng một hàng, và mọi cột đều là bội của cùng một cột.** Ở đây hàng 2 là ${{ one.c[1] }}\,r^\top$, hàng 3 là ${{ one.c[2] }}\,r^\top$, và cột 2 bằng ${{ one.col_ratio }}$ lần cột 1. Phép khử sẽ chỉ để lại một phần tử trụ (pivot): một lớp là một ma trận có [hạng (rank) 1](concept:null-space).
 
 Vì thế nó tốn ít chỗ. Sáu con số chứa đủ chín điểm ảnh của bạn, và $m + n$ con số chứa đủ một lớp có $m$ hàng và $n$ cột.
 

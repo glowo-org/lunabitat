@@ -4,7 +4,7 @@ subject: linalg
 rating: 1400
 tags: [linear-algebra, geometry, least-squares, camera]
 similar: [turn-stretch-turn, damped-and-weighted, best-fit-by-hand, count-the-solutions, area-scale-and-inverse]
-skills: [pseudo-inverse, svd]
+skills: [pseudoinverse, svd]
 assumes: [svd]
 gist: "The pseudo-inverse by hand, on cameras far away that each give one number for a point: (A^T A)^-1 A^T and the least-squares point of three cameras, P^T (P P^T)^-1 and the point nearest to the origin for one camera in space, V Sigma+ U^T for three cameras that look the same way, and what a singular value of 1/10 does to an error in the readings, with and without the cut."
 composer: Fable 5.2

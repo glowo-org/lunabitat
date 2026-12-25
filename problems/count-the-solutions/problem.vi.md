@@ -6,7 +6,7 @@ Hãy nhìn ba phương trình theo $x$ và $y$. Mỗi phương trình là một 
 
 Vậy chỉ đếm số phương trình thì chưa trả lời được câu hỏi. Có thể một phương trình chỉ lặp lại điều các phương trình khác đã nói, và khi đó hệ còn nhiều tự do hơn bạn tưởng. Cũng có thể nó mâu thuẫn với chúng, và khi đó không gì thoả mãn được tất cả. Mục tiêu của bài này là tìm ra mỗi phương trình đem lại gì: một điều mới, không gì cả, hay một mâu thuẫn. Nhờ đó bạn biết hệ có nghiệm hay không, và nghiệm mà code của bạn trả về có phải là nghiệm duy nhất không.
 
-Bạn cần [phép khử (elimination)](concept:elimination) của bài *Three Matches, One Affine Map*. Bạn cũng cần biết cách viết điểm ảnh thành $(x, y, 1)$, tức [toạ độ thuần nhất (homogeneous coordinates)](concept:homogeneous-coordinates), và cách viết đường thẳng thành $(a, b, c)$, như trong bài *Normals, Areas and Lines Through Points*.
+Bạn cần [phép khử (elimination)](concept:gaussian-elimination) của bài *Three Matches, One Affine Map*. Bạn cũng cần biết cách viết điểm ảnh thành $(x, y, 1)$, tức [toạ độ thuần nhất (homogeneous coordinates)](concept:homogeneous-coordinates), và cách viết đường thẳng thành $(a, b, c)$, như trong bài *Normals, Areas and Lines Through Points*.
 
 Bạn làm bằng tay: gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận một bộ số khác. Đó là các số nguyên hoặc phân số có mẫu nhỏ. Hãy giữ phân số ở dạng phân số.
 

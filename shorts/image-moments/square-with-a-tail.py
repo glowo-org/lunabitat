@@ -1,5 +1,5 @@
 """The centroid of a lopsided region against the middle of its bounding box."""
-ALSO = ["region-stats"]
+ALSO = ["region-properties"]
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "Opus 5.6"

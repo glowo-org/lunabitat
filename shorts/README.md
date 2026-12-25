@@ -2,12 +2,14 @@
 
 Questions that take 10 to 30 seconds (F-012). They keep a skill alive that the learner got by solving a whole problem: the web picks one by what is about to fade, the learner answers, and the answer updates the memory of that skill (M-009). They do not teach and do not prove mastery; problems and block gates do.
 
-One question is one Python file, `shorts/<skill>/<name>.py`, where `<skill>` is an id from `problems/syllabus/`. `judge/shorts.py` documents every field. The shortest way in is to read `matrix-vector/one-entry.py` (number), `linear-combination/line-or-plane.py` (choice, with words that change with the version), `transforms-2d/which-picture.py` (pictures), `transforms-2d/turn-about-a-point.py` (order), `linear-combination/first-slip.py` (line) and `transforms-2d/keeps-lengths.py` (multi).
+One question is one Python file, `shorts/<skill>/<name>.py`, where `<skill>` is an id from `problems/syllabus/`. `judge/shorts.py` documents every field. The shortest way in is to read `matrix-vector-product/one-entry.py` (number), `linear-combinations/line-or-plane.py` (choice, with words that change with the version), `plane-transformations/which-picture.py` (pictures), `plane-transformations/turn-about-a-point.py` (order), `linear-combinations/first-slip.py` (line) and `orthogonal-matrices/keeps-lengths.py` (multi).
 
 ```bash
 uv run judge/judge.py verify-shorts [skill…]   # the checks; CI runs them on all
 uv run judge/judge.py shorts [skill…]          # what the web gets, keys included
 ```
+
+**Moving or renaming a question** draws other numbers for it, since they come from its name. So it keeps its first name as its seed, `SEED = "luma/pure-colour-order"`: its versions stay the ones that were reviewed and that the learner's answers were stored with. A new question has no `SEED`, and does not take a name that another has as its seed (verify checks). What the learner answered and reported is stored under the name and the skills too: a move needs a migration (`web/migrations/013_new_maps.sql` is one).
 
 With the dev server up, `/dev/shorts?skill=<skill>&n=3` shows each question with its key and its slips (`&lang=vi` for Vietnamese, `&v=K` for other versions).
 
@@ -34,7 +36,7 @@ With the dev server up, `/dev/shorts?skill=<skill>&n=3` shows each question with
 
 ## The summary of a skill
 
-`shorts/<skill>/_summary.py` is what "See why" opens after the answer, in the panel beside the page, next to links to the problems the learner solved. It is a concept (`concepts/README.md`), so it has a `TITLE`, other names in `ALSO` for the search, and a statement can link it by the skill's id. A skill that already has a concept of its name in `concepts/`, such as `histogram`, gets no `_summary.py`: "See why" opens that one, and one id has one text. It is a summary for somebody who learnt this once: read one time, it comes back. So a few lines, no lesson: what the thing is, the one or two formulas or rules, the trap. Under the text goes something to play with where seeing it move says more than the lines do (the owner, 2026-12-18): a `draw.Widget` with labels in both languages (`web/src/lib/widgets/`; what it computes is in `calc.ts`, with tests). Skills that are a procedure or a count do without. Whoever does not follow it has forgotten the skill altogether, and solves the old problem again.
+`shorts/<skill>/_summary.py` is what "See why" opens after the answer, in the panel beside the page, next to links to the problems the learner solved. It is a concept (`concepts/README.md`), so it has a `TITLE`, other names in `ALSO` for the search, and a statement can link it by the skill's id. A skill that already has a concept of its name in `concepts/`, such as `histograms-and-tone-curves`, gets no `_summary.py`: "See why" opens that one, and one id has one text. It is a summary for somebody who learnt this once: read one time, it comes back. So a few lines, no lesson: what the thing is, the one or two formulas or rules, the trap. Under the text goes something to play with where seeing it move says more than the lines do (the owner, 2026-12-18): a `draw.Widget` with labels in both languages (`web/src/lib/widgets/`; what it computes is in `calc.ts`, with tests). Skills that are a procedure or a count do without. Whoever does not follow it has forgotten the skill altogether, and solves the old problem again.
 
 ## A set for one skill
 

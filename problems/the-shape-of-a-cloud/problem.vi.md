@@ -8,7 +8,7 @@ Cả đám điểm thì cho biết: nó ở đâu, trải rộng bao nhiêu, và
 
 Thị giác máy tính gặp những đám điểm như vậy ở khắp nơi: các điểm ảnh của một hình, các màu của một vật, những vị trí mà bộ theo dõi dự đoán mục tiêu của nó sẽ tới ở khung hình kế tiếp.
 
-Bạn cần biết [phương sai (variance)](concept:variance) của một dãy số, và [dạng toàn phương (quadratic form)](concept:quadratic-forms) $x^\top M x$ của một ma trận đối xứng, cùng các [trị riêng (eigenvalue) và vectơ riêng (eigenvector)](concept:symmetric-eigen) của ma trận đó, như trong *Bowl, Trough or Saddle*. Bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận một đám điểm khác.
+Bạn cần biết [phương sai (variance)](concept:variance) của một dãy số, và [dạng toàn phương (quadratic form)](concept:quadratic-forms) $x^\top M x$ của một ma trận đối xứng, cùng các [trị riêng (eigenvalue) và vectơ riêng (eigenvector)](concept:spectral-theorem) của ma trận đó, như trong *Bowl, Trough or Saddle*. Bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận một đám điểm khác.
 
 Các quy ước sau dùng cho cả bài:
 

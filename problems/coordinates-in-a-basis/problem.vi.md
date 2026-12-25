@@ -6,7 +6,7 @@ Bây giờ một bộ dò (detector) tìm thấy một đỉnh ở một điểm
 
 Vậy cơ sở là một bộ các bước do bạn chọn. Mục tiêu của bài này là biết khi nào một bộ các bước cho mỗi điểm đúng một địa chỉ, và cách tìm ra địa chỉ đó. Thị giác máy tính luôn tự chọn các bước cho mình: các ô của một tấm bảng, các trục của một máy ảnh, thậm chí là ba bức ảnh chụp cùng một vật.
 
-Bạn cần biết [tổ hợp tuyến tính (linear combination)](concept:linear-combination) và lưới nghiêng của nó, như trong *Mixing Two Colours*, [ma trận nhân vectơ](concept:matrix-vector), đọc theo cột, như trong *Where the Basis Lands*, và [phép khử (elimination)](concept:elimination), như trong *Three Matches, One Affine Map*.
+Bạn cần biết [tổ hợp tuyến tính (linear combination)](concept:linear-combinations) và lưới nghiêng của nó, như trong *Mixing Two Colours*, [ma trận nhân vectơ](concept:matrix-vector-product), đọc theo cột, như trong *Where the Basis Lands*, và [phép khử (elimination)](concept:gaussian-elimination), như trong *Three Matches, One Affine Map*.
 
 Bạn làm bằng tay, và mỗi lượt làm bài nhận một bộ số khác. Đáp số là số nguyên hoặc phân số có mẫu nhỏ. Phân số thì cứ gõ nguyên dạng: `7/3`, không phải 2.33.
 

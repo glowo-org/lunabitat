@@ -4,7 +4,7 @@ Mỗi bước là một ma trận. Bước tác động trước đứng cạnh 
 
 - **Bước cuối** đưa $e_1$ tới $u_1$ và $e_2$ tới $u_2$. Ma trận của nó có những nơi rơi xuống này làm các cột, như trong *Where the Basis Lands*: gọi nó là $U$.
 - **Phép kéo giãn** là ma trận đường chéo $\Sigma$, với ${{ b_s1 }}$ và ${{ b_s2 }}$ trên đường chéo.
-- **Bước thứ nhất** đi theo chiều ngược lại: nó đưa $v_1$ tới $e_1$. Ma trận $V$ có các cột $v_1$ và $v_2$ thì đưa $e_1$ tới $v_1$, nên bước này là $V^{-1}$. Mà $V$ là [ma trận trực giao (orthogonal matrix)](concept:orthogonal-matrix), nên nghịch đảo (inverse) của nó là chuyển vị (transpose) của nó: $V^\top$, với $v_1$ và $v_2$ là các **hàng**.
+- **Bước thứ nhất** đi theo chiều ngược lại: nó đưa $v_1$ tới $e_1$. Ma trận $V$ có các cột $v_1$ và $v_2$ thì đưa $e_1$ tới $v_1$, nên bước này là $V^{-1}$. Mà $V$ là [ma trận trực giao (orthogonal matrix)](concept:orthogonal-matrices), nên nghịch đảo (inverse) của nó là chuyển vị (transpose) của nó: $V^\top$, với $v_1$ và $v_2$ là các **hàng**.
 
 $$
 B = U\,\Sigma\,V^\top = {{ b_U_tex }} {{ b_S | tex }} \cdot {{ b_Vt_tex }} = {{ b_B | tex }}

@@ -1,10 +1,10 @@
 ---
 title: Box Filter in Linear Time
-tier: 1
+subject: bits-and-bobs
 rating: 1000
 tags: [filtering, integral-image, prefix-sums]
 similar: [conv2d-same]
-skills: [integral-image, border-handling]
+skills: [integral-images, local-statistics]
 gist: Mean filter of any radius in O(HW), averaging only the part of each window inside the image.
 composer: Opus 5.5
 tolerance: 1e-6

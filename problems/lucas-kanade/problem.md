@@ -1,10 +1,10 @@
 ---
 title: Lucas–Kanade Flow
-tier: 1
+subject: cv
 rating: 1600
 tags: [motion, gradient, least-squares]
 similar: [harris-response, image-shift]
-skills: [optical-flow, structure-tensor, least-squares, image-gradient, integral-image]
+skills: [optical-flow, integral-images]
 gist: Optical flow at given points by one Lucas-Kanade step, (0, 0) where the structure tensor's smallest eigenvalue is too small.
 composer: Fable 5.2
 reviewer: Opus 5.5

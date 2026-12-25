@@ -1,6 +1,6 @@
 # Lunabitat
 
-A Codeforces-style practice judge for computer vision. Problems live in `problems/`, the judge in `judge/`, the web app in `web/` (SvelteKit).
+A Codeforces-style practice judge for AI, from the foundations (linear algebra first) to computer vision, reinforcement learning for large models and generative modeling. So far it has problems on computer vision and linear algebra. Problems live in `problems/`, the judge in `judge/`, the web app in `web/` (SvelteKit).
 
 ## Run it
 
@@ -73,6 +73,6 @@ Set `LUNABITAT_ISOLATE=0` to run solutions with the judge's own Python instead (
 See the docstring at the top of `judge/judge.py` for the folder layout, and `problems/AUTHORING.md` for how problems get written and reviewed. A problem is published only when `uv run judge/judge.py verify <slug>` passes: the reference solution must AC, every solution in `wrong/` must get the verdict its filename starts with, and the frontmatter must have a one-line `gist:` and `skills:` taken from `problems/SYLLABUS.md`.
 
 ```sh
-uv run judge/judge.py catalog     # every problem on one line: slug, tier, rating, skills, gist
+uv run judge/judge.py catalog     # every problem on one line: slug, subject, rating, skills, gist
 uv run judge/judge.py coverage    # how many problems train each skill of the syllabus, and the gaps
 ```

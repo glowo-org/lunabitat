@@ -1,10 +1,10 @@
 ---
 title: Otsu's Threshold
-tier: 1
+subject: bits-and-bobs
 rating: 1300
 tags: [segmentation, histogram, thresholding]
 similar: [histogram-equalization]
-skills: [otsu, histogram]
+skills: [otsu-threshold]
 gist: "Otsu's threshold of a uint8 image: the one maximising between-class variance."
 composer: Opus 5.5
 samples: [0, 8]

@@ -1,6 +1,6 @@
 ---
 title: Distance in Units of Spread
-subject: linalg
+subject: probability
 rating: 1400
 tags: [linear-algebra, motion, matching]
 similar: [the-shape-of-a-cloud, fewer-numbers-per-point, descriptor-angles, damped-and-weighted]
@@ -17,7 +17,7 @@ Then the frame arrives, and the detector finds two people. Which one belongs to 
 
 A ruler in pixels treats every direction alike. The cloud is wide in one direction and narrow in another. The goal of this problem is a distance that knows how the cloud is spread: its unit is the cloud itself, so that "far" means far for this cloud. Trackers such as DeepSORT use it to rule out detections that are too far.
 
-You need the covariance matrix of a cloud, its [principal directions](concept:principal-direction) and its ellipse, as in *The Shape of a Cloud*, the [inverse](concept:matrix-inverse) of a matrix with two rows and two columns, and the eigenvalues and unit [eigenvectors of a symmetric matrix](concept:symmetric-eigen), as in *Two Stretches at Right Angles*. You work by hand: you type numbers, vectors and matrices into a form, and every attempt gets another track.
+You need the covariance matrix of a cloud, its [principal directions](concept:principal-direction) and its ellipse, as in *The Shape of a Cloud*, the [inverse](concept:matrix-inverse) of a matrix with two rows and two columns, and the eigenvalues and unit [eigenvectors of a symmetric matrix](concept:spectral-theorem), as in *Two Stretches at Right Angles*. You work by hand: you type numbers, vectors and matrices into a form, and every attempt gets another track.
 
 These conventions hold for the whole problem:
 

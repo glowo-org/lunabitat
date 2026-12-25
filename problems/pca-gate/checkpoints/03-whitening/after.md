@@ -26,8 +26,8 @@ The slip here is to stop at $C^{-1}$ and to type it for $W$. It divides a step b
 
 If this checkpoint was harder than it should be, the practice problem for it is *Distance in Units of Spread*.
 
-## The last block
+## The block is done
 
-With this gate accepted, the block *Covariance and principal components* is behind you. It is the last of the eight blocks of the linear-algebra track.
+With this gate accepted, the block *Covariance and principal components* is behind you.
 
 You can now put a cloud of points into a mean and a covariance matrix, find the directions along which it spreads most and least, and measure a distance by the cloud itself. Two computer-vision problems use the first two. *Robust Line Fitting* first finds the points that lie close to one line, then lays the line through their mean along their first principal direction. *Blob Centroid and Orientation* finds the long axis of a shape from three sums over its pixels: the entries of their covariance matrix, before the division by $N$.

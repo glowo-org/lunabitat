@@ -1,7 +1,7 @@
 ---
 title: "Basis: the marker in the image"
 kind: answer
-skills: [basis]
+skills: [basis-and-dimension]
 fields: [c, pixel]
 label_c: "The marker coordinates $c$ of the pixel $q = ({{ q | join(', ') }})$, on the marker with {% if given == 'edges' %}its corner at the pixel $o = ({{ o | join(', ') }})$ and the edges $e_1 = {{ e1 | tex }}$, $e_2 = {{ e2 | tex }}${% else %}the corners $p_0 = ({{ corners[0] | join(', ') }})$, $p_1 = ({{ corners[1] | join(', ') }})$ and $p_2 = ({{ corners[2] | join(', ') }})${% endif %}: $c_1$, counted along the first edge, in the top box, and $c_2$, counted along the second edge, in the bottom box"
 label_pixel: "The pixel of the point with the marker coordinates $\left({{ k1.at | join(', ') }}\right)$ on the same marker: its $x$ in the top box, its $y$ in the bottom box"

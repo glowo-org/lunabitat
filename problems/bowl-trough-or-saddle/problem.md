@@ -4,8 +4,8 @@ subject: linalg
 rating: 1300
 tags: [linear-algebra, features, motion]
 similar: [two-stretches-at-right-angles, harris-response, blob-moments, rows-and-transposes]
-skills: [quadratic-forms, symmetric-eigen]
-assumes: [symmetric-eigen]
+skills: [quadratic-forms, spectral-theorem]
+assumes: [spectral-theorem]
 gist: "A symmetric 2x2 matrix read as the surface of its quadratic form, by hand: the matrix of a matching error from three measured shifts, its smallest and largest value over unit shifts and where the smallest lies, the half-axes of its level ellipse, the eigenvalue signs of two Hessians, and SIFT's edge ratio for the one that is a blob."
 composer: Fable 5.2
 reviewer: Opus 5.6
@@ -26,6 +26,6 @@ The shape says how well the window can be tracked. On a bowl, as at a corner, ev
 
 But $M$ is only four numbers, and they do not show which surface they make. The goal of this problem is to see the surface in the matrix: which of the three shapes it is, how steep, and in which direction. Then a detector's rule such as "keep the corners, drop the edges" says something about a surface that you can picture.
 
-You need the eigenvalues and the unit [eigenvectors of a symmetric matrix](concept:symmetric-eigen), as in *Two Stretches at Right Angles*. You work by hand: you type numbers, vectors and matrices into a form, and every attempt gets other numbers.
+You need the eigenvalues and the unit [eigenvectors of a symmetric matrix](concept:spectral-theorem), as in *Two Stretches at Right Angles*. You work by hand: you type numbers, vectors and matrices into a form, and every attempt gets other numbers.
 
 Vectors are columns. A shift $d = (u, v)$ moves the window $u$ pixels to the right and $v$ pixels down, so $v$ points down in the pictures. Type a root as `sqrt(34)` and a fraction as `3/4`. A decimal passes too, if it is right to four decimal places.

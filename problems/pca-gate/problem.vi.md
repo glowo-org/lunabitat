@@ -4,7 +4,7 @@ Các mẫu không có cùng một màu. Ánh sáng, bóng tối và chính bề 
 
 ![Các mẫu màu của một vật (chấm tròn) và ba điểm ảnh của một khung hình mới (hình vuông), mỗi điểm được vẽ bằng màu của chính nó.](figure:cluster)
 
-Đây là **bài kiểm tra cuối khối** (gate) của khối *Covariance and principal components*, khối thứ tám và cũng là khối cuối cùng của lộ trình đại số tuyến tính. Mục tiêu của bài là cho biết bạn đã tự gói được một cụm như vậy vào vài con số, và tự làm việc được với chúng, mà không cần trợ giúp hay chưa. Vì thế các câu hỏi không kèm lời giải thích nào. Nếu đã biết ma trận hiệp phương sai và các thành phần chính rồi, bạn có thể bỏ qua các bài luyện tập của khối và bắt đầu ngay từ đây.
+Đây là **bài kiểm tra cuối khối** (gate) của khối *Covariance and principal components* của lộ trình xác suất. Mục tiêu của bài là cho biết bạn đã tự gói được một cụm như vậy vào vài con số, và tự làm việc được với chúng, mà không cần trợ giúp hay chưa. Vì thế các câu hỏi không kèm lời giải thích nào. Nếu đã biết ma trận hiệp phương sai và các thành phần chính rồi, bạn có thể bỏ qua các bài luyện tập của khối và bắt đầu ngay từ đây.
 
 Mỗi lượt làm bài cho bạn một cụm, và lượt sau bạn nhận một cụm khác. Khi câu trả lời của bạn cho một câu hỏi không đạt, câu hỏi đó sẽ nêu tên kỹ năng cần luyện thêm. Hãy làm bài luyện tập của kỹ năng đó, rồi quay lại với một cụm mới.
 

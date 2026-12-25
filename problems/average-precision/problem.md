@@ -1,10 +1,10 @@
 ---
 title: Average Precision
-tier: 1
+subject: cv
 rating: 1500
 tags: [detection, metrics, sorting]
 similar: [nms, box-iou, confusion-matrix]
-skills: [average-precision, iou]
+skills: [average-precision, precision-recall-curves, intersection-over-union]
 gist: Average precision of one class of detections over a set of images, at several IoU thresholds, by all-point interpolation.
 composer: Fable 5.2
 reviewer: Opus 5.5

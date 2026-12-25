@@ -14,13 +14,13 @@ $$
 X' = R X + t
 $$
 
-The **rotation matrix** $R$ (3×3) turns space about the origin: its columns are [where the axis arrows land](concept:transforms-2d), still of length 1 and perpendicular, never mirrored. Lengths and angles stay as they are.
+The **rotation matrix** $R$ (3×3) turns space about the origin: its columns are [where the axis arrows land](concept:plane-transformations), still of length 1 and perpendicular, never mirrored. Lengths and angles stay as they are.
 
 **The second reading.** The point stays, and $X'$ is the same point in the coordinates of another frame: from world to camera, from robot to hand.
 
 ![In the plane: one point, $(3, 6)$ in the world (blue) and $(1, 3)$ for the camera (orange).](figure:two_frames)
 
-Here $R = \begin{bmatrix} 0.8 & 0.6 \\ -0.6 & 0.8 \end{bmatrix}$ and $t = (-5, 0)$; the rows of $R$ are the camera's axes. [Multiplying](concept:matrix-vector) gives $R X = (6, 3)$, and adding $t$ gives $(1, 3)$.
+Here $R = \begin{bmatrix} 0.8 & 0.6 \\ -0.6 & 0.8 \end{bmatrix}$ and $t = (-5, 0)$; the rows of $R$ are the camera's axes. [Multiplying](concept:matrix-vector-product) gives $R X = (6, 3)$, and adding $t$ gives $(1, 3)$.
 
 **The trap.** $t$ is added after the rotation, so it is not the camera's position $C$. The camera is at the origin of its own frame, so $R C + t = 0$ and $C = -R^\top t$, here $(4, 3)$. If $R$ and $t$ go from camera to world, $t$ is the position.""",
     "vi": r"""**Phép biến đổi cứng**, hay phép dời hình, di chuyển vật mà không làm đổi hình dạng hay kích thước của nó. Nó gồm một phép quay, rồi một phép tịnh tiến:
@@ -29,13 +29,13 @@ $$
 X' = R X + t
 $$
 
-**Ma trận quay** $R$ (3×3) quay không gian quanh gốc toạ độ: các cột của nó là [nơi các vectơ đơn vị trên trục rơi vào](concept:transforms-2d), vẫn dài 1 và vuông góc với nhau, không bị lật như soi gương. Độ dài và góc giữ nguyên.
+**Ma trận quay** $R$ (3×3) quay không gian quanh gốc toạ độ: các cột của nó là [nơi các vectơ đơn vị trên trục rơi vào](concept:plane-transformations), vẫn dài 1 và vuông góc với nhau, không bị lật như soi gương. Độ dài và góc giữ nguyên.
 
 **Cách đọc thứ hai.** Điểm đứng yên, còn $X'$ là chính điểm đó trong một hệ toạ độ khác: từ thế giới sang máy ảnh, từ robot sang bàn tay của nó.
 
 ![Trong mặt phẳng: cùng một điểm, là $(3, 6)$ trong thế giới (xanh dương) và $(1, 3)$ đối với máy ảnh (cam).](figure:two_frames)
 
-Ở đây $R = \begin{bmatrix} 0.8 & 0.6 \\ -0.6 & 0.8 \end{bmatrix}$ và $t = (-5, 0)$; các hàng của $R$ là các trục của máy ảnh. [Nhân ma trận](concept:matrix-vector) được $R X = (6, 3)$, cộng thêm $t$ được $(1, 3)$.
+Ở đây $R = \begin{bmatrix} 0.8 & 0.6 \\ -0.6 & 0.8 \end{bmatrix}$ và $t = (-5, 0)$; các hàng của $R$ là các trục của máy ảnh. [Nhân ma trận](concept:matrix-vector-product) được $R X = (6, 3)$, cộng thêm $t$ được $(1, 3)$.
 
 **Chỗ dễ sai.** $t$ được cộng sau khi quay, nên nó không phải là vị trí $C$ của máy ảnh. Máy ảnh nằm ở gốc hệ toạ độ của chính nó, nên $R C + t = 0$ và $C = -R^\top t$ ($R^\top$ là chuyển vị của $R$), ở đây là $(4, 3)$. Nếu $R$ và $t$ đi từ máy ảnh sang thế giới thì $t$ chính là vị trí đó.""",
 }

@@ -1,10 +1,9 @@
 ---
 title: Pinhole Camera Projection
-tier: 1
+subject: cv
 rating: 1100
 tags: [geometry, camera, 3d]
-skills: [pinhole-camera, homogeneous-coordinates]
-assumes: [homogeneous-coordinates]
+skills: [pinhole-camera, camera-pose]
 gist: Project 3D world points to pixel coordinates through K (R X + t).
 composer: Opus 5.5
 reviewer: Opus 5.5

@@ -9,15 +9,21 @@ area is positive and red when it is negative, as in *Undoing a Warp*; teal is th
 what is derived (A^-1 on the way back, the line every output of a flat estimate lies on); orange
 the point P or Q a question names, and the source points sent to P; gray what
 only helps (the box of a brief, the point w - t). Matrices are `draw.matrix` grids of cells: a
-pivot `strong` (blue), a multiplier orange, a finished part `dim`. Sources and outputs that need
+pivot `strong` (blue), a multiplier orange, a finished part `dim`, the columns that span (those
+with a pivot) in a blue band. Sources and outputs that need
 their own scale are two panels side by side (`row(..., between="→")`), each framed to its points.
 
 A gate checks, so its briefs draw the givens only: the three matches, the box and the order of its
 corners, the output pixel among the landing points, the output point P and the column or row a
 question names, three source points on one line (without that line). Never L, a row of the warp,
-a determinant or a signed area, the inverse, a source point, or a line that a basis gives. The after
+a determinant or a signed area, the inverse, a source point, or a line that a basis gives; in
+checkpoint 5 three source points (without their line, and without an x') or an output column in a
+frame that is the same for every k. The after
 pages draw what the answer means. No widget: the briefs belong to a gate, and the after pages need
 none.
+
+`show` works out what the after page of checkpoint 5 writes (`fifth`); the older pages take theirs
+from the variant itself (`show` in variants.py), which stays as it was locked.
 """
 import math
 from fractions import Fraction
@@ -33,9 +39,9 @@ EX_MATCHES = [(-2.2, 1.2), (2.1, -1.3), (1.2, 1.4)]
 
 WORDS = {
     "en": {"source": "source", "output": "output",
-           "signed": "signed area {v}"},
+           "signed": "signed area {v}", "eliminated": "after elimination"},
     "vi": {"source": "ảnh nguồn", "output": "ảnh ra",
-           "signed": "diện tích có dấu {v}"},
+           "signed": "diện tích có dấu {v}", "eliminated": "sau phép khử"},
 }
 
 
@@ -357,4 +363,239 @@ def points_on_line(p, lang="en"):
     avoid = [f.visible_abc(n)] + src + [Q] + _axes_of(f)
     _names(f, src, ["1", "2", "3"], "ink", avoid)
     _names(f, [Q], ["Q"], "orange", avoid, r=4, hollow=True)
+    return f
+
+
+# ---- checkpoint 5: a third frame
+
+def _echelon(M):
+    """What elimination leaves of a matrix, and its pivot cells: column by column from the left, the
+    first entry that is not zero is exchanged up and clears what is under it."""
+    U = [[Fraction(v) for v in r] for r in M]
+    cells = []
+    for c in range(len(U[0])):
+        r = len(cells)
+        if r == len(U):
+            break
+        i = next((i for i in range(r, len(U)) if U[i][c] != 0), None)
+        if i is None:
+            continue
+        U[r], U[i] = U[i], U[r]
+        for i in range(r + 1, len(U)):
+            m = U[i][c] / U[r][c]
+            U[i] = [x - m * y for x, y in zip(U[i], U[r])]
+        cells.append((r, c))
+    return U, cells
+
+
+def _tex(v) -> str:
+    """LaTeX of a fraction for the text: 3, -\\tfrac{2}{5}."""
+    v = Fraction(v)
+    if v.denominator == 1:
+        return str(v.numerator)
+    return ("-" if v < 0 else "") + rf"\tfrac{{{abs(v.numerator)}}}{{{v.denominator}}}"
+
+
+def _br(v) -> str:
+    """A number as a factor or a term: a negative one in brackets."""
+    return rf"\left({_tex(v)}\right)" if Fraction(v) < 0 else _tex(v)
+
+
+def _minus(name: str, v) -> str:
+    """`name - v` with the sign worked in: k - 5, k + 20."""
+    v = Fraction(v)
+    return f"{name} {'-' if v >= 0 else '+'} {_tex(abs(v))}"
+
+
+def _fifth(p):
+    """The numbers of checkpoint 5, in fractions: the eliminated matrix and its pivots, the columns
+    that span, and the k that is reached with the steps that lead to it."""
+    third = p["third"]
+    M = third["matrix"]
+    U, cells = _echelon(M)
+    cols = [c for _, c in cells]
+    out = {"M": M, "U": U, "cells": cells, "cols": cols,
+           "basis": [[r[c] for r in M] for c in cols], "left": [[r[c] for r in U] for c in cols],
+           "ratio": Fraction(M[0][1], M[0][0])}
+    if p["case"] == "landings":             # three source points on one line
+        b1, b2 = third["rhs"][:2]
+        l21, l31 = Fraction(M[1][0], M[0][0]), Fraction(M[2][0], M[0][0])
+        t = Fraction(M[2][0] - M[0][0], M[1][0] - M[0][0])
+        out.update(b=(b1, b2), l21=l21, l31=l31, t=t, z2=b2 - l21 * b1, k=b1 + t * (b2 - b1))
+    else:                                    # a flat estimate
+        at = third["at"]
+        h = (M[0][2], M[1][2])
+        alpha = Fraction(at - h[0], M[0][0])
+        out.update(at=at, h=h, alpha=alpha, k=h[1] + alpha * M[1][0])
+    return out
+
+
+def show(p, lang="en"):
+    """What the after page of checkpoint 5 writes, as LaTeX. Nothing here is part of the variant."""
+    if not p or "third" not in p:
+        return {}
+    d = _fifth(p)
+    tex = lambda v: [tex(x) for x in v] if isinstance(v, (list, tuple)) else _tex(v)
+    out = {"U": tex(d["U"]), "ratio": _tex(d["ratio"]), "basis": tex(d["basis"]), "left": tex(d["left"]),
+           "k": _tex(d["k"])}
+    if p["case"] == "landings":
+        b1, b2 = d["b"]
+        out.update(
+            z=[_tex(b1), _tex(d["z2"]), _minus("k", d["k"])], last=_minus("k", d["k"]), t=_tex(d["t"]),
+            work=rf"{_tex(b1)} + {_br(d['t'])} \cdot \left({_tex(b2)} - {_br(b1)}\right)")
+    else:
+        h, M = d["h"], d["M"]
+        out.update(
+            h=[h[0], h[1]], u=[M[0][0], M[1][0]], alpha=_tex(d["alpha"]),
+            first=rf"{_tex(h[0])} + \alpha \cdot {_br(M[0][0])} = {d['at']}",
+            work=rf"{_tex(h[1])} + {_br(d['alpha'])} \cdot {_br(M[1][0])}")
+    return {"fifth": out}
+
+
+def third_points(p, lang="en"):
+    """The three source points of the third frame (ink, 1 to 3): the givens, without their line."""
+    src = [tuple(q) for q in p["third"]["src"]]
+    f = _plane(src, 300, high=30, low=10, clear=22)
+    _names(f, src, ["1", "2", "3"], "ink", src + _axes_of(f))
+    return f
+
+
+TALL = 16      # the frame of the brief reaches this far up and down, whatever k is (it is 15 at most)
+
+
+def third_column(p, lang="en"):
+    """The output, and the column x = at of the question (dashed). The frame is as tall for every
+    variant, so it says nothing about where on the column the estimate lands."""
+    at = p["third"]["at"]
+    f = Plane((min(0, at) - 8, max(0, at) + 8), (-TALL, TALL), scale=9, pad=22)
+    f.grid(4).axes()
+    f.numbers(4)
+    _column(f, at)
+    return f
+
+
+def pivot_columns(p, lang="en"):
+    """The matrix and what elimination leaves of it: the pivots (blue, strong) are in columns 1 and
+    3, and those columns of the matrix itself (blue bands) are a basis of its column space."""
+    d = _fifth(p)
+    name = "$K$" if p["case"] == "landings" else "$T$"
+    left = matrix(d["M"], cell=(52, 44), cols={c: "blue" for c in d["cols"]})
+    zero_rows = [(i, j) for i in range(len(d["cells"]), 3) for j in range(3)]
+    right = matrix(d["U"], cell=(52, 44), fills={c: "blue" for c in d["cells"]}, strong=d["cells"], dim=zero_rows)
+    return row(left, right, between="→", gap=48, captions=[name, _words(lang)["eliminated"]])
+
+
+def _beside_line(f, at, text, normal, others=(), lines=()):
+    """Where the label of a point on a slanted line goes, as `offset` and `anchor` for `label`: on one
+    of the two sides of the line, off it at a right angle and running away from it, or straight above
+    or below the point (a little aside, too), so far that its box stays off the line. Of these spots,
+    the nearest one that is clearest of the other points (`others`), of other segments (`lines`) and of
+    the labels placed before, and then of the axes. `normal` is a unit normal of the line on the page
+    (y down). `Plane.place` has eight fixed directions, and on a flat line near the centre all its
+    clear ones lie across an axis; the box goes where `place` keeps its own, so later labels stay off
+    this one."""
+    X, Y = f.px(at)
+    ox, oy = f.px((0, 0))
+    w, h = 7.6 * len(text.replace("_", "")) + 4, 16.0
+    taken = f.__dict__.setdefault("_taken", [])
+    points = [f.px(q) for q in others]
+    dots = list(points)
+    for a, b in lines:
+        (x0, y0), (x1, y1) = f.px(a), f.px(b)
+        n = max(2, int(math.hypot(x1 - x0, y1 - y0) / 5))
+        dots += [(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n) for k in range(n + 1)]
+
+    def gap(box, other):
+        dx = max(other[0] - box[2], box[0] - other[2], 0)
+        dy = max(other[1] - box[3], box[1] - other[3], 0)
+        return math.hypot(dx, dy)
+
+    spots = []                                                   # (x, y, anchor), from the point
+    for dist in (14, 26):
+        for nx, ny in (normal, (-normal[0], -normal[1])):
+            side = 1 if nx > 0 else -1
+            spots.append((side * max(abs(nx) * dist, 7), ny * dist, "start" if nx > 0 else "end"))   # sideways by 7 px at least
+    slope = -normal[0] / normal[1] if abs(normal[1]) > 0.7 else None
+    if slope is not None:                                        # a flat line: above and below it there is room
+        for aside in (0, 10, -10, 20, -20):
+            for side in (1, -1):
+                spots.append((aside, slope * aside + side * (abs(slope) * w / 2 + h / 2 + 5), "middle"))
+
+    best = None
+    for dx, dy, anchor in spots:
+        x0 = X + dx - {"start": 0, "middle": w / 2, "end": w}[anchor]
+        box = (x0, Y + dy - h / 2, x0 + w, Y + dy + h / 2)
+        hard = min([gap(box, b) or -30 for b in taken] + [gap(box, (x, y, x, y)) for x, y in dots]
+                   + [box[0] - 3, box[1] - 3, f.width - 3 - box[2], f.height - f.pad - box[3]])
+        own = gap(box, (X, Y, X, Y))
+        # a label along the x axis is struck through, one across the y axis only cut once
+        along, across = gap(box, (0, oy, f.width, oy)), gap(box, (ox, 0, ox, f.height))
+        score = min(hard, 8.0) + 0.5 * min(along, 8.0) + 0.2 * min(across, 8.0)
+        if own + 6 > min([gap(box, (x, y, x, y)) for x, y in points] + [99.0]):   # it would read as the other point's
+            score -= 20
+        if best is None or score > best[0] + 1e-9:
+            best = (score, box, (dx, dy), anchor)
+    taken.append(best[1])
+    return {"offset": best[2], "anchor": best[3]}
+
+
+def _normal(f, a, b):
+    """A unit normal, on the page, of the line through the points a and b."""
+    (x0, y0), (x1, y1) = f.px(a), f.px(b)
+    length = math.hypot(x1 - x0, y1 - y0)
+    return ((y1 - y0) / length, -(x1 - x0) / length)
+
+
+def _column(f, at, top=True):
+    """The output column x = at in dashed ink, and its name beside one of its ends, on the side
+    away from the y axis. Returns the segment."""
+    a, b = (at, f.y0), (at, f.y1)
+    f.segment(a, b, "ink", width=1.8, dashed=True)
+    X, Y = f.px(b if top else a)
+    text = f"x = {at}"
+    w, dx = 7.6 * len(text) + 4, (9 if at > 0 else -9)
+    y = Y + (16 if top else -16)
+    f.label((at, f.y1 if top else f.y0), text, "ink", offset=(dx, 16 if top else -16), anchor="start" if at > 0 else "end")
+    f.__dict__.setdefault("_taken", []).append((X + dx - (0 if at > 0 else w), y - 8, X + dx + (w if at > 0 else 0), y + 8))
+    return (a, b)
+
+
+def along_the_line(p, lang="en"):
+    """The three source points on their line through the centre (green), each with its x'; the
+    third one is the k that the system reaches."""
+    d = _fifth(p)
+    src = [tuple(q) for q in p["third"]["src"]]
+    f = _plane(src, 420, high=30, low=9, clear=72)       # room for a label beside the outermost points
+    f.line((0, 0), src[0], "green", width=2)
+    values = list(d["b"]) + [d["k"]]
+    for q in src:
+        f.point(q, color="ink", r=3.6)
+    normal = _normal(f, (0, 0), src[0])
+    for i, q in enumerate(src):
+        text = f"x'_{i + 1} = {_num(values[i])}"
+        f.label(q, text, "green" if i == 2 else "ink", **_beside_line(f, q, text, normal, [o for o in src if o != q]))
+    return f
+
+
+def reached_line(p, lang="en"):
+    """The output: every point the flat estimate reaches is on the purple line, which starts from
+    the last column of T (purple point); the column x = at (dashed) meets it in one point (green)."""
+    d = _fifth(p)
+    fl = lambda q: tuple(float(v) for v in q)
+    h, reached = fl(d["h"]), (float(d["at"]), float(d["k"]))
+    for clear in (72, 90, 110):                       # the first frame whose axis names the line does not run through
+        f = _plane([h, reached], 400, high=30, low=5, clear=clear)
+        (x0, y0), (x1, y1) = (f.px(q) for q in f.visible(h, reached))
+        dots = [(x0 + (x1 - x0) * i / 80, y0 + (y1 - y0) * i / 80) for i in range(81)]
+        if all(math.hypot(x - n[0], y - n[1]) > 14 for n in f._axis_names() if n for x, y in dots):
+            break
+    f.line(h, reached, "purple", width=2)
+    column = _column(f, d["at"], top=reached[1] < (f.y0 + f.y1) / 2)      # its name at the end far from the point
+    f.point(h, color="purple", r=3.6)
+    f.point(reached, color="green", r=4)
+    normal = _normal(f, h, reached)
+    name = f"({_num(d['at'])}, {_num(d['k'])})"
+    start = f"({_num(d['h'][0])}, {_num(d['h'][1])})"
+    f.label(reached, name, "green", **_beside_line(f, reached, name, normal, [h], [column]))
+    f.label(h, start, "purple", **_beside_line(f, h, start, normal, [reached], [column]))
     return f

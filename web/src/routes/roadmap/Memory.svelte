@@ -4,7 +4,8 @@
 	// Times are relative and the chances stay out of sight (the owner's call, 2026-12-18).
 	import { coming, past } from '$lib/memory/words';
 	import Rating from '$lib/Rating.svelte';
-	import type { Roadmap } from '$lib/types';
+	import type { Roadmap, RoadmapStage } from '$lib/types';
+	import Stages from './Stages.svelte';
 
 	let { map, subject, fades }: { map: Roadmap; subject: string; fades: Record<string, number> } = $props();
 
@@ -17,8 +18,7 @@
 	];
 	const DAYS = 14;
 
-	let topics = $derived(map.topics.filter((t) => t.subject === subject));
-	let ids = $derived(topics.flatMap((t) => t.skills));
+	let ids = $derived(Object.values(map.blocks).filter((b) => b.subject === subject).flatMap((b) => b.skills));
 	let learnt = $derived(ids.filter((id) => id in fades).sort((a, b) => fades[a] - fades[b]));
 	let chosen = $derived<string | null>(learnt[0] ?? ids[0] ?? null);
 	/** The day picked: -1 shows only what has faded, n what fades from today until n days from now. */
@@ -46,10 +46,22 @@
 		if (!soon) return `${lead}nothing ${gone ? 'more ' : ''}fades${gone ? `; ${skills(gone)} already ${have}` : ''}.`;
 		return `${lead}${skills(soon)} ${soon === 1 ? 'fades' : 'fade'}${gone ? `, on top of the ${gone} that already ${have}` : ''}.`;
 	});
-	function row(list: string[]) {
+	function review(list: string[]) {
 		const due = list.filter((id) => ['gone', 'fading'].includes(kind(id))).length;
 		if (due) return `${skills(due)} to review in that time`;
 		return list.some((id) => id in fades) ? 'all holding' : 'not started';
+	}
+	/** The stages the learner has opened or folded; the others are open when something in them is learnt. */
+	let opened = $state<Record<string, boolean>>({});
+	const skillsOf = (s: RoadmapStage) => s.blocks.flatMap((b) => map.blocks[b].skills);
+	function kicker(s: RoadmapStage) {
+		const words = review(skillsOf(s));
+		const text = words[0].toUpperCase() + words.slice(1);
+		return text.includes('review') ? { text, tone: 'warn' as const } : { text };
+	}
+	function note(s: RoadmapStage) {
+		const all = skillsOf(s);
+		return `${all.filter((id) => id in fades).length} of ${all.length} skills learnt`;
 	}
 	let skill = $derived(chosen ? map.skills[chosen] : undefined);
 </script>
@@ -82,17 +94,17 @@
 </section>
 
 <div class="layout">
-	<section class="panel rows">
-		{#each topics as t, i (t.id)}
-			{@const note = row(t.skills)}
+	<Stages {map} {subject} {kicker} {note} isOpen={(id) => opened[id] ?? skillsOf(map.stages[id]).some((k) => k in fades)} ontoggle={(id, open) => (opened[id] = open)}>
+		{#snippet row(b, n)}
+			{@const state = review(b.skills)}
 			<div class="row">
 				<div class="label">
-					<div class={['kicker', { due: note.includes('review') }]}>{t.tier != null ? `Tier ${t.tier}` : `Block ${i + 1}`}</div>
-					<div class="title">{t.title}</div>
-					<div class="muted small">{note}</div>
+					<div class={['kicker', { due: state.includes('review') }]}>{n ? `Block ${n}` : 'Group'}</div>
+					<div class="title">{b.title}</div>
+					<div class="muted small">{state}</div>
 				</div>
 				<div class="tiles">
-					{#each t.skills as id (id)}
+					{#each b.skills as id (id)}
 						<button class={['tile', kind(id), { chosen: chosen === id }]} aria-pressed={chosen === id} title={map.skills[id].text} onclick={() => (chosen = id)}>
 							<span class="id">{id}</span>
 							<span class="sub">{when(id)}</span>
@@ -100,8 +112,8 @@
 					{/each}
 				</div>
 			</div>
-		{/each}
-	</section>
+		{/snippet}
+	</Stages>
 
 	<aside>
 		{#if skill}
@@ -226,9 +238,6 @@
 			grid-template-columns: 1fr;
 		}
 	}
-	.rows {
-		padding: 0.25rem 0;
-	}
 	.row {
 		display: flex;
 		flex-wrap: wrap;
@@ -317,6 +326,13 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
+		position: sticky;
+		top: 1rem;
+	}
+	@container (max-width: 860px) {
+		aside {
+			position: static;
+		}
 	}
 	.detail h2 {
 		margin: 0 0 0.25rem;

@@ -1,11 +1,13 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import Rating from '$lib/Rating.svelte';
-	import { subjectName } from '$lib/subjects';
-	import type { SkillState, TopicState } from '$lib/types';
+	import { grouped, subjectName } from '$lib/subjects';
+	import type { BlockState, RoadmapStage, SkillState, StageState } from '$lib/types';
 	import type { PageProps } from './$types';
 	import Memory from './Memory.svelte';
+	import Stages from './Stages.svelte';
 
 	let { data }: PageProps = $props();
 	let map = $derived(data.roadmap);
@@ -17,13 +19,17 @@
 	];
 	const address = (v: string, s: string) => `?${v === 'memory' ? 'view=memory&' : ''}subject=${s}`;
 
-	// The subject comes from the address (?subject=cv), so a tab can be linked to; the skill shown is
-	// the one the server picked for that subject until the learner picks another (a writable derived).
-	let subject = $derived.by(() => {
-		const s = page.url.searchParams.get('subject');
-		return s && data.roadmap.subjects.includes(s) ? s : (data.roadmap.subjects[0] ?? 'linalg');
-	});
-	let chosen = $derived(data.roadmap.starts[subject] ?? null);
+	// The subject comes from the address (?subject=cv), so a tab can be linked to; without one, it is the
+	// subject to go on with. The skill shown is the one the server picked for that subject until the
+	// learner picks another (a writable derived).
+	let next = $derived(map.next ? map.blocks[map.next.block] : null);
+	let here = $derived(
+		map.subjects.find((s) => s.id === page.url.searchParams.get('subject')) ?? map.subjects.find((s) => s.id === next?.subject) ?? map.subjects[0]
+	);
+	let subject = $derived(here?.id ?? '');
+	let chosen = $derived(here?.start ?? null);
+	/** The stages the learner has opened or folded; the others are folded but for the one to work on. */
+	let opened = $state<Record<string, boolean>>({});
 
 	const STATE: Record<SkillState, string> = {
 		practised: 'Practised: a problem with it is solved',
@@ -31,33 +37,62 @@
 		open: 'Not started',
 		gap: 'No problem trains it yet'
 	};
-	const TOPIC: Record<TopicState, string> = {
+	const BLOCK: Record<BlockState, string> = {
 		learnt: 'Learnt',
 		progress: 'In progress',
 		ready: 'Ready',
 		waiting: 'Not started',
 		coming: 'No problems yet'
 	};
+	const STAGE: Record<StageState, { text: string; tone?: 'ok' | 'accent' }> = {
+		done: { text: 'Done', tone: 'ok' },
+		progress: { text: 'In progress', tone: 'accent' },
+		ready: { text: 'Not started' },
+		coming: { text: 'No problems yet' }
+	};
 
-	let topics = $derived(map.topics.filter((t) => t.subject === subject));
 	let skill = $derived(chosen ? map.skills[chosen] : undefined);
 	let before = $derived(new Set(skill?.after ?? []));
 	let after = $derived(new Set(skill?.usedBy ?? []));
-	let all = $derived(topics.flatMap((t) => t.skills.map((id) => map.skills[id])));
-	let summary = $derived(
-		`${all.filter((k) => k.state === 'practised').length} of ${all.length} skills practised · ` +
-			`${all.filter((k) => k.state === 'gap').length} without a problem yet`
-	);
+	let summary = $derived.by(() => {
+		if (here?.kind === 'extra') return 'Good things that lie on no way: take what you like. They do not count as progress.';
+		const core = Object.values(map.stages).filter((s) => s.subject === subject && s.kind === 'core');
+		const all = Object.values(map.blocks).filter((b) => b.subject === subject).flatMap((b) => b.skills);
+		return [
+			`${core.filter((s) => s.state === 'done').length} of ${core.length} core stages done`,
+			`${practised(all)} of ${all.length} skills practised`,
+			`${all.filter((id) => map.skills[id].state === 'gap').length} without a problem yet`
+		].join(' · ');
+	});
+	/** How many skills of a subject have faded: where the memory view is worth opening. */
+	let faded = $derived.by(() => {
+		const gone = Object.keys(data.fades).filter((id) => data.fades[id] < 0 && map.skills[id]);
+		return Object.fromEntries(map.subjects.map((s) => [s.id, gone.filter((id) => map.blocks[map.skills[id].block].subject === s.id).length]));
+	});
 
+	/** Shows a skill, wherever it stands: its subject, its stage unfolded, its block in sight. */
 	async function pick(id: string) {
-		const t = map.skills[id]?.topic;
-		const s = map.topics.find((x) => x.id === t)?.subject;
-		if (s && s !== subject) await goto(address(view, s), { replaceState: true, noScroll: true, keepFocus: true });
+		const block = map.blocks[map.skills[id]?.block];
+		if (!block) return;
+		if (block.subject !== subject) await goto(address(view, block.subject), { replaceState: true, noScroll: true, keepFocus: true });
+		if (block.stage) opened[block.stage] = true;
 		chosen = id;
+		await tick();
+		document.getElementById(`block-${block.id}`)?.scrollIntoView({ block: 'nearest' });
 	}
 
 	function practised(ids: string[]) {
 		return ids.filter((id) => map.skills[id].state === 'practised').length;
+	}
+	function note(s: RoadmapStage) {
+		const ids = s.blocks.flatMap((b) => map.blocks[b].skills);
+		if (s.state === 'coming') return `${s.blocks.length} blocks, ${ids.length} skills`;
+		const without = s.blocks.length - s.gates;
+		return [
+			s.gates ? `${s.passed} of ${s.gates} ${s.gates === 1 ? 'gate' : 'gates'} passed` : '',
+			without ? `${without} ${without === 1 ? 'block' : 'blocks'} without a gate yet` : '',
+			`${practised(ids)} of ${ids.length} skills practised`
+		].filter(Boolean).join(' · ');
 	}
 </script>
 
@@ -72,66 +107,91 @@
 			<a href={address(v.id, subject)} aria-current={view === v.id ? 'page' : undefined} data-sveltekit-replacestate data-sveltekit-noscroll>{v.label}</a>
 		{/each}
 	</nav>
-	<div class="tabs" role="tablist">
-		{#each map.subjects as s (s)}
-			<a role="tab" aria-selected={subject === s} class={{ on: subject === s }} href={address(view, s)} data-sveltekit-replacestate data-sveltekit-noscroll>{subjectName(s)}</a>
-		{/each}
-	</div>
-	{#if view === 'progress'}<span class="muted">{summary}</span>{/if}
 </div>
 
+{#if next && map.next && view === 'progress'}
+	{@const p = map.problems[map.next.problem]}
+	<section class="panel next" aria-label="Go on with">
+		<div>
+			<div class="kicker state-progress">Go on with</div>
+			<h2>{next.title}</h2>
+			<div class="muted small">
+				{subjectName(next.subject)}{#if next.stage}, stage {map.stages[next.stage].n}: {map.stages[next.stage].title}{/if}
+			</div>
+		</div>
+		<div class="do">
+			<a class="button" href="/problem/{map.next.problem}">{map.next.problem === next.gate ? 'Take the gate' : (p?.title ?? map.next.problem)}</a>
+			<button class="link" onclick={() => pick(map.subjects.find((s) => s.id === next.subject)?.start ?? next.skills[0])}>Show it on the map</button>
+		</div>
+	</section>
+{/if}
+
+<nav class="subjects" aria-label="Subjects">
+	{#each grouped(map.subjects.map((s) => s.id)) as g (g.label)}
+		<div class="group">
+			<span class="muted">{g.label}</span>
+			<div class="tabs">
+				{#each g.ids as s (s)}
+					<a class={{ on: subject === s }} aria-current={subject === s ? 'true' : undefined} href={address(view, s)} data-sveltekit-replacestate data-sveltekit-noscroll>
+						{subjectName(s)}{#if view === 'memory' && faded[s]}<span class="badge" title="{faded[s]} faded">{faded[s]}</span>{/if}
+					</a>
+				{/each}
+			</div>
+		</div>
+	{/each}
+</nav>
+
 {#if view === 'memory'}
-	{#key subject}<Memory {map} {subject} fades={data.fades} />{/key}
+	<Memory {map} {subject} fades={data.fades} />
 {:else}
+<div class="intro">
+	<p><b>{subjectName(subject)}</b> <span class="muted">{summary}</span></p>
+	{#if here?.aim}<p class="muted small">Where the core leads: {here.aim}</p>{/if}
+</div>
 <div class="layout">
-	<section class="panel rows">
-		{#each topics as t, i (t.id)}
-			<div class="row">
+	<Stages {map} {subject} kicker={(s) => STAGE[s.state]} {note} about isOpen={(id) => opened[id] ?? id === here?.stage} ontoggle={(id, open) => (opened[id] = open)}>
+		{#snippet row(b, n)}
+			<div class="row" id="block-{b.id}">
 				<div class="label">
-					<div class="kicker state-{t.state}">
-						{t.tier != null ? `Tier ${t.tier}` : `Block ${i + 1}`} · {TOPIC[t.state]}
-					</div>
-					<div class="title" title={t.goal ?? ''}>{t.title}</div>
-					<div class="muted small">{practised(t.skills)} of {t.skills.length} skills practised</div>
-					{#if t.gate}
+					<div class={['kicker', n && `state-${b.state}`]}>{n ? `Block ${n}` : 'Group'}{n || b.state === 'coming' ? ` · ${BLOCK[b.state]}` : ''}</div>
+					<div class="title">{b.title}</div>
+					<div class="muted small">{practised(b.skills)} of {b.skills.length} skills practised</div>
+					{#if b.gate}
 						<div class="small gate">
-							{#if t.gateResult?.passed}
+							{#if b.gateResult?.passed}
 								<span class="ok">Gate passed</span>
-							{:else if t.gateResult}
-								<a href="/problem/{t.gate}">Gate</a> <span class="bad">stopped at {t.gateResult.skill ?? 'a skill'}</span>
+							{:else if b.gateResult}
+								<a href="/problem/{b.gate}">Gate</a> <span class="bad">stopped at {b.gateResult.skill ?? 'a skill'}</span>
 							{:else}
-								<a href="/problem/{t.gate}">Take the gate</a>
+								<a href="/problem/{b.gate}">Take the gate</a>
 							{/if}
 						</div>
 					{/if}
-					{#if t.waitsOn.length}
-						<div class="small muted">Builds on {t.waitsOn.join(', ')}, not learnt yet</div>
-					{:else if t.uses.length}
-						<div class="small muted">Uses: {t.uses.join(', ')}</div>
-					{/if}
 				</div>
-				<div class="tiles">
-					{#each t.skills as id (id)}
-						{@const k = map.skills[id]}
-						<button
-							class="tile {k.state}"
-							class:chosen={chosen === id}
-							class:before={before.has(id)}
-							class:after={after.has(id)}
-							aria-pressed={chosen === id}
-							title={k.text}
-							onclick={() => pick(id)}
-						>
-							<span class="id">{id}</span>
-							<span class="sub">
-								{k.problems.length ? `${k.problems.filter((p) => map.problems[p].status === 'ac').length}/${k.problems.length} solved` : 'no problem yet'}
-							</span>
-						</button>
-					{/each}
+				<div class="body">
+					{#if b.goal}<p class="goal">{b.goal}</p>{/if}
+					<div class="tiles">
+						{#each b.skills as id (id)}
+							{@const k = map.skills[id]}
+							<button
+								class={['tile', k.state, { chosen: chosen === id, before: before.has(id), after: after.has(id) }]}
+								aria-pressed={chosen === id}
+								title={k.text}
+								onclick={() => (chosen = id)}
+							>
+								<span class="id">{id}</span>
+								<span class="sub">
+									{k.problems.length ? `${k.problems.filter((p) => map.problems[p].status === 'ac').length}/${k.problems.length} solved` : 'no problem yet'}
+								</span>
+							</button>
+						{/each}
+					</div>
+					{#if b.waitsOn.length}<div class="small muted">Builds on {b.waitsOn.join(', ')}, not learnt yet</div>{/if}
+					{#if b.uses.length}<div class="small muted">Uses: {b.uses.join(', ')}</div>{/if}
 				</div>
 			</div>
-		{/each}
-	</section>
+		{/snippet}
+	</Stages>
 
 	<aside>
 		{#if skill}
@@ -139,7 +199,7 @@
 				<div class="kicker state-{skill.state}">{STATE[skill.state].split(':')[0]}</div>
 				<h2>{skill.id}</h2>
 				<p>{skill.text}</p>
-				<p class="muted small">In: {map.topics.find((t) => t.id === skill.topic)?.title}</p>
+				<p class="muted small">In: {map.blocks[skill.block].title}</p>
 				{#if skill.after.length}
 					<h3>Learn first</h3>
 					<div class="chips">
@@ -207,19 +267,79 @@
 		margin: 0;
 		font-size: 1.5rem;
 	}
+	.next {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.6rem 1.5rem;
+		padding: 0.75rem 1rem;
+		margin-bottom: 1rem;
+		border-left: 4px solid var(--accent);
+	}
+	.next h2 {
+		margin: 0;
+		font-size: 1.15rem;
+	}
+	.do {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1rem;
+	}
+	.link {
+		padding: 0;
+		background: none;
+		color: var(--accent);
+		font: inherit;
+	}
+	.link:hover {
+		text-decoration: underline;
+	}
+	.subjects {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.4rem;
+		margin-bottom: 0.9rem;
+	}
+	.group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3rem 0.7rem;
+	}
+	.group > span {
+		font-size: 0.8rem;
+	}
 	.tabs {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 0.4rem;
+	}
+	.badge {
+		margin-left: 0.4rem;
+		padding: 0 0.4rem;
+		border-radius: 999px;
+		background: #fde2e0;
+		color: #7f1d1d;
+		font-size: 0.78rem;
+	}
+	.intro {
+		margin-bottom: 0.9rem;
+	}
+	.intro p {
+		margin: 0 0 0.2rem;
+		max-width: 62rem;
 	}
 	.tabs a {
 		border: 1px solid var(--border);
 		background: var(--panel);
 		color: var(--accent);
 		border-radius: 6px;
-		padding: 0.35rem 0.9rem;
+		padding: 0.22rem 0.6rem;
 		font-weight: 600;
+		font-size: 0.87rem;
 		text-decoration: none;
-		text-transform: capitalize;
 	}
 	.tabs a.on {
 		background: var(--accent);
@@ -237,15 +357,13 @@
 			grid-template-columns: 1fr;
 		}
 	}
-	.rows {
-		padding: 0.25rem 0;
-	}
 	.row {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.6rem;
 		padding: 0.65rem 0.9rem;
 		border-bottom: 1px solid #eceef1;
+		scroll-margin: 1rem;
 	}
 	.row:last-child {
 		border-bottom: 0;
@@ -290,8 +408,19 @@
 	.bad {
 		color: var(--bad);
 	}
-	.tiles {
+	.body {
 		flex: 1 1 300px;
+		min-width: 0;
+		display: grid;
+		gap: 0.4rem;
+		align-content: start;
+	}
+	.goal {
+		margin: 0;
+		font-size: 0.87rem;
+		line-height: 1.4;
+	}
+	.tiles {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.4rem;
@@ -355,6 +484,13 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
+		position: sticky;
+		top: 1rem;
+	}
+	@container (max-width: 860px) {
+		aside {
+			position: static;
+		}
 	}
 	.detail h2 {
 		margin: 0.15rem 0 0.25rem;

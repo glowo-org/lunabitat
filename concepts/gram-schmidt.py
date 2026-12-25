@@ -9,7 +9,7 @@ ALSO = ["Gram-Schmidt process", "orthogonalisation", "orthogonalization", "ortho
         "QR factorization", "QR decomposition", "np.linalg.qr"]
 
 TEXT = {
-    "en": r"""**Gram–Schmidt** turns [independent](concept:basis) vectors $a_1, a_2, \dots$ into [orthonormal](concept:orthogonal-matrix) ones, $q_1, q_2, \dots$, one after the other. For each $a_k$:
+    "en": r"""**Gram–Schmidt** turns [independent](concept:basis-and-dimension) vectors $a_1, a_2, \dots$ into [orthonormal](concept:orthogonal-matrices) ones, $q_1, q_2, \dots$, one after the other. For each $a_k$:
 
 1. Take away its [part along](concept:vector-projection) every $q$ you already have. As $q$ has length 1, nothing is divided.
 2. Scale the rest, $u_k$, to length 1.
@@ -35,7 +35,7 @@ $$
 $R$ is upper triangular: $\lVert u_k \rVert$ on the diagonal, $q_j \cdot a_k$ above it.
 
 **The trap.** Take away the parts along the $q$'s, not along the $a$'s, which overlap. And `np.linalg.qr` may give a $q$ with the opposite sign.""",
-    "vi": r"""**Gram–Schmidt** biến các vectơ [độc lập (independent)](concept:basis) $a_1, a_2, \dots$ thành các vectơ [trực chuẩn (orthonormal)](concept:orthogonal-matrix) $q_1, q_2, \dots$, lần lượt từng vectơ một. Với mỗi $a_k$:
+    "vi": r"""**Gram–Schmidt** biến các vectơ [độc lập (independent)](concept:basis-and-dimension) $a_1, a_2, \dots$ thành các vectơ [trực chuẩn (orthonormal)](concept:orthogonal-matrices) $q_1, q_2, \dots$, lần lượt từng vectơ một. Với mỗi $a_k$:
 
 1. Bỏ đi [hình chiếu (projection)](concept:vector-projection) của nó lên từng $q$ đã có. Vì $q$ dài 1 nên không phải chia gì cả.
 2. Co giãn phần còn lại, $u_k$, về độ dài 1.

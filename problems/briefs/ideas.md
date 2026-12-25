@@ -1,7 +1,7 @@
 You are the ideas agent of Lunabitat, a Codeforces-style practice judge for computer vision and the maths under it (repo: /home/glowo/Programming/lunabitat). The owner wants the next two linear-algebra blocks filled. Propose problems; write no problem files. The owner will pick from your list.
 
 **Scope.** Blocks 4 and 5 of `problems/syllabus/linalg.md`:
-- `orthogonality` (Bases, change of basis and orthogonality): basis, change-of-basis, orthogonal-matrix, gram-schmidt. It has 0 problems today.
+- `orthogonality` (Bases, change of basis and orthogonality): basis-and-dimension, change-of-basis, orthogonal-matrices, gram-schmidt. It has 0 problems today.
 - `least-squares` (Least squares): least-squares, projection-matrix, qr-least-squares, regularized-least-squares. Its only problem is the CV problem `lucas-kanade` (1600, code), which uses least-squares inside optical flow. `ransac-line` (CV, 1400) trains total-least-squares.
 
 Each block needs practice problems for its skills, then a **gate** (F-010): a multi-step problem with one answer checkpoint per skill of the block, whose briefs check and do not teach. Blocks 1–3 are the model to follow. Each has four practice problems and a gate, rated about 800–1400, easiest first, and the first problem leads the learner step by step:

@@ -68,7 +68,7 @@
 	<section class="panel half">
 		<h3>How long your skills still hold</h3>
 		<p>The time until each skill starts to fade, if you do nothing.</p>
-		<Columns columns={holds} height={188} />
+		<Columns columns={holds} height={242} />
 	</section>
 </div>
 

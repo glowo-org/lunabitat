@@ -8,7 +8,7 @@ Vì vậy người ta chỉ đòi hỏi ở mạng ít hơn: sáu con số bất
 
 Đó là **quy trình Gram–Schmidt (Gram–Schmidt process)**, có từ rất lâu trước mạng nơ-ron. Trong bài này bạn tự tay thực hiện nó. Mục tiêu là biến những mũi tên dài ngắn tuỳ ý, lệch nhau một góc tuỳ ý, thành những mũi tên dài 1 vuông góc với nhau, và biết quy trình giữ lại gì, bỏ đi gì ở những mũi tên bạn đưa vào.
 
-Bạn cần biết [hình chiếu của một vectơ lên một hướng](concept:vector-projection) và phần còn lại của vectơ đó, [tích có hướng (cross product)](concept:cross-product) (*Normals, Areas and Lines Through Points*), và [các cột trực chuẩn (orthonormal)](concept:orthogonal-matrix) với phép thử $Q^\top Q = I$ (*The Transpose Leads Back*).
+Bạn cần biết [hình chiếu của một vectơ lên một hướng](concept:vector-projection) và phần còn lại của vectơ đó, [tích có hướng (cross product)](concept:cross-product) (*Normals, Areas and Lines Through Points*), và [các cột trực chuẩn (orthonormal)](concept:orthogonal-matrices) với phép thử $Q^\top Q = I$ (*The Transpose Leads Back*).
 
 Bạn gõ các vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác. Mọi đáp số đều là số nguyên hoặc phân số nhỏ. Phân số thì gõ nguyên dạng: `5/11`, không phải 0.4545.
 

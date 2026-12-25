@@ -1,10 +1,10 @@
 ---
 title: Rectangle Sums
-tier: 1
+subject: bits-and-bobs
 rating: 900
 tags: [integral-image, prefix-sums, vectorization]
 similar: [box-filter]
-skills: [integral-image, fancy-indexing]
+skills: [integral-images, fancy-indexing]
 gist: Answer up to 200 000 rectangle-sum queries on one image.
 composer: Opus 5.5
 tolerance: 1e-6

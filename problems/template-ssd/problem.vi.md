@@ -33,4 +33,4 @@ solve(image, template)  # [[32, 18], [2, 0]]
 
 Tính riêng từng cửa sổ thì quá chậm: mẫu 256×256 trên ảnh 512×512 cần hơn bốn tỉ phép bình phương.
 
-Khai triển bình phương: $\sum (I - T)^2 = \sum I^2 - 2 \cdot \sum I \cdot T + \sum T^2$. Số hạng đầu là một tổng trên hình chữ nhật ([ảnh tích phân (integral image)](concept:integral-image)), số hạng cuối là hằng số, còn số hạng giữa là một [tương quan chéo (cross-correlation)](concept:cross-correlation), được FFT tính cho mọi vị trí cùng một lúc ([định lý tích chập (convolution theorem)](concept:convolution-theorem)).
+Khai triển bình phương: $\sum (I - T)^2 = \sum I^2 - 2 \cdot \sum I \cdot T + \sum T^2$. Số hạng đầu là một tổng trên hình chữ nhật ([ảnh tích phân (integral image)](concept:integral-images)), số hạng cuối là hằng số, còn số hạng giữa là một [tương quan chéo (cross-correlation)](concept:convolution-2d), được FFT tính cho mọi vị trí cùng một lúc ([định lý tích chập (convolution theorem)](concept:convolution-theorem)).

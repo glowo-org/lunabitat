@@ -100,7 +100,7 @@ MAX_ERROR = 150       # E at the fourth shift
 # the fourth shift, up to its sign: off the axes, and not along the measured (1, 1)
 SHIFTS = [(1, -1)] + [(u, v) for u in range(1, 4) for v in range(-3, 4) if v and abs(u) != abs(v)]
 EDGE_RATIO = 10       # the page's r: a blob is kept when tr^2 / det < (r + 1)^2 / r
-# the examples of the concepts `quadratic-forms` (8, -6, 17) and `symmetric-eigen` (7, 2, 4, and 9, 2, 6
+# the examples of the concepts `quadratic-forms` (8, -6, 17) and `spectral-theorem` (7, 2, 4, and 9, 2, 6
 # before it), never a variant's, nor their mirrors and sign flips: (a, b, c), compared by `_class`. The
 # pages' own fixed examples are the overview's three surfaces, which are diagonal, and no variant is
 EXAMPLES = ((8, 6, 17), (7, 2, 4), (9, 2, 6))

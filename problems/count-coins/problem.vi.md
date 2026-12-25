@@ -21,4 +21,4 @@ Một test đạt nếu số đếm đúng hoàn toàn trên ít nhất 95% số
 
 Một quy trình thường gặp: lấy ngưỡng (threshold), gán nhãn các [thành phần liên thông (connected components)](concept:connected-components), rồi loại những thành phần quá nhỏ so với một đồng xu. Ở bài này, một ngưỡng chung cho cả ảnh là đủ, nhưng hãy nghĩ xem vì sao ánh sáng không đều có thể làm hỏng cách này.
 
-Hai bài tầng 1 `otsu-threshold` và `connected-components` là nền tảng cho bài này. [Phương pháp Otsu](concept:otsu) là một cách chọn ngưỡng; hãy nghĩ xem nó cho kết quả gì khi ảnh có rất ít đồng xu, hoặc không có đồng xu nào.
+Hai bài `otsu-threshold` và `connected-components` là nền tảng cho bài này. [Phương pháp Otsu](concept:otsu-threshold) là một cách chọn ngưỡng; hãy nghĩ xem nó cho kết quả gì khi ảnh có rất ít đồng xu, hoặc không có đồng xu nào.

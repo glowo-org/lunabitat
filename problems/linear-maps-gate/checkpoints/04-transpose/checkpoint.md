@@ -1,7 +1,7 @@
 ---
 title: "Transpose: a table of points"
 kind: answer
-skills: [transpose]
+skills: [matrix-transpose]
 fields: [W]
 label_W: "The matrix $W$ for which `P @ W` holds, row by row, the points of a table `P` (one point per row, $x$ on the left and $y$ on the right) after the two steps in the order first $B = {{ B | tex }}$, then $A = {{ A | tex }}$: entry by entry as you would write it on paper"
 ---

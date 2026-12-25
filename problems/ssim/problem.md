@@ -1,10 +1,10 @@
 ---
 title: Structural Similarity (SSIM)
-tier: 1
+subject: bits-and-bobs
 rating: 1400
 tags: [metrics, quality, filtering]
 similar: [box-filter]
-skills: [ssim, local-statistics]
+skills: [structural-similarity, local-statistics]
 gist: Mean SSIM of two images over every valid 7x7 uniform window.
 composer: Opus 5.5
 reviewer: Opus 5.6
@@ -15,7 +15,7 @@ samples: [0, 7]
 
 - the **brightness**: the two means;
 - the **contrast**: the two [variances](concept:variance);
-- the **structure**: whether the two images rise and fall together, their [covariance](concept:covariance).
+- the **structure**: whether the two images rise and fall together, their [covariance](concept:covariance-and-correlation).
 
 It is 1 for two equal images, and the standard quality metric for denoising, compression and super-resolution.
 

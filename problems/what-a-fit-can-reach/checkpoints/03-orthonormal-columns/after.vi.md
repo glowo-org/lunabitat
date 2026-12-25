@@ -8,7 +8,7 @@ $$
 
 Hàng dưới của $R\,w = Q^\top b$ là ${{ k3.row2 }}${% if k3.r22 != 1 %}, nên $w_2 = {{ k3.w2 }}${% endif %}. Hàng trên là ${{ k3.row1 }}$, nên $w_1 = {{ k3.w1 }}$. Tổ hợp ${{ k3.mix }}$ này của các mẫu bằng $({{ k2.p | join(',\\ ') }})$, đúng là mảnh ảnh khớp $p$ của checkpoint 2.
 
-Vì sao vẫn là phép khớp đó? Hãy thay $A = QR$ vào hệ phương trình chuẩn (normal equations). [Chuyển vị (transpose)](concept:transpose) của $QR$ là $R^\top Q^\top$, và các cột của $Q$ trực chuẩn nên $Q^\top Q = I$:
+Vì sao vẫn là phép khớp đó? Hãy thay $A = QR$ vào hệ phương trình chuẩn (normal equations). [Chuyển vị (transpose)](concept:matrix-transpose) của $QR$ là $R^\top Q^\top$, và các cột của $Q$ trực chuẩn nên $Q^\top Q = I$:
 
 $$
 R^\top Q^\top Q\,R\,w = R^\top Q^\top b \quad\Longrightarrow\quad R^\top R\,w = R^\top Q^\top b

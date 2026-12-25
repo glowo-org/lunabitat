@@ -8,7 +8,7 @@ Nó có trong tay **gradient** của các điểm ảnh: $(I_x, I_y)$ cho biết
 
 $M$ là ma trận **đối xứng (symmetric)**: nó bằng chuyển vị (transpose) của chính nó. Ma trận đối xứng là một ánh xạ (map) rất đơn giản. Nó kéo giãn mặt phẳng dọc theo hai hướng vuông góc với nhau, mỗi hướng một hệ số, và không làm gì khác. Mục tiêu của bài này là tự tay tách một ma trận đối xứng thành những phép kéo giãn như vậy, rồi đọc từ các hệ số xem tensor cấu trúc nói gì về cửa sổ của nó.
 
-Những hướng mà ánh xạ chỉ kéo giãn là các vectơ riêng của nó, và các hệ số là các trị riêng. Bạn cần biết sẵn cách tìm [trị riêng (eigenvalue) và vectơ riêng (eigenvector)](concept:eigenpairs) của một ma trận hai hàng, như trong *Directions That Stay*. Bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận những cửa sổ khác.
+Những hướng mà ánh xạ chỉ kéo giãn là các vectơ riêng của nó, và các hệ số là các trị riêng. Bạn cần biết sẵn cách tìm [trị riêng (eigenvalue) và vectơ riêng (eigenvector)](concept:eigenvalues-and-eigenvectors) của một ma trận hai hàng, như trong *Directions That Stay*. Bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận những cửa sổ khác.
 
 Các quy ước sau dùng cho cả bài:
 

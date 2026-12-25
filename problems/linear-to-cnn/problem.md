@@ -1,10 +1,10 @@
 ---
 title: From a Linear Classifier to a CNN
-tier: 3
+subject: cv
 rating: 1700
 tags: [learning, cnn, classification]
 similar: [classify-shapes, max-pool]
-skills: [linear-classifier, training-loop, cnn-training, pooling, normalization-layers, generalization]
+skills: [convolutional-classifiers, softmax-regression, training-loop, data-augmentation, overfitting]
 gist: Softmax regression by hand in numpy on centred glyphs (95%), then a small CNN in PyTorch on glyphs placed anywhere among clutter (97% within a GPU time budget).
 composer: Fable 5.2
 reviewer: Opus 5.5

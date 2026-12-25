@@ -3,12 +3,12 @@ import { shortsWorks } from '$lib/memory/shorts';
 import { statistics, type Stats } from '$lib/stats/stats';
 import { buildsOn, historyOf, shortAnswers, worksOf } from './memory';
 import { checkpointCount } from './problems';
-import { listTopics } from './syllabus';
+import { getSyllabus } from './syllabus';
 
 export async function statsFor(userId: number, now = Date.now()): Promise<Stats> {
-	const [history, answers, topics, after] = await Promise.all([historyOf(userId), shortAnswers(userId), listTopics(), buildsOn()]);
+	const [history, answers, { blocks }, after] = await Promise.all([historyOf(userId), shortAnswers(userId), getSyllabus(), buildsOn()]);
 	const problems = [...history.problems.values()];
-	const subjects = Object.fromEntries(topics.flatMap((t) => Object.keys(t.skills).map((id) => [id, t.subject])));
+	const subjects = Object.fromEntries(blocks.flatMap((b) => Object.keys(b.skills).map((id) => [id, b.subject])));
 	const trained = new Set(problems.filter((p) => !history.gates.has(p.slug)).flatMap((p) => [...(p.skills ?? []), ...(p.checkpoints ?? []).flatMap((c) => c.skills ?? [])]));
 	return statistics({
 		now,

@@ -28,6 +28,18 @@ to A z + t. `src` holds three source points and `dst` the places where G puts th
                                rank 2. Asked: a basis of the null space of K; the x' that every
                                solution of K r = x' gives the point `Q` (which lies on that line);
                                and the solution whose `pin` entry ("a" or "b") is 0.
+    checkpoint 5   one frame later, `third`: the kind of failure that checkpoint 4 did not show, so
+                   that nothing can be copied from its after page. `matrix` has three rows and three
+                   columns and rank 2, its second column a multiple of its first; `rhs` is a
+                   right-hand side with one entry open, the string "k". Asked: a basis of the
+                   column space, and the one k for which `matrix` reaches `rhs`.
+                   after "landings"  three matches whose source points `src` are on one line through
+                               the centre of the image: `matrix` is their K, with the rows
+                               (x_i, y_i, 1), and `rhs` holds the x' of the first two and k for
+                               the third, which the matcher lost.
+                   after "sources"   a flat estimate with the row (0, 0, 1) under it: `matrix` sends
+                               (x, y, 1) to (x', y', 1), and `rhs` is (`at`, k, 1), a point of the
+                               output column x = `at`.
 
 What the index decides, so that every mode gets its share of the 30 variants:
 
@@ -64,6 +76,11 @@ This file reads neither ref.py nor wrong/: the variants do not move when a wrong
 later. Everything under "show" is for the after pages, which open only once the checkpoint is
 accepted; `G` is the answer of checkpoint 1 in part, and the pages show it from checkpoint 2 on.
 Each ref.py computes from the givens.
+
+Checkpoint 5 came later (2026-12-26), when attempts were under way on the 30 variants. So `third`
+is drawn in a second pass, from a generator of its own (SEED_THIRD), once every older value is
+there: no number of checkpoints 1 to 4 moved, only the key `third` was added. What its after page
+shows is worked out in figures.py (`show`), not here, so the lock holds the givens alone.
 """
 
 import itertools
@@ -74,6 +91,7 @@ import numpy as np
 
 COUNT = 30
 SEED = 20261217
+SEED_THIRD = 20261226      # checkpoint 5, drawn after everything else (see the docstring)
 
 TOLERANCE = Fraction(1, 10000)  # the form's: |typed - right| <= TOLERANCE (1 + |right|)
 GAP = 500                       # a wrong number misses by more than GAP times that
@@ -626,6 +644,154 @@ def _solve_pinned(U, z, i: int):
     return [Fraction(0), (z[0] * u23 - u13 * z[1]) / det, (u12 * z[1] - u22 * z[0]) / det]
 
 
+# ------------------------------------------------------------------ checkpoint 5: a third frame
+
+STEPS = [-3, -2, -1, 1, 2, 3]        # where the three points stand on their line, in steps of its direction
+EXAMPLE = Fraction(7, 3)             # the overview types `7/3` as an example: no k is that number
+
+
+def _third_line(rng, number: int, seen: dict) -> dict:
+    """Three matches whose source points m_i d are on one line through the centre of the image.
+    K has the rows (m_i d1, m_i d2, 1): its second column is d2 / d1 times its first, so the
+    pivots stand in columns 1 and 3 and the last row of the eliminated matrix is zero. The right-hand
+    side (b1, b2, k) is reached for the one k that goes on evenly from b1 and b2 along the line."""
+    fraction = number % 3 == 2            # k is a fraction on a third of these variants
+    while True:
+        d = SLANTED[int(rng.integers(len(SLANTED)))]
+        if d[0] < 0:                      # a line is told once: its direction leads with a positive entry
+            continue
+        m = [int(x) for x in rng.choice(STEPS, size=3, replace=False)]
+        pts = [[k * d[0], k * d[1]] for k in m]
+        if max(abs(x) for x in _flat(pts)) > 9:
+            continue
+        K = [[x, y, 1] for x, y in pts]
+        l21, l31 = Fraction(m[1], m[0]), Fraction(m[2], m[0])
+        t = Fraction(m[2] - m[0], m[1] - m[0])       # point 3 = point 1 + t (point 2 - point 1); also l32
+        if not _small([l21, l31, t], MAX_DEN_L, MAX_L):
+            continue
+        # the three points are not evenly spaced in any order: no guess of an even step, or of a
+        # mean, gives k
+        if t in (2, -1, Fraction(1, 2)):
+            continue
+        b1, b2 = (int(x) for x in rng.integers(-12, 13, size=2))
+        if 0 in (b1, b2) or abs(b1) == abs(b2):
+            continue
+        k = b1 + t * (b2 - b1)
+        z2 = b2 - l21 * b1                           # the second entry as the first step leaves it
+        if fraction != (k.denominator > 1) or not _small([k], 3, 30) or not _small([z2], MAX_DEN_Z, MAX_Z):
+            continue
+        # k is not 0, 1 or -1, which a guess tries first, not a number of the page or its opposite,
+        # and not the overview's example
+        if abs(k) <= 1 or k == EXAMPLE or abs(k) in (abs(b1), abs(b2)) or k in _flat(K):
+            continue
+        wrong = [
+            l31 * b1 + t * b2,             # wa_right_side_left_behind: the multiplier l32 on b2 as it was given
+            l31 * b1,                      # wa_shift_left_out: row 3 taken for m3 / m1 times row 1, its 1 not looked at
+            Fraction(m[2], m[1]) * b2,     #   the same from row 2
+            b1 + (b2 - b1) / t,            # wa_ratio_upside_down: the step from 1 to 2 over the step from 1 to 3
+            2 * b2 - b1, 2 * b1 - b2, Fraction(b1 + b2, 2),   # an even step on, an even step back, the mean
+            -k,                            # 0 = k - c read as k = -c
+            b1 + b2, b1 - b2, b2 - b1, b1 * b2,               # the two numbers of the page, put together somehow
+        ]
+        if not all(_apart(w, k) for w in wrong):
+            continue
+        # the column space is the plane with this normal (it is at a right angle to (m1, m2, m3)
+        # and to (1, 1, 1))
+        normal = [m[1] - m[2], m[2] - m[0], m[0] - m[1]]
+        # wa_row_space: rows 1 and 2 of K; wa_columns_of_reduced_matrix: columns 1 and 3 of what
+        # elimination leaves, which span the plane of the vectors that end in 0. Each of the two
+        # pairs has a vector far from the column space
+        if not (_off_plane(K[0], normal) or _off_plane(K[1], normal)):
+            continue
+        if not (_off_plane([1, 0, 0], normal) or _off_plane([0, 1, 0], normal)):
+            continue
+        # wa_first_two_columns and wa_all_three_columns give dependent vectors, wa_one_vector one
+        # for two: the form counts, whatever they are
+        steps = frozenset(m)
+        if (d, steps) in seen["pairs"] or seen["lines"].get(d, 0) >= 2 or seen["steps"].get(steps, 0) >= 2:
+            continue
+        seen["pairs"].add((d, steps))
+        seen["lines"][d] = seen["lines"].get(d, 0) + 1
+        seen["steps"][steps] = seen["steps"].get(steps, 0) + 1
+        return {"src": pts, "matrix": K, "rhs": [b1, b2, "k"]}
+
+
+def _third_flat(rng, number: int, seen: dict) -> dict:
+    """A flat estimate [B | s], B = g u v^T, with the row (0, 0, 1) under it: T sends (x, y, 1) to
+    (x', y', 1). Its first two columns are multiples of (u1, u2, 0), so the pivots stand in columns
+    1 and 3. It reaches (at, k, 1) for the one k with (at, k) = s + lam u."""
+    while True:
+        u = SLANTED[int(rng.integers(len(SLANTED)))]
+        v = SLANTED[int(rng.integers(len(SLANTED)))]
+        g = int(rng.choice([1, 1, 2, -1]))
+        if v[0] < 0:                          # g u v^T is told once: v leads with a positive entry
+            continue
+        B = [[g * u[0] * v[0], g * u[0] * v[1]], [g * u[1] * v[0], g * u[1] * v[1]]]
+        if max(abs(x) for x in _flat(B)) > 9:
+            continue
+        s = [int(x) for x in rng.integers(-7, 8, size=2)]
+        # the shift is off the line of the columns, so the outputs are not the multiples of u
+        if 0 in s or s[0] * u[1] == s[1] * u[0]:
+            continue
+        # u is not along v: the block is not symmetric, and its rows do not span what its columns span
+        if not _other_line([u[1], -u[0]], [v[1], -v[0]]):
+            continue
+        lam = int(rng.choice([-4, -3, -2, -1, 1, 2, 3, 4]))
+        at, k = s[0] + lam * u[0], s[1] + lam * u[1]
+        T = [B[0] + [s[0]], B[1] + [s[1]], [0, 0, 1]]
+        # the column stands clear of the y axis and of its name, and both numbers fit the figure
+        if abs(at) < 3 or abs(at) > 12 or abs(k) > 15:
+            continue
+        # k is not 0, 1 or -1, which a guess tries first, not a number of the page and not the
+        # opposite of the given coordinate
+        if abs(k) <= 1 or abs(k) == abs(at) or k in _flat(T):
+            continue
+        rho = Fraction(u[1], u[0])            # row 2 of the block is rho times row 1
+        wrong = [
+            at * rho,                              # wa_shift_left_out: the outputs taken for the multiples of u
+            s[1] + (at - s[0]) / rho,              # wa_ratio_upside_down: u1 / u2 for u2 / u1
+            s[1] - rho * s[0],                     # wa_right_side_left_behind: row 2 minus rho times row 1, k left as it was
+            s[1] + at * rho,                       # the shift not taken off the given coordinate
+            -s[1] + (at + s[0]) * rho,             # the shift taken with the wrong sign
+            at * Fraction(v[1], v[0]),             # (at, k, 1) set at a right angle to the null space, (v2, -v1, 0)
+            -at * Fraction(v[1], v[0]), at * Fraction(v[0], v[1]), -at * Fraction(v[0], v[1]),   # or to (v1, v2, 0), ...
+            -k,
+            at + 1, at - 1, 1 - at, 2 - at,        # the numbers of the page, put together somehow
+            s[0] + s[1], s[0] - s[1], s[1] - s[0], at + s[0], at - s[0], s[0] - at, at + s[1], at - s[1], s[1] - at,
+        ]
+        if not all(_apart(w, k) for w in wrong):
+            continue
+        # the column space is the plane with this normal (at a right angle to (u1, u2, 0) and to (s1, s2, 1))
+        normal = [u[1], -u[0], u[0] * s[1] - u[1] * s[0]]
+        # wa_row_space: rows 1 and 3 of T; wa_columns_of_reduced_matrix: vectors that end in 0
+        if not (_off_plane(T[0], normal) or _off_plane(T[2], normal)):
+            continue
+        if not (_off_plane([1, 0, 0], normal) or _off_plane([0, 1, 0], normal)):
+            continue
+        # no pair of directions that a flat estimate of this gate has already, in checkpoint 4 or here
+        key = ("flat", frozenset((u, (-u[0], -u[1]))), v)
+        if key in seen["flat"] or seen["rows"].get(v, 0) >= 2:
+            continue
+        seen["flat"].add(key)
+        seen["rows"][v] = seen["rows"].get(v, 0) + 1
+        return {"matrix": T, "at": at, "rhs": [at, "k", 1]}
+
+
+def _thirds(variants: list, second: set) -> None:
+    """The second pass: `third` for every variant, from a generator of its own. It reads the
+    case of each variant and the directions of the flat estimates of checkpoint 4 (`second`), and
+    writes nothing but the key `third`."""
+    rng = np.random.default_rng(SEED_THIRD)
+    seen = {"pairs": set(), "lines": {}, "steps": {}, "rows": {},
+            "flat": {key for key in second if key[0] == "flat"}}
+    count = {"landings": 0, "sources": 0}
+    for variant in variants:
+        case = variant["case"]
+        make_third = _third_line if case == "landings" else _third_flat
+        variant["third"] = make_third(rng, count[case], seen)
+        count[case] += 1
+
+
 # ------------------------------------------------------------------ one variant, all variants
 
 def _draw(rng, index: int, seen: dict) -> dict:
@@ -666,5 +832,7 @@ def make(rng, index):
     if _ALL is None:
         draw = np.random.default_rng(SEED)
         seen = {"warp": set(), "box": {}, "second": set()}
-        _ALL = [_draw(draw, i, seen) for i in range(COUNT)]
+        drawn = [_draw(draw, i, seen) for i in range(COUNT)]
+        _thirds(drawn, seen["second"])
+        _ALL = drawn
     return _ALL[index]

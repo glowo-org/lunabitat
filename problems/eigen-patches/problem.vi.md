@@ -15,7 +15,7 @@ Bạn cũng cần biết [phân tích trị kỳ dị (singular value decomposit
 Hãy viết các mảnh ảnh dùng để học thành một bảng $X$, mỗi hàng một mảnh. Bảng có $N$ hàng và $D$ cột, mỗi cột ứng với một điểm ảnh: các điểm ảnh của một mảnh được đọc lần lượt từng hàng.
 
 - **Mảnh ảnh trung bình** $\mu$ chứa trung bình của từng cột của $X$. Trừ $\mu$ khỏi mọi hàng, bạn được bảng **đã trung tâm hoá (centred)** $X_c$.
-- [Ma trận hiệp phương sai (covariance matrix)](concept:covariance) của các mảnh ảnh là $C = \frac{1}{N} X_c^\top X_c$. Nó có $D$ hàng và $D$ cột. Hãy chia cho $N$, không bao giờ chia cho $N - 1$.
+- [Ma trận hiệp phương sai (covariance matrix)](concept:covariance-and-correlation) của các mảnh ảnh là $C = \frac{1}{N} X_c^\top X_c$. Nó có $D$ hàng và $D$ cột. Hãy chia cho $N$, không bao giờ chia cho $N - 1$.
 - Các **thành phần (component)** $q_1, q_2, \dots$ là các hướng chính (principal direction) của các mảnh ảnh: các vectơ riêng (eigenvector) của $C$, có độ dài 1, xếp theo trị riêng (eigenvalue) giảm dần $\lambda_1 \ge \lambda_2 \ge \dots$ Trị riêng $\lambda_i$ là **phương sai (variance)** của các mảnh ảnh dọc theo $q_i$.
 - **Tỉ lệ (share)** của $k$ thành phần đầu tiên là phần mà chúng chiếm trong tổng phương sai, $(\lambda_1 + \dots + \lambda_k) / (\lambda_1 + \dots + \lambda_D)$.
 

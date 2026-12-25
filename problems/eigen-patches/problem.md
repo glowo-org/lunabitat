@@ -1,10 +1,10 @@
 ---
 title: Eigen-Patches
-subject: linalg
+subject: probability
 rating: 1400
 tags: [linear-algebra, pca]
 similar: [fewer-numbers-per-point, a-few-layers-are-enough, response-curve-fit, the-shape-of-a-cloud, kmeans-colors]
-skills: [pca]
+skills: [principal-component-analysis]
 gist: "Principal component analysis of a table of image patches, wide (up to 600 patches of 6144 pixels) or tall (up to 3000 patches of 256 pixels), at sizes where the definition is too slow: the variances of the first k components and their share of the whole, then new patches rebuilt from their k scores, with their mean squared error."
 composer: Fable 5.2
 reviewer: Opus 5.6
@@ -28,7 +28,7 @@ You also need the [singular value decomposition](concept:svd), as in *A Few Laye
 Write the patches to learn from as a table $X$ with one patch per row. It has $N$ rows and $D$ columns, one column per pixel: the pixels of a patch are read row by row.
 
 - The **mean patch** $\mu$ holds the mean of every column of $X$. Subtract $\mu$ from every row, and you have the **centred** table $X_c$.
-- The [covariance matrix](concept:covariance) of the patches is $C = \frac{1}{N} X_c^\top X_c$. It has $D$ rows and $D$ columns. Divide by $N$, never by $N - 1$.
+- The [covariance matrix](concept:covariance-and-correlation) of the patches is $C = \frac{1}{N} X_c^\top X_c$. It has $D$ rows and $D$ columns. Divide by $N$, never by $N - 1$.
 - The **components** $q_1, q_2, \dots$ are the principal directions of the patches: the eigenvectors of $C$, of length 1, in the order of falling eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots$ The eigenvalue $\lambda_i$ is the **variance** of the patches along $q_i$.
 - The **share** of the first $k$ components is the part of the whole variance that they hold, $(\lambda_1 + \dots + \lambda_k) / (\lambda_1 + \dots + \lambda_D)$.
 

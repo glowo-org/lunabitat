@@ -8,7 +8,7 @@ $$
 c = {{ one.c | tex }} \qquad r^\top = \begin{bmatrix} {{ one.r | join(' & ') }} \end{bmatrix}
 $$
 
-**In one layer, every row is a multiple of one row, and every column is a multiple of one column.** Here row 2 is ${{ one.c[1] }}\,r^\top$ and row 3 is ${{ one.c[2] }}\,r^\top$, and column 2 is ${{ one.col_ratio }}$ times column 1. Elimination would leave one pivot: a layer is a matrix of [rank 1](concept:rank-nullspace).
+**In one layer, every row is a multiple of one row, and every column is a multiple of one column.** Here row 2 is ${{ one.c[1] }}\,r^\top$ and row 3 is ${{ one.c[2] }}\,r^\top$, and column 2 is ${{ one.col_ratio }}$ times column 1. Elimination would leave one pivot: a layer is a matrix of [rank 1](concept:null-space).
 
 That is why it is cheap. Six numbers hold your nine pixels, and $m + n$ numbers hold a layer with $m$ rows and $n$ columns.
 

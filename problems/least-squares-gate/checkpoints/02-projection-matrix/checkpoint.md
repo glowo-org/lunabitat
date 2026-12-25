@@ -1,7 +1,7 @@
 ---
 title: "Projection: what no flow explains"
 kind: answer
-skills: [projection-matrix]
+skills: [orthogonal-projection]
 fields: [P, e]
 label_P: "The matrix $P$ that projects onto the plane of the columns of $A = {{ win.A | tex }}$: three rows of three boxes, entry by entry as you would write it on paper"
 label_e: "The part of $b = {{ k2.b | tex }}$ that no flow explains, $e = b - P\,b$: pixel 1 in the top box, pixel 3 in the bottom box"

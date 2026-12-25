@@ -1,10 +1,10 @@
 ---
 title: Boxes Around Glyphs
-tier: 3
+subject: cv
 rating: 1800
 tags: [detection, cnn, learning]
 similar: [average-precision, nms, keypoint-heatmaps]
-skills: [detection-head, box-encoding, average-precision, nms, cnn-training]
+skills: [dense-object-detection, non-maximum-suppression]
 gist: Find glyphs among clutter with boxes and classes, first one glyph per picture by regressing its box with a CNN (60% right at IoU 0.5), then none to six per picture, decoding a grid detector's raw output with NMS in numpy and training a one-stage grid detector in PyTorch within a GPU time budget (mean of mAP at IoU 0.5 and 0.75 at least 0.85).
 composer: Fable 5.2
 reviewer: Opus 5.5

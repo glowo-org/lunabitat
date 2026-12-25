@@ -1,10 +1,10 @@
 ---
 title: Blur Detection by Laplacian Variance
-tier: 1
+subject: bits-and-bobs
 rating: 1000
 tags: [quality, filtering, edges]
 similar: [sobel-magnitude, conv2d-same]
-skills: [focus-measure, laplacian, shifted-slices]
+skills: [focus-measures, sliding-window-views]
 gist: Variance of the Laplacian of each image of a batch, as a focus measure.
 composer: Opus 5.5
 reviewer: Opus 5.5
@@ -17,7 +17,7 @@ The Laplacian responds where the brightness bends, and gives 0 on a flat area or
 
 ![The same edge, sharp and blurred: one row of pixels, with the response under each interior one. The rows above and below are the same.](figure:one_edge)
 
-[Slide](concept:cross-correlation) the 3×3 Laplacian kernel `[[0, 1, 0], [1, -4, 1], [0, 1, 0]]` over the **interior** pixels only (rows $1, \dots, H-2$, columns $1, \dots, W-2$, no padding), and return the population variance (divide by the count) of the responses.
+[Slide](concept:convolution-2d) the 3×3 Laplacian kernel `[[0, 1, 0], [1, -4, 1], [0, 1, 0]]` over the **interior** pixels only (rows $1, \dots, H-2$, columns $1, \dots, W-2$, no padding), and return the population variance (divide by the count) of the responses.
 
 ## Task
 

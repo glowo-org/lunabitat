@@ -4,7 +4,7 @@ subject: linalg
 rating: 1300
 tags: [linear-algebra, geometry, camera]
 similar: [coordinates-in-a-basis, one-map-two-bases, where-the-camera-stands, straighten-a-frame, homography-dlt, camera-projection]
-skills: [basis, change-of-basis, gram-schmidt, orthogonal-matrix]
+skills: [basis-and-dimension, change-of-basis, gram-schmidt, orthogonal-matrices]
 gist: "Gate of the orthogonality block, by hand on one square marker in front of a camera: the marker coordinates of a pixel and the pixel of a marker point, the pixel matrix of a map given on the marker and a vector moved into a second marker's basis, the rotation and the triangular factor that Gram-Schmidt makes of two raw edge directions, then the camera's place and a measured point carried back through the pose."
 composer: Fable 5.2
 reviewer: Opus 5.5
@@ -13,7 +13,7 @@ A black and white square is printed on a sheet of paper, and a camera sees it. T
 
 ![An example marker with its corner $o$ and the two edges that start there, the first in blue and the second in orange. Left: as it is printed. Right: in the image of a camera that sees it from far away, at a slant.](figure:overview)
 
-This problem is the **gate** of the block *Bases, change of basis and orthogonality*, the fourth block of the linear-algebra track. Its goal is to show whether you can go between such coordinates without help, so its questions come without explanations. If you know bases and orthogonal matrices already, skip the practice problems of the block and start here.
+This problem is the **gate** of the block *Bases and orthogonality*, the fourth block of the linear-algebra track. Its goal is to show whether you can go between such coordinates without help, so its questions come without explanations. If you know bases and orthogonal matrices already, skip the practice problems of the block and start here.
 
 An attempt gives you one marker in front of a camera. Every attempt gets another marker, and a question may be asked in another way.
 

@@ -1,9 +1,9 @@
 ---
 title: Confusion Matrix
-tier: 1
+subject: ml
 rating: 800
 tags: [metrics, classification, vectorization]
-skills: [confusion-matrix, scatter-add]
+skills: [confusion-matrix, grouped-reductions]
 gist: Confusion matrix of integer class labels against predictions.
 composer: Opus 5.5
 tolerance: 0

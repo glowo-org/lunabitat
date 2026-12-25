@@ -57,7 +57,7 @@ parallel lines up to mirror images.
 Numbers that pages show stay out. The typing examples over sqrt(31) are no variant's: 31 is neither a
 sum of two whole squares nor of three, so no line and no unit vector here has the length sqrt(31).
 `9/7` is no pixel of any variant (TYPED). The line of the distance example in checkpoint 1 has the normal (5, 12) / 13. The
-symmetric matrices that the concepts `svd`, `symmetric-eigen`, `principal-direction` and
+symmetric matrices that the concepts `svd`, `spectral-theorem`, `principal-direction` and
 `quadratic-forms` work by hand (TAKEN) are no variant's D^T D. `rng` is not used.
 """
 

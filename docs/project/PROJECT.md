@@ -1,11 +1,12 @@
 <!-- wayfold 7 -->
 # Lunabitat
 
-Lunabitat là kho bài luyện Computer Vision kiểu Codeforces; từ v3 có thêm toán, ML và tín hiệu làm nền cho CV (D-016). Claude research và soạn đề theo chủ đề, độ khó, hoặc tương tự bài cũ. Mỗi bài có bộ chấm tự động: AC, WA, TLE, RTE, hoặc metric vượt ngưỡng. Bài thiếu data thì hệ thống gửi yêu cầu để bạn tự chụp quanh mình.
+Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ các môn nền tới ba đích: thị giác máy tính, học tăng cường cho mô hình lớn, và mô hình sinh (D-025). Claude research và soạn đề theo chủ đề, độ khó, hoặc tương tự bài cũ. Mỗi bài có bộ chấm tự động: AC, WA, TLE, RTE, hoặc metric vượt ngưỡng. Bài cần data thật thì sẽ nhờ bạn tự chụp quanh mình (F-004, chưa làm).
 
 - **Người dùng**: 1 người (owner).
-- **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; kho có 101 bài, 41 bài trong số đó là đại số tuyến tính (đủ tám khối, khối nào cũng có bài gate), cùng 278 câu ngắn (Shorts) cho 36 kỹ năng; đang làm v2 (tầng 3–4) và v3 (thứ tự: D-019).
-- **Mảng (`area`)**: `problems` (kho đề, sinh đề), `judge` (bộ chấm), `web` (chạy trên Pi5), `compute` (máy RTX 5060 Ti, Colab, Kaggle).
+- **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; v2 (2026-12-26) cũng đã phát hành; đang làm v3, luyện hằng ngày trên bản đồ ba đích (D-028). Kho có 101 bài: 36 bài đại số tuyến tính, 30 bài CV, 20 bài Bits & Bobs, 6 bài học sâu, 5 bài xác suất, 2 bài tín hiệu, 2 bài học máy, cùng 278 câu ngắn (Shorts) cho 41 kỹ năng; giải tích, mô hình ngôn ngữ, RL và mô hình sinh chưa có bài.
+- **Đang làm**: bản đồ mới cho mọi môn (W-027); việc tiếp theo và thứ tự ở W-026.
+- **Mảng (`area`)**: `problems` (bản đồ kỹ năng, kho đề, sinh đề), `judge` (bộ chấm), `web` (chạy trên Pi5), `compute` (các máy chấm).
 
 ## Cách làm việc với owner
 
@@ -15,10 +16,10 @@ Lunabitat là kho bài luyện Computer Vision kiểu Codeforces; từ v3 có th
 - Không viết tài liệu bàn giao riêng. Việc dở dang ghi vào `work/`.
 - Bước cần root/sudo, hoặc đẩy lên dịch vụ bên ngoài (GitHub…): chuẩn bị sẵn rồi hỏi owner.
 - PR: không bật Auto-fix và không đề nghị bật; CI đỏ thì bạn tự báo (bạn nhắc 2026-12-11).
-- Claude (Opus 5.5) chủ yếu làm việc trực tiếp với bạn để xây Lunabitat (bạn nhắc 2026-12-08). Mở rộng kho đề: một subagent Fable 5.2 (effort high) đề xuất ý tưởng, Claude xem lại rồi báo bạn, bạn chọn thì mới soạn: Fable 5.2 (high) soạn, Opus 5.5 (high) soát, rồi một agent Opus 5.5 (high) sửa theo soát và dịch tiếng Việt (bạn nhắc 2026-12-18); quy trình ở M-007.
-- Bạn có ChatGPT Plus, tự tạo nhánh trên repo GitHub được; Claude soạn sẵn lời giao để bạn chuyển (bạn nói 2026-12-18). GPT-6.3 Astra: ý tưởng, góp ý và việc trọng điểm, như vai Fable. GPT-6.2 Sol: việc soạn nhiều, như câu hỏi ngắn.
+- Claude (Opus 5.6) chủ yếu làm việc trực tiếp với bạn để xây Lunabitat (bạn nhắc 2026-12-08). Mở rộng kho đề (M-007): một subagent Fable 5.2 đề xuất ý tưởng, Claude xem lại rồi báo bạn, bạn chọn thì mới soạn. Fable 5.2 soạn, Opus 5.6 soát, rồi một agent Opus 5.6 khác sửa theo soát và dịch tiếng Việt; Sonnet 5.6 viết gợi ý. Effort của từng việc ghi ở `problems/briefs/README.md`.
+- Bạn có ChatGPT Plus, tự tạo nhánh trên repo GitHub được; Claude soạn sẵn lời giao để bạn chuyển (bạn nói 2026-12-18). GPT-6.3 Astra: ý tưởng, góp ý và việc trọng điểm, như vai Fable. GPT-6.2 Sol: việc soạn nhiều; câu hỏi ngắn thì từ 2026-12-24 do Opus 5.6 viết (W-017).
 - **Phiên trao đổi với bạn** (bạn nhắc 2026-12-18): Claude tập trung lập kế hoạch, ý tưởng, chiến lược, xây phần lõi và trao đổi với bạn. Việc lặp đi lặp lại (soạn câu hỏi, gợi ý, tóm tắt "See why", hình bấm thử, dịch…) thì giao subagent: một agent làm, một agent khác soát; Claude không làm tay.
-- Mỗi agent một việc (bạn nhắc 2026-12-18). Với Shorts: một agent viết câu hỏi, một agent viết gợi ý, một agent viết tóm tắt, một agent soát. Quy trình ở `shorts/README.md`.
+- Mỗi agent một việc (bạn nhắc 2026-12-18); với Shorts, ai làm gì ở `shorts/README.md`.
 - **Nhất quán trước hết** (bạn nhắc 2026-12-19): kết quả bạn đã duyệt là chuẩn cho đợt sau.
   - Trước mỗi việc làm hàng loạt, tìm đợt tương tự đã được duyệt và dùng lại nguyên văn lời giao cùng quy trình của nó (`problems/briefs/`); chỉ thay tên bài, nhánh, đường dẫn. Báo bạn sẽ dùng lời giao nào trước khi chạy.
   - Thấy cần đổi thì đề xuất kèm lý do và chờ bạn đồng ý; làm thử một đợt nhỏ cho bạn duyệt rồi mới áp dụng rộng.

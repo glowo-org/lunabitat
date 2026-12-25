@@ -4,6 +4,6 @@ Một quy trình huấn luyện (training pipeline) xoay và lật ngẫu nhiên
 
 Mục tiêu của bài này là không cần tới bảng công thức nữa. Các cột của một ma trận chính là nơi nó đưa hai vectơ cơ sở (basis vectors) $e_1 = (1, 0)$ và $e_2 = (0, 1)$ tới, như trong *Where the Basis Lands*. Vì vậy, chỉ với một câu hỏi, hỏi hai lần, bạn viết được mọi ma trận như trên, và đọc được ma trận mà một chương trình đưa cho bạn: $e_1$ đi đâu, và $e_2$ đi đâu?
 
-Bạn cần biết [nhân ma trận với vectơ](concept:matrix-vector), biết [đường tròn đơn vị (unit circle)](concept:unit-circle) cùng sin và cos của $30^\circ$ và $60^\circ$, và biết tìm lại một góc từ tan của nó. Bút chì và giấy kẻ ô là đủ: bạn gõ các ma trận và vài con số vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
+Bạn cần biết [nhân ma trận với vectơ](concept:matrix-vector-product), biết [đường tròn đơn vị (unit circle)](concept:unit-circle) cùng sin và cos của $30^\circ$ và $60^\circ$, và biết tìm lại một góc từ tan của nó. Bút chì và giấy kẻ ô là đủ: bạn gõ các ma trận và vài con số vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
 
 Vectơ là vectơ cột, và ma trận tác động lên vectơ đứng bên phải nó. Checkpoint nào cũng nói trục $y$ của nó hướng về đâu: **lên trên**, như trên giấy kẻ ô, hay **xuống dưới**, như trong một bức ảnh, nơi các hàng được đếm từ trên xuống. Lần nào bạn cũng nên đọc dòng đó, vì nó có thể đổi từ trang này sang trang khác. "Theo chiều kim đồng hồ" (clockwise) và "đi lên về bên phải" luôn là theo mắt bạn nhìn, nên ma trận bạn viết phụ thuộc vào việc $y$ hướng về đâu.

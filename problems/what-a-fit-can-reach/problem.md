@@ -4,7 +4,7 @@ subject: linalg
 rating: 1300
 tags: [linear-algebra, geometry, least-squares]
 similar: [best-fit-by-hand, split-along-a-line, straighten-a-frame, ncc-matching, ransac-line, laplacian-sharpness]
-skills: [projection-matrix, qr-least-squares]
+skills: [orthogonal-projection, qr-least-squares]
 gist: "A least-squares fit as a projection, by hand: the matrix that projects a three-pixel patch onto one pattern and what it leaves, the projection onto the plane of two patterns with the fitted patch and the leftover, the same fit through Gram-Schmidt's Q and R (R w = Q^T b), and the leverages of four edge points with what a slip of the far one does to the fitted line."
 composer: Fable 5.2
 reviewer: Opus 5.5

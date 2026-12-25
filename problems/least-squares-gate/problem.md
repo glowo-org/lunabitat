@@ -4,7 +4,7 @@ subject: linalg
 rating: 1400
 tags: [linear-algebra, least-squares, motion]
 similar: [best-fit-by-hand, what-a-fit-can-reach, damped-and-weighted, response-curve-fit, lucas-kanade]
-skills: [least-squares, projection-matrix, qr-least-squares, regularized-least-squares]
+skills: [least-squares, orthogonal-projection, qr-least-squares, regularized-least-squares]
 gist: "Gate of the least-squares block, by hand on one three-pixel window of an optical-flow tracker: the least-squares flow of a frame with its leftovers and their sum of squares, the projection matrix onto the columns of the gradient matrix and the part of a second frame that no flow explains, a third frame through the factors Q and R, then a weighted flow and a flow damped towards the flow of the frame before."
 composer: Fable 5.2
 reviewer: Opus 5.5

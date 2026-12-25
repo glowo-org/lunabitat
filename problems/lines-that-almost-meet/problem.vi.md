@@ -8,7 +8,7 @@ Bây giờ $Ap = 0$ chỉ có một nghiệm, $p = 0$, và đó không phải l�
 
 Mục tiêu của bài này là tự tay tìm ra $p$ có độ dài 1 đưa $Ap$ tới gần 0 nhất, khi không điểm ảnh nào làm nó bằng 0. Số đo không bao giờ chính xác, nên thị giác máy tính gặp câu hỏi này hết lần này đến lần khác. Các chương trình tính homography hay ma trận cơ bản (fundamental matrix) từ những cặp điểm khớp có nhiễu trả lời nó bằng một lần gọi `np.linalg.svd`, và lần gọi đó không cho thấy câu trả lời đến từ đâu.
 
-Bạn cần biết [phân tích trị kỳ dị (singular value decomposition)](concept:svd) của một ma trận nhỏ, như trong *Turn, Stretch, Turn*, các [vectơ riêng (eigenvector) đơn vị của ma trận đối xứng](concept:symmetric-eigen), như trong *Two Stretches at Right Angles*, và cách viết điểm ảnh và đường thẳng bằng [toạ độ thuần nhất (homogeneous coordinates)](concept:homogeneous-coordinates). Bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
+Bạn cần biết [phân tích trị kỳ dị (singular value decomposition)](concept:svd) của một ma trận nhỏ, như trong *Turn, Stretch, Turn*, các [vectơ riêng (eigenvector) đơn vị của ma trận đối xứng](concept:spectral-theorem), như trong *Two Stretches at Right Angles*, và cách viết điểm ảnh và đường thẳng bằng [toạ độ thuần nhất (homogeneous coordinates)](concept:homogeneous-coordinates). Bạn gõ các số, vectơ và ma trận vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
 
 Các quy ước sau dùng cho cả bài:
 

@@ -18,16 +18,16 @@ Do phase 1 and report.
 
 Read `{scratchpad}/brief-compose-45.md` first: it is your brief. You do **phase 1 only**: a fresh Opus agent does the review fixes and the translation later.
 
-Compose **`orthogonality-gate`** ("A Marker, Checked", 1300), the **gate** of block `orthogonality`, skills [basis, change-of-basis, gram-schmidt, orthogonal-matrix]. Your section in the ideas file has the plan: one square fiducial marker in front of a camera, four checkpoints.
+Compose **`orthogonality-gate`** ("A Marker, Checked", 1300), the **gate** of block `orthogonality`, skills [basis-and-dimension, change-of-basis, gram-schmidt, orthogonal-matrices]. Your section in the ideas file has the plan: one square fiducial marker in front of a camera, four checkpoints.
 
 **Gate rules** (AUTHORING §2, and see the gates `problems/linear-systems-gate/`, `problems/vectors-gate/`, `problems/linear-maps-gate/`):
-- One answer checkpoint per skill of the block. Each `checkpoint.md` names its one skill in its own frontmatter (`skills: [basis]`, …); verify checks this, and the roadmap reads it.
+- One answer checkpoint per skill of the block. Each `checkpoint.md` names its one skill in its own frontmatter (`skills: [basis-and-dimension]`, …); verify checks this, and the roadmap reads it.
 - A gate checks; it does not teach. Briefs are short, carry figures of the givens only and no widget. After pages show what the answer means and name, by title, the practice problem to go back to.
 
 **The block's practice problems, all landed: read them, use none of their numbers.**
-- *A Grid of Your Own* (`coordinates-in-a-basis`): basis.
+- *A Grid of Your Own* (`coordinates-in-a-basis`): basis-and-dimension.
 - *Same Map, Other Axes* (`one-map-two-bases`): change-of-basis.
-- *The Transpose Leads Back* (`where-the-camera-stands`): orthogonal-matrix.
+- *The Transpose Leads Back* (`where-the-camera-stands`): orthogonal-matrices.
 - *Six Numbers, One Rotation* (`straighten-a-frame`): gram-schmidt. There the triangular factor is called T.
 
 **From the ideas file:**

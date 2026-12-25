@@ -43,5 +43,5 @@ Both must be exact.
 $x = Pc$: how do you get $c$ alone?
 
 <!-- hint -->
-One [elimination](concept:elimination), for any pixel $(r, g, b)$?
+One [elimination](concept:gaussian-elimination), for any pixel $(r, g, b)$?
 <!-- /hints -->

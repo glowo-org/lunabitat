@@ -4,10 +4,10 @@ kind: decision
 title: Mở rộng sang toán, ML và tín hiệu, với CV là đích
 summary: Lunabitat luyện thêm giải tích, đại số tuyến tính, xác suất thống kê, ML, tín hiệu và hệ thống; cần chọn các môn này đứng ở đâu so với CV.
 level: owner
-status: accepted
+status: superseded
 area: problems
 links: [D-001, D-013]
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 **Problem**: Bạn muốn luyện hằng ngày cả giải tích, đại số tuyến tính, xác suất thống kê, ML, tín hiệu và hệ thống. Kho, syllabus, các tầng (D-001) và axis STORY chỉ nói về CV. Mở rộng không có trục thì môn nào cũng chỉ vài bài, không đủ dày để luyện hằng ngày.
 

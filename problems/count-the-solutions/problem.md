@@ -4,8 +4,7 @@ subject: linalg
 rating: 1300
 tags: [linear-algebra, geometry]
 similar: [eliminate-by-hand, cross-product-lines, homography-dlt]
-skills: [rank-nullspace, homogeneous-coordinates]
-assumes: [homogeneous-coordinates]
+skills: [null-space, column-space-and-rank]
 gist: "Rank and null space by hand: the reduced row echelon form of three image lines, bases of the null spaces of lines and of points in space, the right-hand side a singular system needs, and its whole solution set as one solution plus the null space."
 composer: Fable 5.2
 reviewer: Opus 5.5
@@ -18,7 +17,7 @@ Look at three equations in $x$ and $y$. Each one is a line, and a solution is a 
 
 So counting the equations does not answer the question. One of them may only repeat what the others say, and then more freedom is left than you expect. Or it may contradict them, and then nothing satisfies them all. The goal of this problem is to find out what each equation adds: something new, nothing, or a contradiction. Then you know whether there is a solution at all, and whether the one that your code returns is the only one.
 
-You need the [elimination](concept:elimination) of *Three Matches, One Affine Map*. You also need pixels written as $(x, y, 1)$, in [homogeneous coordinates](concept:homogeneous-coordinates), and lines written as $(a, b, c)$, as in *Normals, Areas and Lines Through Points*.
+You need the [elimination](concept:gaussian-elimination) of *Three Matches, One Affine Map*. You also need pixels written as $(x, y, 1)$, in [homogeneous coordinates](concept:homogeneous-coordinates), and lines written as $(a, b, c)$, as in *Normals, Areas and Lines Through Points*.
 
 You work by hand: you type numbers, vectors and matrices into a form, and every attempt gets other numbers. They are whole numbers or fractions with small denominators. Keep the fractions as fractions.
 

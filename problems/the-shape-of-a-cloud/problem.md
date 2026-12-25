@@ -1,6 +1,6 @@
 ---
 title: The Shape of a Cloud
-subject: linalg
+subject: probability
 rating: 1200
 tags: [linear-algebra, geometry, shape, moments]
 similar: [bowl-trough-or-saddle, blob-moments, rows-and-transposes, two-stretches-at-right-angles]
@@ -20,7 +20,7 @@ The cloud as a whole does: where it is, how wide it is, and which way it lies. T
 
 Vision meets such clouds all the time: the pixels of a shape, the colours of an object, the places where a tracker expects its target in the next frame.
 
-You need the [variance](concept:variance) of a list of numbers, and the [quadratic form](concept:quadratic-forms) $x^\top M x$ of a symmetric matrix, with its [eigenvalues and eigenvectors](concept:symmetric-eigen), as in *Bowl, Trough or Saddle*. You type numbers, vectors and matrices into a form, and every attempt gets another cloud.
+You need the [variance](concept:variance) of a list of numbers, and the [quadratic form](concept:quadratic-forms) $x^\top M x$ of a symmetric matrix, with its [eigenvalues and eigenvectors](concept:spectral-theorem), as in *Bowl, Trough or Saddle*. You type numbers, vectors and matrices into a form, and every attempt gets another cloud.
 
 These conventions hold for the whole problem:
 

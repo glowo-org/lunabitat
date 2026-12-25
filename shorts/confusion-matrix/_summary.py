@@ -16,7 +16,7 @@ The **diagonal** holds the correct predictions: its sum divided by the total is 
 
 Every class gets a row and a column, even one that never occurs: both are then zeros.
 
-`np.add.at(M, (truth, pred), 1)` counts every pair, repeated ones too ([scatter-add](concept:scatter-add)).
+`np.add.at(M, (truth, pred), 1)` counts every pair, repeated ones too ([scatter-add](concept:grouped-reductions)).
 
 **The trap.** Some tools put predictions on the rows: that is the transpose of $M$.""",
     "vi": r"""**Ma trận nhầm lẫn** (confusion matrix) đếm các cặp: $M[i, j]$ là số điểm ảnh (hoặc số ảnh) thuộc lớp thật $i$ được đoán là lớp $j$.
@@ -27,7 +27,7 @@ Every class gets a row and a column, even one that never occurs: both are then z
 
 Lớp nào cũng có một hàng và một cột, kể cả lớp không xuất hiện lần nào: khi đó cả hai toàn số 0.
 
-`np.add.at(M, (truth, pred), 1)` đếm đủ mọi cặp, kể cả cặp lặp lại ([scatter-add](concept:scatter-add)).
+`np.add.at(M, (truth, pred), 1)` đếm đủ mọi cặp, kể cả cặp lặp lại ([scatter-add](concept:grouped-reductions)).
 
 **Chỗ dễ sai.** Có công cụ đặt dự đoán ở hàng. Đó là chuyển vị của $M$.""",
 }

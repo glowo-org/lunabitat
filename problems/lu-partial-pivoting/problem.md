@@ -4,14 +4,14 @@ subject: linalg
 rating: 1400
 tags: [linear-algebra, vectorization]
 similar: [eliminate-by-hand, homography-dlt]
-skills: [elimination]
-assumes: [elimination]
+skills: [gaussian-elimination]
+assumes: [gaussian-elimination]
 gist: "LU factorisation with partial pivoting of a square matrix up to 600x600: a row permutation, a unit lower-triangular L whose multipliers are at most 1 in size, and an upper-triangular U, with A[perm] = LU."
 composer: Fable 5.2
 reviewer: Opus 5.5
 samples: [0, 1, 2]
 ---
-`np.linalg.solve` and `cv2.solve` with `DECOMP_LU` solve their systems by [elimination](concept:elimination), and so does the code that fits a homography to four matches. But they add one rule: before each step, two rows may change places. Without it, a pivot of zero stops the elimination, and a tiny one makes the result wrong without a warning. Here you write elimination with this rule in code.
+`np.linalg.solve` and `cv2.solve` with `DECOMP_LU` solve their systems by [elimination](concept:gaussian-elimination), and so does the code that fits a homography to four matches. But they add one rule: before each step, two rows may change places. Without it, a pivot of zero stops the elimination, and a tiny one makes the result wrong without a warning. Here you write elimination with this rule in code.
 
 ## Why rows have to move
 

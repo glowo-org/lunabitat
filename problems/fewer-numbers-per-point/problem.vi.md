@@ -8,7 +8,7 @@ Vậy dùng ba con số cho mỗi điểm ảnh là nhiều hơn mức bức ả
 
 Mục tiêu của bài này là tìm ra vài hướng mà dọc theo đó các điểm của một đám điểm khác nhau nhiều nhất, và biết chính xác mất đi bao nhiêu khi mỗi điểm chỉ giữ lại các con số của nó dọc theo những hướng ấy. Phương pháp này gọi là **phân tích thành phần chính (principal component analysis)**, viết tắt là PCA.
 
-Bạn cần biết [ma trận hiệp phương sai (covariance matrix)](concept:covariance) của một đám điểm và phương sai (variance) của đám điểm dọc theo một hướng, cả hai như trong *The Shape of a Cloud*. Bạn cũng cần các [vectơ riêng (eigenvector) đơn vị của ma trận đối xứng](concept:symmetric-eigen), như trong *Two Stretches at Right Angles*. Bạn gõ các số và vectơ vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
+Bạn cần biết [ma trận hiệp phương sai (covariance matrix)](concept:covariance-and-correlation) của một đám điểm và phương sai (variance) của đám điểm dọc theo một hướng, cả hai như trong *The Shape of a Cloud*. Bạn cũng cần các [vectơ riêng (eigenvector) đơn vị của ma trận đối xứng](concept:spectral-theorem), như trong *Two Stretches at Right Angles*. Bạn gõ các số và vectơ vào một biểu mẫu, và mỗi lượt làm bài nhận những con số khác.
 
 Các quy ước sau dùng cho cả bài:
 

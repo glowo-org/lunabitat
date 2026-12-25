@@ -10,7 +10,7 @@ Nhưng trước khi nhìn vào dữ liệu, bạn đã có sẵn vài phán đo�
 
 Mục tiêu của bài này là đưa những phán đoán như thế vào phép khớp, để cửa sổ nào cũng có đáp án. Ở chỗ dữ liệu không quyết định được, phán đoán của bạn sẽ quyết định. Những phép khớp như vậy gọi là bình phương tối thiểu **có trọng số (weighted)** và **có hãm (damped)**, hay **điều chuẩn (regularised)**. Nghe như những phương pháp mới. Rồi bạn sẽ thấy đó vẫn là phép bình phương tối thiểu bạn đã biết, trên một hệ có một phương trình được sửa đi hoặc có thêm vài phương trình.
 
-Bạn cần biết [bình phương tối thiểu (least squares) và hệ phương trình chuẩn (normal equations)](concept:least-squares) của bài *The Line Nobody Is On*, [hình chiếu lên một hướng](concept:vector-projection) của bài *Along the Line and Away from It*, và loại hệ phương trình có [cả một đường thẳng nghiệm](concept:rank-nullspace) của bài *None, One or a Line of Them*.
+Bạn cần biết [bình phương tối thiểu (least squares) và hệ phương trình chuẩn (normal equations)](concept:least-squares) của bài *The Line Nobody Is On*, [hình chiếu lên một hướng](concept:vector-projection) của bài *Along the Line and Away from It*, và loại hệ phương trình có [cả một đường thẳng nghiệm](concept:null-space) của bài *None, One or a Line of Them*.
 
 Hai quy ước dùng cho cả bài:
 

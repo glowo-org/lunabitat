@@ -36,6 +36,6 @@ If this checkpoint was harder than it should be, the practice problem for it is 
 
 ## The block is done
 
-With this gate accepted, the block *Singular value decomposition* is behind you.
+With this gate accepted, the block *The singular value decomposition* is behind you.
 
-The next block is *Covariance and principal components*, and it starts with *The Shape of a Cloud*. Look once more at the tips of the three gradients of your first window, as a cloud of points in the plane. $A^\top A$ says how far that cloud spreads in each direction: most along $v_1$, where the squares add up to $\sigma_1^2$, and least along $v_2$. The next block asks the same of any cloud of points. It measures from the mean of the cloud, and it takes the mean of the squares, not their sum.
+The block *Covariance and principal components*, in the probability track, goes on from here, and it starts with *The Shape of a Cloud*. Look once more at the tips of the three gradients of your first window, as a cloud of points in the plane. $A^\top A$ says how far that cloud spreads in each direction: most along $v_1$, where the squares add up to $\sigma_1^2$, and least along $v_2$. That block asks the same of any cloud of points. It measures from the mean of the cloud, and it takes the mean of the squares, not their sum.

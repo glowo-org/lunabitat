@@ -1,9 +1,9 @@
 ---
 title: Integral Image
-tier: 1
+subject: bits-and-bobs
 rating: 800
 tags: [integral-image, prefix-sums]
-skills: [integral-image]
+skills: [integral-images]
 gist: Build a summed-area table with a leading row and column of zeros.
 composer: Opus 5.5
 tolerance: 1e-9

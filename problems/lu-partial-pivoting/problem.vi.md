@@ -1,4 +1,4 @@
-`np.linalg.solve` và `cv2.solve` với `DECOMP_LU` giải hệ phương trình bằng [phép khử (elimination)](concept:elimination), và đoạn code tìm homography từ bốn cặp điểm khớp cũng vậy. Nhưng chúng thêm một quy tắc: trước mỗi bước, hai hàng có thể đổi chỗ cho nhau. Thiếu quy tắc này, một phần tử trụ bằng 0 làm phép khử dừng giữa chừng, còn một phần tử trụ rất nhỏ cho kết quả sai mà không có cảnh báo nào. Ở bài này, bạn viết code cho phép khử có thêm quy tắc đó.
+`np.linalg.solve` và `cv2.solve` với `DECOMP_LU` giải hệ phương trình bằng [phép khử (elimination)](concept:gaussian-elimination), và đoạn code tìm homography từ bốn cặp điểm khớp cũng vậy. Nhưng chúng thêm một quy tắc: trước mỗi bước, hai hàng có thể đổi chỗ cho nhau. Thiếu quy tắc này, một phần tử trụ bằng 0 làm phép khử dừng giữa chừng, còn một phần tử trụ rất nhỏ cho kết quả sai mà không có cảnh báo nào. Ở bài này, bạn viết code cho phép khử có thêm quy tắc đó.
 
 ## Vì sao phải đổi chỗ các hàng
 

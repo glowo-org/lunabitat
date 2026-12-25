@@ -1,9 +1,9 @@
 ---
 title: Colour Histogram
-tier: 1
+subject: cv
 rating: 800
 tags: [color, histogram, vectorization]
-skills: [histogram, scatter-add]
+skills: [histograms-and-tone-curves, grouped-reductions]
 gist: Per-channel histogram of a uint8 RGB image with a given number of bins that need not divide 256.
 composer: Opus 5.5
 tolerance: 0

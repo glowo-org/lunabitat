@@ -1,11 +1,11 @@
 ---
 title: Find the Document Corners
-tier: 2
+subject: bits-and-bobs
 libraries: [opencv]
 rating: 1500
 tags: [pipeline, segmentation, geometry]
 similar: [homography-dlt, count-coins]
-skills: [foreground-mask, quad-corners]
+skills: [quadrilateral-corners, classical-segmentation-pipelines]
 gist: Find the four ordered corners of a sheet of paper on a textured desk, within 3 pixels.
 composer: Opus 5.5
 tables: [expected]

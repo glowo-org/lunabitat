@@ -4,7 +4,7 @@ subject: linalg
 rating: 1400
 tags: [linear-algebra, features, motion]
 similar: [directions-that-stay, again-and-again, two-stretches-at-right-angles, bowl-trough-or-saddle, harris-response]
-skills: [eigenpairs, diagonalization, symmetric-eigen, quadratic-forms, power-iteration]
+skills: [eigenvalues-and-eigenvectors, diagonalization, spectral-theorem, quadratic-forms, power-iteration]
 gist: "Gate of the eigenvalue block, by hand on one patch of a tracker: the eigenvalues and eigenvectors of the warp that takes it from frame to frame, a corner of the patch five frames ahead under a second warp with the same eigenvectors, the unit eigenvectors and a layer of its structure tensor, the matrix, the smallest value and the level ellipse of a matching error, and two steps of power iteration with their Rayleigh quotient."
 composer: Fable 5.2
 reviewer: Opus 5.6

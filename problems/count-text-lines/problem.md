@@ -1,11 +1,11 @@
 ---
 title: Count the Lines of Text
-tier: 2
+subject: bits-and-bobs
 rating: 1300
 libraries: [opencv]
 tags: [pipeline, documents, projection]
 similar: [count-coins, rectangle-sums]
-skills: [projection-profile, noise-rejection]
+skills: [projection-profiles, classical-segmentation-pipelines]
 gist: Count the text lines on noisy synthetic page scans.
 composer: Opus 5.5
 reviewer: Opus 5.5

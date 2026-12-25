@@ -1,10 +1,10 @@
 ---
 title: Binary Opening
-tier: 1
+subject: bits-and-bobs
 rating: 1200
 tags: [morphology, separable]
 similar: [box-filter, median-filter]
-skills: [morphology, separable-filter, border-handling]
+skills: [morphological-operations, separable-filters]
 gist: Open a binary mask (erosion then dilation) with a square element, ignoring positions outside the image.
 composer: Opus 5.5
 tolerance: 0

@@ -3,7 +3,7 @@ title: Bộ lọc tách được tốt nhất
 label_K1: "$K_1$: kernel một lớp gần $K = {{ kernel.K | tex }}$ nhất theo chuẩn Frobenius, từng phần tử một"
 label_err: "$\lVert K - K_1 \rVert_F$: khoảng cách từ $K$ tới $K_1$, một số"
 ---
-Một [bộ lọc (filter)](concept:cross-correlation) có kernel là một lớp (layer), $K = c\,r^\top$, được gọi là **tách được (separable)**. Nó chạy thành hai lượt (pass): lọc mọi hàng của ảnh với $r^\top$, rồi lọc mọi cột của kết quả với $c$. Với kernel 3×3, mỗi điểm ảnh chỉ tốn 6 phép nhân thay vì 9. Với kernel 15×15 của một phép làm mờ (blur), như trong *Separable Gaussian Blur*, con số đó là 30 thay vì 225.
+Một [bộ lọc (filter)](concept:convolution-2d) có kernel là một lớp (layer), $K = c\,r^\top$, được gọi là **tách được (separable)**. Nó chạy thành hai lượt (pass): lọc mọi hàng của ảnh với $r^\top$, rồi lọc mọi cột của kết quả với $c$. Với kernel 3×3, mỗi điểm ảnh chỉ tốn 6 phép nhân thay vì 9. Với kernel 15×15 của một phép làm mờ (blur), như trong *Separable Gaussian Blur*, con số đó là 30 thay vì 225.
 
 Kernel của bạn không phải là một lớp:
 

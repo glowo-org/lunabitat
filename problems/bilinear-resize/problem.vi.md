@@ -2,7 +2,7 @@
 
 ![Điểm ảnh $(1, 3)$ của ảnh ra đến từ $y = 0.4$, $x = 2.3$ trong ảnh vào. Trong bốn điểm ảnh quanh vị trí đó, mỗi điểm có trọng số bằng diện tích phần cùng màu với nó, nằm ở phía bên kia vị trí này.](figure:four_weights)
 
-Bài này dùng quy ước [tâm lệch nửa điểm ảnh (half-pixel centre)](concept:pixel-centres), như `INTER_LINEAR` của OpenCV và `align_corners=False` của PyTorch. Với ảnh vào kích thước `(H, W)` và ảnh ra kích thước `(out_h, out_w)`, điểm ảnh $(i, j)$ của ảnh ra ứng với vị trí sau trong ảnh vào:
+Bài này dùng quy ước [tâm lệch nửa điểm ảnh (half-pixel centre)](concept:image-resizing), như `INTER_LINEAR` của OpenCV và `align_corners=False` của PyTorch. Với ảnh vào kích thước `(H, W)` và ảnh ra kích thước `(out_h, out_w)`, điểm ảnh $(i, j)$ của ảnh ra ứng với vị trí sau trong ảnh vào:
 
 $$
 y = \operatorname{clip}\!\left(\frac{(i + 0.5)\,H}{\texttt{out\_h}} - 0.5,\ 0,\ H - 1\right)

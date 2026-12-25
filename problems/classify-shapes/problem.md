@@ -1,11 +1,11 @@
 ---
 title: Circle, Square or Triangle
-tier: 2
+subject: bits-and-bobs
 libraries: [opencv]
 rating: 1400
 tags: [pipeline, shape, moments, classification]
 similar: [blob-moments]
-skills: [shape-invariants, image-moments]
+skills: [shape-descriptors]
 gist: Classify filled shapes as circle, square or triangle from invariant shape features (95% accuracy).
 composer: Opus 5.5
 reviewer: Opus 5.6

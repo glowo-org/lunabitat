@@ -1,6 +1,6 @@
 <!--
 	A window that steps over a small image, beside the array of windows with its place in it
-	(shorts/sliding-windows).
+	(shorts/sliding-window-views).
 	Config (judge/draw.py Widget "sliding-window"): size [rows, columns] of the image; k, s to start with;
 	at [i, j], the window shown first; k_range, s_range [smallest, largest]; labels { k, s, image, windows,
 	window, rows, columns, down, across, to, start, outside, reset, hint }

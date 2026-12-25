@@ -1,6 +1,6 @@
 ---
 title: Distance Transform
-tier: 1
+subject: bits-and-bobs
 rating: 1800
 tags: [morphology, separable, geometry]
 similar: [binary-opening, connected-components]

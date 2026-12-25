@@ -42,4 +42,4 @@ Raw, $q$ is the height of the line at $x = 0$, ${{ k3.t }}$ pixels away from you
 
 ## What to practise next
 
-You can now say how much a matrix lets an error grow, where that comes from, and when it can be repaired. That was the last skill of this block. Its gate, *One Window, Factored*, comes next.
+You can now say how much a matrix lets an error grow, where that comes from, and when it can be repaired. The gate of this block, *One Window, Factored*, comes next.

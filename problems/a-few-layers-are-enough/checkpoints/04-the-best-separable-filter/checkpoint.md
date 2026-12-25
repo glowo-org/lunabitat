@@ -5,7 +5,7 @@ fields: [K1, err]
 label_K1: "$K_1$: the kernel of one layer that is closest to $K = {{ kernel.K | tex }}$ in the Frobenius norm, entry by entry"
 label_err: "$\lVert K - K_1 \rVert_F$: the distance from $K$ to $K_1$, one number"
 ---
-A [filter](concept:cross-correlation) whose kernel is one layer, $K = c\,r^\top$, is **separable**. It runs as two passes: every row of the image is filtered with $r^\top$, then every column of the result with $c$. For a kernel of 3 by 3 that is 6 multiplications for a pixel, not 9. For the 15 by 15 kernel of a blur, as in *Separable Gaussian Blur*, it is 30, not 225.
+A [filter](concept:convolution-2d) whose kernel is one layer, $K = c\,r^\top$, is **separable**. It runs as two passes: every row of the image is filtered with $r^\top$, then every column of the result with $c$. For a kernel of 3 by 3 that is 6 multiplications for a pixel, not 9. For the 15 by 15 kernel of a blur, as in *Separable Gaussian Blur*, it is 30, not 225.
 
 Your kernel is not one layer:
 

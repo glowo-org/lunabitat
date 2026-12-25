@@ -51,8 +51,6 @@ Lỗi hay gặp ở đây là tính cả nghiệm có ${{ second.pin }} = 0$ là
 
 Nếu checkpoint này khó hơn mức đáng lẽ, bài luyện tập dành cho nó là *None, One or a Line of Them*.
 
-## Đã xong khối này
+## Tiếp theo
 
-Khi bài kiểm tra này được chấp nhận, bạn đã hoàn thành khối *Linear systems, inverses and determinants*.
-
-Khối tiếp theo là *Bases, change of basis and orthogonality*, bắt đầu với bài *A Grid of Your Own*. Trong bài đó, $A z + t$ của bài kiểm tra này mang một ý nghĩa khác: $z$ là một địa chỉ trên một lưới nghiêng, các cột của $A$ là các bước đi trên lưới, còn $t$ là điểm xuất phát của lưới.
+Thêm một khung hình, thêm một ma trận: nó chạm tới được những vectơ nào?

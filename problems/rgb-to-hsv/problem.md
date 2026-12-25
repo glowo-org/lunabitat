@@ -1,10 +1,10 @@
 ---
 title: RGB to HSV
-tier: 1
+subject: cv
 rating: 1200
 tags: [color, vectorization]
 similar: [rgb-to-gray]
-skills: [hsv, vector-branches]
+skills: [color-spaces, vectorized-conditionals]
 gist: Convert an RGB image to HSV, hue in degrees.
 composer: Opus 5.5
 samples: [0, 6]

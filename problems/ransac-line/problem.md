@@ -1,10 +1,10 @@
 ---
 title: Robust Line Fitting
-tier: 2
+subject: cv
 rating: 1400
 tags: [pipeline, ransac, robust-estimation, geometry]
 similar: [hough-lines]
-skills: [ransac, total-least-squares]
+skills: [ransac, homogeneous-least-squares]
 gist: Fit a line to 2D points of which 30 to 60% are outliers, within 1 degree.
 composer: Opus 5.5
 reviewer: Opus 5.6

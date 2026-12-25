@@ -1,6 +1,6 @@
 ---
 title: Per-Class Segmentation IoU
-tier: 1
+subject: cv
 rating: 900
 tags: [metrics, segmentation]
 similar: [confusion-matrix, box-iou]

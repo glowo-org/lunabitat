@@ -1,7 +1,7 @@
 """The matrix that projects every vector of the plane onto one direction."""
 KIND = "choice"
 SECONDS = 30
-ALSO = ["transforms-2d"]
+ALSO = ["plane-transformations"]
 COMPOSER = "Opus 5.6"
 REVIEWER = "Opus 5.6"
 COUNT = 10

@@ -17,7 +17,7 @@ Nearly every measurement in vision looks like this: there are more measurements 
 
 The goal of this problem is to find that best answer exactly, by hand, and to see why no other does better. It sounds like a search through endlessly many lines. It is not: the misses of the best line follow one simple rule, and the rule leads straight to it. The same rule works for whatever else you measure. This is **least squares**: the sum of the squared misses is made as small as it can be.
 
-You need the [projection](concept:vector-projection) of *Along the Line and Away from It*, the [transpose](concept:transpose) and the product $D^\top D$ of *Points as Rows*, and the [elimination](concept:elimination) of *Three Matches, One Affine Map*.
+You need the [projection](concept:vector-projection) of *Along the Line and Away from It*, the [transpose](concept:matrix-transpose) and the product $D^\top D$ of *Points as Rows*, and the [elimination](concept:gaussian-elimination) of *Three Matches, One Affine Map*.
 
 What a fit misses a measurement by is its **leftover**: the measured value minus the value the fit gives, in that order. Books and libraries call it a **residual**. Vectors are columns.
 

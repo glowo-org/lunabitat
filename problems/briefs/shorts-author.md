@@ -8,7 +8,7 @@ Read, in this order:
 
 1. `shorts/README.md`: what makes a good question. These are the rules you are judged by.
 2. The docstring at the top of `judge/shorts.py`: the file format, field by field.
-3. These examples: `shorts/integral-image/rectangle-sum.py` (number), `shorts/nms/who-survives.py` (choice with slips worked out per version), `shorts/integral-image/find-the-bug.py` (line of code), `shorts/nms/what-changes-the-result.py` (multi), `shorts/transforms-2d/turn-about-a-point.py` (order).
+3. These examples: `shorts/integral-images/rectangle-sum.py` (number), `shorts/non-maximum-suppression/who-survives.py` (choice with slips worked out per version), `shorts/integral-images/find-the-bug.py` (line of code), `shorts/non-maximum-suppression/what-changes-the-result.py` (multi), `shorts/plane-transformations/turn-about-a-point.py` (order).
 4. The problems where the learner met the four skills, whose definitions and conventions your questions must follow exactly. The files in their `wrong/` folders are typical mistakes, good material for wrong options.
    {Per skill: its problems, with the pages of a multi-step one, and what the skill covers.}
 5. The questions that already touch these skills, so that you do not ask the same thing again: {files}.

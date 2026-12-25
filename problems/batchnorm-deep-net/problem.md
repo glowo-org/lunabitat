@@ -1,10 +1,10 @@
 ---
 title: Batch Normalisation, by Hand and in a Deep Network
-tier: 3
+subject: deep-learning
 rating: 1600
 tags: [learning, cnn]
 similar: [mlp-backprop, conv-backward, linear-to-cnn]
-skills: [normalization-layers, backprop, training-loop, cnn-training]
+skills: [batch-normalization, vanishing-gradients, convolutional-classifiers]
 composer: Fable 5.2
 reviewer: Opus 5.5
 gist: One batch normalisation layer by hand in numpy (training-mode output and the gradients of x, gamma and beta), then a plain 20-layer CNN that stays at chance as PyTorch initialises it and trains with the layer added, handed in as weights with the running statistics folded into a scale and shift per channel (97% within a GPU time budget).

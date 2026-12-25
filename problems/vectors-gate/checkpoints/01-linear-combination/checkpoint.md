@@ -1,7 +1,7 @@
 ---
 title: Linear combination
 kind: answer
-skills: [linear-combination]
+skills: [linear-combinations]
 label_P: "The point $P = A + s\,(B - A) + t\,(C - A)$ for $s = {{ s_tex }}$ and $t = {{ t_tex }}$, with $A = ({{ A | join(', ') }})$, $B = ({{ B | join(', ') }})$ and $C = ({{ C | join(', ') }})$: its $x$, $y$, $z$ coordinates from top to bottom"
 label_s: "The coefficient $s$ of $B - A$ in $P = A + s\,(B - A) + t\,(C - A)$, for $P = ({{ P_tex | join(', ') }})$, $A = ({{ A | join(', ') }})$, $B = ({{ B | join(', ') }})$ and $C = ({{ C | join(', ') }})$"
 label_t: "The coefficient $t$ of $C - A$ in the same equation"

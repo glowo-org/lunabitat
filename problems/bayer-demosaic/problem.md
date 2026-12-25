@@ -1,10 +1,10 @@
 ---
 title: Bilinear Bayer Demosaicing
-tier: 1
+subject: bits-and-bobs
 rating: 1500
 tags: [color, camera, interpolation]
 similar: [conv2d-same]
-skills: [demosaicing, normalized-convolution, cross-correlation]
+skills: [demosaicing, normalized-convolution]
 gist: Rebuild an RGB image from an RGGB Bayer mosaic by weighted averaging of each colour's measured neighbours.
 composer: Opus 5.5
 tolerance: 1e-6

@@ -8,6 +8,6 @@ Dọc theo những hướng được giữ nguyên, một ánh xạ rất dễ �
 
 Mục tiêu của bài này là tìm ra những hướng mà ánh xạ giữ nguyên, chỉ từ ma trận. Khi đã có chúng, bạn chỉ cần vài từ là nói được ánh xạ làm gì: với một phép biến dạng thì đó là hai phép kéo giãn, với một máy ảnh đang quay thì đó là một trục.
 
-Bạn cần biết [định thức (determinant)](concept:matrix-inverse) của ma trận 2x2, như trong *Undoing a Warp*, [không gian null (null space)](concept:rank-nullspace) của một ma trận, như trong *None, One or a Line of Them*, và ma trận của một [phép quay của mặt phẳng](concept:transforms-2d), như trong *Rotation, Scale, Shear, Mirror*. Bạn gõ các số và vectơ vào một biểu mẫu, và mỗi lượt làm bài nhận một bộ số khác. Các phép biến dạng ở đây mạnh hơn trong thực tế nhiều, để bạn tính tay được với các số nguyên nhỏ.
+Bạn cần biết [định thức (determinant)](concept:matrix-inverse) của ma trận 2x2, như trong *Undoing a Warp*, [không gian null (null space)](concept:null-space) của một ma trận, như trong *None, One or a Line of Them*, và ma trận của một [phép quay của mặt phẳng](concept:plane-transformations), như trong *Rotation, Scale, Shear, Mirror*. Bạn gõ các số và vectơ vào một biểu mẫu, và mỗi lượt làm bài nhận một bộ số khác. Các phép biến dạng ở đây mạnh hơn trong thực tế nhiều, để bạn tính tay được với các số nguyên nhỏ.
 
 Vectơ là vectơ cột, và ma trận tác động lên vectơ đứng bên phải nó. Một **hướng (direction)** ở đây là cả một đường thẳng đi qua gốc toạ độ: một mũi tên và mọi bội của nó, kể cả các bội âm. Gõ phân số như `3/4`.

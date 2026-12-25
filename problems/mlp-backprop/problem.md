@@ -1,10 +1,10 @@
 ---
 title: A Hidden Layer by Hand
-tier: 3
+subject: deep-learning
 rating: 1500
 tags: [learning, classification, neural-networks, gradients]
 similar: [linear-to-cnn, conv-backward]
-skills: [backprop, training-loop]
+skills: [backpropagation, layer-gradients, mlp-forward-pass, training-loop]
 gist: Train a 2-H-C ReLU network by hand in numpy (backpropagation, softmax cross-entropy) on interleaved spiral arms and return its weights (97% on hidden points).
 composer: Fable 5.2
 reviewer: Opus 5.5

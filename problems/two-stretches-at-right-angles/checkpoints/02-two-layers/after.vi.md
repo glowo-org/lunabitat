@@ -14,7 +14,7 @@ $$
 M = \lambda_1\, q_1 q_1^\top + \lambda_2\, q_2 q_2^\top
 $$
 
-**Hai phép kéo giãn vuông góc với nhau, và không còn gì khác.** Đặt $q_1$ và $q_2$ vào các cột của một ma trận $Q$, đặt các trị riêng (eigenvalue) lên đường chéo của $\Lambda$, và tổng trên trở thành một tích, $M = Q \Lambda Q^\top$. Đó là $V \Lambda V^{-1}$ của bài *Again and Again*, với một ma trận nghịch đảo (inverse) có sẵn mà không phải tính: $Q$ là [ma trận trực giao (orthogonal matrix)](concept:orthogonal-matrix), nên $Q^{-1} = Q^\top$.
+**Hai phép kéo giãn vuông góc với nhau, và không còn gì khác.** Đặt $q_1$ và $q_2$ vào các cột của một ma trận $Q$, đặt các trị riêng (eigenvalue) lên đường chéo của $\Lambda$, và tổng trên trở thành một tích, $M = Q \Lambda Q^\top$. Đó là $V \Lambda V^{-1}$ của bài *Again and Again*, với một ma trận nghịch đảo (inverse) có sẵn mà không phải tính: $Q$ là [ma trận trực giao (orthogonal matrix)](concept:orthogonal-matrices), nên $Q^{-1} = Q^\top$.
 
 ## Lỗi hay gặp
 
