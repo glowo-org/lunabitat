@@ -1,6 +1,6 @@
 # Bits & Bobs (`bits-and-bobs`)
 
-A drawer of good things that lie on no way. Nothing on the ten maps builds on what is here, so nothing is missed by leaving a group shut; each group is worth some days when one feels like it. There are three kinds. The first five groups are vision without learning and the craft of fast array code: quick to check, close to one's own photos, and good for a day when training a network is too much. The next four are models and methods that every introduction to AI names and no destination asks for: papers and people in the field take them for known. The last one looks at a trained classifier from three sides that its accuracy does not show.
+A drawer of good things that lie on no way. Nothing on the ten maps builds on what is here, so nothing is missed by leaving a group shut; each group is worth some days when one feels like it. There are three kinds. The first five groups are vision without learning and the craft of fast array code: quick to check, close to one's own photos, and good for a day when training a network is too much. The next four are models and methods that every introduction to AI names and no destination asks for: papers and people in the field take them for known. The last two take a model that is already trained: one looks at a classifier from three sides that its accuracy does not show, the other leads a photo back to the noise that a diffusion model would have made it from.
 
 The order means nothing. A skill may build on the maps; the prerequisites say where.
 
@@ -91,3 +91,8 @@ train: on the GPU or the CPU with a small trained network; one step of the gradi
 - adversarial-examples: flip the answer by a change too small to see, one step along the gradient of the input · after: convolutional-classifiers
 - saliency-maps: show which pixels a decision leans on, by gradients or by class activation, and show how such a map can mislead · after: convolutional-classifiers
 - t-sne-and-umap: draw the features of many examples as a map in the plane that keeps neighbors together, and say which distances and cluster sizes in it mean nothing · after: hidden-representations, principal-component-analysis, nearest-neighbors, cross-entropy-and-kl-divergence
+
+### inverting-a-generator — From an image back to its noise
+goal: edit a real photo with a diffusion model and keep what should not change, by first finding the noise that the photo comes from.
+train: a few steps back and forth by hand on points; in code, a photo led to noise and rebuilt, with the error drawn against the number of steps and the strength of guidance.
+- diffusion-inversion: find the noise that leads back to a given image, and see what guidance breaks · after: editing-by-partial-noising, deterministic-sampling
