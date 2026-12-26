@@ -40,4 +40,6 @@ Found on the way: `answers.py` uses a tolerance both absolutely and relative to 
 
 By D-011 each of the rest waits for the problem that needs it. A scored checkpoint without an upper limit takes no more submissions once it is accepted (D-032 opens only problems whose steps lean on each other): asked on 2026-12-26: A, such a step takes submissions until the learner ends the attempt, and the best counts (recommended); B, as it is now. **Not answered yet: do not build A**.
 
+**The owner, 2026-12-26**: whoever masters the skill must be fast; the format takes away what is not thought. It stands in the prompts of the pilots from the second on (`data/drafts/formats-1/1-lessons.md`) and is to go into `compose.md`, `compose-review.md` and `ideas.md`; the reviewers time each checkpoint, also of `ten-times-is-not-enough` once more.
+
 **Then**: rules for each format in `compose.md`, `compose-review.md`, `ideas.md`, `AUTHORING.md` and `verify`, proposed with the first pilot that passed the owner.
