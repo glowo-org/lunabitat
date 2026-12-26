@@ -48,6 +48,9 @@ before the drawing, and `Space.camera(cam)` draws it; in `Space`, `place(..., ax
 a whole line of space within the box; `Space.project` where a point falls; `row(between=["+", "="])`
 a sign per gap. Labels take `\\hat{q}`, `\\bar{x}`, `\\tilde{x}`, `\\vec{v}`.
 Colour as data: `rgb(values, full)` and `grey(v, full)` a fill from numbers, `Plane.swatch(at, size, fill)` a square of it,
+Graphs and chances: `Graph(x, y, size, names, xticks, yticks)` a graph with a scale of its own on each axis;
+`cases(columns)` the square of all that can happen, cut into cases, `strip(parts)` a whole cut into shares, and
+`tree(branches)` a tree of chances in two steps (areas and products belong on after pages).
 `bars(values, title, scale)` a few numbers as bars (R, G, B, or others by `names` and `colors`), with a swatch if asked,
 and `bar_scale(x, y)` the scale that panels in one row share.
 Matrices as grids of cells: `matrix(M, fills=..., dim=..., outline=...)` one on its own drawing,
@@ -437,10 +440,13 @@ class Plane(_Drawing):
             self._label((cx, cy), label, color)
         return self
 
+    def _frame(self) -> tuple[float, float, float, float]:
+        """The frame in pixels: left, top, right, bottom."""
+        return self.pad, self.pad, self.width - self.pad, self.height - self.pad
+
     def _framed(self, shape: str) -> str:
         """The shape, cut at the edge of the frame."""
-        x0, y0 = self.pad, self.pad
-        x1, y1 = self.width - self.pad, self.height - self.pad
+        x0, y0, x1, y1 = self._frame()
         key = hashlib.sha1(f"{shape}{x0}{y0}{x1}{y1}".encode()).hexdigest()[:10]  # stable: same figure, same id
         return (f'<clipPath id="c{key}"><rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}"/>'
                 f'</clipPath><g clip-path="url(#c{key})">{shape}</g>')
@@ -1244,6 +1250,136 @@ def _wrap(text: str, width: float, size: float = 13) -> list[str]:
 
 def row(*drawings, **kw) -> Row:
     return Row(*drawings, **kw)
+
+
+class Graph(Plane):
+    """A graph with a scale of its own on each axis: x from x[0] to x[1] over `size[0]` pixels, y over
+    `size[1]`, with numbers at the ticks and the names of the axes in upright words (`$…$` is maths). Draw
+    on it as on a `Plane`: `curve`, `point`, `segment`, `polygon`, `label`, `note`, `place`. A slope on the
+    page is not the slope of the function: say so where a page speaks of one.
+
+        g = Graph((0, 20), (0, 3), names=("epoch", "loss"), xticks=(0, 5, 10, 15, 20), yticks=(0, 1, 2, 3))
+        g.curve(lambda t: 2.5 * math.exp(-t / 4) + 0.05 * t)
+
+    `lines=False` leaves out the thin lines at the ticks. A tick may be (value, "text")."""
+
+    def __init__(self, x, y, size=(320, 190), *, names=("", ""), xticks=(), yticks=(), lines: bool = True,
+                 title: str | None = None):
+        named = lambda ticks: [t if isinstance(t, tuple) else (t, _fmt(t)) for t in ticks]
+        xticks, yticks = named(xticks), named(yticks)
+        self.left = 12 + max([_text_width(s, 12) for _, s in yticks], default=0)
+        self.top = 26 if names[1] else 10
+        super().__init__(x=x, y=y, scale=1, pad=0, title=title)
+        self.sx, self.sy = size[0] / (x[1] - x[0]), size[1] / (y[1] - y[0])
+        aside = max([_text_width(s, 12) / 2 for v, s in xticks if v == x[1]], default=0)
+        self.width = self.left + size[0] + max(10, aside + 2)
+        self.height = self.top + size[1] + (8 if not xticks else 22) + (18 if names[0] else 0)
+        self.size = size
+        x0, y0, x1, y1 = self._frame()
+        for v, s in xticks:
+            if lines:
+                self.segment((v, y[0]), (v, y[1]), GRID, width=1)
+            self.note((v, y[0]), s, offset=(0, 12))
+        for v, s in yticks:
+            if lines:
+                self.segment((x[0], v), (x[1], v), GRID, width=1)
+            self.note((x[0], v), s, offset=(-7, 0), anchor="end")
+        self.segment((x[0], y[0]), (x[1], y[0]), "gray", width=1.2)
+        self.segment((x[0], y[0]), (x[0], y[1]), "gray", width=1.2)
+        if names[0]:
+            self.note(((x[0] + x[1]) / 2, y[0]), names[0], "ink", offset=(0, 30 if xticks else 14))
+        if names[1]:
+            self.note((x[0], y[1]), names[1], "ink", offset=(-6, -15), anchor="start")
+
+    def px(self, p) -> tuple[float, float]:
+        return self.left + (float(p[0]) - self.x0) * self.sx, self.top + (self.y1 - float(p[1])) * self.sy
+
+    def _frame(self):
+        return self.left, self.top, self.left + self.size[0], self.top + self.size[1]
+
+
+def cases(columns, size=(240, 200), title: str | None = None) -> Plane:
+    """The square of all that can happen, cut into cases: one column for each cause, as wide as its share,
+    and each column cut from the bottom up by the shares within it. Areas are probabilities.
+
+        cases([(0.2, "fog", [(0.6, "A misses", "orange"), (0.4, "", None)]),
+               (0.8, "clear", [(0.05, "", "orange"), (0.95, "", None)])])
+
+    A column is (share, name, parts), a part (share, text, colour), None for an empty one. A text that does
+    not fit into its piece is left out: name it beside the drawing. For after pages: areas can be measured."""
+    W, H = size
+    top = 24
+    f = canvas(W + 2, H + top + 2, title)
+    x = 1.0
+    for share, name, parts in columns:
+        wide = W * float(share)
+        f.note((x + wide / 2, 11), name, "ink")
+        y = top + H
+        for part, text, color in parts:
+            high = H * float(part)
+            corners = [(x, y - high), (x + wide, y - high), (x + wide, y), (x, y)]
+            f.polygon(corners, color or "gray", opacity=0.3 if color else 0.04, stroke=False)
+            f.polygon(corners, "gray", opacity=0, width=1)
+            if text and _text_width(text, 12) + 6 < wide and high > 15:
+                f.note((x + wide / 2, y - high / 2), text, "ink")
+            y -= high
+        x += wide
+    return f
+
+
+def strip(parts, width: float = 600, height: float = 42, title: str | None = None) -> Plane:
+    """A whole as one strip, cut into shares from left to right: parts are (share, name, number, colour), the
+    colour None for a piece that is out, an empty dashed frame of its size. The shares add up to 1."""
+    f = canvas(width + 2, height + 2, title)
+    x = 1.0
+    for share, name, number, color in parts:
+        wide = width * float(share)
+        corners = [(x + 1, 1), (x + wide - 1, 1), (x + wide - 1, 1 + height), (x + 1, 1 + height)]
+        f.polygon(corners, color or "gray", opacity=0.18 if color else 0, width=1, dashed=color is None)
+        if color:
+            for text, at in ((name, -8), (number, 8)):
+                if text and _text_width(text, 12) + 4 < wide:
+                    f.note((x + wide / 2, 1 + height / 2 + at), text, "ink" if at < 0 else color)
+        x += wide
+    return f
+
+
+def tree(branches, title: str | None = None) -> Plane:
+    """A tree of chances in two steps, from left to right. A branch is (chance, name, colour, leaves), a leaf
+    (chance, name, colour, end, colour of the end), where `end` is written behind it: the product along the
+    path, on after pages, or "" on a brief. All are texts.
+
+        tree([("0.2", "fog", "orange", [("0.6", "miss", "orange", "0.2 · 0.6 = 0.12", "green"), …]), …])"""
+    row_, gap = 48, 20
+    leaves = [leaf for *_, group in branches for leaf in group]
+    first = max(_text_width(b[1], 12) for b in branches)
+    second = max(_text_width(leaf[1], 12) for leaf in leaves)
+    ends = max(_text_width(leaf[3], 12) for leaf in leaves)
+    a, b = 128, 128 + first + 16               # the first names stand between a and b
+    c = b + 118                                # the second names start here
+    f = canvas(c + 8 + second + (18 + ends if ends else 0) + 6, row_ * len(leaves) + gap * (len(branches) - 1), title)
+    height, y, root = f.height, 0.0, (10, f.height / 2)
+
+    def limb(p, q, text, color):
+        f.segment(p, q, color, width=2)
+        away = -11 if q[1] <= p[1] else 11     # above a limb that rises, under one that falls
+        f.note(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + away), text, color)
+
+    for chance, name, color, group in branches:
+        mid = y + row_ * len(group) / 2
+        half = _text_width(name, 12) / 2 + 7
+        limb(root, ((a + b) / 2 - half, mid), chance, color)
+        f.note(((a + b) / 2, mid), name, "ink")
+        for share, leaf, tone, end, shade in group:
+            at = y + row_ / 2
+            limb(((a + b) / 2 + half, mid), (c, at), share, tone)
+            f.note((c + 8, at), leaf, "ink", anchor="start")
+            if end:
+                f.note((c + 8 + second + 18, at), end, shade, anchor="start")
+            y += row_
+        y += gap
+    f.point(root, color="gray", r=3)
+    return f
 
 
 def canvas(width: float, height: float, title: str | None = None) -> Plane:
