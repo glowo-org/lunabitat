@@ -91,7 +91,7 @@ def main() -> None:
                 raise TypeError("the function returned None: is a `return` missing?")
             arr = np.asarray(out)
             if arr.dtype == object:
-                raise TypeError(f"output is not a numeric array (got {type(out).__name__})")
+                raise TypeError(f"the output is no array of numbers or of text (got {type(out).__name__})")
             np.save(os.path.join(tests_dir, f"{i}.{suffix}.npy"), arr, allow_pickle=False)
         except BaseException:
             report(test=i, status="error", detail=_tail(traceback.format_exc()))

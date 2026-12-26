@@ -54,6 +54,10 @@ A problem lives in problems/<slug>/:
                  the frontmatter says in how many lines, `max_changed_lines: 2` (judge/edits.py). The
                  editor starts from it, it stands word for word on the page, and verify makes sure
                  that it fails as it is
+    program.py   optional (D-031): the program a problem asks to break. It stands word for word on the
+                 page, and check.py imports it, so that what is judged is what the page shows
+    selfcheck.py optional: errors() -> list of what is wrong, run by verify: whatever else the page
+                 claims and no test sees, such as "it was right on 10,000 random inputs"
     system.py    optional (D-031): the solution plays turn by turn against what this file defines, in
                  the judge's process, out of the solution's reach. A test is then a number of games:
 
@@ -429,7 +433,7 @@ def _import(path: Path, name: str):
 def _fingerprint(problem: dict) -> str:
     h = hashlib.sha256(envs.key_of(problem["python"]).encode())
     h.update(f"timing runs {REF_TIMING_RUNS}".encode())  # how reference times are measured
-    for name in ("gen.py", "ref.py", "problem.md", "checkpoint.md", "check.py", "system.py"):
+    for name in ("gen.py", "ref.py", "problem.md", "checkpoint.md", "check.py", "system.py", "program.py"):
         if (problem["dir"] / name).is_file():
             h.update((problem["dir"] / name).read_bytes())
     if problem["dir"] != PROBLEMS / problem["slug"]:  # a checkpoint: the problem's own frontmatter counts too
@@ -1326,7 +1330,7 @@ def _verify_one(slug: str, k: int) -> bool:
         return _verify_answer(slug, k, problem)
     ok = True
     try:
-        unfit = _edit_errors(problem)
+        unfit = _edit_errors(problem) + _shown_errors(problem) + _own_errors(problem)
         if unfit:
             print(f"{name}: ERROR " + "; ".join(unfit))
             return False
@@ -1347,6 +1351,22 @@ def _verify_one(slug: str, k: int) -> bool:
     return ok
 
 
+def _shown_errors(problem: dict, name: str = "program.py") -> list[str]:
+    """The pages of the step, in every language, that do not show this program of its folder word for word."""
+    program = _read_if(problem["dir"] / name)
+    if program is None:
+        return []
+    page = "checkpoint.md" if (problem["dir"] / "checkpoint.md").is_file() else "problem.md"
+    pages = dict.fromkeys(translated(problem["dir"] / page, lang) for lang in LANGS)
+    return [f"{file.name} does not show {name} word for word" for file in pages if program.strip() not in file.read_text(encoding="utf8")]
+
+
+def _own_errors(problem: dict) -> list[str]:
+    """What the step's own selfcheck.py finds wrong."""
+    file = problem["dir"] / "selfcheck.py"
+    return [str(e) for e in _import(file, f"selfcheck_{problem['key']}").errors()] if file.is_file() else []
+
+
 def _edit_errors(problem: dict) -> list[str]:
     """What is wrong with a step that hands out a program (base.py): the page must show it word for word in
     every language, it must fail as it is, and the reference and every wrong solution must keep to the limit,
@@ -1357,10 +1377,7 @@ def _edit_errors(problem: dict) -> list[str]:
     if not str(problem.get("max_changed_lines", "")).isdigit() or int(problem["max_changed_lines"]) < 1:
         return ["base.py needs `max_changed_lines: N` in the frontmatter"]
     out, limit = [], int(problem["max_changed_lines"])
-    page = "checkpoint.md" if (problem["dir"] / "checkpoint.md").is_file() else "problem.md"
-    for file in dict.fromkeys(translated(problem["dir"] / page, lang) for lang in LANGS):
-        if base.strip() not in file.read_text(encoding="utf8"):
-            out.append(f"{file.name} does not show base.py word for word")
+    out += _shown_errors(problem, "base.py")
     for file in [problem["dir"] / "ref.py", *sorted((problem["dir"] / "wrong").glob("*.py"))]:
         why = edits.refusal(base, file.read_text(encoding="utf8"), limit)
         if why:
