@@ -15,4 +15,6 @@ updated: 2026-12-26
 3. **The check** `problems/briefs/tools/brief.py`: `map` fails when a guide or a prompt is not in the table, or the table names a file that is gone (also in CI); `fill` writes a prompt from an approved text, with its additions set apart; `check` says of a prompt what it changes of the approved text, before it is sent.
 4. **Less to read**: the lines proposed for the briefs, spread over W-026, become one proposal the owner answers once; W-026 and W-029 keep only what is next.
 
-**Done**: (nothing yet)
+**Done**: 1 (six prompts and five tools moved into `problems/briefs/`), 2 and 3 (table, `brief.py`, a CI step), 4 (D-033 is the one proposal; W-026 a third shorter, W-029 without what is built).
+
+**Left**: the owner's answer to D-033; and whether the check also runs by itself inside Claude Code: a hook in `.claude/settings.json` that refuses to start an agent whose prompt file names no approved text, and shows the table's state when a session starts. That is a standing setting, so only with their yes.
