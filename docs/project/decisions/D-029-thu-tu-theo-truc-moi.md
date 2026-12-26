@@ -22,4 +22,4 @@ updated: 2026-12-26
 
 **Hỏi riêng sau**: khối nào soạn đầu tiên (D-024 bản viết lại); trang Hôm nay, phần của D-019 chưa làm.
 
-**Owner chọn**: A (2026-12-26).
+**Owner chọn**: A (2026-12-26). Đổi thứ tự ngày 2026-12-26, sau khi bước (2) xong: viết gọn 44 bài CV trước, rồi mới lên ý tưởng cho khối mới.

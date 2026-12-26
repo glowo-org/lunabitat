@@ -4,12 +4,18 @@ subject: bits-and-bobs
 rating: 1600
 tags: [features, lines, voting]
 skills: [hough-transform, grouped-reductions]
+assumes: [grouped-reductions]
 gist: Build the (rho, theta) Hough vote accumulator of an edge map.
 composer: Opus 5.5
+reviewer: Opus 5.6
 tolerance: 0
 samples: [0, 3]
 ---
-The **Hough transform** finds lines by voting. Every line can be written $\rho = x \cos\theta + y \sin\theta$; each edge pixel votes for all $(\rho, \theta)$ lines passing through it, and real lines show up as peaks in the vote table.
+The **Hough transform** finds lines by voting. An edge map marks edge pixels, but does not say which of them lie on one line. So each edge pixel votes for every line through it: pixels of one line all vote for that line, and it shows up as a peak in the vote table. A line with gaps, or in the middle of noise, still collects its votes.
+
+Every line can be written in [normal form](concept:line-normal-form), $\rho = x \cos\theta + y \sin\theta$. For one pixel $(x, y)$, this gives one $\rho$ for each $\theta$: its votes lie on a curve.
+
+![Each edge pixel on the left votes along the curve of its colour on the right. The curves of $A$, $B$ and $C$ meet at one point, the $\theta$ and $\rho$ of their line; the curve of $Q$ passes elsewhere.](figure:votes)
 
 Build the vote table (the accumulator):
 
@@ -37,4 +43,4 @@ acc[:, 1]   # column θ = π/2: one vote each at ρ = 0, 1, 2 (rows 3, 4, 5)
 
 ## Note
 
-Compute $\rho$ for all edge pixels and all angles as one `(P, n_theta)` matrix, then count the votes with `np.add.at` or a single `np.bincount` on flattened `(rho_bin, j)` indices.
+Compute $\rho$ for all edge pixels and all angles as one `(P, n_theta)` matrix, then [count the votes](concept:grouped-reductions) with `np.add.at` or a single `np.bincount` on flattened `(rho_bin, j)` indices.

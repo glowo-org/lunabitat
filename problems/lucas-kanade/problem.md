@@ -5,16 +5,17 @@ rating: 1600
 tags: [motion, gradient, least-squares]
 similar: [harris-response, image-shift]
 skills: [optical-flow, integral-images]
+assumes: [integral-images]
 gist: Optical flow at given points by one Lucas-Kanade step, (0, 0) where the structure tensor's smallest eigenvalue is too small.
 composer: Fable 5.2
-reviewer: Opus 5.5
+reviewer: Opus 5.6
 tolerance: 1e-6
 tl_factor: 7
 tl_min: 1
 tables: [points, expected]
 samples: [0, 2]
 ---
-Between two video frames, where did each point go? That displacement, the **optical flow**, is what trackers, video stabilisers and visual odometry are built on. The Lucas–Kanade method estimates it from gradients alone, with no search.
+Between two video frames, where did each point go? That displacement, the **optical flow**, is what trackers, video stabilisers and visual odometry are built on. The **Lucas–Kanade** method finds a small motion from the gradients alone, with no search. One pixel gives one equation for two unknowns. A window gives many equations, and the matrix of that system says whether the answer can be trusted.
 
 Suppose the patch around a point keeps its brightness while it moves by a small $(u, v)$: $\texttt{frame2}[y + v, x + u] \approx \texttt{frame1}[y, x]$. To first order this gives one equation per pixel, the **brightness constancy** equation
 
@@ -36,19 +37,25 @@ $$
 I_t[y, x] = \texttt{frame2}[y, x] - \texttt{frame1}[y, x]
 $$
 
-One equation cannot give two unknowns. So take every pixel of the $(2r+1) \times (2r+1)$ window centred on the point, assume they all share the same $(u, v)$, and solve their equations by least squares. With $S_{ab}$ the sum of $I_a \cdot I_b$ over the window (every pixel weighs 1), the normal equations are
+One equation is not enough. So take every pixel of the $(2r+1) \times (2r+1)$ window centred on the point, assume they all share the same $(u, v)$, and solve their equations by [least squares](concept:least-squares). With $S_{ab}$ the sum of $I_a \cdot I_b$ over the window (every pixel weighs 1), the normal equations are
 
 $$
 \begin{bmatrix} S_{xx} & S_{xy} \\ S_{xy} & S_{yy} \end{bmatrix} \begin{bmatrix} u \\ v \end{bmatrix} = -\begin{bmatrix} S_{xt} \\ S_{yt} \end{bmatrix}
 $$
 
-The matrix is the structure tensor of `harris-response`, and it decides whether the answer can be trusted. Its smallest eigenvalue is
+More equations help only if they differ. On a straight edge all gradients point the same way, across the edge, so every pixel says the same about $(u, v)$, and the motion along the edge stays unknown. This is the **aperture problem**. Only gradients in two directions, at a corner or in some texture, fix both $u$ and $v$.
+
+![What a small window shows: a shape before a motion (dashed) and after it (gray). On the edge, two different motions give the same picture; on the corner, they do not.](figure:aperture)
+
+The matrix, the window's [structure tensor](concept:structure-tensor), tells these cases apart. Its smallest eigenvalue is
 
 $$
 \lambda_\text{min} = \frac{S_{xx} + S_{yy}}{2} - \sqrt{\left(\frac{S_{xx} - S_{yy}}{2}\right)^2 + S_{xy}^2}
 $$
 
-- If $\lambda_\text{min} < \texttt{min\_eig}$, the window does not pin the motion down: the flow of that point is $(0, 0)$.
+It measures how much the brightness varies inside the window along the direction where it varies least: 0 on a perfect straight edge.
+
+- If $\lambda_\text{min} < \texttt{min\_eig}$, the window does not fix the motion: the flow of that point is $(0, 0)$.
 - Otherwise the flow is the solution $(u, v)$ of the system: one step, no iteration, no pyramid.
 
 ## Task
@@ -80,10 +87,10 @@ frame2 = 2 * (x - 0.5)        # 0.5 pixel to the right... or that and any amount
 solve(frame1, frame2, np.array([[3, 3]]), 1, 1.0)           # [[0, 0]]
 ```
 
-In the first call $I_x = y$, $I_y = x$ and $I_t = -0.5 \cdot y$: every pixel's equation $y \cdot u + x \cdot v = 0.5 \cdot y$ is satisfied by $(0.5, 0)$, and around `(3, 3)` the matrix `[[87, 81], [81, 87]]` has $\lambda_\text{min} = 6 \ge 1$. In the second call $I_x = 2$, $I_y = 0$: the matrix is `[[36, 0], [0, 0]]`, $\lambda_\text{min} = 0$, and no value of $v$ is better than another.
+In the first call $I_x = y$, $I_y = x$ and $I_t = -0.5 \cdot y$: every pixel's equation $y \cdot u + x \cdot v = 0.5 \cdot y$ is satisfied by $(0.5, 0)$, and around `(3, 3)` the matrix `[[87, 81], [81, 87]]` has $\lambda_\text{min} = 6 \ge 1$. In the second call $I_x = 2$, $I_y = 0$: the matrix is `[[36, 0], [0, 0]]`, $\lambda_\text{min} = 0$, and no value of $v$ is better than another: the aperture problem.
 
 ## Note
 
-That second case is the **aperture problem**. Through a small window, a straight edge shows only the part of its motion that is across the edge; sliding along itself changes nothing. Only a window holding gradients in two directions, a corner or some texture, fixes both $u$ and $v$. This is why trackers choose their points with the very same eigenvalue ("good features to track").
+Trackers choose which points to follow with this same eigenvalue ("good features to track").
 
-Summing each point's window in a Python loop is too slow at 400 000 points, and so is gathering every window at once (at $r = 10$ that is 441 values per point). Each of the five sums is a box filter of one whole image, computed with running sums so that its cost does not grow with $r$; the points only have to pick their values out of the result.
+Summing each point's window in a Python loop is too slow at 400 000 points, and so is gathering every window at once (at $r = 10$ that is 441 values per point). Each of the five sums is a box filter of one whole image, computed with [running sums](concept:integral-images) so that its cost does not grow with $r$; the points only have to pick their values out of the result.

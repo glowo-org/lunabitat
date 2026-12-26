@@ -5,15 +5,24 @@ rating: 900
 tags: [integral-image, prefix-sums, vectorization]
 similar: [box-filter]
 skills: [integral-images, fancy-indexing]
+assumes: [fancy-indexing]
+after_ac: [integral-images]
 gist: Answer up to 200 000 rectangle-sum queries on one image.
 composer: Opus 5.5
+reviewer: Opus 5.6
 tolerance: 1e-6
 tables: [rects]
 samples: [0, 1]
 ---
-Answer many "what is the sum of this rectangle?" queries on one image. With a 2D prefix-sum table (an **integral image**), each query costs four lookups whatever the rectangle's size.
+Answer many "what is the sum of this rectangle?" queries on one image. With an **integral image**, each query costs four lookups whatever the rectangle's size.
 
 Each query is $[y_0, x_0, y_1, x_1]$ and asks for the sum of `image[y0:y1, x0:x1]` (half-open, like Python slicing). Empty rectangles ($y_0 = y_1$ or $x_0 = x_1$) sum to 0.
+
+Entry $S[y, x]$ of the table from *Integral Image* is the sum of `image[:y, :x]`, a rectangle that starts at the top-left pixel of the image. A query can start anywhere.
+
+![The query $1, 1, 3, 4$ asks for the green pixels, which sum to 14. One lookup in the table, at $y = 3$, $x = 4$, gives green and blue together: 24.](figure:one_lookup)
+
+Three more lookups leave only the green.
 
 ## Task
 
@@ -35,4 +44,4 @@ solve(image, rects)  # [10, 7, 2, 0]
 
 ## Note
 
-Answer all queries at once with fancy indexing into the table; a Python loop over 200 000 queries is too slow.
+The table is a [2D prefix sum](concept:integral-images). Slicing out every rectangle and summing it is far too slow for 200 000 queries. Even with the table, a Python loop over them is slow: [fancy indexing](concept:fancy-indexing) reads the table for all queries at once.

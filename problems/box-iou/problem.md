@@ -4,15 +4,19 @@ subject: cv
 rating: 800
 tags: [detection, geometry, vectorization]
 skills: [intersection-over-union, broadcasting]
+assumes: [broadcasting]
 gist: Pairwise IoU matrix between two sets of axis-aligned boxes.
 composer: Opus 5.5
+reviewer: Opus 5.6
 tolerance: 1e-6
 tables: [a, b]
 samples: [0, 4]
 ---
-**IoU** (Intersection over Union) measures how much two boxes overlap: the area of their intersection divided by the area of their union. It is the basic yardstick of object detection: it scores predictions, matches predictions to labels, and drives NMS.
+**IoU** (Intersection over Union) measures how much two boxes overlap: the area of their intersection divided by the area of their union. It goes from 0, nothing shared, to 1, the same box. Object detection is built on this one number: it scores predictions, matches predictions to labels, and finds duplicate boxes (NMS).
 
 Each box is $[x_1, y_1, x_2, y_2]$ with $x_1 \le x_2$ and $y_1 \le y_2$ (real coordinates of the top-left and bottom-right corners). The area of a box is $(x_2 - x_1)(y_2 - y_1)$.
+
+![The two pairs of the Example. On the left, the area the boxes share (green) over the area they cover together (purple). On the right, a pair with a gap: both sides of the "intersection" come out as $-3$.](figure:one_seventh)
 
 ## Task
 
@@ -34,4 +38,4 @@ solve(a, b)  # [[0.142857..., 0.0]]  (intersection 1, union 7)
 
 ## Note
 
-When two boxes do not overlap, the width or height of their "intersection" comes out negative. With $N$ and $M$ up to 2000, two Python loops are far too slow: use numpy broadcasting.
+When two boxes do not overlap, the width or height of their "intersection" comes out negative. If both are negative, their product is positive, as if the boxes overlapped. With $N$ and $M$ up to 2000, two Python loops are far too slow: use numpy [broadcasting](concept:broadcasting).

@@ -25,4 +25,9 @@ def tests():
         src = rng.uniform(0, scale, (n, 2))
         dst = project(h, src) + rng.normal(0, noise, (n, 2))
         t.append({"src": src, "dst": dst})
+    # noisy matches close together, far from the origin: only the normalised DLT holds (step 1)
+    rng = np.random.default_rng(101)
+    h = random_h(rng, 3000)
+    src = 1800 + rng.uniform(0, 200, (60, 2))
+    t.append({"src": src, "dst": project(h, src) + rng.normal(0, 1.0, (60, 2))})
     return t

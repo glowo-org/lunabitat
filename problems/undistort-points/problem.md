@@ -7,13 +7,20 @@ similar: [camera-projection, homography-dlt]
 skills: [pinhole-camera]
 gist: Invert the Brown–Conrady lens model (k1, k2, p1, p2, k3) for up to a million pixels, to a millionth of a pixel.
 composer: Fable 5.2
-reviewer: Opus 5.5
+reviewer: Opus 5.6
 samples: [0, 3]
 tl_factor: 10
+after_ac: [fixed-point-iteration]
 ---
-The pinhole model of `camera-projection` draws straight lines as straight lines. A real lens does not: a wide-angle lens bulges the picture like a barrel, a long lens pinches it like a pincushion. Calibration measures that bending as five numbers, and every geometric method downstream (homographies, triangulation, pose) expects it to have been undone first.
+The pinhole model of *Pinhole Camera Projection* draws straight lines as straight lines. A real lens does not: a wide-angle lens bulges the picture like a barrel, a long lens pinches it like a pincushion. Calibration measures that bending as five numbers, and every geometric method downstream (homographies, triangulation, pose) expects it to have been undone first.
 
-The **Brown–Conrady model**, exactly as OpenCV defines it, goes forwards: from the ideal pixel $(u, v)$, where a perfect pinhole camera would see a point, to the distorted pixel $(u_d, v_d)$, where the lens really puts it. It works on *normalised* coordinates, so the pixel passes through $K$ on the way in and on the way out:
+But the model behind these numbers only goes forwards, from where a point should be to where the lens puts it. Here you go backwards. There is no formula for that, so you approach the answer step by step.
+
+The **Brown–Conrady model**, exactly as OpenCV defines it, takes the ideal pixel $(u, v)$, where a perfect pinhole camera would see a point, to the distorted pixel $(u_d, v_d)$, where the lens really puts it.
+
+![The lens of the Example bends the gray grid of straight lines into the blue one. You get $(98, 104)$ and must find $(110, 120)$.](figure:grid)
+
+The model works on [normalised coordinates](concept:camera-intrinsics), so the pixel passes through $K$ on the way in and on the way out:
 
 $$
 x = \frac{u - c_x}{f_x} \qquad y = \frac{v - c_y}{f_y}
@@ -41,7 +48,7 @@ $$
 
 $K = \begin{bmatrix} f_x & 0 & c_x \\ 0 & f_y & c_y \\ 0 & 0 & 1 \end{bmatrix}$, without skew. $k_1, k_2, k_3$ are the radial coefficients (a negative $k_1$ makes a barrel), $p_1, p_2$ the tangential ones (a lens not quite parallel to the sensor). They come in OpenCV's order, with $k_3$ last: `dist = [k1, k2, p1, p2, k3]`.
 
-You get the distorted pixels, the ones measured in the photo, and must return the ideal ones. The model is a polynomial of degree 7 in $x$ and $y$: its inverse has no formula, so the answer has to be approached step by step.
+You get the distorted pixels, the ones measured in the photo, and must return the ideal ones. The model is a polynomial of degree 7 in $x$ and $y$, which is why its inverse has no formula.
 
 ## Task
 
@@ -76,6 +83,6 @@ Check the last one forwards: $(110, 120)$ normalises to $(0.6, 0.8)$, so $r^2 = 
 
 ## Note
 
-- OpenCV's `undistortPoints` turns the forward model around, $x = (x_d - \text{tangential part}) / \mathrm{radial}$, with the right-hand side computed from the current guess of $(x, y)$, starting at $(x_d, y_d)$, and repeats. Every round shrinks the error by a factor that depends on the lens: on the strong lenses here (barrel or pincushion) it only about halves. OpenCV ran 5 rounds for years. How many take 100 px down to $10^{-6}$? Each round is a pass over every point, so stop when a round no longer moves anything rather than after a fixed count: a mild lens needs few rounds, a strong one many. The size of the last step is not the error that is left: when a round only halves the error, what remains is about as large as the step. Stop well below $10^{-6}$ px.
-- Newton's method on the two equations gets there in a handful of rounds, for the price of a 2×2 Jacobian.
-- Distorting once more with `−dist` is a popular shortcut. It is only the first-order term of the inverse.
+- [Fixed-point iteration](concept:fixed-point-iteration), which OpenCV's `undistortPoints` uses, and Newton's method both solve this. Newton's method needs far fewer rounds, but each one costs more.
+- Stop when no point moves more than $10^{-9}$ px in a round, not after a fixed number of rounds: a mild lens needs few, a strong one many. The last step is not the error that is left: if each round only halves the error, what is left is as large as the last step, and if the rounds are slower, it is larger.
+- Distorting once more with `-dist` is a popular shortcut, but only a first approximation of the inverse.

@@ -5,13 +5,14 @@ rating: 1700
 tags: [cnn, convolution, gradients, vectorization]
 similar: [conv2d-same, max-pool, linear-to-cnn]
 skills: [convolution-layer, sliding-window-views]
+assumes: [sliding-window-views]
 gist: Gradients of a loss with respect to the input, weights and bias of a strided, zero-padded convolution layer, given the gradient of its output.
 composer: Fable 5.2
-reviewer: Opus 5.5
+reviewer: Opus 5.6
 tl_factor: 15
 samples: [0, 1, 25]
 ---
-When PyTorch runs `loss.backward()`, every layer is handed the gradient of the loss with respect to its **output** and has to answer with two things: the gradient with respect to its **parameters**, which the optimiser uses, and the gradient with respect to its **input**, which goes to the layer before it. For a fully connected layer each of them is one matrix product. This problem asks the same of the layer every vision network is built from, where one weight touches many pixels and one pixel feeds many outputs.
+When PyTorch runs `loss.backward()`, every layer is handed the gradient of the loss with respect to its **output**. It has to answer with two things: the gradient with respect to its **parameters**, which the optimiser uses, and the gradient with respect to its **input**, which goes to the layer before it. For a fully connected layer each of them is one matrix product. In a convolution layer one weight touches many pixels, and one pixel feeds many outputs. So what comes back to a weight or a pixel is a sum over all the products it took part in.
 
 The layer is PyTorch's `Conv2d`: a cross-correlation (the kernel is not flipped) with a stride $s$ and a zero padding $p$. Its input `x` has shape `(N, C_in, H, W)`, its weights `w` have shape `(C_out, C_in, k, k)` and its bias `b` has shape `(C_out,)`. Let `xp` be `x` with $p$ rows of zeros added above and below every image and $p$ columns of zeros added left and right of it. The forward pass is
 
@@ -25,13 +26,17 @@ $$
 H_\text{out} = \left\lfloor \frac{H + 2p - k}{s} \right\rfloor + 1 \qquad W_\text{out} = \left\lfloor \frac{W + 2p - k}{s} \right\rfloor + 1
 $$
 
-Only windows that lie completely inside `xp` are used. When $s$ does not divide $H + 2p - k$, the last rows of `xp` are in no window at all, and likewise for the columns.
+Only [windows](concept:sliding-window-views) that lie completely inside `xp` are used. When $s$ does not divide $H + 2p - k$, the last rows of `xp` are in no window at all, and likewise for the columns.
 
 The rest of the network turns `y` into one number, the loss $L$. You are not told how, only what backpropagation has brought to this layer: $\texttt{dy}[n, o, i, j] = \partial L / \partial y[n, o, i, j]$, an array of the shape of `y`. Compute the three gradients the layer owes:
 
 - $\texttt{dx} = \partial L / \partial x$, of the shape of `x`;
 - $\texttt{dw} = \partial L / \partial w$, of the shape of `w`;
 - $\texttt{db} = \partial L / \partial b$, of the shape of `b`.
+
+Every output is a bias plus a sum of products, each a weight times a pixel. By the [chain rule](concept:multivariable-chain-rule), each product sends one share back to its weight and one to its pixel, and the shares add up.
+
+![The first Example below. The middle pixel (blue) lies in all four windows (purple). Each window sends back its $\texttt{dy}$ times the weight on that pixel, and the four shares add up to 9.](figure:shares)
 
 ## Task
 
@@ -60,7 +65,7 @@ solve(x, w, b, 1, 0, dy)
 # returned as [1, 4, 4, 3, 9, 6, 0, -3, -4, 37, 47, 67, 77, 10]
 ```
 
-The four 2×2 windows overlap. The middle pixel (the 5) is in all of them: as the bottom-right entry of the first window, then bottom-left, top-right and top-left, so $\texttt{dx}[0, 0, 1, 1] = 1 \cdot (-1) + 2 \cdot 0 + 3 \cdot 2 + 4 \cdot 1 = 9$. The weight `w[0, 0, 0, 0]` multiplies the top-left pixel of every window: $\texttt{dw}[0, 0, 0, 0] = 1 \cdot 1 + 2 \cdot 2 + 3 \cdot 4 + 4 \cdot 5 = 37$.
+The 9 in the middle of `dx` is the sum in the figure. The weight `w[0, 0, 0, 0]` multiplies the top-left pixel of every window: $\texttt{dw}[0, 0, 0, 0] = 1 \cdot 1 + 2 \cdot 2 + 3 \cdot 4 + 4 \cdot 5 = 37$.
 
 ```python
 x = np.array([[[[1.0, 2.0, 3.0, 4.0, 5.0]]]])   # one row of five pixels
@@ -76,8 +81,6 @@ The third sample is a small picture going through a stride-2 layer with two 3×3
 
 ## Note
 
-- **One product at a time.** `y[n, o, i, j]` contains the product $w[o, c, u, v] \cdot \texttt{xp}[n,\ c,\ i \cdot s + u,\ j \cdot s + v]$. By the chain rule this one product sends `dy[n, o, i, j]` times the pixel to `dw[o, c, u, v]`, and `dy[n, o, i, j]` times the weight to the gradient of that pixel of `xp`. A weight or a pixel that is in many products collects the sum of what they send. Everything else is bookkeeping, and doing it without visiting the products one by one.
-- **im2col.** Copy every window of `xp` into one row of a matrix `cols`. The forward pass becomes one matrix product, and you know the backward pass of a matrix product. What remains is **col2im**: handing each row's gradient back to the pixels its window was cut from. Windows overlap when $k > s$, so a pixel gets a share from several rows and the shares add up. Written with `=`, only the last one survives.
-- **Loops.** A Python loop over the windows is too slow: there can be a million of them. Loop over the $k \times k$ offsets inside the window instead, as in Max Pooling: the pixels that all windows read at one offset $(u, v)$ form one strided slice of `xp`, and a slice can be written to as well as read.
-- **What `dx` is.** For $s = 1$, `dx` is again a correlation: of `dy`, zero-padded by $k - 1 - p$, with the kernel rotated by 180° and its two channel axes swapped. For $s > 1$ the same holds once $s - 1$ zeros are put between neighbouring entries of `dy` and, when the stride left rows or columns over, as many extra zeros below and to the right (`ConvTranspose2d` calls them `output_padding`). This is the operation `ConvTranspose2d` computes, which is where its name comes from. With $k = 3$ and $s = 2$ a pixel away from the border lies in 1, 2 or 4 windows depending on whether its coordinates are odd or even: the grid you can see in `dx` of the third sample, and the reason images made by transposed convolutions tend to show checkerboard patterns.
-- **Check before you submit.** A gradient can be tested without knowing the answer. Take $L = \sum y \cdot \texttt{dy}$ for your fixed `dy`, so that $\partial L / \partial y$ is exactly `dy`. Add a small $\varepsilon$ to one entry of `x` or `w`, subtract it, compute $L$ both times with a plain forward pass, and compare $\dfrac{L_+ - L_-}{2\varepsilon}$ with your entry of `dx` or `dw`.
+- A Python loop over the windows is too slow: there can be a million of them. The usual way to do the work with matrix products is called **im2col**; the reverse step, for `dx`, is **col2im**.
+- The step from `dy` to `dx` is also a layer of its own, the **transposed convolution** (`ConvTranspose2d` in PyTorch).
+- **Check before you submit.** A [finite-difference check](concept:finite-difference-check) tests a gradient without knowing the answer. Take $L = \sum y \cdot \texttt{dy}$ with `dy` fixed, so that $\partial L / \partial y$ is exactly `dy`. Add a small $\varepsilon$ to one entry of `x`, `w` or `b`, then subtract it instead, and compute $L$ both times with a plain forward pass. $\dfrac{L_+ - L_-}{2\varepsilon}$ must agree with your gradient for that entry.

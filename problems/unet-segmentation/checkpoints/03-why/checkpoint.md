@@ -39,4 +39,4 @@ Reason from sizes wherever you can: how many pixels one cell of a map covers, ho
 
 ## Form
 
-Plain prose in your own words, about 150 to 400 words. No code is needed. The submit page shows the criteria and their points; the result quotes the passage of your answer that earned each one.
+Plain prose in your own words, about 150 to 400 words. No code is needed. The result quotes the passage of your answer that earned each point.

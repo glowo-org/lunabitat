@@ -7,14 +7,14 @@ similar: [linear-to-cnn, conv-backward]
 skills: [backpropagation, layer-gradients, mlp-forward-pass, training-loop]
 gist: Train a 2-H-C ReLU network by hand in numpy (backpropagation, softmax cross-entropy) on interleaved spiral arms and return its weights (97% on hidden points).
 composer: Fable 5.2
-reviewer: Opus 5.5
+reviewer: Opus 5.6
 samples: [0]
 sample_expected: false
 time_budget: 60
 ---
-A linear classifier cuts its input space with straight lines, and most classes worth telling apart are not laid out that way. Every network you will meet answers with the same two ideas: put a **hidden layer** with a nonlinearity between the input and the scores, and train all the layers together by **backpropagation**, the chain rule applied layer by layer from the loss back to the first weight. PyTorch will do the second part for you from now on. Do it by hand once, on the smallest network that needs it, and `loss.backward()` stops being magic.
+A linear classifier cuts its input space with straight lines, and most classes worth telling apart are not laid out that way. Every network you will meet answers with the same two ideas: put a **hidden layer** with a nonlinearity between the input and the scores, and train all the layers together by **backpropagation**, the [chain rule](concept:multivariable-chain-rule) applied layer by layer from the loss back to the first weight. PyTorch will do the second part for you from now on. Do it by hand once, on the smallest network that needs it, and you know what `loss.backward()` does.
 
-The data are points of the plane, each belonging to one of $C$ classes. The classes are the arms of a spiral: every arm starts near the centre and winds 1¼ turns around the others out to radius 1, and the points are scattered a little around their arm. No straight line has one arm on one side and the rest on the other: softmax regression on the two coordinates gets about half of a 3-arm spiral right, and less with more arms. The sample's drawing shows its regions.
+The data are points of the plane, each belonging to one of $C$ classes. The classes are the arms of a spiral: every arm starts near the centre and winds 1¼ turns around the others out to radius 1, and the points are scattered a little around their arm. Straight lines cannot separate them: softmax regression on the two coordinates gets about half of a 3-arm spiral right, and less with more arms. The sample's drawing shows its regions.
 
 The network has $H$ hidden units. Its parameters are $W_1$ of shape `(2, H)`, $b_1$ of shape `(H,)`, $W_2$ of shape `(H, C)` and $b_2$ of shape `(C,)`. For a point $x$ (two numbers):
 
@@ -22,7 +22,9 @@ The network has $H$ hidden units. Its parameters are $W_1$ of shape `(2, H)`, $b
 - the output layer computes the **scores** $z = h W_2 + b_2$, one per class; the predicted class is $\operatorname{argmax}(z)$;
 - **softmax** turns the scores into probabilities, $p[k] = \exp(z[k]) / \sum_j \exp(z[j])$, and the **cross-entropy** loss of a point whose true class is $y$ is $-\log p[y]$. The loss of a set of points is the mean over the points.
 
-Start from random weights and move all four arrays, step after step, a little way against the gradient of the loss. Derive the four gradients yourself and write the loop.
+Start from random weights and move all four arrays, step after step, [a little way against the gradient](concept:stochastic-gradient-descent) of the loss. For the gradients, walk the forward pass backwards, one line at a time. Each line receives the gradient with respect to its output, and gives two: the one with respect to its parameters, which moves them, and the one with respect to its input, which goes to the line before it. (A line without parameters, such as the ReLU, gives only the second.) A gradient has the shape of the thing it is the gradient of. Derive the four gradients yourself and write the loop.
+
+![The point of the Example below: its values in black, and in orange the gradient of the loss $L$ with respect to each of them, on its way back. The third unit is off, so nothing gets past its ReLU, in either direction.](figure:network)
 
 ## Task
 
@@ -77,9 +79,10 @@ The third hidden unit is off for this point ($a = -0.5$). It sends nothing forwa
 
 ## Note
 
-- Backpropagation is bookkeeping: walk the forward pass backwards, one line at a time. Each line owes you two things: the gradient with respect to the parameters it uses, and the gradient with respect to its input, which you hand to the line before it. The walk starts at the scores, where the gradient of one point's loss is $p - \operatorname{onehot}(y)$, as in softmax regression. A gradient has the shape of the thing it is the gradient of, and often the shapes fit together in only one way.
-- Check your gradients before you train anything. Nudge one weight by $\varepsilon = 10^{-5}$ up and down and compare $(L(w + \varepsilon) - L(w - \varepsilon)) / 2\varepsilon$ with your gradient for that weight: they must agree to many digits. A backward pass that is a little wrong still brings the loss down for a while, so the loss curve will not tell you.
-- Softmax regression could start from zeros. This network cannot: work out the four gradients when every weight is zero. And two hidden units that start equal stay equal for ever. The line along which unit $j$ switches on is `x @ W1[:, j] + b1[j] = 0`; a good start has those lines crossing the region where the points are, in many directions.
+- The walk starts at the scores, where the gradient of one point's loss is $p - \operatorname{onehot}(y)$, as in softmax regression.
+- **Check your gradients before you train anything**, against [finite differences](concept:finite-difference-check): they must agree to many digits. A backward pass that is a little wrong still brings the loss down for a while, so the loss curve will not tell you.
+- Softmax regression could start from zeros. This network cannot: work out the four gradients when every weight is zero. And two hidden units that start equal stay equal for ever.
 - `exp` overflows on large scores; softmax does not change when you subtract the same number from all the scores of a point. If the loss turns into `nan` all the same, look at the learning rate, and at whether your gradient is the mean over the batch or the sum.
-- This loss has plateaus. Small random batches, a learning rate that shrinks towards the end, and far more steps than softmax regression needed (tens of thousands) is a setup that works; momentum helps. A network stuck at 90 or 96% is more often undertrained than wrong, once its gradients have passed the check above. The reference trains for under a second per test on a desktop and scores 99%. Leave weight decay out: the loss above has none, and even the 1e-3 of well-known course notes holds this network near 90%.
-- The result page draws the sample test: the region your network gives to each class, the test points that fall in the wrong one, and the line of every hidden unit. The border between two regions can only bend where it crosses one of those lines. Look at where training has moved them.
+- This loss has plateaus. A network stuck at 90 or 96% is more often undertrained than wrong, once its gradients have passed the check. Small random batches, a learning rate that shrinks towards the end and tens of thousands of steps are enough; momentum helps. The reference trains for under a second per test on a desktop and scores 99%.
+- Leave weight decay out: the loss above has none, and even a decay of 1e-3 holds this network near 90%.
+- The result page draws the regions of your network and the line where each hidden unit switches on. The border between two regions can only bend where it crosses one of those lines.

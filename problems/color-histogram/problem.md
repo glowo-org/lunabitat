@@ -4,14 +4,18 @@ subject: cv
 rating: 800
 tags: [color, histogram, vectorization]
 skills: [histograms-and-tone-curves, grouped-reductions]
+after_ac: [grouped-reductions]
 gist: Per-channel histogram of a uint8 RGB image with a given number of bins that need not divide 256.
 composer: Opus 5.5
+reviewer: Opus 5.6
 tolerance: 0
 samples: [0, 7]
 ---
-A colour histogram is one of the oldest image descriptors: crude, but enough to find similar photos or track an object by its colours.
+A **colour histogram** describes an image by counting: which values occur in each channel, and how often, no matter where. It is one of the oldest image descriptors: crude, but enough to find similar photos or track an object by its colours.
 
 Split each of the three channels into `bins` equal ranges and count the pixels in each. A value `v` (0–255) falls into bin `v * bins // 256`.
+
+![Two pictures of the same 25 pixels, counted with 4 bins. Each pixel adds one square of its colour to each histogram, wherever it lies, so both pictures have the same three histograms.](figure:same_counts)
 
 ## Task
 
@@ -35,3 +39,5 @@ solve(image, 4)
 ## Note
 
 `bins` does not have to divide 256: with `bins = 3`, the bins hold 86, 85 and 85 values. Use the formula above rather than a fixed bin width.
+
+With up to 256 bins, going over the image once per bin is too slow. One [scatter-add](concept:grouped-reductions) counts a whole channel.

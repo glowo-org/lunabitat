@@ -7,12 +7,12 @@ similar: [classify-shapes, max-pool]
 skills: [convolutional-classifiers, softmax-regression, training-loop, data-augmentation, overfitting]
 gist: Softmax regression by hand in numpy on centred glyphs (95%), then a small CNN in PyTorch on glyphs placed anywhere among clutter (97% within a GPU time budget).
 composer: Fable 5.2
-reviewer: Opus 5.5
+reviewer: Opus 5.6
 ---
-Every vision model you will read about convolves. This problem lets you find out why, by first building the model that does not.
+Almost every vision model you will read about convolves. This problem lets you find out why, by first building the model that does not.
 
-Each picture shows one of ten **glyphs**: a plus, a cross, a ring, a square, a triangle, two bars lying, two bars standing, an arrow pointing up, an arrow pointing right, a corner. They are bright strokes on a darker background, and no two drawings are alike: the size, the stroke width, the brightness and the contrast vary, the glyph is turned by up to 12° either way, the light falls unevenly across the picture, and there is sensor noise.
+Each picture shows one of ten **glyphs**: a plus, a cross, a ring, a square, a triangle, two bars lying, two bars standing, an arrow pointing up, an arrow pointing right, a corner. They are bright strokes on a darker background. Size, stroke width, brightness and contrast vary, the glyph is turned by up to 12° either way, the light is uneven, and there is sensor noise.
 
-You train classifiers for these pictures, within a time budget, and each has to reach an accuracy bar on pictures it has not seen.
+The goal is to know what convolving changes: whether one weight learns something about one pixel, or about a stroke wherever it lies.
 
-The class ids `0..9` are dealt to the ten glyphs anew in every test, so a model has to be trained on the pictures it is handed.
+You train within a time budget, up to an accuracy bar on unseen pictures. The class ids `0..9` are dealt to the glyphs anew in every test, so train on the pictures you are handed.

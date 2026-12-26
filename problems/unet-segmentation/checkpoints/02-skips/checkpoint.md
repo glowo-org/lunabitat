@@ -28,11 +28,9 @@ A wire is 1 or 2 pixels wide. How wide is one cell of your bottleneck?
 
 <!-- page -->
 
-If you ran the experiment, you saw it. Trained on these scenes, the reference of checkpoint 1 still gets an IoU of 0.95 on discs. It gets 0.59 on wires and 0.48 on specks, and its mean is 0.80. Its wires wobble and break, many specks are missing, and the points of its stars are still rounded.
+If you ran the experiment, you saw it. Trained on these scenes, the reference of checkpoint 1 still gets an IoU of 0.95 on discs. It gets 0.59 on wires and 0.48 on specks, and its mean is 0.80. Its wires wobble and break, and many specks are missing.
 
-The brief of checkpoint 1 named two needs, and pooling serves only one of them. Three pools let a cell of the 8×8 bottleneck see the whole scene, enough to know *what* is there. They also leave that cell standing for a patch of 8×8 pixels, and the decoder has to draw a stroke one pixel wide through that patch from a description. It mostly knows there is a wire; it no longer knows *exactly where*.
-
-Pooling less is a poor way out. Every pool you drop gives back some of the "where" and takes away some of the "what"; on these small scenes it can be pushed over the bar with several times the computing, but networks for real photographs need far more pooling than this one, not less: there, a thing can be hundreds of pixels across.
+The decoder has to draw a stroke one pixel wide through a patch of 8×8 pixels, from a description. It mostly knows there is a wire; it no longer knows *exactly where*. Pooling less is a poor way out: every pool you drop gives back some of the "where" and takes away some of the "what".
 
 So keep the encoder as it is, three pools and all. The exact "where" was never missing from your network: the first block of the encoder computes it, at 64×64, before anything is pooled. That block just has no idea what it is looking at. The bottleneck knows what, and the first block knows where. **Change the network so that the decoder has both.**
 
@@ -56,7 +54,7 @@ The IoU of each class is taken over the 200 test scenes of a test together, as i
 
 ## Note
 
-- Nothing has to be computed twice, and nothing new has to be learnt, to hand the decoder a finer map: the encoder made one of every size on its way down. `torch.cat([a, b], dim=1)` joins two maps of the same height and width along the channel axis; the convolution that takes the result then needs as many input channels as `a` and `b` have together.
-- The reference is the reference of checkpoint 1 with three such lines added, trained for 60 epochs instead of 40: about 25 seconds per test on an idle GPU. It scores about 0.985. The bar is high on purpose: the outlines have to be right, not roughly right. At 30 epochs the same network scores about 0.97; at 20, about 0.95, below the bar.
-- Specks are under one percent of the pixels, and a network that never says "speck" loses almost nothing on the loss. It is the last class to be learnt: with too small a network or too short a training its IoU can sit at 0 while everything else looks finished. If the judge's message shows that, train longer before you doubt the design.
+- Nothing has to be computed twice to hand the decoder a finer map: the encoder made one of every size on its way down. `torch.cat([a, b], dim=1)` joins two maps of the same height and width along the channel axis; the convolution that takes the result then needs as many input channels as `a` and `b` have together.
+- The reference is the reference of checkpoint 1 with three such lines added, trained for 60 epochs instead of 40: about 25 seconds per test on an idle GPU. It scores about 0.985. At 30 epochs it scores about 0.97; at 20, about 0.95, below the bar.
+- Specks are under one percent of the pixels, so they weigh little in the loss and are learnt last: with too small a network or too short a training their IoU can sit at 0 while everything else looks finished. If the judge's message shows that, train longer before you doubt the design.
 - When a submission falls short, the judge's message lists the IoU of every class, and the result page shows the wrong pixels of the test scenes you got most wrong.

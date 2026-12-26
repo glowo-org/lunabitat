@@ -16,4 +16,6 @@ def tests():
         t.append({"image": img})
     # illustrative sample (F-007)
     t.append({"image": demo.rgb()})
+    # a hue a hair below 360, which rounds to 360 itself
+    t.append({"image": np.array([[[1, 0.5, np.nextafter(0.5, 1)]]])})
     return t

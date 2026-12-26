@@ -10,12 +10,7 @@ sample_expected: false
 ---
 Every picture of this checkpoint holds exactly **one** glyph. The answer for a picture is then five numbers: the class of the glyph and the four sides of its box. Train a network that outputs them.
 
-You have built both halves of it before.
-
-- **Which glyph?** In `linear-to-cnn` the class came out of a global pool. A plus is a plus wherever it stands, so the *where* was thrown away on purpose.
-- **Where?** In checkpoint 1 of `keypoint-heatmaps` the coordinates came out of a flattened feature map and linear layers. A global pool keeps no place on purpose: whatever it still knows of the position, it owes to the zero padding at the borders of the picture.
-
-One network can end both ways: the same convolutions, then two heads, one pooled and one flattened, and a loss that adds a classification loss and a regression loss.
+You have built both halves of it before. In *From a Linear Classifier to a CNN* the class came out of a global pool, which throws the *where* away on purpose. In the first step of *Locating Keypoints with a CNN* the coordinates came out of a flattened feature map and linear layers. One network can end both ways: the same convolutions, then two heads, one pooled and one flattened, and a loss that adds a classification loss and a regression loss.
 
 ## Task
 
@@ -43,25 +38,18 @@ The sample's `.npz` also holds the answers for its test pictures, as `_test_boxe
 
 ## Example
 
-The measure, on one box:
-
 ```python
 truth = np.array([20.0, 30.0, 44.0, 50.0])    # 24 wide, 20 high: area 480
 yours = np.array([23.0, 32.0, 47.0, 54.0])    # 24 wide, 22 high: area 528
 ```
 
-They share the rectangle from `(23, 32)` to `(44, 50)`, 21 wide and 18 high: area 378. Together they cover `480 + 528 − 378 = 630`.
-
-$$\mathrm{IoU} = \frac{378}{630} = 0.6$$
-
-With the right class, this picture is right.
+They share an area of $21 \cdot 18 = 378$ and together cover $480 + 528 - 378 = 630$, so the IoU is $378 / 630 = 0.6$. With the right class, this picture is right.
 
 ## Note
 
-- `x` is the column and `y` is the row, while numpy indexes a picture as `image[y, x]`. A network trained on the two in the wrong order learns without complaint and hands back every box mirrored in the diagonal of the picture. Draw a few predictions on their pictures before you trust a number.
+- `x` is the column and `y` is the row, while numpy indexes a picture as `image[y, x]`. A network trained on the two in the wrong order learns without complaint and hands back every box mirrored in the diagonal of the picture.
 - Normalise the pictures before the first layer. Give the network targets of a size its outputs start out with, for example the box in fractions of the picture, and return pixels.
 - The two losses are on different scales. A box loss on fractions of the picture is a few hundredths when the class loss is still above one: weigh it up, or the boxes are learnt last and least.
-- An IoU of 0.5 asks for more than it seems to. Shift a 12×12 box by 2 pixels each way and the IoU is down to 0.53.
 - How much of the map the linear layers get matters. Flattened at 12×12, the reference is right on about half the test pictures. With one more pool before the flatten, at 6×6, it has a quarter of the weights to fit from the same 1000 pictures, and is right on about three in four.
-- The bar is loose on purpose. This checkpoint is about getting a class and a box out of one network, from end to end. The reference takes about 7 seconds per test.
+- The bar is loose on purpose. The reference takes about 7 seconds per test.
 - The result page draws your boxes on the test pictures, the worst first. Look at them even when you pass.

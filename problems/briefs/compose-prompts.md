@@ -2,7 +2,7 @@
 
 Each problem gets these, in this form; only what is said about the problem itself changes. `brief-compose-45.md` and `brief-review-45.md` are `compose.md` and `compose-review.md`, filled in. The ideas file is the one the owner picked from.
 
-## To the composer (Fable, effort high)
+## To the composer (Opus, effort xhigh)
 
 Read `{scratchpad}/brief-compose-45.md` first: it is your brief. You do **phase 1 only**: a fresh Opus agent does the review fixes and the translation later.
 

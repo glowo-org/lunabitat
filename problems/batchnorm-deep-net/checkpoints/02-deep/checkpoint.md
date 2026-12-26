@@ -8,7 +8,7 @@ mem_mb: 6144
 samples: [0]
 sample_expected: false
 ---
-The pictures are the glyphs of `linear-to-cnn`: a plus, a cross, a ring, a square, a triangle, two bars lying, two bars standing, an arrow pointing up, an arrow pointing right, a corner. Each is a drawing in bright strokes on a darker 28×28 canvas. It lies anywhere on the canvas, among 2 to 4 short stray strokes, under uneven light and sensor noise, and no two drawings are alike in size, stroke width, brightness or tilt. There are 4000 training pictures, 400 of each class, and the class ids `0..9` are dealt to the glyphs anew in every test.
+Here you train a network of twenty layers, first without batch normalisation, then with it. The pictures are glyphs like those of *From a Linear Classifier to a CNN*: ten kinds of bright drawing (a plus, a ring, an arrow, …), each anywhere on a darker 28×28 canvas, among a few short stray strokes, under uneven light and noise. There are 4000 training pictures, 400 of each class, and the class ids `0..9` are dealt to the glyphs anew in every test.
 
 ## The network is given
 
@@ -28,42 +28,36 @@ z = f @ W + c                                 # 10 class scores; the prediction 
 - `a[l]` and `b[l]` have shape `(16,)`: after the convolution, every channel is multiplied by a number of its own and has a number of its own added.
 - `W` has shape `(16, 10)` and `c` has shape `(10,)`.
 
-Twenty convolutions in a row with sixteen channels each: 44 730 numbers. Nothing leads around a layer, and there is no normalisation layer anywhere. What you see is the whole network.
+That is 44 730 numbers. Nothing leads around a layer, and there is no normalisation layer anywhere.
 
 ## Try it plain first
 
-Before anything else, build exactly this network in PyTorch and train it the way that has worked before.
+Before anything else, build exactly this network in PyTorch and train it.
 
 - The layers: `nn.Conv2d(c_in, 16, 3, padding=1)` and a ReLU, twenty times, with the two pools, the global max and `nn.Linear(16, 10)`. In the judge's terms `a` is 1 and `b` is the convolution's own bias. Leave the initial weights as PyTorch makes them.
-- The training: the recipe of the reference of `linear-to-cnn`. Scale the pictures as the judge does, take batches of 64, and use `AdamW` with a `OneCycleLR` schedule, here up to a learning rate of 0.01, for 20 epochs. That is a few seconds on a GPU.
+- The training: scale the pictures as the judge does, take batches of 64, and use `AdamW` with a `OneCycleLR` schedule up to a learning rate of 0.01, for 20 epochs. That is a few seconds on a GPU.
 
-Download this checkpoint's sample test: its `.npz` holds the 4000 training pictures and 1000 labelled test pictures (`_test_images`, `_test_labels`) to measure on. Then:
+This checkpoint's sample test, a `.npz` to download, holds the 4000 training pictures and 1000 labelled test pictures (`_test_images`, `_test_labels`) to measure on. Then:
 
 1. Watch the loss from epoch to epoch.
-2. Feed one batch through the untrained network and print, after every layer, how much the layer's output differs from picture to picture: `h.std(dim=0).mean()` for an output `h` of shape `(64, 16, H, W)`.
-3. Change the learning rate by a factor of 10, up and down, and train again. Try plain SGD as well.
-4. Take fourteen of the twenty layers out, keeping two in front of each pool and two after the last, and train those six.
+2. Feed one batch through the untrained network and print, after every layer, how much its output differs from picture to picture: `h.std(dim=0).mean()` for an output `h` of shape `(64, 16, H, W)`.
+3. Take fourteen of the twenty layers out, keeping two in front of each pool and two after the last, and train those six.
 
 <!-- page -->
 
 If you ran the experiment, you saw something like this.
 
-- **The loss does not move.** It sits at 2.303 from the first epoch to the last. That is $\ln 10$, the loss of answering "one in ten" for every picture, and one test picture in ten is what the network gets right.
-- **The pictures stop differing.** After the first layer of the untrained network, its output for one picture differs from its output for another by about 0.2 on average. After the fourth layer it is under 0.01, after the tenth 0.00002, and from the fifteenth on about a millionth, which is where the rounding noise of 32-bit numbers takes over. The numbers themselves are not small: the biases keep them near 0.04. They are just the same for every picture, to four or five digits. The last layer has nothing to classify.
-- **No learning rate cures it.** With SGD, nothing between 0.001 and 1 moves the loss. With AdamW, every run at 0.01 and above ends at one in ten; lower rates sometimes crawl out late, but none comes near a trained network.
-- **Six layers train.** The same layers with the same recipe, six deep instead of twenty, get between 98.0% and 99.6% of the test pictures right.
+- **The loss does not move.** It stays at 2.303, which is $\ln 10$: the loss of answering "one in ten" for every picture.
+- **The pictures stop differing.** In the untrained network, the first layer's output differs from picture to picture by about 0.2 on average. After the fourth layer it is under 0.01, and after the tenth 0.00002. The last layer has nothing to classify.
+- **Six layers train.** The same layers with the same recipe get between 98.0% and 99.6% of the test pictures right.
 
-No single layer is broken. As PyTorch initialises it, each one hands on about a third of the difference between pictures that it receives. Four times in a row that is harmless. Twenty times in a row it is $0.35^{20} \approx 10^{-9}$. The same happens on the way back: the gradient is multiplied by a factor of that kind at every layer, and in the untrained network the gradient of the first layer's weights is millions of times smaller than that of the last layer's. The first layers are told nothing, so they never change, so nothing ever arrives.
+No single layer is broken. As PyTorch initialises it, each one hands on about a third of the difference between pictures that it receives. Four times in a row that is harmless; twenty times in a row it is $0.35^{20} \approx 10^{-9}$. The gradient shrinks in the same way on the way back, so the first layers are told nothing and never change. Another learning rate does not cure that.
 
-A scale that is a little off at every layer, compounded over many layers: that is the trouble a deep network has that a shallow one does not, and it does not end with the first step. Even when the initial weights are chosen so that every layer hands on all of what it gets, training moves them, and nothing keeps the product of twenty factors near 1.
-
-The layer you built in checkpoint 1 does. Whatever the layers in front of it did to a channel, it comes out with mean $\beta$ and standard deviation $|\gamma|$. Put an `nn.BatchNorm2d(16)` between every convolution and its ReLU, change nothing else, and train again.
+What is missing is something that sets the scale again after every layer. Your layer does: whatever came before, a channel leaves it with mean $\beta$ and standard deviation $|\gamma|$. Put an `nn.BatchNorm2d(16)` between every convolution and its ReLU, change nothing else, and train again.
 
 ## Handing it in
 
-The judge's network has no normalisation layers, and it will not grow any. It has `a[l]` and `b[l]`: one multiplication and one addition per channel after every convolution.
-
-That is enough. The second page after checkpoint 1 said what a batch normalisation layer is once the network is *used* rather than trained. Work out what `a[l]` and `b[l]` must be, so that the judge's network computes exactly what your trained network computes in `model.eval()`.
+The judge's network has no normalisation layers. It has `a[l]` and `b[l]`: one multiplication and one addition per channel after every convolution. That is enough. Work out what they must be, so that the judge's network computes exactly what your trained network computes in `model.eval()`.
 
 ## Task
 
@@ -88,10 +82,10 @@ Training on a GPU is not exactly repeatable: the same code scores a few tenths o
 
 ## Note
 
-- An `nn.BatchNorm2d` keeps $\gamma$ as `.weight`, $\beta$ as `.bias`, its record as `.running_mean` and `.running_var`, and $\varepsilon$ as `.eps`.
-- **Check the hand-in before you submit.** Write the judge's forward pass yourself, in numpy or with `F.conv2d`, run it on your flat array for a few hundred of the sample's test pictures, and compare its scores with those of your `model.eval()`. They must agree to four or five digits. If they do and the accuracy is still poor, compare `model.eval()` with `model.train()` on the same pictures.
+- An `nn.BatchNorm2d` keeps $\gamma$ as `.weight`, $\beta$ as `.bias`, its running statistics as `.running_mean` and `.running_var`, and $\varepsilon$ as `.eps`.
 - `nn.Linear(16, 10)` keeps its weights as `(10, 16)`. The judge wants `W` as `(16, 10)`.
-- A convolution in front of a batch normalisation needs no bias (the first page after checkpoint 1 said why). If you keep one, it is part of what `b[l]` has to reproduce (here it barely matters: a bias in front of a normalisation never trains).
-- The reference adds twenty `nn.BatchNorm2d` to the plain network above, drops the biases of its convolutions and changes nothing else: the same optimiser, the same schedule up to 0.01, the same 20 epochs. It takes 4 to 6 seconds per test on an idle GPU and gets about 99.5% of the test pictures right (98.9% in its worst run of nine).
-- **Other ways over the bar.** The judge sees 44 730 numbers and not how you got them, so batch normalisation is not the only way to pass; the pages after this checkpoint put the alternatives side by side. Pass it with the layer you built: half of what this checkpoint has to teach is in the hand-in.
-- The result page draws the sample test: how much the pictures still differ after each of the twenty layers of the network you handed in, and the test pictures it got wrong.
+- A convolution in front of the layer needs no bias. If you keep one, `b[l]` has to reproduce it too.
+- **Check the hand-in before you submit.** Write the judge's forward pass yourself, run it on your flat array for a few hundred of the sample's test pictures, and compare its scores with those of your `model.eval()`. They must agree to four or five digits. If they do and the accuracy is still poor, compare `model.eval()` with `model.train()` on the same pictures.
+- The reference is the plain network above with the twenty layers added and the biases of its convolutions dropped. It takes 4 to 6 seconds per test on an idle GPU and gets about 99.5% of the test pictures right (98.9% in its worst run of nine).
+- The judge sees 44 730 numbers and not how you got them, so there are other ways to pass. Pass it with the layer you built: half of what this checkpoint has to teach is in the hand-in.
+- The result page draws how much the pictures still differ after each of your twenty layers, and the test pictures the network got wrong.
