@@ -2,13 +2,13 @@
 id: W-029
 kind: work
 title: New formats and problems set mid-project
-summary: The direction of D-031 and D-032 turned into a plan; the code notes are checked, the ideas are in, the owner picks the pilots, nothing is built.
+summary: The direction of D-031 and D-032 turned into a plan; the code notes are checked, the owner picked six pilots; the first is being composed, answering on a figure is being built.
 level: tech
-status: blocked
+status: active
 links: [D-031, D-032, D-011, D-018, W-026]
 updated: 2026-12-26
 ---
-**Waits for the owner**: their pick from the list, and how many problems start mid-project (recommended: no fixed share, about one per new block that has a model or data to dissect). No code and no change to an approved brief before that.
+**The owner picked the six pilots below** (2026-12-26), in this order, each approved before the next: "làm trước 6 bài đó". Under way on the branch `claude/new-formats` (local): the first is composed while answering on a figure is built. State: `data/drafts/formats-1/agents.txt`. Open: how many problems start mid-project (recommended: no fixed share, about one per new block that has a model or data to dissect).
 
 **Checked in the code** (2026-12-26)
 - *Break a solution* needs no new code: a scratch problem whose `solve()` returns the input and whose `check.py` validates it and runs the right and the wrong version passed `verify` and `run`. `check()` runs in the judge's own process without a time limit, so the page must bound the size of the input. 283 `wa_*.py` over 72 code steps to draw from.
@@ -18,7 +18,7 @@ updated: 2026-12-26
 - *Files handed out*: only sample `.npz` and `inputs.npz`. To add: a folder of files per checkpoint.
 - *Resubmitting*: `submitToAttempt` takes `a.current` alone, and `passed` counts AC checkpoints from the first. "To run again" can be derived: a later AC of a step that another one uses, newer than that one's AC. `uses:` is not built (R-001).
 
-**Pilots**: the ideas agent (Opus, xhigh, 2026-12-26) listed eighteen problems, three of each kind, numbers tried by script: `data/drafts/ideas-2/ideas.md` (git-ignored; its brief beside it, `ideas.md` with a paragraph on goal, format and setting, which goes into `problems/briefs/` once the owner approves the result). Shown to the owner with four of the orchestrator's own. Recommended, in this order:
+**Pilots**: the ideas agent (Opus, xhigh, 2026-12-26) listed eighteen problems, three of each kind, numbers tried by script: `data/drafts/ideas-2/ideas.md` (git-ignored; its brief beside it, `ideas.md` with a paragraph on goal, format and setting, which goes into `problems/briefs/` once the owner approves the result). Shown to the owner with four of the orchestrator's own. The six, in this order:
 1. `ten-times-is-not-enough` (1200, break a solution): nothing to build.
 2. `downhill-on-a-map` (1100, on a figure): opens `gradients-and-descent`. Its third step judges a point from the learner's own last one: settle that, or give the points, before composing.
 3. `the-change-that-broke-it` (1500, turns, code).
