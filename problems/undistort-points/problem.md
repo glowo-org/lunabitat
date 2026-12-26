@@ -10,7 +10,7 @@ composer: Fable 5.2
 reviewer: Opus 5.6
 samples: [0, 3]
 tl_factor: 10
-after_ac: [fixed-point-iteration]
+after_ac: [fixed-point-iteration, newtons-method]
 ---
 The pinhole model of *Pinhole Camera Projection* draws straight lines as straight lines. A real lens does not: a wide-angle lens bulges the picture like a barrel, a long lens pinches it like a pincushion. Calibration measures that bending as five numbers, and every geometric method downstream (homographies, triangulation, pose) expects it to have been undone first.
 
@@ -83,6 +83,6 @@ Check the last one forwards: $(110, 120)$ normalises to $(0.6, 0.8)$, so $r^2 = 
 
 ## Note
 
-- [Fixed-point iteration](concept:fixed-point-iteration), which OpenCV's `undistortPoints` uses, and Newton's method both solve this. Newton's method needs far fewer rounds, but each one costs more.
+- [Fixed-point iteration](concept:fixed-point-iteration), which OpenCV's `undistortPoints` uses, and [Newton's method](concept:newtons-method) both solve this. Newton's method needs far fewer rounds, but each one costs more.
 - Stop when no point moves more than $10^{-9}$ px in a round, not after a fixed number of rounds: a mild lens needs few, a strong one many. The last step is not the error that is left: if each round only halves the error, what is left is as large as the last step, and if the rounds are slower, it is larger.
 - Distorting once more with `-dist` is a popular shortcut, but only a first approximation of the inverse.

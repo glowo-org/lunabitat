@@ -33,7 +33,7 @@ for every position where the template fits entirely inside the image ("valid" po
 def solve(image: np.ndarray, template: np.ndarray) -> np.ndarray
 ```
 
-- `image` has shape `(H, W)`, `template` has shape `(h, w)` with $1 \le h \le H \le 512$, $1 \le w \le W \le 512$, values in $[0, 1]$.
+- `image` has shape `(H, W)`, `template` has shape `(h, w)` with $1 \le h \le H \le 512$, $1 \le w \le W \le 512$, values in $[0, 1]$. In the Example they are small whole numbers, and noise can push a value of the template just outside.
 - Return an `(H − h + 1, W − w + 1)` array.
 
 ## Example

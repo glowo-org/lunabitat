@@ -12,7 +12,7 @@ coin, never their product. Turns, sums and best moments are drawn on after pages
 import math
 from fractions import Fraction as F
 
-from draw import Graph, canvas, row
+from draw import Graph, canvas, decimal, row
 
 WORDS = {
     "en": {"epoch": "epoch", "loss": "loss", "validation": "validation loss", "slope": "slope of the loss",
@@ -232,7 +232,7 @@ def two_pots(p, lang="en"):
     e, end = _exact(p), 2 * p["n"]
     t, full = float(e["t4"]), e["full"]
     f = Graph((0, end), (0, 1.15 * full), (460, 250), names=(WORDS[lang]["seconds"], WORDS[lang]["any"]),
-              xticks=[0, (t, _dec(e["t4"])), end], yticks=[0, p["c"], full], lines=False)
+              xticks=[0, (t, decimal(e["t4"])), end], yticks=[0, p["c"], full], lines=False)
     f.segment((0, full), (end, full), "gray", width=1.3, dashed=True)
     f.segment((0, p["c"]), (t, full), "teal", width=2)
     f.segment((t, 0), (t, full), "green", width=1.3, dashed=True)
@@ -246,14 +246,6 @@ def two_pots(p, lang="en"):
 
 # ---- numbers and formulas the pages need that the variant does not hold
 
-def _dec(x) -> str:
-    """A fraction that is a short decimal, as one: 1.234, 2."""
-    x = F(x)
-    s = f"{float(x):.6f}".rstrip("0").rstrip(".")
-    assert F(s) == x, x
-    return s
-
-
 def _four(v) -> str:
     """Four decimal places, as the form wants them."""
     return f"{float(v):.4f}"
@@ -262,7 +254,7 @@ def _four(v) -> str:
 def show(p):
     e = _exact(p)
     v, h, tau, n = e["valley"], e["hump"], p["tau"], p["n"]
-    loss = lambda t: _dec(_loss(p, t))
+    loss = lambda t: decimal(_loss(p, t))
     cross, low = _crossing(p), _learning(p, e["t"]) + p["b"] * e["t"]
     first_lower = next(k for k in range(h, p["T2"] + 1) if _loss(p, k) < _loss(p, v))
     return {"show": {
@@ -274,9 +266,9 @@ def show(p):
         "L0": loss(0), "Lv": loss(v), "Lh": loss(h), "L1": loss(p["T1"]), "L2": loss(p["T2"]), "back": e["back"],
         "patience": first_lower - v,
         # 3
-        "a": _dec(e["a"]), "b": _dec(e["b"]), "falling": rf"{_dec(e['a'])}\,e^{{-t/{tau}}}", "climbing": rf"{_dec(e['b'])}\,t",
+        "a": decimal(e["a"]), "b": decimal(e["b"]), "falling": rf"{decimal(e['a'])}\,e^{{-t/{tau}}}", "climbing": rf"{decimal(e['b'])}\,t",
         "R": int(e["R"]), "t": _four(e["t"]), "L": _four(low), "cross": f"{cross:.1f}",
         "brings": f"{_learning(p, cross) / tau:.3f}",
         # 4
-        "gamma": f"{math.exp(-1 / n):.2f}", "full": e["full"], "t4": _dec(e["t4"]), "V": _four(_worth(p, float(e["t4"]))),
+        "gamma": f"{math.exp(-1 / n):.2f}", "full": e["full"], "t4": decimal(e["t4"]), "V": _four(_worth(p, float(e["t4"]))),
     }}

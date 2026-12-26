@@ -10,7 +10,7 @@ the weight. No slope, no turn and no turning point is drawn before the page afte
 import math
 from fractions import Fraction as F
 
-from draw import Graph, canvas, row
+from draw import Graph, canvas, decimal, equals, round_ticks, row
 
 MINUS = "\u2212"
 WORDS = {
@@ -49,28 +49,6 @@ def _near(p) -> tuple[F, F, F]:
     return _loss(p, w), (C + 2 * B * w + 3 * A * w**2) / D, (2 * B + 6 * A * w) / D
 
 
-def _levels(low, high, about=5) -> list:
-    """Round numbers from low to high, for an axis."""
-    raw = (high - low) / about
-    ten = 10.0 ** math.floor(math.log10(raw))
-    step = min((k * ten for k in (1, 2, 5, 10)), key=lambda k: abs(math.log(k / raw)))
-    return [round(k * step, 6) for k in range(math.ceil(low / step - 1e-9), math.floor(high / step + 1e-9) + 1)]
-
-
-def _names(f, ends, room):
-    """What each curve is, at its right end: (height, colour, text), moved apart where the curves end close together."""
-    ends = sorted(ends, key=lambda t: -t[0])
-    ys = [f.px((f.x1, y))[1] for y, *_ in ends]
-    for _ in range(12):
-        for k in range(len(ys) - 1):
-            if ys[k + 1] - ys[k] < 15:
-                mid = (ys[k] + ys[k + 1]) / 2
-                ys[k], ys[k + 1] = mid - 7.6, mid + 7.6
-    for (y, color, name), at in zip(ends, ys):
-        f.note((f.x1, y), name, color, offset=(8, at - f.px((f.x1, y))[1]), anchor="start")
-    f.width += room
-
-
 # ---- the overview
 
 def one_weight(p, lang="en"):
@@ -102,7 +80,7 @@ def _dots(p, lang, size=(300, 200)):
     ys = p["measured"]
     room = 0.16 * (max(ys) - min(ys))
     f = Graph((w0 - 1.45 * s, w0 + 1.45 * s), (min(ys) - 1.4 * room, max(ys) + room), size, names=("$w$", WORDS[lang]["loss"]),
-              xticks=[(w, _say(w)) for w in _places(p)], yticks=_levels(min(ys) - room, max(ys) + room))
+              xticks=[(w, _say(w)) for w in _places(p)], yticks=round_ticks(min(ys) - room, max(ys) + room))
     return f
 
 
@@ -180,14 +158,14 @@ def two_parts(p, lang="en"):
     ys = [way(w) for way, *_ in ways for w in (a, w0, b)]
     room = 0.12 * (max(ys) - min(ys))
     f = Graph((a, b), (min(ys) - room, max(ys) + room), (400, 250), names=("$w$", WORDS[lang]["z"]), xticks=[(w0, _say(w0))],
-              yticks=_levels(min(ys) - room, max(ys) + room))
+              yticks=round_ticks(min(ys) - room, max(ys) + room))
     f.segment((w0, f.y0), (w0, f.y1), "gray", width=1.1, dashed=True)
     ends = []
     for way, color, name, slope in ways:
         f.curve(way, a, b, color, width=2.6 if color == "blue" else 2)
         ends.append((way(b), color, WORDS[lang][name]))
     f.point((w0, top / r), color="ink", r=4.4)
-    _names(f, ends, 80)
+    f.end_names(ends, 80)
     return f
 
 
@@ -260,7 +238,7 @@ def whole_curve(p, lang="en"):
     best = min(p["wide"], key=lambda w: _loss(p, w))
     top = max(float(_loss(p, w)) for w in (h, lo, hi))
     f = Graph((lo - 0.25, hi + 0.25), (0, 1.1 * top), (440, 240), names=("$w$", WORDS[lang]["loss"]),
-              xticks=[(w, _say(w)) for w in range(lo, hi + 1)], yticks=_levels(0, 1.1 * top, 4), lines=False)
+              xticks=[(w, _say(w)) for w in range(lo, hi + 1)], yticks=round_ticks(0, 1.1 * top, 4), lines=False)
     f.segment((lo - 0.25, _loss(p, v)), (hi + 0.25, _loss(p, v)), "gray", width=1.1, dashed=True)
     for w in ends:
         f.segment((w, 0), (w, _loss(p, w)), "gray", width=1.2, dashed=True)
@@ -283,7 +261,7 @@ def _window(p, lang, more=(), size=(430, 220), ticks=True):
     ys = [float(_loss(p, a + (b - a) * k / 20)) for k in range(21)] + [float(y) for y in more]
     room = 0.1 * (max(ys) - min(ys))
     f = Graph((a, b), (min(ys) - 1.6 * room, max(ys) + room), size, names=("$w$", WORDS[lang]["loss"]),
-              xticks=[(w0, _say(p["w0"])), (w1, _say(_f(p["w0"]) + _f(p["step"])))], yticks=_levels(min(ys) - 1.6 * room, max(ys) + room))
+              xticks=[(w0, _say(p["w0"])), (w1, _say(_f(p["w0"]) + _f(p["step"])))], yticks=round_ticks(min(ys) - 1.6 * room, max(ys) + room))
     f.curve(lambda w: float(_loss(p, w)), a, b, "blue", width=2.4)
     return f, w1
 
@@ -324,7 +302,7 @@ def line_and_parabola(p, lang="en"):
     for way, color, width in ways:
         h.curve(way, a, b, color, width=width)
         h.point((w1, way(w1)), color=color, r=4)
-    _names(h, [(way(b), color, f"{way(w1):.5f}".rstrip("0")) for way, color, _ in ways], 48)
+    h.end_names([(way(b), color, f"{way(w1):.5f}".rstrip("0")) for way, color, _ in ways], 48)
     return row(f, h, gap=26)
 
 
@@ -357,33 +335,16 @@ def _example(p) -> dict:
 
 def _say(x) -> str:
     """A number for a drawing: a short decimal, or a text, with a real minus sign."""
-    return (x if isinstance(x, str) else _dec(x if isinstance(x, F) else _f(x))).replace("-", MINUS)
-
-
-def _dec(x, places=6) -> str:
-    """A fraction that is a short decimal, as one: 1.234, -0.09, 2."""
-    x = F(x)
-    s = f"{float(x):.{places}f}".rstrip("0").rstrip(".")
-    assert F(s) == x, x
-    return s
-
-
-def _round(x) -> tuple[str, bool]:
-    """A number as the form wants it, and whether that is exact: up to six decimal places when they are all of it, else four."""
-    x = F(x)
-    if (x * 10**5).denominator == 1:
-        return _dec(x), True
-    return f"{float(x):.4f}", False
+    return (x if isinstance(x, str) else decimal(x if isinstance(x, F) else _f(x))).replace("-", MINUS)
 
 
 def _is(x) -> str:
-    """"= 0.25" or "\\approx 0.3333"."""
-    s, exact = _round(x)
-    return f"{'=' if exact else chr(92) + 'approx'} {s}"
+    """"= 0.25" or "\\approx 0.3333": exact up to five decimal places, else four, as the form wants it."""
+    return equals(x, 4, 5)
 
 
 def _root(x) -> str:
-    """The square root of a fraction, like `_is`: "= 0.25" when it is a fraction itself."""
+    """The square root of a fraction, like `equals`: "= 0.25" when it is a fraction itself."""
     up, down = math.isqrt(x.numerator), math.isqrt(x.denominator)
     return _is(F(up, down)) if up * up == x.numerator and down * down == x.denominator else rf"\approx {math.sqrt(x):.4f}"
 
@@ -429,25 +390,25 @@ def show(p, lang="en"):
     side, root = 1 if A > 0 else -1, 2 * math.isqrt(B * B - 3 * A * C)     # of the quadratic, with a number above 0 in front of w^2
     assert {F(-2 * B * side + r, 6 * abs(A)) for r in (root, -root)} == {v, h}
     curve = rf"\frac{{{_sum([(N, ''), (C, 'w'), (B, 'w^2'), (A, 'w^3')])}}}{{{D}}}"
-    ws, table = [_dec(w) for w in _places(p)], lambda w: _round(_loss(p, w))[0]
+    ws, table = [decimal(w) for w in _places(p)], lambda w: equals(_loss(p, w), 4, 5).split()[-1]
     return {
         "one": {
-            "ws": ws, "first": _par(ws[0]), "losses": [_dec(_f(y)) for y in p["measured"]], "run": _dec(b["run"]), "rise": _dec(b["rise"]),
-            "slope": _dec(b["slope"]), "dw": _dec(b["dw"]), "climbs": b["slope"] > 0},
+            "ws": ws, "first": _par(ws[0]), "losses": [decimal(_f(y)) for y in p["measured"]], "run": decimal(b["run"]), "rise": decimal(b["rise"]),
+            "slope": decimal(b["slope"]), "dw": decimal(b["dw"]), "climbs": b["slope"] > 0},
         "two": {
-            "sum": " + ".join(rf"{_par(_dec(_f(f)))} \cdot {_par(_dec(_f(w)))}" for f, w in ((p["x1"], p["w0"]), (p["x2"], p["m"]))),
-            "top": _dec(u["top"]), "top_par": _par(_dec(u["top"])), "w_par": _par(_dec(w0)), "length": _dec(u["length"]),
-            "one": _dec(u["one"]), "two": _dec(u["two"]), "whole": _dec(u["whole"]), "slip": _is(u["slip"]),
+            "sum": " + ".join(rf"{_par(decimal(_f(f)))} \cdot {_par(decimal(_f(w)))}" for f, w in ((p["x1"], p["w0"]), (p["x2"], p["m"]))),
+            "top": decimal(u["top"]), "top_par": _par(decimal(u["top"])), "w_par": _par(decimal(w0)), "length": decimal(u["length"]),
+            "one": decimal(u["one"]), "two": decimal(u["two"]), "whole": decimal(u["whole"]), "slip": _is(u["slip"]),
             "kind": "same" if u["one"] * u["two"] > 0 else "part" if abs(u["two"]) < abs(u["one"]) else "more"},
         "three": {
             "p": _tex(x["now"]), "q": _tex(x["goal"]), "loss": r"-\ln p" if x["target"] else r"-\ln(1 - p)", "target": x["target"], "more": x["times"] > 1, "up": x["turn"] > 0,
-            "x": _par(_dec(_f(p["x"]))), "pull": _tex(x["pull"]), "dL": _is(x["dL"]), "before": _tex(x["before"]), "after": _tex(x["after"]),
+            "x": _par(decimal(_f(p["x"]))), "pull": _tex(x["pull"]), "dL": _is(x["dL"]), "before": _tex(x["before"]), "after": _tex(x["after"]),
             "times": _tex(x["times"]), "dw": x["dw"], "slip": _is(x["slip"])},
         "four": {
             "L": curve, "slope": rf"\frac{{{_sum([(C, ''), (2 * B, 'w'), (3 * A, 'w^2')])}}}{{{D}}}", "valley": _tex(v), "hump": _tex(h),
             "formula": rf"\frac{{{-2 * B * side} \pm {root}}}{{{6 * abs(A)}}}", "roots": [_tex(w) for w in sorted((v, h))],
             "valley_right": v > h, "narrow": [table(w) for w in p["narrow"]],
-            "wide": [table(w) for w in p["wide"]], "low_end": best == p["wide"][0], "in_valley": _dec(low), "lowest": _dec(_loss(p, best))},
+            "wide": [table(w) for w in p["wide"]], "low_end": best == p["wide"][0], "in_valley": decimal(low), "lowest": decimal(_loss(p, best))},
         "five": {
-            "L": curve, "step": _par(_dec(e)), "w1": _dec(w0 + e), "value": _dec(L), "slope": _dec(g), "bend": _dec(c),
-            "bend_at": rf"\frac{{{_sum([(2 * B, ''), (6 * A, 'w')])}}}{{{D}}}", "slope_term": ("+ " if g > 0 else "- ") + _dec(abs(g)), "line": _dec(line), "par": _dec(par), "true": _dec(true), "miss": _dec(abs(par - true)), "slip": _dec(slip), "reach": _root(2 * limit / c)}}
+            "L": curve, "step": _par(decimal(e)), "w1": decimal(w0 + e), "value": decimal(L), "slope": decimal(g), "bend": decimal(c),
+            "bend_at": rf"\frac{{{_sum([(2 * B, ''), (6 * A, 'w')])}}}{{{D}}}", "slope_term": ("+ " if g > 0 else "- ") + decimal(abs(g)), "line": decimal(line), "par": decimal(par), "true": decimal(true), "miss": decimal(abs(par - true)), "slip": decimal(slip), "reach": _root(2 * limit / c)}}

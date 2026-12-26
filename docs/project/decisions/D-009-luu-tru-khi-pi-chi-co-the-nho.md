@@ -7,7 +7,7 @@ level: owner
 status: accepted
 area: ops
 links: [D-005, D-010]
-updated: 2026-11-25
+updated: 2026-12-26
 ---
 **Problem**: Mọi thứ đang ghi lên thẻ nhớ của Pi5: database, ảnh bài nộp, cache test (khoảng 1,8 GB, ghi lại mỗi khi đề đổi), log và mỗi lần deploy. Thẻ nhớ dễ hỏng khi bị ghi nhiều hoặc mất điện đột ngột, mà hiện chưa có bản sao lưu nào. Laptop thì không bật 24/7.
 
@@ -21,3 +21,5 @@ updated: 2026-11-25
 **Recommendation**: A ngay bây giờ; C khi tiện mua ổ. Lượng ghi thật ra không lớn với một người dùng; rủi ro lớn nhất là chưa có bản sao lưu, và A giải quyết đúng chỗ đó.
 
 **Owner chọn**: A (2026-11-25).
+
+**Đổi máy giữ bản sao** (owner, 2026-12-26): máy bàn `pop-desk` thay cho laptop. Máy tự xem bản mới nhất đã bao nhiêu ngày; quá hai ngày thì lấy bản mới từ Pi.

@@ -10,14 +10,12 @@ the largest second and third scores, a strong edge, so that the picture is not o
 Greys are the data, so no role colour is used: a patch is drawn in its grey levels, an eigen-patch with
 mid-grey for 0, brighter for positive and darker for negative entries, scaled to its largest entry.
 """
-import base64
 import importlib.util
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 
-import visual
 from draw import canvas
 
 SIDE, COUNT, NEW, KEPT, SEED = 32, 240, 16, 3, 7
@@ -48,9 +46,7 @@ def _numbers():
 
 def _photo(f, grey, at, size):
     """Grey pixels as one embedded picture: as shapes, a thousand pixels a tile would be too many."""
-    data = base64.b64encode(visual.png(np.clip(np.rint(grey), 0, 255).astype(np.uint8))).decode()
-    f._add(0, f'<image x="{at[0]}" y="{at[1]}" width="{size}" height="{size}" preserveAspectRatio="none" '
-              f'style="image-rendering:pixelated" href="data:image/png;base64,{data}"/>')
+    f.picture(np.clip(np.rint(grey), 0, 255).astype(np.uint8), at, (at[0] + size, at[1] + size))
     f.polygon([(at[0], at[1]), (at[0] + size, at[1]), (at[0] + size, at[1] + size), (at[0], at[1] + size)],
               "gray", opacity=0, width=1)
 

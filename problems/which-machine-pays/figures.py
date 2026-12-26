@@ -9,7 +9,7 @@ seen; probabilities as areas and bars stand on the after pages.
 """
 from fractions import Fraction
 
-from draw import canvas, cases, row
+from draw import canvas, cases, decimal, row
 
 WORDS = {
     "en": {
@@ -168,13 +168,6 @@ def both_attendants(p, lang="en"):
 
 # ---- numbers for the pages
 
-def _dec(v, least=1) -> str:
-    """An exact decimal, with at least `least` digits after the point."""
-    s = f"{float(v):.8f}".rstrip("0")
-    whole, _, digits = s.partition(".")
-    return f"{whole}.{digits.ljust(least, '0')}"
-
-
 def _frac(v: Fraction) -> str:
     return str(v.numerator) if v.denominator == 1 else rf"\frac{{{v.numerator}}}{{{v.denominator}}}"
 
@@ -182,7 +175,7 @@ def _frac(v: Fraction) -> str:
 def _value(v: Fraction, digits=4) -> str:
     """The sign and the decimal behind a fraction: "= 0.25" where it is exact, else "≈ 0.6364"."""
     exact = Fraction(round(v * 10**digits), 10**digits) == v
-    return f"= {_dec(v, 2)}" if exact else rf"\approx {float(v):.{digits}f}"
+    return f"= {decimal(v, 2)}" if exact else rf"\approx {float(v):.{digits}f}"
 
 
 def _sure(p) -> Fraction:
@@ -199,7 +192,7 @@ def show(p, lang="en"):
     good = a / (a + b)
     again = good * a + (1 - good) * b
     one = {
-        "a": _dec(a), "b": _dec(b), "x": _dec(a / 2, 2), "y": _dec(b / 2, 2), "paid": _dec((a + b) / 2, 2),
+        "a": decimal(a, 1), "b": decimal(b, 1), "x": decimal(a / 2, 2), "y": decimal(b / 2, 2), "paid": decimal((a + b) / 2, 2),
         "good": _frac(good), "good_value": _value(good), "good_text": f"{good.numerator}/{good.denominator}",
         "rest": _frac(1 - good), "rest_text": f"{(1 - good).numerator}/{(1 - good).denominator}",
         "again": _frac(again), "again_value": _value(again),
@@ -207,23 +200,23 @@ def show(p, lang="en"):
 
     run, wins = p["run"], sum(p["run"])
     losses = len(run) - wins
-    path = lambda c: r" \cdot ".join(_dec(c if paid else 1 - c) for paid in run)
+    path = lambda c: r" \cdot ".join(decimal(c if paid else 1 - c, 1) for paid in run)
     x, y = a**wins * (1 - a)**losses, b**wins * (1 - b)**losses
     sure = _sure(p)
     tried, other = sure * a + (1 - sure) * b, (1 - sure) * a + sure * b
     two = {
         "n": len(run), "words": ", ".join(W["paid"] if paid else W["nothing"] for paid in run),
-        "path_a": path(a), "path_b": path(b), "x": _dec(x), "y": _dec(y),
+        "path_a": path(a), "path_b": path(b), "x": decimal(x, 1), "y": decimal(y, 1),
         "good": _frac(sure), "good_value": _value(sure), "rest": _frac(1 - sure),
         "tried": _frac(tried), "tried_value": _value(tried), "other": _frac(other), "other_value": _value(other),
-        "a_first": tried > other, "not_a": _dec(1 - a), "not_b": _dec(1 - b),
-        "wins_a": _dec(a**wins), "wins_b": _dec(b**wins), "only_wins_value": _value(a**wins / (a**wins + b**wins), 2),
+        "a_first": tried > other, "not_a": decimal(1 - a, 1), "not_b": decimal(1 - b, 1),
+        "wins_a": decimal(a**wins, 1), "wins_b": decimal(b**wins, 1), "only_wins_value": _value(a**wins / (a**wins + b**wins), 2),
     }
 
     first, second, third = (F(v, 100) for v in p["prize"])
     knows, blind = first / 2 / (first / 2 + second), first / (first + second)
     three = {
-        "first": _dec(first), "second": _dec(second), "third": _dec(third),
+        "first": decimal(first, 1), "second": decimal(second, 1), "third": decimal(third, 1),
         "knows": _frac(knows), "knows_value": _value(knows), "blind": _frac(blind), "blind_value": _value(blind),
         "knows_dec": f"{float(knows):.3f}", "blind_dec": f"{float(blind):.3f}",
     }

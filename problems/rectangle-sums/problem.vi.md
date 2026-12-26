@@ -14,7 +14,7 @@ Trong bảng ở bài *Integral Image*, $S[y, x]$ là tổng của `image[:y, :x
 def solve(image: np.ndarray, rects: np.ndarray) -> np.ndarray
 ```
 
-- `image` có kích thước `(H, W)`, giá trị trong $[0, 1]$, $1 \le H, W \le 2000$.
+- `image` có kích thước `(H, W)`, giá trị trong $[0, 1]$ (ở Ví dụ là các số nguyên nhỏ), $1 \le H, W \le 2000$.
 - `rects` có kích thước `(Q, 4)`, gồm các số nguyên với $0 \le y_0 \le y_1 \le H$, $0 \le x_0 \le x_1 \le W$, $1 \le Q \le 200\,000$.
 - Trả về một mảng `(Q,)` chứa các tổng.
 

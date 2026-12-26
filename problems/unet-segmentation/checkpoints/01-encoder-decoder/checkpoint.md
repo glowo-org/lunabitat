@@ -49,7 +49,7 @@ The sample's `.npz` also holds that test's true masks (`_test_masks`), so you ca
 
 ## Note
 
-- The reference pools three times, down to 8×8, and climbs back in three steps. On each level it has two 3×3 convolutions, each followed by batch normalisation and ReLU; it starts with 32 channels and doubles them at every pool. It trains for 40 epochs in about 15 seconds per test on an idle GPU and scores about 0.97.
+- The reference pools three times, down to 8×8, and climbs back in three steps. On each level it has two 3×3 convolutions, each followed by [batch normalisation](concept:batch-normalization) and ReLU; it starts with 32 channels and doubles them at every pool. It trains for 40 epochs in about 15 seconds per test on an idle GPU and scores about 0.97.
 - `F.cross_entropy` takes the scores as `(B, K, H, W)` and the masks as `(B, H, W)` class ids of dtype `long`, and averages over batch and pixels itself.
 - What made the CNN of *From a Linear Classifier to a CNN* train fast holds here too: standardise the input, normalise inside the network, keep the 800 scenes on the GPU as one tensor and index your batches out of it.
 - If you augment, whatever you do to a picture has to be done to its mask as well.

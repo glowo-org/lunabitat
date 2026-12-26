@@ -18,7 +18,7 @@ với mọi vị trí mà mẫu nằm trọn trong ảnh, gọi là các vị tr
 def solve(image: np.ndarray, template: np.ndarray) -> np.ndarray
 ```
 
-- `image` có kích thước `(H, W)`, `template` có kích thước `(h, w)` với $1 \le h \le H \le 512$, $1 \le w \le W \le 512$, giá trị trong $[0, 1]$.
+- `image` có kích thước `(H, W)`, `template` có kích thước `(h, w)` với $1 \le h \le H \le 512$, $1 \le w \le W \le 512$, giá trị trong $[0, 1]$. Ở Ví dụ là các số nguyên nhỏ, và nhiễu có thể đẩy một giá trị của mẫu ra ngoài khoảng này một chút.
 - Trả về một mảng `(H − h + 1, W − w + 1)`.
 
 ## Ví dụ

@@ -96,31 +96,37 @@ After that, merging a pull request is the deploy: watch it in the **Actions** ta
 
 ## Backups and the SD card (D-009)
 
-The Pi runs from an SD card, so it writes as little as possible and the laptop keeps the copies.
+The Pi runs from an SD card, so it writes as little as possible and another machine keeps the copies: the desktop `pop-desk` since 2026-12-26.
 
 **On the Pi, once**: `deploy/pi-quiet-logs.sh` keeps the system journal in RAM (logs then last until reboot).
 
-**On the laptop, once**:
+**On the machine that keeps the copies, once** (it needs key login to the Pi and this repository):
 
 ```sh
-ssh-keygen -t ed25519                     # skip if ~/.ssh/id_ed25519 exists
-ssh-copy-id glowo@<pi-address>            # key login to the Pi
-git clone https://github.com/glowo-org/lunabitat ~/Programming/lunabitat
-mkdir -p ~/.config && echo 'PI=glowo@<pi-address>' > ~/.config/lunabitat-backup.env   # e.g. glowo@192.168.1.20
-~/Programming/lunabitat/deploy/backup/install.sh
+deploy/backup/install.sh <ssh target of the Pi>     # e.g. glowo@192.168.1.20, or a Host of ~/.ssh/config
 ```
 
-From then on the laptop pulls a backup at boot and every 6 hours while it is on: `pg_dump` runs on the Pi and streams over ssh (nothing is written to the card), and `data/` (pictures of submissions) is mirrored. Copies live in `~/lunabitat-backups/`; the newest 28 dumps are kept. Other settings are listed at the top of `deploy/backup/pull.sh`. Logs: `journalctl -u lunabitat-backup`.
+From then on a timer of your user (no sudo) looks a few minutes after boot and every 6 hours whether the newest copy is older than two days, and pulls a new one if so: `pg_dump` runs on the Pi and streams over ssh (nothing is written to the card), the Pi's `pg_restore` reads the dump through once, and `data/` (pictures of submissions) is mirrored; what was deleted or changed there moves to `data-removed/`. Copies live in `~/lunabitat-backups/`; the newest 28 dumps are kept. When pulling fails and the newest copy is older than a week, the desktop shows a warning. Settings are listed at the top of `deploy/backup/pull.sh`.
+
+```sh
+~/.local/share/lunabitat-backup/pull.sh             # a backup now, e.g. before a large change
+journalctl --user -u lunabitat-backup               # what it did
+systemctl --user disable --now lunabitat-backup.timer   # this machine no longer keeps copies
+```
+
+The script is copied out of the repository: run `install.sh` again after a change to `pull.sh`.
 
 **Restore** (onto a fresh Pi set up as above, service stopped):
 
 ```sh
-scp ~/lunabitat-backups/db/lunabitat-<newest>.dump glowo@<pi-address>:/tmp/   # from the laptop
+scp ~/lunabitat-backups/db/lunabitat-<newest>.dump glowo@<pi-address>:/tmp/   # from the machine that keeps the copies
 rsync -a ~/lunabitat-backups/data/ glowo@<pi-address>:Programming/lunabitat/data/
 # on the Pi:
 cd ~/Programming/lunabitat/web && pg_restore --clean --if-exists --no-owner -d "$(sed -n 's/^DATABASE_URL=//p' .env)" /tmp/lunabitat-<newest>.dump
 sudo systemctl restart lunabitat
 ```
+
+On a fresh PostgreSQL the role `lunabitat_worker` does not exist yet, so `pg_restore` prints an error for each of its grants and restores everything else; `deploy/worker/create-role.sh` makes the role and grants again (below). Tried on 2026-12-26 with PostgreSQL 18 in a container: every table came back with as many rows as production.
 
 ## Judging machines (D-010)
 

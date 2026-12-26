@@ -10,7 +10,7 @@
 def solve(image: np.ndarray, r: int) -> np.ndarray
 ```
 
-- `image` có kích thước `(H, W)`, giá trị trong $[0, 1]$, $1 \le H, W \le 2000$; $0 \le r \le 200$.
+- `image` có kích thước `(H, W)`, giá trị trong $[0, 1]$ (ở Ví dụ là các số nguyên nhỏ), $1 \le H, W \le 2000$; $0 \le r \le 200$.
 - Trả về ảnh đã lọc, kích thước `(H, W)`.
 
 ## Ví dụ

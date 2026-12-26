@@ -25,7 +25,7 @@ The answer for a set of pictures is a list of **detections**, as many as you see
 
 for each: the index of the picture it is in, the class, a **score** that says how sure you are of it, and the box. A picture may have several rows or none.
 
-Such a list is measured by its average precision (AP), with the rules of *Average Precision*. For one class and one IoU threshold $t$:
+Such a list is measured by its [average precision (AP)](concept:average-precision), with the rules of *Average Precision*. For one class and one IoU threshold $t$:
 
 1. **Rank.** Sort the detections of the class, from all pictures together, by score, highest first. Equal scores keep the order of their rows.
 2. **Match.** Go down the ranking. A detection looks at the glyphs of its class in its own picture that no earlier detection has taken, and picks the one with the highest IoU (ties: the glyph listed first). If that IoU is at least $t$, the detection is a **true positive** and takes the glyph. Otherwise it is a **false positive**. A second detection of a glyph that is already taken is a false positive.

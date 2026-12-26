@@ -12,7 +12,7 @@ The slope, the tangent and the height b are drawn on after pages.
 import math
 from fractions import Fraction
 
-from draw import GRID, Plane, canvas, grey, row
+from draw import GRID, Plane, canvas, decimal, grey, row
 
 OPEN = 0.9            # the curve of the overview; no variant has this size
 PLANK, SKY = (0.10, 0.18), (0.86, 0.94)  # the greys of its photo: two for the door, two for the sky
@@ -37,14 +37,6 @@ def _exact(p):
 
 def _slope(a, x, h=0):
     return 1 + a * (1 - 2 * x - h)
-
-
-def _dec(x) -> str:
-    """A fraction that is a short decimal, as one: 1.234, -0.09, 2."""
-    x = Fraction(x)
-    s = f"{float(x):.6f}".rstrip("0").rstrip(".")
-    assert Fraction(s) == x, x
-    return s
 
 
 def _tex(x) -> str:
@@ -302,7 +294,7 @@ def slope_everywhere(p, lang="en"):
 
 def _times(c, what: str, first: bool = False) -> str:
     """The term c · what of a sum, with its sign (a first term shows only a minus): "- 0.5\\,h", "x"."""
-    size = "" if abs(c) == 1 else _dec(abs(c)) + r"\,"
+    size = "" if abs(c) == 1 else decimal(abs(c)) + r"\,"
     sign = ("" if c > 0 else "-") if first else ("+ " if c > 0 else "- ")
     return sign + size + what
 
@@ -314,7 +306,7 @@ def _sum(*terms) -> str:
 
 
 def _curve_tex(a) -> str:
-    size = "" if abs(a) == 1 else _dec(abs(a)) + r"\,"
+    size = "" if abs(a) == 1 else decimal(abs(a)) + r"\,"
     return f"x {'+' if a > 0 else '-'} {size}x(1 - x)"
 
 
@@ -327,20 +319,20 @@ def show(p, lang="en"):
     m1 = _slope(a, x1)
     xk = (1 - (k - 1) / a) / 2
     twice = abs(2 * a)
-    fall = f"{'-' if a > 0 else '+'} {'' if twice == 1 else _dec(twice) + chr(92) + ','}x"
-    whole = rf"{_dec(twice)}\,x" if a == -1 else f"{_dec(1 + a)} {fall}"
+    fall = f"{'-' if a > 0 else '+'} {'' if twice == 1 else decimal(twice) + chr(92) + ','}x"
+    whole = rf"{decimal(twice)}\,x" if a == -1 else f"{decimal(1 + a)} {fall}"
     ends = 10**6 % xk.denominator == 0  # else rounded, to as many places as the form wants
     return {"show": {
         "f_tex": _curve_tex(a), "run": run, "rise": rise, "slope_tex": _tex(slope), "pulls": slope > 1,
         "out": _tex(slope * p["d"]), "din": _tex(p["D"] / slope), "gain": f"{T[2] / v[2]:.2f}",
         "steps": ", ".join(map(str, steps)), "trend": WORDS[lang]["smaller" if a > 0 else "larger"],
-        "f0": _dec(_f(a, x0)), "m": _dec(_slope(a, x0)), "q1": _dec(_slope(a, x0, Fraction(1, 10))),
-        "q2": _dec(_slope(a, x0, Fraction(1, 100))),
-        "at_step": f"({_dec(x0)} + h) {'+' if a > 0 else '-'} {'' if abs(a) == 1 else _dec(abs(a)) + chr(92) + ','}({_dec(x0)} + h)({_dec(1 - x0)} - h)",
-        "minus_a": f"{'-' if a > 0 else '+'} {'' if abs(a) == 1 else _dec(abs(a)) + chr(92) + ','}",
-        "m1": _dec(m1), "f1": _dec(_f(a, x1)), "b": _dec(_f(a, x1) - m1 * x1), "whole": whole,
-        "xk_tex": _tex(xk) + (f" = {_dec(xk)}" if ends else rf" \approx {float(xk):.4f}"),
-        "rest": _dec(1 - x0), "product": f"{_dec(x0 * (1 - x0))} {_times(1 - 2 * x0, 'h')} - h^2",
-        "climb": _dec(m1 * x1), "poly": _sum((1 + a, "x"), (-a, "x^2")),
+        "f0": decimal(_f(a, x0)), "m": decimal(_slope(a, x0)), "q1": decimal(_slope(a, x0, Fraction(1, 10))),
+        "q2": decimal(_slope(a, x0, Fraction(1, 100))),
+        "at_step": f"({decimal(x0)} + h) {'+' if a > 0 else '-'} {'' if abs(a) == 1 else decimal(abs(a)) + chr(92) + ','}({decimal(x0)} + h)({decimal(1 - x0)} - h)",
+        "minus_a": f"{'-' if a > 0 else '+'} {'' if abs(a) == 1 else decimal(abs(a)) + chr(92) + ','}",
+        "m1": decimal(m1), "f1": decimal(_f(a, x1)), "b": decimal(_f(a, x1) - m1 * x1), "whole": whole,
+        "xk_tex": _tex(xk) + (f" = {decimal(xk)}" if ends else rf" \approx {float(xk):.4f}"),
+        "rest": decimal(1 - x0), "product": f"{decimal(x0 * (1 - x0))} {_times(1 - 2 * x0, 'h')} - h^2",
+        "climb": decimal(m1 * x1), "poly": _sum((1 + a, "x"), (-a, "x^2")),
         "change": _sum((1 + a, "h"), (-2 * a, "xh"), (-a, "h^2")),
     }}

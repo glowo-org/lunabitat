@@ -16,7 +16,7 @@ But small on which photos? You want a network that is good on new ones. So you k
 
 ![One training run. Gray: the loss on the photos that the network learns from. Blue: the validation loss.](figure:one_run)
 
-On the photos that it learns from, the network keeps getting better. On the others it gets better at first, and then worse again, because it begins to memorise the photos that it learns from. This is called **overfitting**.
+On the photos that it learns from, the network keeps getting better. On the others it gets better at first, and then worse again, because it begins to memorise the photos that it learns from. This is called **[overfitting](concept:overfitting)**.
 
 So a run can be too short, and it can also be too long. And while you wait, you see only the past. The validation loss has climbed for a few epochs now. Is the best moment over, or does a better one still come?
 

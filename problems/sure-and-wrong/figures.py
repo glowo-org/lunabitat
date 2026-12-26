@@ -12,7 +12,7 @@ the features and the score, both given, and on the after page the slopes on the 
 import math
 from fractions import Fraction as F
 
-from draw import Graph, canvas, row
+from draw import Graph, canvas, rounded, row
 
 SKY, BARK, LEAF, FEATHER, BREAST, BEAK = "#e6ebf1", "#8a6f57", "#8fa085", "#4a5361", "#c7b9a8", "#c99a3f"
 SURE = [("bird", 3.2), ("leaves", -2.1), ("hanging", -5.5)]  # the photos of the overview; scores no variant has
@@ -338,18 +338,13 @@ def _ln(x) -> str:
     return rf"\ln {x.numerator}" if x.denominator == 1 else rf"\ln\frac{{{x.numerator}}}{{{x.denominator}}}"
 
 
-def _dec(v) -> str:
-    """Four decimal places, as the form wants them."""
-    return f"{float(v):.4f}"
-
-
 def _value(x) -> str:
     """A fraction followed by its decimal, exact where it is short."""
     x = F(x)
     if x.denominator == 1:
         return _tex(x)
     short = f"{float(x):.6f}".rstrip("0")
-    return f"{_tex(x)} = {short}" if F(short) == x else rf"{_tex(x)} \approx {_dec(x)}"
+    return f"{_tex(x)} = {short}" if F(short) == x else rf"{_tex(x)} \approx {rounded(x)}"
 
 
 def _careless(z, bird):
@@ -377,7 +372,7 @@ def show(p, lang="en"):
         value, big = _loss(m), abs(m) > 10
         rule = rf"{m:g} + \ln(1 + e^{{-{m:g}}})" if m > 0 else rf"\ln(1 + e^{{{m:g}}})"
         photos.append({"name": name, "m": f"{m:g}", "rule": rule,
-                       "value": f"{value:.0f}" if big else _dec(value)})
+                       "value": f"{value:.0f}" if big else rounded(value)})
     broken = [q_["name"] for q_, photo in zip(photos, p["photos"]) if math.isinf(_careless(photo["z"], photo["bird"]))]
     assert len(broken) == (1 if p["mode"] == "one" else 2)
     large = max(abs(photo["z"]) for photo in p["photos"])
@@ -385,16 +380,16 @@ def show(p, lang="en"):
     return {"show": {
         # 1
         "p0": _tex(p0), "start": _tex(e["start"]), "goal": _tex(e["goal"]), "a": a, "rest": rest, "ka": k0 * a,
-        "z": _ln(_odds(p0)), "z_dec": _dec(math.log(_odds(p0))),
+        "z": _ln(_odds(p0)), "z_dec": rounded(math.log(_odds(p0))),
         "p2_sum": rf"\frac{{{k0 * a}}}{{{k0 * a} + {rest}}}", "p2": _tex(F(k0 * a, k0 * a + rest)),
         "start_odds": _tex(_odds(e["start"])), "goal_odds": _tex(_odds(e["goal"])), "times": _tex(grow),
-        "grow": _ln(grow), "grow_dec": _dec(math.log(grow)), "kp": _tex(k0 * p0), "above": k0 * p0 > 1,
+        "grow": _ln(grow), "grow_dec": rounded(math.log(grow)), "kp": _tex(k0 * p0), "above": k0 * p0 > 1,
         "one": k0 * p0 == 1,
         # 2
         "s": _tex(e["s"]), "s_n": s_n, "s_den": s_n**2, "s_num": e["s"].numerator, "s_a": s_a, "s_b": s_n - s_a,
         "pk": _tex(F(k, k + 1)), "qk": _tex(F(1, k + 1)), "slope": _value(F(k, (k + 1) ** 2)),
         "u": _tex(e["u"]), "v": _tex(1 - e["u"]), "zu": _ln(_odds(e["u"])), "zv": _ln(1 / _odds(e["u"])),
-        "z_far": _dec(-math.log(_odds(e["u"]))),
+        "z_far": rounded(-math.log(_odds(e["u"]))),
         # 3
         "bird": bird, "z3": f"{'-' if bird else ''}\\ln {n}", "q": _tex(q), "sq": _value(sq), "lg": _value(lg),
         "factor": f"{float(lg / sq):.0f}", "arrow": _square_arrow(p),

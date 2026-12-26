@@ -69,6 +69,6 @@ Hãy thử lại điểm cuối theo chiều xuôi: $(110, 120)$ có toạ độ
 
 ## Ghi chú
 
-- [Phép lặp điểm bất động (fixed-point iteration)](concept:fixed-point-iteration), cách mà `undistortPoints` của OpenCV dùng, và phương pháp Newton (Newton's method) đều giải được bài này. Phương pháp Newton cần ít vòng hơn hẳn, nhưng mỗi vòng tốn hơn.
+- [Phép lặp điểm bất động (fixed-point iteration)](concept:fixed-point-iteration), cách mà `undistortPoints` của OpenCV dùng, và [phương pháp Newton (Newton's method)](concept:newtons-method) đều giải được bài này. Phương pháp Newton cần ít vòng hơn hẳn, nhưng mỗi vòng tốn hơn.
 - Hãy dừng khi trong một vòng không còn điểm nào di chuyển quá $10^{-9}$ điểm ảnh, chứ đừng dừng sau một số vòng cố định: ống kính méo nhẹ chỉ cần vài vòng, ống kính méo mạnh cần nhiều vòng. Độ dài của bước cuối không phải là sai số còn lại: nếu mỗi vòng chỉ giảm sai số còn một nửa, sai số còn lại lớn bằng bước cuối; nếu sai số giảm chậm hơn thế, nó còn lớn hơn bước cuối.
 - Làm méo thêm một lần với `-dist` là một cách làm tắt phổ biến, nhưng chỉ là xấp xỉ bậc nhất của hàm ngược.

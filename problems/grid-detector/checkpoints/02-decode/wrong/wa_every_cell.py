@@ -12,20 +12,20 @@ def sigmoid(t):
 
 
 def nms(boxes, scores, threshold):
-    """Greedy non-maximum suppression, as in `nms`: the indices kept, best first."""
+    """Greedy non-maximum suppression: the indices kept, best first. All the IoUs at once: with every
+    cell in the list, one by one takes so long that a busy machine could stop it before it is wrong."""
     order = np.argsort(-scores, kind="stable")
-    keep = []
-    while order.size:
-        i = order[0]
-        keep.append(i)
-        rest = order[1:]
-        b, o = boxes[i], boxes[rest]
-        w = np.clip(np.minimum(b[2], o[:, 2]) - np.maximum(b[0], o[:, 0]), 0, None)
-        h = np.clip(np.minimum(b[3], o[:, 3]) - np.maximum(b[1], o[:, 1]), 0, None)
-        inter = w * h
-        iou = inter / ((b[2] - b[0]) * (b[3] - b[1]) + (o[:, 2] - o[:, 0]) * (o[:, 3] - o[:, 1]) - inter)
-        order = rest[iou <= threshold]
-    return np.array(keep, dtype=np.int64)
+    b = boxes[order]
+    w = np.clip(np.minimum(b[:, None, 2], b[:, 2]) - np.maximum(b[:, None, 0], b[:, 0]), 0, None)
+    h = np.clip(np.minimum(b[:, None, 3], b[:, 3]) - np.maximum(b[:, None, 1], b[:, 1]), 0, None)
+    area = (b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1])
+    inter = w * h
+    over = inter / (area[:, None] + area - inter) > threshold
+    alive = np.ones(len(b), bool)
+    for i in range(len(b)):
+        if alive[i]:
+            alive[i + 1 :] &= ~over[i, i + 1 :]
+    return order[alive]
 
 
 def solve(raw):
