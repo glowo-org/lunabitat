@@ -29,3 +29,10 @@ For example, in a table with 50%, 25%, 15% and 10% it keeps three words: the fir
 - With top-p sampling at 80%, and `{{ banned }}` allowed again: the probability that the next word is {{ a_kind2 }}.
 
 Each is a number from 0 to 1, not a percent.
+
+<!-- hints -->
+Picture the table as 100 tickets to draw from.
+
+<!-- hint -->
+How many tickets can still be drawn?
+<!-- /hints -->

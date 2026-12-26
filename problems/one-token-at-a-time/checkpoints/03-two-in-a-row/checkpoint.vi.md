@@ -17,3 +17,10 @@ Lần này có người đã đưa cho bộ lấy mẫu (sampler) một danh sá
 - Xác suất để ít nhất một trong hai từ là tính từ: từ đầu tiên, hoặc từ thứ hai, hoặc cả hai.
 
 Mỗi đáp án là một số từ 0 đến 1, không phải phần trăm.
+
+<!-- hints -->
+Một hình vuông chia thành các dải, mỗi dải lại được chia tiếp?
+
+<!-- hint -->
+Phần nào của hình vuông không có tính từ nào?
+<!-- /hints -->

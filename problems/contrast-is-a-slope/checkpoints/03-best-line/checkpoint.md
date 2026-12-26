@@ -28,3 +28,7 @@ This line is called the **tangent** of the curve at $x_1$.
 ## What to submit
 
 The tangent at $x_1 = {{ x1 }}$: its $m$ in the top box, its $b$ in the bottom box. $b$ may be negative.
+
+<!-- hints -->
+What the line turns $x_1$ into, written in two ways?
+<!-- /hints -->

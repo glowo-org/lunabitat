@@ -19,3 +19,10 @@ These are the chances after the crossing out, so the lines of every table make 1
 - The probability that at least one of the two words is an adjective: the first, or the second, or both.
 
 Each is a number from 0 to 1, not a percent.
+
+<!-- hints -->
+A square cut into strips, each strip cut again?
+
+<!-- hint -->
+Which part of the square has no adjective at all?
+<!-- /hints -->

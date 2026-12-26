@@ -15,3 +15,10 @@ $$
 ## Cần nộp
 
 Mức xám $x$, từ 0 đến 1, mà tại đó độ dốc của đường cong là ${{ k }}$. Gõ phân số như `7/3`. Số thập phân cũng được, nếu đúng đến bốn chữ số thập phân.
+
+<!-- hints -->
+Công thức cho độ dốc tại một mức xám $x$ bất kỳ?
+
+<!-- hint -->
+Lại một bước $h$, nhưng lần này từ chính $x$?
+<!-- /hints -->

@@ -26,3 +26,10 @@ Con số đó là độ dốc của đường cong **tại** $x_0$. Nó gọi l�
 
 - Độ dốc từ ${{ x0 }}$ đến ${{ x0 }} + h$ với $h = 0.1$, và độ dốc với $h = 0.01$. Đừng làm tròn: cả hai đều là số thập phân ngắn.
 - Đạo hàm $f'({{ x0 }})$: con số chính xác mà các độ dốc tiến dần về khi $h$ nhỏ dần về 0.
+
+<!-- hints -->
+Độ dốc với bước $h$, khi $h$ chưa là một con số cụ thể?
+
+<!-- hint -->
+Thay đổi trên màn hình, sau khi nhân phá ngoặc: mọi số hạng đều có gì chung?
+<!-- /hints -->

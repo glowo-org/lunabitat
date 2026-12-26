@@ -34,3 +34,10 @@ The model has also written "{{ lost.text }}". The table for the word after that 
 - For the lost table: the probability that both happen, so that the next word is {{ a_kind }} that starts with `{{ letter }}`.
 
 Each is a number from 0 to 1, not a percent.
+
+<!-- hints -->
+For the lost table, picture two overlapping circles.
+
+<!-- hint -->
+"At least one of the two happens": which part of the picture?
+<!-- /hints -->

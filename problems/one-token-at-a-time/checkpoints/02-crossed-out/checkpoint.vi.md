@@ -27,3 +27,10 @@ Ví dụ, trong một bảng có 50%, 25%, 15% và 10%, nó giữ ba từ: hai t
 - Với lấy mẫu top-p ở mức 80%, và `{{ banned }}` lại được phép: xác suất để từ tiếp theo là {{ a_kind2 }}.
 
 Mỗi đáp án là một số từ 0 đến 1, không phải phần trăm.
+
+<!-- hints -->
+Hình dung bảng là 100 lá thăm để rút.
+
+<!-- hint -->
+Còn bao nhiêu lá thăm có thể được rút?
+<!-- /hints -->

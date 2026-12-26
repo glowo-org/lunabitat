@@ -17,3 +17,10 @@ So far you had a grey and looked for its slope. Now go the other way. At one gre
 ## What to submit
 
 The grey $x$, between 0 and 1, at which the slope of your curve is ${{ k }}$. Type a fraction as `7/3`. A decimal passes too, if it is right to four decimal places.
+
+<!-- hints -->
+The slope at any grey $x$, as a formula?
+
+<!-- hint -->
+A step $h$ again, now from $x$ itself?
+<!-- /hints -->

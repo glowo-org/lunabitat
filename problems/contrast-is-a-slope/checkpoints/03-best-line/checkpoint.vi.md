@@ -26,3 +26,7 @@ Nhưng với các mức xám ở gần một mức xám cho trước, một đư
 ## Cần nộp
 
 Tiếp tuyến tại $x_1 = {{ x1 }}$: $m$ của nó ở ô trên, $b$ của nó ở ô dưới. $b$ có thể âm.
+
+<!-- hints -->
+Đường thẳng biến $x_1$ thành gì, viết theo hai cách?
+<!-- /hints -->

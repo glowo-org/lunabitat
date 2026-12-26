@@ -28,3 +28,10 @@ That number is the slope of the curve **at** $x_0$. It is called the **derivativ
 
 - The slope from ${{ x0 }}$ to ${{ x0 }} + h$ for $h = 0.1$, and the one for $h = 0.01$. Do not round them: both are short decimals.
 - The derivative $f'({{ x0 }})$: the exact number on which the slopes settle when $h$ shrinks towards 0.
+
+<!-- hints -->
+The slope for $h$, before $h$ gets a number?
+
+<!-- hint -->
+The change on the screen, multiplied out: what is in every term?
+<!-- /hints -->

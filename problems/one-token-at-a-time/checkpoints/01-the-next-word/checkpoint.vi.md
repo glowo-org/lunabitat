@@ -32,3 +32,10 @@ Mô hình cũng đã viết "{{ lost.text }}" ({{ one.lost_gloss }} …). Bảng
 - Với bảng bị mất: xác suất để cả hai điều cùng xảy ra, tức là từ tiếp theo là một {{ a_kind }} bắt đầu bằng `{{ letter }}`.
 
 Mỗi đáp án là một số từ 0 đến 1, không phải phần trăm.
+
+<!-- hints -->
+Với bảng bị mất, hình dung hai hình tròn chồng lên nhau một phần.
+
+<!-- hint -->
+"Ít nhất một trong hai điều đó xảy ra": là phần nào của hình?
+<!-- /hints -->
