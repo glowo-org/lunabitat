@@ -8,7 +8,7 @@ status: blocked
 links: [D-031, D-032, D-011, D-018, W-026]
 updated: 2026-12-26
 ---
-**Waits for the owner**: the pilots below, and how many problems start mid-project. No code and no change to an approved brief before that.
+**Waits for**: the list of the ideas agent, then the owner's pick, and how many problems start mid-project (recommended: no fixed share, about one per new block that has a model or data to dissect). No code and no change to an approved brief before that.
 
 **Checked in the code** (2026-12-26)
 - *Break a solution* needs no new code: a scratch problem whose `solve()` returns the input and whose `check.py` validates it and runs the right and the wrong version passed `verify` and `run`. `check()` runs in the judge's own process without a time limit, so the page must bound the size of the input. 283 `wa_*.py` over 72 code steps to draw from.
@@ -18,7 +18,7 @@ updated: 2026-12-26
 - *Files handed out*: only sample `.npz` and `inputs.npz`. To add: a folder of files per checkpoint.
 - *Resubmitting*: `submitToAttempt` takes `a.current` alone, and `passed` counts AC checkpoints from the first. "To run again" can be derived: a later AC of a step that another one uses, newer than that one's AC. `uses:` is not built (R-001).
 
-**Pilots**: the four below are the orchestrator's own, not from the ideas agent as M-007 asks (the owner noticed, 2026-12-26). Proposed instead: the ideas agent lists several per format, without seeing these; the owner picks from both.
+**Pilots**: the four below are the orchestrator's own, not from the ideas agent as M-007 asks (the owner noticed, 2026-12-26). So the ideas agent (Opus, xhigh) lists three per format without seeing these, and the owner picks from both: they said yes on 2026-12-26, to `ideas.md` with a paragraph on goal, format and setting (`data/drafts/ideas-2/brief.md`, git-ignored). The paragraph goes into `problems/briefs/ideas.md` once they approve the result.
 1. Answer on a figure: `draw-the-slope` (900, calculus, `derivative-as-slope`): seven points of f' under a loss curve; 30 variants.
 2. Break a solution: `break-this-nms` (1200, cv): three broken versions from the bank, one per step, at most six boxes.
 3. Turn by turn: `thirty-pulls` (1300, rl, `exploration-and-regret`): by hand first, then code over many hidden machines; score = mean regret. It follows *Which Machine Pays?*.
