@@ -36,6 +36,7 @@ for a grid or walk that starts elsewhere, and `walk` fractional runs);
 `Plane.ellipse(centre, u, v)` the ellipse centre + cos t u + sin t v (its half-axes, or the columns of a matrix that
 maps the unit circle there), `ellipse_segments` its outline for `avoid`, `Plane.level(M, k)` the level curve x^T M x = k
 (ellipse, two lines, hyperbola) and `Plane.form_axes(M)` the eigenvalues and directions of a symmetric 2x2 matrix;
+`Plane.curve(f, a, b)` the graph of a function, or a curve through given points, and `curve_segments` its pieces for `avoid`;
 `Plane.right_angle(vertex, a, b)` a square mark that shrinks with short legs; `angle(..., clamp=True)`
 keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the frame (a band);
 `Plane.line_abc((a, b, c))` the line a x + b y + c = 0; `Plane.sheet(u, v)` the grid two arrows draw across the whole plane, thinned where it would hatch;
@@ -501,6 +502,29 @@ class Plane(_Drawing):
             path = " ".join(f"{_n(x)},{_n(y)}" for x, y in map(self.px, pts))
             self._add(2, self._framed(f'<polyline points="{path}" fill="none" stroke="{colour(color)}" '
                                       f'stroke-width="{width}"{dash} stroke-linejoin="round"/>'))
+        return self
+
+    def curve_points(self, f, a: float | None = None, b: float | None = None, n: int = 96) -> list:
+        """The points `curve` draws: the graph y = f(x) from x = a to b (the whole width by default), or the
+        points themselves where `f` is a list of them."""
+        if not callable(f):
+            return [(float(x), float(y)) for x, y in f]
+        a, b = self.x0 if a is None else a, self.x1 if b is None else b
+        return [(x, float(f(x))) for x in (a + (b - a) * i / n for i in range(n + 1))]
+
+    def curve_segments(self, f, a: float | None = None, b: float | None = None, n: int = 24) -> list:
+        """The curve as short segments, for the `avoid` of `place`."""
+        pts = self.curve_points(f, a, b, n)
+        return list(zip(pts, pts[1:]))
+
+    def curve(self, f, a: float | None = None, b: float | None = None, color: str = "blue", width: float = 1.8,
+              dashed=False, n: int = 96):
+        """The graph of the function `f` from x = a to b, cut at the frame, or a curve through a list of points.
+        One jump or pole in between is not seen: draw the two sides apart."""
+        path = " ".join(f"{_n(x)},{_n(y)}" for x, y in map(self.px, self.curve_points(f, a, b, n)))
+        dash = ' stroke-dasharray="5 4"' if dashed else ""
+        self._add(2, self._framed(f'<polyline points="{path}" fill="none" stroke="{colour(color)}" '
+                                  f'stroke-width="{width}"{dash} stroke-linejoin="round" stroke-linecap="round"/>'))
         return self
 
     def right_angle(self, vertex, a, b, color: str = "gray", size: float = 9):
