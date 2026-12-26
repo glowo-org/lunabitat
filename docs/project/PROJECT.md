@@ -8,6 +8,23 @@ Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ c
 - **Đang làm**: bài thử cho các cách trả lời mới (D-031): mã nguồn đã xây, lên ý tưởng lại từ đầu bằng đúng lời giao đã duyệt (W-029). 10 bài của hai khối đạo hàm và xác suất đã lên trang chính, chờ bạn duyệt; thứ tự chung ở W-026.
 - **Mảng (`area`)**: `problems` (bản đồ kỹ năng, kho đề, sinh đề), `judge` (bộ chấm), `web` (chạy trên Pi5), `compute` (các máy chấm).
 
+## Trước khi làm, mở file này
+
+Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trước. Bảng có máy kiểm (`python3 problems/briefs/tools/brief.py map`, chạy cả trong CI): file hướng dẫn, lời giao hay công cụ mới mà chưa ghi vào thì báo lỗi.
+
+| Việc | Mở trước, theo thứ tự |
+|---|---|
+| Bất cứ việc gì giao cho agent (ý tưởng, soạn, soát, dịch, gợi ý, khái niệm, Shorts) | `problems/briefs/README.md`: chọn dòng của việc đó; lời giao chỉ tạo bằng `brief.py fill`, rồi báo owner những dòng khác bản duyệt |
+| Lời giao cho GPT | `problems/briefs/README.md`, rồi bản mới nhất trong `data/drafts/shorts/`; gửi owner bằng file |
+| Thêm hay sửa bài | `problems/AUTHORING.md`; docstring của `judge/judge.py` |
+| Bản đồ kỹ năng, khối, chặng | `problems/SYLLABUS.md`, `problems/syllabus/` |
+| Shorts | `shorts/README.md`, W-017 |
+| Khái niệm | `concepts/README.md` |
+| Bộ chấm, web, cách trả lời mới | `README.md`, `CLAUDE.md`; việc dở dang ở W-029 |
+| Deploy, sao lưu, máy chấm | `DEPLOY.md` |
+| Trí nhớ kỹ năng, lộ trình, việc v3 chưa xây | `docs/project/reference/R-001-v3-sketch.md` |
+| Đang làm gì, việc gì tiếp theo | W-026; mỗi đợt có `agents.txt` trong thư mục của nó ở `data/drafts/` |
+
 ## Cách làm việc với owner
 
 - Trả lời owner bằng **tiếng Việt**, xưng "mình", gọi owner là "bạn". Code, commit, mục tầng design/tech viết tiếng Anh; mục tầng owner viết tiếng Việt.
