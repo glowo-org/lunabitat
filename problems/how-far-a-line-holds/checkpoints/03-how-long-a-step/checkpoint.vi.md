@@ -23,3 +23,7 @@ Hãy tìm tầm tại hai mức nhiễu (noise level): nơi bước của bạn 
 - Tầm tại $t = {{ t1 }}$, cho một bước tới mức nhiễu thấp hơn.
 
 Hãy dùng số hạng của parabol, không phải phần lệch thật, và dùng giới hạn ${{ show.limit }}$. Tầm là độ dài của một bước, nên gõ cả hai dưới dạng số dương. Gõ căn bậc hai như `sqrt(2/3)` cũng được. Số thập phân thì phải đúng đến bốn chữ số thập phân.
+
+<!-- hints -->
+Ở cuối tầm: $h^2$ thoả phương trình nào?
+<!-- /hints -->

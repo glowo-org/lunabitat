@@ -46,3 +46,13 @@ solve(np.array([1.0, -1.0, 0.1, 0.0]))
 ```
 
 Số thứ nhất là $e - 2$, và số thứ hai là $\frac{1}{e}$.
+
+<!-- hints -->
+Gần $0$: sau đường thẳng là những số hạng nào?
+
+<!-- hint -->
+Cách $0$ bao xa thì còn tin được các số hạng đó?
+
+<!-- hint -->
+Còn công thức: gần $0$ đến đâu thì vẫn tin được?
+<!-- /hints -->

@@ -24,3 +24,7 @@ Vậy đường cong đổi chiều hai lần:
 
 - Epoch $t$ của thung lũng.
 - Epoch $t$ của ngọn đồi.
+
+<!-- hints -->
+Ở chỗ đổi chiều, đường cong dốc bao nhiêu?
+<!-- /hints -->

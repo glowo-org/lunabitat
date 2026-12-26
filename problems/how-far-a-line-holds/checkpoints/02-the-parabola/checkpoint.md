@@ -27,3 +27,10 @@ The number $a$ is chosen so that at $t = {{ t0 }}$ the parabola agrees with the 
 - What is still missing then: the grey value on the curve at $t = {{ t1 }}$, minus the one on the parabola.
 
 Give both with their signs. Do not round: both are short decimals. The second derivative is a small number: keep it as a fraction, or with all its digits.
+
+<!-- hints -->
+The slope of the slope of $a\,h^2$ alone?
+
+<!-- hint -->
+For $x''$: the slope at any $t$, as a formula?
+<!-- /hints -->

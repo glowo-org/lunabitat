@@ -23,3 +23,7 @@ Một bộ lấy mẫu thật không bao giờ thấy cả đường cong. Ở �
 - **Phần lệch (miss)**: giá trị xám của đường cong tại $t = {{ t1 }}$, trừ giá trị xám tại điểm đến của bước. Ghi kèm dấu.
 
 Đừng làm tròn thành số nguyên: cả hai đều là số thập phân ngắn, và biểu mẫu cần đủ mọi chữ số của chúng.
+
+<!-- hints -->
+Trong bước này, thay đổi của $t$ mang dấu gì?
+<!-- /hints -->

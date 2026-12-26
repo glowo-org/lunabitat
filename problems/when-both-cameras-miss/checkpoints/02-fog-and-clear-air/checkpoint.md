@@ -21,3 +21,10 @@ Think of 1,000 pedestrians at this crossing.
 - An engineer knows how many of the 1,000 each camera misses in total, but nothing about the weather. The engineer believes that the misses are independent over all pedestrians. How many does the engineer expect both cameras to miss?
 
 Both are numbers of pedestrians, and they do not have to be whole.
+
+<!-- hints -->
+Picture the 1,000 as two separate crowds.
+
+<!-- hint -->
+How many crowds does the engineer see?
+<!-- /hints -->

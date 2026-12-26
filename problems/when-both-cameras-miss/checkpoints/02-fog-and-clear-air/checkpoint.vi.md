@@ -19,3 +19,10 @@ Hãy hình dung 1 000 người đi bộ ở lối sang đường này.
 - Một kỹ sư biết mỗi camera bỏ sót tổng cộng bao nhiêu trong 1 000 người, nhưng không biết gì về thời tiết. Kỹ sư tin rằng các lần bỏ sót độc lập khi xét tất cả người đi bộ. Kỹ sư dự đoán cả hai camera cùng bỏ sót bao nhiêu người?
 
 Cả hai đáp án đều là số người đi bộ, và không nhất thiết là số nguyên.
+
+<!-- hints -->
+Hình dung 1 000 người đi bộ thành hai đám đông riêng.
+
+<!-- hint -->
+Kỹ sư thấy mấy đám đông?
+<!-- /hints -->

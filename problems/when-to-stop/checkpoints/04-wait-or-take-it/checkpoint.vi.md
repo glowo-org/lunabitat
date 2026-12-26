@@ -25,3 +25,10 @@ Có một hũ khác, cũng có {{ r }} đồng xu rơi vào mỗi giây, và đ�
 - Thời điểm $t$ mà tại đó hũ thứ nhất có giá trị lớn nhất.
 - Giá trị của nó khi đó.
 - Số đồng xu ít nhất mà hũ kia phải có lúc đầu để tác nhân nên lấy nó ngay.
+
+<!-- hints -->
+$V$ là một tích: ở chỗ cao nhất, nó dốc bao nhiêu?
+
+<!-- hint -->
+Với hũ kia: thêm xu lúc đầu thì thời điểm tốt nhất thay đổi thế nào?
+<!-- /hints -->

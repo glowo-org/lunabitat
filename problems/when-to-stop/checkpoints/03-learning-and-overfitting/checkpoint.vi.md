@@ -24,3 +24,10 @@ Lúc đầu nó giảm, về sau nó tăng. Lượt huấn luyện này không �
 - Mất mát trên tập kiểm định tại thời điểm này.
 
 Bạn có thể gõ `ln` và `exp`. Nếu gõ số thập phân, chỉ làm tròn ở bước cuối.
+
+<!-- hints -->
+Ở điểm thấp nhất, tổng này dốc bao nhiêu?
+
+<!-- hint -->
+Nhìn xem trong số mũ có gì.
+<!-- /hints -->

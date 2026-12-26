@@ -26,3 +26,10 @@ It falls at first, and later it climbs. This run has no fixed end.
 - The validation loss at this moment.
 
 You can type `ln` and `exp`. If you type decimals, round only at the end.
+
+<!-- hints -->
+At the lowest point, how steep is the sum?
+
+<!-- hint -->
+Look at what is in the exponent.
+<!-- /hints -->

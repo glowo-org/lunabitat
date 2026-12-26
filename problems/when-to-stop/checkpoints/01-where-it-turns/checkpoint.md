@@ -26,3 +26,7 @@ So the curve turns twice:
 
 - The epoch $t$ of the valley.
 - The epoch $t$ of the hump.
+
+<!-- hints -->
+At a turn, how steep is the curve?
+<!-- /hints -->

@@ -17,3 +17,7 @@ Hãy chia những người đi bộ thành hai nhóm: nhóm mà A thấy, và nh
 
 - Chỉ xét những người đi bộ mà A bỏ sót. B cũng bỏ sót tỉ lệ bao nhiêu trong số họ? Đây là một số từ 0 đến 1.
 - Bây giờ hãy hình dung vẫn {{ log.n }} người đi bộ đó, và hai camera có các lần bỏ sót độc lập với nhau. Một camera bỏ sót tổng cộng nhiều bằng A, camera kia nhiều bằng B. Cả hai sẽ cùng bỏ sót bao nhiêu người?
+
+<!-- hints -->
+Hai nhóm cùng một tỉ lệ: vậy tính trên tất cả mọi người thì tỉ lệ là bao nhiêu?
+<!-- /hints -->

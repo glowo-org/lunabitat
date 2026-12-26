@@ -19,3 +19,10 @@ Trong số những người sang đường trong sương mù, các lần bỏ s�
 - Xác suất để B cũng bỏ sót người này.
 
 Mỗi đáp án là một số từ 0 đến 1.
+
+<!-- hints -->
+Hình dung riêng những người đi bộ mà A bỏ sót.
+
+<!-- hint -->
+Đáp án đầu tiên thay đổi điều gì đối với B?
+<!-- /hints -->

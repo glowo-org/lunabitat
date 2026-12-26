@@ -19,3 +19,7 @@ Sort the pedestrians into two groups: those that A saw, and those that A missed.
 
 - Look only at the pedestrians that A missed. What share of them did B miss too? This is a number from 0 to 1.
 - Now imagine the same {{ log.n }} pedestrians and two cameras whose misses are independent. One misses as many of them in total as A, the other as many as B. How many would both miss?
+
+<!-- hints -->
+Same share in both groups: what share of everybody?
+<!-- /hints -->

@@ -22,3 +22,7 @@ Think of 1,000 pedestrians at this crossing.
 - With the second plan: how many of them do both camera A and the heat sensor miss, on average?
 
 Both are numbers of pedestrians, and they do not have to be whole.
+
+<!-- hints -->
+Three cameras: among which pedestrians are the misses independent?
+<!-- /hints -->

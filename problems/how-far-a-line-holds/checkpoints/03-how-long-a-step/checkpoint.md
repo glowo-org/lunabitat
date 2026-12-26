@@ -25,3 +25,7 @@ Find the reach at two noise levels: where your step started, and where it ended.
 - The reach at $t = {{ t1 }}$, for a step to a lower noise level.
 
 Take the parabola's part for this, not the true miss, and the limit ${{ show.limit }}$. The reach is the length of a step, so type both as positive numbers. A root such as `sqrt(2/3)` is fine. A decimal must be right to four decimal places.
+
+<!-- hints -->
+At the end of the reach: which equation for $h^2$?
+<!-- /hints -->

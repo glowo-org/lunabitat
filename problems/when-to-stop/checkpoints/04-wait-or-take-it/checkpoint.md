@@ -27,3 +27,10 @@ Into another pot, {{ r }} coins per second fall as well, and a coin loses its wo
 - The moment $t$ at which the first pot is worth the most.
 - What it is worth then.
 - The smallest number of coins at the start with which the agent should take the other pot at once.
+
+<!-- hints -->
+$V$ is a product: how steep at its highest?
+
+<!-- hint -->
+For the other pot: what do more coins at the start do to the best moment?
+<!-- /hints -->

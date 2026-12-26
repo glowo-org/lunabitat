@@ -25,3 +25,10 @@ Số $a$ được chọn sao cho tại $t = {{ t0 }}$, parabol khớp với đư
 - Phần lệch còn lại khi đó: giá trị xám trên đường cong tại $t = {{ t1 }}$, trừ giá trị xám trên parabol.
 
 Ghi cả hai kèm dấu. Đừng làm tròn: cả hai đều là số thập phân ngắn. Đạo hàm cấp hai là một số nhỏ: hãy để nó ở dạng phân số, hoặc giữ đủ mọi chữ số của nó.
+
+<!-- hints -->
+Riêng $a\,h^2$: độ dốc của độ dốc là bao nhiêu?
+
+<!-- hint -->
+Để có $x''$: độ dốc tại $t$ bất kỳ, viết thành công thức?
+<!-- /hints -->

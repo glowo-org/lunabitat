@@ -50,6 +50,9 @@ This is the story in the figure: you saw camera A miss. Now B misses with a chan
 
 <!-- hints -->
 A **world** says of every thing whether it is true. Which worlds fit what you saw?
+
+<!-- hint -->
+How likely is one such world?
 <!-- /hints -->
 
 ## Note

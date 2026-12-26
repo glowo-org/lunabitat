@@ -25,3 +25,7 @@ A real sampler never sees the whole curve. Here you know it, so you can see by h
 - The **miss**: the grey value that the curve has at $t = {{ t1 }}$, minus the one where the step lands. Give it with its sign.
 
 Do not round to whole greys: both numbers are short decimals, and the form needs all of their digits.
+
+<!-- hints -->
+The change of $t$ in your step: which sign?
+<!-- /hints -->

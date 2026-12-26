@@ -20,3 +20,7 @@ Hãy hình dung 1 000 người đi bộ ở lối sang đường này.
 - Với phương án thứ hai: trung bình camera A và cảm biến nhiệt cùng bỏ sót bao nhiêu người trong số họ?
 
 Cả hai đáp án đều là số người đi bộ, và không nhất thiết là số nguyên.
+
+<!-- hints -->
+Ba camera: các lần bỏ sót độc lập trong số những người đi bộ nào?
+<!-- /hints -->

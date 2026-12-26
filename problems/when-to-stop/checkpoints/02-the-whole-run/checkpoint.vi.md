@@ -26,3 +26,7 @@ Mạng mà bạn nhận được từ mỗi kế hoạch tốt đến đâu?
 - Mất mát thấp nhất trên tập kiểm định của lượt dài.
 
 Gõ mất mát, không gõ epoch. Đừng làm tròn: cả hai mất mát đều là số thập phân ngắn.
+
+<!-- hints -->
+Hình dung mỗi lượt huấn luyện là một đoạn của đường cong.
+<!-- /hints -->

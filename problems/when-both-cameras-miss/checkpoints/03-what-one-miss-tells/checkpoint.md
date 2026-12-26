@@ -21,3 +21,10 @@ Among the pedestrians in fog, the misses of A and B are independent, and among t
 - The probability that B misses this person too.
 
 Each is a number from 0 to 1.
+
+<!-- hints -->
+Picture only the pedestrians that A misses.
+
+<!-- hint -->
+What does your first answer change for B?
+<!-- /hints -->

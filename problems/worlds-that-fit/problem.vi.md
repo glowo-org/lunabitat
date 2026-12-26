@@ -36,6 +36,9 @@ solve(causes, chance, np.array([-1, 1, -1]), 2)   # 0.4
 
 <!-- hints -->
 Một **thế giới (world)** nói rõ từng điều là đúng hay sai. Những thế giới nào khớp với những gì bạn đã thấy?
+
+<!-- hint -->
+Một thế giới như vậy có xác suất bao nhiêu?
 <!-- /hints -->
 
 ## Ghi chú

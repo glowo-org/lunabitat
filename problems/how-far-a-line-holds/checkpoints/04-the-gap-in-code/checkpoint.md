@@ -50,3 +50,13 @@ solve(np.array([1.0, -1.0, 0.1, 0.0]))
 ```
 
 The first is $e - 2$, and the second is $\frac{1}{e}$.
+
+<!-- hints -->
+Close to $0$: which parts come after the line?
+
+<!-- hint -->
+How far from $0$ can you trust those parts?
+
+<!-- hint -->
+And how close to $0$ can you trust the formula?
+<!-- /hints -->

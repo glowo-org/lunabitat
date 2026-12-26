@@ -28,3 +28,7 @@ How good is the network that you get from each of them?
 - The lowest validation loss of the longer run.
 
 Type the losses, not the epochs. Do not round: both losses are short decimals.
+
+<!-- hints -->
+Picture each run as a piece of the curve.
+<!-- /hints -->
