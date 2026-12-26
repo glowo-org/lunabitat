@@ -30,7 +30,7 @@ In other words, $S[y, x]$ is the sum of `image[:y, :x]`: row $y$ and column $x$ 
 def solve(image: np.ndarray) -> np.ndarray
 ```
 
-- `image` has shape `(H, W)`, values in $[0, 1]$, $1 \le H, W \le 2048$.
+- `image` has shape `(H, W)`, values in $[0, 1]$ (small whole numbers in the Example), $1 \le H, W \le 2048$.
 - Return the `(H + 1, W + 1)` table.
 
 ## Example

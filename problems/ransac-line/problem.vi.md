@@ -14,7 +14,7 @@ Trả về đường thẳng dưới dạng $(a, b, c)$ với $a^2 + b^2 = 1$, n
 def solve(points: np.ndarray) -> np.ndarray
 ```
 
-- `points` có kích thước `(N, 2)`, $50 \le N \le 5000$, toạ độ $(x, y)$ trong $[0, 100]$.
+- `points` có kích thước `(N, 2)`, $50 \le N \le 5000$, toạ độ $(x, y)$ trong $[0, 100]$, hoặc lệch ra ngoài một chút do nhiễu.
 - Trả về một mảng kích thước `(3,)`.
 
 ## Cách chấm

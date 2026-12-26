@@ -16,7 +16,7 @@ Nói cách khác, $S[y, x]$ là tổng của `image[:y, :x]`: hàng $y$ và cộ
 def solve(image: np.ndarray) -> np.ndarray
 ```
 
-- `image` có kích thước `(H, W)`, giá trị trong $[0, 1]$, $1 \le H, W \le 2048$.
+- `image` có kích thước `(H, W)`, giá trị trong $[0, 1]$ (ở Ví dụ là các số nguyên nhỏ), $1 \le H, W \le 2048$.
 - Trả về bảng kích thước `(H + 1, W + 1)`.
 
 ## Ví dụ

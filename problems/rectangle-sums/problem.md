@@ -30,7 +30,7 @@ Three more lookups leave only the green.
 def solve(image: np.ndarray, rects: np.ndarray) -> np.ndarray
 ```
 
-- `image` has shape `(H, W)`, values in $[0, 1]$, $1 \le H, W \le 2000$.
+- `image` has shape `(H, W)`, values in $[0, 1]$ (small whole numbers in the Example), $1 \le H, W \le 2000$.
 - `rects` has shape `(Q, 4)`, integers with $0 \le y_0 \le y_1 \le H$, $0 \le x_0 \le x_1 \le W$, $1 \le Q \le 200\,000$.
 - Return a `(Q,)` array of sums.
 

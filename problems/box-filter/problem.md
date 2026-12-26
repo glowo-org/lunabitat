@@ -25,7 +25,7 @@ Near the border, the window is cut by the image edge and the mean is taken **onl
 def solve(image: np.ndarray, r: int) -> np.ndarray
 ```
 
-- `image` has shape `(H, W)`, values in $[0, 1]$, $1 \le H, W \le 2000$; $0 \le r \le 200$.
+- `image` has shape `(H, W)`, values in $[0, 1]$ (small whole numbers in the Example), $1 \le H, W \le 2000$; $0 \le r \le 200$.
 - Return the `(H, W)` filtered image.
 
 ## Example

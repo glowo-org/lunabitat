@@ -27,7 +27,7 @@ Return it as $(a, b, c)$ with $a^2 + b^2 = 1$, meaning the line $a \cdot x + b \
 def solve(points: np.ndarray) -> np.ndarray
 ```
 
-- `points` has shape `(N, 2)`, $50 \le N \le 5000$, coordinates $(x, y)$ in $[0, 100]$.
+- `points` has shape `(N, 2)`, $50 \le N \le 5000$, coordinates $(x, y)$ in $[0, 100]$, or just outside because of the noise.
 - Return a `(3,)` array.
 
 ## Judging
