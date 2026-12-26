@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import CodeEditor from '$lib/CodeEditor.svelte';
 	import { DEFAULT_GRADER, GRADERS, isGrader } from '$lib/graders';
+	import Place from '$lib/Place.svelte';
 	import type { AnswerField } from '$lib/types';
 
 	type Step = {
@@ -117,7 +118,9 @@
 		order: 'in any order',
 		span: 'any basis of the same subspace counts'
 	} as const;
-	const tolerance = $derived(step.fields?.[0]?.tolerance);
+	const typed = $derived((step.fields ?? []).filter((f) => !f.handles));
+	const shown = $derived((step.fields ?? []).filter((f) => f.handles));
+	const tolerance = $derived(typed[0]?.tolerance);
 
 	function keepGrader() {
 		try {
@@ -151,17 +154,23 @@
 			<dt>Answer</dt>
 			<dd>written, in your own words (Markdown is fine), at most 20,000 characters</dd>
 		{:else if step.kind === 'answer'}
-			<dt>Answer</dt>
-			<dd>
-				numbers in the boxes below: decimals, or exact forms such as <code>2/3</code>, <code>-sqrt(3)/2</code>,
-				<code>pi/4</code>, <code>2^-3</code>
-			</dd>
-			<dt>Functions</dt>
-			<dd>
-				<code>sqrt</code>, <code>abs</code>, <code>exp</code>, <code>log</code>; <code>sin</code>, <code>cos</code>,
-				<code>tan</code> of radians; <code>asin</code>, <code>acos</code>, <code>atan</code>,
-				<code>atan2(y, x)</code> give radians (degrees: <code>acos(1/3)*180/pi</code>)
-			</dd>
+			{#if shown.length}
+				<dt>Answer</dt>
+				<dd>on the figure{typed.length ? ', and in the boxes' : ''} below; each thing you place is judged by itself, and all of them must be right</dd>
+			{/if}
+			{#if typed.length}
+				<dt>{shown.length ? 'Boxes' : 'Answer'}</dt>
+				<dd>
+					numbers in the boxes below: decimals, or exact forms such as <code>2/3</code>, <code>-sqrt(3)/2</code>,
+					<code>pi/4</code>, <code>2^-3</code>
+				</dd>
+				<dt>Functions</dt>
+				<dd>
+					<code>sqrt</code>, <code>abs</code>, <code>exp</code>, <code>log</code>; <code>sin</code>, <code>cos</code>,
+					<code>tan</code> of radians; <code>asin</code>, <code>acos</code>, <code>atan</code>,
+					<code>atan2(y, x)</code> give radians (degrees: <code>acos(1/3)*180/pi</code>)
+				</dd>
+			{/if}
 			{#if tolerance !== undefined}
 				<dt>Accepted</dt>
 				<dd>within {tolerance} of the exact value; every box must be right</dd>
@@ -208,7 +217,9 @@
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -- rendered server-side from the problem's own files -->
 					{@html f.labelHtml ?? f.name}{#if f.up_to}<span class="muted">&nbsp;· {COMPARED[f.up_to]}</span>{/if}
 				</div>
-				{#if f.shape === null}
+				{#if f.handles}
+					<Place handles={f.handles} field={f.name} value={(name) => boxes[name]} />
+				{:else if f.shape === null}
 					<textarea
 						name="f:{f.name}"
 						rows="3"

@@ -77,7 +77,7 @@ function readFields(form: FormData, fields: AnswerField[]): Answer | { message: 
 	}
 	const code = JSON.stringify({ fields: values });
 	if (!fields.length) return { message: 'This checkpoint has no form.', code };
-	if (empty) return { message: 'Fill in every box.', code };
+	if (empty) return { message: fields.some((f) => f.handles) ? 'Place everything on the figure, and fill in every box if there are any.' : 'Fill in every box.', code };
 	if (long) return { message: `An entry is longer than ${MAX_ENTRY_CHARS} characters.`, code };
 	return { code };
 }

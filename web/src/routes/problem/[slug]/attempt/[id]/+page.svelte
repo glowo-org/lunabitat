@@ -42,10 +42,10 @@
 		return () => clearInterval(timer);
 	});
 
-	/** Left and right arrows turn the pages, unless the user is typing. */
+	/** Left and right arrows turn the pages, unless the user is typing or moving something on a figure. */
 	function onkeydown(e: KeyboardEvent) {
 		const t = e.target as HTMLElement | null;
-		if (e.altKey || e.ctrlKey || e.metaKey || t?.closest('input, textarea, select, [contenteditable], .cm-editor, .knowledge')) return;
+		if (e.altKey || e.ctrlKey || e.metaKey || t?.closest('input, textarea, select, [contenteditable], [role="slider"], .cm-editor, .knowledge')) return;
 		if (e.key === 'ArrowLeft' && prev) goto(`?p=${prev}`);
 		if (e.key === 'ArrowRight' && next) goto(`?p=${next}`);
 	}
@@ -123,7 +123,7 @@
 				{#if data.submitted.uploadName !== null}
 					<p>Predictions file <code>{data.submitted.uploadName}</code>.</p>
 				{:else if data.step.kind === 'answer'}
-					<AnswerView code={data.submitted.code} fields={data.step.fields} />
+					<AnswerView code={data.submitted.code} fields={data.step.fields} judged={data.submitted.feedback?.fields} />
 				{:else}
 					<pre class="code">{data.submitted.code}</pre>
 				{/if}
@@ -136,7 +136,7 @@
 				draftKey="{data.problem.slug}@{data.step.index}{data.attempt.variant !== undefined ? `#${data.attempt.variant}` : ''}"
 				starter={data.starter}
 				failed={form}
-				action="?/submit"
+				action="?/submit&p={data.index + 1}"
 				checkpoint={data.step.index}
 				rubric={data.rubric}
 			/>
@@ -150,6 +150,7 @@
 				{/if}
 			</p>
 			<RunResult s={data.latest} machines={data.machines} best={data.best} />
+			{#if data.placed}<AnswerView code={data.placed} fields={data.step?.fields} judged={data.latest.feedback?.fields} />{/if}
 			{#if data.regrade !== null && data.step}
 				<form method="POST" action="?/submit" class="regrade">
 					<input type="hidden" name="checkpoint" value={data.step.index} />

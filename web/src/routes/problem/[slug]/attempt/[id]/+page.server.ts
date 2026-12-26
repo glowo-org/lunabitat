@@ -75,6 +75,8 @@ export const load: PageServerLoad = async ({ params, locals, url, cookies }) => 
 				: null,
 		latest,
 		best: latest ? await personalBest(user.id, latest) : null,
+		// What was placed on a figure is shown there again, with what was right of it (D-031).
+		placed: !pending && c?.fields?.some((f) => f.handles) ? (latestFull?.code ?? null) : null,
 		machines: pending ? await onlineWorkers() : [],
 		// Every submission of this checkpoint (result page), or the last one of each (summary).
 		runs: page.kind === 'summary' ? problem.checkpoints!.map((_, j) => runs.filter((r) => (r.checkpoint ?? 0) === j).at(-1) ?? null) : [],

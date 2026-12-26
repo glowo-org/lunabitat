@@ -2,7 +2,9 @@
 
 A checkpoint folder holds ref.py and wrong/wa_*.py, each defining `answer(p) -> dict`: one value
 per field (a number, a list for a vector, a list of rows for a matrix), computed from the variant's
-parameters `p` (F-011; `{}` for a problem without variants). The checkpoint's frontmatter may set:
+parameters `p` (F-011; `{}` for a problem without variants). ref.py's may be `answer(p, got=None)`: it is
+then called again with what the learner sent, for answers that go on from the learner's own, such as a
+walk judged step by step. The checkpoint's frontmatter may set:
 
     fields: [x, P]          the fields in the order the form shows them (default: ref's order)
     label_x: "..."          markdown shown before the field (default `$x$`); may use the variant's parameters
@@ -11,6 +13,10 @@ parameters `p` (F-011; `{}` for a problem without variants). The checkpoint's fr
     shape_P: free           do not show the expected shape: the learner types rows (needed when the
                             shape itself is part of the answer, e.g. the dimension of a null space)
     tolerance: 1e-4         absolute and relative tolerance (default DEFAULT_TOLERANCE)
+    on_P: land              the learner answers on a figure (D-031): `land(p)` of figures.py returns draw.Handles,
+                            things to place, one per entry of the field, in the place of the boxes
+    within_P: 0.3           how far from its place each may be: a distance in the units of the figure, or degrees for
+                            arrows; may use the variant's parameters. Each is judged by itself
 
 An entry may be a decimal or an exact expression: `2/3`, `-sqrt(3)/2`, `pi/4`, `2^-3`, `cos(pi/6)`.
 The submission is JSON: {"fields": {"x": "2/3", "v": ["1", "0"], "P": [["1", "0"], ["0", "1"]],
@@ -94,8 +100,9 @@ def as_array(value) -> np.ndarray:
     return a
 
 
-def field_specs(meta: dict, expected: dict, render=lambda s: s) -> list[dict]:
-    """What the form shows for each field: name, label, shape (None when free), how it is compared."""
+def field_specs(meta: dict, expected: dict, render=lambda s: s, handles=None) -> list[dict]:
+    """What the form shows for each field: name, label, shape (None when free), how it is compared. `handles` draws
+    the figure of a field that is answered on one."""
     names = meta.get("fields") or list(expected)
     names = [names] if isinstance(names, str) else list(names)
     missing = [n for n in names if n not in expected]
@@ -108,10 +115,66 @@ def field_specs(meta: dict, expected: dict, render=lambda s: s) -> list[dict]:
             raise ValueError(f"up_to_{name}: {up_to!r} is not one of {', '.join(UP_TO)}")
         free = str(meta.get(f"shape_{name}", "")).lower() == "free" or up_to == "span"
         a = as_array(expected[name])
-        out.append({"name": name, "label": render(str(meta.get(f"label_{name}", f"${name}$"))),
-                    "shape": None if free else list(a.shape), "up_to": up_to,
-                    "tolerance": float(meta.get("tolerance", DEFAULT_TOLERANCE))})
+        spec = {"name": name, "label": render(str(meta.get(f"label_{name}", f"${name}$"))),
+                "shape": None if free else list(a.shape), "up_to": up_to,
+                "tolerance": float(meta.get("tolerance", DEFAULT_TOLERANCE))}
+        if meta.get(f"on_{name}"):
+            spec.update(_on_figure(meta, name, a, up_to or free, render, handles))
+        out.append(spec)
     return out
+
+
+def _on_figure(meta: dict, name: str, expected: np.ndarray, compared: bool, render, handles) -> dict:
+    """The figure a field is answered on, and how near each entry has to be."""
+    if compared or handles is None:
+        raise ValueError(f"{name} is answered on a figure: it takes no up_to_{name} or shape_{name}")
+    if meta.get(f"within_{name}") is None:
+        raise ValueError(f"{name} is answered on a figure: within_{name} says how near is near enough")
+    figure = handles(str(meta[f"on_{name}"]))
+    want = [len(figure.items), 2] if figure.kind == "point" else [len(figure.items)]
+    if list(expected.shape) != want:
+        raise ValueError(f"{name} has shape {tuple(expected.shape)}, and its figure asks for {tuple(want)}")
+    within = float(render(str(meta[f"within_{name}"])))
+    if not within > 0:
+        raise ValueError(f"within_{name} is {within}")
+    return {"within": within, "handles": figure.config()}
+
+
+# What a hand can do on a figure: a mark closer than this is a matter of luck and of the screen.
+FINEST_PIXELS, FINEST_DEGREES = 5.0, 5.0
+
+
+def figure_errors(meta: dict, expected: dict, specs: list[dict], handles) -> list[str]:
+    """What makes a figure unfit to answer on (verify, on every variant)."""
+    out = []
+    for f in (f for f in specs if "handles" in f):
+        figure, c = handles(str(meta[f"on_{f['name']}"])), f["handles"]
+        finest = FINEST_DEGREES if figure.kind == "arrow" else FINEST_PIXELS
+        if figure.pixels(f["within"]) < finest:
+            unit = "degrees" if figure.kind == "arrow" else "pixels"
+            out.append(f"{f['name']}: within {f['within']:g} is {figure.pixels(f['within']):.1f} {unit} on the figure, finer than a hand can place ({finest:g})")
+        waiting = np.array([{"point": i["at"], "x": i["at"][0], "y": i["at"][1], "arrow": i.get("to", 0)}[figure.kind] for i in c["items"]], dtype=float)
+        near = near_enough(expected[f["name"]], waiting, f)
+        if any(near):
+            out.append(f"{f['name']}: handle {near.index(True)} waits where it belongs")
+        left, top, right, bottom = c["frame"]
+        ox, sx, oy, sy = c["map"]
+        for k, v in enumerate(as_array(expected[f["name"]])):
+            x, y = {"point": lambda: v, "x": lambda: (v, c["items"][k]["at"][1]), "y": lambda: (c["items"][k]["at"][0], v),
+                    "arrow": lambda: c["items"][k]["at"]}[figure.kind]()
+            if not (left - 0.5 <= ox + sx * x <= right + 0.5 and top - 0.5 <= oy + sy * y <= bottom + 0.5):
+                out.append(f"{f['name']}: the answer for handle {k} lies outside the figure")
+    return out
+
+
+def near_enough(expected, got: np.ndarray, spec: dict) -> list[bool]:
+    """For a field answered on a figure, whether each thing stands where it belongs."""
+    d = as_array(got) - as_array(expected)
+    if spec["handles"]["kind"] == "arrow":
+        d = np.abs((d + 180) % 360 - 180)
+    else:
+        d = np.hypot(d[:, 0], d[:, 1]) if d.ndim == 2 else np.abs(d)
+    return [bool(x <= spec["within"]) for x in d]
 
 
 def read_submission(text: str, specs: list[dict]) -> dict[str, np.ndarray]:
@@ -158,6 +221,11 @@ def read_submission(text: str, specs: list[dict]) -> dict[str, np.ndarray]:
 def compare(expected, got: np.ndarray, spec: dict) -> tuple[bool, str | None]:
     """Whether a typed value matches the reference, and a hint that gives nothing away."""
     exp = as_array(expected)
+    if "handles" in spec:
+        if got.shape != exp.shape:
+            return False, f"should have shape {exp.shape}"
+        near = near_enough(exp, got, spec)
+        return all(near), None if all(near) else f"{sum(near)} of {len(near)} in place"
     tol = spec["tolerance"]
     up_to = spec["up_to"]
     if up_to == "span":

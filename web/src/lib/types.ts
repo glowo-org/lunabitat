@@ -65,6 +65,25 @@ export type AnswerField = {
 	shape: number[] | null;
 	up_to: 'sign' | 'scale' | 'order' | 'span' | null;
 	tolerance: number;
+	/** Answered on a figure (D-031): the things to place, one per entry, and how near each has to be. */
+	handles?: Handles;
+	within?: number;
+};
+
+/** A figure to answer on (judge/draw.py `Handles`): `map` is [x of 0, pixels per unit, y of 0, pixels per unit up],
+ * `frame` its left, top, right and bottom edge in pixels. */
+export type Handles = {
+	kind: 'point' | 'x' | 'y' | 'arrow';
+	svg: string;
+	width: number;
+	height: number;
+	map: [number, number, number, number];
+	frame: [number, number, number, number];
+	items: { at: [number, number]; name: string; color: string; from?: number | [number, number]; to?: number }[];
+	/** Write the values below the figure. */
+	read: boolean;
+	/** Draw a line through the handles in their order. */
+	join: boolean;
 };
 
 export type Problem = {
@@ -190,8 +209,9 @@ export type Feedback = {
 	/** The model that graded it, as the provider named it. */
 	model?: string;
 	criteria?: { id: number; title: string; points: number; max: number; comment: string; quote: string; quote_found: boolean }[];
-	/** An answer checkpoint (D-018): which fields are right, and a hint that gives nothing away. */
-	fields?: { name: string; ok: boolean; message: string | null }[];
+	/** An answer checkpoint (D-018): which fields are right, and a hint that gives nothing away; `entries`
+	 * says it of each thing placed on a figure (D-031). */
+	fields?: { name: string; ok: boolean; message: string | null; entries?: boolean[] }[];
 };
 
 /** How an attempt ended (D-014): AC, the last verdict on the checkpoint where it stopped, or UNFINISHED. */

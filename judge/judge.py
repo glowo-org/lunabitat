@@ -823,7 +823,34 @@ def answer_page(problem: dict, p: dict, lang: str = "en") -> tuple[dict, list[di
     """ref.py's values for the variant and the fields the form shows for them (labels in `lang` when the
     problem was loaded in it)."""
     ref = _import(problem["dir"] / "ref.py", f"ref_{problem['key']}").answer(p)
-    return ref, answers.field_specs(problem, ref, render=_filler(problem, p, lang))
+    return ref, answers.field_specs(problem, ref, render=_filler(problem, p, lang), handles=_handles(problem, p, lang))
+
+
+def _from_theirs(problem: dict, p: dict, got: dict, expected: dict) -> dict:
+    """What is right given what the learner sent, when ref.py's answer takes it as a second argument,
+    `answer(p, got=None)`: a walk judged step by step from where the learner's own last step ended."""
+    answer = _import(problem["dir"] / "ref.py", f"ref_{problem['key']}").answer
+    if len(inspect.signature(answer).parameters) < 2:
+        return expected
+    theirs = answer(p, {k: v.tolist() for k, v in got.items()})
+    if {k: answers.as_array(v).shape for k, v in theirs.items()} != {k: answers.as_array(v).shape for k, v in expected.items()}:
+        raise ValueError(f"{problem['key']}: answer(p, got) has other fields or shapes than answer(p)")
+    return theirs
+
+
+def _handles(problem: dict, p: dict, lang: str = "en"):
+    """Draws the figure a field is answered on (D-031), by the name `on_<field>` gives it."""
+    def draw_it(name: str) -> draw.Handles:
+        module = _figures_module(problem["slug"])
+        fn = getattr(module, name.replace("-", "_"), None) if module else None
+        if not callable(fn):
+            raise ValueError(f"{problem['slug']}: figures.py has no function {name.replace('-', '_')}()")
+        figure = _with_lang(fn, p if problem["variants"] else None, lang)
+        if not isinstance(figure, draw.Handles):
+            raise TypeError(f"{problem['slug']}: {name} is answered on, so it returns draw.Handles, not {type(figure).__name__}")
+        return figure
+
+    return draw_it
 
 
 def _filler(problem: dict, p: dict, lang: str = "en"):
@@ -845,18 +872,22 @@ def _judge_answer(problem: dict, file: Path, variant: int | None) -> dict:
         got = answers.read_submission(file.read_text(encoding="utf8", errors="replace"), specs)
     except answers.AnswerError as e:
         return {"verdict": "WA", "detail": f"the answer cannot be read: {e}", "tests": [], "n_tests": 1}
+    expected = _from_theirs(problem, p, got, expected)
     rows = []
     for f in specs:
         ok, hint = answers.compare(expected[f["name"]], got[f["name"]], f)
         rows.append({"name": f["name"], "ok": ok, "message": hint})
-    correct = sum(r["ok"] for r in rows)
-    score = {"correct": correct, "total": len(rows), "need": 1.0}
-    ok = correct == len(rows)
+        if "handles" in f:  # placed on a figure (D-031): each thing is judged by itself
+            rows[-1]["entries"] = answers.near_enough(expected[f["name"]], got[f["name"]], f)
+    marks = [m for r in rows for m in r.get("entries", [r["ok"]])]
+    correct, total = sum(marks), len(marks)
+    score = {"correct": correct, "total": total, "need": 1.0}
+    ok = correct == total
     res = {"verdict": "AC" if ok else "WA", "n_tests": 1,
            "tests": [{"test": 0, "verdict": "OK" if ok else "WA", "time": None, "score": score}],
            "score": _total_score([score]), "feedback": {"fields": rows}}
     if not ok:  # no failed_test: a form is one answer, not a test of many
-        res["detail"] = f"{correct} of {len(rows)} answers right"
+        res["detail"] = f"{correct} of {total} answers right"
     return res
 
 
@@ -1260,6 +1291,10 @@ def _verify_answer(slug: str, k: int, problem: dict) -> bool:
                 p = variant_params(problem, v)
                 page(slug, v)  # every page and label renders
                 expected, specs = answer_page(problem, p)
+                unfit = answers.figure_errors(problem, expected, specs, _handles(problem, p))
+                if unfit:
+                    print(f"{name}: ERROR on variant {v}: " + "; ".join(unfit))
+                    return False
                 sub.write_text(json.dumps({"fields": answers.form_values(expected, specs)}))
                 r = _judge_answer(problem, sub, v)
                 if r["verdict"] != "AC":

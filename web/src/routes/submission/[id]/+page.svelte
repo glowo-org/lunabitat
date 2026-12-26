@@ -38,7 +38,7 @@
 	<p>Predictions file <code>{data.uploadName}</code>.</p>
 {:else if s.feedback?.fields || data.code.startsWith('{"fields"')}
 	<h2>Answer</h2>
-	<AnswerView code={data.code} />
+	<AnswerView code={data.code} fields={data.fields} judged={s.feedback?.fields} />
 {:else}
 	<h2>Source</h2>
 	<pre>{data.code}</pre>

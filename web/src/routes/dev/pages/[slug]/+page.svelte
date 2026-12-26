@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Place from '$lib/Place.svelte';
 	import { widgets } from '$lib/widgets';
 
 	let { data } = $props();
@@ -31,6 +32,10 @@
 		<div class="statement" {@attach widgets(page.html)}>
 			{@html page.html}
 		</div>
+		{#each page.fields ?? [] as f (f.name)}
+			<p class="muted form">On the submit page: {@html f.labelHtml}</p>
+			<Place handles={f.handles!} field={f.name} value={() => undefined} />
+		{/each}
 	</article>
 {/each}
 
@@ -41,6 +46,11 @@
 	h2 {
 		font-size: 0.95rem;
 		margin: 0 0 0.5rem;
+	}
+	.form {
+		margin: 1rem 0 0.3rem;
+		border-top: 1px solid var(--border);
+		padding-top: 0.6rem;
 	}
 	header p a {
 		margin-left: 0.6rem;

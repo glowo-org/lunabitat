@@ -65,6 +65,8 @@ area); `Plane.visible(a, b)` / `visible_abc(l)` the piece of a line inside the f
 `place(..., inside=[corners])` keeps a label out of a shape.
 Numbers in the words and formulas of a page (`show(p, lang)`): `decimal(v)` an exact short decimal, `rounded(v)` four
 digits with a half away from 0, as by hand, `equals(v)` its decimal behind "=" when that is exact and "\\approx" when not.
+`Handles(drawing, kind, items)` is the figure an answer is given on: points, sliders or arrows to place (`on_<field>:` in a
+checkpoint, judge/answers.py).
 `problems/columns-of-a-matrix/figures.py` uses most of them, `problems/where-the-camera-stands/figures.py` a
 `Camera` and views in groups.
 """
@@ -1666,6 +1668,64 @@ class Widget:
         fallback = to_html(self.fallback) if self.fallback is not None else ""
         config = html.escape(json.dumps(self.config, separators=(",", ":")), quote=True)
         return f'<div class="widget" data-widget="{self.kind}" data-config="{config}">{fallback}</div>'
+
+
+class Handles:
+    """A drawing with things to place on it: the figure an answer is given on (D-031). A checkpoint names it with
+    `on_<field>: name`, and the form shows it in the place of boxes; it is no figure of a page.
+
+        def land(p, lang="en"):
+            f = Plane((-5, 5), (-4, 4)); ...
+            return Handles(f, "point", [{"at": q, "name": str(k + 1), "from": q} for k, q in enumerate(p["points"])])
+
+    `kind` says how they move, and what the field holds, one entry per handle, in this order:
+        "point"   anywhere in the frame: (x, y), so the field is a list of rows
+        "x", "y"  along one axis, from `at`: the coordinate that changes
+        "arrow"   turning around `at`: its direction in degrees, counterclockwise as the page shows it, 0 to the right
+    A handle has `at`, where it waits to be moved (an arrow: where it starts from), and may have a `name`, a `color`,
+    `from` (a point, or the number of an earlier handle: a line is drawn from there) and, for an arrow, `to` (the
+    direction it waits in, 0 if left out). `at` and `to` are on the page, so they must not give the answer away.
+    Nothing counts as placed until the learner has moved it. `read=True` writes the coordinates below the figure,
+    `join=True` draws a line through the handles in their order (a graph through its points)."""
+
+    KINDS = ("point", "x", "y", "arrow")
+
+    def __init__(self, drawing: Plane, kind: str, items: list, read: bool = False, join: bool = False):
+        if kind not in self.KINDS:
+            raise ValueError(f"handles are {', '.join(self.KINDS)}, not {kind!r}")
+        if not isinstance(drawing, Plane) or isinstance(drawing, Space):
+            raise TypeError("handles are placed on a Plane or a Graph")
+        if not items:
+            raise ValueError("a figure to answer on needs at least one handle")
+        self.drawing, self.kind, self.items, self.read, self.join = drawing, kind, items, read, join
+
+    def config(self) -> dict:
+        """What the web needs to show the drawing and to turn its pixels into the coordinates of the figure."""
+        f = self.drawing
+        (ox, oy), (ax, _), (_, by) = f.px((0, 0)), f.px((1, 0)), f.px((0, 1))
+        out = []
+        for k, i in enumerate(self.items):
+            item = {"at": [float(c) for c in i["at"]], "name": str(i.get("name", "")), "color": colour(i.get("color", "orange"))}
+            origin = i.get("from")
+            if isinstance(origin, int):
+                if not 0 <= origin < k:
+                    raise ValueError(f"handle {k} hangs on handle {origin}, which does not come before it")
+                item["from"] = origin
+            elif origin is not None:
+                item["from"] = [float(c) for c in origin]
+            if self.kind == "arrow":
+                item["to"] = float(i.get("to", 0))
+            out.append(item)
+        return {"kind": self.kind, "svg": f.svg().replace("\n", " "), "width": round(f.width, 2), "height": round(f.height, 2),
+                "map": [ox, ax - ox, oy, by - oy], "frame": [float(v) for v in f._frame()], "items": out,
+                "read": self.read, "join": self.join}
+
+    def pixels(self, distance: float) -> float:
+        """How long a distance in the units of the figure is on the page; for an arrow, the degrees themselves."""
+        if self.kind == "arrow":
+            return float(distance)
+        _, sx, _, sy = self.config()["map"]
+        return float(distance) * {"x": abs(sx), "y": abs(sy)}.get(self.kind, min(abs(sx), abs(sy)))
 
 
 def to_html(drawing) -> str:

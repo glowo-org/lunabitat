@@ -37,7 +37,7 @@
 			Score <strong>{scoreText(s.score)}</strong>; to pass: {markText(s.score)}.{#if best}{' '}Your best: <strong>{scoreText(best)}</strong>.{/if}
 		</p>
 	{:else if s.score && s.feedback?.fields}
-		<p><strong>{s.score.correct} of {s.score.total} answers right</strong>; every box must be right.</p>
+		<p><strong>{s.score.correct} of {s.score.total} answers right</strong>; all of them must be.</p>
 	{:else if s.score && s.feedback}
 		<p>
 			<strong>{s.score.correct} of {s.score.total} points</strong>; {pct(s.score.need)} of the points are needed.
