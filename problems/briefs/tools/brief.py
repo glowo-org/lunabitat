@@ -1,5 +1,5 @@
 """Prompts for agents come from the approved texts of this folder, and the table that says what to open
-before which job stays true. (W-030: after a compaction, prompts were written anew from memory.)
+before which job stays true. (After compactions, prompts had been written anew from memory; the owner, 2026-12-26.)
 
     python3 problems/briefs/tools/brief.py fill <approved.md>[,<approved.md>…] <out.md> [--add extra.md] [name=value …]
         writes a prompt: the approved texts word for word, {name} filled in, then what is added for this job
@@ -7,14 +7,22 @@ before which job stays true. (W-030: after a compaction, prompts were written an
         what the prompt changes, drops or adds against the approved texts it names; exit 1 when a line of them is missing
     python3 problems/briefs/tools/brief.py map
         exit 1 when a guide, prompt or tool is not named where one looks for it, or a named file is gone
+
+Run by Claude Code itself, from the hooks in .claude/settings.json (the owner, 2026-12-26):
+    brief.py guard      before an agent starts or gets a message: refuses one whose prompt comes from no approved text,
+                        and shows the owner what the prompt changes of it
+    brief.py start      when a session starts, resumes or was compacted: the state of the table
 """
-import json, pathlib, re, subprocess, sys
+import contextlib, io, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 BRIEFS = ROOT / "problems/briefs"
 MARK = "**Added for this job** (not part of the approved text):"
 TABLE = "docs/project/PROJECT.md"  # loaded by every session and after every compaction (CLAUDE.md imports it)
 HEAD = "## Trước khi làm, mở file này"
+READERS = {"Explore", "Plan", "web-fetch", "claude-code-guide", "statusline-setup"}  # agents that look things up and make nothing
+NEW = re.compile(r"<!-- new work: (.+?) -->\n")  # first line of a prompt for work that no approved text covers: the owner is asked
+BESIDE = 600  # characters a call may say beside naming its prompt file: more is a prompt of its own
 
 
 def filled(names: list[str], values: dict[str, str]) -> str:
@@ -100,8 +108,68 @@ def map_() -> int:
     return 1 if errors else 0
 
 
+def said(command, *args) -> tuple[int, str]:
+    with contextlib.redirect_stdout(io.StringIO()) as out:
+        code = command(*args)
+    return code, out.getvalue().strip()
+
+
+def judged(tool: str, given: dict) -> dict:
+    """What the hook answers: {} lets the call through, `deny` refuses it, `ask` leaves it to the owner."""
+    no = lambda why: {"permissionDecision": "deny", "permissionDecisionReason": why + " (problems/briefs/README.md; the owner's rule)"}
+    if tool == "Agent" and given.get("subagent_type") in READERS:
+        return {}
+    text = str(given.get("prompt" if tool == "Agent" else "message") or "")
+    named = re.search(r"[^\s`'\"()<>]+\.md\b", text)
+    if tool == "SendMessage" and not (named and re.search(r"\byour prompt\b", text)):
+        return {}  # an answer or a remark to an agent at work, not a new job
+    if not named:
+        return no("This names no prompt file. Find the row of the job, make the prompt with `brief.py fill`, tell the owner the lines that differ, and start the agent with: Read `<file>` first: it is your prompt")
+    path = ROOT / named.group(0)
+    if not path.is_file():
+        return no(f"{path} is not there: save the prompt before starting the agent")
+    if tool == "Agent" and len(text) - len(named.group(0)) > BESIDE:
+        return no("The call itself says too much beside its prompt file: put it into the file with `brief.py fill … --add`, where the owner can see it")
+    if path.parent == BRIEFS and path.name != "README.md":
+        return {}  # an approved text as it is
+    body = path.read_text(encoding="utf8")
+    if new := NEW.match(body):
+        return {"permissionDecision": "ask", "permissionDecisionReason": f"Lời giao {path.name} không có gốc từ bản nào đã duyệt. Lý do Claude ghi: {new.group(1)}"}
+    if not (m := re.match(r"<!-- approved: (\{.*\}) -->\n", body)) or not json.loads(m.group(1)).get("files"):
+        return no(f"{path} names no approved text. Make it with `brief.py fill`; if no row covers the job, begin the file with `<!-- new work: why no approved text fits -->` and the owner is asked")
+    _, report = said(check, str(path))
+    kept = re.search(r": (\d+) of (\d+) approved lines kept, (\d+) added", report)
+    files = ", ".join(json.loads(m.group(1))["files"])
+    return {"additionalContext": report, "systemMessage": f"Lời giao {path.name}, từ {files}: giữ {kept[1]}/{kept[2]} dòng đã duyệt, thêm {kept[3]} dòng."}
+
+
+def guard() -> int:
+    try:
+        call = json.load(sys.stdin)
+        answer = judged(call["tool_name"], call["tool_input"])
+    except Exception as e:  # a guard that breaks refuses, it does not let through
+        answer = {"permissionDecision": "deny", "permissionDecisionReason": f"brief.py guard broke ({type(e).__name__}: {e}): mend problems/briefs/tools/brief.py"}
+    shown = answer.pop("systemMessage", None)
+    if answer:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", **answer}} | ({"systemMessage": shown} if shown else {}), ensure_ascii=False))
+    return 0
+
+
+def start() -> int:
+    try:
+        code, report = said(map_)
+    except Exception as e:
+        code, report = 1, f"brief.py map broke ({type(e).__name__}: {e})"
+    context = f"Guides, prompts and tools (`brief.py map`): {report}\nBefore any job open what the table `{HEAD[3:]}` of {TABLE} names for it; prompts for agents only through `brief.py fill`."
+    out = {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": context}}
+    if code:
+        out["systemMessage"] = "Bảng tra tài liệu đang thiếu hoặc sai:\n" + report
+    print(json.dumps(out, ensure_ascii=False))
+    return 0
+
+
 if __name__ == "__main__":
-    commands = {"fill": fill, "check": check, "map": map_}
+    commands = {"fill": fill, "check": check, "map": map_, "guard": guard, "start": start}
     if len(sys.argv) < 2 or sys.argv[1] not in commands:
         sys.exit(__doc__)
     sys.exit(commands[sys.argv[1]](*sys.argv[2:]))

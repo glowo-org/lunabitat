@@ -6,7 +6,7 @@ summary: Những bài học từ các đợt trước, gom lại một chỗ đ�
 level: owner
 status: proposed
 area: problems
-links: [M-007, D-031, W-030]
+links: [M-007, D-031]
 updated: 2026-12-26
 ---
 **Problem**: Mỗi đợt rút ra vài điều, nhưng chúng nằm rải trong ghi chú nên đợt sau dễ bị bỏ quên.

@@ -1,3 +1,30 @@
 {
-	"autoMemoryEnabled": false
+	"autoMemoryEnabled": false,
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "Agent|SendMessage",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "python3 \"$CLAUDE_PROJECT_DIR/problems/briefs/tools/brief.py\" guard",
+						"timeout": 20,
+						"statusMessage": "Kiểm lời giao…"
+					}
+				]
+			}
+		],
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "python3 \"$CLAUDE_PROJECT_DIR/problems/briefs/tools/brief.py\" start",
+						"timeout": 20,
+						"statusMessage": "Kiểm bảng tra tài liệu…"
+					}
+				]
+			}
+		]
+	}
 }

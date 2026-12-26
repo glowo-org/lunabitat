@@ -5,12 +5,12 @@ Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ c
 
 - **Người dùng**: 1 người (owner).
 - **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; v2 (2026-12-26) cũng đã phát hành; đang làm v3, luyện hằng ngày trên bản đồ ba đích (D-028). Kho có 113 bài: 36 bài đại số tuyến tính, 30 bài CV, 20 bài Bits & Bobs, 6 bài học sâu, 11 bài xác suất, 6 bài giải tích, 2 bài tín hiệu, 2 bài học máy, cùng 278 câu ngắn (Shorts) cho 41 kỹ năng; mô hình ngôn ngữ, RL và mô hình sinh chưa có bài.
-- **Đang làm**: dọn tài liệu (W-030), rồi lên ý tưởng lại cho các cách trả lời mới (D-031, W-029), mã nguồn đã xây. 10 bài của hai khối đạo hàm và xác suất đã lên trang chính, chờ bạn duyệt; thứ tự chung ở W-026.
+- **Đang làm**: tài liệu đã dọn xong; tiếp theo là lên ý tưởng lại cho các cách trả lời mới (D-031, W-029), mã nguồn đã xây. 10 bài của hai khối đạo hàm và xác suất đã lên trang chính, chờ bạn duyệt; thứ tự chung ở W-026.
 - **Mảng (`area`)**: `problems` (bản đồ kỹ năng, kho đề, sinh đề), `judge` (bộ chấm), `web` (chạy trên Pi5), `compute` (các máy chấm).
 
 ## Trước khi làm, mở file này
 
-Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trước. Bảng có máy kiểm (`python3 problems/briefs/tools/brief.py map`, chạy cả trong CI): file hướng dẫn, lời giao hay công cụ mới mà chưa ghi vào thì báo lỗi.
+Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trước. Bảng có máy kiểm (`python3 problems/briefs/tools/brief.py map`, chạy cả trong CI): file hướng dẫn, lời giao hay công cụ mới mà chưa ghi vào thì báo lỗi. Claude Code cũng tự chạy hai chốt chặn (`.claude/settings.json`, bạn đồng ý 2026-12-26): đầu phiên và sau mỗi compaction báo tình trạng của bảng; agent nào được giao bằng lời giao không có gốc từ bản đã duyệt thì bị từ chối.
 
 | Việc | Mở trước, theo thứ tự |
 |---|---|
