@@ -18,7 +18,7 @@ updated: 2026-12-26
 - *Files handed out*: only sample `.npz` and `inputs.npz`. To add: a folder of files per checkpoint.
 - *Resubmitting*: `submitToAttempt` takes `a.current` alone, and `passed` counts AC checkpoints from the first. "To run again" can be derived: a later AC of a step that another one uses, newer than that one's AC. `uses:` is not built (R-001).
 
-**Pilots proposed**
+**Pilots**: the four below are the orchestrator's own, not from the ideas agent as M-007 asks (the owner noticed, 2026-12-26). Proposed instead: the ideas agent lists several per format, without seeing these; the owner picks from both.
 1. Answer on a figure: `draw-the-slope` (900, calculus, `derivative-as-slope`): seven points of f' under a loss curve; 30 variants.
 2. Break a solution: `break-this-nms` (1200, cv): three broken versions from the bank, one per step, at most six boxes.
 3. Turn by turn: `thirty-pulls` (1300, rl, `exploration-and-regret`): by hand first, then code over many hidden machines; score = mean regret. It follows *Which Machine Pays?*.
