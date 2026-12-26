@@ -534,14 +534,18 @@ class Plane(_Drawing):
                                   f'stroke-width="{width}"{dash} stroke-linejoin="round" stroke-linecap="round"/>'))
         return self
 
+    def tangent_segment(self, at, slope: float, length: float = 90) -> tuple:
+        """The two ends of what `tangent` draws (not cut at the frame), for the `avoid` of `place`."""
+        (X, Y), (X1, Y1) = self.px(at), self.px((at[0] + 1, at[1] + slope))
+        dx = length / 2 / math.hypot(X1 - X, Y1 - Y)
+        return (at[0] - dx, at[1] - slope * dx), (at[0] + dx, at[1] + slope * dx)
+
     def tangent(self, at, slope: float, color: str = "green", length: float = 90, width: float = 1.8, dashed=False):
         """A short piece of the line with this slope through `at`, `length` pixels long around it and cut at
         the frame: the slope of a curve at one of its points, on a `Plane` or a `Graph`."""
-        (X, Y), (X1, Y1) = self.px(at), self.px((at[0] + 1, at[1] + slope))
-        n = math.hypot(X1 - X, Y1 - Y)
-        dx, dy = (X1 - X) / n * length / 2, (Y1 - Y) / n * length / 2
+        (Xa, Ya), (Xb, Yb) = map(self.px, self.tangent_segment(at, slope, length))
         dash = ' stroke-dasharray="5 4"' if dashed else ""
-        self._add(2, self._framed(f'<line x1="{_n(X - dx)}" y1="{_n(Y - dy)}" x2="{_n(X + dx)}" y2="{_n(Y + dy)}" '
+        self._add(2, self._framed(f'<line x1="{_n(Xa)}" y1="{_n(Ya)}" x2="{_n(Xb)}" y2="{_n(Yb)}" '
                                   f'stroke="{colour(color)}" stroke-width="{width}"{dash} stroke-linecap="round"/>'))
         return self
 
