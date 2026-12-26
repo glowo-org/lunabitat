@@ -73,3 +73,10 @@ def solve():
 ```
 
 This is a map as the task wants it, but it does not break the program. A chain joins four weak pixels to the strong one, and the sweep keeps all four. No chain joins the two others to it. They must not be kept, and the program does not keep them.
+
+<!-- hints -->
+Who is asked first: a pixel, or the neighbour it needs?
+
+<!-- hint -->
+Two `o` are enough. Where could they go?
+<!-- /hints -->

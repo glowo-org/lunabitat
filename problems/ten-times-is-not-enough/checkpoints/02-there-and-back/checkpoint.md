@@ -75,3 +75,13 @@ def solve():
 ```
 
 This is the map of the figure. The first sweep keeps only the pixel beside the strong one, and the second keeps the other three. The map needs 2 sweeps, so its score is 2, and it does not break the program.
+
+<!-- hints -->
+On the result page, where do the numbers go up?
+
+<!-- hint -->
+How few `o` for one more sweep?
+
+<!-- hint -->
+Does your chain have a shortcut somewhere?
+<!-- /hints -->

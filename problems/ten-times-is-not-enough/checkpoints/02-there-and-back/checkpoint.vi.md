@@ -71,3 +71,13 @@ def solve():
 ```
 
 Đây là bản đồ trong hình. Lượt thứ nhất chỉ giữ lại điểm ảnh nằm cạnh điểm mạnh, và lượt thứ hai giữ lại ba điểm kia. Bản đồ cần 2 lượt quét, nên điểm số của nó là 2, và nó không làm chương trình sai.
+
+<!-- hints -->
+Trên trang kết quả, các con số tăng lên ở chỗ nào?
+
+<!-- hint -->
+Thêm một lượt quét thì tốn ít nhất mấy `o`?
+
+<!-- hint -->
+Chuỗi của bạn có lối đi tắt nào không?
+<!-- /hints -->

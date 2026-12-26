@@ -69,3 +69,10 @@ def solve():
 ```
 
 Đây là một bản đồ đúng như đề yêu cầu, nhưng nó không làm chương trình sai. Một chuỗi nối bốn điểm yếu với điểm mạnh, và lượt quét giữ lại cả bốn. Không có chuỗi nào nối hai điểm yếu còn lại với điểm mạnh. Hai điểm đó phải bị bỏ, và chương trình cũng bỏ chúng.
+
+<!-- hints -->
+Bên nào được hỏi trước: một điểm ảnh, hay điểm kề mà nó cần?
+
+<!-- hint -->
+Hai `o` là đủ. Có thể đặt chúng ở đâu?
+<!-- /hints -->
