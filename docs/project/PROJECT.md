@@ -21,7 +21,7 @@ Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ c
 - **Phiên trao đổi với bạn** (bạn nhắc 2026-12-18): Claude tập trung lập kế hoạch, ý tưởng, chiến lược, xây phần lõi và trao đổi với bạn. Việc lặp đi lặp lại (soạn câu hỏi, gợi ý, tóm tắt "See why", hình bấm thử, dịch…) thì giao subagent: một agent làm, một agent khác soát; Claude không làm tay.
 - Bài cần thêm mã nguồn thì Claude xây và thử xong phần đó trước, rồi mới giao agent soạn; đổi gì trong mã nguồn thì báo bạn (bạn nhắc 2026-12-26).
 - **Bài tốt không bắt người đã thạo kỹ năng mất nhiều thời gian** (bạn nhắc 2026-12-26): thời gian phải nằm ở chỗ suy nghĩ, không ở gõ, tính tay, chờ máy hay làm đi làm lại. Chọn format để bớt những phần đó. Áp dụng cho cả bài lẫn Shorts.
-- Lời giao để bạn chuyển cho GPT thì gửi thành file, không dán trong tin nhắn (bạn nhắc 2026-12-26).
+- Lời giao để bạn chuyển cho GPT thì gửi thành file, không dán trong tin nhắn; Shorts thì để ở `data/drafts/shorts/`, đặt tên và viết tiếp theo lời giao gần nhất ở đó (bạn nhắc 2026-12-26).
 - Mỗi agent một việc (bạn nhắc 2026-12-18); với Shorts, ai làm gì ở `shorts/README.md`.
 - **Nhất quán trước hết** (bạn nhắc 2026-12-19): kết quả bạn đã duyệt là chuẩn cho đợt sau.
   - Trước mỗi việc làm hàng loạt, tìm đợt tương tự đã được duyệt và dùng lại nguyên văn lời giao cùng quy trình của nó (`problems/briefs/`); chỉ thay tên bài, nhánh, đường dẫn. Báo bạn sẽ dùng lời giao nào trước khi chạy.
