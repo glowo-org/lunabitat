@@ -36,7 +36,8 @@ for a grid or walk that starts elsewhere, and `walk` fractional runs);
 `Plane.ellipse(centre, u, v)` the ellipse centre + cos t u + sin t v (its half-axes, or the columns of a matrix that
 maps the unit circle there), `ellipse_segments` its outline for `avoid`, `Plane.level(M, k)` the level curve x^T M x = k
 (ellipse, two lines, hyperbola) and `Plane.form_axes(M)` the eigenvalues and directions of a symmetric 2x2 matrix;
-`Plane.curve(f, a, b)` the graph of a function, or a curve through given points, and `curve_segments` its pieces for `avoid`;
+`Plane.curve(f, a, b)` the graph of a function, or a curve through given points, and `curve_segments` its pieces for `avoid`,
+`Plane.tangent(at, slope)` a short piece of the line of that slope through a point;
 `Plane.right_angle(vertex, a, b)` a square mark that shrinks with short legs; `angle(..., clamp=True)`
 keeps an arc within its arms; `polygon(..., clip=True)` cuts a shape at the frame (a band);
 `Plane.line_abc((a, b, c))` the line a x + b y + c = 0; `Plane.sheet(u, v)` the grid two arrows draw across the whole plane, thinned where it would hatch;
@@ -531,6 +532,17 @@ class Plane(_Drawing):
         dash = ' stroke-dasharray="5 4"' if dashed else ""
         self._add(2, self._framed(f'<polyline points="{path}" fill="none" stroke="{colour(color)}" '
                                   f'stroke-width="{width}"{dash} stroke-linejoin="round" stroke-linecap="round"/>'))
+        return self
+
+    def tangent(self, at, slope: float, color: str = "green", length: float = 90, width: float = 1.8, dashed=False):
+        """A short piece of the line with this slope through `at`, `length` pixels long around it and cut at
+        the frame: the slope of a curve at one of its points, on a `Plane` or a `Graph`."""
+        (X, Y), (X1, Y1) = self.px(at), self.px((at[0] + 1, at[1] + slope))
+        n = math.hypot(X1 - X, Y1 - Y)
+        dx, dy = (X1 - X) / n * length / 2, (Y1 - Y) / n * length / 2
+        dash = ' stroke-dasharray="5 4"' if dashed else ""
+        self._add(2, self._framed(f'<line x1="{_n(X - dx)}" y1="{_n(Y - dy)}" x2="{_n(X + dx)}" y2="{_n(Y + dy)}" '
+                                  f'stroke="{colour(color)}" stroke-width="{width}"{dash} stroke-linecap="round"/>'))
         return self
 
     def right_angle(self, vertex, a, b, color: str = "gray", size: float = 9):
