@@ -2,13 +2,13 @@
 id: W-029
 kind: work
 title: New formats and problems set mid-project
-summary: The direction of D-031 and D-032 turned into a plan; the code notes are checked, the pilots and two questions wait for the owner, nothing is built.
+summary: The direction of D-031 and D-032 turned into a plan; the code notes are checked, the ideas are in, the owner picks the pilots, nothing is built.
 level: tech
 status: blocked
 links: [D-031, D-032, D-011, D-018, W-026]
 updated: 2026-12-26
 ---
-**Waits for**: the list of the ideas agent, then the owner's pick, and how many problems start mid-project (recommended: no fixed share, about one per new block that has a model or data to dissect). No code and no change to an approved brief before that.
+**Waits for the owner**: their pick from the list, and how many problems start mid-project (recommended: no fixed share, about one per new block that has a model or data to dissect). No code and no change to an approved brief before that.
 
 **Checked in the code** (2026-12-26)
 - *Break a solution* needs no new code: a scratch problem whose `solve()` returns the input and whose `check.py` validates it and runs the right and the wrong version passed `verify` and `run`. `check()` runs in the judge's own process without a time limit, so the page must bound the size of the input. 283 `wa_*.py` over 72 code steps to draw from.
@@ -18,11 +18,17 @@ updated: 2026-12-26
 - *Files handed out*: only sample `.npz` and `inputs.npz`. To add: a folder of files per checkpoint.
 - *Resubmitting*: `submitToAttempt` takes `a.current` alone, and `passed` counts AC checkpoints from the first. "To run again" can be derived: a later AC of a step that another one uses, newer than that one's AC. `uses:` is not built (R-001).
 
-**Pilots**: the four below are the orchestrator's own, not from the ideas agent as M-007 asks (the owner noticed, 2026-12-26). So the ideas agent (Opus, xhigh) lists three per format without seeing these, and the owner picks from both: they said yes on 2026-12-26, to `ideas.md` with a paragraph on goal, format and setting (`data/drafts/ideas-2/brief.md`, git-ignored). The paragraph goes into `problems/briefs/ideas.md` once they approve the result.
-1. Answer on a figure: `draw-the-slope` (900, calculus, `derivative-as-slope`): seven points of f' under a loss curve; 30 variants.
-2. Break a solution: `break-this-nms` (1200, cv): three broken versions from the bank, one per step, at most six boxes.
-3. Turn by turn: `thirty-pulls` (1300, rl, `exploration-and-regret`): by hand first, then code over many hidden machines; score = mean regret. It follows *Which Machine Pays?*.
-4. Mid-project, with *mark the place*, *edit in place* and resubmitting: `the-run-that-stalled` (1500, deep learning), on the glyphs of `linear-to-cnn`: a log and curves of a run that was really made; mark three faults in the loop; change two lines at most to reach the mark; look at the data for what is left.
+**Pilots**: the ideas agent (Opus, xhigh, 2026-12-26) listed eighteen problems, three of each kind, numbers tried by script: `data/drafts/ideas-2/ideas.md` (git-ignored; its brief beside it, `ideas.md` with a paragraph on goal, format and setting, which goes into `problems/briefs/` once the owner approves the result). Shown to the owner with four of the orchestrator's own. Recommended, in this order:
+1. `ten-times-is-not-enough` (1200, break a solution): nothing to build.
+2. `downhill-on-a-map` (1100, on a figure): opens `gradients-and-descent`. Its third step judges a point from the learner's own last one: settle that, or give the points, before composing.
+3. `the-change-that-broke-it` (1500, turns, code).
+4. `darker-from-afar` (1000, edit in place), then `too-good-to-be-true` (1200, mark, then edit).
+5. `beside-the-object` (1600, mid-project).
+`two-pictures-in` (1200, turns by hand) is the first that needs the page for playing.
+
+Of the orchestrator's four, `draw-the-slope` stays as a spare for figures; dropped: `break-this-nms` (five random boxes break it once in fifteen), `thirty-pulls` (thirty pulls by hand cannot tell skill from luck), `the-run-that-stalled` (a weaker `beside-the-object`).
+
+Found on the way: `answers.py` uses a tolerance both absolutely and relative to the value, so dragged points need a distance in figure units, one per field; marks get one verdict for all together, never a count; an edit limits the length of a line as well as their number.
 
 **What the code needs** (read 2026-12-26; S, M, L is the size; nothing built)
 - *Fields with an `input:`* (M): `answers.fields` says how a field is filled in, `box` (today), `figure` or `lines`; a tolerance per field; `compare` answers per entry, `feedback.fields[].entries` carries it, `RunResult` and `AnswerView` show it. The submission stays the same JSON, so the worker, the history and variants do not change. Serves answering on a figure and marking lines.
