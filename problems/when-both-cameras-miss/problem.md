@@ -3,7 +3,7 @@ title: When Both Cameras Miss
 subject: probability
 rating: 1200
 tags: [probability, detection]
-similar: [which-machine-pays, what-a-flag-is-worth, confusion-matrix]
+similar: [which-machine-pays, what-a-flag-is-worth, worlds-that-fit, confusion-matrix]
 skills: [independence, conditional-probability]
 assumes: [conditional-probability]
 gist: "When the chances of two failures may be multiplied, by hand: the log of two cameras against what independent misses would give, the pedestrians that both miss in fog and in clear air, what one miss says about the weather and about the other camera, and three cameras against one camera with a heat sensor."
