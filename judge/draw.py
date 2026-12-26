@@ -49,7 +49,7 @@ a whole line of space within the box; `Space.project` where a point falls; `row(
 a sign per gap. Labels take `\\hat{q}`, `\\bar{x}`, `\\tilde{x}`, `\\vec{v}`.
 Colour as data: `rgb(values, full)` and `grey(v, full)` a fill from numbers, `Plane.swatch(at, size, fill)` a square of it,
 Graphs and chances: `Graph(x, y, size, names, xticks, yticks)` a graph with a scale of its own on each axis;
-`cases(columns)` the square of all that can happen, cut into cases, `strip(parts)` a whole cut into shares, and
+`cases(columns)` all that can happen as one box, cut into cases, `strip(parts)` a whole cut into shares, and
 `tree(branches)` a tree of chances in two steps (areas and products belong on after pages).
 `bars(values, title, scale)` a few numbers as bars (R, G, B, or others by `names` and `colors`), with a swatch if asked,
 and `bar_scale(x, y)` the scale that panels in one row share.
@@ -1299,27 +1299,43 @@ class Graph(Plane):
 
 
 def cases(columns, size=(240, 200), title: str | None = None) -> Plane:
-    """The square of all that can happen, cut into cases: one column for each cause, as wide as its share,
+    """All that can happen as one box, cut into cases: one column for each cause, as wide as its share,
     and each column cut from the bottom up by the shares within it. Areas are probabilities.
 
         cases([(0.2, "fog", [(0.6, "A misses", "orange"), (0.4, "", None)]),
                (0.8, "clear", [(0.05, "", "orange"), (0.95, "", None)])])
 
     A column is (share, name, parts), a part (share, text, colour), None for an empty one. A text that does
-    not fit into its piece is left out: name it beside the drawing. For after pages: areas can be measured."""
+    not fit into its piece is left out: name it beside the drawing. A coloured part too thin to show between
+    its edges is drawn in a stronger tone, without them. For after pages: areas can be measured."""
     W, H = size
     top = 24
     f = canvas(W + 2, H + top + 2, title)
+    x, spots = 1.0, []  # the names: over their columns, on the drawing, and 8 px apart
+    for share, name, _ in columns:
+        half = _text_width(name, 12) / 2
+        spots.append([min(max(x + W * float(share) / 2, half + 1), W + 1 - half), half, name])
+        x += W * float(share)
+    for a, b in list(zip(spots, spots[1:]))[::-1]:
+        a[0] = min(a[0], b[0] - b[1] - a[1] - 8)
+    for a, b in zip(spots, spots[1:]):
+        a[0] = max(a[0], a[1] + 1)
+        b[0] = max(b[0], a[0] + a[1] + b[1] + 8)
+    for at, _, name in spots:
+        f.note((at, 11), name, "ink")
     x = 1.0
     for share, name, parts in columns:
         wide = W * float(share)
-        f.note((x + wide / 2, 11), name, "ink")
         y = top + H
         for part, text, color in parts:
             high = H * float(part)
             corners = [(x, y - high), (x + wide, y - high), (x + wide, y), (x, y)]
-            f.polygon(corners, color or "gray", opacity=0.3 if color else 0.04, stroke=False)
-            f.polygon(corners, "gray", opacity=0, width=1)
+            thin = color and min(high, wide) < 4
+            if not thin:
+                f.polygon(corners, color or "gray", opacity=0.3 if color else 0.04, stroke=False)
+                f.polygon(corners, "gray", opacity=0, width=1)
+            elif min(high, wide) > 0:
+                f.polygon(corners, color, opacity=0.8, stroke=False)
             if text and _text_width(text, 12) + 6 < wide and high > 15:
                 f.note((x + wide / 2, y - high / 2), text, "ink")
             y -= high
@@ -1362,8 +1378,11 @@ def tree(branches, title: str | None = None) -> Plane:
 
     def limb(p, q, text, color):
         f.segment(p, q, color, width=2)
-        away = -11 if q[1] <= p[1] else 11     # above a limb that rises, under one that falls
-        f.note(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + away), text, color)
+        dx, dy = q[0] - p[0], q[1] - p[1]
+        up = 1 if dy <= 0 else -1              # above a limb that rises, under one that falls
+        n = math.hypot(dx, dy)
+        far = 9 + _text_width(text, 12) / 2 * abs(dy) / n  # clear of the line, also of a steep one
+        f.note(((p[0] + q[0]) / 2 + up * dy / n * far, (p[1] + q[1]) / 2 - up * dx / n * far), text, color)
 
     for chance, name, color, group in branches:
         mid = y + row_ * len(group) / 2

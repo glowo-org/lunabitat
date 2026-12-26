@@ -91,6 +91,8 @@ def _make(problem_dir: Path, index: int) -> dict:
     json.dumps(p)  # numbers, strings, lists and dicts only
     if "p" in p:
         raise ValueError(f"{problem_dir.name}: no parameter may be named p, which templates use for all of them")
+    if words := sorted({"true", "false", "none", "True", "False", "None"} & p.keys()):
+        raise ValueError(f"{problem_dir.name}: no parameter may be named {', '.join(words)}: a template reads the word itself")
     return p
 
 
