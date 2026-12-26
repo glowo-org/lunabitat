@@ -50,6 +50,19 @@ A problem lives in problems/<slug>/:
                  A score in a unit of its own (D-031): {"value": 14, "unit": "sweeps", "better":
                  "higher" or "lower", "pass": 13}; the result reports the mean over the tests
                  beside the verdict, and check() says itself, with ok, whether the mark was reached
+    system.py    optional (D-031): the solution plays turn by turn against what this file defines, in
+                 the judge's process, out of the solution's reach. A test is then a number of games:
+
+                     class System:
+                         def __init__(self, args): ...     # the test's arguments, the hidden ones too
+                         games = 400                       # calls of solve() in this test
+                         def start(self, g): return {}     # optional: arguments of game g alone
+                         def act(self, g, action): ...     # the reply: a number or a list; raise
+                                                           # ValueError("...") to refuse the action
+                         def end(self, g, result): ...     # optional: a dict, what the game was worth
+
+                 solve(**args, act=act) is called once per game; check() gets the results stacked and
+                 the dicts of end() as args["_games"]. Only the solution's own time counts
     visual.py    optional: render(args, expected, got, v) -> rows, how to draw a test (judge/visual.py)
     figures.py   optional: one function per figure of the pages, f(p) -> a drawing (judge/draw.py, D-020);
                  p is the variant's parameters, None on the overview or without variants. A page
@@ -400,7 +413,7 @@ def _import(path: Path, name: str):
 def _fingerprint(problem: dict) -> str:
     h = hashlib.sha256(envs.key_of(problem["python"]).encode())
     h.update(f"timing runs {REF_TIMING_RUNS}".encode())  # how reference times are measured
-    for name in ("gen.py", "ref.py", "problem.md", "checkpoint.md", "check.py"):
+    for name in ("gen.py", "ref.py", "problem.md", "checkpoint.md", "check.py", "system.py"):
         if (problem["dir"] / name).is_file():
             h.update((problem["dir"] / name).read_bytes())
     if problem["dir"] != PROBLEMS / problem["slug"]:  # a checkpoint: the problem's own frontmatter counts too
@@ -447,7 +460,8 @@ def _prepare(problem: dict) -> tuple[Path, int, list[float]]:
     folder.mkdir(parents=True)
     tests = _write_tests(problem, folder)
 
-    res = _run(problem["dir"] / "ref.py", problem, folder, len(tests), "expected", limits=None)
+    system = _system(problem, folder)
+    res = _run(problem["dir"] / "ref.py", problem, folder, len(tests), "expected", limits=None, system=system)
     if res["verdict"] != "AC":
         shutil.rmtree(folder)
         raise RuntimeError(f"reference solution of {problem['slug']} failed: {res}")
@@ -455,10 +469,10 @@ def _prepare(problem: dict) -> tuple[Path, int, list[float]]:
     # The time limits scale with these, so a slow outlier would let a too-slow solution pass:
     # keep each test's fastest of a few runs.
     for _ in range(0 if problem.get("time_budget") else REF_TIMING_RUNS - 1):  # a fixed budget needs no timing
-        again = _run(problem["dir"] / "ref.py", problem, folder, len(tests), "timing", limits=None)
+        again = _run(problem["dir"] / "ref.py", problem, folder, len(tests), "timing", limits=None, system=system)
         if again["verdict"] == "AC":
             times = [min(a, t["time"]) for a, t in zip(times, again["tests"])]
-    for f in folder.glob("*.timing.npy"):
+    for f in [*folder.glob("*.timing.npy"), *folder.glob("*.timing.games.json")]:
         f.unlink()
     meta = {"n": len(tests), "times": times}
     check = _checker(problem, folder, folder, got_suffix="expected")
@@ -550,21 +564,59 @@ def _reached(score: dict) -> bool:
 
 # ---------------------------------------------------------------- running
 
-def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limits: list[float] | None, check=None) -> dict:
+def _system(problem: dict, hidden: Path):
+    """Makes the system of test i for a problem that is played (system.py), from the test's arguments
+    in the cache; None for any other problem."""
+    file = problem["dir"] / "system.py"
+    if not file.is_file():
+        return None
+    return lambda i: _import(file, f"system_{problem['key']}").System(_load_args(hidden, i))
+
+
+def _played(system, i: int, msg: dict, state: dict) -> dict:
+    """The system's answer to one message of the runner; `state` holds the games of the test so far."""
+    def plain(x):
+        import numpy as np
+
+        return x.tolist() if isinstance(x, (np.ndarray, np.generic)) else x
+
+    if state.get("test") != i:
+        state.clear()
+        state.update(test=i, system=system(i), game=-1, records=[])
+    s = state["system"]
+    if msg["status"] == "game":
+        if msg["game"] >= int(s.games):
+            return {"over": True}
+        state["game"] = msg["game"]
+        extra = s.start(msg["game"]) if hasattr(s, "start") else None
+        return {"args": {k: plain(v) for k, v in (extra or {}).items()}}
+    if msg["status"] == "act":
+        try:
+            return {"reply": plain(s.act(state["game"], msg["action"]))}
+        except (ValueError, TypeError, KeyError, IndexError) as e:
+            return {"refused": str(e)}
+    record = s.end(state["game"], msg["result"]) if hasattr(s, "end") else None
+    state["records"].append({k: plain(v) for k, v in (record or {}).items()})
+    return {}
+
+
+def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limits: list[float] | None, check=None, system=None) -> dict:
     """Run a solution over all tests, stopping at the first failure (a scored wrong answer does
     not stop it: scored problems report the score over every test). Without limits, never TLE.
 
     `check(i)` is called as soon as test i finishes and returns an error message for a wrong
     answer, so a wrong answer on test 2 is reported without running the remaining tests.
+    `system(i)` makes what test i is played against (system.py); its games are kept beside the outputs.
     """
     # The runner's address-space cap is a safety net only; CUDA reserves far more virtual memory
     # than it uses, so a GPU checkpoint runs without it (peak resident memory is still judged)
     as_cap = 0 if "gpu" in problem["needs"] else int(problem["mem_mb"])
     grace = GPU_STARTUP_GRACE if "gpu" in problem["needs"] else STARTUP_GRACE
-    cmd = [problem["python"], "-I", str(RUNNER), str(solution), str(problem["entry"]), str(folder), str(n), suffix, str(as_cap)]
+    cmd = [problem["python"], "-I", str(RUNNER), str(solution), str(problem["entry"]), str(folder), str(n), suffix, str(as_cap)] + (["play"] if system else [])
     # One thread for BLAS/OpenMP: fair timing on any machine, and no per-thread memory overhead.
     env = {**os.environ, **{k: "1" for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")}}
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=tempfile.gettempdir(), env=env)
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE if system else subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=tempfile.gettempdir(), env=env)
+    playing: dict = {}
     sel = selectors.DefaultSelector()
     sel.register(proc.stdout, selectors.EVENT_READ)
 
@@ -608,7 +660,16 @@ def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limit
             continue
         msg = json.loads(line)
         i = msg["test"]
-        if msg["status"] == "start":
+        if msg["status"] in ("game", "act", "ended"):
+            t0 = time.monotonic()
+            reply = _played(system, i, msg, playing)
+            try:
+                proc.stdin.write(json.dumps(reply) + "\n")
+                proc.stdin.flush()
+            except BrokenPipeError:
+                continue  # the runner is gone: what it left on the pipe says why
+            deadline += time.monotonic() - t0  # the system's time is not the solution's
+        elif msg["status"] == "start":
             current = i
             deadline = time.monotonic() + (limits[i] * 1.5 + 1.0 if limits else 3600)
         elif msg["status"] == "done":
@@ -620,6 +681,8 @@ def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limit
             if limits and msg["time"] > limits[i]:
                 results.append({"test": i, "verdict": "TLE", "time": msg["time"]})
                 return finish("TLE", failed_test=i)
+            if system:
+                (folder / f"{i}.{suffix}.games.json").write_text(json.dumps(playing["records"]))
             message, score = check(i) if check else (None, None)
             entry = {"test": i, "verdict": "OK" if message is None else "WA", "time": msg["time"], "mem": msg.get("mem")}
             if score:
@@ -685,7 +748,11 @@ def _checker(problem: dict, expected_dir: Path, out_dir: Path, got_suffix: str =
         got = np.load(out_dir / f"{i}.{got_suffix}.npy", allow_pickle=False)
         score = None
         if custom:
-            ok, message, *rest = custom(expected, got, _load_args(expected_dir, i))
+            args = _load_args(expected_dir, i)
+            games = out_dir / f"{i}.{got_suffix}.games.json"
+            if games.is_file():
+                args["_games"] = json.loads(games.read_text())
+            ok, message, *rest = custom(expected, got, args)
             score = rest[0] if rest else None
         else:
             ok, message = default_check(expected, got, tol)
@@ -742,7 +809,7 @@ def judge(slug: str, solution: Path, artifacts: Path | None = None, checkpoint: 
             _link_or_copy(folder / f"{i}.npz", work / f"{i}.npz")
         sol = work / "solution.py"
         shutil.copy(solution, sol)
-        res = _run(sol, problem, work, n, "out", limits, check=_checker(problem, folder, work))
+        res = _run(sol, problem, work, n, "out", limits, check=_checker(problem, folder, work), system=_system(problem, folder))
         if artifacts is not None:
             res["visuals"] = _draw_samples(problem, folder, n, artifacts, prefix="t", out_dir=work)
     res["n_tests"] = n

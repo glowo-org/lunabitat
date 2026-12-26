@@ -2,7 +2,7 @@
 id: W-029
 kind: work
 title: New formats and problems set mid-project
-summary: The direction of D-031 and D-032 turned into a plan; the code notes are checked, the owner picked six pilots; the first is being composed, answering on a figure is being built.
+summary: The direction of D-031 and D-032 turned into a plan; the code notes are checked, the owner picked six pilots; the first is being composed; answers on a figure, scores in a unit and code that plays are built.
 level: tech
 status: active
 links: [D-031, D-032, D-011, D-018, W-026]
@@ -30,19 +30,16 @@ Of the orchestrator's four, `draw-the-slope` stays as a spare for figures; dropp
 
 Found on the way: `answers.py` uses a tolerance both absolutely and relative to the value, so dragged points need a distance in figure units, one per field; marks get one verdict for all together, never a count; an edit limits the length of a line as well as their number.
 
-**What the code needs** (read 2026-12-26; S, M, L is the size; nothing built)
-- *Fields with an `input:`* (M): `answers.fields` says how a field is filled in, `box` (today), `figure` or `lines`; a tolerance per field; `compare` answers per entry, `feedback.fields[].entries` carries it, `RunResult` and `AnswerView` show it. The submission stays the same JSON, so the worker, the history and variants do not change. Serves answering on a figure and marking lines.
-- *Points on a graph* (M): one component that emits its values into the form's inputs, with mouse, finger and arrow keys; its curve and axes come from the problem's `figures.py`. The widgets of the pages have no way out for a value today.
+**What the code needs** (S, M, L is the size). The owner, 2026-12-26: what a problem needs is built and tried before an agent composes it, and they are told what changed.
+- **Built**: *answers on a figure* (`on_<field>`, `within_<field>`, `draw.Handles`: points, sliders, arrows; `web/src/lib/Place.svelte`; `ref.py` may judge from the learner's own last step); *scores in a unit* with mark, direction and the learner's best (`web/src/lib/score.ts`); *turn by turn, code* (`system.py`, `act(x)`, many games per test, the system out of the solution's reach). Scratch problems that use them: `data/drafts/formats-1/place-demo`, `find-it`.
 - *Lines to mark* (S on top of the fields): a listing with lines to press; the value is a set (`up_to: order`).
-- *Score in a unit* (S): `score` is jsonb, so no migration: `value`, `unit`, `better`, `pass` beside today's four; `Verdict`, `RunResult`, `EntryTable`, `SampleTests` read it; personal best from the history.
 - *Edit in place* (S): `base.py` as the starter and `max_changed_lines`, counted in the judge and live in the editor, with a way back to the original. Kind stays `code`.
-- *Turn by turn, code* (M): `system.py` in the problem; `ask` and reply between `runner.py` and `_run`; the clock counts the solution alone.
 - *Turn by turn, by hand* (L): a table for seed and turns (the only migration here), one endpoint per turn that replays them in Python, a page; the finished game becomes a submission, so it can be judged again.
 - *Files of a step* (S): `files/` served by the route that serves samples, under the same lock.
 - *Resubmitting and steps that use each other* (L): `submitToAttempt` for an earlier step, "to run again" derived, and the worker hands the earlier step's accepted answer to the judge.
 - *Breaking a solution*: none; later a helper that bounds the check in time.
 - `verify` tries the lazy ways of each format: all points at 0 or on a line, everything marked, nothing changed, a player that never explores.
 
-The next batch (`gradients-and-descent`, `random-variables`) needs the first two at most; the first RL block needs turn by turn and the score; the rest belongs to the first mid-project problem. By D-011 each waits for the problem that needs it.
+By D-011 each of the rest waits for the problem that needs it. A scored checkpoint without an upper limit takes no more submissions once it is accepted (D-032 opens only problems whose steps lean on each other): to propose with the first pilot.
 
 **Then**: rules for each format in `compose.md`, `compose-review.md`, `ideas.md`, `AUTHORING.md` and `verify`, proposed with the first pilot that passed the owner.

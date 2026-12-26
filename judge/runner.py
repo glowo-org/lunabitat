@@ -1,10 +1,15 @@
 """Runs one solution over a folder of tests, in its own process.
 
-Usage: python3 -I runner.py <solution.py> <entry> <tests_dir> <n> <out_suffix> <mem_mb>
+Usage: python3 -I runner.py <solution.py> <entry> <tests_dir> <n> <out_suffix> <mem_mb> [play]
 
 For each test i it loads <tests_dir>/<i>.npz as keyword arguments, calls <entry>(**args),
 saves the result to <tests_dir>/<i>.<out_suffix>.npy and reports one JSON line on the
 private channel (the original stdout). The solution's own prints are discarded.
+
+With `play`, a test is a number of games against a system that lives in the judge (system.py of the
+problem, D-031): <entry>(**args, act=act) is called once per game, `act(x)` sends an action and returns
+the system's reply, and the results of all games are saved as one array. The time the system takes is
+not the solution's.
 """
 
 import importlib.util
@@ -19,6 +24,7 @@ import traceback
 def main() -> None:
     solution, entry, tests_dir, n, suffix, mem_mb = sys.argv[1:7]
     n, mem_mb = int(n), int(mem_mb)
+    play = sys.argv[7:8] == ["play"]
 
     # Private channel: keep the real stdout, send everything else the solution prints to /dev/null.
     channel = os.fdopen(os.dup(1), "w", buffering=1)
@@ -26,9 +32,26 @@ def main() -> None:
     os.dup2(devnull, 1)
     sys.stdout = open(os.devnull, "w")
 
+    # What the system answers comes in on the original stdin, which the solution cannot reach either.
+    replies = os.fdopen(os.dup(0), "r") if play else None
+    os.dup2(os.open(os.devnull, os.O_RDONLY), 0)
+    sys.stdin = open(os.devnull)
+
     def report(**kw):
         channel.write(json.dumps(kw) + "\n")
         channel.flush()
+
+    waited = 0.0  # in this test, for the system
+
+    def ask(**kw):
+        nonlocal waited
+        t = time.perf_counter()
+        report(**kw)
+        line = replies.readline()
+        waited += time.perf_counter() - t
+        if not line:
+            os._exit(1)  # the judge has stopped this run
+        return json.loads(line)
 
     # The memory limit is judged on peak resident memory (reported per test below). The address
     # space cap is only a safety net: virtual size counts reserved-but-unused memory (thread
@@ -56,9 +79,10 @@ def main() -> None:
             args = {k: (v.item() if v.ndim == 0 else v) for k, v in data.items()}
         report(test=i, status="start")
         try:
+            waited = 0.0
             t0 = time.perf_counter()
-            out = fn(**args)
-            elapsed = time.perf_counter() - t0
+            out = _games(fn, args, i, ask, np) if play else fn(**args)
+            elapsed = time.perf_counter() - t0 - waited
         except BaseException:
             report(test=i, status="error", detail=_tail(traceback.format_exc()))
             return
@@ -72,6 +96,32 @@ def main() -> None:
             return
         peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024  # Linux reports KiB
         report(test=i, status="done", time=elapsed, mem=peak_mb)
+
+
+def _games(fn, args: dict, test: int, ask, np):
+    """Every game of a test, one call of the solution each; what the calls returned, stacked."""
+    def plain(x):
+        return x.tolist() if isinstance(x, (np.ndarray, np.generic)) else [plain(v) for v in x] if isinstance(x, (list, tuple)) else x
+
+    out, game = [], 0
+    while True:
+        opened = ask(test=test, status="game", game=game)
+        if opened.get("over"):
+            return np.asarray(out)
+
+        def act(action=None, _game=game):
+            if _game != game:
+                raise RuntimeError("this game is over")
+            answer = ask(test=test, status="act", action=plain(action))
+            if "refused" in answer:
+                raise ValueError(answer["refused"])
+            reply = answer["reply"]
+            return np.asarray(reply) if isinstance(reply, list) else reply
+
+        result = fn(**args, **opened.get("args", {}), act=act)
+        ask(test=test, status="ended", result=plain(result))
+        out.append(result)
+        game += 1
 
 
 def _tail(text: str, lines: int = 12) -> str:
