@@ -1,9 +1,9 @@
-## Reviewing a new linear-algebra problem (blocks 6–8, M-007, D-022)
+## Reviewing a new {subject} problem (block `{block}`, M-007, D-022)
 
-Repo `/home/glowo/Programming/lunabitat`, branch `{branch}`. A composer has just written ONE new problem in `problems/<slug>/`: pages in the tutor voice, answer checkpoints with variants (or code), `ref.py`, `wrong/`, `figures.py`. Edit nothing. Report your findings; a fresh agent applies them and then translates the problem into Vietnamese.
+Repo `/home/glowo/Programming/lunabitat`, branch `{branch}`. Lunabitat is a practice judge that leads from the foundations to three destinations: computer vision, reinforcement learning for large models, and generative modeling. The learner knows numpy and linear algebra up to the SVD; calculus and probability they had at school, and have forgotten the use of them. A composer has just written ONE new problem in `problems/<slug>/`: pages in the tutor voice, answer checkpoints with variants (or code), `ref.py`, `wrong/`, `figures.py`. Edit nothing. Report your findings; a fresh agent applies them and then translates the problem into Vietnamese.
 
 ### What the problem was meant to be
-The owner picked it from the ideas in `{scratchpad}/ideas-blocks-6-8.md`; read its section. Where the composer departed from that section, judge whether the change is right. The composer's report explains what it changed, and I will paste it to you.
+The owner picked it from the ideas in `{ideas}`; read its section. Where the composer departed from that section, judge whether the change is right. The composer's report explains what it changed, and I will paste it to you.
 
 ### Your checklist
 - `problems/AUTHORING.md` §3, all of it: duplicate, answer leaks, statement against code, tests, figures and voice, focus, fit.
@@ -15,7 +15,7 @@ The owner picked it from the ideas in `{scratchpad}/ideas-blocks-6-8.md`; read i
 - `uv run judge/judge.py verify <slug>` must pass.
 - `uv run judge/judge.py page <slug> --variant N` prints the pages.
 - The dev server runs at http://localhost:5173; do not start or stop it. `node web/scripts/proof-sheet.mjs <slug> --v N --out {scratchpad}/review-<slug>` writes a PNG per page; read them. If a PNG is exactly 2008 px tall, run it again with `--height`.
-- Look at **at least 6 variants**, chosen for the worst cases: every mode, the smallest and largest numbers, nearly dependent vectors.
+- Look at **at least 6 variants**, chosen for the worst cases: every mode, the smallest and largest numbers, a slope near 0, a chance near 0 or 1.
 - Work at least two variants **by hand**, end to end, as the learner would: is the hand work feasible? Are the numbers exact? Does the page say enough to get there?
 
 ### Read it first as two learners
@@ -35,12 +35,13 @@ Before you look at any concept, read the problem page after page as:
 - **Wrong methods**:
   - each `wrong/` answer fails for its named reason on every variant;
   - the common mistakes for this skill are covered. Name any missing one; it is a finding.
+  - lazy methods fail too, on every variant: try by script a value copied from the givens, 0, 1, one half, the largest entry;
   - `variants.py` rejects variants where a wrong method passes, without importing `ref.py` or `wrong/`.
 - **Truth**:
   - statement and labels match `ref.py`;
   - figures match the numbers on the variants you checked, and a picture in space is seen from the side the page says (check with `draw.View(turn, tilt).page(…)`);
-  - captions are true on every variant;
-  - the facts and CV claims in the text are correct.
+  - captions, and sentences with a count or a comparison, are true on every variant (by a script);
+  - the facts and the claims about the field in the text are correct.
 - **Readability**: no label on another, nothing cut off, small variants readable.
 - **Voice**: plain, friendly, precise where it must be; no idioms, since the learner reads English as a second language. Quote stiff or confusing places with a rewrite.
 - **Fit**: the rating against the nearest problems and the block's order; the skills are right; the gist is one true line; it trains something the nearest problems do not.

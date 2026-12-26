@@ -17,6 +17,7 @@ read: Strang and Herman, Calculus Volume 1 (OpenStax), the chapters on derivativ
 ### derivatives — Derivatives of one variable
 goal: predict what a small change of the input does to the output.
 train: slopes from graphs, tables and formulas by hand; a few lines of code that compare a formula with a finite difference.
+gate: derivatives-gate
 - derivative-as-slope: estimate a derivative from nearby values, and read it as the slope of the best straight line at a point
 - differentiation-rules: differentiate powers, products, quotients, and functions inside functions (the chain rule) · after: derivative-as-slope
 - exponentials-and-sigmoid: work with the exponential, the logarithm and the sigmoid, with their derivatives, and compute them without overflow · after: differentiation-rules

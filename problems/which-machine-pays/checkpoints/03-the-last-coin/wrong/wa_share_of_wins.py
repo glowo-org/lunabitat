@@ -1,0 +1,9 @@
+"""Machine A pays as often as it has paid so far. `other` is right."""
+
+
+def answer(p):
+    a, b, wins = p["better"], p["worse"], sum(p["run"])
+    losses = len(p["run"]) - wins
+    x, y = a**wins * (1 - a) ** losses, b**wins * (1 - b) ** losses
+    good = x / (x + y)
+    return {"tried": wins / len(p["run"]), "other": (1 - good) * a + good * b}

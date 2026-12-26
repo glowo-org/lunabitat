@@ -91,6 +91,8 @@ def _make(problem_dir: Path, index: int) -> dict:
     json.dumps(p)  # numbers, strings, lists and dicts only
     if "p" in p:
         raise ValueError(f"{problem_dir.name}: no parameter may be named p, which templates use for all of them")
+    if words := sorted({"true", "false", "none", "True", "False", "None"} & p.keys()):
+        raise ValueError(f"{problem_dir.name}: no parameter may be named {', '.join(words)}: a template reads the word itself")
     return p
 
 
@@ -183,7 +185,10 @@ def render(text: str | None, p: dict) -> str | None:
 
         _ENV = jinja2.Environment(undefined=jinja2.StrictUndefined, autoescape=False, keep_trailing_newline=True)
         _ENV.filters.update(tex=tex, num=num)
-    return _ENV.from_string(text).render(p=p, **p)
+    out = _ENV.from_string(text).render(p=p, **p)
+    if "<built-in method" in out or "<bound method" in out:  # {{ show.clear }}: a dict's own method, not its key
+        raise ValueError("a tag names a method of a dict (clear, copy, items, values, …), not its key: rename the key")
+    return out
 
 
 def has_tags(text: str | None) -> bool:

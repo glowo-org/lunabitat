@@ -1003,6 +1003,10 @@ def _translation_errors(slug: str) -> list[str]:
     folder = PROBLEMS / slug
     files = [*folder.glob("*.md"), *(f for d in checkpoint_dirs(slug) for f in d.glob("*.md"))]
     errors = []
+    for f in files:  # labels keep their backslashes as typed: `\\ln` would end the line in KaTeX and print "ln"
+        for k, v in parse_frontmatter(f.read_text(encoding="utf8"))[0].items():
+            if k.startswith("label_") and re.search(r"\\\\[A-Za-z,;!]", str(v)):
+                errors.append(f"{f.relative_to(PROBLEMS)}: {k} has a doubled backslash; a label is written like the page, with one")
     for lang in LANGS[1:]:
         found = [f for f in files if f.name.endswith(f".{lang}.md")]
         for t in found:
