@@ -3,7 +3,7 @@ title: Which Machine Pays?
 subject: probability
 rating: 1200
 tags: [probability, reinforcement-learning]
-similar: [what-a-flag-is-worth, one-token-at-a-time]
+similar: [what-a-flag-is-worth, when-both-cameras-miss, one-token-at-a-time]
 skills: [bayes-rule, conditional-probability]
 assumes: [bayes-rule, conditional-probability]
 gist: "How sure a player may be about machines that look alike, by hand: after one pull that paid, after a run of pulls, for the next pull of each machine, and after an attendant has opened an empty one, with and without knowing where the prize is."
