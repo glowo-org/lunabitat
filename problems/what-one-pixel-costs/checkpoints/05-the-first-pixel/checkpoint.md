@@ -21,3 +21,10 @@ For this box, the IoU falls by ${{ show.c }}$ points per pixel at the start.
 ## What to submit
 
 The width $w$ of the box, in pixels. Its height does not matter.
+
+<!-- hints -->
+A letter for the height, then $I$ and $U$?
+
+<!-- hint -->
+Top and bottom both change: what does each cost at $x = 0$?
+<!-- /hints -->

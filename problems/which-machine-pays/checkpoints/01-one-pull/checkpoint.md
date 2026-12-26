@@ -26,3 +26,10 @@ Perhaps you have found the better machine. Perhaps you have pulled the worse one
 - You pull machine A once more. The probability that it pays again.
 
 Each is a number from 0 to 1.
+
+<!-- hints -->
+Picture 200 players: for half, A is better.
+
+<!-- hint -->
+Only the winners pull again: how many of them win?
+<!-- /hints -->

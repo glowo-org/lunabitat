@@ -22,3 +22,10 @@ Read the last number of the first row like this: {{ t[0][2] }}% of the photos th
 - The share of all photos whose label is wrong, whatever the label says.
 
 Each is a number from 0 to 1, not a percent.
+
+<!-- hints -->
+Of 10,000 photos, how many show each animal?
+
+<!-- hint -->
+What share of all photos are cats with a wrong label?
+<!-- /hints -->

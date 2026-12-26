@@ -22,3 +22,10 @@ But the loss itself is not infinite. For every score it is an ordinary number, a
 ## What to submit
 
 The log-losses of the photos A, B, C and D, in this order, each right to four decimal places. You can use `ln` and `exp`. But the form has the same limits, so it refuses `exp({{ show.large }})`.
+
+<!-- hints -->
+The logarithm of a fraction?
+
+<!-- hint -->
+Next to a power of $e$, when does the $1$ count?
+<!-- /hints -->

@@ -15,3 +15,7 @@ How sure can you be now that machine A is the better one?
 ## What to submit
 
 The probability that machine A is the better one, now that you have seen all {{ run | length }} pulls. It is a number from 0 to 1.
+
+<!-- hints -->
+Can you take all your pulls as one single result?
+<!-- /hints -->

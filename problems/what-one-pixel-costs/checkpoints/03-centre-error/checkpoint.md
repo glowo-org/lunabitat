@@ -23,3 +23,10 @@ Two more things that you need: a root is a power, $\sqrt{q} = q^{1/2}$, and the 
 
 - At $t = {{ time }}$: how many pixels per frame the distance grows.
 - The slide $x$ at which the distance grows by ${{ show.share }}$ of a pixel for each further pixel of the slide.
+
+<!-- hints -->
+Which part of this $d$ is the $q$?
+
+<!-- hint -->
+Per frame: how fast does $x$ itself grow?
+<!-- /hints -->

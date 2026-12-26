@@ -25,3 +25,10 @@ Now you want to know how likely a win is at each machine.
 - You put it into machine B instead. The probability that it pays.
 
 Each is a number from 0 to 1.
+
+<!-- hints -->
+How many better machines are there?
+
+<!-- hint -->
+How likely is it now that B is better?
+<!-- /hints -->

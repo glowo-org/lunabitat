@@ -29,3 +29,10 @@ Việc huấn luyện đẩy điểm số về nơi có mất mát nhỏ hơn. �
 - Độ dốc của log-loss tính theo $z$.
 
 Ghi cả hai kèm dấu, cho bức ảnh của bạn tại $z = {{ show.z3 }}$.
+
+<!-- hints -->
+Bạn đã biết $z$ làm $p$ thay đổi ra sao.
+
+<!-- hint -->
+$1 - p$ cũng có độ dốc riêng của nó.
+<!-- /hints -->

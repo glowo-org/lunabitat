@@ -2,7 +2,7 @@
 title: The slope of the sigmoid
 kind: answer
 fields: [slope, zs]
-label_slope: "The slope of the sigmoid at the score $z = \\ln {{ k }}$"
+label_slope: "The slope of the sigmoid at the score $z = \ln {{ k }}$"
 label_zs: "The two scores at which the slope of the sigmoid is ${{ show.s }}$, in either order"
 up_to_zs: order
 ---
@@ -22,3 +22,10 @@ You need one slope that is new here, and it is the easiest one of all. **The slo
 
 - The slope of the sigmoid at the score $z = \ln {{ k }}$.
 - The two scores at which the slope of the sigmoid is ${{ show.s }}$, in either order.
+
+<!-- hints -->
+$1 + e^{-z}$, to which power?
+
+<!-- hint -->
+The slope, written with $p$ alone?
+<!-- /hints -->

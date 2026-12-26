@@ -15,3 +15,7 @@ Những người quản lý trang này cũng xem các ảnh **không có** cờ.
 
 - Một cờ trên trang này đáng tin đến đâu: xác suất để một ảnh có cờ là do AI tạo. Một số từ 0 đến 1, không phải phần trăm.
 - Lấy 1 000 ảnh trên trang này, tất cả đều không có cờ: trung bình bao nhiêu ảnh trong đó do AI tạo. Đây là một số lượng ảnh, và không nhất thiết là số nguyên.
+
+<!-- hints -->
+Không có cờ: gồm hai loại ảnh nào?
+<!-- /hints -->

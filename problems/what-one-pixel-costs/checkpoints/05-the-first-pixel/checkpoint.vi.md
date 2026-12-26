@@ -19,3 +19,10 @@ Với hộp này, lúc bắt đầu, IoU giảm ${{ show.c }}$ điểm trên m�
 ## Cần nộp
 
 Bề rộng $w$ của hộp, tính bằng điểm ảnh. Chiều cao của nó không ảnh hưởng gì.
+
+<!-- hints -->
+Đặt một chữ cho chiều cao, rồi $I$ và $U$?
+
+<!-- hint -->
+Tử số và mẫu số đều thay đổi: tại $x = 0$, mỗi cái làm mất bao nhiêu?
+<!-- /hints -->

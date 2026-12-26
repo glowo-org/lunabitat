@@ -26,3 +26,7 @@ Như trước, log-loss là $-\ln p$ với ảnh có chim. Với ảnh không c�
 - Độ dốc của log-loss của ảnh thứ hai tính theo $w$.
 
 Ghi cả hai kèm dấu.
+
+<!-- hints -->
+$w$ đổi một chút: $z$ đổi bao nhiêu?
+<!-- /hints -->

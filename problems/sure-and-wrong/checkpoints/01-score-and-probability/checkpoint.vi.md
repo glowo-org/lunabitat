@@ -1,7 +1,7 @@
 ---
 title: Điểm số và xác suất
 label_z: "Điểm số $z$ của ảnh thứ nhất, khi $p = {{ show.p0 }}$"
-label_p2: "Xác suất mà ảnh thứ nhất nhận được sau khi điểm số của nó tăng thêm $\\ln {{ k0 }}$"
+label_p2: "Xác suất mà ảnh thứ nhất nhận được sau khi điểm số của nó tăng thêm $\ln {{ k0 }}$"
 label_grow: "Điểm số của ảnh thứ hai phải tăng thêm bao nhiêu để xác suất của nó đi từ ${{ show.start }}$ đến ${{ show.goal }}$"
 ---
 Mạng cho một bức ảnh điểm số (score) $z$. **Hàm sigmoid**, viết là $\sigma$, biến nó thành xác suất có chim:
@@ -34,3 +34,10 @@ Vậy $\ln 100$ là số mũ biến $e$ thành 100: $e^{4.605} \approx 100$, nê
 - Điểm số của ảnh thứ hai phải tăng thêm bao nhiêu để đưa xác suất của nó từ ${{ show.start }}$ đến ${{ show.goal }}$.
 
 Bạn có thể gõ logarit như `ln(7/20)`.
+
+<!-- hints -->
+Với ảnh thứ nhất, $e^{-z}$ bằng bao nhiêu?
+
+<!-- hint -->
+Điểm số tăng thêm $\ln {{ k0 }}$: $e^{-z}$ thay đổi ra sao?
+<!-- /hints -->

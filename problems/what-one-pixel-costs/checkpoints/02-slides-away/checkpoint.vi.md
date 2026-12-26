@@ -15,3 +15,10 @@ Hãy xét thời điểm $t = {{ t }}$. "Mỗi khung hình" ở đây nghĩa là
 
 - Tại $t = {{ t }}$, phần giao mất bao nhiêu điểm ảnh vuông mỗi khung hình vì bề rộng của nó giảm (ô trên), và bao nhiêu vì chiều cao của nó giảm (ô dưới). Cả hai đều là số dương.
 - Độ dốc của diện tích phần giao tại $t = {{ t }}$, kèm dấu của nó.
+
+<!-- hints -->
+Vẽ phần xanh lá sau đó một khoảng thời gian rất ngắn.
+
+<!-- hint -->
+Mỗi dải bị mất: dài bao nhiêu, và mỏng bao nhiêu?
+<!-- /hints -->

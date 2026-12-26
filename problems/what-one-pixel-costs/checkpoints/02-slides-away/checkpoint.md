@@ -17,3 +17,10 @@ Look at the moment $t = {{ t }}$. "Per frame" means a slope here: what is lost i
 
 - How many square pixels per frame the shared area loses at $t = {{ t }}$ because its width shrinks (upper field), and how many because its height shrinks (lower field). Both are positive numbers.
 - The slope of the shared area at $t = {{ t }}$, with its sign.
+
+<!-- hints -->
+Draw the green part a very short time later.
+
+<!-- hint -->
+Each lost strip: how long, and how thin?
+<!-- /hints -->

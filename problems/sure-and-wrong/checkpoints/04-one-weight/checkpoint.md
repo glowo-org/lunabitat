@@ -28,3 +28,7 @@ As before, the log-loss is $-\ln p$ for a photo with a bird. For a photo without
 - The slope of the log-loss of the second photo with respect to $w$.
 
 Give both with their signs.
+
+<!-- hints -->
+A change in $w$: how much does $z$ change?
+<!-- /hints -->

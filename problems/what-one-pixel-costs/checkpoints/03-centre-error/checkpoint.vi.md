@@ -21,3 +21,10 @@ Bạn cần thêm hai điều nữa: căn bậc hai là một luỹ thừa, $\sq
 
 - Tại $t = {{ time }}$: khoảng cách tăng bao nhiêu điểm ảnh mỗi khung hình.
 - Quãng trượt $x$ mà tại đó khoảng cách tăng ${{ show.share }}$ điểm ảnh cho mỗi điểm ảnh trượt thêm.
+
+<!-- hints -->
+Trong công thức $d$ này, phần nào là $q$?
+
+<!-- hint -->
+Mỗi khung hình: bản thân $x$ tăng nhanh đến đâu?
+<!-- /hints -->

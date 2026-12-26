@@ -13,3 +13,7 @@ Bây giờ bạn có thể chắc chắn đến đâu rằng máy A là máy t�
 ## Cần nộp
 
 Xác suất để máy A là máy tốt hơn, khi bạn đã thấy cả {{ run | length }} lần kéo. Đây là một số từ 0 đến 1.
+
+<!-- hints -->
+Có thể coi tất cả các lần kéo là một kết quả duy nhất không?
+<!-- /hints -->

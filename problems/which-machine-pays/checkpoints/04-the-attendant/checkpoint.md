@@ -25,6 +25,13 @@ You see the same with both of them: the third machine is open, and it is empty.
 
 Each is a number from 0 to 1.
 
+<!-- hints -->
+Imagine the evening from each attendant's side.
+
+<!-- hint -->
+What if the prize is in the second machine?
+<!-- /hints -->
+
 ## Check with a program, if you like
 
 You can check your two numbers before you submit them. In about ten lines of Python, play 100,000 evenings: put the prize into a machine, let the attendant follow his rule, and throw away every evening that does not fit what you saw. The program only comes close, to about two decimal places. Submit the numbers that you worked out by hand.

@@ -17,3 +17,10 @@ Khi vật trượt, IoU giảm vì hai lý do. Tử số $I$ giảm, và mẫu s
 ## Cần nộp
 
 Tại $t = {{ t }}$, IoU mất bao nhiêu điểm mỗi khung hình vì $I$ giảm, như thể $U$ đứng yên (ô trên), và bao nhiêu vì $U$ tăng, như thể $I$ đứng yên (ô dưới). Cả hai đều là số dương.
+
+<!-- hints -->
+Khi vật trượt, $I + U$ bằng bao nhiêu?
+
+<!-- hint -->
+$U^{-1}$: có phải một công thức nằm trong một công thức khác?
+<!-- /hints -->

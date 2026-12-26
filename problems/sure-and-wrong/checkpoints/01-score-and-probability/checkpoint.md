@@ -3,7 +3,7 @@ title: Score and probability
 kind: answer
 fields: [z, p2, grow]
 label_z: "The score $z$ of the first photo, where $p = {{ show.p0 }}$"
-label_p2: "The probability that the first photo gets after its score has grown by $\\ln {{ k0 }}$"
+label_p2: "The probability that the first photo gets after its score has grown by $\ln {{ k0 }}$"
 label_grow: "How much the score of the second photo must grow, so that its probability goes from ${{ show.start }}$ to ${{ show.goal }}$"
 ---
 The network gives a photo the score $z$. The **sigmoid**, written $\sigma$, turns it into the probability of a bird:
@@ -36,3 +36,10 @@ So $\ln 100$ is the exponent that makes $e$ into 100: $e^{4.605} \approx 100$, s
 - How much the score of the second photo must grow to take its probability from ${{ show.start }}$ to ${{ show.goal }}$.
 
 You can type a logarithm as `ln(7/20)`.
+
+<!-- hints -->
+How large is $e^{-z}$ for the first photo?
+
+<!-- hint -->
+The score grows by $\ln {{ k0 }}$: what happens to $e^{-z}$?
+<!-- /hints -->

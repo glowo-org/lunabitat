@@ -23,3 +23,10 @@ Bây giờ bạn muốn biết khả năng trúng ở mỗi máy là bao nhiêu.
 - Bạn bỏ đồng xu đó vào máy B thay vì máy A. Xác suất để nó trúng.
 
 Mỗi đáp án là một số từ 0 đến 1.
+
+<!-- hints -->
+Trong hai máy, có mấy máy tốt hơn?
+
+<!-- hint -->
+Bây giờ, khả năng B là máy tốt hơn là bao nhiêu?
+<!-- /hints -->

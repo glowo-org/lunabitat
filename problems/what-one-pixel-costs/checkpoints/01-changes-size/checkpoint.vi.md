@@ -29,3 +29,10 @@ Ví dụ, độ dốc của $s^3$ tại $s = 2$ là $3 \cdot 2^2 = 12$. Số $n$
 - Kích thước $s$ lớn hơn 1 mà tại đó độ dốc của IoU là $-{{ show.k }}$.
 
 Độ dốc có dấu: nó âm ở nơi IoU giảm khi $s$ tăng.
+
+<!-- hints -->
+IoU tính từ hai diện tích: đó là $s$ mũ mấy?
+
+<!-- hint -->
+Khi $s > 1$, diện tích nào nằm ở tử số?
+<!-- /hints -->

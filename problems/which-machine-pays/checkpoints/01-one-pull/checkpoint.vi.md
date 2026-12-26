@@ -24,3 +24,10 @@ Có thể bạn đã tìm được máy tốt hơn. Cũng có thể bạn đã k
 - Bạn kéo máy A thêm một lần nữa. Xác suất để nó lại trúng.
 
 Mỗi đáp án là một số từ 0 đến 1.
+
+<!-- hints -->
+Hình dung 200 người chơi: với một nửa, A là máy tốt hơn.
+
+<!-- hint -->
+Chỉ những người vừa trúng kéo tiếp: bao nhiêu người trong số họ lại trúng?
+<!-- /hints -->

@@ -15,3 +15,10 @@ The new filter finds as many generated pictures as the old one: it flags {{ hit 
 ## What to submit
 
 How many of every 1,000 real photos the new filter may flag at most, so that the condition holds. The number does not have to be whole.
+
+<!-- hints -->
+Which flags of the new filter can you count?
+
+<!-- hint -->
+How many flags on real photos may join them?
+<!-- /hints -->

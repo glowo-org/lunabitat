@@ -31,3 +31,10 @@ One more slope is new here: the slope of $\ln u$ with respect to $u$ is $\frac{1
 - The slope of the log-loss with respect to $z$.
 
 Give both with their signs, for your photo at $z = {{ show.z3 }}$.
+
+<!-- hints -->
+You know how $z$ moves $p$.
+
+<!-- hint -->
+$1 - p$ has a slope of its own.
+<!-- /hints -->

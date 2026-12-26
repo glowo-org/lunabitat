@@ -17,3 +17,7 @@ The people who run this site also look at the pictures **without** a flag. They 
 
 - What a flag is worth on this site: the probability that a flagged picture is generated. A number from 0 to 1, not a percent.
 - Take 1,000 pictures of this site that all have no flag: how many of them are generated, on average. This is a number of pictures, and it does not have to be whole.
+
+<!-- hints -->
+Without a flag: which two kinds of pictures?
+<!-- /hints -->

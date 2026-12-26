@@ -19,3 +19,10 @@ While the object slides, the IoU falls for two reasons. The top $I$ shrinks, and
 ## What to submit
 
 How many points per frame the IoU loses at $t = {{ t }}$ because $I$ shrinks, as if $U$ stood still (upper field), and how many because $U$ grows, as if $I$ stood still (lower field). Both are positive numbers.
+
+<!-- hints -->
+While the object slides, what is $I + U$?
+
+<!-- hint -->
+$U^{-1}$: one formula inside another one?
+<!-- /hints -->

@@ -31,3 +31,10 @@ For example, the slope of $s^3$ at $s = 2$ is $3 \cdot 2^2 = 12$. The number $n$
 - The size $s$ above 1 at which the slope of the IoU is $-{{ show.k }}$.
 
 A slope has a sign: it is negative where the IoU falls while $s$ grows.
+
+<!-- hints -->
+The IoU from the areas: which power of $s$?
+
+<!-- hint -->
+When $s > 1$, which area goes at the top of the fraction?
+<!-- /hints -->

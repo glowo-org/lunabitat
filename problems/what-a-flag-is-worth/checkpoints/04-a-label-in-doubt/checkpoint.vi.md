@@ -20,3 +20,10 @@ Số cuối cùng của hàng thứ nhất đọc như sau: {{ t[0][2] }}% số 
 - Tỉ lệ ảnh có nhãn sai trong tất cả các ảnh, dù nhãn đó ghi gì.
 
 Mỗi đáp án là một số từ 0 đến 1, không phải phần trăm.
+
+<!-- hints -->
+Trong 10 000 ảnh, mỗi con vật có bao nhiêu ảnh?
+
+<!-- hint -->
+Ảnh mèo bị gán sai nhãn chiếm bao nhiêu phần trong tất cả các ảnh?
+<!-- /hints -->

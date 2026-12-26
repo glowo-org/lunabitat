@@ -23,6 +23,13 @@ Với cả hai người, bạn thấy cùng một điều: máy 3 đang mở, v�
 
 Mỗi đáp án là một số từ 0 đến 1.
 
+<!-- hints -->
+Hình dung buổi tối đó từ phía từng người trông máy.
+
+<!-- hint -->
+Nếu giải thưởng ở trong máy 2 thì sao?
+<!-- /hints -->
+
 ## Kiểm tra bằng một chương trình, nếu bạn thích
 
 Bạn có thể kiểm tra hai con số của mình trước khi nộp. Với khoảng mười dòng Python, hãy chơi 100 000 buổi tối: đặt giải thưởng vào một máy, cho người trông máy làm theo quy tắc của mình, và bỏ đi mọi buổi tối không khớp với những gì bạn đã thấy. Chương trình chỉ cho kết quả gần đúng, đến khoảng hai chữ số thập phân. Hãy nộp những con số mà bạn đã tính bằng tay.

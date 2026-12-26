@@ -13,3 +13,10 @@ Bộ lọc mới tìm ra được nhiều ảnh do AI tạo như bộ lọc cũ:
 ## Cần nộp
 
 Trong mỗi 1 000 ảnh thật, bộ lọc mới được gắn cờ nhiều nhất bao nhiêu ảnh mà vẫn thoả điều kiện. Con số này không nhất thiết là số nguyên.
+
+<!-- hints -->
+Với bộ lọc mới, bạn đếm được những cờ nào?
+
+<!-- hint -->
+Được phép thêm bao nhiêu cờ trên ảnh thật vào số đó?
+<!-- /hints -->

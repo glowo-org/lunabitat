@@ -20,3 +20,10 @@ Nhưng bản thân mất mát (loss) thì không vô hạn. Với mọi điểm 
 ## Cần nộp
 
 Log-loss của các ảnh A, B, C và D, theo thứ tự này, mỗi số đúng đến bốn chữ số thập phân. Bạn có thể dùng `ln` và `exp`. Nhưng biểu mẫu cũng có những giới hạn đó, nên nó không nhận `exp({{ show.large }})`.
+
+<!-- hints -->
+Logarit của một phân số?
+
+<!-- hint -->
+Đứng cạnh một luỹ thừa của $e$, khi nào số $1$ còn đáng kể?
+<!-- /hints -->
