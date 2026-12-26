@@ -2,7 +2,7 @@
 id: W-029
 kind: work
 title: New formats and problems set mid-project
-summary: The direction of D-031 and D-032 turned into a plan; the code notes are checked, the owner picked six pilots; the first is composed and under review; the code all six need is built.
+summary: The direction of D-031 and D-032 turned into a plan; the code notes are checked, the owner picked six pilots; the first, `ten-times-is-not-enough`, is finished and waits for the owner's judgement; the code all six need is built.
 level: tech
 status: active
 links: [D-031, D-032, D-011, D-018, W-026]
@@ -19,7 +19,7 @@ updated: 2026-12-26
 - *Resubmitting*: `submitToAttempt` takes `a.current` alone, and `passed` counts AC checkpoints from the first. "To run again" can be derived: a later AC of a step that another one uses, newer than that one's AC. `uses:` is not built (R-001).
 
 **Pilots**: the ideas agent (Opus, xhigh, 2026-12-26) listed eighteen problems, three of each kind, numbers tried by script: `data/drafts/ideas-2/ideas.md` (git-ignored; its brief beside it, `ideas.md` with a paragraph on goal, format and setting, which goes into `problems/briefs/` once the owner approves the result). Shown to the owner with four of the orchestrator's own. The six, in this order:
-1. `ten-times-is-not-enough` (1200, break a solution): nothing to build.
+1. `ten-times-is-not-enough` (1200, break a solution): **finished** in both languages, with hints; the owner tries it on the dev web before the next is composed. Learnt for the form: `program.py` and `selfcheck.py`, always a wrong answer exactly at the mark, one for each rule of the input, a sentence on the last page for those who searched by program.
 2. `downhill-on-a-map` (1100, on a figure): opens `gradients-and-descent`. Its third step judges a point from the learner's own last one: settle that, or give the points, before composing.
 3. `the-change-that-broke-it` (1500, turns, code).
 4. `darker-from-afar` (1000, edit in place), then `too-good-to-be-true` (1200, mark, then edit).
