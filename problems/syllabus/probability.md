@@ -19,6 +19,7 @@ read: Blitzstein and Hwang, Introduction to Probability (2nd edition), chapters 
 ### events-and-conditioning — Events and conditional probability
 goal: update a probability when something becomes known, without being fooled.
 train: by hand on dice, cards and tests for a disease, with numbers typed in; a simulation that must agree with the hand answer.
+gate: events-gate
 - probability-of-events: compute the probability of an event by listing cases and by the sum and complement rules
 - conditional-probability: shrink the world to what is known, and compute in the smaller world · after: probability-of-events
 - bayes-rule: split a probability over cases, and turn "how likely is this sign, given the cause" into "how likely is the cause, given this sign" · after: conditional-probability
