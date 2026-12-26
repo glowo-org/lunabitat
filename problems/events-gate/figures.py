@@ -9,7 +9,7 @@ about A as bars, the scores as a table. What they make together stands on the af
 """
 from fractions import Fraction
 
-from draw import canvas, cases, row
+from draw import canvas, cases, decimal, row
 
 WORDS = {
     "en": {
@@ -208,20 +208,11 @@ def b_where_a_is_right(p, lang="en"):
 
 # ---- numbers for the pages
 
-def _dec(v) -> str:
-    """An exact decimal, with two digits after the point at least."""
-    v, digits = Fraction(v), 2
-    while (v * 10**digits).denominator > 1:
-        digits += 1
-        assert digits <= 8, v
-    return f"{float(v):.{digits}f}"
-
-
 def _round(v) -> str:
     """Four digits after the point, a half upwards; fewer when the value is exact with fewer."""
     v = Fraction(v)
     if (10000 * v).denominator == 1:
-        return _dec(v)
+        return decimal(v, 2)
     return f"{float(Fraction(int(v * 10000 + Fraction(1, 2)), 10000)):.4f}"
 
 
@@ -239,32 +230,32 @@ def show(p, lang="en"):
     F = Fraction
     n, percent = p["n"], p["mode"] == "percent"
     a, m = F(p["leaked"], n), F(p["after_clean"], 100)
-    given = lambda v: _dec(F(v, n)) if percent else str(v)      # a number of the test as the makers wrote it: a share or a count
+    given = lambda v: decimal(F(v, n), 2) if percent else str(v)      # a number of the test as the makers wrote it: a share or a count
     marked = p["leaked"] + p["hard"] - p["hard_leaked"]
     none = (1 - a) * (1 - m)
     one = {
         "leaked": given(p["leaked"]), "hard": given(p["hard"]), "both": given(p["hard_leaked"]), "marked": given(marked), "all": "1" if percent else str(n),
-        "rest": given(n - marked), "neither": _dec(F(n - marked, n)), "twice": _dec(1 - F(p["leaked"] + p["hard"], n)),
-        "a": _dec(a), "not_a": _dec(1 - a), "not_m": _dec(1 - m), "none": _dec(none), "some": _dec(1 - none), "some_pct": _pct(1 - none, lang, 1), "a_pct": _pct(a, lang),
+        "rest": given(n - marked), "neither": decimal(F(n - marked, n), 2), "twice": decimal(1 - F(p["leaked"] + p["hard"], n), 2),
+        "a": decimal(a, 2), "not_a": decimal(1 - a, 2), "not_m": decimal(1 - m, 2), "none": decimal(none, 2), "some": decimal(1 - none, 2), "some_pct": _pct(1 - none, lang, 1), "a_pct": _pct(a, lang),
     }
     r, off_right = F(p["right"], n), p["right"] - p["right_leaked"]
     on, off = F(p["right_leaked"], p["leaked"]), F(off_right, n - p["leaked"])
     two = {
         "right": given(p["right"]), "leaked": given(p["leaked"]), "both": given(p["right_leaked"]), "all": one["all"],
-        "off_right": given(off_right), "not_leaked": given(n - p["leaked"]), "on": _dec(on), "off": _dec(off), "score": _dec(r), "share": _dec(F(off_right, n)),
+        "off_right": given(off_right), "not_leaked": given(n - p["leaked"]), "on": decimal(on, 2), "off": decimal(off, 2), "score": decimal(r, 2), "share": decimal(F(off_right, n), 2),
     }
     h, c = F(p["b_leaked"], 100), F(p["b_clean"], 100)
     s = a * h + (1 - a) * c
     good, bad = a * h / s, a * (1 - h) / (1 - s)
     three = {
-        "a": _dec(a), "not_a": _dec(1 - a), "h": _dec(h), "c": _dec(c), "not_h": _dec(1 - h), "not_c": _dec(1 - c),
-        "right_leaked": _dec(a * h), "right": _dec(s), "wrong_leaked": _dec(a * (1 - h)), "wrong": _dec(1 - s),
+        "a": decimal(a, 2), "not_a": decimal(1 - a, 2), "h": decimal(h, 2), "c": decimal(c, 2), "not_h": decimal(1 - h, 2), "not_c": decimal(1 - c, 2),
+        "right_leaked": decimal(a * h, 2), "right": decimal(s, 2), "wrong_leaked": decimal(a * (1 - h), 2), "wrong": decimal(1 - s, 2),
         "good_is": _is(good), "good_shown": _shown(good), "bad_is": _is(bad), "bad_shown": _shown(bad),
     }
     both = a * on * h + (1 - a) * off * c
     second = both / r
     four = {
-        "path_leaked": _dec(a * on * h), "path_clean": _dec((1 - a) * off * c), "both": _dec(both), "r": _dec(r), "s": _dec(s),
+        "path_leaked": decimal(a * on * h, 2), "path_clean": decimal((1 - a) * off * c, 2), "both": decimal(both, 2), "r": decimal(r, 2), "s": decimal(s, 2),
         "second_is": _is(second), "second_shown": _shown(second), "slip_is": _is(r * s), "leak_is": _is(F(p["right_leaked"], p["right"])),
     }
     return {"one": one, "two": two, "three": three, "four": four, "a_leaked": int(100 * on), "a_clean": int(100 * off)}

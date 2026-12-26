@@ -6,11 +6,9 @@ the peak also shows how the map wraps round.
 
 One colour for one role: orange frames the moon, the same point in both photos; green frames the peak.
 """
-import base64
 
 import numpy as np
 
-import visual
 from draw import canvas, row
 
 H, W = 60, 80
@@ -64,9 +62,7 @@ def _panel(img, at, half, colour):
     """An image in greys, 0 black and 1 white, with a square frame round the pixel `at`
     (row, column), `half` wide on each side of it."""
     f = canvas(W * SCALE + 4, H * SCALE + 4)
-    data = base64.b64encode(visual.png(np.round(255 * np.clip(img, 0, 1)).astype(np.uint8))).decode()
-    f._add(0, f'<image x="2" y="2" width="{W * SCALE}" height="{H * SCALE}" preserveAspectRatio="none" '
-              f'style="image-rendering:pixelated" href="data:image/png;base64,{data}"/>')
+    f.picture(img, (2, 2), (W * SCALE + 2, H * SCALE + 2))
     x, y = 2 + (at[1] + 0.5) * SCALE, 2 + (at[0] + 0.5) * SCALE
     f.polygon([(x - half, y - half), (x + half, y - half), (x + half, y + half), (x - half, y + half)], colour,
               opacity=0, width=2)

@@ -4,11 +4,9 @@
 with the page's blur before that. Every pixel is computed. The small images are drawn as large as the first
 one, so that a stripe can be compared across the three. The subject is brightness, so the pixels are the data.
 """
-import base64
 
 import numpy as np
 
-import visual
 from draw import canvas, row
 
 N, CELL = 36, 6           # the image, and a pixel of it on the page
@@ -31,10 +29,8 @@ def _blur(img):
 def _panel(img):
     """Brightness from 0, black, to 1, white, as one embedded picture of N * CELL page pixels."""
     side = N * CELL
-    data = base64.b64encode(visual.png(np.round(255 * img).astype(np.uint8))).decode()
     f = canvas(side + 2, side + 2)
-    f._add(0, f'<image x="1" y="1" width="{side}" height="{side}" preserveAspectRatio="none" '
-              f'style="image-rendering:pixelated" href="data:image/png;base64,{data}"/>')
+    f.picture(img, (1, 1), (side + 1, side + 1))
     f.polygon([(1, 1), (side + 1, 1), (side + 1, side + 1), (1, side + 1)], "gray", opacity=0, width=1)
     return f
 

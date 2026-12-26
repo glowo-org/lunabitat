@@ -7,12 +7,10 @@ stands the brightness of the pixels of ROW.
 One colour for one role: blue is a coin, orange a crumb, gray the table, the purple dashes the row whose
 brightness is drawn.
 """
-import base64
 import random
 
 import numpy as np
 
-import visual
 from draw import canvas
 
 H, W = 128, 176
@@ -48,11 +46,8 @@ def _picture():
 
 def _photo(f, img, at, scale):
     """Grey pixels as one embedded picture: as shapes, 20 000 pixels would be too many."""
-    grey = np.round(255 * img).astype(np.uint8)
-    data = base64.b64encode(visual.png(grey)).decode()
     h, w = img.shape
-    f._add(0, f'<image x="{at[0]}" y="{at[1]}" width="{w * scale:.1f}" height="{h * scale:.1f}" '
-              f'preserveAspectRatio="none" style="image-rendering:pixelated" href="data:image/png;base64,{data}"/>')
+    f.picture(img, at, (at[0] + w * scale, at[1] + h * scale))
 
 
 SCALE, LEFT = 2.8, 34  # pixels of the page per pixel of the picture, and where its left edge stands

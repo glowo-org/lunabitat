@@ -9,7 +9,7 @@ stands on the after pages, as areas.
 """
 from fractions import Fraction
 
-from draw import Graph, canvas, cases, row, strip, tree
+from draw import Graph, canvas, cases, decimal, rounded, row, strip, tree
 
 WORDS = {
     "en": {
@@ -166,26 +166,13 @@ def fox_labels(p, lang="en"):
 
 # ---- numbers for the pages
 
-def _dec(v, least=2) -> str:
-    """An exact decimal, with at least `least` digits after the point."""
-    s = f"{float(v):.6f}".rstrip("0")
-    whole, _, digits = s.partition(".")
-    return f"{whole}.{digits.ljust(least, '0')}"
-
-
-def _round(v, digits=4) -> str:
-    """Rounded as at school, a half upwards: 13/32 is 0.4063."""
-    n = int(Fraction(v) * 10**digits + Fraction(1, 2))
-    return f"{Fraction(n, 10**digits):.{digits}f}"
-
-
 def _is(v, digits=4) -> str:
     """What follows a fraction in a formula: its decimal, after "=" when that is exact and "\\approx" when it is rounded;
     nothing for a whole number, which the fraction has given already."""
     v = Fraction(v)
     if v.denominator == 1:
         return ""
-    return f"= {_dec(v, 0)}" if (v * 10**digits).denominator == 1 else rf"\approx {_round(v, digits)}"
+    return f"= {decimal(v, 0)}" if (v * 10**digits).denominator == 1 else rf"\approx {rounded(v, digits)}"
 
 
 def _about(v, lang) -> str:
@@ -216,21 +203,21 @@ def show(p, lang="en"):
     right, wrong = 10000 * r * h, 10000 * (1 - r) * a
     worth = right / (right + wrong)
     one = {
-        "generated": _count(10000 * r), "real": _count(10000 * (1 - r)), "hit": _dec(h), "false": _dec(a), "right": _count(right),
+        "generated": _count(10000 * r), "real": _count(10000 * (1 - r)), "hit": decimal(h, 2), "false": decimal(a, 2), "right": _count(right),
         "wrong": _count(wrong), "flags": _count(right + wrong), "times": _count((1 - r) / r), "worth": _frac(worth),
         "worth_is": _is(worth), "worth_about": _about(worth, lang),
     }
     worth2, missed, passed = s * h / (s * h + (1 - s) * a), s * (1 - h), (1 - s) * (1 - a)
     two = {
-        "s": _dec(s), "not_s": _dec(1 - s), "hit": _dec(h), "false": _dec(a), "miss": _dec(1 - h), "pass": _dec(1 - a),
-        "right": _dec(s * h), "flagged": _dec(s * h + (1 - s) * a), "worth": _frac(worth2), "worth_is": _is(worth2), "worth_about": _about(worth2, lang),
-        "missed": _dec(missed), "unflagged": _dec(missed + passed), "quiet": _frac(missed / (missed + passed)),
-        "quiet_is": _is(1000 * missed / (missed + passed)), "notes": _round(1000 * missed / (missed + passed), 0), "half_is": _is(h / (h + a), 2),
+        "s": decimal(s, 2), "not_s": decimal(1 - s, 2), "hit": decimal(h, 2), "false": decimal(a, 2), "miss": decimal(1 - h, 2), "pass": decimal(1 - a, 2),
+        "right": decimal(s * h, 2), "flagged": decimal(s * h + (1 - s) * a, 2), "worth": _frac(worth2), "worth_is": _is(worth2), "worth_about": _about(worth2, lang),
+        "missed": decimal(missed, 2), "unflagged": decimal(missed + passed, 2), "quiet": _frac(missed / (missed + passed)),
+        "quiet_is": _is(1000 * missed / (missed + passed)), "notes": rounded(1000 * missed / (missed + passed), 0), "half_is": _is(h / (h + a), 2),
     }
     may = right * (1 - w) / w
     need = 1000 * may / (10000 * (1 - r))
     three = {
-        "right": _count(right), "want": _dec(w), "flags": _count(right + may), "wrong": _count(may),
+        "right": _count(right), "want": decimal(w, 2), "flags": _count(right + may), "wrong": _count(may),
         "need": _frac(need), "need_is": _is(need), "may": 100 - p["want"], "slip": 10 * (100 - p["want"]),
         "all_found_is": _is(10000 * r / (10000 * r + wrong), 2),
     }
@@ -239,12 +226,12 @@ def show(p, lang="en"):
     errors = [1 - line[k] for k, line in enumerate(table)]
     trust, mis = fox[2] / sum(fox), sum(c * e for c, e in zip(shares, errors))
     four = {
-        "fox_sum": " + ".join(rf"{_dec(c)} \cdot {_dec(line[2])}" for c, line in zip(shares, table)),
-        "fox_products": " + ".join(_dec(v) for v in fox), "labelled": _dec(sum(fox)), "right": _dec(fox[2]),
-        "trust": _frac(trust), "trust_is": _is(trust), "doubt_pct": _round(100 * (1 - trust), 0),
-        "wrong_sum": " + ".join(rf"{_dec(c)} \cdot {_dec(e)}" for c, e in zip(shares, errors)), "mislabelled": _dec(mis),
-        "mislabelled_pct": _dec(100 * mis, 0).rstrip("."), "labelled_pct": _dec(100 * sum(fox), 0).rstrip("."),
+        "fox_sum": " + ".join(rf"{decimal(c, 2)} \cdot {decimal(line[2], 2)}" for c, line in zip(shares, table)),
+        "fox_products": " + ".join(decimal(v, 2) for v in fox), "labelled": decimal(sum(fox), 2), "right": decimal(fox[2], 2),
+        "trust": _frac(trust), "trust_is": _is(trust), "doubt_pct": rounded(100 * (1 - trust), 0),
+        "wrong_sum": " + ".join(rf"{decimal(c, 2)} \cdot {decimal(e, 2)}" for c, e in zip(shares, errors)), "mislabelled": decimal(mis, 2),
+        "mislabelled_pct": decimal(100 * mis, 0).rstrip("."), "labelled_pct": decimal(100 * sum(fox), 0).rstrip("."),
         "cat_wrong": rf"{p['photos']['table'][0][1]}\% + {p['photos']['table'][0][2]}\% = {int(100 * errors[0])}\%",
-        "errors": " + ".join(rf"{int(100 * e)}\%" for e in errors), "mean_is": (_is(100 * sum(errors) / 3, 1) or f"= {_dec(100 * sum(errors) / 3, 0)}").rstrip(".") + r"\%",
+        "errors": " + ".join(rf"{int(100 * e)}\%" for e in errors), "mean_is": (_is(100 * sum(errors) / 3, 1) or f"= {decimal(100 * sum(errors) / 3, 0)}").rstrip(".") + r"\%",
     }
     return {"one": _in_maths(one), "two": two, "three": _in_maths(three), "four": four}

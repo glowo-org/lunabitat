@@ -13,7 +13,7 @@ The noise level runs to the right, as on any axis, so the sampler moves to the l
 import math
 from fractions import Fraction as F
 
-from draw import Graph, row
+from draw import Graph, decimal, round_ticks, rounded, row
 
 WORDS = {
     "en": {"noise": "noise level $t$", "grey": "grey value", "slope": "slope", "curve": "curve", "line": "line",
@@ -53,19 +53,6 @@ def _curve(e):
     return lambda t: float(e["m"]) + float(e["c"]) * math.hypot(t, e["s"])
 
 
-def _nice(span: float, about: int) -> float:
-    """A round step that cuts `span` into about this many pieces."""
-    raw = span / about
-    ten = 10 ** math.floor(math.log10(raw))
-    return min((k * ten for k in (1, 2, 5, 10)), key=lambda k: abs(math.log(k / raw)))
-
-
-def _levels(low: float, high: float, about: int = 5) -> list:
-    """Round numbers from low to high."""
-    step = _nice(high - low, about)
-    return [k * step for k in range(math.ceil(low / step - 1e-9), math.floor(high / step + 1e-9) + 1)]
-
-
 def _pixel(e, lang, size=(420, 210), ticks=True, below=0.12, hold=()):
     """The curve of the pixel from noise level 0 to a little above the start, with t1 and t0 on the axis.
     `below` is the room under the curve, as a share of its height; `hold` are grey values that must be in the frame."""
@@ -73,7 +60,7 @@ def _pixel(e, lang, size=(420, 210), ticks=True, below=0.12, hold=()):
     low, high = min(x(0), x(end), *hold), max(x(0), x(end), *hold)
     height = high - low
     f = Graph((0, end), (low - below * height, high + 0.12 * height), size, names=(WORDS[lang]["noise"], WORDS[lang]["grey"]),
-              xticks=(0, e["t1"], e["t0"]) if ticks else (0, e["t0"]), yticks=_levels(low, high))
+              xticks=(0, e["t1"], e["t0"]) if ticks else (0, e["t0"]), yticks=round_ticks(low, high))
     f.curve(x, 0, end, "blue", width=2.2)
     return f
 
@@ -123,7 +110,7 @@ def _landing(e, lang, parabola: bool, size):
     low, high = min(x1, x(b), line(t1), line(b)), max(x1, x(b), line(t1), line(b))
     room = 0.12 * (high - low)
     f = Graph((a, b), (low - room, high + room), size, names=(WORDS[lang]["noise"], WORDS[lang]["grey"]), xticks=(t1,),
-              yticks=_levels(low - room, high + room))
+              yticks=round_ticks(low - room, high + room))
     f.curve(x, t1, b, "blue", width=2.4)
     for i, (way, color, miss) in enumerate(ways):
         f.curve(way, t1, b, color, width=2.2)
@@ -131,7 +118,7 @@ def _landing(e, lang, parabola: bool, size):
         for y in (x1, way(t1)):
             f.segment((at, y), (t1, y), "gray", width=1, dashed=True)
         f.segment((at, way(t1)), (at, x1), "green", width=3)
-        f.note((at, (way(t1) + x1) / 2), _num(abs(miss)), "green", offset=(-7, 0), anchor="end")
+        f.note((at, (way(t1) + x1) / 2), decimal(abs(miss)), "green", offset=(-7, 0), anchor="end")
         f.point((t1, way(t1)), color=color, r=4)
     f.point((t1, x1), color="blue", r=4)
     return f
@@ -292,19 +279,6 @@ def _where(parts: int, error: float) -> float:
 
 # ---- numbers and formulas the pages need that the variant does not hold
 
-def _num(x) -> str:
-    """A fraction that is a short decimal, as one: 1.234, -0.09, 2."""
-    x = F(x)
-    s = f"{float(x):.6f}".rstrip("0").rstrip(".")
-    assert F(s) == x, x
-    return s
-
-
-def _dec(v) -> str:
-    """Four decimal places, as the form wants them."""
-    return f"{float(v):.4f}"
-
-
 def _five(x) -> str:
     """The size of x with five digits that count: with them, the formula of the page gives the reach beside it."""
     return f"{abs(float(x)):.5g}"
@@ -353,13 +327,13 @@ def show(p, lang="en"):
         "curve": f"{e['m']} {'+' if c > 0 else '-'} {_factor(size)}\\sqrt{{t^2 + {s}^2}}",
         "darker": c > 0, "step": step, "r0": e["r0"], "r1": e["r1"], "front": front, "dot": dot,
         "signed_r0": _after(c, e["r0"]), "signed_r1": _after(c, e["r1"]), "bend_par": _wrap(e["bend"]),
-        "x0": _num(e["x0"]), "x1": _num(e["x1"]), "slope": _num(e["slope"]), "slope_par": _par(_num(e["slope"])),
-        "line": _num(e["line"]), "miss": _num(e["miss"]), "miss_size": _num(abs(e["miss"])),
-        "up": _num(e["line"] + 2 * e["slope"] * step),                       # where the slip of 1 lands
-        "bend": _tex(e["bend"]), "adds": _num(e["adds"]), "adds_par": _par(_num(e["adds"])), "adds_size": _num(abs(e["adds"])),
-        "miss2": _num(e["miss2"]), "miss2_size": _num(abs(e["miss2"])), "twice": _num(2 * abs(e["adds"])),
-        "limit": _num(limit), "one": limit == 1, "two_limits": _num(2 * limit), "size": "" if size == 1 else rf"{_tex(size)} \cdot ",
+        "x0": decimal(e["x0"]), "x1": decimal(e["x1"]), "slope": decimal(e["slope"]), "slope_par": _par(decimal(e["slope"])),
+        "line": decimal(e["line"]), "miss": decimal(e["miss"]), "miss_size": decimal(abs(e["miss"])),
+        "up": decimal(e["line"] + 2 * e["slope"] * step),                       # where the slip of 1 lands
+        "bend": _tex(e["bend"]), "adds": decimal(e["adds"]), "adds_par": _par(decimal(e["adds"])), "adds_size": decimal(abs(e["adds"])),
+        "miss2": decimal(e["miss2"]), "miss2_size": decimal(abs(e["miss2"])), "twice": decimal(2 * abs(e["adds"])),
+        "limit": decimal(limit), "one": limit == 1, "two_limits": decimal(2 * limit), "size": "" if size == 1 else rf"{_tex(size)} \cdot ",
         "bend_size": _tex(abs(e["bend"])), "bend1_size": _five(e["bend1"]), "bend0_size": _five(e["bend"]),
-        "early": _dec(early), "late": _dec(late), "early_short": f"{early:.1f}", "ratio": f"{step / early:.2f}",
-        "over": _num(over), "short": _dec(short), "short_part": f"{float(limit / over):.2f}", "really": f"{really:.2f}",
+        "early": rounded(early), "late": rounded(late), "early_short": f"{early:.1f}", "ratio": f"{step / early:.2f}",
+        "over": decimal(over), "short": rounded(short), "short_part": f"{float(limit / over):.2f}", "really": f"{really:.2f}",
     }}

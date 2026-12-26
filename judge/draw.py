@@ -49,7 +49,9 @@ before the drawing, and `Space.camera(cam)` draws it; in `Space`, `place(..., ax
 a whole line of space within the box; `Space.project` where a point falls; `row(between=["+", "="])`
 a sign per gap. Labels take `\\hat{q}`, `\\bar{x}`, `\\tilde{x}`, `\\vec{v}`.
 Colour as data: `rgb(values, full)` and `grey(v, full)` a fill from numbers, `Plane.swatch(at, size, fill)` a square of it,
-Graphs and chances: `Graph(x, y, size, names, xticks, yticks)` a graph with a scale of its own on each axis;
+Graphs and chances: `Graph(x, y, size, names, xticks, yticks)` a graph with a scale of its own on each axis,
+`round_ticks(low, high)` round numbers for it, `Graph.end_names(ends)` the names of curves at their right ends, moved
+apart, `Graph.histogram(edges, counts)` columns over a stretch of numbers each;
 `cases(columns)` all that can happen as one box, cut into cases, `strip(parts)` a whole cut into shares, and
 `tree(branches)` a tree of chances in two steps (areas and products belong on after pages).
 `bars(values, title, scale)` a few numbers as bars (R, G, B, or others by `names` and `colors`), with a swatch if asked,
@@ -57,19 +59,24 @@ and `bar_scale(x, y)` the scale that panels in one row share.
 Matrices as grids of cells: `matrix(M, fills=..., dim=..., outline=...)` one on its own drawing,
 `Plane.matrix(M, at=...)` several on one `canvas(width, height)` (pixels, y down), with one look for
 one role on every page (a pivot `strong`, a finished part `dim`, a block `outline`, a right-hand side
-after `bar`). `Plane.cycle(points)` a shape with arrows along its edges in corner order (a signed
+after `bar`). `Plane.picture(values, a, b)` an image of many pixels as one embedded picture, and `Plane.window(a, b)`
+an outline over its cells. `Plane.cycle(points)` a shape with arrows along its edges in corner order (a signed
 area); `Plane.visible(a, b)` / `visible_abc(l)` the piece of a line inside the frame, for `avoid`;
 `place(..., inside=[corners])` keeps a label out of a shape.
+Numbers in the words and formulas of a page (`show(p, lang)`): `decimal(v)` an exact short decimal, `rounded(v)` four
+digits with a half away from 0, as by hand, `equals(v)` its decimal behind "=" when that is exact and "\\approx" when not.
 `problems/columns-of-a-matrix/figures.py` uses most of them, `problems/where-the-camera-stands/figures.py` a
 `Camera` and views in groups.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import html
 import json
 import math
 import re
+from fractions import Fraction
 
 PALETTE = {
     "blue": "#2563eb", "orange": "#ea580c", "green": "#16a34a", "purple": "#9333ea", "red": "#dc2626",
@@ -79,7 +86,7 @@ GRID = "#e8eaee"
 LATTICE = "#b9cdf6"  # the grid a matrix draws (Plane.lattice), lighter than its first column
 FONT = "KaTeX_Main, 'Times New Roman', serif"
 MATH = "KaTeX_Math, 'Times New Roman', serif"
-GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "theta": "θ", "vartheta": "ϑ",
+GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε", "theta": "θ", "vartheta": "ϑ",
          "kappa": "κ", "lambda": "λ", "mu": "μ", "rho": "ρ", "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ",
          "psi": "ψ", "ell": "ℓ", "pi": "π", "omega": "ω", "Delta": "Δ", "Sigma": "Σ", "Omega": "Ω"}
 ACCENTS = {"hat": "\u0302", "bar": "\u0304", "tilde": "\u0303", "vec": "\u20d7"}  # combining marks: \hat{q} is q̂
@@ -439,6 +446,31 @@ class Plane(_Drawing):
         if label:
             cx, cy = sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
             self._label((cx, cy), label, color)
+        return self
+
+    def picture(self, values, a, b):
+        """An image of many pixels as one embedded picture with sharp pixels, from its top left corner `a` to its
+        bottom right corner `b` in the coordinates of the plane. `values` is an array of greys or, with a last axis of
+        3, of colours: from 0 to 1, or uint8. A few cells with their numbers are `matrix`."""
+        import numpy as np
+
+        import visual
+
+        values = np.asarray(values)
+        if values.dtype != np.uint8:
+            values = np.round(255 * np.clip(values, 0, 1)).astype(np.uint8)
+        (x0, y0), (x1, y1) = self.px(a), self.px(b)
+        data = base64.b64encode(visual.png(values)).decode()
+        self._add(0, f'<image x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}" preserveAspectRatio="none" '
+                     f'style="image-rendering:pixelated" href="data:image/png;base64,{data}"/>')
+        return self
+
+    def window(self, a, b, color: str = "orange", width: float = 2.4, dashed=False):
+        """The outline of a rectangle between two opposite corners, over the cells and lines below it: a window on an image."""
+        (x0, y0), (x1, y1) = self.px(a), self.px(b)
+        dash = ' stroke-dasharray="5 4"' if dashed else ""
+        self._add(3, f'<rect x="{_n(min(x0, x1))}" y="{_n(min(y0, y1))}" width="{_n(abs(x1 - x0))}" height="{_n(abs(y1 - y0))}" '
+                     f'fill="none" stroke="{colour(color)}" stroke-width="{width}"{dash} stroke-linejoin="round"/>')
         return self
 
     def _frame(self) -> tuple[float, float, float, float]:
@@ -1200,6 +1232,48 @@ def tick_step(scale: float) -> int:
     return 200
 
 
+def round_ticks(low: float, high: float, about: int = 5) -> list:
+    """Round numbers from low to high, about so many of them: ticks for a `Graph`."""
+    raw = (high - low) / about
+    ten = 10.0 ** math.floor(math.log10(raw))
+    step = min((k * ten for k in (1, 2, 5, 10)), key=lambda s: abs(math.log(s / raw)))
+    digits = max(0, 1 - math.floor(math.log10(step)))
+    return [round(k * step, digits) for k in range(math.ceil(low / step - 1e-9), math.floor(high / step + 1e-9) + 1)]
+
+
+def _exact(v) -> Fraction:
+    """The number that is meant: 0.1 is a tenth, not the float next to it."""
+    return Fraction(repr(float(v))) if isinstance(v, float) else Fraction(v)
+
+
+def decimal(v, least: int = 0) -> str:
+    """An exact short decimal, as a page writes it: 1.234, -0.09, 2; with at least `least` digits after the point.
+    A number that needs more than 8 digits, such as 1/3, is an error: the page wants `rounded` or `equals`."""
+    v, digits = _exact(v), 0
+    while (v * 10**digits).denominator > 1:
+        digits += 1
+        if digits > 8:
+            raise ValueError(f"{v} is no short decimal: use rounded() or equals()")
+    return rounded(v, max(digits, least))
+
+
+def rounded(v, digits: int = 4) -> str:
+    """So many digits after the point, a half rounded away from 0, as by hand: 25/8 with two is 3.13."""
+    v = _exact(v)
+    n = math.floor(abs(v) * 10**digits + Fraction(1, 2))
+    whole, part = divmod(n, 10**digits)
+    return ("-" if v < 0 and n else "") + str(whole) + (f".{part:0{digits}d}" if digits else "")
+
+
+def equals(v, digits: int = 4, most: int | None = None) -> str:
+    """What follows a fraction in a formula: "= 0.25" when the decimal is exact, "\\approx 0.3333" when it is rounded to
+    `digits`. An exact one may have up to `most` digits (left out: `digits`)."""
+    v = _exact(v)
+    if (v * 10 ** (most or digits)).denominator == 1:
+        return f"= {decimal(v)}"
+    return rf"\approx {rounded(v, digits)}"
+
+
 def _fmt(v: float) -> str:
     return (str(int(v)) if float(v).is_integer() else f"{v:g}").replace("-", "−")
 
@@ -1312,6 +1386,28 @@ class Graph(Plane):
 
     def _frame(self):
         return self.left, self.top, self.left + self.size[0], self.top + self.size[1]
+
+    def end_names(self, ends, room: float | None = None, gap: float = 15):
+        """What each curve is, behind its right end: `ends` holds (height, colour, "name"), the name in words with
+        `$…$` for maths. Names that would touch move apart; the drawing grows by `room`, as wide as they are if left out."""
+        ends = sorted(ends, key=lambda e: -e[0])
+        ys = [self.px((self.x1, y))[1] for y, *_ in ends]
+        for _ in range(12):
+            for k in range(len(ys) - 1):
+                if ys[k + 1] - ys[k] < gap:
+                    mid = (ys[k] + ys[k + 1]) / 2
+                    ys[k], ys[k + 1] = mid - gap / 2 - 0.1, mid + gap / 2 + 0.1
+        for (y, color, name), at in zip(ends, ys):
+            self.note((self.x1, y), name, color, offset=(8, at - self.px((self.x1, y))[1]), anchor="start")
+        self.width += max(_text_width(name, 13) for *_, name in ends) + 12 if room is None else room
+        return self
+
+    def histogram(self, edges, counts, color: str = "blue", opacity: float = 0.35):
+        """Columns that stand on 0 and touch: `counts[k]` over the stretch from `edges[k]` to `edges[k + 1]`."""
+        for x0, x1, c in zip(edges, edges[1:], counts):
+            (left, top), (right, base) = self.px((x0, max(c, 0))), self.px((x1, min(c, 0)))
+            self._rect(left, top, right, base, color, opacity, stroke=color, width=1)
+        return self
 
 
 def cases(columns, size=(240, 200), title: str | None = None) -> Plane:

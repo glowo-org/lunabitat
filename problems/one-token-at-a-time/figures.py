@@ -9,7 +9,7 @@ tables as they are given; what is counted, kept or multiplied is drawn on the af
 """
 from fractions import Fraction
 
-from draw import canvas
+from draw import canvas, decimal
 
 WORDS = {
     "en": {
@@ -204,13 +204,6 @@ def tree(p, lang="en"):
 
 # ---- numbers for the pages
 
-def _dec(v, least=2) -> str:
-    """An exact decimal, with at least `least` digits after the point."""
-    s = f"{float(v):.6f}".rstrip("0")
-    whole, _, digits = s.partition(".")
-    return f"{whole}.{digits.ljust(least, '0')}"
-
-
 def _names(words, lang) -> str:
     """Words of the model in a sentence: `red`, `blue` and `old`."""
     ticks = [f"`{w}`" for w in words]
@@ -222,7 +215,7 @@ def _frac(v: Fraction) -> str:
 
 
 def show(p, lang="en"):
-    pct = lambda n: _dec(Fraction(n, 100))
+    pct = lambda n: decimal(Fraction(n, 100), 2)
     table, lost, two = p["table"], p["lost"], p["two"]
     is_a, is_b = lambda w: w["kind"] == p["kind"], lambda w: w["word"][0] == p["letter"]
     marked, rest = [w for w in table if is_a(w) or is_b(w)], [w for w in table if not (is_a(w) or is_b(w))]
@@ -250,13 +243,13 @@ def show(p, lang="en"):
         "lost": 100 - total,
     }
     a, n, m = (_sum(t, lambda w: w["kind"] == "adjective") for t in (two["first"], two["after_x"], two["after_y"]))
-    rows = [{"first": pct(f), "share": pct(s), "product": _dec(Fraction(f * s, 10000)), "adjective": adj, "counts": counts}
+    rows = [{"first": pct(f), "share": pct(s), "product": decimal(Fraction(f * s, 10000), 2), "adjective": adj, "counts": counts}
             for f, s, adj, counts in ((a, n, True, True), (a, 100 - n, False, True), (100 - a, m, True, True), (100 - a, 100 - m, False, False))]
     second = {
         "a": pct(a), "not_a": pct(100 - a), "n": pct(n), "not_m": pct(100 - m), "rows": rows,
         "n_sum": " + ".join(pct(w["pct"]) for w in two["after_x"] if w["kind"] == "adjective"),
-        "pair": rows[0]["product"], "none": rows[3]["product"], "some": _dec(1 - Fraction((100 - a) * (100 - m), 10000)),
-        "same": _dec(Fraction(a * a, 10000)), "y_gloss": GLOSS[two["y"]],
+        "pair": rows[0]["product"], "none": rows[3]["product"], "some": decimal(1 - Fraction((100 - a) * (100 - m), 10000), 2),
+        "same": decimal(Fraction(a * a, 10000), 2), "y_gloss": GLOSS[two["y"]],
     }
     words = {k + end: v for end, kind in (("", p["kind"]), ("2", p["kind2"]))
              for k, v in (("a_kind", WORDS[lang]["a " + kind]), ("kinds", WORDS[lang][kind + "s"]))}
