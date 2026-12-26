@@ -8,7 +8,7 @@ status: active
 links: [D-031, D-032, D-011, D-018, W-026]
 updated: 2026-12-26
 ---
-**The owner picked the six pilots below** (2026-12-26), in this order, each approved before the next: "làm trước 6 bài đó". Under way on the branch `claude/new-formats` (local): the first is composed while answering on a figure is built. State: `data/drafts/formats-1/agents.txt`. Open: how many problems start mid-project (recommended: no fixed share, about one per new block that has a model or data to dissect).
+**The owner picked the six pilots below** (2026-12-26), in this order: "làm trước 6 bài đó". **Since 2026-12-26, late evening: go on to the next problems without waiting; they judge all six when they are done** ("bạn cứ làm tiếp các bài sau đi nhé … sẽ duyệt các bài sau khi bạn đã làm xong"). The message of the session where the direction was found, word for word: `data/drafts/formats-1/direction-from-the-other-session.md` (git-ignored). Under way on the branch `claude/new-formats` (local): the first is composed while answering on a figure is built. State: `data/drafts/formats-1/agents.txt`. Open: how many problems start mid-project (recommended: no fixed share, about one per new block that has a model or data to dissect).
 
 **Checked in the code** (2026-12-26)
 - *Break a solution* needs no new code: a scratch problem whose `solve()` returns the input and whose `check.py` validates it and runs the right and the wrong version passed `verify` and `run`. `check()` runs in the judge's own process without a time limit, so the page must bound the size of the input. 283 `wa_*.py` over 72 code steps to draw from.
@@ -19,7 +19,7 @@ updated: 2026-12-26
 - *Resubmitting*: `submitToAttempt` takes `a.current` alone, and `passed` counts AC checkpoints from the first. "To run again" can be derived: a later AC of a step that another one uses, newer than that one's AC. `uses:` is not built (R-001).
 
 **Pilots**: the ideas agent (Opus, xhigh, 2026-12-26) listed eighteen problems, three of each kind, numbers tried by script: `data/drafts/ideas-2/ideas.md` (git-ignored; its brief beside it, `ideas.md` with a paragraph on goal, format and setting, which goes into `problems/briefs/` once the owner approves the result). Shown to the owner with four of the orchestrator's own. The six, in this order:
-1. `ten-times-is-not-enough` (1200, break a solution): **finished** in both languages, with hints; the owner tries it on the dev web before the next is composed. Learnt for the form: `program.py` and `selfcheck.py`, always a wrong answer exactly at the mark, one for each rule of the input, a sentence on the last page for those who searched by program.
+1. `ten-times-is-not-enough` (1200, break a solution): **finished** in both languages, with hints; on the dev web for the owner. Learnt for the form: `program.py` and `selfcheck.py`, always a wrong answer exactly at the mark, one for each rule of the input, a sentence on the last page for those who searched by program.
 2. `downhill-on-a-map` (1100, on a figure): opens `gradients-and-descent`. Its third step judges a point from the learner's own last one: settle that, or give the points, before composing.
 3. `the-change-that-broke-it` (1500, turns, code).
 4. `darker-from-afar` (1000, edit in place), then `too-good-to-be-true` (1200, mark, then edit).
@@ -38,6 +38,6 @@ Found on the way: `answers.py` uses a tolerance both absolutely and relative to 
 - *Breaking a solution*: none; later a helper that bounds the check in time.
 - `verify` tries the lazy ways of each format: all points at 0 or on a line, everything marked, nothing changed, a player that never explores.
 
-By D-011 each of the rest waits for the problem that needs it. A scored checkpoint without an upper limit takes no more submissions once it is accepted (D-032 opens only problems whose steps lean on each other): to propose with the first pilot.
+By D-011 each of the rest waits for the problem that needs it. A scored checkpoint without an upper limit takes no more submissions once it is accepted (D-032 opens only problems whose steps lean on each other): asked on 2026-12-26: A, such a step takes submissions until the learner ends the attempt, and the best counts (recommended); B, as it is now. **Not answered yet: do not build A**.
 
 **Then**: rules for each format in `compose.md`, `compose-review.md`, `ideas.md`, `AUTHORING.md` and `verify`, proposed with the first pilot that passed the owner.
