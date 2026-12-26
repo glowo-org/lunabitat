@@ -49,6 +49,12 @@ export async function readAnswer(
 	return { code };
 }
 
+/** What is still missing in a form that is not complete. */
+function unfinished(fields: AnswerField[]): string {
+	const parts = [fields.some((f) => f.handles) && 'place everything on the figure', fields.some((f) => f.listing) && 'mark at least one line', fields.some((f) => !f.handles && !f.listing) && 'fill in every box'].filter(Boolean).join(', ');
+	return `${parts[0].toUpperCase()}${parts.slice(1)}.`;
+}
+
 /**
  * An answer form (D-018) as the JSON the judge reads (judge/answers.py): one entry per input, as
  * typed; the judge evaluates them. `code` carries the same JSON back to refill a refused form.
@@ -81,7 +87,7 @@ function readFields(form: FormData, fields: AnswerField[]): Answer | { message: 
 	}
 	const code = JSON.stringify({ fields: values });
 	if (!fields.length) return { message: 'This checkpoint has no form.', code };
-	if (empty) return { message: fields.some((f) => f.handles) ? 'Place everything on the figure, and fill in every box if there are any.' : 'Fill in every box.', code };
+	if (empty) return { message: unfinished(fields), code };
 	if (long) return { message: `An entry is longer than ${MAX_ENTRY_CHARS} characters.`, code };
 	return { code };
 }

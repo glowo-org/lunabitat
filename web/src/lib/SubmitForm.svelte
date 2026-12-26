@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import CodeEditor from '$lib/CodeEditor.svelte';
 	import { DEFAULT_GRADER, GRADERS, isGrader } from '$lib/graders';
+	import Marks from '$lib/Marks.svelte';
 	import Place from '$lib/Place.svelte';
 	import type { Edit } from '$lib/edits';
 	import type { AnswerField } from '$lib/types';
@@ -120,7 +121,8 @@
 		order: 'in any order',
 		span: 'any basis of the same subspace counts'
 	} as const;
-	const typed = $derived((step.fields ?? []).filter((f) => !f.handles));
+	const typed = $derived((step.fields ?? []).filter((f) => !f.handles && !f.listing));
+	const listed = $derived((step.fields ?? []).filter((f) => f.listing));
 	const shown = $derived((step.fields ?? []).filter((f) => f.handles));
 	const tolerance = $derived(typed[0]?.tolerance);
 
@@ -160,8 +162,12 @@
 				<dt>Answer</dt>
 				<dd>on the figure{typed.length ? ', and in the boxes' : ''} below; each thing you place is judged by itself, and all of them must be right</dd>
 			{/if}
+			{#if listed.length}
+				<dt>{shown.length ? 'Marks' : 'Answer'}</dt>
+				<dd>mark the lines below; they are judged all together, so the result does not say which of them is right</dd>
+			{/if}
 			{#if typed.length}
-				<dt>{shown.length ? 'Boxes' : 'Answer'}</dt>
+				<dt>{shown.length || listed.length ? 'Boxes' : 'Answer'}</dt>
 				<dd>
 					numbers in the boxes below: decimals, or exact forms such as <code>2/3</code>, <code>-sqrt(3)/2</code>,
 					<code>pi/4</code>, <code>2^-3</code>
@@ -228,6 +234,8 @@
 				</div>
 				{#if f.handles}
 					<Place handles={f.handles} field={f.name} value={(name) => boxes[name]} />
+				{:else if f.listing}
+					<Marks listing={f.listing} field={f.name} value={(name) => boxes[name]} />
 				{:else if f.shape === null}
 					<textarea
 						name="f:{f.name}"

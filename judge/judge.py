@@ -115,7 +115,9 @@ a `<!-- hint -->`, every mark on a line of its own. `--checkpoint N` (from 0) pi
     kind: answer        the learner types numbers, vectors and matrices into a form (D-018,
                         judge/answers.py); ref.py and wrong/wa_*.py define answer(p) -> dict of
                         values, compared within `tolerance` (default 1e-4), optionally up to sign,
-                        scale, order or span. No code runs, so it has no samples and no environment
+                        scale, order or span. A field may also be answered on a figure (things to
+                        place) or on a listing (lines to mark), D-031. No code runs, so it has no
+                        samples and no environment
     time_budget: S      a fixed time limit of S seconds per test instead of the reference factor
                         (training within a compute budget)
 
@@ -909,7 +911,7 @@ def answer_page(problem: dict, p: dict, lang: str = "en") -> tuple[dict, list[di
     """ref.py's values for the variant and the fields the form shows for them (labels in `lang` when the
     problem was loaded in it)."""
     ref = _import(problem["dir"] / "ref.py", f"ref_{problem['key']}").answer(p)
-    return ref, answers.field_specs(problem, ref, render=_filler(problem, p, lang), handles=_handles(problem, p, lang))
+    return ref, answers.field_specs(problem, ref, render=_filler(problem, p, lang), handles=_handles(problem, p, lang), listing=_listing(problem, p, lang))
 
 
 def _from_theirs(problem: dict, p: dict, got: dict, expected: dict) -> dict:
@@ -924,14 +926,30 @@ def _from_theirs(problem: dict, p: dict, got: dict, expected: dict) -> dict:
     return theirs
 
 
+def _made_by(problem: dict, name: str, p: dict, lang: str):
+    """What the function `name` of the problem's figures.py returns for the variant."""
+    module = _figures_module(problem["slug"])
+    fn = getattr(module, name.replace("-", "_"), None) if module else None
+    if not callable(fn):
+        raise ValueError(f"{problem['slug']}: figures.py has no function {name.replace('-', '_')}()")
+    return _with_lang(fn, p if problem["variants"] else None, lang)
+
+
+def _listing(problem: dict, p: dict, lang: str = "en"):
+    """Writes the text whose lines a field marks (D-031), by the name `marks_<field>` gives it."""
+    def write_it(name: str) -> str:
+        text = _made_by(problem, name, p, lang)
+        if not isinstance(text, str) or not text.strip():
+            raise TypeError(f"{problem['slug']}: lines of {name} are marked, so it returns their text")
+        return text
+
+    return write_it
+
+
 def _handles(problem: dict, p: dict, lang: str = "en"):
     """Draws the figure a field is answered on (D-031), by the name `on_<field>` gives it."""
     def draw_it(name: str) -> draw.Handles:
-        module = _figures_module(problem["slug"])
-        fn = getattr(module, name.replace("-", "_"), None) if module else None
-        if not callable(fn):
-            raise ValueError(f"{problem['slug']}: figures.py has no function {name.replace('-', '_')}()")
-        figure = _with_lang(fn, p if problem["variants"] else None, lang)
+        figure = _made_by(problem, name, p, lang)
         if not isinstance(figure, draw.Handles):
             raise TypeError(f"{problem['slug']}: {name} is answered on, so it returns draw.Handles, not {type(figure).__name__}")
         return figure
@@ -965,6 +983,8 @@ def _judge_answer(problem: dict, file: Path, variant: int | None) -> dict:
         rows.append({"name": f["name"], "ok": ok, "message": hint})
         if "handles" in f:  # placed on a figure (D-031): each thing is judged by itself
             rows[-1]["entries"] = answers.near_enough(expected[f["name"]], got[f["name"]], f)
+        if "listing" in f:
+            rows[-1]["marks"] = True  # the page shows them on the listing again
     marks = [m for r in rows for m in r.get("entries", [r["ok"]])]
     correct, total = sum(marks), len(marks)
     score = {"correct": correct, "total": total, "need": 1.0}

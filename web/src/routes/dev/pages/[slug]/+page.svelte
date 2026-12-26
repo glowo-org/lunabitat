@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Marks from '$lib/Marks.svelte';
 	import Place from '$lib/Place.svelte';
 	import { widgets } from '$lib/widgets';
 
@@ -34,7 +35,7 @@
 		</div>
 		{#each page.fields ?? [] as f (f.name)}
 			<p class="muted form">On the submit page: {@html f.labelHtml}</p>
-			<Place handles={f.handles!} field={f.name} value={() => undefined} />
+			{#if f.handles}<Place handles={f.handles} field={f.name} value={() => undefined} />{:else if f.listing}<Marks listing={f.listing} field={f.name} value={() => undefined} />{/if}
 		{/each}
 	</article>
 {/each}

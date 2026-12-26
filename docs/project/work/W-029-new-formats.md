@@ -2,7 +2,7 @@
 id: W-029
 kind: work
 title: New formats and problems set mid-project
-summary: The direction of D-031 and D-032 turned into a plan; the code notes are checked, the owner picked six pilots; the first is being composed; answers on a figure, scores in a unit and code that plays are built.
+summary: The direction of D-031 and D-032 turned into a plan; the code notes are checked, the owner picked six pilots; the first is composed and under review; the code all six need is built.
 level: tech
 status: active
 links: [D-031, D-032, D-011, D-018, W-026]
@@ -31,9 +31,7 @@ Of the orchestrator's four, `draw-the-slope` stays as a spare for figures; dropp
 Found on the way: `answers.py` uses a tolerance both absolutely and relative to the value, so dragged points need a distance in figure units, one per field; marks get one verdict for all together, never a count; an edit limits the length of a line as well as their number.
 
 **What the code needs** (S, M, L is the size). The owner, 2026-12-26: what a problem needs is built and tried before an agent composes it, and they are told what changed.
-- **Built**: *answers on a figure* (`on_<field>`, `within_<field>`, `draw.Handles`: points, sliders, arrows; `web/src/lib/Place.svelte`; `ref.py` may judge from the learner's own last step); *scores in a unit* with mark, direction and the learner's best (`web/src/lib/score.ts`); *turn by turn, code* (`system.py`, `act(x)`, many games per test, the system out of the solution's reach). Scratch problems that use them: `data/drafts/formats-1/place-demo`, `find-it`.
-- *Lines to mark* (S on top of the fields): a listing with lines to press; the value is a set (`up_to: order`).
-- *Edit in place* (S): `base.py` as the starter and `max_changed_lines`, counted in the judge and live in the editor, with a way back to the original. Kind stays `code`.
+- **Built**: *answers on a figure* (`on_<field>`, `within_<field>`, `draw.Handles`: points, sliders, arrows; `web/src/lib/Place.svelte`; `ref.py` may judge from the learner's own last step); *scores in a unit* with mark, direction and the learner's best (`web/src/lib/score.ts`); *turn by turn, code* (`system.py`, `act(x)`, many games per test, the system out of the solution's reach). *lines to mark* (`marks_<field>`, `Marks.svelte`), judged all together; *edit in place* (`base.py`, `max_changed_lines`, `judge/edits.py` and `web/src/lib/edits.ts` with the same cases). Scratch problems that use them: `data/drafts/formats-1/` (`place-demo`, `mark-demo`, `edit-demo`, `find-it`) with their walks; worth a place in the repository, checked by CI, once the pilots are in.
 - *Turn by turn, by hand* (L): a table for seed and turns (the only migration here), one endpoint per turn that replays them in Python, a page; the finished game becomes a submission, so it can be judged again.
 - *Files of a step* (S): `files/` served by the route that serves samples, under the same lock.
 - *Resubmitting and steps that use each other* (L): `submitToAttempt` for an earlier step, "to run again" derived, and the worker hands the earlier step's accepted answer to the judge.

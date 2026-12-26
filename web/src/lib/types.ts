@@ -72,6 +72,8 @@ export type AnswerField = {
 	/** Answered on a figure (D-031): the things to place, one per entry, and how near each has to be. */
 	handles?: Handles;
 	within?: number;
+	/** A text whose lines are marked (D-031): the field holds their numbers, from 1. */
+	listing?: string;
 };
 
 /** A figure to answer on (judge/draw.py `Handles`): `map` is [x of 0, pixels per unit, y of 0, pixels per unit up],
@@ -217,7 +219,7 @@ export type Feedback = {
 	criteria?: { id: number; title: string; points: number; max: number; comment: string; quote: string; quote_found: boolean }[];
 	/** An answer checkpoint (D-018): which fields are right, and a hint that gives nothing away; `entries`
 	 * says it of each thing placed on a figure (D-031). */
-	fields?: { name: string; ok: boolean; message: string | null; entries?: boolean[] }[];
+	fields?: { name: string; ok: boolean; message: string | null; entries?: boolean[]; marks?: boolean }[];
 };
 
 /** How an attempt ended (D-014): AC, the last verdict on the checkpoint where it stopped, or UNFINISHED. */

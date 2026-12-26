@@ -23,8 +23,8 @@ export const load: PageServerLoad = async ({ params, url }) => {
 	const named = await mentionsFor(null, new Set(), listed.slug);
 	const pages: { title: string; html: string; fields?: AnswerField[] }[] = [{ title: 'Overview', html: renderMarkdown(problem.statement, problem.figures, shut, named) }];
 	for (const c of problem.checkpoints ?? []) {
-		// a figure the answer is given on belongs to the form, not to the brief: here it stands below it
-		const fields = c.fields?.filter((f) => f.handles);
+		// a figure or a listing the answer is given on belongs to the form, not to the brief: here it stands below it
+		const fields = c.fields?.filter((f) => f.handles || f.listing);
 		pages.push({ title: `${c.index + 1}. ${c.title}: brief`, html: renderMarkdown(c.statement, problem.figures, shut, named), fields });
 		if (c.after) pages.push({ title: `${c.index + 1}. ${c.title}: after`, html: renderMarkdown(c.after, problem.figures, shut, named) });
 	}

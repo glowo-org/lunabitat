@@ -17,6 +17,9 @@ walk judged step by step. The checkpoint's frontmatter may set:
                             things to place, one per entry of the field, in the place of the boxes
     within_P: 0.3           how far from its place each may be: a distance in the units of the figure, or degrees for
                             arrows; may use the variant's parameters. Each is judged by itself
+    marks_P: program        the learner marks lines of a listing (D-031): `program(p)` of figures.py returns its text,
+                            and the field is the list of the right line numbers, from 1. All marks are judged
+                            together, and the result says neither which one is right nor how many are
 
 An entry may be a decimal or an exact expression: `2/3`, `-sqrt(3)/2`, `pi/4`, `2^-3`, `cos(pi/6)`.
 The submission is JSON: {"fields": {"x": "2/3", "v": ["1", "0"], "P": [["1", "0"], ["0", "1"]],
@@ -100,9 +103,9 @@ def as_array(value) -> np.ndarray:
     return a
 
 
-def field_specs(meta: dict, expected: dict, render=lambda s: s, handles=None) -> list[dict]:
+def field_specs(meta: dict, expected: dict, render=lambda s: s, handles=None, listing=None) -> list[dict]:
     """What the form shows for each field: name, label, shape (None when free), how it is compared. `handles` draws
-    the figure of a field that is answered on one."""
+    the figure of a field that is answered on one, `listing` writes the text whose lines are marked."""
     names = meta.get("fields") or list(expected)
     names = [names] if isinstance(names, str) else list(names)
     missing = [n for n in names if n not in expected]
@@ -120,8 +123,23 @@ def field_specs(meta: dict, expected: dict, render=lambda s: s, handles=None) ->
                 "tolerance": float(meta.get("tolerance", DEFAULT_TOLERANCE))}
         if meta.get(f"on_{name}"):
             spec.update(_on_figure(meta, name, a, up_to or free, render, handles))
+        elif meta.get(f"marks_{name}"):
+            spec.update(_on_listing(meta, name, a, up_to or free, listing))
         out.append(spec)
     return out
+
+
+def _on_listing(meta: dict, name: str, expected: np.ndarray, compared: bool, listing) -> dict:
+    """The text whose lines a field marks."""
+    if compared or listing is None:
+        raise ValueError(f"{name} marks lines: it takes no up_to_{name} or shape_{name}")
+    text = listing(str(meta[f"marks_{name}"])).strip("\n")
+    rows, right = text.split("\n"), expected.ravel()
+    if expected.ndim != 1 or not len(right) or len(set(right)) < len(right) or any(n != int(n) or not 1 <= n <= len(rows) for n in right):
+        raise ValueError(f"{name} marks lines: a list of different line numbers from 1 to {len(rows)}, not {expected.tolist()}")
+    if blank := [int(n) for n in right if not rows[int(n) - 1].strip()]:
+        raise ValueError(f"{name}: line {blank[0]} is blank")
+    return {"shape": None, "listing": text}
 
 
 def _on_figure(meta: dict, name: str, expected: np.ndarray, compared: bool, render, handles) -> dict:
@@ -226,6 +244,8 @@ def compare(expected, got: np.ndarray, spec: dict) -> tuple[bool, str | None]:
             return False, f"should have shape {exp.shape}"
         near = near_enough(exp, got, spec)
         return all(near), None if all(near) else f"{sum(near)} of {len(near)} in place"
+    if "listing" in spec:
+        return sorted(set(got.ravel())) == sorted(set(exp.ravel())), None
     tol = spec["tolerance"]
     up_to = spec["up_to"]
     if up_to == "span":
