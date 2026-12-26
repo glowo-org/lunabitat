@@ -2,16 +2,16 @@
 id: W-026
 kind: work
 title: What comes next, in order
-summary: The 44 CV problems are in PR 67; of the twelve ideas the owner took for the first two new blocks, two are being composed as a trial (D-029).
+summary: The CV problems are all short (PR 67); of the twelve ideas the owner took for the first two new blocks, two are being composed as a trial (D-029).
 level: tech
 status: active
-links: [W-017, W-021, D-024, D-028, D-029, D-030, F-004]
+links: [W-017, D-024, D-028, D-029, D-030, F-004]
 updated: 2026-12-26
 ---
 The one place for the order. The owner chose it on 2026-12-26 (D-029, A) and moved the CV problems forward the same day. Tell the owner which brief is used before each batch; ask before pushing. At most 3 agents at once, one reviewer at a time.
 
 1. and 2. **Done** (PR 66, 2026-12-26): the new maps, the bank moved to them, the roadmap page, no tiers, the migration of what was answered. Drafts and the table from the old skills to the new: `data/drafts/maps-2/final/` (git-ignored).
-3. **The CV problems not yet short** (W-021): PR 67, with the tests of IS-004, waits for the owner's merge.
+3. **Done** (PR 67, 2026-12-26): every CV problem is short, with a figure, concepts and Vietnamese (`warp-affine` has figures and Vietnamese from before, not shortened); five tests mended.
 4. **Problems for the first new blocks** (which ones: D-024; every problem must fit the owner's card of 16 GB: small models from nothing, larger ones only tuned in part). Ideas for the two trial blocks are in, and the owner took **all twelve** (2026-12-26), a few composed first for the owner to judge: `data/drafts/ideas-1/ideas.md` (git-ignored; its prompt `brief.md` beside it).
    - `derivatives`: contrast-is-a-slope 800, what-one-pixel-costs 1000, sure-and-wrong 1100, when-to-stop 1200, how-far-a-line-holds 1400 (three answer steps and one of code: tried on a toy, the judge takes it; the web not tried), derivatives-gate 1300.
    - `events-and-conditioning`: one-token-at-a-time 800, what-a-flag-is-worth 1000, which-machine-pays 1200, when-both-cameras-miss 1200, worlds-that-fit 1400 (code, written last), events-gate 1200.
@@ -31,6 +31,8 @@ Not placed: problems on the owner's own photos (F-004, deferred by D-028), and t
 - Concepts that pages name and the bank lacks: average precision, overfitting, batch normalisation, receptive field, weight initialisation, Taylor approximation, low-rank approximation, Newton's method.
 - Branches that can go on their word: every merged `claude/*` and `gpt/*` on GitHub and here (`claude/linalg-last-four` too: its four problems are on `main` in their short form).
 - Whether the backups of D-009 run on the laptop: the last note (2026-12-09) said the owner still had to run the setup.
+
+**Small faults in tests, not mended** (found by the writers of the 44; full list `data/drafts/cv-short/findings.md`): `component-boxes` allows 20,000 components, the tests reach 929; `grid-detector` step 2, `wa_every_cell.py` may time out instead of failing on a busy machine, so CI could fail by chance; `integral-image`, `box-filter`, `rectangle-sums` say values in [0, 1] and show larger ones in the Example; no wrong solution for the mistake the Note names in `confusion-matrix`, `gaussian-kernel`, `max-pool`; some points of `ransac-line` lie just outside [0, 100], the noise of `template-ssd` just outside [0, 1]. `/home/glowo/Programming/lunabitat-nhap/` holds a first attempt the owner set aside: take nothing from it, and do not name it to agents.
 
 **Remarks on the gates** come when the owner takes one: then all eight change alike.
 

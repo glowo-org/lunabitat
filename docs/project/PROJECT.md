@@ -5,7 +5,7 @@ Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ c
 
 - **Người dùng**: 1 người (owner).
 - **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; v2 (2026-12-26) cũng đã phát hành; đang làm v3, luyện hằng ngày trên bản đồ ba đích (D-028). Kho có 101 bài: 36 bài đại số tuyến tính, 30 bài CV, 20 bài Bits & Bobs, 6 bài học sâu, 5 bài xác suất, 2 bài tín hiệu, 2 bài học máy, cùng 278 câu ngắn (Shorts) cho 41 kỹ năng; giải tích, mô hình ngôn ngữ, RL và mô hình sinh chưa có bài.
-- **Đang làm**: bài cho những khối đầu của bản đồ mới (D-024), bắt đầu bằng ý tưởng cho hai khối thử; 44 bài CV viết gọn chờ đẩy lên (W-021); thứ tự ở W-026.
+- **Đang làm**: bài cho những khối đầu của bản đồ mới (D-024), đang soạn thử hai bài đầu trong 12 bài bạn chọn; thứ tự ở W-026.
 - **Mảng (`area`)**: `problems` (bản đồ kỹ năng, kho đề, sinh đề), `judge` (bộ chấm), `web` (chạy trên Pi5), `compute` (các máy chấm).
 
 ## Cách làm việc với owner

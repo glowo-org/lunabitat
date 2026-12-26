@@ -7,7 +7,7 @@ level: owner
 status: resolved
 area: problems
 severity: medium
-links: [D-022, W-021]
+links: [D-022]
 updated: 2026-12-26
 ---
 Các agent viết gọn 44 bài CV thấy những chỗ này. Bạn đồng ý cho sửa cả năm ngày 2026-12-26.
