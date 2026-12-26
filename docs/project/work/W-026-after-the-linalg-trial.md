@@ -2,7 +2,7 @@
 id: W-026
 kind: work
 title: What comes next, in order
-summary: The 44 CV problems wait for the push, the ideas for the first two new blocks wait for the owner's pick; then composing, with Shorts in between (D-029).
+summary: The 44 CV problems are on their way to a PR; the owner took all twelve ideas for the first two new blocks: a small trial of composing comes next, with Shorts in between (D-029).
 level: tech
 status: active
 links: [W-017, W-021, D-024, D-028, D-029, D-030, F-004]
@@ -11,8 +11,8 @@ updated: 2026-12-26
 The one place for the order. The owner chose it on 2026-12-26 (D-029, A) and moved the CV problems forward the same day. Tell the owner which brief is used before each batch; ask before pushing. At most 3 agents at once, one reviewer at a time.
 
 1. and 2. **Done** (PR 66, 2026-12-26): the new maps, the bank moved to them, the roadmap page, no tiers, the migration of what was answered. Drafts and the table from the old skills to the new: `data/drafts/maps-2/final/` (git-ignored).
-3. **The CV problems not yet short** (W-021): done on `claude/cv-short`, waits for the owner's word on the push.
-4. **Problems for the first new blocks** (which ones: D-024; every problem must fit the owner's card of 16 GB: small models from nothing, larger ones only tuned in part). Ideas for the two trial blocks are in, revised once after my remarks, and **wait for the owner's pick**: `data/drafts/ideas-1/ideas.md` (git-ignored; its prompt `brief.md` beside it).
+3. **The CV problems not yet short** (W-021): done on `claude/cv-short`, with the tests of IS-004, on its way to a PR.
+4. **Problems for the first new blocks** (which ones: D-024; every problem must fit the owner's card of 16 GB: small models from nothing, larger ones only tuned in part). Ideas for the two trial blocks are in, and the owner took **all twelve** (2026-12-26), a few composed first for the owner to judge: `data/drafts/ideas-1/ideas.md` (git-ignored; its prompt `brief.md` beside it).
    - `derivatives`: contrast-is-a-slope 800, what-one-pixel-costs 1000, sure-and-wrong 1100, when-to-stop 1200, how-far-a-line-holds 1400 (three answer steps and one of code: tried on a toy, the judge takes it; the web not tried), derivatives-gate 1300.
    - `events-and-conditioning`: one-token-at-a-time 800, what-a-flag-is-worth 1000, which-machine-pays 1200, when-both-cameras-miss 1200, worlds-that-fit 1400 (code, written last), events-gate 1200.
    - Before composing: concepts and drawing helpers these blocks need (list in the report, §4). `compose.md`, `ideas.md` and the briefs for Shorts speak of computer vision and linear algebra alone: their new wording needs the owner's yes, and a small batch tried first. With it go two house rules that name vision alone: the opening of a statement (`problems/AUTHORING.md` §2) and "Tie it to vision" (`shorts/README.md`).

@@ -2,9 +2,9 @@
 id: D-024
 kind: decision
 title: Khối nào của bản đồ mới có bài trước
-summary: Bảy khối đầu lộ trình chưa có bài nào; đề xuất làm trọn bảy khối này (giải tích 1, xác suất 1, RL 1), bắt đầu bằng một đợt thử hai khối.
+summary: Bài mới đi theo lộ trình, giải tích 1 và xác suất 1 rồi RL 1 (bảy khối), bắt đầu bằng một đợt thử hai khối.
 level: owner
-status: proposed
+status: accepted
 area: problems
 links: [D-025, D-027, D-029, F-010]
 updated: 2026-12-26
@@ -19,3 +19,5 @@ updated: 2026-12-26
 - C. **Chỉ giải tích 1 và xác suất 1**, bốn khối, rồi quyết tiếp. Ít cam kết nhất.
 
 **Recommendation**: A. Mọi thứ phía sau đều cần hai môn nền này, và RL tới sớm cho thấy ngay chúng dùng để làm gì. Đợt đầu chỉ thử hai khối: "Đạo hàm của hàm một biến" và "Biến cố và xác suất có điều kiện", vì lời giao trước giờ chỉ viết cho thị giác và đại số tuyến tính.
+
+**Owner chọn**: A (2026-12-26). Lấy cả 12 bài trong danh sách ý tưởng của hai khối thử (W-026), soạn thử vài bài đầu cho bạn duyệt trước.

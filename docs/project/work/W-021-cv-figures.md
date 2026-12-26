@@ -2,9 +2,9 @@
 id: W-021
 kind: work
 title: The CV problems made short, with a figure, concepts and Vietnamese (D-022)
-summary: All 59 CV problems are short, with a figure, concepts and Vietnamese; the last 44 wait on the branch claude/cv-short for the owner's word on the push.
+summary: All 59 CV problems are short, with a figure, concepts and Vietnamese; the last 44 are on the branch claude/cv-short, on their way to a PR.
 level: tech
-status: blocked
+status: active
 links: [D-020, D-021, D-022, F-014, M-007, W-026]
 updated: 2026-12-26
 ---
@@ -21,6 +21,6 @@ updated: 2026-12-26
 
 **Done on the branch `claude/cv-short`** (2026-12-26, one night): the other 44, in eight batches, each written by one agent, reviewed by a fresh one, corrected and translated by the first; one commit per problem; 12 new concepts. Verified: every problem, every page in both languages, all walked on the dev web but `unet-segmentation`, whose last step needs the paid grader. Prompts, reviews, reports, what was found on the way: `data/drafts/cv-short/` (`agents.txt`, `findings.md`), the pages as they were in `before/` and `*.main.md`.
 
-**Waits for the owner**: the push and the PR; IS-004 (tests); the lines for the briefs in W-026. When merged, this item goes.
+**Next**: the PR (the owner said yes, 2026-12-26), with the five tests of IS-004 in it. When merged, this item goes. Smaller findings on tests, not in IS-004: `data/drafts/cv-short/findings.md`.
 
 Small facts left alone: some points of `ransac-line` lie just outside [0, 100] (-0.44 to 100.9), as the noise of `template-ssd` just outside [0, 1]. `/home/glowo/Programming/lunabitat-nhap/` holds a first attempt the owner set aside: take nothing from it, and do not name it to agents.

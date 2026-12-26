@@ -7,8 +7,10 @@ def check(expected, got, args):
     if not np.isfinite(got).all():
         return False, "output contains NaN or infinity"
     hue = got[..., 0]
-    if (hue < 0).any() or (hue >= 360).any():
-        y, x = (int(v) for v in np.argwhere((hue < 0) | (hue >= 360))[0])
+    # 360 itself passes: a hue a hair below 0 is rounded to it, and the circle makes it 0
+    out = (hue < -1e-6) | (hue > 360 + 1e-6)
+    if out.any():
+        y, x = (int(v) for v in np.argwhere(out)[0])
         return False, f"hue must be in [0, 360), got {hue[y, x]:.6g} at pixel ({y}, {x})"
     dh = np.abs(hue - expected[..., 0]) % 360
     dh = np.minimum(dh, 360 - dh)

@@ -24,7 +24,7 @@ With window size $k$ and stride $s$ (both 2 in the figure), output pixel $(i, j)
 def solve(x: np.ndarray, k: int, s: int) -> np.ndarray
 ```
 
-- `x` has shape `(H, W)`, real values, $1 \le H, W \le 2048$; $1 \le k \le \min(H, W)$, $1 \le s \le 8$.
+- `x` has shape `(H, W)`, real values, $1 \le H, W \le 2048$; $1 \le k \le \min(H, W, 5)$, $1 \le s \le 8$.
 - Return the pooled array.
 
 ## Example

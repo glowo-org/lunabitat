@@ -13,7 +13,7 @@
 def solve(mask: np.ndarray, r: int) -> np.ndarray
 ```
 
-- `mask` có kích thước `(H, W)`, dtype `bool`, $1 \le H, W \le 1024$; $0 \le r \le 12$.
+- `mask` có kích thước `(H, W)`, dtype `bool`, $1 \le H, W \le 1024$; $0 \le r \le 24$.
 - Trả về mặt nạ sau phép mở, kiểu boolean, kích thước `(H, W)`.
 
 ## Ví dụ

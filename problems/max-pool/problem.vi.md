@@ -10,7 +10,7 @@ Với cửa sổ cỡ $k$ và bước trượt (stride) $s$ (trong hình cả ha
 def solve(x: np.ndarray, k: int, s: int) -> np.ndarray
 ```
 
-- `x` có kích thước `(H, W)`, giá trị thực, $1 \le H, W \le 2048$; $1 \le k \le \min(H, W)$, $1 \le s \le 8$.
+- `x` có kích thước `(H, W)`, giá trị thực, $1 \le H, W \le 2048$; $1 \le k \le \min(H, W, 5)$, $1 \le s \le 8$.
 - Trả về mảng sau khi gộp.
 
 ## Ví dụ

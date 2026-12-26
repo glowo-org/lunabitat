@@ -11,6 +11,7 @@ composer: Opus 5.5
 reviewer: Opus 5.6
 tolerance: 0
 tl_min: 0.05
+tl_factor: 14
 samples: [0, 7]
 ---
 Morphological **opening** cleans a binary mask: it removes specks and thin parts, everything that cannot hold a small square, and keeps the rest. An **erosion** shrinks every shape, so these parts vanish; a **dilation** then grows back what is left. Both look at the same window around each pixel, a $(2r+1) \times (2r+1)$ square (the structuring element).
@@ -28,7 +29,7 @@ In both, window positions outside the image are **ignored**: they never make a p
 def solve(mask: np.ndarray, r: int) -> np.ndarray
 ```
 
-- `mask` has shape `(H, W)`, dtype `bool`, $1 \le H, W \le 1024$; $0 \le r \le 12$.
+- `mask` has shape `(H, W)`, dtype `bool`, $1 \le H, W \le 1024$; $0 \le r \le 24$.
 - Return the opened `(H, W)` boolean mask.
 
 ## Example
