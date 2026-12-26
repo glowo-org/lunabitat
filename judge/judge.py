@@ -50,6 +50,10 @@ A problem lives in problems/<slug>/:
                  A score in a unit of its own (D-031): {"value": 14, "unit": "sweeps", "better":
                  "higher" or "lower", "pass": 13}; the result reports the mean over the tests
                  beside the verdict, and check() says itself, with ok, whether the mark was reached
+    base.py      optional (D-031): the program the learner is given and may change in a few places;
+                 the frontmatter says in how many lines, `max_changed_lines: 2` (judge/edits.py). The
+                 editor starts from it, it stands word for word on the page, and verify makes sure
+                 that it fails as it is
     system.py    optional (D-031): the solution plays turn by turn against what this file defines, in
                  the judge's process, out of the solution's reach. A test is then a number of games:
 
@@ -145,6 +149,7 @@ import answers
 import catalog
 import concepts
 import draw
+import edits
 import envs
 import grader
 import shorts
@@ -274,6 +279,12 @@ def load_problem(slug: str, with_env: bool = False, checkpoint: int = 0, lang: s
     return meta
 
 
+def _edit(problem: dict) -> dict | None:
+    """The program a step hands out, and how many of its lines may change (judge/edits.py)."""
+    base = _read_if(problem["dir"] / "base.py")
+    return None if base is None else {"base": base, "max": int(problem["max_changed_lines"])}
+
+
 def list_problems() -> list[dict]:
     """Every problem for the web app; a multi-step one lists its checkpoints (their statements,
     kinds and needs), and its own `needs` is everything any checkpoint needs."""
@@ -289,7 +300,8 @@ def list_problems() -> list[dict]:
                      "statement": c["checkpoint_statement"], "time_budget": c.get("time_budget"), "entry": c["entry"],
                      "libraries": c["libraries"], "after": _read_if(dirs[i] / "after.md"),
                      "skills": catalog.skills_of(parse_frontmatter((dirs[i] / "checkpoint.md").read_text(encoding="utf8"))[0]),
-                     "rubric": _read_if(dirs[i] / "rubric.md") if c["kind"] == "text" else None}
+                     "rubric": _read_if(dirs[i] / "rubric.md") if c["kind"] == "text" else None,
+                     "edit": _edit(c)}
                     for i, c in enumerate(steps)
                 ]
                 p["needs"] = sorted({n for c in steps for n in c["needs"]})
@@ -299,6 +311,8 @@ def list_problems() -> list[dict]:
                 p.update({k: own[k] for k in ("title", "gist", "after_ac", "assumes") if k in own})
                 p["skills"] = sorted({*catalog.skills_of(own), *(s for c in steps for s in catalog.skills_of(c))})
                 p["libraries"] = sorted({g for c in steps for g in c["libraries"]})
+            else:
+                p["edit"] = _edit(p)
             texts = [p["statement"]]
             if not p["variants"]:  # these pages reach the web as they are; with variants, `page` draws them
                 texts += [t for c in p.get("checkpoints") or [] for t in (c["statement"], c["after"])]
@@ -798,6 +812,11 @@ def judge(slug: str, solution: Path, artifacts: Path | None = None, checkpoint: 
         return _judge_text(problem, solution)
     if problem["kind"] == "answer":
         return _judge_answer(problem, solution, variant)
+    base = _read_if(problem["dir"] / "base.py")
+    if base is not None:
+        why = edits.refusal(base, solution.read_text(encoding="utf8", errors="replace"), int(problem["max_changed_lines"]))
+        if why:
+            return {"verdict": "WA", "detail": why, "tests": []}
     folder, n, ref_times = prepare(problem)
     if problem["kind"] == "predictions" and solution.suffix != ".py":
         return _judge_predictions(problem, folder, solution)
@@ -1031,6 +1050,7 @@ def _write_samples(problem: dict, folder: Path, n: int, dest: Path) -> None:
         shutil.rmtree(old, ignore_errors=True)
     dest.mkdir(parents=True, exist_ok=True)
     drawn = _draw_samples(problem, folder, n, dest, prefix="s", out_dir=None)
+    drawn = [e for e in drawn if _load_args(folder, e["test"])]  # a solve() that takes nothing has no input to show
     for entry in drawn:
         i = entry["test"]
         args = {k: np.asarray(v) for k, v in _load_args(folder, i).items()}  # a sample's ground truth ("_" keys) is visible too
@@ -1286,6 +1306,10 @@ def _verify_one(slug: str, k: int) -> bool:
         return _verify_answer(slug, k, problem)
     ok = True
     try:
+        unfit = _edit_errors(problem)
+        if unfit:
+            print(f"{name}: ERROR " + "; ".join(unfit))
+            return False
         res = judge(slug, problem["dir"] / "ref.py", checkpoint=k)
         line = f"{name}: ref {res['verdict']}{_score_text(res)}"
         ok &= res["verdict"] == "AC"
@@ -1301,6 +1325,29 @@ def _verify_one(slug: str, k: int) -> bool:
         ok &= got == want
     print(line)
     return ok
+
+
+def _edit_errors(problem: dict) -> list[str]:
+    """What is wrong with a step that hands out a program (base.py): the page must show it word for word in
+    every language, it must fail as it is, and the reference and every wrong solution must keep to the limit,
+    or they would be refused for their lines and test nothing."""
+    base = _read_if(problem["dir"] / "base.py")
+    if base is None:
+        return ["max_changed_lines without a base.py"] if "max_changed_lines" in problem else []
+    if not str(problem.get("max_changed_lines", "")).isdigit() or int(problem["max_changed_lines"]) < 1:
+        return ["base.py needs `max_changed_lines: N` in the frontmatter"]
+    out, limit = [], int(problem["max_changed_lines"])
+    page = "checkpoint.md" if (problem["dir"] / "checkpoint.md").is_file() else "problem.md"
+    for file in dict.fromkeys(translated(problem["dir"] / page, lang) for lang in LANGS):
+        if base.strip() not in file.read_text(encoding="utf8"):
+            out.append(f"{file.name} does not show base.py word for word")
+    for file in [problem["dir"] / "ref.py", *sorted((problem["dir"] / "wrong").glob("*.py"))]:
+        why = edits.refusal(base, file.read_text(encoding="utf8"), limit)
+        if why:
+            out.append(f"{file.name}: {why}")
+    if not out and judge(problem["slug"], problem["dir"] / "base.py", checkpoint=problem.get("checkpoint", 0))["verdict"] == "AC":
+        out.append("base.py passes as it is")
+    return out
 
 
 def _verify_text(slug: str, k: int, problem: dict) -> bool:

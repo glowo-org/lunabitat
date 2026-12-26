@@ -1,13 +1,16 @@
 <script lang="ts">
 	import type { EditorView } from '@codemirror/view';
 	import type { Attachment } from 'svelte/attachments';
+	import { changes, type Edit } from '$lib/edits';
 
-	let { slug, starter, initial }: { slug: string; starter: string; initial?: string } = $props();
+	let { slug, starter, initial, edit = null }: { slug: string; starter: string; initial?: string; edit?: Edit | null } = $props();
 
 	// What the form submits. Starts from the code sent back after a failed submit, else the
 	// template; once the editor loads, it holds the editor's text (a saved draft, if any).
 	let code = $derived(initial ?? starter);
 	let view: EditorView | null = null;
+	// A program that was handed out (D-031): how many of its lines differ by now.
+	const changed = $derived(edit ? changes(edit.base, code) : null);
 
 	const storageKey = () => `lunabitat:draft:${slug}`;
 
@@ -57,12 +60,25 @@
 
 <input type="hidden" name="code" value={code} />
 <div class="editor" {@attach mount}></div>
+{#if edit && changed}
+	<p class={['changed', changed.n > edit.max && 'over']} aria-live="polite">
+		<strong>{changed.n} {changed.n === 1 ? 'line' : 'lines'} changed</strong>{changed.lines.length ? ` (${changed.lines.slice(0, 12).join(', ')})` : ''},
+		at most {edit.max} allowed
+	</p>
+{/if}
 <div class="row">
 	<span class="muted">Draft saved in this browser · VS Code shortcuts (Ctrl+D, Alt+↑/↓, Ctrl+/, …)</span>
-	<button type="button" class="secondary" onclick={reset}>Reset to template</button>
+	<button type="button" class="secondary" onclick={reset}>{edit ? 'Back to the given program' : 'Reset to template'}</button>
 </div>
 
 <style>
+	.changed {
+		margin: 0;
+		font-size: 0.9em;
+	}
+	.over {
+		color: var(--bad);
+	}
 	.editor {
 		min-height: 26rem;
 	}

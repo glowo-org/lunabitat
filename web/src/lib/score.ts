@@ -12,7 +12,9 @@ export function amount(x: number): string {
 
 /** Beside a verdict: "90%", "14 sweeps". */
 export function scoreText(s: Score): string {
-	return 'value' in s ? `${amount(s.value)} ${s.unit}` : pct(s.score);
+	if (!('value' in s)) return pct(s.score);
+	// one of a unit that is a single word in the plural: "1 sweep"
+	return `${amount(s.value)} ${s.value === 1 && /^\w+s$/.test(s.unit) ? s.unit.slice(0, -1) : s.unit}`;
 }
 
 /** What the pass mark asks for: "at least 13 sweeps", "at least 95% of the items of each test right". */

@@ -51,7 +51,7 @@ export const load: PageServerLoad = async ({ params, locals, url, cookies }) => 
 		// the checkpoints' titles in the content language (the layout's problem is the English one)
 		titles: problem.checkpoints!.map((c) => c.title),
 		html: pageHtml(problem, page, shutBy(listed, solved.has(listed.slug)), await mentionsFor(user.id, solved, listed.slug)),
-		step: c ? { index: k, title: c.title, kind: c.kind, entry: c.entry, libraries: c.libraries, time_budget: c.time_budget, needs: c.needs, fields: c.fields } : null,
+		step: c ? { index: k, title: c.title, kind: c.kind, entry: c.entry, libraries: c.libraries, time_budget: c.time_budget, needs: c.needs, fields: c.fields, edit: c.edit } : null,
 		starter: page.kind === 'submit' && !closed ? starterCode(problem, k) : null,
 		// A text checkpoint shows its rubric where the answer is written (D-012).
 		rubric: page.kind === 'submit' && c?.kind === 'text' ? rubricHtml(c.rubric) : null,
@@ -94,7 +94,7 @@ export const actions: Actions = {
 			return fail(409, { message: `This attempt is on checkpoint ${attempt.current + 1} now.`, code: String(form.get('code') ?? '') });
 		}
 		const step = problem.checkpoints![attempt.current];
-		const answer = await readAnswer(form, step.kind, step.fields);
+		const answer = await readAnswer(form, step.kind, step.fields, step.edit);
 		if ('message' in answer) return fail(400, answer);
 		const res = await submitToAttempt(user.id, attempt, problem, answer);
 		if ('refused' in res) return fail(409, { message: res.refused, code: answer.code });

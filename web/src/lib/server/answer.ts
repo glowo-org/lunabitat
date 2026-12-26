@@ -1,5 +1,6 @@
 const MAX_CODE_BYTES = 256 * 1024;
 import { DEFAULT_GRADER, isGrader, type GraderId } from '$lib/graders';
+import { refusal, type Edit } from '$lib/edits';
 import type { AnswerField } from '$lib/types';
 
 const MAX_PREDICTIONS_BYTES = 64 * 1024 * 1024; // judge/judge.py MAX_PREDICTIONS_MB
@@ -17,7 +18,8 @@ export type Answer = { code: string; upload?: { name: string; data: Buffer }; gr
 export async function readAnswer(
 	form: FormData,
 	kind: 'code' | 'predictions' | 'text' | 'answer',
-	fields: AnswerField[] = []
+	fields: AnswerField[] = [],
+	edit: Edit | null = null
 ): Promise<Answer | { message: string; code: string }> {
 	const file = form.get('file');
 	if (kind === 'answer') return readFields(form, fields);
@@ -42,6 +44,8 @@ export async function readAnswer(
 	if (file instanceof File && file.size > 0) code = await file.text();
 	if (!code.trim()) return { message: 'The solution is empty.', code };
 	if (new TextEncoder().encode(code).length > MAX_CODE_BYTES) return { message: 'The solution is larger than 256 KB.', code };
+	const refused = edit && refusal(edit, code);
+	if (refused) return { message: refused, code };
 	return { code };
 }
 

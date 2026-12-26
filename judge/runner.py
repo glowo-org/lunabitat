@@ -87,6 +87,8 @@ def main() -> None:
             report(test=i, status="error", detail=_tail(traceback.format_exc()))
             return
         try:
+            if out is None:
+                raise TypeError("the function returned None: is a `return` missing?")
             arr = np.asarray(out)
             if arr.dtype == object:
                 raise TypeError(f"output is not a numeric array (got {type(out).__name__})")

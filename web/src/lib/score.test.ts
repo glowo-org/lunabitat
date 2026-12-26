@@ -10,6 +10,7 @@ const share = (correct: number): Score => ({ score: correct / 10, correct, total
 test('a score is said in its own unit, a share in percent', () => {
 	assert.equal(scoreText(sweeps(14)), '14 sweeps');
 	assert.equal(scoreText(regret(63.4567)), '63.5 thumbs lost');
+	assert.equal(scoreText(sweeps(1)), '1 sweep');
 	assert.equal(scoreText(share(9)), '90%');
 	assert.equal(amount(0.012749), '0.0127');
 	assert.equal(amount(1234.5), '1,230');

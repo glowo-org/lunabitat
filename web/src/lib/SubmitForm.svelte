@@ -3,6 +3,7 @@
 	import CodeEditor from '$lib/CodeEditor.svelte';
 	import { DEFAULT_GRADER, GRADERS, isGrader } from '$lib/graders';
 	import Place from '$lib/Place.svelte';
+	import type { Edit } from '$lib/edits';
 	import type { AnswerField } from '$lib/types';
 
 	type Step = {
@@ -12,6 +13,7 @@
 		time_budget: number | null;
 		needs: string[];
 		fields?: AnswerField[];
+		edit?: Edit | null;
 	};
 
 	let {
@@ -177,7 +179,14 @@
 			{/if}
 		{:else}
 			<dt>Language</dt>
-			<dd>Python, implement <code>{step.entry}</code></dd>
+			<dd>
+				{#if step.edit}
+					the given program, with at most {step.edit.max} {step.edit.max === 1 ? 'line' : 'lines'} changed, added or removed; blank lines
+					and comments are free
+				{:else}
+					Python, implement <code>{step.entry}</code>
+				{/if}
+			</dd>
 			<dt>Libraries</dt>
 			<dd>
 				{#each ['numpy', ...step.libraries] as lib (lib)}
@@ -247,7 +256,7 @@
 		{/each}
 	{:else}
 		{#key draftKey}
-			<CodeEditor slug={draftKey} {starter} initial={failed?.code} />
+			<CodeEditor slug={draftKey} {starter} initial={failed?.code} edit={step.edit} />
 		{/key}
 		<label class="muted">
 			or upload a .py file (replaces the code above)

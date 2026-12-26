@@ -1,3 +1,5 @@
+import type { Edit } from './edits';
+
 /** One step of a multi-step problem (D-011), done inside an attempt (D-014). */
 export type Checkpoint = {
 	index: number;
@@ -15,6 +17,8 @@ export type Checkpoint = {
 	after: string | null;
 	/** A text checkpoint's rubric.md, shown on its submit page: the criteria the grader applies. */
 	rubric?: string | null;
+	/** The program a code step hands out, of which at most `max` lines may change (D-031). */
+	edit?: Edit | null;
 	/** An answer checkpoint's form, for the attempt's variant (judge.py page). */
 	fields?: AnswerField[];
 	/** The skills this checkpoint names in its own frontmatter: a gate's one skill per checkpoint (F-010). */
@@ -106,6 +110,8 @@ export type Problem = {
 	needs: string[];
 	statement: string;
 	entry: string;
+	/** The program a one-step problem hands out (D-031). */
+	edit?: Edit | null;
 	checkpoints?: Checkpoint[];
 	/** How many variants the problem has (F-011); 0 when it has none. */
 	variants?: number;

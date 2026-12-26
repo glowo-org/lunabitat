@@ -29,7 +29,7 @@
 	{#if s.worker}
 		<p class="muted">{s.verdict === 'RUNNING' ? 'Judging on' : 'Judged on'} {s.worker}.</p>
 	{/if}
-	{#if s.verdict === 'AC' && !s.feedback}
+	{#if s.verdict === 'AC' && !s.feedback && s.n_tests !== 1}
 		<p class="muted">Passed all {s.n_tests} tests.</p>
 	{/if}
 	{#if s.score && 'value' in s.score}
@@ -101,8 +101,12 @@
 {/if}
 
 {#if s.visuals?.length}
-	<h2>Sample tests</h2>
-	<p class="muted">Only the sample tests are drawn; the other tests stay hidden.</p>
+	{#if s.n_tests === s.visuals.length}
+		<h2>{s.n_tests === 1 ? 'The test' : 'The tests'}</h2>
+	{:else}
+		<h2>Sample tests</h2>
+		<p class="muted">Only the sample tests are drawn; the other tests stay hidden.</p>
+	{/if}
 	{#each s.visuals as v (v.test)}
 		<section class="sample">
 			<h3>Test {v.test + 1}</h3>
