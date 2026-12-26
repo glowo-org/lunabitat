@@ -35,7 +35,7 @@ f = the largest value of each channel     # a global max pool: 128 numbers
 ```
 
 - `conv3x3(x, K)` is PyTorch's `Conv2d` with a 3×3 kernel, padding 1 and no bias: a cross-correlation that keeps the size of the map. `K[1]` has shape `(16, 1, 3, 3)`, `K[2]` has `(32, 16, 3, 3)`, `K[3]` has `(64, 32, 3, 3)` and `K[4]` has `(128, 64, 3, 3)`.
-- `bn[l]` is a batch normalisation layer as it is *used*, not as it is trained (*Batch Normalisation, by Hand and in a Deep Network*). It has four numbers per channel: a scale $\gamma$, a shift $\beta$, and the running mean $\mu$ and running variance $\sigma^2$ it recorded while the backbone was trained. For a value $z$ of a channel:
+- `bn[l]` is a [batch normalisation layer](concept:batch-normalization) as it is *used*, not as it is trained (*Batch Normalisation, by Hand and in a Deep Network*). It has four numbers per channel: a scale $\gamma$, a shift $\beta$, and the running mean $\mu$ and running variance $\sigma^2$ it recorded while the backbone was trained. For a value $z$ of a channel:
 
 $$\mathrm{bn}(z) = \gamma \, \frac{z - \mu}{\sqrt{\sigma^2 + 10^{-5}}} + \beta$$
 

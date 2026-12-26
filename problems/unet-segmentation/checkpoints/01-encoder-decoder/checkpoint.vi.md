@@ -42,7 +42,7 @@ Tệp `.npz` của test mẫu có cả mặt nạ (mask) thật của test đó 
 
 ## Ghi chú
 
-- Lời giải mẫu gộp ba lần, xuống tới 8×8, rồi đi ngược lên qua ba bước. Ở mỗi mức, nó có hai phép tích chập 3×3, sau mỗi phép là chuẩn hoá theo lô (batch normalisation) và ReLU; nó bắt đầu với 32 kênh và tăng gấp đôi số kênh sau mỗi lần gộp. Nó huấn luyện 40 epoch, mất khoảng 15 giây cho mỗi test khi GPU rảnh, và đạt khoảng 0.97.
+- Lời giải mẫu gộp ba lần, xuống tới 8×8, rồi đi ngược lên qua ba bước. Ở mỗi mức, nó có hai phép tích chập 3×3, sau mỗi phép là [chuẩn hoá theo lô (batch normalisation)](concept:batch-normalization) và ReLU; nó bắt đầu với 32 kênh và tăng gấp đôi số kênh sau mỗi lần gộp. Nó huấn luyện 40 epoch, mất khoảng 15 giây cho mỗi test khi GPU rảnh, và đạt khoảng 0.97.
 - `F.cross_entropy` nhận điểm số dạng `(B, K, H, W)` và mặt nạ dạng `(B, H, W)` chứa số thứ tự lớp kiểu `long`, và tự lấy trung bình trên cả lô và mọi điểm ảnh.
 - Những gì giúp mạng CNN của *From a Linear Classifier to a CNN* học nhanh thì ở đây vẫn đúng: chuẩn hoá đầu vào, chuẩn hoá bên trong mạng, giữ cả 800 cảnh trên GPU trong một tensor và lấy các lô bằng cách đánh chỉ số vào tensor đó.
 - Nếu bạn tăng cường dữ liệu (data augmentation), ảnh bị biến đổi thế nào thì mặt nạ của nó cũng phải biến đổi đúng như thế.

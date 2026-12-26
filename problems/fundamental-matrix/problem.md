@@ -29,7 +29,7 @@ The **normalised 8-point algorithm** estimates $F$ from $N \ge 8$ matches:
 
 1. **Normalise** each image's points on their own: $T$ moves the centroid of `pts1` to the origin and scales them so that their mean distance to the origin is $\sqrt{2}$; $T'$ does the same for `pts2`. Work with $\hat{x} = T x$ and $\hat{x}' = T' x'$.
 2. **Solve linearly.** Each match gives one linear equation $\hat{x}'^\top \hat{F} \hat{x} = 0$ in the 9 entries of $\hat{F}$. Stack them into an $N \times 9$ matrix $A$ and take the [unit vector $f$ minimising $\lVert A f \rVert$](concept:homogeneous-least-squares): the right singular vector of the smallest singular value.
-3. **Enforce rank 2.** With noise, that $\hat{F}$ has full rank, and its lines no longer meet in one point. Replace it by the closest rank-2 matrix: in its [SVD](concept:svd) $\hat{F} = U \operatorname{diag}(\sigma_1, \sigma_2, \sigma_3) V^\top$, set $\sigma_3 = 0$.
+3. **Enforce rank 2.** With noise, that $\hat{F}$ has full rank, and its lines no longer meet in one point. Replace it by [the closest rank-2 matrix](concept:low-rank-approximation): in its [SVD](concept:svd) $\hat{F} = U \operatorname{diag}(\sigma_1, \sigma_2, \sigma_3) V^\top$, set $\sigma_3 = 0$.
 4. **Denormalise**, so that the result works on the original pixel coordinates.
 
 ## Task

@@ -21,7 +21,7 @@ Câu trả lời cho một tập ảnh là một danh sách các **phát hiện 
 
 gồm: chỉ số của ảnh chứa nó, lớp, một **điểm tin cậy (score)** cho biết bạn chắc đến đâu, và hộp. Một ảnh có thể có nhiều hàng hoặc không có hàng nào.
 
-Danh sách như thế được đo bằng average precision (AP), theo các quy tắc của *Average Precision*. Với một lớp và một ngưỡng IoU $t$:
+Danh sách như thế được đo bằng [average precision (AP)](concept:average-precision), theo các quy tắc của *Average Precision*. Với một lớp và một ngưỡng IoU $t$:
 
 1. **Xếp hạng.** Xếp chung các phát hiện của lớp đó, từ mọi ảnh, theo điểm tin cậy, cao nhất trước. Các phát hiện bằng điểm giữ nguyên thứ tự hàng.
 2. **Ghép.** Đi từ đầu bảng xếp hạng xuống. Mỗi phát hiện xét những ký hiệu cùng lớp, trong ảnh của chính nó, mà chưa phát hiện nào đứng trước lấy mất, rồi chọn ký hiệu có IoU cao nhất (nếu bằng nhau, chọn ký hiệu đứng trước trong danh sách). Nếu IoU đó ít nhất là $t$, phát hiện này là một **dương tính thật (true positive)** và lấy ký hiệu đó. Nếu không, nó là một **dương tính giả (false positive)**. Phát hiện thứ hai của một ký hiệu đã bị lấy là dương tính giả.

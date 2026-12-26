@@ -1,6 +1,6 @@
 Từ khung hình (frame) này sang khung hình kế tiếp của một video, mỗi điểm đã đi đâu? Độ dịch chuyển đó gọi là **luồng quang học (optical flow)**. Bám theo vật thể (tracking), chống rung video và ước lượng chuyển động của máy ảnh (visual odometry) đều dựa trên nó. Phương pháp **Lucas–Kanade** tìm một chuyển động nhỏ chỉ từ gradient, không cần dò tìm. Một điểm ảnh cho một phương trình với hai ẩn. Cả một cửa sổ (window) thì cho nhiều phương trình, và ma trận của hệ đó cho biết kết quả có đáng tin hay không.
 
-Giả sử vùng ảnh quanh một điểm giữ nguyên độ sáng khi dịch đi một đoạn nhỏ $(u, v)$: $\texttt{frame2}[y + v, x + u] \approx \texttt{frame1}[y, x]$. Xấp xỉ bậc nhất cho mỗi điểm ảnh một phương trình, gọi là phương trình **độ sáng không đổi (brightness constancy)**
+Giả sử vùng ảnh quanh một điểm giữ nguyên độ sáng khi dịch đi một đoạn nhỏ $(u, v)$: $\texttt{frame2}[y + v, x + u] \approx \texttt{frame1}[y, x]$. [Xấp xỉ bậc nhất](concept:taylor-approximation) cho mỗi điểm ảnh một phương trình, gọi là phương trình **độ sáng không đổi (brightness constancy)**
 
 $$
 I_x \cdot u + I_y \cdot v + I_t = 0

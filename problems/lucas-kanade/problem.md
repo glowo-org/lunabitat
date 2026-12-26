@@ -17,7 +17,7 @@ samples: [0, 2]
 ---
 Between two video frames, where did each point go? That displacement, the **optical flow**, is what trackers, video stabilisers and visual odometry are built on. The **Lucas–Kanade** method finds a small motion from the gradients alone, with no search. One pixel gives one equation for two unknowns. A window gives many equations, and the matrix of that system says whether the answer can be trusted.
 
-Suppose the patch around a point keeps its brightness while it moves by a small $(u, v)$: $\texttt{frame2}[y + v, x + u] \approx \texttt{frame1}[y, x]$. To first order this gives one equation per pixel, the **brightness constancy** equation
+Suppose the patch around a point keeps its brightness while it moves by a small $(u, v)$: $\texttt{frame2}[y + v, x + u] \approx \texttt{frame1}[y, x]$. [To first order](concept:taylor-approximation) this gives one equation per pixel, the **brightness constancy** equation
 
 $$
 I_x \cdot u + I_y \cdot v + I_t = 0

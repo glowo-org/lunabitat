@@ -4,7 +4,7 @@ Nhưng nhỏ trên những ảnh nào? Bạn muốn một mạng làm tốt trê
 
 ![Một lượt huấn luyện. Xám: mất mát trên những ảnh mà mạng học. Xanh dương: mất mát trên tập kiểm định.](figure:one_run)
 
-Trên những ảnh mà nó học, mạng ngày càng tốt hơn. Trên những ảnh kia, lúc đầu nó tốt lên, rồi lại kém đi, vì nó bắt đầu học thuộc lòng những ảnh mà nó học. Hiện tượng này gọi là **quá khớp (overfitting)**.
+Trên những ảnh mà nó học, mạng ngày càng tốt hơn. Trên những ảnh kia, lúc đầu nó tốt lên, rồi lại kém đi, vì nó bắt đầu học thuộc lòng những ảnh mà nó học. Hiện tượng này gọi là **[quá khớp (overfitting)](concept:overfitting)**.
 
 Vậy một lượt huấn luyện có thể quá ngắn, và cũng có thể quá dài. Mà trong lúc chờ, bạn chỉ thấy được quá khứ. Mất mát trên tập kiểm định đã tăng suốt mấy epoch nay. Thời điểm tốt nhất đã qua rồi, hay vẫn còn một thời điểm tốt hơn ở phía trước?
 

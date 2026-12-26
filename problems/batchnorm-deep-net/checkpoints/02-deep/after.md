@@ -4,7 +4,7 @@ With your layer the same twenty convolutions train, and yet the network you hand
 
 ![How much a layer's output differs from picture to picture, before the first training step.](figure:spread)
 
-In training, the layer sets the scale of every channel again after every convolution. Better initial weights, such as He initialisation, set a good scale too, but only once: then training moves the weights, and nothing holds the scale. With He initialisation the plain network passes in 8 of 9 runs at a learning rate up to 0.003, in 4 of 9 at 0.01 and in none at 0.03. With your layer all nine pass at each of these rates.
+In training, the layer sets the scale of every channel again after every convolution. Better initial weights, such as [He initialisation](concept:weight-initialization), set a good scale too, but only once: then training moves the weights, and nothing holds the scale. With He initialisation the plain network passes in 8 of 9 runs at a learning rate up to 0.003, in 4 of 9 at 0.01 and in none at 0.03. With your layer all nine pass at each of these rates.
 
 ## Folding
 

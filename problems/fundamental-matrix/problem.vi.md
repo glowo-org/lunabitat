@@ -16,7 +16,7 @@ $$
 
 1. **Chuẩn hoá (normalise)** các điểm của mỗi ảnh, mỗi ảnh riêng: $T$ dời trọng tâm (centroid) của `pts1` về gốc toạ độ, rồi co giãn sao cho khoảng cách trung bình từ các điểm tới gốc là $\sqrt{2}$; $T'$ làm như vậy với `pts2`. Từ đây dùng $\hat{x} = T x$ và $\hat{x}' = T' x'$.
 2. **Giải hệ tuyến tính.** Mỗi cặp điểm khớp cho một phương trình tuyến tính $\hat{x}'^\top \hat{F} \hat{x} = 0$ với 9 phần tử của $\hat{F}$. Xếp chồng chúng thành một ma trận $A$ cỡ $N \times 9$ và lấy [vectơ đơn vị $f$ làm $\lVert A f \rVert$ nhỏ nhất](concept:homogeneous-least-squares): vectơ kỳ dị phải (right singular vector) ứng với trị kỳ dị nhỏ nhất.
-3. **Ép về hạng 2.** Khi có nhiễu, $\hat{F}$ vừa tìm được có hạng 3, và các đường epipolar của nó không còn cùng đi qua một điểm. Hãy thay nó bằng ma trận hạng 2 gần nó nhất: trong [phân tích SVD](concept:svd) $\hat{F} = U \operatorname{diag}(\sigma_1, \sigma_2, \sigma_3) V^\top$, đặt $\sigma_3 = 0$.
+3. **Ép về hạng 2.** Khi có nhiễu, $\hat{F}$ vừa tìm được có hạng 3, và các đường epipolar của nó không còn cùng đi qua một điểm. Hãy thay nó bằng [ma trận hạng 2 gần nó nhất](concept:low-rank-approximation): trong [phân tích SVD](concept:svd) $\hat{F} = U \operatorname{diag}(\sigma_1, \sigma_2, \sigma_3) V^\top$, đặt $\sigma_3 = 0$.
 4. **Khử chuẩn hoá (denormalise)**, để kết quả dùng được với toạ độ điểm ảnh ban đầu.
 
 ## Nhiệm vụ

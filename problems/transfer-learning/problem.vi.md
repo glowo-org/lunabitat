@@ -22,7 +22,7 @@ f = the largest value of each channel     # a global max pool: 128 numbers
 ```
 
 - `conv3x3(x, K)` là `Conv2d` của PyTorch với kernel 3×3, phần đệm (padding) 1 và không có bias: một phép tương quan chéo (cross-correlation) giữ nguyên kích thước của bản đồ. `K[1]` có kích thước `(16, 1, 3, 3)`, `K[2]` là `(32, 16, 3, 3)`, `K[3]` là `(64, 32, 3, 3)` và `K[4]` là `(128, 64, 3, 3)`.
-- `bn[l]` là một lớp chuẩn hoá theo lô (batch normalisation) ở dạng *đem ra dùng*, không phải ở dạng khi huấn luyện (*Batch Normalisation, by Hand and in a Deep Network*). Mỗi kênh có bốn số: hệ số nhân $\gamma$, độ dịch $\beta$, cùng trung bình động (running mean) $\mu$ và phương sai động (running variance) $\sigma^2$ mà lớp này đã ghi lại trong lúc backbone được huấn luyện. Với một giá trị $z$ của một kênh:
+- `bn[l]` là một [lớp chuẩn hoá theo lô (batch normalisation)](concept:batch-normalization) ở dạng *đem ra dùng*, không phải ở dạng khi huấn luyện (*Batch Normalisation, by Hand and in a Deep Network*). Mỗi kênh có bốn số: hệ số nhân $\gamma$, độ dịch $\beta$, cùng trung bình động (running mean) $\mu$ và phương sai động (running variance) $\sigma^2$ mà lớp này đã ghi lại trong lúc backbone được huấn luyện. Với một giá trị $z$ của một kênh:
 
 $$\mathrm{bn}(z) = \gamma \, \frac{z - \mu}{\sqrt{\sigma^2 + 10^{-5}}} + \beta$$
 

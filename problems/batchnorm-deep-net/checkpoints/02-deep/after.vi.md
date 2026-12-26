@@ -4,7 +4,7 @@ Có thêm lớp của bạn, vẫn hai mươi phép tích chập ấy giờ họ
 
 ![Đầu ra của mỗi lớp khác nhau bao nhiêu giữa ảnh này với ảnh khác, trước bước huấn luyện đầu tiên.](figure:spread)
 
-Khi huấn luyện, lớp này đặt lại độ lớn của mỗi kênh sau từng phép tích chập. Trọng số ban đầu tốt hơn, chẳng hạn khởi tạo He (He initialisation), cũng cho độ lớn phù hợp, nhưng chỉ một lần: sau đó quá trình huấn luyện thay đổi các trọng số, và không còn gì giữ độ lớn ấy lại. Với khởi tạo He, mạng thường đạt trong 8 trên 9 lần chạy khi tốc độ học (learning rate) cao nhất là 0.003, 4 trên 9 lần với 0.01, và không lần nào với 0.03. Có lớp của bạn, cả chín lần đều đạt ở mỗi tốc độ đó.
+Khi huấn luyện, lớp này đặt lại độ lớn của mỗi kênh sau từng phép tích chập. Trọng số ban đầu tốt hơn, chẳng hạn [khởi tạo He (He initialisation)](concept:weight-initialization), cũng cho độ lớn phù hợp, nhưng chỉ một lần: sau đó quá trình huấn luyện thay đổi các trọng số, và không còn gì giữ độ lớn ấy lại. Với khởi tạo He, mạng thường đạt trong 8 trên 9 lần chạy khi tốc độ học (learning rate) cao nhất là 0.003, 4 trên 9 lần với 0.01, và không lần nào với 0.03. Có lớp của bạn, cả chín lần đều đạt ở mỗi tốc độ đó.
 
 ## Gập lớp vào mạng (folding)
 
