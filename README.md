@@ -56,6 +56,18 @@ A `check.py` that returns a third value `{"correct", "total", "need"}` makes the
 
 A problem may be a chain of checkpoints: `problems/<slug>/checkpoints/NN-name/`, each with a `checkpoint.md` (its brief), an optional `after.md` (pages shown once it is AC) and its own gen/ref/check files (format in the `judge/judge.py` docstring). `problem.md` is then an overview. The web runs one attempt per problem at a time (D-014): a walk through the pages of each checkpoint (brief, submit, result, after) that opens the next checkpoint once the previous one is AC, and ends as AC, as the last verdict on the checkpoint where the user finished it, or as unfinished. A `kind: predictions` checkpoint offers its test inputs as a download and takes an `.npy` of outputs. A `kind: answer` checkpoint takes numbers, vectors and matrices typed into a form, exact forms such as `2/3` or `sqrt(2)/2` included (D-018, `judge/answers.py`). A problem with `variants.py` gives each attempt a version of its numbers and wording the learner has not had yet, and verify checks every version (F-011, `judge/templates.py`). A `kind: text` checkpoint takes a written answer, graded by an AI model against the checkpoint's public `rubric.md` (D-012, `judge/grader.py`); it needs `ai`, a machine with the API keys and a monthly budget (`web/.env.example`), and its verify grades `ref.md` and `wrong/wa_*.md` three times each (`LUNABITAT_WORKER_CAPS=ai uv run --env-file web/.env judge/judge.py verify <slug>`). `needs: [gpu]` sends a checkpoint to a GPU machine, and `verify` and `envs` skip it on machines without one (`LUNABITAT_WORKER_CAPS=gpu uv run judge/judge.py verify <slug>` on the desktop). The Pi's service needs `BODY_SIZE_LIMIT=70M` for uploads (in `deploy/lunabitat.service.in`).
 
+## Other ways of answering (D-031)
+
+The formats are in the docstrings of `judge/judge.py` and `judge/answers.py`; in short:
+
+- **On a figure**: `on_<field>: name` and `within_<field>: distance` in the frontmatter of an answer checkpoint; `figures.py` returns `draw.Handles`, points to drag or arrows to turn, each judged by itself.
+- **Lines to mark**: `marks_<field>: name`; `figures.py` returns the text, the field is the list of line numbers, judged all together.
+- **Edit in place**: `base.py` and `max_changed_lines: N`; the editor starts from the program, and only N of its lines may change (`judge/edits.py`).
+- **Break a solution**: `solve()` returns the input; `program.py` is the program to break, shown word for word on the page and run by `check.py`.
+- **Turn by turn**: `system.py` holds a hidden system; `solve(..., act)` plays many games against it.
+- **A score in a unit**: `check.py` returns `{"value", "unit", "better", "pass"}`; the page shows it with the learner's best.
+- `selfcheck.py` lets `verify` hold a page to claims that no test sees.
+
 ## Libraries per problem
 
 A problem may allow extra libraries with `libraries: [opencv]` in its frontmatter. Each name is a dependency group in `pyproject.toml`; versions are pinned by `uv.lock`. Solutions (and the reference solution) run in an environment with numpy plus exactly those groups, synced by uv from the lock into `.cache/envs/` and made read-only, so a library that is not allowed cannot be imported. The `torch` group takes CUDA 13.2 wheels from PyTorch's own index (about 5.6 GB once installed); only a machine that judges `needs: [gpu]` problems ever builds it.
