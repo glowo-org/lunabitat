@@ -5,7 +5,7 @@ title: What comes next, in order
 summary: The CV problems are all short (PR 67); of the twelve ideas the owner took for the first two new blocks, all are finished (PR 68) and wait for the owner's judgement (D-029).
 level: tech
 status: active
-links: [W-017, D-024, D-028, D-029, D-030, F-004]
+links: [W-017, W-029, D-024, D-028, D-029, D-030, F-004]
 updated: 2026-12-26
 ---
 The one place for the order. The owner chose it on 2026-12-26 (D-029, A) and moved the CV problems forward the same day. Tell the owner which brief is used before each batch; ask before pushing. At most 3 agents at once, one reviewer at a time.
@@ -19,7 +19,7 @@ The one place for the order. The owner chose it on 2026-12-26 (D-029, A) and mov
    - **Learnt, for `compose.md` and the reviews** (needs the owner's yes): a checkpoint that asks for two things is two checkpoints; "≈" only before a rounded number; no large number with a comma, the form does not read it; a field label that can be read in two ways; a claim about the field looked up; the time limit of code tried on the Pi (through ssh, from stdin, no file written); a test at the very edge of a promise is written as a literal, never computed: `10.0 ** -30` is one rounding below `1e-30` on some processors, which stopped `how-far-a-line-holds` on CI and nowhere else.
    - The briefs for Shorts still speak of vision and linear algebra alone, as does "Tie it to vision" in `shorts/README.md`: to propose when their turn comes.
    - Open: a field that reads formulas (planned in D-018). Without it a typed difference quotient passes as a derivative at a point, so each such step also asks for something that needs the rule.
-5. **New forms of problems** (the owner, 2026-12-26: a session of its own, beside this one; the same evening: they are still thinking about it and will say). It touches `judge/` and `web/`, so it works in a git worktree of its own, on a branch cut from `claude/first-new-blocks` (which changes `judge/draw.py`, `judge/templates.py`, `judge/judge.py`), never in this folder. The dev database `lunabitat_dev` holds one queue of submissions: a second dev web would judge this session's submissions with its own files, and the other way round, so it needs a port and a database of its own, or `LUNABITAT_WORKER=off` and no submissions.
+5. **New forms of problems** (the owner, 2026-12-26: a session of its own, beside this one; the same evening: decided, D-031 and D-032, plan and pilots in W-029). It touches `judge/` and `web/`, so it works in a git worktree of its own, on a branch cut from `claude/first-new-blocks` (which changes `judge/draw.py`, `judge/templates.py`, `judge/judge.py`), never in this folder. The dev database `lunabitat_dev` holds one queue of submissions: a second dev web would judge this session's submissions with its own files, and the other way round, so it needs a port and a database of its own, or `LUNABITAT_WORKER=off` and no submissions.
 6. **Small jobs done** (the owner, 2026-12-26, evening), on the branch `claude/small-fixes`: the backup lives on `pop-desk` (D-009); small faults in twelve older problems; shared helpers in `judge/draw.py`; seven concepts with their links on nine pages (`receptive-field` waits for a page that names it). The ideas for `gradients-and-descent` and `random-variables` were offered and not answered: do not start them without the owner's word.
 7. **More Shorts** (W-017) for what the owner learns next, while the others wait.
 

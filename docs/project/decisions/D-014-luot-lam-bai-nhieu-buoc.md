@@ -6,7 +6,7 @@ summary: Đề chỉ còn tổng quan; mỗi lượt làm là một chuỗi tran
 level: owner
 status: accepted
 area: web
-links: [D-011, M-006, F-002]
+links: [D-011, M-006, F-002, D-032]
 updated: 2026-12-15
 ---
 **Problem**: Bài nhiều nấc (D-011) coi mỗi checkpoint là một lần nộp riêng, và phần giới thiệu kể trước cái mới của nấc sau. Lịch sử không cho biết một lượt làm tới đâu.
@@ -23,3 +23,5 @@ updated: 2026-12-15
 **Owner chọn**: A (2026-11-26).
 
 **Bạn chỉnh** (2026-12-15): tổng quan chỉ là lời mở đầu (bối cảnh, mục tiêu, điều cần biết trước khi bắt đầu), không kể có những nấc nào hay mỗi nấc nộp gì; trang đề cũng không liệt kê các nấc. Người học khám phá từng nấc khi làm.
+
+**Bạn chỉnh** (2026-12-26): bài có các bước dựa vào nhau thì nộp lại được bước đã qua (D-032).
