@@ -9,7 +9,8 @@ def _spread(rng, n, low, high):
 
 def tests():
     rng = np.random.default_rng(1400)
-    decades = 10.0 ** np.arange(-30, 3)
+    # written out, not 10.0 ** k: on some processors numpy's power is one rounding below 1e-30, and the smallest size promised is 1e-30
+    decades = np.array([float(f"1e{k}") for k in range(-30, 3)])
     t = [
         # 0: the Example of the statement; 1: twelve words of an answer after one small training step
         np.array([1.0, -1.0, 0.1, 0.0]),
@@ -37,5 +38,6 @@ def tests():
     t.append(_spread(rng, 1_000_000, -30, np.log10(700)))
     for u in t:  # what the statement promises
         size = np.abs(u[u != 0])
-        assert u.dtype == np.float64 and 1 <= u.size <= 10**6 and (size >= 1e-30).all() and (size <= 700).all()
+        assert u.dtype == np.float64 and 1 <= u.size <= 10**6, f"{u.dtype}, {u.size} values"
+        assert (size >= 1e-30).all() and (size <= 700).all(), f"sizes from {size.min()!r} to {size.max()!r}"
     return [{"u": u} for u in t]

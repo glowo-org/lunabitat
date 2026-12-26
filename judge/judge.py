@@ -1171,7 +1171,7 @@ def _verify_one(slug: str, k: int) -> bool:
         ok &= res["verdict"] == "AC"
         samples(slug, k)  # a drawing or sample bug fails verification too
     except Exception as e:  # noqa: BLE001
-        print(f"{name}: ERROR {e}")
+        print(f"{name}: ERROR {type(e).__name__}: {e}")
         return False
     for wrong in sorted((problem["dir"] / "wrong").glob("*.py")) if (problem["dir"] / "wrong").is_dir() else []:
         want = wrong.name.split("_", 1)[0].upper()
