@@ -13,7 +13,7 @@
 	);
 
 	const pct = (x: number) => `${Math.floor(x * 100)}%`;
-	const ms = (t: number | null) => (t === null ? '' : `${Math.round(t * 1000)} ms`);
+	const ms = (t: number | null | undefined) => (t == null ? '' : `${Math.round(t * 1000)} ms`); // a run that broke off has none
 </script>
 
 <div class="summary">
