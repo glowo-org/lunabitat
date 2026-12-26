@@ -30,7 +30,7 @@
 			· <a href="/problem/{s.slug}/attempt/{s.attempt_id}">attempt {s.attempt_id}</a>
 		{/if}
 	</p>
-	<RunResult {s} machines={data.machines} />
+	<RunResult {s} machines={data.machines} best={data.best} />
 </div>
 
 {#if data.uploadName !== null}

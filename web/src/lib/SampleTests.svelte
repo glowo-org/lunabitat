@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { markText, scoreText } from '$lib/score';
 	import Visuals from '$lib/Visuals.svelte';
 	import type { Samples } from '$lib/types';
 
@@ -17,7 +18,6 @@
 		entry: string;
 	} = $props();
 
-	const pct = (x: number) => `${Math.floor(x * 100)}%`;
 </script>
 
 <section class="samples">
@@ -28,8 +28,8 @@
 		{#if found}
 			{#if found.reference}
 				<p class="scored">
-					Scored: each test passes when at least {pct(found.reference.need)} of its items are right. The reference
-					solution scores {pct(found.reference.score)} ({found.reference.correct}/{found.reference.total}) over all tests.
+					Scored: to pass, {markText(found.reference)}. The reference solution scores {scoreText(found.reference)}{#if 'correct' in found.reference}
+						({found.reference.correct}/{found.reference.total}) over all tests{/if}.
 				</p>
 			{/if}
 			{#if found.inputs}

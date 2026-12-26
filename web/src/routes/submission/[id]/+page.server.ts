@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { requireUser } from '$lib/server/guard';
 import { getProblem } from '$lib/server/problems';
-import { getSubmission, onlineWorkers } from '$lib/server/submissions';
+import { getSubmission, onlineWorkers, personalBest } from '$lib/server/submissions';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
@@ -14,5 +14,5 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	const machines = s.verdict === 'QUEUED' || s.verdict === 'RUNNING' ? await onlineWorkers() : [];
 	const step = problem?.checkpoints?.length ? problem.checkpoints[s.checkpoint ?? 0] : undefined;
 	const stepTitle = step ? `Checkpoint ${step.index + 1}: ${step.title}` : null;
-	return { ...found, title: problem?.title ?? s.slug, stepTitle, machines };
+	return { ...found, title: problem?.title ?? s.slug, stepTitle, machines, best: await personalBest(user.id, s) };
 };

@@ -7,7 +7,7 @@ import { contentLang } from '$lib/server/lang';
 import { mentionsFor } from '$lib/server/mentions';
 import { getPage, getProblem, getSamples, localize, needsPage, starterCode, withPage } from '$lib/server/problems';
 import type { ContentLang } from '$lib/types';
-import { getSubmission, onlineWorkers, solvedSlugs } from '$lib/server/submissions';
+import { getSubmission, onlineWorkers, personalBest, solvedSlugs } from '$lib/server/submissions';
 import type { Actions, PageServerLoad } from './$types';
 
 /** The attempt (D-014), the user's own, at a multi-step problem. */
@@ -74,6 +74,7 @@ export const load: PageServerLoad = async ({ params, locals, url, cookies }) => 
 						})
 				: null,
 		latest,
+		best: latest ? await personalBest(user.id, latest) : null,
 		machines: pending ? await onlineWorkers() : [],
 		// Every submission of this checkpoint (result page), or the last one of each (summary).
 		runs: page.kind === 'summary' ? problem.checkpoints!.map((_, j) => runs.filter((r) => (r.checkpoint ?? 0) === j).at(-1) ?? null) : [],

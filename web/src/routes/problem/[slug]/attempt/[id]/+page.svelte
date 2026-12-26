@@ -149,7 +149,7 @@
 					<a href="?p={data.index}">Change your answer and submit again</a>.
 				{/if}
 			</p>
-			<RunResult s={data.latest} machines={data.machines} />
+			<RunResult s={data.latest} machines={data.machines} best={data.best} />
 			{#if data.regrade !== null && data.step}
 				<form method="POST" action="?/submit" class="regrade">
 					<input type="hidden" name="checkpoint" value={data.step.index} />

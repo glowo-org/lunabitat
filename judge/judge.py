@@ -46,7 +46,10 @@ A problem lives in problems/<slug>/:
     check.py     optional: check(expected, got, args) -> (ok, message) or (ok, message, score);
                  default compares arrays. A score {"correct": k, "total": n, "need": fraction}
                  makes the problem scored (F-009): every test is run and the result reports
-                 correct / total over all tests; AC still means every test reached `need`
+                 correct / total over all tests; AC still means every test reached `need`.
+                 A score in a unit of its own (D-031): {"value": 14, "unit": "sweeps", "better":
+                 "higher" or "lower", "pass": 13}; the result reports the mean over the tests
+                 beside the verdict, and check() says itself, with ok, whether the mark was reached
     visual.py    optional: render(args, expected, got, v) -> rows, how to draw a test (judge/visual.py)
     figures.py   optional: one function per figure of the pages, f(p) -> a drawing (judge/draw.py, D-020);
                  p is the variant's parameters, None on the overview or without variants. A page
@@ -462,9 +465,9 @@ def _prepare(problem: dict) -> tuple[Path, int, list[float]]:
     scores = [check(i)[1] for i in range(len(tests))]
     if any(scores):
         meta["reference"] = _total_score(scores)
-        if meta["reference"]["score"] < meta["reference"]["need"]:
+        if not _reached(meta["reference"]):
             shutil.rmtree(folder)
-            raise RuntimeError(f"reference solution of {problem['slug']} scores {meta['reference']['score']:.1%}, below the pass mark")
+            raise RuntimeError(f"reference solution of {problem['slug']} scores{_score_text({'score': meta['reference']})}, short of the pass mark")
     meta_file.write_text(json.dumps(meta))
     return folder, len(tests), times
 
@@ -519,11 +522,30 @@ def sample_indices(problem: dict, n: int) -> list[int]:
     return [i for i in picked if 0 <= i < n]
 
 
+BETTER = ("higher", "lower")
+
+
 def _total_score(scores: list[dict | None]) -> dict:
+    """One score for all tests: items right out of all (F-009), or the mean of a measured value (D-031)."""
     scored = [s for s in scores if s]
+    if any("value" in s for s in scored):
+        first = scored[0]
+        if any({k: s.get(k) for k in ("unit", "better", "pass")} != {k: first.get(k) for k in ("unit", "better", "pass")} for s in scored):
+            raise ValueError("every test of a problem scores in the same unit, direction and pass mark")
+        if first["better"] not in BETTER or not str(first["unit"]).strip():
+            raise ValueError(f"a score in a unit needs `unit` and `better`: {' or '.join(BETTER)}")
+        value = sum(float(s["value"]) for s in scored) / len(scored)
+        return {"value": value, "unit": str(first["unit"]), "better": first["better"], "pass": float(first["pass"])}
     correct = sum(int(s["correct"]) for s in scored)
     total = sum(int(s["total"]) for s in scored)
     return {"score": correct / total if total else 0.0, "correct": correct, "total": total, "need": max(float(s["need"]) for s in scored)}
+
+
+def _reached(score: dict) -> bool:
+    """Whether a total score reaches its pass mark."""
+    if "value" in score:
+        return score["value"] >= score["pass"] if score["better"] == "higher" else score["value"] <= score["pass"]
+    return score["score"] >= score["need"]
 
 
 # ---------------------------------------------------------------- running
@@ -1269,7 +1291,12 @@ def _verify_answer(slug: str, k: int, problem: dict) -> bool:
 
 
 def _score_text(res: dict) -> str:
-    return f" {res['score']['score']:.0%}/{res['score']['need']:.0%}" if "score" in res else ""
+    s = res.get("score")
+    if not s:
+        return ""
+    if "value" in s:
+        return f" {s['value']:.6g} {s['unit']} ({'at least' if s['better'] == 'higher' else 'at most'} {s['pass']:.6g})"
+    return f" {s['score']:.0%}/{s['need']:.0%}"
 
 
 def build_envs(prune: bool) -> int:

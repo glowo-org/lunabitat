@@ -2,9 +2,10 @@
 	import Verdict from '$lib/Verdict.svelte';
 	import Visuals from '$lib/Visuals.svelte';
 	import { graderLabel } from '$lib/graders';
-	import type { Submission } from '$lib/types';
+	import { markText, scoreText } from '$lib/score';
+	import type { Score, Submission } from '$lib/types';
 
-	let { s, machines = [] }: { s: Submission; machines?: { name: string; caps: string[] }[] } = $props();
+	let { s, machines = [], best = null }: { s: Submission; machines?: { name: string; caps: string[] }[]; best?: Score | null } = $props();
 
 	// A queued submission that no machine online can take (e.g. it needs a GPU and the desktop is off).
 	let missing = $derived(
@@ -31,7 +32,11 @@
 	{#if s.verdict === 'AC' && !s.feedback}
 		<p class="muted">Passed all {s.n_tests} tests.</p>
 	{/if}
-	{#if s.score && s.feedback?.fields}
+	{#if s.score && 'value' in s.score}
+		<p>
+			Score <strong>{scoreText(s.score)}</strong>; to pass: {markText(s.score)}.{#if best}{' '}Your best: <strong>{scoreText(best)}</strong>.{/if}
+		</p>
+	{:else if s.score && s.feedback?.fields}
 		<p><strong>{s.score.correct} of {s.score.total} answers right</strong>; every box must be right.</p>
 	{:else if s.score && s.feedback}
 		<p>
@@ -79,7 +84,7 @@
 {:else if s.tests?.length}
 	<table class="grid tests">
 		<thead>
-			<tr><th>Test</th><th>Result</th><th>Time</th><th>Memory</th>{#if s.score}<th>Right</th>{/if}</tr>
+			<tr><th>Test</th><th>Result</th><th>Time</th><th>Memory</th>{#if s.score}<th>{'value' in s.score ? 'Score' : 'Right'}</th>{/if}</tr>
 		</thead>
 		<tbody>
 			{#each s.tests as t (t.test)}
@@ -88,7 +93,7 @@
 					<td class={t.verdict === 'OK' ? 'ok' : 'bad'}>{t.verdict}</td>
 					<td>{ms(t.time)}</td>
 					<td>{t.mem ? `${Math.round(t.mem)} MB` : ''}</td>
-					{#if s.score}<td>{t.score ? `${t.score.correct}/${t.score.total}` : ''}</td>{/if}
+					{#if s.score}<td>{t.score ? ('value' in t.score ? scoreText(t.score) : `${t.score.correct}/${t.score.total}`) : ''}</td>{/if}
 				</tr>
 			{/each}
 		</tbody>
