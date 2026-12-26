@@ -2,7 +2,7 @@
 id: W-026
 kind: work
 title: What comes next, in order
-summary: The CV problems are all short (PR 67); of the twelve ideas the owner took for the first two new blocks, all are finished on a local branch and wait for the owner's judgement and their word on the push (D-029).
+summary: The CV problems are all short (PR 67); of the twelve ideas the owner took for the first two new blocks, all are finished (PR 68) and wait for the owner's judgement (D-029).
 level: tech
 status: active
 links: [W-017, D-024, D-028, D-029, D-030, F-004]
@@ -13,8 +13,8 @@ The one place for the order. The owner chose it on 2026-12-26 (D-029, A) and mov
 1. and 2. **Done** (PR 66, 2026-12-26): the new maps, the bank moved to them, the roadmap page, no tiers, the migration of what was answered. Drafts and the table from the old skills to the new: `data/drafts/maps-2/final/` (git-ignored).
 3. **Done** (PR 67, 2026-12-26): every CV problem is short, with a figure, concepts and Vietnamese (`warp-affine` has figures and Vietnamese from before, not shortened); five tests mended.
 4. **Problems for the first new blocks** (which ones: D-024; every problem must fit the owner's card of 16 GB: small models from nothing, larger ones only tuned in part). Ideas for the two trial blocks are in, and the owner took **all twelve** (2026-12-26): `data/drafts/ideas-1/ideas.md` (git-ignored; its prompt `brief.md` beside it).
-   - **Finished, all twelve** (2026-12-26), in both languages, with hints on the ten practice problems, on the branch `claude/first-new-blocks` (local, not pushed): `contrast-is-a-slope` 800, `what-one-pixel-costs` 1000, `sure-and-wrong` 1100, `when-to-stop` 1200, `how-far-a-line-holds` 1400 (three answer steps and one of code; judge and web both take it), `derivatives-gate` 1300; `one-token-at-a-time` 800, `what-a-flag-is-worth` 1000, `which-machine-pays` 1200, `when-both-cameras-miss` 1200, `worlds-that-fit` 1400 (code), `events-gate` 1200. The first two are approved by the owner.
-   - **Waits for the owner**: their judgement of the ten, the rating of `worlds-that-fit`, the push and the PR. After the merge: the compose and gate prompts of this batch into `problems/briefs/`, once the ten are approved. State and every prompt: `data/drafts/compose-1/agents.txt`.
+   - **Finished, all twelve** (2026-12-26), in both languages, with hints on the ten practice problems, PR 68: `contrast-is-a-slope` 800, `what-one-pixel-costs` 1000, `sure-and-wrong` 1100, `when-to-stop` 1200, `how-far-a-line-holds` 1400 (three answer steps and one of code; judge and web both take it), `derivatives-gate` 1300; `one-token-at-a-time` 800, `what-a-flag-is-worth` 1000, `which-machine-pays` 1200, `when-both-cameras-miss` 1200, `worlds-that-fit` 1400 (code), `events-gate` 1200. The first two are approved by the owner.
+   - **Waits for the owner**: the merge of PR 68, their judgement of the ten, the rating of `worlds-that-fit`. Then: the compose and gate prompts of this batch into `problems/briefs/`, once the ten are approved. State and every prompt: `data/drafts/compose-1/agents.txt`.
    - **To tell the owner with the ten**: steps split because a page taught two things: `contrast-is-a-slope` 3 to 4, `what-one-pixel-costs` 4 to 5, `sure-and-wrong` 4 to 5, `when-to-stop` 3 to 4, `which-machine-pays` 3 to 4; the reviewer of `worlds-that-fit` would rate it 1300 and not 1400 (the owner's pick stands).
    - **Learnt, for `compose.md` and the reviews** (needs the owner's yes): a checkpoint that asks for two things is two checkpoints; "≈" only before a rounded number; no large number with a comma, the form does not read it; a field label that can be read in two ways; a claim about the field looked up; the time limit of code tried on the Pi (through ssh, from stdin, no file written).
    - The briefs for Shorts still speak of vision and linear algebra alone, as does "Tie it to vision" in `shorts/README.md`: to propose when their turn comes.
