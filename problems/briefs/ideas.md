@@ -32,7 +32,11 @@ For each problem give:
 - the 2–3 nearest existing problems and what makes this one different;
 - the variant plan: what varies, how the numbers stay small and exact for hand work, and which modes there are;
 - what the figures would draw, and whether a widget helps. Briefs draw only the givens, and a gate brief never has a widget;
-- risks: a field that could be guessed, a figure that could leak the answer, a wrong method that would still pass (and the wrong answer that catches it).
+- risks: a field that could be guessed, a figure that could leak the answer, a wrong method that would still pass (and the wrong answer that catches it);
+- its goal: what it trains (solve, find a fault, break a solution, judge a claim, diagnose and improve a model);
+- its format: how the learner answers, and why this serves the goal better than code or typed numbers would. Never a format for its own sake;
+- its setting: from zero, or in the middle of a project. In the middle of a project, say what has been done, which results are at hand, how they can be produced by a run that is really made, and the one near goal;
+- its time: a problem that costs somebody much time although they master its skill is not a good problem (the owner, 2026-12-26). Say on what somebody fluent spends the time; the format takes away what is not thought.
 
 For each gate, give one checkpoint per skill, each naming its skill, and say which practice problem each checkpoint sends the learner back to.
 

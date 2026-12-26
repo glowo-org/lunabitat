@@ -4,10 +4,10 @@ kind: decision
 title: Các dòng thêm vào lời giao đã duyệt
 summary: Những bài học từ các đợt trước, gom lại một chỗ để bạn duyệt một lần; dòng nào bạn đồng ý mới được đưa vào problems/briefs.
 level: owner
-status: proposed
+status: accepted
 area: problems
 links: [M-007, D-031]
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 **Problem**: Mỗi đợt rút ra vài điều, nhưng chúng nằm rải trong ghi chú nên đợt sau dễ bị bỏ quên.
 
@@ -34,3 +34,5 @@ Gợi ý:
 - B. Chỉ thêm những số bạn chọn.
 
 **Recommendation**: A. Dòng 1 là nguyên tắc của bạn; các dòng còn lại đều từ lỗi đã gặp thật.
+
+**Bạn chọn**: A, cả chín dòng (2026-12-27).
