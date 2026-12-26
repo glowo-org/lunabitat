@@ -2,7 +2,7 @@
 id: W-026
 kind: work
 title: What comes next, in order
-summary: The CV problems are all short (PR 67); of the twelve ideas the owner took for the first two new blocks, two are composed as a trial and wait for the owner's judgement (D-029).
+summary: The CV problems are all short (PR 67); of the twelve ideas the owner took for the first two new blocks, two are composed and approved, the other ten are under way (D-029).
 level: tech
 status: active
 links: [W-017, D-024, D-028, D-029, D-030, F-004]
@@ -15,7 +15,7 @@ The one place for the order. The owner chose it on 2026-12-26 (D-029, A) and mov
 4. **Problems for the first new blocks** (which ones: D-024; every problem must fit the owner's card of 16 GB: small models from nothing, larger ones only tuned in part). Ideas for the two trial blocks are in, and the owner took **all twelve** (2026-12-26), a few composed first for the owner to judge: `data/drafts/ideas-1/ideas.md` (git-ignored; its prompt `brief.md` beside it).
    - `derivatives`: contrast-is-a-slope 800, what-one-pixel-costs 1000, sure-and-wrong 1100, when-to-stop 1200, how-far-a-line-holds 1400 (three answer steps and one of code: tried on a toy, the judge takes it; the web not tried), derivatives-gate 1300.
    - `events-and-conditioning`: one-token-at-a-time 800, what-a-flag-is-worth 1000, which-machine-pays 1200, when-both-cameras-miss 1200, worlds-that-fit 1400 (code, written last), events-gate 1200.
-   - **Trial of composing, done, waits for the owner's judgement** (branch `claude/first-new-blocks`; the owner, 2026-12-26): `contrast-is-a-slope` and `one-token-at-a-time`, with the wording the owner approved that day: `data/drafts/compose-1/compose.md`, `changes.diff` against `problems/briefs/compose.md`. What changed: the three destinations in place of vision, who the learner is, four lessons of the last batches; the rule on openings in `problems/AUTHORING.md` with it. When the owner has approved the two problems, the new wording goes into `problems/briefs/` and the other ten follow. `contrast-is-a-slope` has four steps where the idea had three: the reviewer split the last, two lessons on one page. State: `data/drafts/compose-1/agents.txt`.
+   - **Composed and approved** (2026-12-26): `contrast-is-a-slope` (four steps where the idea had three) and `one-token-at-a-time`; the wording is in `problems/briefs/` now. **Under way** on the branch `claude/first-new-blocks`: the other ten, at most three agents at once, the gates and `worlds-that-fit` last. State: `data/drafts/compose-1/agents.txt`.
    - The concepts the later problems need: the rules of differentiation, e^x and ln, the sigmoid, conditional probability, Bayes' rule. `ideas.md` and the briefs for Shorts still speak of vision and linear algebra alone, as does "Tie it to vision" in `shorts/README.md`: to propose when their turn comes.
    - Open: a field that reads formulas (planned in D-018). Without it a typed difference quotient passes as a derivative at a point, so each such step also asks for something that needs the rule.
 5. **More Shorts** (W-017) for what the owner learns next, while the others wait.
