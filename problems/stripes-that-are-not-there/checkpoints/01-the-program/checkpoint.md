@@ -52,3 +52,10 @@ The error of a small pixel, a pixel of the small picture, is how far it is from 
 - **Damage**: the mean error everywhere else. At most **4** passes. The program as it is has 0.
 
 Every picture must pass both. Your score is the false stripes of the worst picture: the lower, the better. The outermost small pixels of the picture and of every striped cloth do not count.
+
+<!-- hints -->
+Which pixels of the striped cloth get into `small`?
+
+<!-- hint -->
+The pixels that `small` leaves out: where can you still reach them?
+<!-- /hints -->

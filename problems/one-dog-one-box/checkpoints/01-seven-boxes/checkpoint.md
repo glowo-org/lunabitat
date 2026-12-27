@@ -29,3 +29,10 @@ A box that claims a dog is a **find**. A box that claims no dog is a **false ala
 The same list waits on the submit page. Mark the lines of all false alarms there, and leave the finds unmarked.
 
 The marks are judged together: you pass if you mark every false alarm and no find. The IoUs are rounded to two decimals, but none is so close to 1/2 that the rounding matters.
+
+<!-- hints -->
+Cross out a dog's column once a box claims it?
+
+<!-- hint -->
+A box's highest IoU is crossed out. What is left on its line?
+<!-- /hints -->

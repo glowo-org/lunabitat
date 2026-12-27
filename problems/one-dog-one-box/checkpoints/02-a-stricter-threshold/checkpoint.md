@@ -22,3 +22,7 @@ The rule is the same, with 3/4 in place of 1/2: a box claims the free dog with t
 Mark the lines of all false alarms at the threshold 3/4.
 
 Again the marks are judged together: you pass if you mark every false alarm and no find. No IoU is so close to 3/4 that the rounding matters.
+
+<!-- hints -->
+Which dogs are free again at 3/4?
+<!-- /hints -->

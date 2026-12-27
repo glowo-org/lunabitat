@@ -53,3 +53,13 @@ Bài đạt khi khoảng cách của bạn lệch trung bình không quá 0.6 m:
 $$
 \frac{1}{400} \sum_{i=1}^{400} \bigl| \text{khoảng cách của bạn}_i - \text{khoảng cách thật}_i \bigr| \le 0.6
 $$
+
+<!-- hints -->
+Vẽ 600 sai số ra. Có nhóm nào đứng tách riêng không?
+
+<!-- hint -->
+Các hộp có sai số trên 0: cột nào làm chúng khác các hộp còn lại?
+
+<!-- hint -->
+Hai hộp cao bằng nhau, mỗi nhóm một hộp: đáng ra khoảng cách của chúng có khác nhau không?
+<!-- /hints -->

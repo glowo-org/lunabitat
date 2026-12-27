@@ -16,3 +16,10 @@ Các nhãn có sai số gần 0 (xanh dương) thì ổn. Tất cả các nhãn 
 ## Cần nộp
 
 Con số dùng để chia các nhãn này. Bạn có thể tính nó từ dữ liệu: đáp án lệch không quá 2% so với con số chính xác thì đạt.
+
+<!-- hints -->
+Với $c$ đúng, một nhãn cam đáng ra phải là bao nhiêu?
+
+<!-- hint -->
+Mọi nhãn cam có cho ra cùng một con số không?
+<!-- /hints -->

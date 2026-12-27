@@ -26,3 +26,10 @@ Hộp nhận được một con chó là một **phát hiện đúng**. Hộp kh
 Danh sách này có sẵn trên trang nộp bài. Ở đó, hãy đánh dấu dòng của mọi hộp báo nhầm, và để nguyên các phát hiện đúng.
 
 Các dấu được chấm chung một lần: bạn đạt nếu đánh dấu mọi hộp báo nhầm và không đánh dấu phát hiện đúng nào. Các IoU được làm tròn đến hai chữ số thập phân, nhưng không số nào gần 1/2 đến mức việc làm tròn ảnh hưởng đến kết quả.
+
+<!-- hints -->
+Chó nào đã được nhận thì gạch cột của nó đi?
+
+<!-- hint -->
+IoU cao nhất của một hộp đã bị gạch. Trên dòng đó còn lại gì?
+<!-- /hints -->

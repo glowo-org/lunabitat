@@ -19,3 +19,7 @@ Quy tắc vẫn vậy, chỉ thay 1/2 bằng 3/4: trong những con chó chưa �
 Đánh dấu dòng của mọi hộp báo nhầm ở ngưỡng 3/4.
 
 Các dấu lại được chấm chung một lần: bạn đạt nếu đánh dấu mọi hộp báo nhầm và không đánh dấu phát hiện đúng nào. Không IoU nào gần 3/4 đến mức việc làm tròn ảnh hưởng đến kết quả.
+
+<!-- hints -->
+Lên ngưỡng 3/4, những con chó nào trở lại thành chưa được nhận?
+<!-- /hints -->

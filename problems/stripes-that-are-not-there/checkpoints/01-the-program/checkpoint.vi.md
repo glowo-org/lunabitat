@@ -47,3 +47,10 @@ Sai số của một điểm ảnh nhỏ, tức là một điểm ảnh của �
 - **Hư hại (damage)**: sai số trung bình ở mọi chỗ còn lại. Nhiều nhất **4** thì đạt. Với chương trình khi chưa sửa, nó là 0.
 
 Ảnh nào cũng phải đạt cả hai. Điểm của bạn là con số sọc giả của ảnh tệ nhất: càng thấp càng tốt. Các điểm ảnh nhỏ ngoài cùng của bức ảnh và của mỗi mảnh vải kẻ sọc không được tính.
+
+<!-- hints -->
+Những điểm ảnh nào của mảnh vải kẻ sọc lọt được vào `small`?
+
+<!-- hint -->
+Những điểm ảnh mà `small` bỏ qua: còn tìm được chúng ở đâu?
+<!-- /hints -->

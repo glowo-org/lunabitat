@@ -19,3 +19,10 @@ Which labels are they, and what happened to them? The number will tell you.
 ## What to submit
 
 The number by which these labels have to be divided. You may work it out from the data: an answer within 2% of the exact number passes.
+
+<!-- hints -->
+With the right $c$, how large should an orange label be?
+
+<!-- hint -->
+Do all orange labels give the same number?
+<!-- /hints -->

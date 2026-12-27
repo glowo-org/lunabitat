@@ -54,3 +54,13 @@ You pass when your distances are at most 0.6 m off on average:
 $$
 \frac{1}{400} \sum_{i=1}^{400} \bigl| \text{your distance}_i - \text{true distance}_i \bigr| \le 0.6
 $$
+
+<!-- hints -->
+Plot the 600 errors. Do some of them stand apart?
+
+<!-- hint -->
+The boxes with errors above 0: which column sets them apart?
+
+<!-- hint -->
+Two boxes of the same height, one from each group: should their distances differ?
+<!-- /hints -->
