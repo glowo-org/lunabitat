@@ -6,7 +6,7 @@ summary: 278 short questions, on 41 skills of the new maps; next, Opus writes fo
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021, W-026]
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 **Goal**: F-012 option A. Serves F-005. Rules and who does what: `shorts/README.md`; format: `judge/shorts.py`; prompts: `problems/briefs/shorts-*.md`; page `/shorts`, proof sheet `/dev/shorts`; memory rules M-009.
 
@@ -17,7 +17,7 @@ updated: 2026-12-26
 - A skill with a concept of its name in `concepts/` needs no `_summary.py`: now also `cross-product`, `elimination`, `matrix-inverse`, `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`.
 - The skills have the names of the new maps (D-027) since 2026-12-26; a question that moved keeps its numbers by `SEED`.
 
-**Trial with the new goals** (the owner, 2026-12-26: GPT is to thicken the bank with the new formats): 16 questions for GPT-6.2 Sol, four per skill for `broadcasting`, `confusion-matrix`, `convolution-2d`, `non-maximum-suppression`: break it, judge a claim, the next step, one change. The kinds there are (`choice`, `multi`) hold them, so `main` is enough. Prompt: `data/drafts/shorts/brief-gpt-6.2-sol-4.md`, beside the earlier ones that were sent to GPT (git-ignored; into `problems/briefs/` once the owner approves the result). GPT pushes `gpt/shorts-find-judge-repair`; then hints, review and second reader here, as always. A question answered on a figure (`Handles`) would be a new kind in `judge/shorts.py`: not built.
+**Trial with the new goals** (the owner, 2026-12-26: GPT is to thicken the bank with the new formats): 16 questions for GPT-6.2 Sol, four per skill for `broadcasting`, `confusion-matrix`, `convolution-2d`, `non-maximum-suppression`: break it, judge a claim, the next step, one change. The kinds there are (`choice`, `multi`) hold them, so `main` is enough. Prompt: `data/drafts/shorts/brief-gpt-6.2-sol-4.md`, beside the earlier ones that were sent to GPT (git-ignored; into `problems/briefs/` once the owner approves the result). GPT pushed `gpt/shorts-find-judge-repair` (2026-12-27, sixteen questions, no error but the missing hints); merged locally into `claude/new-formats`; hints, review and second reader are under way (`data/drafts/shorts-gpt-4/`). A question answered on a figure (`Handles`) would be a new kind in `judge/shorts.py`: not built.
 
 **Models** (the owner, 2026-12-23): author and summaries Opus 5.6, high; who answers first and writes the hints Sonnet 5.6, high; reviewer and second reader Opus 5.6, xhigh. One agent, one job, one after the other. The page names only the model that wrote a question.
 
