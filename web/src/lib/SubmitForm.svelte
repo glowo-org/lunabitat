@@ -248,13 +248,18 @@
 					<input class="cell" name="f:{f.name}" value={prefill(f.name)} autocomplete="off" spellcheck="false" />
 				{:else}
 					{@const cols = f.shape.length === 1 ? 1 : f.shape[1]}
-					<div class="matrix" style="grid-template-columns: repeat({cols}, 6.5rem)">
+					<div class="matrix" class:named={f.rows || f.columns} style="grid-template-columns: {f.rows ? 'auto ' : ''}repeat({cols}, 6.5rem)">
+						{#if f.columns}
+							{#if f.rows}<span></span>{/if}
+							{#each f.columns as name, j (j)}<span class="name">{name}</span>{/each}
+						{/if}
 						{#each range(f.shape[0]) as i (i)}
+							{#if f.rows}<span class="name row">{f.rows[i]}</span>{/if}
 							{#if f.shape.length === 1}
-								<input class="cell" name="f:{f.name}:{i}" value={prefill(f.name, i)} autocomplete="off" spellcheck="false" />
+								<input class="cell" name="f:{f.name}:{i}" aria-label={f.rows?.[i]} value={prefill(f.name, i)} autocomplete="off" spellcheck="false" />
 							{:else}
 								{#each range(cols) as j (j)}
-									<input class="cell" name="f:{f.name}:{i}:{j}" value={prefill(f.name, i, j)} autocomplete="off" spellcheck="false" />
+									<input class="cell" name="f:{f.name}:{i}:{j}" aria-label={[f.rows?.[i], f.columns?.[j]].filter(Boolean).join(', ') || undefined} value={prefill(f.name, i, j)} autocomplete="off" spellcheck="false" />
 								{/each}
 							{/if}
 						{/each}
@@ -327,6 +332,18 @@
 		border-left: 2px solid var(--muted);
 		border-right: 2px solid var(--muted);
 		border-radius: 6px;
+	}
+	.matrix.named {
+		align-items: center;
+		padding-inline: 0;
+		border: none;
+	}
+	.name {
+		font-size: 0.9em;
+		color: var(--muted);
+	}
+	.name.row {
+		padding-right: 0.6rem;
 	}
 	.cell {
 		width: 6.5rem;

@@ -67,6 +67,9 @@ export type AnswerField = {
 	label: string;
 	labelHtml?: string;
 	shape: number[] | null;
+	/** Names in front of the rows and above the columns of boxes, if the problem gives them. */
+	rows?: string[];
+	columns?: string[];
 	up_to: 'sign' | 'scale' | 'order' | 'span' | null;
 	tolerance: number;
 	/** Answered on a figure (D-031): the things to place, one per entry, and how near each has to be. */

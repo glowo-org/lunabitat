@@ -197,7 +197,8 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
 
 def _value(v: str):
     if v.startswith("[") and v.endswith("]"):
-        return [_value(x.strip()) for x in v[1:-1].split(",") if x.strip()]
+        # a comma inside quotes belongs to its entry
+        return [_value(x.strip()) for x in re.findall(r"""\s*("[^"]*"|'[^']*'|[^,]+)""", v[1:-1]) if x.strip()]
     if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
         return v[1:-1]
     for cast in (int, float):
@@ -980,7 +981,10 @@ def _judge_answer(problem: dict, file: Path, variant: int | None) -> dict:
         got = answers.read_submission(file.read_text(encoding="utf8", errors="replace"), specs)
     except answers.AnswerError as e:
         return {"verdict": "WA", "detail": f"the answer cannot be read: {e}", "tests": [], "n_tests": 1}
-    expected = _from_theirs(problem, p, got, expected)
+    try:
+        expected = _from_theirs(problem, p, got, expected)
+    except answers.AnswerError as e:  # answers.Refused: it breaks a rule that the page states
+        return {"verdict": "WA", "detail": f"not a valid answer: {e}", "tests": [], "n_tests": 1}
     rows = []
     for f in specs:
         ok, hint = answers.compare(expected[f["name"]], got[f["name"]], f)

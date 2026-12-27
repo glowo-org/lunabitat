@@ -63,7 +63,7 @@ The formats are in the docstrings of `judge/judge.py` and `judge/answers.py`; in
 - **On a figure**: `on_<field>: name` and `within_<field>: distance` in the frontmatter of an answer checkpoint; `figures.py` returns `draw.Handles`, points to drag or arrows to turn, each judged by itself.
 - **Lines to mark**: `marks_<field>: name`; `figures.py` returns the text, the field is the list of line numbers, judged all together.
 - **Edit in place**: `base.py` and `max_changed_lines: N`; the editor starts from the program, and only N of its lines may change (`judge/edits.py`).
-- **Break a solution**: `solve()` returns the input; `program.py` is the program to break, shown word for word on the page and run by `check.py`.
+- **Break a solution**: `solve()` returns the input; `program.py` is the program to break, shown word for word on the page and run by `check.py`. Where the input is a few numbers, it is typed into a form: `ref.py` judges what was typed (`answer(p, got)`), and `answers.Refused` tells why one is no input at all.
 - **Turn by turn**: `system.py` holds a hidden system; `solve(..., act)` plays many games against it.
 - **A score in a unit**: `check.py` returns `{"value", "unit", "better", "pass"}`; the page shows it with the learner's best.
 - `selfcheck.py` lets `verify` hold a page to claims that no test sees.

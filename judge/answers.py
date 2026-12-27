@@ -4,10 +4,13 @@ A checkpoint folder holds ref.py and wrong/wa_*.py, each defining `answer(p) -> 
 per field (a number, a list for a vector, a list of rows for a matrix), computed from the variant's
 parameters `p` (F-011; `{}` for a problem without variants). ref.py's may be `answer(p, got=None)`: it is
 then called again with what the learner sent, for answers that go on from the learner's own, such as a
-walk judged step by step. The checkpoint's frontmatter may set:
+walk judged step by step, or for any table that keeps some rules. It may then `raise answers.Refused("...")` for
+an answer that is none, such as a test on five pages where twenty are asked: the learner reads the reason. The checkpoint's frontmatter may set:
 
     fields: [x, P]          the fields in the order the form shows them (default: ref's order)
     label_x: "..."          markdown shown before the field (default `$x$`); may use the variant's parameters
+    label_P_rows: [...]     names in front of the rows of boxes, and label_P_columns: [...] above the columns, plain
+                            words, as many as there are; a translation lays its own over them, like label_P
     up_to_P: scale          compare up to sign, scale, order (a set of numbers) or span (one vector per
                             row; any basis of the same subspace passes)
     shape_P: free           do not show the expected shape: the learner types rows (needed when the
@@ -53,6 +56,10 @@ _UNARY = {ast.UAdd: operator.pos, ast.USub: operator.neg}
 
 class AnswerError(ValueError):
     """An entry or a submission that cannot be read; the message is for the learner."""
+
+
+class Refused(AnswerError):
+    """An answer that breaks a rule the page states; raised by ref.py, the message is for the learner."""
 
 
 def evaluate(text: str) -> float:
@@ -123,6 +130,11 @@ def field_specs(meta: dict, expected: dict, render=lambda s: s, handles=None, li
         spec = {"name": name, "label": render(str(meta.get(f"label_{name}", f"${name}$"))),
                 "shape": None if free else list(a.shape), "up_to": up_to,
                 "tolerance": float(meta.get("tolerance", DEFAULT_TOLERANCE))}
+        for side, k in (("rows", 0), ("columns", 1)):
+            if (given := meta.get(f"label_{name}_{side}")) is not None:
+                if spec["shape"] is None or len(spec["shape"]) <= k or not isinstance(given, list) or len(given) != spec["shape"][k]:
+                    raise ValueError(f"label_{name}_{side} is a list with one name for each of the {side} of boxes")
+                spec[side] = [render(str(w)) for w in given]
         if meta.get(f"on_{name}"):
             spec.update(_on_figure(meta, name, a, up_to or free, render, handles))
         elif meta.get(f"marks_{name}"):
