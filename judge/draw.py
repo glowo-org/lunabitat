@@ -1407,6 +1407,8 @@ class Graph(Plane):
     def histogram(self, edges, counts, color: str = "blue", opacity: float = 0.35):
         """Columns that stand on 0 and touch: `counts[k]` over the stretch from `edges[k]` to `edges[k + 1]`."""
         for x0, x1, c in zip(edges, edges[1:], counts):
+            if not (self.y0 <= c <= self.y1 and self.x0 <= x0 <= x1 <= self.x1):
+                raise ValueError(f"the column from {x0:g} to {x1:g}, {c:g} high, leaves the frame")
             (left, top), (right, base) = self.px((x0, max(c, 0))), self.px((x1, min(c, 0)))
             self._rect(left, top, right, base, color, opacity, stroke=color, width=1)
         return self
