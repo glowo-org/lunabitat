@@ -1,0 +1,66 @@
+"""Repair the denominator of a class IoU computed from a confusion matrix."""
+KIND = "choice"
+SECONDS = 27
+COMPOSER = "GPT-6.2 Sol"
+ALSO = ["segmentation-metrics"]
+
+
+def make(rng):
+    c = int(rng.integers(2))
+    hit, extra = [(1, 3), (2, 3), (2, 6), (3, 7)][int(rng.integers(4))]
+    miss = int(rng.integers(extra + 1))
+    overshot = bool(rng.integers(2))
+    other = 2 if hit == 1 else 1
+    table = [[0, 0], [0, 0]]
+    table[c][c], table[1 - c][1 - c] = hit, other
+    table[c][1 - c], table[1 - c][c] = miss, extra - miss
+    code = "hit = M[c, c]\nn = M[c].sum() + M[:, c].sum()"
+    if overshot:
+        code += " - 2 * hit"
+    code += "\niou = hit / n"
+    n = 2 * hit + extra - (2 * hit if overshot else 0)
+    target = hit + extra
+    changes = {"n - hit": n - hit, "n + hit": n + hit, "n - M[1-c, 1-c]": n - other}
+    right, = [expr for expr, count in changes.items() if count == target]
+    return {"c": c, "table": table, "code": code, "n": n, "hit": hit, "target": target, "iou": hit / target,
+            "right": right, "opposite": "n - hit" if overshot else "n + hit",
+            "overshot": overshot}
+
+
+def check(p):
+    import numpy as np
+
+    table, c = np.array(p["table"]), p["c"]
+    pixels = [(i, j) for i, row in enumerate(table)
+              for j, count in enumerate(row) for _ in range(count)]
+    true = {k for k, (i, _) in enumerate(pixels) if i == c}
+    pred = {k for k, (_, j) in enumerate(pixels) if j == c}
+    want = len(true & pred) / len(true | pred)
+
+    def run(code):
+        scope = {"M": table, "c": c}
+        exec(code, scope)
+        return scope["iou"]
+
+    assert len(true | pred) == p["target"] and want == p["iou"]
+    assert run(p["code"]) != want
+    for denom in (p["right"], p["opposite"], "n - M[1-c, 1-c]"):
+        code = p["code"].replace("hit / n", f"hit / ({denom})")
+        assert (run(code) == want) == (denom == p["right"])
+
+
+ASK = {
+    "en": "`M` (true rows, predicted columns): ${{ table | tex }}$. IoU for `c = {{ c }}` is too {% if overshot %}high{% else %}low{% endif %}. Replace the denominator `n` with what?\n\n```python\n{{ code }}\n```",
+    "vi": "Hàng là lớp thật, cột là dự đoán: `M` là ${{ table | tex }}$. IoU của lớp `c = {{ c }}` ra {% if overshot %}quá cao{% else %}quá thấp{% endif %}. Nên thay mẫu số `n` bằng gì?\n\n```python\n{{ code }}\n```",
+}
+RIGHT = "`{{ right }}`"
+WRONG = [
+    ("`{{ opposite }}`", {"en": "{% if overshot %}That removes a count that has already been removed twice.{% else %}That adds the correct pixels for a third time.{% endif %}",
+                          "vi": "{% if overshot %}Cách đó lại trừ số điểm ảnh đã bị trừ hai lần.{% else %}Cách đó cộng số điểm ảnh đúng thêm lần thứ ba.{% endif %}"}),
+    ("`n - M[1-c, 1-c]`", {"en": "Correct predictions of the other class are outside both this row and this column.",
+                          "vi": "Các dự đoán đúng của lớp kia nằm ngoài cả hàng lẫn cột đang xét."}),
+]
+WHY = {
+    "en": "The row and column both count the same {{ hit }} correct pixels. Count those once in the union: change {{ n }} to {{ target }} to get IoU {{ iou | num }}.",
+    "vi": "Cả hàng lẫn cột đều đếm cùng {{ hit }} điểm ảnh đoán đúng. Phần hợp chỉ đếm chúng một lần: đổi {{ n }} thành {{ target }} thì IoU bằng {{ iou | num }}.",
+}
