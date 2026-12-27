@@ -51,3 +51,7 @@ WHY = {
     "en": "Reversing the sort puts index 1 first on the tie at {{ right.scores[0] }}. IoU {{ right.iou }} exceeds {{ t }}, so the code keeps box 1 when it should keep box 0.",
     "vi": "Đảo thứ tự xếp đưa hộp 1 lên trước khi cả hai cùng được {{ right.scores[0] }} điểm. IoU {{ right.iou }} vượt {{ t }}, nên mã giữ hộp 1 trong khi phải giữ hộp 0.",
 }
+HINTS = [
+    {"en": "Reversed order: what happens to equal scores?", "vi": "Đảo thứ tự thì hai hộp bằng điểm ra sao?"},
+    {"en": "When does it matter which box comes first?", "vi": "Khi nào việc hộp nào đứng trước mới ảnh hưởng đến kết quả?"},
+]

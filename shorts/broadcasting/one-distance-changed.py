@@ -57,3 +57,7 @@ WHY = {
     "en": "In column {{ j }} (counting from 0), one distance goes from {{ first }} to {{ last }} and the other stays {{ steady }}. Both entries could have been computed again.",
     "vi": "Ở cột {{ j }} (đếm từ 0), một khoảng cách đổi từ {{ first }} thành {{ last }}, khoảng cách kia vẫn là {{ steady }}. Cả hai ô đều có thể đã được tính lại.",
 }
+HINTS = [
+    {"en": "Which column belongs to the moved centre?", "vi": "Cột nào là của tâm vừa dời chỗ?"},
+    {"en": "A centre moves, a distance stays: possible?", "vi": "Tâm dời chỗ mà một khoảng cách không đổi: có thể không?"},
+]

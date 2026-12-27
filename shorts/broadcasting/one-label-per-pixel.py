@@ -49,3 +49,7 @@ WHY = {
     "en": "The {{ k }} centres run along axis {{ axis }} of `d`. Take the index of the smallest distance along that axis to get {{ n }} labels.",
     "vi": "{{ k }} tâm nằm dọc theo trục {{ axis }} của `d`. Lấy chỉ số của khoảng cách nhỏ nhất theo trục đó để được {{ n }} nhãn.",
 }
+HINTS = [
+    {"en": "Which axis of `d` runs over the centres?", "vi": "Trục nào của `d` chạy theo các tâm?"},
+    {"en": "`argmin(axis)`: which axis is gone afterwards?", "vi": "`argmin(axis)`: sau đó trục nào biến mất?"},
+]

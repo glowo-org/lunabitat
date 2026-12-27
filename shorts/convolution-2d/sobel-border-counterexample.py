@@ -49,3 +49,7 @@ WHY = {
     "en": "At this border the outside row should copy {{ right[y] }}, but `np.pad(I, 1)` inserts 0. The code gives {{ got }} instead of {{ want }}.",
     "vi": "Ở biên này, hàng ngoài ảnh phải chép giá trị {{ right[y] }}, nhưng `np.pad(I, 1)` chèn số 0. Kết quả ra {{ got }}, trong khi đúng là {{ want }}.",
 }
+HINTS = [
+    {"en": "What does `np.pad` fill in by default?", "vi": "Mặc định `np.pad` đệm giá trị gì?"},
+    {"en": "Which row of the window lies outside `I`?", "vi": "Hàng nào của cửa sổ nằm ngoài ảnh `I`?"},
+]

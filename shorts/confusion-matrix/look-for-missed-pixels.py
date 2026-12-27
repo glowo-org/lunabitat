@@ -59,3 +59,6 @@ WHY = {
     "en": "Column {{ label }} already sums to 0. Among the {{ n }} pixels, every one counted in row {{ label }} is a miss.",
     "vi": "Tổng cột {{ label }} đã biết là 0. Trong {{ n }} điểm ảnh, cứ điểm nào được đếm ở hàng {{ label }} thì điểm đó bị bỏ sót.",
 }
+HINTS = [
+    {"en": "Where is a missed class {{ label }} pixel counted?", "vi": "Điểm ảnh lớp {{ label }} bị bỏ sót thì được đếm ở đâu?"},
+]

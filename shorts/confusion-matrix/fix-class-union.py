@@ -64,3 +64,7 @@ WHY = {
     "en": "The row and column both count the same {{ hit }} correct pixels. Count those once in the union: change {{ n }} to {{ target }} to get IoU {{ iou | num }}.",
     "vi": "Cả hàng lẫn cột đều đếm cùng {{ hit }} điểm ảnh đoán đúng. Phần hợp chỉ đếm chúng một lần: đổi {{ n }} thành {{ target }} thì IoU bằng {{ iou | num }}.",
 }
+HINTS = [
+    {"en": "Which pixels make up the union?", "vi": "Phần hợp gồm những điểm ảnh nào?"},
+    {"en": "How many times does `n` count the `hit` pixels?", "vi": "`n` đếm các điểm ảnh `hit` mấy lần?"},
+]

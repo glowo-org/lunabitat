@@ -56,3 +56,7 @@ WHY = {
     "en": "The two matching minima are copied into both rows. That gives `out[{{ i }}, {{ j }}] = {{ got }}`, but that pair needs {{ want }}.",
     "vi": "Hai giá trị nhỏ nhất của các cặp cùng chỉ số được chép vào cả hai hàng. Ô `out[{{ i }}, {{ j }}]` nhận {{ got }}, trong khi cặp đó cần {{ want }}.",
 }
+HINTS = [
+    {"en": "What shape is `np.minimum(a, b)`?", "vi": "`np.minimum(a, b)` có kích thước thế nào?"},
+    {"en": "`out` gets two equal rows. Should it?", "vi": "Hai hàng của `out` luôn giống nhau. Có đúng phải thế không?"},
+]

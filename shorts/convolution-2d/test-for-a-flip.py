@@ -56,3 +56,7 @@ WHY = {
     "en": "The nonzero weight meets different pixels on the two ends of the row. Without a flip you get {{ direct }}, and with a flip you get {{ flipped }}.",
     "vi": "Trọng số khác 0 gặp hai giá trị khác nhau ở hai đầu hàng. Không lật thì ra {{ direct }}, còn lật thì ra {{ flipped }}.",
 }
+HINTS = [
+    {"en": "What does a flip do to the kernel’s row?", "vi": "Lật kernel thì hàng giữa của nó thành ra sao?"},
+    {"en": "Is an asymmetric kernel enough on its own?", "vi": "Chỉ cần kernel không đối xứng là đủ chưa?"},
+]

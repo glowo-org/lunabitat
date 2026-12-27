@@ -72,3 +72,6 @@ WHY = {
     "en": "Box 0 removes box 1 because {{ ab }} > {{ t }}. Box 2 overlaps the kept box 0 by only {{ ac }}, so it stays even though box 1 overlaps it by {{ bc }}.",
     "vi": "Hộp 0 loại hộp 1 vì {{ ab }} > {{ t }}. Hộp 2 chỉ chồng lên hộp 0 đã giữ với IoU {{ ac }}, nên vẫn ở lại dù IoU với hộp 1 là {{ bc }}.",
 }
+HINTS = [
+    {"en": "Which boxes may remove other boxes?", "vi": "Những hộp nào được quyền loại hộp khác?"},
+]

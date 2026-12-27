@@ -54,3 +54,8 @@ WHY = {
     "en": "The people’s IoU {{ people }} is below {{ right }}, so both stay. The duplicate IoU {{ duplicate }} exceeds {{ right }}, so the weaker copy goes.",
     "vi": "IoU của hai hộp người là {{ people }}, thấp hơn {{ right }}, nên giữ cả hai. IoU của cặp hộp trùng là {{ duplicate }}, vượt {{ right }}, nên bỏ hộp điểm thấp hơn.",
 }
+HINTS = [
+    {"en": "When does NMS remove a box?", "vi": "Khi nào NMS loại một hộp?"},
+    {"en": "{% if duplicate in wrong %}And a pair exactly at the threshold?{% else %}Two IoUs: where must the threshold fall?{% endif %}",
+     "vi": "{% if duplicate in wrong %}Còn cặp có IoU đúng bằng ngưỡng thì sao?{% else %}Hai giá trị IoU: ngưỡng phải rơi vào đâu?{% endif %}"},
+]

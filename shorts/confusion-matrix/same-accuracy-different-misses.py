@@ -54,3 +54,6 @@ WHY = {
     "en": "{{ better }} gets 1 class {{ label }} pixel right and {{ worse }} gets 0. Both have {{ right_count }} of {{ total }} pixels right overall.",
     "vi": "{{ better }} đoán đúng 1 điểm ảnh lớp {{ label }}, còn {{ worse }} không đoán đúng điểm nào của lớp đó. Tính chung, cả hai đều đúng {{ right_count }} trên {{ total }} điểm ảnh.",
 }
+HINTS = [
+    {"en": "Which cells does accuracy add together?", "vi": "Độ chính xác cộng những ô nào lại với nhau?"},
+]

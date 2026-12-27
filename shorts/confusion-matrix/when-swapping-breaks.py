@@ -52,3 +52,7 @@ WHY = {
     "en": "True {{ i }} predicted as {{ j }} occurs {{ count }} times. The program puts that count in `M[{{ j }}, {{ i }}]` instead of `M[{{ i }}, {{ j }}]`.",
     "vi": "Lớp thật {{ i }} bị đoán thành {{ j }} đúng {{ count }} lần. Chương trình ghi số đếm vào `M[{{ j }}, {{ i }}]`, trong khi ô đúng là `M[{{ i }}, {{ j }}]`.",
 }
+HINTS = [
+    {"en": "`pred` or `truth`: which one picks the row?", "vi": "`pred` hay `truth` là chỉ số hàng?"},
+    {"en": "When does swapping rows with columns change nothing?", "vi": "Khi nào đổi hàng thành cột mà ma trận vẫn y như cũ?"},
+]

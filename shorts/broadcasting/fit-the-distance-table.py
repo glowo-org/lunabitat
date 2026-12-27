@@ -54,3 +54,7 @@ WHY = {
     "en": "Each pair uses three numbers before the sum ({{ tensor }} MB), then one ({{ table }} MB). Expanding the square lets you form the pair terms without the RGB axis.",
     "vi": "Mỗi cặp dùng ba số trước khi cộng ({{ tensor }} MB), sau đó còn một số ({{ table }} MB). Khai triển bình phương giúp tính các số hạng theo từng cặp mà không cần trục RGB.",
 }
+HINTS = [
+    {"en": "Which axis does the table no longer have?", "vi": "Mảng hiệu có trục nào mà bảng khoảng cách không có?"},
+    {"en": "A matrix product of pixels and centres: what shape?", "vi": "Nhân ma trận điểm ảnh với ma trận tâm thì ra kích thước nào?"},
+]

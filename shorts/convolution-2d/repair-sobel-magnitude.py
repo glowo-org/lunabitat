@@ -64,3 +64,6 @@ WHY = {
     "en": "Square the two responses before adding them, then take the square root: √(({{ gx }})² + ({{ gy }})²) = {{ want | num }}.",
     "vi": "Bình phương riêng từng đáp ứng rồi cộng lại và lấy căn: √(({{ gx }})² + ({{ gy }})²) = {{ want | num }}.",
 }
+HINTS = [
+    {"en": "`gx` and `gy`: two parts of one arrow.", "vi": "`gx` và `gy`: hai thành phần của cùng một mũi tên."},
+]

@@ -61,3 +61,7 @@ WHY = {
     "en": "Removal at {{ low }} means IoU is strictly above {{ low }}. Survival at {{ high }} means it is at most {{ high }}.",
     "vi": "Bị loại ở {{ low }} nghĩa là IoU phải lớn hơn {{ low }}. Được giữ ở {{ high }} nghĩa là IoU không vượt quá {{ high }}.",
 }
+HINTS = [
+    {"en": "Removed or kept: what does each say about IoU?", "vi": "Bị loại hay được giữ: mỗi kết quả nói gì về IoU?"},
+    {"en": "IoU equal to the threshold: what happens?", "vi": "IoU đúng bằng ngưỡng thì chuyện gì xảy ra?"},
+]

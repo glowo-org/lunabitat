@@ -66,3 +66,7 @@ WHY = {
     "en": "Zero padding gives {{ zero }} from the two inside rows. Copying the border gives {{ copy }} because the top kernel row also meets {{ level }}.",
     "vi": "Đệm 0 cho {{ zero }} từ hai hàng trong ảnh. Chép điểm ảnh biên cho {{ copy }} vì hàng trên của kernel cũng gặp giá trị {{ level }}.",
 }
+HINTS = [
+    {"en": "Which kernel row reads outside the image?", "vi": "Hàng nào của kernel đọc ra ngoài ảnh?"},
+    {"en": "Under each rule, what does that row add?", "vi": "Với mỗi cách đệm, hàng đó góp thêm bao nhiêu?"},
+]
