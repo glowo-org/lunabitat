@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 26
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -35,8 +36,8 @@ def check(p):
 
 
 ASK = {
-    "en": "RGB rows: `x` has {{ n }} pixels, `c` has {{ k }} centres. `label` gives one number. To get the nearest centre index per pixel, replace `d.argmin()` with what?\n\n```python\n{{ code }}\n```",
-    "vi": "Mỗi hàng là một bộ RGB. `x` có {{ n }} điểm ảnh, `c` có {{ k }} tâm. `label` chỉ cho một số. Muốn lấy chỉ số tâm gần nhất của từng điểm ảnh thì thay `d.argmin()` bằng gì?\n\n```python\n{{ code }}\n```",
+    "en": "Each row is an RGB colour: {{ n }} pixels in `x`, {{ k }} centres in `c`. `label` is one number, but each pixel needs the index of its nearest centre. Replace `d.argmin()` with what?\n\n```python\n{{ code }}\n```",
+    "vi": "Mỗi hàng là một màu RGB: `x` có {{ n }} điểm ảnh, `c` có {{ k }} tâm. `label` phải cho chỉ số tâm gần nhất của từng điểm ảnh, nhưng lại chỉ ra một số. Thay `d.argmin()` bằng gì?\n\n```python\n{{ code }}\n```",
 }
 RIGHT = "`d.argmin({{ axis }})`"
 WRONG = [

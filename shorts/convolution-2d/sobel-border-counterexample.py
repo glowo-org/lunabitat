@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 28
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["boundary-handling", "image-gradients"]
 
 GY = [[-1, -2, -1], [0, 0, 0], [1, 2, 1]]
@@ -35,8 +36,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Sobel `Gy` at ({{ y }}, 1), counting from 0, should use nearest border pixels outside the image. Options give the constant row values of the 3×3 image `I`. Which fails?\n\n```python\n{{ code }}\n```",
-    "vi": "Tính đáp ứng Sobel `Gy` tại ({{ y }}, 1), đếm từ 0. Ngoài ảnh lấy điểm ảnh biên gần nhất. Mỗi phương án cho giá trị của ba hàng đều màu trong ảnh `I` cỡ 3×3. Ảnh nào cho kết quả sai?\n\n```python\n{{ code }}\n```",
+    "en": "Sobel `Gy` at row {{ y }}, column 1 (from 0) must copy the nearest border pixels outside `I`. Options give each row’s value in the 3×3 image `I`, top first. Which makes `gy` wrong?\n\n```python\n{{ code }}\n```",
+    "vi": "Tính đáp ứng Sobel `Gy` tại hàng {{ y }}, cột 1 (đếm từ 0). Ngoài ảnh lấy điểm ảnh biên gần nhất. Mỗi phương án ghi giá trị ba hàng của ảnh `I` cỡ 3×3, từ trên xuống; mỗi hàng chỉ có một giá trị. Ảnh nào cho `gy` sai?\n\n```python\n{{ code }}\n```",
 }
 RIGHT = "`{{ right }}`"
 WRONG = [

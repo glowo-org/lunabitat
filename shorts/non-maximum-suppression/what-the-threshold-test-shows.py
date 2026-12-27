@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 24
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 LOW_OPEN = {"en": "{{ low }} < IoU ≤ {{ high }}", "vi": "{{ low }} < IoU ≤ {{ high }}"}
 HIGH_OPEN = {"en": "{{ low }} ≤ IoU < {{ high }}", "vi": "{{ low }} ≤ IoU < {{ high }}"}
@@ -47,8 +48,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Same two boxes in two NMS runs. The weaker one goes at threshold {{ low }} and stays at {{ high }}. “Its IoU with the stronger box is below {{ high }}.” What range do the runs show?",
-    "vi": "Chạy NMS hai lần trên cùng hai hộp. Hộp điểm thấp bị loại ở ngưỡng {{ low }} nhưng được giữ ở {{ high }}. “IoU với hộp điểm cao nhỏ hơn {{ high }}.” Hai lần chạy cho biết IoU nằm trong khoảng nào?",
+    "en": "NMS removes a box only when its IoU is above the threshold. Two runs on the same two boxes: the weaker one goes at {{ low }}, stays at {{ high }}. Somebody concludes: “Its IoU with the stronger box is below {{ high }}.” What range do the runs show?",
+    "vi": "NMS chỉ loại một hộp khi IoU lớn hơn ngưỡng. Chạy hai lần trên cùng hai hộp: hộp điểm thấp bị loại ở ngưỡng {{ low }} nhưng được giữ ở {{ high }}. Có người kết luận: “IoU với hộp điểm cao nhỏ hơn {{ high }}.” Hai lần chạy cho biết IoU nằm trong khoảng nào?",
 }
 RIGHT = {lang: "{% if right == 'low_open' %}" + LOW_OPEN[lang] + "{% endif %}" for lang in LOW_OPEN}
 WRONG = [

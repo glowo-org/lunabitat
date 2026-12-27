@@ -2,7 +2,7 @@
 KIND = "choice"
 SECONDS = 23
 COMPOSER = "GPT-6.2 Sol"
-ALSO = ["image-gradients"]
+REVIEWER = "Opus 5.6"
 
 GX = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]
 GY = [[-1, -2, -1], [0, 0, 0], [1, 2, 1]]
@@ -50,19 +50,19 @@ def check(p):
 
 
 ASK = {
-    "en": "`W` is a pixel window, `Gx` and `Gy` are the Sobel kernels. With responses {{ gx }} and {{ gy }}, magnitude `m` is wrong. What should replace its formula?\n\n```python\n{{ code }}\n```",
-    "vi": "`W` là cửa sổ điểm ảnh, `Gx` và `Gy` là hai kernel Sobel. Hai đáp ứng {{ gx }} và {{ gy }} cho độ lớn `m` sai. Nên dùng công thức nào cho `m`?\n\n```python\n{{ code }}\n```",
+    "en": "`W` is a pixel window, `Gx` and `Gy` are the Sobel kernels. With responses {{ gx }} and {{ gy }}, the gradient’s length `m` is wrong. What should replace its formula?\n\n```python\n{{ code }}\n```",
+    "vi": "`W` là cửa sổ điểm ảnh, `Gx` và `Gy` là hai kernel Sobel. Với hai đáp ứng {{ gx }} và {{ gy }}, độ dài `m` của gradient ra sai. Nên dùng công thức nào cho `m`?\n\n```python\n{{ code }}\n```",
 }
 RIGHT = "`{{ right }}`"
 WRONG = [
     ("`{{ wrong[%d] }}`" % i,
-     {"en": "{% if 'max' in wrong[" + str(i) + "] %}Taking the larger response discards the smaller one.{% elif ' + abs' in wrong[" + str(i) + "] %}Adding the absolute values counts both full lengths, rather than their combined length at right angles.{% else %}Adding the signed responses can cancel part of the edge before you take the absolute value.{% endif %}",
-      "vi": "{% if 'max' in wrong[" + str(i) + "] %}Lấy đáp ứng lớn hơn thì mất phần còn lại.{% elif ' + abs' in wrong[" + str(i) + "] %}Cộng hai giá trị tuyệt đối là cộng hai độ dài, trong khi chúng nằm theo hai hướng vuông góc.{% else %}Cộng hai đáp ứng có dấu có thể khiến chúng triệt tiêu một phần trước khi lấy trị tuyệt đối.{% endif %}"})
+     {"en": "{% if 'max' in wrong[" + str(i) + "] %}Taking the larger response discards the smaller one.{% elif ' + abs' in wrong[" + str(i) + "] %}That adds the two lengths as if they lay in one line, but they are at right angles.{% else %}Adding the signed responses can cancel part of the edge before you take the absolute value.{% endif %}",
+      "vi": "{% if 'max' in wrong[" + str(i) + "] %}Chỉ lấy đáp ứng lớn hơn thì bỏ mất đáp ứng kia.{% elif ' + abs' in wrong[" + str(i) + "] %}Cộng hai giá trị tuyệt đối là cộng hai độ dài, trong khi chúng nằm theo hai hướng vuông góc.{% else %}Cộng hai đáp ứng có dấu có thể khiến chúng triệt tiêu một phần trước khi lấy trị tuyệt đối.{% endif %}"})
     for i in range(2)
 ]
 WHY = {
-    "en": "Square the two responses before adding them, then take the square root: √(({{ gx }})² + ({{ gy }})²) = {{ want | num }}.",
-    "vi": "Bình phương riêng từng đáp ứng rồi cộng lại và lấy căn: √(({{ gx }})² + ({{ gy }})²) = {{ want | num }}.",
+    "en": r"Square the two responses before adding them, then take the square root: $\sqrt{ {{ '(%d)' % gx if gx < 0 else gx }}^2 + {{ '(%d)' % gy if gy < 0 else gy }}^2 } = {{ want | num }}$.",
+    "vi": r"Bình phương riêng từng đáp ứng rồi cộng lại và lấy căn: $\sqrt{ {{ '(%d)' % gx if gx < 0 else gx }}^2 + {{ '(%d)' % gy if gy < 0 else gy }}^2 } = {{ want | num }}$.",
 }
 HINTS = [
     {"en": "`gx` and `gy`: two parts of one arrow.", "vi": "`gx` và `gy`: hai thành phần của cùng một mũi tên."},

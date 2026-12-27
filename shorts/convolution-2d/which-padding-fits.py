@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 23
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["boundary-handling"]
 
 OPTIONS = {
@@ -10,10 +11,10 @@ OPTIONS = {
     "both": {"en": "Both padding rules fit.", "vi": "Cả hai cách đệm đều khớp."},
 }
 SLIPS = {
-    "zero": {"en": "Copying the border gives the observed value {{ seen }}, so zero padding is not required.",
-             "vi": "Chép điểm ảnh biên cũng giải thích được kết quả {{ seen }}, nên không nhất thiết phải đệm 0."},
-    "copy": {"en": "A zero outside row gives {{ zero }}, which fits the observed value.",
-             "vi": "Nếu hàng ngoài ảnh toàn 0 thì ra {{ zero }}, khớp với kết quả đã thấy."},
+    "zero": {"en": "{% if right == 'copy' %}With zeros outside, the result would be {{ zero }}, not {{ seen }}.{% else %}Copying the border gives {{ seen }} too, so the result does not rule it out.{% endif %}",
+             "vi": "{% if right == 'copy' %}Nếu ngoài ảnh toàn 0 thì kết quả là {{ zero }}, không phải {{ seen }}.{% else %}Chép điểm ảnh biên cũng ra {{ seen }}, nên kết quả này không loại được cách đó.{% endif %}"},
+    "copy": {"en": "{% if right == 'zero' %}With copied border pixels, the result would be {{ copy }}, not {{ seen }}.{% else %}Zeros outside give {{ seen }} too, so the result does not rule them out.{% endif %}",
+             "vi": "{% if right == 'zero' %}Nếu chép điểm ảnh biên thì kết quả là {{ copy }}, không phải {{ seen }}.{% else %}Đệm 0 cũng ra {{ seen }}, nên kết quả này không loại được cách đó.{% endif %}"},
     "both": {"en": "The two rules give different values here, {{ zero }} and {{ copy }}, and only one was observed.",
              "vi": "Ở đây hai cách cho hai giá trị khác nhau là {{ zero }} và {{ copy }}, mà chỉ thấy một giá trị."},
 }
@@ -51,8 +52,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Image pixels are all {{ level }}. Kernel row sums, top first: `{{ sums }}`. At the top edge away from corners, cross-correlation gives {{ seen }}. “It must copy border pixels.” Which padding fits?",
-    "vi": "Mọi điểm ảnh đều bằng {{ level }}. Tổng từng hàng của kernel, từ trên xuống: `{{ sums }}`. Tương quan chéo cho {{ seen }} ở biên trên, xa góc ảnh. “Chắc chắn là chép điểm ảnh biên.” Cách đệm nào khớp?",
+    "en": "Every image pixel is {{ level }}. Kernel row sums, top first: `{{ sums }}`. At the top edge, away from the corners, cross-correlation gives {{ seen }}. Somebody concludes: “It must copy border pixels.” Which padding fits?",
+    "vi": "Mọi điểm ảnh đều bằng {{ level }}. Tổng từng hàng của kernel, từ trên xuống: `{{ sums }}`. Tương quan chéo (cross-correlation) cho {{ seen }} ở biên trên, xa góc ảnh. Có người kết luận: “Chắc chắn là chép điểm ảnh biên.” Cách đệm nào khớp?",
 }
 RIGHT = {"en": "{{ options[right].en }}", "vi": "{{ options[right].vi }}"}
 WRONG = [
@@ -63,8 +64,8 @@ WRONG = [
     for i in range(2)
 ]
 WHY = {
-    "en": "Zero padding gives {{ zero }} from the two inside rows. Copying the border gives {{ copy }} because the top kernel row also meets {{ level }}.",
-    "vi": "Đệm 0 cho {{ zero }} từ hai hàng trong ảnh. Chép điểm ảnh biên cho {{ copy }} vì hàng trên của kernel cũng gặp giá trị {{ level }}.",
+    "en": "The two rows inside the image give {{ zero }}. The row outside adds nothing with zero padding, and {{ level }} × {{ '(%d)' % sums[0] if sums[0] < 0 else sums[0] }} = {{ level * sums[0] }} with copied pixels. So the two rules give {{ zero }} and {{ copy }}.",
+    "vi": "Hai hàng nằm trong ảnh cho {{ zero }}. Hàng nằm ngoài không góp gì nếu đệm 0, và góp {{ level }} × {{ '(%d)' % sums[0] if sums[0] < 0 else sums[0] }} = {{ level * sums[0] }} nếu chép điểm ảnh biên. Vậy hai cách cho {{ zero }} và {{ copy }}.",
 }
 HINTS = [
     {"en": "Which kernel row reads outside the image?", "vi": "Hàng nào của kernel đọc ra ngoài ảnh?"},

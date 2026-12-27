@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 26
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 CODE = 'i, j = np.argsort(scores, kind="stable")[::-1]\nkeep = [i] if iou > t else [i, j]'
 
@@ -35,8 +36,8 @@ def check(p):
 
 
 ASK = {
-    "en": "NMS at `t={{ t }}`. Ties favour box 0. Stable sorting preserves tie order. Which input keeps the wrong boxes? Ignore output order.\n\n```python\n{{ code }}\n```",
-    "vi": "NMS ở ngưỡng `t={{ t }}`. Khi bằng điểm, ưu tiên hộp 0. Phép xếp ổn định giữ nguyên thứ tự khi bằng điểm. Đầu vào nào giữ sai hộp? Bỏ qua thứ tự kết quả.\n\n```python\n{{ code }}\n```",
+    "en": "Two boxes, NMS at `t={{ t }}`. Ties go to box 0. Stable sorting keeps ties in index order. Which `scores` and IoU keep the wrong boxes? Ignore output order.\n\n```python\n{{ code }}\n```",
+    "vi": "NMS trên hai hộp, ngưỡng `t={{ t }}`. Khi bằng điểm, ưu tiên hộp 0. Phép xếp ổn định giữ các hộp bằng điểm theo thứ tự chỉ số. Với `scores` và IoU nào thì đoạn mã giữ sai hộp? Bỏ qua thứ tự kết quả.\n\n```python\n{{ code }}\n```",
 }
 RIGHT = "`{{ right.scores }}`, IoU {{ right.iou }}"
 WRONG = [
@@ -49,7 +50,7 @@ WRONG = [
 ]
 WHY = {
     "en": "Reversing the sort puts index 1 first on the tie at {{ right.scores[0] }}. IoU {{ right.iou }} exceeds {{ t }}, so the code keeps box 1 when it should keep box 0.",
-    "vi": "Đảo thứ tự xếp đưa hộp 1 lên trước khi cả hai cùng được {{ right.scores[0] }} điểm. IoU {{ right.iou }} vượt {{ t }}, nên mã giữ hộp 1 trong khi phải giữ hộp 0.",
+    "vi": "Đảo thứ tự xếp đưa hộp 1 lên trước khi cả hai cùng được {{ right.scores[0] }} điểm. IoU {{ right.iou }} vượt {{ t }}, nên đoạn mã giữ hộp 1 trong khi phải giữ hộp 0.",
 }
 HINTS = [
     {"en": "Reversed order: what happens to equal scores?", "vi": "Đảo thứ tự thì hai hộp bằng điểm ra sao?"},

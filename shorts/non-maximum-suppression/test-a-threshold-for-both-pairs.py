@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -40,8 +41,8 @@ def check(p):
 
 
 ASK = {
-    "en": "At {{ current }}, NMS {% if lost %}loses a person{% else %}leaves a duplicate{% endif %}. Two people’s boxes have IoU {{ people }}. A separate duplicate pair has IoU {{ duplicate }}. Which threshold keeps both people and drops the duplicate?",
-    "vi": "Ở ngưỡng {{ current }}, NMS {% if lost %}bỏ mất một người{% else %}để sót một hộp trùng{% endif %}. Hai hộp của hai người có IoU {{ people }}. Một cặp hộp trùng nằm riêng có IoU {{ duplicate }}. Ngưỡng nào giữ cả hai người và bỏ hộp trùng?",
+    "en": "At {{ current }}, NMS {% if lost %}loses a person{% else %}leaves a duplicate{% endif %}. Two people’s boxes have IoU {{ people }}. A separate duplicate pair has IoU {{ duplicate }}. NMS removes a box only when its IoU is above the threshold. Which threshold keeps both people and drops the duplicate?",
+    "vi": "Ở ngưỡng {{ current }}, NMS {% if lost %}bỏ mất một người{% else %}để sót một hộp trùng{% endif %}. Hai hộp của hai người có IoU {{ people }}. Một cặp hộp trùng nằm riêng có IoU {{ duplicate }}. NMS chỉ loại một hộp khi IoU lớn hơn ngưỡng. Ngưỡng nào giữ cả hai người và bỏ hộp trùng?",
 }
 RIGHT = "{{ right }}"
 WRONG = [
@@ -55,7 +56,7 @@ WHY = {
     "vi": "IoU của hai hộp người là {{ people }}, thấp hơn {{ right }}, nên giữ cả hai. IoU của cặp hộp trùng là {{ duplicate }}, vượt {{ right }}, nên bỏ hộp điểm thấp hơn.",
 }
 HINTS = [
-    {"en": "When does NMS remove a box?", "vi": "Khi nào NMS loại một hộp?"},
+    {"en": "Which of the two pairs should lose a box?", "vi": "Trong hai cặp, cặp nào phải mất một hộp?"},
     {"en": "{% if duplicate in wrong %}And a pair exactly at the threshold?{% else %}Two IoUs: where must the threshold fall?{% endif %}",
      "vi": "{% if duplicate in wrong %}Còn cặp có IoU đúng bằng ngưỡng thì sao?{% else %}Hai giá trị IoU: ngưỡng phải rơi vào đâu?{% endif %}"},
 ]

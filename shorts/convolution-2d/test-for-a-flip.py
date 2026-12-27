@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 27
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -40,14 +41,14 @@ def check(p):
 
 
 ASK = {
-    "en": "A filter passes tests with a symmetric kernel, but may flip weights. Which test at the window centre would reveal a flip? Each option gives the kernel’s middle row (other weights zero), then the window’s middle row.",
-    "vi": "Bộ lọc qua được các phép thử với kernel đối xứng, nhưng có thể đang lật trọng số. Thử cách nào ở tâm cửa sổ sẽ lộ lỗi? Mỗi phương án ghi hàng giữa của kernel (các trọng số khác bằng 0), rồi đến hàng giữa của cửa sổ.",
+    "en": "A filter passes its tests with a symmetric kernel, but it may flip the kernel by mistake. Which test, read at the window’s centre, would reveal that? Each option gives the kernel’s middle row (other weights zero), then the window’s middle row.",
+    "vi": "Bộ lọc qua được các phép thử với kernel đối xứng, nhưng có thể đang lật nhầm kernel. Phép thử nào, tính tại tâm cửa sổ, sẽ làm lộ lỗi đó? Mỗi phương án ghi hàng giữa của kernel (các trọng số khác bằng 0), rồi đến hàng giữa của cửa sổ.",
 }
 RIGHT = "`{{ right.k }}`, `{{ right.x }}`"
 WRONG = [
     ("`{{ wrong[0].k }}`, `{{ wrong[0].x }}`",
-     {"en": "The two end weights are equal, so the flip moves no different weight into place.",
-      "vi": "Hai trọng số ở hai đầu bằng nhau, nên lật kernel cũng không đổi trọng số ở vị trí nào."}),
+     {"en": "The two end weights are equal, so flipping the kernel changes nothing.",
+      "vi": "Hai trọng số ở hai đầu bằng nhau, nên lật xong kernel vẫn y như cũ."}),
     ("`{{ wrong[1].k }}`, `{{ wrong[1].x }}`",
      {"en": "The moved weight still sees the same pixel value at either end of the row.",
       "vi": "Trọng số đổi chỗ nhưng vẫn gặp cùng một giá trị điểm ảnh ở cả hai đầu hàng."}),

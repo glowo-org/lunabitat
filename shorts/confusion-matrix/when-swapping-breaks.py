@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 CODE = "M = np.zeros((3, 3), int)\nnp.add.at(M, (pred, truth), 1)"
 
@@ -9,7 +10,7 @@ CODE = "M = np.zeros((3, 3), int)\nnp.add.at(M, (pred, truth), 1)"
 def make(rng):
     a, b, c = rng.permutation(3).tolist()
     cases = [
-        [(a, b), (a, b), (c, c)],
+        [(a, b), (a, b) if rng.integers(2) else (a, a), (c, c)],
         [(a, b), (b, a), (c, c)],
         [(a, a), (b, b), (c, c)],
     ]
@@ -49,8 +50,8 @@ WRONG = [
       "vi": "Cả ba cặp đều có hai nhãn giống nhau, nên đổi chỗ hai chỉ số vẫn ra đúng ô trên đường chéo."}),
 ]
 WHY = {
-    "en": "True {{ i }} predicted as {{ j }} occurs {{ count }} times. The program puts that count in `M[{{ j }}, {{ i }}]` instead of `M[{{ i }}, {{ j }}]`.",
-    "vi": "Lớp thật {{ i }} bị đoán thành {{ j }} đúng {{ count }} lần. Chương trình ghi số đếm vào `M[{{ j }}, {{ i }}]`, trong khi ô đúng là `M[{{ i }}, {{ j }}]`.",
+    "en": "True {{ i }} predicted as {{ j }} occurs {% if count == 1 %}once, and true {{ j }} predicted as {{ i }} never{% else %}{{ count }} times{% endif %}. The program puts that count in `M[{{ j }}, {{ i }}]` instead of `M[{{ i }}, {{ j }}]`.",
+    "vi": "Lớp thật {{ i }} bị đoán thành {{ j }} xảy ra {{ count }} lần{% if count == 1 %}, còn chiều ngược lại thì không có lần nào{% endif %}. Chương trình ghi số đếm vào `M[{{ j }}, {{ i }}]`, trong khi ô đúng là `M[{{ i }}, {{ j }}]`.",
 }
 HINTS = [
     {"en": "`pred` or `truth`: which one picks the row?", "vi": "`pred` hay `truth` là chỉ số hàng?"},

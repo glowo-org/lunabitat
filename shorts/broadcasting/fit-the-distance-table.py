@@ -2,16 +2,17 @@
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
     n = int(rng.choice([10, 20, 25, 50]))
     k = int(rng.choice([100, 200, 250, 400]))
     table = n * k * 8 // 1000
-    budget = 2 * table
+    budget = 5 * table // 4
     approaches = {"expand": table, "swap": 3 * table, "float32": 3 * table // 2}
-    right, = [name for name, size in approaches.items() if size <= budget and name != "float32"]
-    return {"n": n, "k": k, "table": table, "budget": budget, "tensor": 3 * table, "right": right}
+    right, = [name for name, size in approaches.items() if size <= budget]
+    return {"n": n, "k": k, "table": table, "budget": budget, "tensor": 3 * table, "half": 3 * table // 2, "right": right}
 
 
 def check(p):
@@ -23,20 +24,19 @@ def check(p):
     expanded = (pixels ** 2).sum(1)[:, None] + (centres ** 2).sum(1) - 2 * (pixels @ centres.T)
     assert np.array_equal(expanded, direct)
 
-    pairs = p["n"] * 1000 * p["k"]
-    budget = p["budget"] * 1_000_000
-    # N × K numbers of 8 bytes fit once the RGB axis is gone.
-    assert p["right"] == "expand" and pairs * expanded.itemsize <= budget
-    # N × K × 3 numbers of 8 bytes exceed the limit in either axis order.
-    assert pairs * 3 * direct.itemsize > budget
-    # Four bytes per number would fit, but the required eight-byte type rules it out.
-    assert pairs * 3 * np.dtype(np.float32).itemsize <= budget
-    assert np.dtype(np.float32) != direct.dtype
+    n, k = p["n"] * 1000, p["k"]
+    # The largest array each change builds, from its shape and the bytes of one number.
+    largest = {"expand": ((n, 1), (1, k), np.float64), "swap": ((n, 3), (k, 1, 3), np.float64),
+               "float32": ((n, 1, 3), (k, 3), np.float32)}
+    size = {name: int(np.prod(np.broadcast_shapes(a, b))) * np.dtype(kind).itemsize
+            for name, (a, b, kind) in largest.items()}
+    assert [name for name in size if size[name] <= p["budget"] * 1_000_000] == [p["right"]]
+    assert size["swap"] == p["tensor"] * 1_000_000 and size["float32"] == p["half"] * 1_000_000
 
 
 ASK = {
-    "en": "Compare {{ n }},000 RGB pixels with {{ k }} centres in float64. The squared-distance table fits. The array of RGB differences exceeds the {{ budget }} MB limit. What should you change first?",
-    "vi": "So {{ n }} nghìn điểm ảnh RGB với {{ k }} tâm bằng float64. Bảng khoảng cách bình phương vừa bộ nhớ, còn mảng hiệu theo ba kênh vượt giới hạn {{ budget }} MB. Nên đổi gì trước?",
+    "en": "Compare {{ n }},000 pixels with {{ k }} centres, all RGB colours in float64. The table of squared distances fits the {{ budget }} MB limit, but the array of RGB differences takes {{ tensor }} MB. Which change keeps every array within the limit?",
+    "vi": "So {{ n }} nghìn điểm ảnh với {{ k }} tâm, tất cả là màu RGB ở float64. Bảng khoảng cách bình phương vừa giới hạn {{ budget }} MB, nhưng mảng hiệu theo ba kênh chiếm {{ tensor }} MB. Đổi gì thì mọi mảng đều vừa giới hạn?",
 }
 RIGHT = {
     "en": "{% if right == 'expand' %}Expand the square to avoid the RGB array.{% endif %}",
@@ -47,14 +47,14 @@ WRONG = [
      {"en": "Swapping axes leaves the same three differences per pair.",
       "vi": "Đổi trục xong, mỗi cặp vẫn có ba hiệu."}),
     ({"en": "Compute the RGB differences in float32.", "vi": "Tính các hiệu RGB bằng float32."},
-     {"en": "Four bytes per number would save space, but these differences must be float64.",
-      "vi": "Bốn byte mỗi số sẽ bớt tốn chỗ, nhưng các hiệu phải tính bằng float64."}),
+     {"en": "Half of {{ tensor }} MB is {{ half }} MB, still over the limit.",
+      "vi": "Một nửa của {{ tensor }} MB là {{ half }} MB, vẫn vượt giới hạn."}),
 ]
 WHY = {
-    "en": "Each pair uses three numbers before the sum ({{ tensor }} MB), then one ({{ table }} MB). Expanding the square lets you form the pair terms without the RGB axis.",
-    "vi": "Mỗi cặp dùng ba số trước khi cộng ({{ tensor }} MB), sau đó còn một số ({{ table }} MB). Khai triển bình phương giúp tính các số hạng theo từng cặp mà không cần trục RGB.",
+    "en": r"The differences hold three numbers per pair ({{ tensor }} MB), the table only one ({{ table }} MB). In $\lVert x \rVert^2 - 2\,x \cdot c + \lVert c \rVert^2$ no term needs more than one number per pair.",
+    "vi": r"Mảng hiệu giữ ba số cho mỗi cặp ({{ tensor }} MB), bảng khoảng cách chỉ giữ một ({{ table }} MB). Trong $\lVert x \rVert^2 - 2\,x \cdot c + \lVert c \rVert^2$, không số hạng nào cần quá một số cho mỗi cặp.",
 }
 HINTS = [
-    {"en": "Which axis does the table no longer have?", "vi": "Mảng hiệu có trục nào mà bảng khoảng cách không có?"},
+    {"en": "Which axis do the differences have and the table does not?", "vi": "Mảng hiệu có trục nào mà bảng khoảng cách không có?"},
     {"en": "A matrix product of pixels and centres: what shape?", "vi": "Nhân ma trận điểm ảnh với ma trận tâm thì ra kích thước nào?"},
 ]

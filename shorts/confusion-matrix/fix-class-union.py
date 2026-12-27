@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 27
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 ALSO = ["segmentation-metrics"]
 
 
@@ -20,10 +21,12 @@ def make(rng):
     code += "\niou = hit / n"
     n = 2 * hit + extra - (2 * hit if overshot else 0)
     target = hit + extra
-    changes = {"n - hit": n - hit, "n + hit": n + hit, "n - M[1-c, 1-c]": n - other}
+    # the other class is added where n is too small and taken away where it is too large, so the sign tells nothing
+    outside = "n + M[1-c, 1-c]" if overshot else "n - M[1-c, 1-c]"
+    changes = {"n - hit": n - hit, "n + hit": n + hit, outside: n + other if overshot else n - other}
     right, = [expr for expr, count in changes.items() if count == target]
     return {"c": c, "table": table, "code": code, "n": n, "hit": hit, "target": target, "iou": hit / target,
-            "right": right, "opposite": "n - hit" if overshot else "n + hit",
+            "right": right, "outside": outside, "opposite": "n - hit" if overshot else "n + hit",
             "overshot": overshot}
 
 
@@ -44,20 +47,20 @@ def check(p):
 
     assert len(true | pred) == p["target"] and want == p["iou"]
     assert run(p["code"]) != want
-    for denom in (p["right"], p["opposite"], "n - M[1-c, 1-c]"):
+    for denom in (p["right"], p["opposite"], p["outside"]):
         code = p["code"].replace("hit / n", f"hit / ({denom})")
         assert (run(code) == want) == (denom == p["right"])
 
 
 ASK = {
-    "en": "`M` (true rows, predicted columns): ${{ table | tex }}$. IoU for `c = {{ c }}` is too {% if overshot %}high{% else %}low{% endif %}. Replace the denominator `n` with what?\n\n```python\n{{ code }}\n```",
+    "en": "Rows of `M` are true classes, columns predicted: ${{ table | tex }}$. IoU for `c = {{ c }}` is too {% if overshot %}high{% else %}low{% endif %}. Replace the denominator `n` with what?\n\n```python\n{{ code }}\n```",
     "vi": "Hàng là lớp thật, cột là dự đoán: `M` là ${{ table | tex }}$. IoU của lớp `c = {{ c }}` ra {% if overshot %}quá cao{% else %}quá thấp{% endif %}. Nên thay mẫu số `n` bằng gì?\n\n```python\n{{ code }}\n```",
 }
 RIGHT = "`{{ right }}`"
 WRONG = [
     ("`{{ opposite }}`", {"en": "{% if overshot %}That removes a count that has already been removed twice.{% else %}That adds the correct pixels for a third time.{% endif %}",
                           "vi": "{% if overshot %}Cách đó lại trừ số điểm ảnh đã bị trừ hai lần.{% else %}Cách đó cộng số điểm ảnh đúng thêm lần thứ ba.{% endif %}"}),
-    ("`n - M[1-c, 1-c]`", {"en": "Correct predictions of the other class are outside both this row and this column.",
+    ("`{{ outside }}`", {"en": "Correct predictions of the other class are outside both this row and this column.",
                           "vi": "Các dự đoán đúng của lớp kia nằm ngoài cả hàng lẫn cột đang xét."}),
 ]
 WHY = {

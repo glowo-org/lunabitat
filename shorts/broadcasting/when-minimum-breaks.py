@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 26
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 CODE = "out = np.zeros((2, 2))\nout[:] = np.minimum(a, b)"
 
@@ -49,14 +50,14 @@ WRONG = [
      {"en": "Both entries of `a` are equal, so copying the first row gives the right second row too.",
       "vi": "Hai phần tử của `a` bằng nhau, nên chép hàng đầu sang hàng sau vẫn đúng."}),
     ("`a={{ wrong[1].a }}`, `b={{ wrong[1].b }}`",
-     {"en": "Each entry of `b` is at most both entries of `a`, so every row should be `b` anyway.",
+     {"en": "No entry of `b` is larger than any entry of `a`, so every row should be `b` anyway.",
       "vi": "Mỗi phần tử của `b` đều không lớn hơn phần tử nào của `a`, nên hàng nào cũng phải bằng `b`."}),
 ]
 WHY = {
-    "en": "The two matching minima are copied into both rows. That gives `out[{{ i }}, {{ j }}] = {{ got }}`, but that pair needs {{ want }}.",
-    "vi": "Hai giá trị nhỏ nhất của các cặp cùng chỉ số được chép vào cả hai hàng. Ô `out[{{ i }}, {{ j }}]` nhận {{ got }}, trong khi cặp đó cần {{ want }}.",
+    "en": "`np.minimum(a, b)` pairs entries with the same index, and its one row fills both rows of `out`. So `out[{{ i }}, {{ j }}]` is {{ got }}, but `min(a[{{ i }}], b[{{ j }}])` is {{ want }}.",
+    "vi": "`np.minimum(a, b)` chỉ ghép các phần tử cùng chỉ số, rồi một hàng đó được chép vào cả hai hàng của `out`. Vì vậy `out[{{ i }}, {{ j }}]` bằng {{ got }}, trong khi `min(a[{{ i }}], b[{{ j }}])` bằng {{ want }}.",
 }
 HINTS = [
     {"en": "What shape is `np.minimum(a, b)`?", "vi": "`np.minimum(a, b)` có kích thước thế nào?"},
-    {"en": "`out` gets two equal rows. Should it?", "vi": "Hai hàng của `out` luôn giống nhau. Có đúng phải thế không?"},
+    {"en": "`out` gets two equal rows. Should it?", "vi": "`out` nhận hai hàng giống hệt nhau. Có nên như vậy không?"},
 ]

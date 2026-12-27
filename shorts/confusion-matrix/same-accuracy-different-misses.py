@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 23
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 
 def make(rng):
@@ -37,8 +38,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Same pixels, true classes on rows, predictions on columns. Model A: ${{ a | tex }}$. Model B: ${{ b | tex }}$. “Same accuracy, so both find class {{ label }} equally well.” What do the counts show?",
-    "vi": "Hai mô hình dự đoán trên cùng nhóm điểm ảnh. Hàng là lớp thật, cột là lớp dự đoán. A: ${{ a | tex }}$. B: ${{ b | tex }}$. “Độ chính xác bằng nhau, vậy hai mô hình tìm lớp {{ label }} tốt như nhau.” Các số đếm cho thấy gì?",
+    "en": "Same pixels, true classes on rows, predictions on columns. Model A: ${{ a | tex }}$. Model B: ${{ b | tex }}$. Somebody concludes: “Same accuracy, so both find class {{ label }} equally well.” What do the counts show?",
+    "vi": "Hai mô hình dự đoán trên cùng nhóm điểm ảnh. Hàng là lớp thật, cột là lớp dự đoán. A: ${{ a | tex }}$. B: ${{ b | tex }}$. Có người kết luận: “Độ chính xác bằng nhau, vậy hai mô hình tìm lớp {{ label }} tốt như nhau.” Các số đếm cho thấy gì?",
 }
 RIGHT = {"en": "{{ better }} gets more class {{ label }} pixels right.",
          "vi": "{{ better }} đoán đúng nhiều điểm ảnh lớp {{ label }} hơn."}

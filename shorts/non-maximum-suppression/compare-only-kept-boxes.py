@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 26
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "Opus 5.6"
 
 CODE = """keep = []
 for j in range(3):
@@ -58,7 +59,7 @@ def check(p):
 
 
 ASK = {
-    "en": "Boxes 0, 1, 2, highest score first. In `iou`, 0–1: {{ ab }}, 1–2: {{ bc }}, 0–2: {{ ac }}. At `t={{ t }}` box 2 wrongly goes. Replace `range(j)` with what?\n\n```python\n{{ code }}\n```",
+    "en": "Boxes 0, 1, 2, highest score first. In `iou`, 0–1: {{ ab }}, 1–2: {{ bc }}, 0–2: {{ ac }}. At `t={{ t }}` box 2 is wrongly removed. Replace `range(j)` with what?\n\n```python\n{{ code }}\n```",
     "vi": "Các hộp 0, 1, 2 xếp theo điểm giảm dần. Trong `iou`, các cặp 0–1, 1–2, 0–2 lần lượt có IoU {{ ab }}, {{ bc }}, {{ ac }}. Với `t = {{ t }}`, NMS bỏ nhầm hộp 2. Thay `range(j)` bằng gì?\n\n```python\n{{ code }}\n```",
 }
 RIGHT = "`{{ right }}`"
