@@ -24,7 +24,8 @@
 <span class={['verdict', kind]}>
 	{names[verdict]}{#if onTest}&nbsp;on test {(failedTest ?? 0) + 1}{/if}
 </span>
-{#if score}
+{#if score && !('total' in score && score.total === 1)}
+	<!-- one answer judged as a whole has no share: the verdict says it all -->
 	<span class="score" title="{'correct' in score ? `${score.correct} of ${score.total} right; ` : ''}to pass: {markText(score)}">· {scoreText(score)}</span>
 {/if}
 

@@ -12,7 +12,7 @@
 		right = null
 	}: {
 		listing: string;
-		/** Names the columns of a table; no line to mark. */
+		/** Names the columns of a table; no line to mark. What stands before a tab names the column of the line numbers. */
 		heading?: string;
 		field: string;
 		/** What an input of the form holds: the draft, or what was sent. */
@@ -23,6 +23,7 @@
 	} = $props();
 
 	const lines = $derived(listing.split('\n'));
+	const heads = $derived(heading?.includes('\t') ? heading.split('\t', 2) : ['', heading ?? '']);
 	// Starts from what the form holds, and is changed here from then on.
 	let marked = $derived((value(`f:${field}`) ?? '').split(/[\s,]+/).filter(Boolean).map(Number));
 	let root: HTMLElement | undefined = $state();
@@ -40,7 +41,7 @@
 
 <div class="marks" bind:this={root}>
 	<ol class:right={right === true} class:wrong={right === false}>
-		{#if heading}<li class="heading"><span class="line"><span class="n"></span><code>{heading}</code></span></li>{/if}
+		{#if heading}<li class="heading"><span class="line"><span class="n">{heads[0]}</span><code>{heads[1]}</code></span></li>{/if}
 		{#each lines as text, i (i)}
 			{@const on = marked.includes(i + 1)}
 			<li class:on>
@@ -97,8 +98,16 @@
 	button.line {
 		cursor: pointer;
 	}
-	button.line:hover {
-		background: rgb(37 99 235 / 8%);
+	@media (hover: hover) {
+		li:not(.on) button.line:hover {
+			background: rgb(37 99 235 / 8%);
+		}
+	}
+	/* a finger needs more room than a mouse */
+	@media (pointer: coarse) {
+		button.line {
+			padding-block: 0.3rem;
+		}
 	}
 	button.line:focus-visible {
 		outline: 2px solid #2563eb;
@@ -108,9 +117,9 @@
 		border-left-color: #ea580c;
 		background: rgb(234 88 12 / 14%);
 	}
-	.right .on .line {
-		border-left-color: #16a34a;
-		background: rgb(22 163 74 / 14%);
+	ol.right {
+		border-color: #16a34a;
+		box-shadow: 0 0 0 1px #16a34a;
 	}
 	.n {
 		flex: none;

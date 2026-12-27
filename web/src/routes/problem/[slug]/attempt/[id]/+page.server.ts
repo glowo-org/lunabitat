@@ -65,7 +65,7 @@ export const load: PageServerLoad = async ({ params, locals, url, cookies }) => 
 		// The samples go with the first brief page of a checkpoint (F-007), where its data is introduced;
 		// streamed, as they may be drawn now.
 		samples:
-			page.kind === 'brief' && page.part === 0
+			page.kind === 'brief' && page.part === 0 && c?.kind !== 'answer' && c?.kind !== 'text' // these have none
 				? getSamples(problem.slug, k)
 						.then(({ dir: _, ...found }) => found)
 						.catch((e) => {

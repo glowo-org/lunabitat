@@ -29,7 +29,8 @@ as `0.55*180`. The checkpoint's frontmatter may set:
     figure_P: photo         a figure of the pages shown again above the field, on the submit page, where the brief is not in
                             sight: `photo(p)` of figures.py
     marks_P: program        the learner marks lines of a listing (D-031): `program(p)` of figures.py returns its text,
-                            or (heading, text) for a table, whose heading cannot be marked,
+                            or (heading, text) for a table, whose heading cannot be marked (what stands in it before a
+                            tab names the column of the line numbers),
                             and the field is the list of the right line numbers, from 1. All marks are judged
                             together, and the result says neither which one is right nor how many are
 
