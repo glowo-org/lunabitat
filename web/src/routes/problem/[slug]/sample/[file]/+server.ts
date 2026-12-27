@@ -21,8 +21,9 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 	const { dir } = await getSamples(params.slug, k);
 	const step = problem.checkpoints?.length ? `-c${k + 1}` : '';
 	const names: Record<string, string> = {
-		'inputs.npz': `${params.slug}${step}-inputs.npz`,
-		'try.py': 'try.py' // it is run beside a solution.py, so it keeps its name
+		// the programs on the pages load the one, and the other is run beside a solution.py: both keep their names
+		'inputs.npz': 'inputs.npz',
+		'try.py': 'try.py'
 	};
 	const download = names[params.file] ?? (match[2] === undefined ? undefined : `${params.slug}${step}-test${Number(match[2]) + 1}.npz`);
 	// File names stay the same when the problem changes, so revalidate instead of caching blindly.
