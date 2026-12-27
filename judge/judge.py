@@ -989,8 +989,8 @@ def _judge_answer(problem: dict, file: Path, variant: int | None) -> dict:
         return {"verdict": "WA", "detail": f"the answer cannot be read: {e}", "tests": [], "n_tests": 1}
     try:
         expected = _from_theirs(problem, p, got, expected)
-    except answers.AnswerError as e:  # answers.Refused: it breaks a rule that the page states
-        return {"verdict": "WA", "detail": f"not a valid answer: {e}", "tests": [], "n_tests": 1}
+    except answers.AnswerError as e:  # answers.Refused: it breaks a rule that the page states; Missed: it does not do what is asked
+        return {"verdict": "WA", "detail": str(e) if isinstance(e, answers.Missed) else f"not a valid answer: {e}", "tests": [], "n_tests": 1}
     rows = []
     for f in specs:
         ok, hint = answers.compare(expected[f["name"]], got[f["name"]], f)

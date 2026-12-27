@@ -55,8 +55,9 @@
 	{/if}
 </div>
 
-{#if s.feedback?.fields && (s.feedback.fields.length > 1 || s.feedback.fields[0]?.message)}
+{#if s.feedback?.fields}
 	<!-- An answer form (D-018): which fields are right; the values stay hidden for the next try. -->
+	{#if s.feedback.fields.length > 1 || s.feedback.fields[0]?.message}
 	<ul class="fields">
 		{#each s.feedback.fields as f (f.name)}
 			<li>
@@ -65,6 +66,7 @@
 			</li>
 		{/each}
 	</ul>
+	{/if}
 {:else if s.feedback?.criteria}
 	<!-- A written answer (D-012): the grader's points, comment and quote for each rubric criterion. -->
 	{#if graderLabel(s.grader) ?? s.feedback.model}<p class="muted">Graded by {graderLabel(s.grader) ?? s.feedback.model}.</p>{/if}

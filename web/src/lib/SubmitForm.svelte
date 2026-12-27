@@ -124,6 +124,7 @@
 	const typed = $derived((step.fields ?? []).filter((f) => !f.handles && !f.listing));
 	const listed = $derived((step.fields ?? []).filter((f) => f.listing));
 	const shown = $derived((step.fields ?? []).filter((f) => f.handles));
+	const accepted = $derived(typed.find((f) => f.accepted)?.accepted);
 	const tolerance = $derived(typed[0]?.tolerance);
 
 	function keepGrader() {
@@ -169,17 +170,26 @@
 			{#if typed.length}
 				<dt>{shown.length || listed.length ? 'Boxes' : 'Answer'}</dt>
 				<dd>
-					numbers in the boxes below: decimals, or exact forms such as <code>2/3</code>, <code>-sqrt(3)/2</code>,
-					<code>pi/4</code>, <code>2^-3</code>
+					{#if accepted}
+						numbers in the boxes below, or a sum or product such as <code>0.5*180</code>
+					{:else}
+						numbers in the boxes below: decimals, or exact forms such as <code>2/3</code>, <code>-sqrt(3)/2</code>,
+						<code>pi/4</code>, <code>2^-3</code>
+					{/if}
 				</dd>
-				<dt>Functions</dt>
-				<dd>
-					<code>sqrt</code>, <code>abs</code>, <code>exp</code>, <code>log</code>; <code>sin</code>, <code>cos</code>,
-					<code>tan</code> of radians; <code>asin</code>, <code>acos</code>, <code>atan</code>,
-					<code>atan2(y, x)</code> give radians (degrees: <code>acos(1/3)*180/pi</code>)
-				</dd>
+				{#if !accepted}
+					<dt>Functions</dt>
+					<dd>
+						<code>sqrt</code>, <code>abs</code>, <code>exp</code>, <code>log</code>; <code>sin</code>, <code>cos</code>,
+						<code>tan</code> of radians; <code>asin</code>, <code>acos</code>, <code>atan</code>,
+						<code>atan2(y, x)</code> give radians (degrees: <code>acos(1/3)*180/pi</code>)
+					</dd>
+				{/if}
 			{/if}
-			{#if tolerance !== undefined}
+			{#if accepted}
+				<dt>Accepted</dt>
+				<dd>{accepted}</dd>
+			{:else if tolerance !== undefined}
 				<dt>Accepted</dt>
 				<dd>within {tolerance} of the exact value; every box must be right</dd>
 			{/if}
@@ -250,7 +260,7 @@
 					<input class="cell" name="f:{f.name}" value={prefill(f.name)} autocomplete="off" spellcheck="false" />
 				{:else}
 					{@const cols = f.shape.length === 1 ? 1 : f.shape[1]}
-					<div class="matrix" class:named={f.rows || f.columns} style="grid-template-columns: {f.rows ? 'auto ' : ''}repeat({cols}, 6.5rem)">
+					<div class="matrix" class:named={f.rows || f.columns} style="grid-template-columns: {f.rows ? 'auto ' : ''}repeat({cols}, minmax(3.6rem, 6.5rem))">
 						{#if f.columns}
 							{#if f.rows}<span></span>{/if}
 							{#each f.columns as name, j (j)}<span class="name">{name}</span>{/each}
@@ -333,11 +343,17 @@
 	.matrix {
 		display: grid;
 		gap: 0.3rem;
-		width: max-content;
+		width: fit-content;
+		max-width: 100%;
+		box-sizing: border-box;
 		padding: 0.3rem 0.45rem;
 		border-left: 2px solid var(--muted);
 		border-right: 2px solid var(--muted);
 		border-radius: 6px;
+	}
+	.matrix .cell {
+		width: 100%;
+		min-width: 0;
 	}
 	.matrix.named {
 		align-items: center;

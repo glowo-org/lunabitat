@@ -5,12 +5,16 @@ per field (a number, a list for a vector, a list of rows for a matrix), computed
 parameters `p` (F-011; `{}` for a problem without variants). ref.py's may be `answer(p, got=None)`: it is
 then called again with what the learner sent, for answers that go on from the learner's own, such as a
 walk judged step by step, or for any table that keeps some rules. It may then `raise answers.Refused("...")` for
-an answer that is none, such as a test on five pages where twenty are asked: the learner reads the reason. The checkpoint's frontmatter may set:
+an answer that is none, such as a test on five pages where twenty are asked, or `answers.Missed("...")` for one that is
+well formed and does not do what is asked: the learner reads the reason. `answers.whole(v)` reads a count, also one typed
+as `0.55*180`. The checkpoint's frontmatter may set:
 
     fields: [x, P]          the fields in the order the form shows them (default: ref's order)
     label_x: "..."          markdown shown before the field (default `$x$`); may use the variant's parameters
     label_P_rows: [...]     names in front of the rows of boxes, and label_P_columns: [...] above the columns, plain
                             words, as many as there are; a translation lays its own over them, like label_P
+    label_P_accepted: "..." what is said to be accepted on the submit page, where many answers are, in place of "within
+                            0.0001 of the exact value"
     up_to_P: scale          compare up to sign, scale, order (a set of numbers) or span (one vector per
                             row; any basis of the same subspace passes)
     shape_P: free           do not show the expected shape: the learner types rows (needed when the
@@ -63,6 +67,16 @@ class AnswerError(ValueError):
 
 class Refused(AnswerError):
     """An answer that breaks a rule the page states; raised by ref.py, the message is for the learner."""
+
+
+class Missed(AnswerError):
+    """A well-formed answer that does not do what is asked, with what it misses; raised by ref.py."""
+
+
+def whole(v: float) -> int | None:
+    """The whole number a typed value stands for, or None: 0.55 * 180 comes out a little above 99."""
+    n = round(v)
+    return n if abs(v - n) < 1e-6 else None
 
 
 def evaluate(text: str) -> float:
@@ -138,6 +152,8 @@ def field_specs(meta: dict, expected: dict, render=lambda s: s, handles=None, li
                 if spec["shape"] is None or len(spec["shape"]) <= k or not isinstance(given, list) or len(given) != spec["shape"][k]:
                     raise ValueError(f"label_{name}_{side} is a list with one name for each of the {side} of boxes")
                 spec[side] = [render(str(w)) for w in given]
+        if meta.get(f"label_{name}_accepted"):
+            spec["accepted"] = render(str(meta[f"label_{name}_accepted"]))
         if meta.get(f"figure_{name}") and figure:
             spec["figure"] = figure(str(meta[f"figure_{name}"]))
         if meta.get(f"on_{name}"):

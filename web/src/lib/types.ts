@@ -70,6 +70,8 @@ export type AnswerField = {
 	/** Names in front of the rows and above the columns of boxes, if the problem gives them. */
 	rows?: string[];
 	columns?: string[];
+	/** What is accepted, where many answers are; else a value near the exact one. */
+	accepted?: string;
 	up_to: 'sign' | 'scale' | 'order' | 'span' | null;
 	tolerance: number;
 	/** Answered on a figure (D-031): the things to place, one per entry, and how near each has to be. */
