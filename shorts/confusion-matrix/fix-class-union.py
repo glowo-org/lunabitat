@@ -64,8 +64,8 @@ WRONG = [
                           "vi": "Các dự đoán đúng của lớp kia nằm ngoài cả hàng lẫn cột đang xét."}),
 ]
 WHY = {
-    "en": "The row and column both count the same {{ hit }} correct pixels. Count those once in the union: change {{ n }} to {{ target }} to get IoU {{ iou | num }}.",
-    "vi": "Cả hàng lẫn cột đều đếm cùng {{ hit }} điểm ảnh đoán đúng. Phần hợp chỉ đếm chúng một lần: đổi {{ n }} thành {{ target }} thì IoU bằng {{ iou | num }}.",
+    "en": "The correct pixels ({{ hit }}) are in both the row and the column. The code {% if overshot %}does not count them{% else %}counts them twice{% endif %}, the union counts them once: the denominator is {{ target }}, not {{ n }}, and the IoU is {{ iou | num }}.",
+    "vi": "Các điểm ảnh đoán đúng ({{ hit }}) nằm ở cả hàng lẫn cột. Đoạn mã {% if overshot %}không đếm chúng lần nào{% else %}đếm chúng hai lần{% endif %}, còn phần hợp đếm một lần: mẫu số là {{ target }}, không phải {{ n }}, và IoU bằng {{ iou | num }}.",
 }
 HINTS = [
     {"en": "Which pixels make up the union?", "vi": "Phần hợp gồm những điểm ảnh nào?"},

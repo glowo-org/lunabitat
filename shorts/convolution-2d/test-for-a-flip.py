@@ -41,8 +41,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A filter passes its tests with a symmetric kernel, but it may flip the kernel by mistake. Which test, read at the window’s centre, would reveal that? Each option gives the kernel’s middle row (other weights zero), then the window’s middle row.",
-    "vi": "Bộ lọc qua được các phép thử với kernel đối xứng, nhưng có thể đang lật nhầm kernel. Phép thử nào, tính tại tâm cửa sổ, sẽ làm lộ lỗi đó? Mỗi phương án ghi hàng giữa của kernel (các trọng số khác bằng 0), rồi đến hàng giữa của cửa sổ.",
+    "en": "A filter passes its tests with a symmetric kernel, but may flip the kernel (left to right, top to bottom) by mistake. Which test shows this at the window’s centre? Each option gives the kernel’s middle row (other weights zero), then the window’s middle row.",
+    "vi": "Bộ lọc qua được các phép thử với kernel đối xứng, nhưng có thể đang lật nhầm kernel (trái sang phải, trên xuống dưới). Phép thử nào, tính tại tâm cửa sổ, sẽ làm lộ lỗi đó? Mỗi phương án ghi hàng giữa của kernel (các trọng số khác bằng 0), rồi đến hàng giữa của cửa sổ.",
 }
 RIGHT = "`{{ right.k }}`, `{{ right.x }}`"
 WRONG = [

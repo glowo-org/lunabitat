@@ -38,7 +38,7 @@ def check(p):
 
 
 ASK = {
-    "en": "Same pixels, true classes on rows, predictions on columns. Model A: ${{ a | tex }}$. Model B: ${{ b | tex }}$. Somebody concludes: “Same accuracy, so both find class {{ label }} equally well.” What do the counts show?",
+    "en": "Two models label the same pixels. Rows are true classes, columns are predicted classes. A: ${{ a | tex }}$. B: ${{ b | tex }}$. Somebody concludes: “Same accuracy, so both find class {{ label }} equally well.” What do the counts show?",
     "vi": "Hai mô hình dự đoán trên cùng nhóm điểm ảnh. Hàng là lớp thật, cột là lớp dự đoán. A: ${{ a | tex }}$. B: ${{ b | tex }}$. Có người kết luận: “Độ chính xác bằng nhau, vậy hai mô hình tìm lớp {{ label }} tốt như nhau.” Các số đếm cho thấy gì?",
 }
 RIGHT = {"en": "{{ better }} gets more class {{ label }} pixels right.",
@@ -52,7 +52,7 @@ WRONG = [
       "vi": "Bạn tính một điểm đúng tăng thêm ở lớp này mà bỏ qua một điểm đúng mất đi ở lớp kia."}),
 ]
 WHY = {
-    "en": "{{ better }} gets 1 class {{ label }} pixel right and {{ worse }} gets 0. Both have {{ right_count }} of {{ total }} pixels right overall.",
+    "en": "{{ better }} gets 1 pixel of class {{ label }} right, {{ worse }} gets none. Both have {{ right_count }} of {{ total }} pixels right overall.",
     "vi": "{{ better }} đoán đúng 1 điểm ảnh lớp {{ label }}, còn {{ worse }} không đoán đúng điểm nào của lớp đó. Tính chung, cả hai đều đúng {{ right_count }} trên {{ total }} điểm ảnh.",
 }
 HINTS = [

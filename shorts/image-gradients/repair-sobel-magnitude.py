@@ -15,7 +15,8 @@ SIGNED = "abs(gx + gy)"
 
 def make(rng):
     a, b = [(3, 4), (4, 3), (6, 8), (8, 6)][int(rng.integers(4))]
-    sx, sy = rng.choice([-1, 1], size=2).tolist()
+    sx = int(rng.choice([-1, 1]))
+    sy = -sx  # with equal signs abs(gx + gy) is the plain sum again
     gy, gx = 2 * sy * b, 2 * sx * a
     defect = str(rng.choice([SUM, MAX, SIGNED]))
     values = {ROOT: (gx ** 2 + gy ** 2) ** 0.5, SUM: abs(gx) + abs(gy),
@@ -50,19 +51,19 @@ def check(p):
 
 
 ASK = {
-    "en": "`W` is a pixel window, `Gx` and `Gy` are the Sobel kernels. With responses {{ gx }} and {{ gy }}, the gradient’s length `m` is wrong. What should replace its formula?\n\n```python\n{{ code }}\n```",
-    "vi": "`W` là cửa sổ điểm ảnh, `Gx` và `Gy` là hai kernel Sobel. Với hai đáp ứng {{ gx }} và {{ gy }}, độ dài `m` của gradient ra sai. Nên dùng công thức nào cho `m`?\n\n```python\n{{ code }}\n```",
+    "en": "`W` is a pixel window, `Gx` and `Gy` are the Sobel kernels. For `gx={{ gx }}`, `gy={{ gy }}`, the gradient’s magnitude (length) `m` is wrong. What should replace its formula?\n\n```python\n{{ code }}\n```",
+    "vi": "`W` là cửa sổ điểm ảnh, `Gx` và `Gy` là hai kernel Sobel. Với `gx={{ gx }}`, `gy={{ gy }}`, độ lớn (độ dài) `m` của gradient ra sai. Nên dùng công thức nào cho `m`?\n\n```python\n{{ code }}\n```",
 }
 RIGHT = "`{{ right }}`"
 WRONG = [
     ("`{{ wrong[%d] }}`" % i,
-     {"en": "{% if 'max' in wrong[" + str(i) + "] %}Taking the larger response discards the smaller one.{% elif ' + abs' in wrong[" + str(i) + "] %}That adds the two lengths as if they lay in one line, but they are at right angles.{% else %}Adding the signed responses can cancel part of the edge before you take the absolute value.{% endif %}",
-      "vi": "{% if 'max' in wrong[" + str(i) + "] %}Chỉ lấy đáp ứng lớn hơn thì bỏ mất đáp ứng kia.{% elif ' + abs' in wrong[" + str(i) + "] %}Cộng hai giá trị tuyệt đối là cộng hai độ dài, trong khi chúng nằm theo hai hướng vuông góc.{% else %}Cộng hai đáp ứng có dấu có thể khiến chúng triệt tiêu một phần trước khi lấy trị tuyệt đối.{% endif %}"})
+     {"en": "{% if 'max' in wrong[" + str(i) + "] %}That keeps only the larger part of the gradient and drops the other.{% elif ' + abs' in wrong[" + str(i) + "] %}That adds the two lengths as if they lay in one line, but they are at right angles.{% else %}`gx` and `gy` have opposite signs, so adding them cancels part of the gradient.{% endif %}",
+      "vi": "{% if 'max' in wrong[" + str(i) + "] %}Cách đó chỉ giữ phần lớn hơn của gradient và bỏ mất phần kia.{% elif ' + abs' in wrong[" + str(i) + "] %}Cộng hai giá trị tuyệt đối là cộng hai độ dài, trong khi chúng nằm theo hai hướng vuông góc.{% else %}`gx` và `gy` trái dấu, nên cộng lại thì chúng triệt tiêu nhau một phần.{% endif %}"})
     for i in range(2)
 ]
 WHY = {
-    "en": r"Square the two responses before adding them, then take the square root: $\sqrt{ {{ '(%d)' % gx if gx < 0 else gx }}^2 + {{ '(%d)' % gy if gy < 0 else gy }}^2 } = {{ want | num }}$.",
-    "vi": r"Bình phương riêng từng đáp ứng rồi cộng lại và lấy căn: $\sqrt{ {{ '(%d)' % gx if gx < 0 else gx }}^2 + {{ '(%d)' % gy if gy < 0 else gy }}^2 } = {{ want | num }}$.",
+    "en": r"Square `gx` and `gy` before adding them, then take the square root: $\sqrt{ {{ '(%d)' % gx if gx < 0 else gx }}^2 + {{ '(%d)' % gy if gy < 0 else gy }}^2 } = {{ want | num }}$.",
+    "vi": r"Bình phương riêng `gx` và `gy` rồi cộng lại và lấy căn: $\sqrt{ {{ '(%d)' % gx if gx < 0 else gx }}^2 + {{ '(%d)' % gy if gy < 0 else gy }}^2 } = {{ want | num }}$.",
 }
 HINTS = [
     {"en": "`gx` and `gy`: two parts of one arrow.", "vi": "`gx` và `gy`: hai thành phần của cùng một mũi tên."},

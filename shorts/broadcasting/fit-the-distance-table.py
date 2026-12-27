@@ -36,11 +36,11 @@ def check(p):
 
 ASK = {
     "en": "Compare {{ n }},000 pixels with {{ k }} centres, all RGB colours in float64. The table of squared distances fits the {{ budget }} MB limit, but the array of RGB differences takes {{ tensor }} MB. Which change keeps every array within the limit?",
-    "vi": "So {{ n }} nghìn điểm ảnh với {{ k }} tâm, tất cả là màu RGB ở float64. Bảng khoảng cách bình phương vừa giới hạn {{ budget }} MB, nhưng mảng hiệu theo ba kênh chiếm {{ tensor }} MB. Đổi gì thì mọi mảng đều vừa giới hạn?",
+    "vi": "So {{ n }} nghìn điểm ảnh với {{ k }} tâm, tất cả là màu RGB ở float64. Bảng bình phương khoảng cách nằm trong giới hạn {{ budget }} MB, nhưng mảng hiệu theo ba kênh chiếm {{ tensor }} MB. Cách nào giữ được mọi mảng trong giới hạn?",
 }
 RIGHT = {
-    "en": "{% if right == 'expand' %}Expand the square to avoid the RGB array.{% endif %}",
-    "vi": "{% if right == 'expand' %}Khai triển bình phương để khỏi tạo mảng hiệu RGB.{% endif %}",
+    "en": "{% if right == 'expand' %}Expand the square and use a matrix product.{% endif %}",
+    "vi": "{% if right == 'expand' %}Khai triển bình phương rồi dùng phép nhân ma trận.{% endif %}",
 }
 WRONG = [
     ({"en": "Swap the pixel and centre axes.", "vi": "Đổi chỗ trục điểm ảnh và trục tâm."},
@@ -56,5 +56,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Which axis do the differences have and the table does not?", "vi": "Mảng hiệu có trục nào mà bảng khoảng cách không có?"},
-    {"en": "A matrix product of pixels and centres: what shape?", "vi": "Nhân ma trận điểm ảnh với ma trận tâm thì ra kích thước nào?"},
+    {"en": "A dot product of one pixel and one centre: how many numbers?", "vi": "Tích vô hướng của một điểm ảnh với một tâm: mấy số?"},
 ]

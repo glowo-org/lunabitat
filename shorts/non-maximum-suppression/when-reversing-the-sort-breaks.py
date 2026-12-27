@@ -54,5 +54,5 @@ WHY = {
 }
 HINTS = [
     {"en": "Reversed order: what happens to equal scores?", "vi": "Đảo thứ tự thì hai hộp bằng điểm ra sao?"},
-    {"en": "When does it matter which box comes first?", "vi": "Khi nào việc hộp nào đứng trước mới ảnh hưởng đến kết quả?"},
+    {"en": "When does it matter which box comes first?", "vi": "Khi nào thứ tự của hai hộp mới quan trọng?"},
 ]

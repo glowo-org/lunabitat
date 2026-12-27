@@ -48,15 +48,15 @@ def check(p):
 
 
 ASK = {
-    "en": "NMS removes a box only when its IoU is above the threshold. Two runs on the same two boxes: the weaker one goes at {{ low }}, stays at {{ high }}. Somebody concludes: “Its IoU with the stronger box is below {{ high }}.” What range do the runs show?",
-    "vi": "NMS chỉ loại một hộp khi IoU lớn hơn ngưỡng. Chạy hai lần trên cùng hai hộp: hộp điểm thấp bị loại ở ngưỡng {{ low }} nhưng được giữ ở {{ high }}. Có người kết luận: “IoU với hộp điểm cao nhỏ hơn {{ high }}.” Hai lần chạy cho biết IoU nằm trong khoảng nào?",
+    "en": "NMS removes a box only when its IoU is above the threshold. Of two boxes, the one with the lower score is removed at {{ low }} but kept at {{ high }}. Somebody concludes: “Their IoU is below {{ high }}.” What range do the two runs show?",
+    "vi": "NMS chỉ loại một hộp khi IoU lớn hơn ngưỡng. Chạy hai lần trên cùng hai hộp: hộp điểm thấp bị loại ở ngưỡng {{ low }} nhưng được giữ ở {{ high }}. Có người kết luận: “IoU của hai hộp nhỏ hơn {{ high }}.” Hai lần chạy cho biết IoU nằm trong khoảng nào?",
 }
 RIGHT = {lang: "{% if right == 'low_open' %}" + LOW_OPEN[lang] + "{% endif %}" for lang in LOW_OPEN}
 WRONG = [
-    (HIGH_OPEN, {"en": "You included equality where the weaker box went and excluded it where the box stayed.",
+    (HIGH_OPEN, {"en": "You included equality where the box was removed and excluded it where the box was kept.",
                  "vi": "Bạn cho phép bằng ngưỡng ở lần hộp bị loại, nhưng lại bỏ dấu bằng ở lần hộp được giữ."}),
-    (BOTH_OPEN, {"en": "The weaker box stays at equality too, so the upper endpoint belongs in the range.",
-                 "vi": "Hộp điểm thấp vẫn được giữ khi IoU bằng ngưỡng, nên phải tính cả đầu trên."}),
+    (BOTH_OPEN, {"en": "A box also stays when its IoU equals the threshold, so {{ high }} itself belongs in the range.",
+                 "vi": "Hộp điểm thấp vẫn được giữ khi IoU bằng ngưỡng, nên phải tính cả {{ high }}."}),
 ]
 WHY = {
     "en": "Removal at {{ low }} means IoU is strictly above {{ low }}. Survival at {{ high }} means it is at most {{ high }}.",

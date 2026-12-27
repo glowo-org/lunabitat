@@ -36,13 +36,13 @@ def check(p):
 
 
 ASK = {
-    "en": "Sobel `Gy` at row {{ y }}, column 1 (from 0) must copy the nearest border pixels outside `I`. Options give each row’s value in the 3×3 image `I`, top first. Which makes `gy` wrong?\n\n```python\n{{ code }}\n```",
-    "vi": "Tính đáp ứng Sobel `Gy` tại hàng {{ y }}, cột 1 (đếm từ 0). Ngoài ảnh lấy điểm ảnh biên gần nhất. Mỗi phương án ghi giá trị ba hàng của ảnh `I` cỡ 3×3, từ trên xuống; mỗi hàng chỉ có một giá trị. Ảnh nào cho `gy` sai?\n\n```python\n{{ code }}\n```",
+    "en": "Sobel’s `gy` at row {{ y }}, column 1 (from 0): outside `I`, it should read the nearest border pixel. Each option gives `I` (3×3), one value per row, top first. Which makes `gy` wrong?\n\n```python\n{{ code }}\n```",
+    "vi": "Tính `gy` của Sobel tại hàng {{ y }}, cột 1 (đếm từ 0). Ngoài ảnh phải lấy điểm ảnh biên gần nhất. Mỗi phương án ghi giá trị ba hàng của ảnh `I` cỡ 3×3, từ trên xuống; mỗi hàng chỉ có một giá trị. Ảnh nào cho `gy` sai?\n\n```python\n{{ code }}\n```",
 }
 RIGHT = "`{{ right }}`"
 WRONG = [
-    ("`{{ wrong[0] }}`", {"en": "The bright row is inside the image here, so both padding rules read it unchanged.",
-                         "vi": "Hàng sáng nằm trong ảnh ở vị trí đang xét, nên cách đệm nào cũng đọc nguyên hàng đó."}),
+    ("`{{ wrong[0] }}`", {"en": "This bright row is read from inside the image, so both padding rules give the same result.",
+                         "vi": "Hàng sáng này được đọc từ trong ảnh, nên cách đệm nào cũng cho cùng kết quả."}),
     ("`{{ wrong[1] }}`", {"en": "The bright row is at the other border, outside this window.",
                          "vi": "Hàng sáng nằm ở biên bên kia, ngoài cửa sổ đang xét."}),
 ]

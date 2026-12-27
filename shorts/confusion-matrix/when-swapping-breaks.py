@@ -37,8 +37,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Rows of `M` should be true classes, columns predicted classes. Each option lists three (true, predicted) pairs. Which gives a wrong matrix?\n\n```python\n{{ code }}\n```",
-    "vi": "Ma trận `M` phải có hàng là lớp thật, cột là lớp dự đoán. Mỗi phương án liệt kê ba cặp (thật, dự đoán). Phương án nào cho ma trận sai?\n\n```python\n{{ code }}\n```",
+    "en": "Rows of `M` should be true classes, columns predicted classes. `np.add.at` adds 1 for every pair. Each option lists three (true, predicted) pairs. Which gives a wrong matrix?\n\n```python\n{{ code }}\n```",
+    "vi": "Ma trận `M` phải có hàng là lớp thật, cột là lớp dự đoán. `np.add.at` cộng 1 cho từng cặp. Mỗi phương án liệt kê ba cặp (thật, dự đoán). Phương án nào cho ma trận sai?\n\n```python\n{{ code }}\n```",
 }
 RIGHT = "`({{ right[0] | join(', ') }}), ({{ right[1] | join(', ') }}), ({{ right[2] | join(', ') }})`"
 WRONG = [

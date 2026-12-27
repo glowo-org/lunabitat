@@ -41,18 +41,18 @@ def check(p):
 
 
 ASK = {
-    "en": "At {{ current }}, NMS {% if lost %}loses a person{% else %}leaves a duplicate{% endif %}. Two people’s boxes have IoU {{ people }}. A separate duplicate pair has IoU {{ duplicate }}. NMS removes a box only when its IoU is above the threshold. Which threshold keeps both people and drops the duplicate?",
+    "en": "At threshold {{ current }}, NMS {% if lost %}loses a person{% else %}leaves a duplicate{% endif %}. Two people’s boxes have IoU {{ people }}. A separate duplicate pair has IoU {{ duplicate }}. NMS removes a box only when its IoU is above the threshold. Which threshold keeps both people and drops the duplicate?",
     "vi": "Ở ngưỡng {{ current }}, NMS {% if lost %}bỏ mất một người{% else %}để sót một hộp trùng{% endif %}. Hai hộp của hai người có IoU {{ people }}. Một cặp hộp trùng nằm riêng có IoU {{ duplicate }}. NMS chỉ loại một hộp khi IoU lớn hơn ngưỡng. Ngưỡng nào giữ cả hai người và bỏ hộp trùng?",
 }
 RIGHT = "{{ right }}"
 WRONG = [
     ("{{ wrong[%d] }}" % i,
-     {"en": "{% if wrong[" + str(i) + "] < people %}This threshold drops the weaker person box.{% else %}The duplicate stays because its IoU does not exceed this threshold.{% endif %}",
+     {"en": "{% if wrong[" + str(i) + "] < people %}This threshold drops the person whose box has the lower score.{% else %}The duplicate stays because its IoU does not exceed this threshold.{% endif %}",
       "vi": "{% if wrong[" + str(i) + "] < people %}Ngưỡng này làm mất hộp người có điểm thấp hơn.{% else %}Hộp trùng vẫn được giữ vì IoU không vượt ngưỡng này.{% endif %}"})
     for i in range(2)
 ]
 WHY = {
-    "en": "The people’s IoU {{ people }} is below {{ right }}, so both stay. The duplicate IoU {{ duplicate }} exceeds {{ right }}, so the weaker copy goes.",
+    "en": "The people’s IoU {{ people }} is below {{ right }}, so both stay. The duplicate IoU {{ duplicate }} exceeds {{ right }}, so the copy with the lower score goes.",
     "vi": "IoU của hai hộp người là {{ people }}, thấp hơn {{ right }}, nên giữ cả hai. IoU của cặp hộp trùng là {{ duplicate }}, vượt {{ right }}, nên bỏ hộp điểm thấp hơn.",
 }
 HINTS = [

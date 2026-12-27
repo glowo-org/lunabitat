@@ -50,8 +50,8 @@ WRONG = [
      {"en": "Both entries of `a` are equal, so copying the first row gives the right second row too.",
       "vi": "Hai phần tử của `a` bằng nhau, nên chép hàng đầu sang hàng sau vẫn đúng."}),
     ("`a={{ wrong[1].a }}`, `b={{ wrong[1].b }}`",
-     {"en": "No entry of `b` is larger than any entry of `a`, so every row should be `b` anyway.",
-      "vi": "Mỗi phần tử của `b` đều không lớn hơn phần tử nào của `a`, nên hàng nào cũng phải bằng `b`."}),
+     {"en": "Every entry of `b` is at most the smallest entry of `a`, so every row should be `b` anyway.",
+      "vi": "Mọi phần tử của `b` đều không lớn hơn phần tử nhỏ nhất của `a`, nên hàng nào cũng phải bằng `b`."}),
 ]
 WHY = {
     "en": "`np.minimum(a, b)` pairs entries with the same index, and its one row fills both rows of `out`. So `out[{{ i }}, {{ j }}]` is {{ got }}, but `min(a[{{ i }}], b[{{ j }}])` is {{ want }}.",
