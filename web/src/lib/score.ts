@@ -20,7 +20,7 @@ export function scoreText(s: Score): string {
 /** What the pass mark asks for: "at least 13 sweeps", "at least 95% of the items of each test right". */
 export function markText(s: Score): string {
 	if ('value' in s) return `${s.better === 'higher' ? 'at least' : 'at most'} ${amount(s.pass)} ${s.unit}`;
-	return `at least ${pct(s.need)} of the items of each test right`;
+	return s.need >= 1 ? 'all items of every test right' : `at least ${pct(s.need)} of the items of each test right`;
 }
 
 /** The better of two scores of one problem; a share and a value are never mixed. */

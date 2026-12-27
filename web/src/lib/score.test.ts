@@ -21,6 +21,7 @@ test('the pass mark says which way is better', () => {
 	assert.equal(markText(sweeps(1)), 'at least 13 sweeps');
 	assert.equal(markText(regret(1)), 'at most 75 thumbs lost');
 	assert.match(markText(share(1)), /^at least 90%/);
+	assert.equal(markText({ score: 1, correct: 200, total: 200, need: 1 }), 'all items of every test right');
 });
 
 test('the better score follows its direction', () => {
