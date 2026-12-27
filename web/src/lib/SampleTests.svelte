@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { markText, scoreText } from '$lib/score';
 	import Visuals from '$lib/Visuals.svelte';
 	import type { Samples } from '$lib/types';
 
@@ -17,7 +18,6 @@
 		entry: string;
 	} = $props();
 
-	const pct = (x: number) => `${Math.floor(x * 100)}%`;
 </script>
 
 <section class="samples">
@@ -28,14 +28,20 @@
 		{#if found}
 			{#if found.reference}
 				<p class="scored">
-					Scored: each test passes when at least {pct(found.reference.need)} of its items are right. The reference
-					solution scores {pct(found.reference.score)} ({found.reference.correct}/{found.reference.total}) over all tests.
+					Scored: to pass, {markText(found.reference)}. The reference solution scores {scoreText(found.reference)}{#if 'correct' in found.reference}
+						({found.reference.correct}/{found.reference.total}) over all tests{/if}.
 				</p>
 			{/if}
 			{#if found.inputs}
 				<p>
 					<a href="{base}/{found.inputs}{query}" download>Download the test inputs (.npz)</a>: compute your predictions,
 					then submit them with <code>np.save("predictions.npy", predictions)</code>.
+				</p>
+			{/if}
+			{#if found.try}
+				<p>
+					<a href="{base}/{found.try}{query}" download>Download <code>try.py</code></a> to run your code at home: put it beside your
+					<code>solution.py</code> and run <code>python try.py</code>. It plays a few games of its own.
 				</p>
 			{/if}
 			{#if found.samples.length}

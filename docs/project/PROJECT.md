@@ -4,9 +4,26 @@
 Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ các môn nền tới ba đích: thị giác máy tính, học tăng cường cho mô hình lớn, và mô hình sinh (D-025). Claude research và soạn đề theo chủ đề, độ khó, hoặc tương tự bài cũ. Mỗi bài có bộ chấm tự động: AC, WA, TLE, RTE, hoặc metric vượt ngưỡng. Bài cần data thật thì sẽ nhờ bạn tự chụp quanh mình (F-004, chưa làm).
 
 - **Người dùng**: 1 người (owner).
-- **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; v2 (2026-12-26) cũng đã phát hành; đang làm v3, luyện hằng ngày trên bản đồ ba đích (D-028). Kho có 113 bài: 36 bài đại số tuyến tính, 30 bài CV, 20 bài Bits & Bobs, 6 bài học sâu, 11 bài xác suất, 6 bài giải tích, 2 bài tín hiệu, 2 bài học máy, cùng 278 câu ngắn (Shorts) cho 41 kỹ năng; mô hình ngôn ngữ, RL và mô hình sinh chưa có bài.
-- **Đang làm**: bài cho những khối đầu của bản đồ mới (D-024), 12 bài bạn chọn đã xong cả hai thứ tiếng và gợi ý, 10 bài sau chờ bạn duyệt; thứ tự ở W-026.
+- **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; v2 (2026-12-26) cũng đã phát hành; đang làm v3, luyện hằng ngày trên bản đồ ba đích (D-028). Kho có 119 bài: 36 bài đại số tuyến tính, 31 bài CV, 20 bài Bits & Bobs, 12 bài xác suất, 6 bài học sâu, 6 bài giải tích, 4 bài tín hiệu, 4 bài học máy, cùng 293 câu ngắn (Shorts) cho 42 kỹ năng; mô hình ngôn ngữ, RL và mô hình sinh chưa có bài.
+- **Đang làm**: sáu bài đầu của các cách trả lời mới (D-031, W-029) đã soạn xong, chờ bạn làm thử; 12 ý tưởng còn lại chờ sau đó. 10 bài của hai khối đạo hàm và xác suất đã lên trang chính, chờ bạn duyệt; thứ tự chung ở W-026.
 - **Mảng (`area`)**: `problems` (bản đồ kỹ năng, kho đề, sinh đề), `judge` (bộ chấm), `web` (chạy trên Pi5), `compute` (các máy chấm).
+
+## Trước khi làm, mở file này
+
+Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trước. Bảng có máy kiểm (`python3 problems/briefs/tools/brief.py map`, chạy cả trong CI): file hướng dẫn, lời giao hay công cụ mới mà chưa ghi vào thì báo lỗi. Claude Code cũng tự chạy hai chốt chặn (`.claude/settings.json`, bạn đồng ý 2026-12-26): đầu phiên và sau mỗi compaction báo tình trạng của bảng; agent nào được giao bằng lời giao không có gốc từ bản đã duyệt thì bị từ chối.
+
+| Việc | Mở trước, theo thứ tự |
+|---|---|
+| Bất cứ việc gì giao cho agent (ý tưởng, soạn, soát, dịch, gợi ý, khái niệm, Shorts) | `problems/briefs/README.md`: chọn dòng của việc đó; lời giao chỉ tạo bằng `brief.py fill`, rồi báo owner những dòng khác bản duyệt |
+| Lời giao cho GPT | `problems/briefs/README.md`, rồi bản mới nhất trong `data/drafts/shorts/`; gửi owner bằng file |
+| Thêm hay sửa bài | `problems/AUTHORING.md`; docstring của `judge/judge.py` |
+| Bản đồ kỹ năng, khối, chặng | `problems/SYLLABUS.md`, `problems/syllabus/` |
+| Shorts | `shorts/README.md`, W-017 |
+| Khái niệm | `concepts/README.md` |
+| Bộ chấm, web, cách trả lời mới | `README.md`, `CLAUDE.md`; việc dở dang ở W-029 |
+| Deploy, sao lưu, máy chấm | `DEPLOY.md` |
+| Trí nhớ kỹ năng, lộ trình, việc v3 chưa xây | `docs/project/reference/R-001-v3-sketch.md` |
+| Đang làm gì, việc gì tiếp theo | W-026; mỗi đợt có `agents.txt` trong thư mục của nó ở `data/drafts/` |
 
 ## Cách làm việc với owner
 
@@ -19,6 +36,9 @@ Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ c
 - Claude (Opus 5.6) chủ yếu làm việc trực tiếp với bạn để xây Lunabitat (bạn nhắc 2026-12-08). Mở rộng kho đề (M-007): một subagent Opus 5.6 (xhigh) đề xuất ý tưởng, Claude xem lại rồi báo bạn, bạn chọn thì mới soạn. Opus 5.6 (xhigh) soạn (cả hai việc trước đó của Fable 5.2, bạn đổi 2026-12-26), một Opus 5.6 khác soát, rồi một agent Opus 5.6 nữa sửa theo soát và dịch tiếng Việt; Sonnet 5.6 viết gợi ý. Effort của từng việc ghi ở `problems/briefs/README.md`.
 - Bạn có ChatGPT Plus, tự tạo nhánh trên repo GitHub được; Claude soạn sẵn lời giao để bạn chuyển (bạn nói 2026-12-18). GPT-6.3 Astra: ý tưởng, góp ý và việc trọng điểm, như vai lên ý tưởng và soạn đề ở đây. GPT-6.2 Sol: việc soạn nhiều; câu hỏi ngắn thì từ 2026-12-24 do Opus 5.6 viết (W-017).
 - **Phiên trao đổi với bạn** (bạn nhắc 2026-12-18): Claude tập trung lập kế hoạch, ý tưởng, chiến lược, xây phần lõi và trao đổi với bạn. Việc lặp đi lặp lại (soạn câu hỏi, gợi ý, tóm tắt "See why", hình bấm thử, dịch…) thì giao subagent: một agent làm, một agent khác soát; Claude không làm tay.
+- Bài cần thêm mã nguồn thì Claude xây và thử xong phần đó trước, rồi mới giao agent soạn; đổi gì trong mã nguồn thì báo bạn (bạn nhắc 2026-12-26).
+- **Bài tốt không bắt người đã thạo kỹ năng mất nhiều thời gian** (bạn nhắc 2026-12-26): thời gian phải nằm ở chỗ suy nghĩ, không ở gõ, tính tay, chờ máy hay làm đi làm lại. Chọn format để bớt những phần đó. Áp dụng cho cả bài lẫn Shorts.
+- Lời giao để bạn chuyển cho GPT thì gửi thành file, không dán trong tin nhắn; Shorts thì để ở `data/drafts/shorts/`, đặt tên và viết tiếp theo lời giao gần nhất ở đó (bạn nhắc 2026-12-26).
 - Mỗi agent một việc (bạn nhắc 2026-12-18); với Shorts, ai làm gì ở `shorts/README.md`.
 - **Nhất quán trước hết** (bạn nhắc 2026-12-19): kết quả bạn đã duyệt là chuẩn cho đợt sau.
   - Trước mỗi việc làm hàng loạt, tìm đợt tương tự đã được duyệt và dùng lại nguyên văn lời giao cùng quy trình của nó (`problems/briefs/`); chỉ thay tên bài, nhánh, đường dẫn. Báo bạn sẽ dùng lời giao nào trước khi chạy.

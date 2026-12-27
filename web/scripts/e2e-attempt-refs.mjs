@@ -4,7 +4,7 @@
 // checkpoint's sample (formulas render, no KaTeX error, nothing locked once finished). GPU
 // checkpoints need the dev web to judge with LUNABITAT_WORKER_CAPS=gpu (`web-dev` does). An answer
 // checkpoint (D-018) gets the reference's values for the attempt's variant (`judge.py answer-ref`),
-// typed into the form's boxes.
+// typed into the form's boxes; a predictions checkpoint the file that the reference would save.
 // It writes attempts and submissions into lunabitat_dev only.
 //
 // Usage, from the repository root, with the dev server up (`pnpm dev`, or `web-dev` in .claude/launch.json):
@@ -60,7 +60,8 @@ async function submit(attemptUrl, code, checkpoint, fields = null) {
 			if (!Array.isArray(v)) f.set(`f:${name}`, v);
 			else v.forEach((row, i) => (Array.isArray(row) ? row.forEach((c, j) => f.set(`f:${name}:${i}:${j}`, c)) : f.set(`f:${name}:${i}`, row)));
 		}
-	} else f.set('code', code);
+	} else if (code instanceof Uint8Array) f.set('file', new File([code], 'predictions.npy'));
+	else f.set('code', code);
 	f.set('checkpoint', String(checkpoint));
 	return req('POST', `${attemptUrl}?/submit`, f);
 }
@@ -69,6 +70,12 @@ async function submit(attemptUrl, code, checkpoint, fields = null) {
 function answerRef(slug, k, variant) {
 	const args = ['run', path.join(repo, 'judge', 'judge.py'), 'answer-ref', slug, '--checkpoint', String(k), ...(variant === null ? [] : ['--variant', String(variant)])];
 	return JSON.parse(execFileSync('uv', args, { cwd: repo, encoding: 'utf8' })).fields;
+}
+
+/** The file with what ref.py predicts for the one test of a predictions checkpoint. */
+function predictions(slug, k) {
+	const find = 'import sys; sys.path.insert(0, "judge"); import judge; p = judge.load_problem(sys.argv[1], with_env=True, checkpoint=int(sys.argv[2])); print(judge.prepare(p)[0] / "0.expected.npy")';
+	return execFileSync('uv', ['run', 'python', '-c', find, slug, String(k)], { cwd: repo, encoding: 'utf8' }).trim();
 }
 
 async function waitResult(url, timeoutS) {
@@ -107,7 +114,8 @@ for (const slug of slugs) {
 	for (const [k, step] of steps.entries()) {
 		const isAnswer = /^kind:\s*answer\s*$/m.test(readFileSync(path.join(dir, step, 'checkpoint.md'), 'utf8'));
 		const refFile = existsSync(path.join(dir, step, 'ref.py')) ? 'ref.py' : 'ref.md'; // ref.md: a text checkpoint (D-012)
-		const code = readFileSync(path.join(dir, step, refFile), 'utf8');
+		const predicts = /^kind:\s*predictions\s*$/m.test(readFileSync(path.join(dir, step, 'checkpoint.md'), 'utf8'));
+		const code = predicts ? new Uint8Array(readFileSync(predictions(slug, k))) : readFileSync(path.join(dir, step, refFile), 'utf8');
 		const t0 = Date.now();
 		r = await submit(A, code, k, isAnswer ? answerRef(slug, k, variant) : null);
 		if (!check(r.status === 303, `${slug}: submit the reference to checkpoint ${k + 1} (${r.status})`)) break;

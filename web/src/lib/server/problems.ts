@@ -31,7 +31,8 @@ export const listProblems = cached(10_000, async (): Promise<Problem[]> => {
 		addedDates()
 	]);
 	return (JSON.parse(stdout) as Problem[])
-		.map((p) => ({ ...p, added: added.get(p.slug) }))
+		// a problem still being written may lack its tags; it must not take the pages of the others with it
+		.map((p) => ({ ...p, tags: p.tags ?? [], added: added.get(p.slug) }))
 		.sort((a, b) => a.rating - b.rating || a.slug.localeCompare(b.slug));
 });
 
@@ -43,7 +44,7 @@ const samplesCache = new Map<string, { at: number; value: Promise<Samples & { di
 /** Checkpoint `k` of a problem, or the problem itself (as checkpoint 0) when it has none. */
 export function checkpointOf(p: Problem, k: number) {
 	if (!p.checkpoints?.length) {
-		return k === 0 ? { index: 0, title: p.title, kind: 'code' as const, needs: p.needs, statement: p.statement, time_budget: null, entry: p.entry, libraries: p.libraries, after: null } : undefined;
+		return k === 0 ? { index: 0, title: p.title, kind: 'code' as const, needs: p.needs, statement: p.statement, time_budget: null, entry: p.entry, libraries: p.libraries, after: null, edit: p.edit } : undefined;
 	}
 	return p.checkpoints[k];
 }
@@ -207,6 +208,7 @@ export function similarTo(p: Problem, all: Problem[], n = 5): ProblemSummary[] {
 export function starterCode(p: Problem, checkpoint = 0): string {
 	const c = checkpointOf(p, checkpoint) ?? checkpointOf(p, 0)!;
 	if (c.kind === 'text' || c.kind === 'answer') return ''; // a written answer or a form starts blank
+	if (c.edit) return c.edit.base;
 	const sig = signatureOf(c) ?? `def ${c.entry}(*args)`;
 	return `import numpy as np\n\n\n${sig}:\n    ...\n`;
 }

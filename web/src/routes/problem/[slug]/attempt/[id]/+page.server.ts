@@ -7,7 +7,7 @@ import { contentLang } from '$lib/server/lang';
 import { mentionsFor } from '$lib/server/mentions';
 import { getPage, getProblem, getSamples, localize, needsPage, starterCode, withPage } from '$lib/server/problems';
 import type { ContentLang } from '$lib/types';
-import { getSubmission, onlineWorkers, solvedSlugs } from '$lib/server/submissions';
+import { getSubmission, onlineWorkers, personalBest, solvedSlugs } from '$lib/server/submissions';
 import type { Actions, PageServerLoad } from './$types';
 
 /** The attempt (D-014), the user's own, at a multi-step problem. */
@@ -51,7 +51,7 @@ export const load: PageServerLoad = async ({ params, locals, url, cookies }) => 
 		// the checkpoints' titles in the content language (the layout's problem is the English one)
 		titles: problem.checkpoints!.map((c) => c.title),
 		html: pageHtml(problem, page, shutBy(listed, solved.has(listed.slug)), await mentionsFor(user.id, solved, listed.slug)),
-		step: c ? { index: k, title: c.title, kind: c.kind, entry: c.entry, libraries: c.libraries, time_budget: c.time_budget, needs: c.needs, fields: c.fields } : null,
+		step: c ? { index: k, title: c.title, kind: c.kind, entry: c.entry, libraries: c.libraries, time_budget: c.time_budget, needs: c.needs, fields: c.fields, edit: c.edit } : null,
 		starter: page.kind === 'submit' && !closed ? starterCode(problem, k) : null,
 		// A text checkpoint shows its rubric where the answer is written (D-012).
 		rubric: page.kind === 'submit' && c?.kind === 'text' ? rubricHtml(c.rubric) : null,
@@ -65,15 +65,18 @@ export const load: PageServerLoad = async ({ params, locals, url, cookies }) => 
 		// The samples go with the first brief page of a checkpoint (F-007), where its data is introduced;
 		// streamed, as they may be drawn now.
 		samples:
-			page.kind === 'brief' && page.part === 0
+			page.kind === 'brief' && page.part === 0 && c?.kind !== 'answer' && c?.kind !== 'text' // these have none
 				? getSamples(problem.slug, k)
-						.then(({ samples, reference, inputs }) => ({ samples, reference, inputs }))
+						.then(({ dir: _, ...found }) => found)
 						.catch((e) => {
 							console.error(`samples of ${problem.slug} checkpoint ${k}`, e);
 							return null;
 						})
 				: null,
 		latest,
+		best: latest ? await personalBest(user.id, latest) : null,
+		// What was placed on a figure is shown there again, with what was right of it (D-031).
+		placed: !pending && c?.fields?.some((f) => f.handles || f.listing) ? (latestFull?.code ?? null) : null,
 		machines: pending ? await onlineWorkers() : [],
 		// Every submission of this checkpoint (result page), or the last one of each (summary).
 		runs: page.kind === 'summary' ? problem.checkpoints!.map((_, j) => runs.filter((r) => (r.checkpoint ?? 0) === j).at(-1) ?? null) : [],
@@ -91,7 +94,7 @@ export const actions: Actions = {
 			return fail(409, { message: `This attempt is on checkpoint ${attempt.current + 1} now.`, code: String(form.get('code') ?? '') });
 		}
 		const step = problem.checkpoints![attempt.current];
-		const answer = await readAnswer(form, step.kind, step.fields);
+		const answer = await readAnswer(form, step.kind, step.fields, step.edit);
 		if ('message' in answer) return fail(400, answer);
 		const res = await submitToAttempt(user.id, attempt, problem, answer);
 		if ('refused' in res) return fail(409, { message: res.refused, code: answer.code });

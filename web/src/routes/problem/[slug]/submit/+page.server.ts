@@ -24,7 +24,7 @@ export const actions: Actions = {
 	default: async ({ params, request, locals }) => {
 		const user = requireUser(locals);
 		const { problem, checkpoint } = await pick(params.slug);
-		const answer = await readAnswer(await request.formData(), checkpoint.kind);
+		const answer = await readAnswer(await request.formData(), checkpoint.kind, [], checkpoint.edit);
 		if ('message' in answer) return fail(400, answer);
 		const id = await createSubmission(user.id, problem.slug, { ...answer, needs: checkpoint.needs });
 		redirect(303, `/submission/${id}`);

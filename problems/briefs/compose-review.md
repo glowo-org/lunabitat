@@ -30,20 +30,23 @@ Before you look at any concept, read the problem page after page as:
 - **A gate**: nothing on its overview and briefs says how to find an answer; no hints, no concept links there, no widget; one slip on every page after, each time another.
 - **Answer leaks**:
   - no brief figure or field label draws, labels or lets the learner read off an asked value (from a grid, for instance);
-  - fixed example numbers are no variant's values;
+  - fixed example numbers are no variant's values, and no example of how to type an answer is the answer of a variant, up to sign;
   - a field with few possible values can be guessed: ask for an exact value instead.
 - **Wrong methods**:
   - each `wrong/` answer fails for its named reason on every variant;
   - the common mistakes for this skill are covered. Name any missing one; it is a finding.
+  - one stands right at the pass mark, on the side that fails, and one breaks each rule of the input;
+  - a test at the very edge of what the page promises is a literal, never computed;
   - lazy methods fail too, on every variant: try by script a value copied from the givens, 0, 1, one half, the largest entry;
   - `variants.py` rejects variants where a wrong method passes, without importing `ref.py` or `wrong/`.
 - **Truth**:
   - statement and labels match `ref.py`;
   - figures match the numbers on the variants you checked, and a picture in space is seen from the side the page says (check with `draw.View(turn, tilt).page(…)`);
   - captions, and sentences with a count or a comparison, are true on every variant (by a script);
-  - the facts and the claims about the field in the text are correct.
+  - the facts and the claims about the field in the text are correct: look them up, do not judge them from memory.
 - **Readability**: no label on another, nothing cut off, small variants readable.
 - **Voice**: plain, friendly, precise where it must be; no idioms, since the learner reads English as a second language. Quote stiff or confusing places with a rewrite.
+- **Time**: somebody who has the skill is fast (the owner, 2026-12-26). Say for each checkpoint how many minutes they need and on what; typing, sums by hand, waiting or repeating that take most of it are a finding. The time limit of code was tried on the Pi: the orchestrator tells you the numbers.
 - **Fit**: the rating against the nearest problems and the block's order; the skills are right; the gist is one true line; it trains something the nearest problems do not.
 - **Code**:
   - `figures.py` uses `draw.py`'s helpers (read its docstring). A private copy of one is a finding.

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { markText, scoreText } from '$lib/score';
 	import type { Score, Verdict } from '$lib/types';
 
 	let { verdict, failedTest, score }: { verdict: Verdict; failedTest?: number; score?: Score } = $props();
@@ -23,10 +24,9 @@
 <span class={['verdict', kind]}>
 	{names[verdict]}{#if onTest}&nbsp;on test {(failedTest ?? 0) + 1}{/if}
 </span>
-{#if score}
-	<span class="score" title="{score.correct} of {score.total} right; each test needs {Math.round(score.need * 100)}%"
-		>· {Math.floor(score.score * 100)}%</span
-	>
+{#if score && !('total' in score && score.total === 1)}
+	<!-- one answer judged as a whole has no share: the verdict says it all -->
+	<span class="score" title="{'correct' in score ? `${score.correct} of ${score.total} right; ` : ''}to pass: {markText(score)}">· {scoreText(score)}</span>
 {/if}
 
 <style>

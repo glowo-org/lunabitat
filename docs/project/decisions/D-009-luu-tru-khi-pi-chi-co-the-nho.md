@@ -22,4 +22,4 @@ updated: 2026-12-26
 
 **Owner chọn**: A (2026-11-25).
 
-**Đổi máy giữ bản sao** (owner, 2026-12-26): máy bàn `pop-desk` thay cho laptop. Máy tự xem bản mới nhất đã bao nhiêu ngày; quá hai ngày thì lấy bản mới từ Pi.
+**Đổi máy giữ bản sao** (owner, 2026-12-26): máy bàn `pop-desk` thay cho laptop. Máy tự xem bản mới nhất đã bao nhiêu ngày; quá ba ngày thì lấy bản mới từ Pi. Giữ các bản của tám tuần gần nhất, để dữ liệu hỏng mà phát hiện muộn vẫn quay lại được; bản mới có ít lịch sử hơn bản trước thì máy cảnh báo và ngừng xoá bản cũ.

@@ -46,7 +46,37 @@ A problem lives in problems/<slug>/:
     check.py     optional: check(expected, got, args) -> (ok, message) or (ok, message, score);
                  default compares arrays. A score {"correct": k, "total": n, "need": fraction}
                  makes the problem scored (F-009): every test is run and the result reports
-                 correct / total over all tests; AC still means every test reached `need`
+                 correct / total over all tests; AC still means every test reached `need`.
+                 A score in a unit of its own (D-031): {"value": 14, "unit": "sweeps", "better":
+                 "higher" or "lower", "pass": 13}; the result reports the mean over the tests
+                 beside the verdict, and check() says itself, with ok, whether the mark was reached.
+                 Where every test must reach the mark, "over": "worst" reports the worst test; "and":
+                 "damage at most 4" says beside the pass mark what else must hold
+    base.py      optional (D-031): the program the learner is given and may change in a few places;
+                 the frontmatter says in how many lines, `max_changed_lines: 2` (judge/edits.py). The
+                 editor starts from it, it stands word for word on the page, and verify makes sure
+                 that it fails as it is
+    program.py   optional (D-031): the program a problem asks to break. It stands word for word on the
+                 page, and check.py imports it, so that what is judged is what the page shows
+    selfcheck.py optional: errors() -> list of what is wrong, run by verify: whatever else the page
+                 claims and no test sees, such as "it was right on 10,000 random inputs"
+    system.py    optional (D-031): the solution plays turn by turn against what this file defines, in
+                 the judge's process, out of the solution's reach. A test is then a number of games:
+
+                     class System:
+                         def __init__(self, args): ...     # the test's arguments, the hidden ones too
+                         games = 400                       # calls of solve() in this test
+                         def start(self, g): return {}     # optional: arguments of game g alone
+                         def act(self, g, action): ...     # the reply: a number or a list; raise
+                                                           # ValueError("...") to refuse the action
+                         def end(self, g, result): ...     # optional: a dict, what the game was worth
+
+                 solve(**args, act=act) is called once per game; check() gets the results stacked and
+                 the dicts of end() as args["_games"]. Only the solution's own time counts
+    try.py       optional, beside system.py: what the learner downloads to run a solution at home, so that nobody
+                 has to write an `act` first. A short program that says `from solution import solve`, plays a
+                 few games of its own (never one of the judge's) and prints what came out. It shows the rules
+                 of the page, not the trick; verify runs it with the reference
     visual.py    optional: render(args, expected, got, v) -> rows, how to draw a test (judge/visual.py)
     figures.py   optional: one function per figure of the pages, f(p) -> a drawing (judge/draw.py, D-020);
                  p is the variant's parameters, None on the overview or without variants. A page
@@ -95,7 +125,9 @@ a `<!-- hint -->`, every mark on a line of its own. `--checkpoint N` (from 0) pi
     kind: answer        the learner types numbers, vectors and matrices into a form (D-018,
                         judge/answers.py); ref.py and wrong/wa_*.py define answer(p) -> dict of
                         values, compared within `tolerance` (default 1e-4), optionally up to sign,
-                        scale, order or span. No code runs, so it has no samples and no environment
+                        scale, order or span. A field may also be answered on a figure (things to
+                        place) or on a listing (lines to mark), D-031. No code runs, so it has no
+                        samples and no environment
     time_budget: S      a fixed time limit of S seconds per test instead of the reference factor
                         (training within a compute budget)
 
@@ -129,6 +161,7 @@ import answers
 import catalog
 import concepts
 import draw
+import edits
 import envs
 import grader
 import shorts
@@ -170,7 +203,8 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
 
 def _value(v: str):
     if v.startswith("[") and v.endswith("]"):
-        return [_value(x.strip()) for x in v[1:-1].split(",") if x.strip()]
+        # a comma inside quotes belongs to its entry
+        return [_value(x.strip()) for x in re.findall(r"""\s*("[^"]*"|'[^']*'|[^,]+)""", v[1:-1]) if x.strip()]
     if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
         return v[1:-1]
     for cast in (int, float):
@@ -258,6 +292,12 @@ def load_problem(slug: str, with_env: bool = False, checkpoint: int = 0, lang: s
     return meta
 
 
+def _edit(problem: dict) -> dict | None:
+    """The program a step hands out, and how many of its lines may change (judge/edits.py)."""
+    base = _read_if(problem["dir"] / "base.py")
+    return None if base is None else {"base": base, "max": int(problem["max_changed_lines"])}
+
+
 def list_problems() -> list[dict]:
     """Every problem for the web app; a multi-step one lists its checkpoints (their statements,
     kinds and needs), and its own `needs` is everything any checkpoint needs."""
@@ -273,7 +313,8 @@ def list_problems() -> list[dict]:
                      "statement": c["checkpoint_statement"], "time_budget": c.get("time_budget"), "entry": c["entry"],
                      "libraries": c["libraries"], "after": _read_if(dirs[i] / "after.md"),
                      "skills": catalog.skills_of(parse_frontmatter((dirs[i] / "checkpoint.md").read_text(encoding="utf8"))[0]),
-                     "rubric": _read_if(dirs[i] / "rubric.md") if c["kind"] == "text" else None}
+                     "rubric": _read_if(dirs[i] / "rubric.md") if c["kind"] == "text" else None,
+                     "edit": _edit(c)}
                     for i, c in enumerate(steps)
                 ]
                 p["needs"] = sorted({n for c in steps for n in c["needs"]})
@@ -283,6 +324,8 @@ def list_problems() -> list[dict]:
                 p.update({k: own[k] for k in ("title", "gist", "after_ac", "assumes") if k in own})
                 p["skills"] = sorted({*catalog.skills_of(own), *(s for c in steps for s in catalog.skills_of(c))})
                 p["libraries"] = sorted({g for c in steps for g in c["libraries"]})
+            else:
+                p["edit"] = _edit(p)
             texts = [p["statement"]]
             if not p["variants"]:  # these pages reach the web as they are; with variants, `page` draws them
                 texts += [t for c in p.get("checkpoints") or [] for t in (c["statement"], c["after"])]
@@ -397,7 +440,7 @@ def _import(path: Path, name: str):
 def _fingerprint(problem: dict) -> str:
     h = hashlib.sha256(envs.key_of(problem["python"]).encode())
     h.update(f"timing runs {REF_TIMING_RUNS}".encode())  # how reference times are measured
-    for name in ("gen.py", "ref.py", "problem.md", "checkpoint.md", "check.py"):
+    for name in ("gen.py", "ref.py", "problem.md", "checkpoint.md", "check.py", "system.py", "program.py"):
         if (problem["dir"] / name).is_file():
             h.update((problem["dir"] / name).read_bytes())
     if problem["dir"] != PROBLEMS / problem["slug"]:  # a checkpoint: the problem's own frontmatter counts too
@@ -444,7 +487,8 @@ def _prepare(problem: dict) -> tuple[Path, int, list[float]]:
     folder.mkdir(parents=True)
     tests = _write_tests(problem, folder)
 
-    res = _run(problem["dir"] / "ref.py", problem, folder, len(tests), "expected", limits=None)
+    system = _system(problem, folder)
+    res = _run(problem["dir"] / "ref.py", problem, folder, len(tests), "expected", limits=None, system=system)
     if res["verdict"] != "AC":
         shutil.rmtree(folder)
         raise RuntimeError(f"reference solution of {problem['slug']} failed: {res}")
@@ -452,19 +496,19 @@ def _prepare(problem: dict) -> tuple[Path, int, list[float]]:
     # The time limits scale with these, so a slow outlier would let a too-slow solution pass:
     # keep each test's fastest of a few runs.
     for _ in range(0 if problem.get("time_budget") else REF_TIMING_RUNS - 1):  # a fixed budget needs no timing
-        again = _run(problem["dir"] / "ref.py", problem, folder, len(tests), "timing", limits=None)
+        again = _run(problem["dir"] / "ref.py", problem, folder, len(tests), "timing", limits=None, system=system)
         if again["verdict"] == "AC":
             times = [min(a, t["time"]) for a, t in zip(times, again["tests"])]
-    for f in folder.glob("*.timing.npy"):
+    for f in [*folder.glob("*.timing.npy"), *folder.glob("*.timing.games.json")]:
         f.unlink()
     meta = {"n": len(tests), "times": times}
     check = _checker(problem, folder, folder, got_suffix="expected")
     scores = [check(i)[1] for i in range(len(tests))]
     if any(scores):
         meta["reference"] = _total_score(scores)
-        if meta["reference"]["score"] < meta["reference"]["need"]:
+        if not _reached(meta["reference"]):
             shutil.rmtree(folder)
-            raise RuntimeError(f"reference solution of {problem['slug']} scores {meta['reference']['score']:.1%}, below the pass mark")
+            raise RuntimeError(f"reference solution of {problem['slug']} scores{_score_text({'score': meta['reference']})}, short of the pass mark")
     meta_file.write_text(json.dumps(meta))
     return folder, len(tests), times
 
@@ -519,30 +563,93 @@ def sample_indices(problem: dict, n: int) -> list[int]:
     return [i for i in picked if 0 <= i < n]
 
 
+BETTER = ("higher", "lower")
+
+
 def _total_score(scores: list[dict | None]) -> dict:
+    """One score for all tests: items right out of all (F-009), or a measured value (D-031), the mean or the worst."""
     scored = [s for s in scores if s]
+    if any("value" in s for s in scored):
+        first = scored[0]
+        same = ("unit", "better", "pass", "over", "and")
+        if any({k: s.get(k) for k in same} != {k: first.get(k) for k in same} for s in scored):
+            raise ValueError("every test of a problem scores in the same unit, direction and pass mark")
+        if first.get("over", "mean") not in ("mean", "worst"):
+            raise ValueError("a score in a unit is taken `over` the tests as their mean or their worst")
+        if first["better"] not in BETTER or not str(first["unit"]).strip():
+            raise ValueError(f"a score in a unit needs `unit` and `better`: {' or '.join(BETTER)}")
+        values = [float(s["value"]) for s in scored]
+        worst = min(values) if first["better"] == "higher" else max(values)
+        out = {"value": worst if first.get("over") == "worst" else sum(values) / len(values),
+               "unit": str(first["unit"]), "better": first["better"], "pass": float(first["pass"])}
+        return out | ({"and": str(first["and"])} if first.get("and") else {})
     correct = sum(int(s["correct"]) for s in scored)
     total = sum(int(s["total"]) for s in scored)
     return {"score": correct / total if total else 0.0, "correct": correct, "total": total, "need": max(float(s["need"]) for s in scored)}
 
 
+def _reached(score: dict) -> bool:
+    """Whether a total score reaches its pass mark."""
+    if "value" in score:
+        return score["value"] >= score["pass"] if score["better"] == "higher" else score["value"] <= score["pass"]
+    return score["score"] >= score["need"]
+
+
 # ---------------------------------------------------------------- running
 
-def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limits: list[float] | None, check=None) -> dict:
+def _system(problem: dict, hidden: Path):
+    """Makes the system of test i for a problem that is played (system.py), from the test's arguments
+    in the cache; None for any other problem."""
+    file = problem["dir"] / "system.py"
+    if not file.is_file():
+        return None
+    return lambda i: _import(file, f"system_{problem['key']}").System(_load_args(hidden, i))
+
+
+def _played(system, i: int, msg: dict, state: dict) -> dict:
+    """The system's answer to one message of the runner; `state` holds the games of the test so far."""
+    def plain(x):
+        import numpy as np
+
+        return x.tolist() if isinstance(x, (np.ndarray, np.generic)) else x
+
+    if state.get("test") != i:
+        state.clear()
+        state.update(test=i, system=system(i), game=-1, records=[])
+    s = state["system"]
+    if msg["status"] == "game":
+        if msg["game"] >= int(s.games):
+            return {"over": True}
+        state["game"] = msg["game"]
+        extra = s.start(msg["game"]) if hasattr(s, "start") else None
+        return {"args": {k: plain(v) for k, v in (extra or {}).items()}}
+    if msg["status"] == "act":
+        try:
+            return {"reply": plain(s.act(state["game"], msg["action"]))}
+        except (ValueError, TypeError, KeyError, IndexError) as e:
+            return {"refused": str(e)}
+    record = s.end(state["game"], msg["result"]) if hasattr(s, "end") else None
+    state["records"].append({k: plain(v) for k, v in (record or {}).items()})
+    return {}
+
+
+def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limits: list[float] | None, check=None, system=None) -> dict:
     """Run a solution over all tests, stopping at the first failure (a scored wrong answer does
     not stop it: scored problems report the score over every test). Without limits, never TLE.
 
     `check(i)` is called as soon as test i finishes and returns an error message for a wrong
     answer, so a wrong answer on test 2 is reported without running the remaining tests.
+    `system(i)` makes what test i is played against (system.py); its games are kept beside the outputs.
     """
     # The runner's address-space cap is a safety net only; CUDA reserves far more virtual memory
     # than it uses, so a GPU checkpoint runs without it (peak resident memory is still judged)
     as_cap = 0 if "gpu" in problem["needs"] else int(problem["mem_mb"])
     grace = GPU_STARTUP_GRACE if "gpu" in problem["needs"] else STARTUP_GRACE
-    cmd = [problem["python"], "-I", str(RUNNER), str(solution), str(problem["entry"]), str(folder), str(n), suffix, str(as_cap)]
+    cmd = [problem["python"], "-I", str(RUNNER), str(solution), str(problem["entry"]), str(folder), str(n), suffix, str(as_cap)] + (["play"] if system else [])
     # One thread for BLAS/OpenMP: fair timing on any machine, and no per-thread memory overhead.
     env = {**os.environ, **{k: "1" for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")}}
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=tempfile.gettempdir(), env=env)
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE if system else subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=tempfile.gettempdir(), env=env)
+    playing: dict = {}
     sel = selectors.DefaultSelector()
     sel.register(proc.stdout, selectors.EVENT_READ)
 
@@ -586,7 +693,16 @@ def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limit
             continue
         msg = json.loads(line)
         i = msg["test"]
-        if msg["status"] == "start":
+        if msg["status"] in ("game", "act", "ended"):
+            t0 = time.monotonic()
+            reply = _played(system, i, msg, playing)
+            try:
+                proc.stdin.write(json.dumps(reply) + "\n")
+                proc.stdin.flush()
+            except BrokenPipeError:
+                continue  # the runner is gone: what it left on the pipe says why
+            deadline += time.monotonic() - t0  # the system's time is not the solution's
+        elif msg["status"] == "start":
             current = i
             deadline = time.monotonic() + (limits[i] * 1.5 + 1.0 if limits else 3600)
         elif msg["status"] == "done":
@@ -598,6 +714,8 @@ def _run(solution: Path, problem: dict, folder: Path, n: int, suffix: str, limit
             if limits and msg["time"] > limits[i]:
                 results.append({"test": i, "verdict": "TLE", "time": msg["time"]})
                 return finish("TLE", failed_test=i)
+            if system:
+                (folder / f"{i}.{suffix}.games.json").write_text(json.dumps(playing["records"]))
             message, score = check(i) if check else (None, None)
             entry = {"test": i, "verdict": "OK" if message is None else "WA", "time": msg["time"], "mem": msg.get("mem")}
             if score:
@@ -663,7 +781,11 @@ def _checker(problem: dict, expected_dir: Path, out_dir: Path, got_suffix: str =
         got = np.load(out_dir / f"{i}.{got_suffix}.npy", allow_pickle=False)
         score = None
         if custom:
-            ok, message, *rest = custom(expected, got, _load_args(expected_dir, i))
+            args = _load_args(expected_dir, i)
+            games = out_dir / f"{i}.{got_suffix}.games.json"
+            if games.is_file():
+                args["_games"] = json.loads(games.read_text())
+            ok, message, *rest = custom(expected, got, args)
             score = rest[0] if rest else None
         else:
             ok, message = default_check(expected, got, tol)
@@ -709,6 +831,11 @@ def judge(slug: str, solution: Path, artifacts: Path | None = None, checkpoint: 
         return _judge_text(problem, solution)
     if problem["kind"] == "answer":
         return _judge_answer(problem, solution, variant)
+    base = _read_if(problem["dir"] / "base.py")
+    if base is not None:
+        why = edits.refusal(base, solution.read_text(encoding="utf8", errors="replace"), int(problem["max_changed_lines"]))
+        if why:
+            return {"verdict": "WA", "detail": why, "tests": []}
     folder, n, ref_times = prepare(problem)
     if problem["kind"] == "predictions" and solution.suffix != ".py":
         return _judge_predictions(problem, folder, solution)
@@ -720,7 +847,7 @@ def judge(slug: str, solution: Path, artifacts: Path | None = None, checkpoint: 
             _link_or_copy(folder / f"{i}.npz", work / f"{i}.npz")
         sol = work / "solution.py"
         shutil.copy(solution, sol)
-        res = _run(sol, problem, work, n, "out", limits, check=_checker(problem, folder, work))
+        res = _run(sol, problem, work, n, "out", limits, check=_checker(problem, folder, work), system=_system(problem, folder))
         if artifacts is not None:
             res["visuals"] = _draw_samples(problem, folder, n, artifacts, prefix="t", out_dir=work)
     res["n_tests"] = n
@@ -801,7 +928,52 @@ def answer_page(problem: dict, p: dict, lang: str = "en") -> tuple[dict, list[di
     """ref.py's values for the variant and the fields the form shows for them (labels in `lang` when the
     problem was loaded in it)."""
     ref = _import(problem["dir"] / "ref.py", f"ref_{problem['key']}").answer(p)
-    return ref, answers.field_specs(problem, ref, render=_filler(problem, p, lang))
+    return ref, answers.field_specs(problem, ref, render=_filler(problem, p, lang), handles=_handles(problem, p, lang), listing=_listing(problem, p, lang),
+                                     figure=lambda name: draw.to_html(_made_by(problem, name, p, lang)))
+
+
+def _from_theirs(problem: dict, p: dict, got: dict, expected: dict) -> dict:
+    """What is right given what the learner sent, when ref.py's answer takes it as a second argument,
+    `answer(p, got=None)`: a walk judged step by step from where the learner's own last step ended."""
+    answer = _import(problem["dir"] / "ref.py", f"ref_{problem['key']}").answer
+    if len(inspect.signature(answer).parameters) < 2:
+        return expected
+    theirs = answer(p, {k: v.tolist() for k, v in got.items()})
+    if {k: answers.as_array(v).shape for k, v in theirs.items()} != {k: answers.as_array(v).shape for k, v in expected.items()}:
+        raise ValueError(f"{problem['key']}: answer(p, got) has other fields or shapes than answer(p)")
+    return theirs
+
+
+def _made_by(problem: dict, name: str, p: dict, lang: str):
+    """What the function `name` of the problem's figures.py returns for the variant."""
+    module = _figures_module(problem["slug"])
+    fn = getattr(module, name.replace("-", "_"), None) if module else None
+    if not callable(fn):
+        raise ValueError(f"{problem['slug']}: figures.py has no function {name.replace('-', '_')}()")
+    return _with_lang(fn, p if problem["variants"] else None, lang)
+
+
+def _listing(problem: dict, p: dict, lang: str = "en"):
+    """Writes the text whose lines a field marks (D-031), by the name `marks_<field>` gives it."""
+    def write_it(name: str) -> str | tuple[str, str]:
+        made = _made_by(problem, name, p, lang)
+        parts = made if isinstance(made, tuple) and len(made) == 2 else (made,)
+        if not all(isinstance(t, str) and t.strip() for t in parts):
+            raise TypeError(f"{problem['slug']}: lines of {name} are marked, so it returns their text, or (heading, text)")
+        return made
+
+    return write_it
+
+
+def _handles(problem: dict, p: dict, lang: str = "en"):
+    """Draws the figure a field is answered on (D-031), by the name `on_<field>` gives it."""
+    def draw_it(name: str) -> draw.Handles:
+        figure = _made_by(problem, name, p, lang)
+        if not isinstance(figure, draw.Handles):
+            raise TypeError(f"{problem['slug']}: {name} is answered on, so it returns draw.Handles, not {type(figure).__name__}")
+        return figure
+
+    return draw_it
 
 
 def _filler(problem: dict, p: dict, lang: str = "en"):
@@ -823,18 +995,27 @@ def _judge_answer(problem: dict, file: Path, variant: int | None) -> dict:
         got = answers.read_submission(file.read_text(encoding="utf8", errors="replace"), specs)
     except answers.AnswerError as e:
         return {"verdict": "WA", "detail": f"the answer cannot be read: {e}", "tests": [], "n_tests": 1}
+    try:
+        expected = _from_theirs(problem, p, got, expected)
+    except answers.AnswerError as e:  # answers.Refused: it breaks a rule that the page states; Missed: it does not do what is asked
+        return {"verdict": "WA", "detail": str(e) if isinstance(e, answers.Missed) else f"not a valid answer: {e}", "tests": [], "n_tests": 1}
     rows = []
     for f in specs:
         ok, hint = answers.compare(expected[f["name"]], got[f["name"]], f)
         rows.append({"name": f["name"], "ok": ok, "message": hint})
-    correct = sum(r["ok"] for r in rows)
-    score = {"correct": correct, "total": len(rows), "need": 1.0}
-    ok = correct == len(rows)
+        if "handles" in f:  # placed on a figure (D-031): each thing is judged by itself
+            rows[-1]["entries"] = answers.near_enough(expected[f["name"]], got[f["name"]], f)
+        if "listing" in f:
+            rows[-1]["marks"] = True  # the page shows them on the listing again
+    marks = [m for r in rows for m in r.get("entries", [r["ok"]])]
+    correct, total = sum(marks), len(marks)
+    score = {"correct": correct, "total": total, "need": 1.0}
+    ok = correct == total
     res = {"verdict": "AC" if ok else "WA", "n_tests": 1,
            "tests": [{"test": 0, "verdict": "OK" if ok else "WA", "time": None, "score": score}],
            "score": _total_score([score]), "feedback": {"fields": rows}}
     if not ok:  # no failed_test: a form is one answer, not a test of many
-        res["detail"] = f"{correct} of {len(rows)} answers right"
+        res["detail"] = f"{correct} of {total} answers right"
     return res
 
 
@@ -894,8 +1075,9 @@ def samples(slug: str, checkpoint: int = 0) -> dict:
     else:
         folder, n = prepare_inputs(problem)
     h = hashlib.sha256(Path(visual.__file__).read_bytes() + Path(__file__).read_bytes())
-    if (problem["dir"] / "visual.py").is_file():
-        h.update((problem["dir"] / "visual.py").read_bytes())
+    for name in ("visual.py", "try.py"):
+        if (problem["dir"] / name).is_file():
+            h.update((problem["dir"] / name).read_bytes())
     dest = folder / f"samples-{h.hexdigest()[:12]}"
     manifest = dest / "manifest.json"
     with _locked(problem["key"]):
@@ -911,6 +1093,7 @@ def _write_samples(problem: dict, folder: Path, n: int, dest: Path) -> None:
         shutil.rmtree(old, ignore_errors=True)
     dest.mkdir(parents=True, exist_ok=True)
     drawn = _draw_samples(problem, folder, n, dest, prefix="s", out_dir=None)
+    drawn = [e for e in drawn if _load_args(folder, e["test"])]  # a solve() that takes nothing has no input to show
     for entry in drawn:
         i = entry["test"]
         args = {k: np.asarray(v) for k, v in _load_args(folder, i).items()}  # a sample's ground truth ("_" keys) is visible too
@@ -923,6 +1106,9 @@ def _write_samples(problem: dict, folder: Path, n: int, dest: Path) -> None:
     if problem["kind"] == "predictions":
         np.savez(dest / "inputs.npz", **{k: v for k, v in _load_args(folder, 0).items() if not k.startswith("_")})
         manifest["inputs"] = "inputs.npz"
+    if (problem["dir"] / "try.py").is_file():
+        shutil.copyfile(problem["dir"] / "try.py", dest / "try.py")
+        manifest["try"] = "try.py"
     (dest / "manifest.json").write_text(json.dumps(manifest))
 
 
@@ -1166,10 +1352,17 @@ def _verify_one(slug: str, k: int) -> bool:
         return _verify_answer(slug, k, problem)
     ok = True
     try:
+        unfit = _edit_errors(problem) + _shown_errors(problem) + _own_errors(problem)
+        if unfit:
+            print(f"{name}: ERROR " + "; ".join(unfit))
+            return False
         res = judge(slug, problem["dir"] / "ref.py", checkpoint=k)
         line = f"{name}: ref {res['verdict']}{_score_text(res)}"
         ok &= res["verdict"] == "AC"
         samples(slug, k)  # a drawing or sample bug fails verification too
+        if unfit := _try_errors(problem):
+            print(f"{name}: ERROR " + "; ".join(unfit))
+            return False
     except Exception as e:  # noqa: BLE001
         print(f"{name}: ERROR {type(e).__name__}: {e}")
         return False
@@ -1181,6 +1374,59 @@ def _verify_one(slug: str, k: int) -> bool:
         ok &= got == want
     print(line)
     return ok
+
+
+def _shown_errors(problem: dict, name: str = "program.py") -> list[str]:
+    """The pages of the step, in every language, that do not show this program of its folder word for word."""
+    program = _read_if(problem["dir"] / name)
+    if program is None:
+        return []
+    page = "checkpoint.md" if (problem["dir"] / "checkpoint.md").is_file() else "problem.md"
+    pages = dict.fromkeys(translated(problem["dir"] / page, lang) for lang in LANGS)
+    return [f"{file.name} does not show {name} word for word" for file in pages if program.strip() not in file.read_text(encoding="utf8")]
+
+
+def _own_errors(problem: dict) -> list[str]:
+    """What the step's own selfcheck.py finds wrong."""
+    file = problem["dir"] / "selfcheck.py"
+    return [str(e) for e in _import(file, f"selfcheck_{problem['key']}").errors()] if file.is_file() else []
+
+
+def _try_errors(problem: dict) -> list[str]:
+    """Whether try.py, which the learner runs at home beside a solution.py, runs with the reference and says something."""
+    file = problem["dir"] / "try.py"
+    if not file.is_file():
+        return []
+    with tempfile.TemporaryDirectory(prefix="luna-") as work:
+        shutil.copyfile(file, Path(work) / "try.py")
+        shutil.copyfile(problem["dir"] / "ref.py", Path(work) / "solution.py")
+        try:
+            r = subprocess.run([str(problem.get("python") or envs.python_for(problem)), "try.py"], cwd=work, capture_output=True, text=True, timeout=30)
+        except subprocess.TimeoutExpired:
+            return ["try.py takes more than 30 s with the reference"]
+    if r.returncode or not r.stdout.strip():
+        return ["try.py does not run with the reference: " + (r.stderr.strip().splitlines() or ["it prints nothing"])[-1]]
+    return []
+
+
+def _edit_errors(problem: dict) -> list[str]:
+    """What is wrong with a step that hands out a program (base.py): the page must show it word for word in
+    every language, it must fail as it is, and the reference and every wrong solution must keep to the limit,
+    or they would be refused for their lines and test nothing."""
+    base = _read_if(problem["dir"] / "base.py")
+    if base is None:
+        return ["max_changed_lines without a base.py"] if "max_changed_lines" in problem else []
+    if not str(problem.get("max_changed_lines", "")).isdigit() or int(problem["max_changed_lines"]) < 1:
+        return ["base.py needs `max_changed_lines: N` in the frontmatter"]
+    out, limit = [], int(problem["max_changed_lines"])
+    out += _shown_errors(problem, "base.py")
+    for file in [problem["dir"] / "ref.py", *sorted((problem["dir"] / "wrong").glob("*.py"))]:
+        why = edits.refusal(base, file.read_text(encoding="utf8"), limit)
+        if why:
+            out.append(f"{file.name}: {why}")
+    if not out and judge(problem["slug"], problem["dir"] / "base.py", checkpoint=problem.get("checkpoint", 0))["verdict"] == "AC":
+        out.append("base.py passes as it is")
+    return out
 
 
 def _verify_text(slug: str, k: int, problem: dict) -> bool:
@@ -1230,6 +1476,9 @@ def _verify_answer(slug: str, k: int, problem: dict) -> bool:
     if not wrongs:
         print(f"{name}: ERROR an answer checkpoint needs at least one wrong/wa_*.py")
         return False
+    if unfit := _own_errors(problem):
+        print(f"{name}: ERROR " + "; ".join(unfit))
+        return False
     passed = {w.name: [] for w in wrongs}
     with tempfile.TemporaryDirectory(prefix="luna-") as work:
         sub = Path(work) / "answer.json"
@@ -1238,6 +1487,10 @@ def _verify_answer(slug: str, k: int, problem: dict) -> bool:
                 p = variant_params(problem, v)
                 page(slug, v)  # every page and label renders
                 expected, specs = answer_page(problem, p)
+                unfit = answers.figure_errors(problem, expected, specs, _handles(problem, p))
+                if unfit:
+                    print(f"{name}: ERROR on variant {v}: " + "; ".join(unfit))
+                    return False
                 sub.write_text(json.dumps({"fields": answers.form_values(expected, specs)}))
                 r = _judge_answer(problem, sub, v)
                 if r["verdict"] != "AC":
@@ -1269,7 +1522,12 @@ def _verify_answer(slug: str, k: int, problem: dict) -> bool:
 
 
 def _score_text(res: dict) -> str:
-    return f" {res['score']['score']:.0%}/{res['score']['need']:.0%}" if "score" in res else ""
+    s = res.get("score")
+    if not s:
+        return ""
+    if "value" in s:
+        return f" {s['value']:.6g} {s['unit']} ({'at least' if s['better'] == 'higher' else 'at most'} {s['pass']:.6g})"
+    return f" {s['score']:.0%}/{s['need']:.0%}"
 
 
 def build_envs(prune: bool) -> int:

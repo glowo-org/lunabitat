@@ -1,3 +1,5 @@
+import type { Edit } from './edits';
+
 /** One step of a multi-step problem (D-011), done inside an attempt (D-014). */
 export type Checkpoint = {
 	index: number;
@@ -15,6 +17,8 @@ export type Checkpoint = {
 	after: string | null;
 	/** A text checkpoint's rubric.md, shown on its submit page: the criteria the grader applies. */
 	rubric?: string | null;
+	/** The program a code step hands out, of which at most `max` lines may change (D-031). */
+	edit?: Edit | null;
 	/** An answer checkpoint's form, for the attempt's variant (judge.py page). */
 	fields?: AnswerField[];
 	/** The skills this checkpoint names in its own frontmatter: a gate's one skill per checkpoint (F-010). */
@@ -63,8 +67,40 @@ export type AnswerField = {
 	label: string;
 	labelHtml?: string;
 	shape: number[] | null;
+	/** Names in front of the rows and above the columns of boxes, if the problem gives them. */
+	rows?: string[];
+	columns?: string[];
+	/** What is accepted, where many answers are; else a value near the exact one. */
+	accepted?: string;
 	up_to: 'sign' | 'scale' | 'order' | 'span' | null;
 	tolerance: number;
+	/** Answered on a figure (D-031): the things to place, one per entry, and how near each has to be. */
+	handles?: Handles;
+	within?: number;
+	/** A text whose lines are marked (D-031): the field holds their numbers, from 1. */
+	listing?: string;
+	/** The line above the listing that names its columns; it cannot be marked. */
+	heading?: string;
+	/** A figure of the brief shown again above the field, as HTML drawn by the judge. */
+	figure?: string;
+};
+
+/** A figure to answer on (judge/draw.py `Handles`): `map` is [x of 0, pixels per unit, y of 0, pixels per unit up],
+ * `frame` its left, top, right and bottom edge in pixels. */
+export type Handles = {
+	kind: 'point' | 'x' | 'y' | 'arrow';
+	svg: string;
+	width: number;
+	height: number;
+	map: [number, number, number, number];
+	frame: [number, number, number, number];
+	items: { at: [number, number]; name: string; color: string; from?: number | [number, number]; to?: number }[];
+	/** Write the values below the figure. */
+	read: boolean;
+	/** Draw a line through the handles in their order. */
+	join: boolean;
+	/** Draw a line across the frame through every placed slider. */
+	rule?: boolean;
 };
 
 export type Problem = {
@@ -87,6 +123,8 @@ export type Problem = {
 	needs: string[];
 	statement: string;
 	entry: string;
+	/** The program a one-step problem hands out (D-031). */
+	edit?: Edit | null;
 	checkpoints?: Checkpoint[];
 	/** How many variants the problem has (F-011); 0 when it has none. */
 	variants?: number;
@@ -136,15 +174,19 @@ import type { Reason, ShortKind } from './memory/shorts';
 
 export type Verdict = 'QUEUED' | 'RUNNING' | 'AC' | 'WA' | 'TLE' | 'RTE' | 'MLE' | 'JUDGE_ERROR';
 
-/** Score of a scored problem (F-009): `correct` of `total` items; AC needs every test to reach `need`. */
-export type Score = { score: number; correct: number; total: number; need: number };
+/** Items right (F-009): `correct` of `total`; AC needs every test to reach `need`. */
+export type ShareScore = { score: number; correct: number; total: number; need: number };
+/** A measured value in a unit of its own (D-031), the mean or the worst over the tests, with its pass mark;
+ * `and` says in words what else must hold. */
+export type UnitScore = { value: number; unit: string; better: 'higher' | 'lower'; pass: number; and?: string };
+export type Score = ShareScore | UnitScore;
 
 export type TestResult = {
 	test: number;
 	verdict: string;
 	time: number | null;
 	mem?: number | null;
-	score?: { correct: number; total: number; need: number };
+	score?: Omit<ShareScore, 'score'> | UnitScore;
 };
 
 /** One picture or block of numbers of a drawn test (judge/visual.py). */
@@ -154,7 +196,7 @@ export type VisualRow = { label: string | null; panels: Panel[] };
 export type TestVisual = { test: number; rows: VisualRow[]; npz?: string };
 
 /** `inputs`: a predictions checkpoint's test set without answers, to download (D-011). */
-export type Samples = { samples: TestVisual[]; reference: Score | null; inputs?: string };
+export type Samples = { samples: TestVisual[]; reference: Score | null; inputs?: string; try?: string };
 
 export type Submission = {
 	id: number;
@@ -187,8 +229,9 @@ export type Feedback = {
 	/** The model that graded it, as the provider named it. */
 	model?: string;
 	criteria?: { id: number; title: string; points: number; max: number; comment: string; quote: string; quote_found: boolean }[];
-	/** An answer checkpoint (D-018): which fields are right, and a hint that gives nothing away. */
-	fields?: { name: string; ok: boolean; message: string | null }[];
+	/** An answer checkpoint (D-018): which fields are right, and a hint that gives nothing away; `entries`
+	 * says it of each thing placed on a figure (D-031). */
+	fields?: { name: string; ok: boolean; message: string | null; entries?: boolean[]; marks?: boolean }[];
 };
 
 /** How an attempt ended (D-014): AC, the last verdict on the checkpoint where it stopped, or UNFINISHED. */

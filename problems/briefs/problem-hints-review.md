@@ -7,6 +7,7 @@ You are the reviewer of the hints in the briefs of {problems} (repo /home/glowo/
 2. **Then the hints**, in `problems/<slug>/checkpoints/*/checkpoint.md` and `checkpoint.vi.md`, with `after.md`. For each block:
    - is it short, one idea in a few words, with no lead-in and no explanation, and does it still make somebody who is stuck picture the way (vague is fine, empty is not)?
    - does the first hint turn round somebody who is about to take the long road you wrote down, by itself, without solving it? Would it have helped the owner on checkpoint 2 of `split-along-a-line`?
+   - answer the hint yourself, as that learner would, and go on from your answer: does it lead to the right result, by the shorter road? Does the hint say again the sentence that `after.md` opens with?
    - does each next one remove the obstacle that is left, and leave the learner something to do? None gives a formula with the numbers in it, a result, or the rule the checkpoint wants found (that is what `after.md` teaches);
    - true on every variant, in each branch, and in step with the words and names of the page;
    - is each one needed? A checkpoint nobody goes astray in has none; a hint that says what the page says already goes; say also where one is missing;

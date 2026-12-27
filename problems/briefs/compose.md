@@ -28,6 +28,7 @@ Follow it. Where a detail turns out wrong or impractical when you build it (exac
 - The nearest problems that your section names.
 
 ### What to write
+- **Whoever has the skill must be fast** (the owner, 2026-12-26): a problem that costs somebody much time although they master its skill is not a good problem. The time belongs to the thought, not to typing, sums by hand, waiting for a run, or doing the same thing again. Where most of a checkpoint's time is not thought, cut it, or let the form of the answer carry it.
 - **Frontmatter**: `subject: {subject}`, no tier, your rating, tags, `similar:`, `skills:`, `gist:` (one line), and `composer: Opus 5.6`.
 - **Checkpoints** (answer kind):
   - `fields:`, a `label_<f>` for each field saying exactly what to type, `up_to_<f>` or `shape_<f>` where needed;
@@ -39,6 +40,8 @@ Follow it. Where a detail turns out wrong or impractical when you build it (exac
 - **ref.py and wrong/**:
   - `ref.py`, and one `wrong/wa_*.py` for each wrong method in your section, plus any others you find on the way.
   - Each must get WA on every variant.
+  - Always one right at the pass mark, on the side that fails, and one for every rule of the input.
+  - A test at the very edge of what the page promises is a literal, never computed (`1e-30`, not `10.0 ** -30`): computed, it comes out one rounding lower on another processor.
 - **figures.py**:
   - Briefs draw the givens only, never what a field asks for and never a grid that lets the answer be counted off.
   - After pages show what the answer means.
@@ -47,6 +50,7 @@ Follow it. Where a detail turns out wrong or impractical when you build it (exac
   - A widget only where dragging teaches something, and never with the variant's numbers in a brief.
 - **Pages** (D-022): each page is about its own lesson only. What it assumes becomes words the learner can press: `[words](concept:id)` opens a short text in the panel on the right.
   - Tutor voice of §2: talk to the learner; plain words, no idioms. After two or three sentences the reader knows what the page teaches.
+  - A claim about the field (what people do there, a usual value, where a thing is used) is looked up, never written from memory; name its source in your report.
   - **The overview** (`problem.md`): the setting, the goal, why the field it comes from needs it, the conventions of the whole problem. After the setting, two or three sentences say the goal of the whole problem: one idea that covers every checkpoint, answers the trouble the setting has just shown, and tells somebody who has not started why it is worth learning (`split-along-a-line`: "In this problem you make that move by hand"; `rows-and-transposes`: "The goal of this problem is to know where each `.T` goes, and why"). It never lists, counts or orders the checkpoints, and a string of what they do is such a list in disguise. Every word of the goal must have been prepared by the setting.
   - **A brief** (`checkpoint.md`): the idea of the step in two or three sentences, the definition or convention it needs, the learner's numbers, what to submit. It does not teach the method, and a learner who knows the prerequisites solves it without pressing anything: every convention an answer needs is there, stated and not explained. A tiny worked example only where a definition is new, with numbers no variant has. A brief says what a thing is, never how it is had: a formula that leaves only arithmetic goes to the page after.
   - **The page after** (`after.md`): one lesson. The rule, with the learner's own numbers in it; why it holds, in the shortest form that convinces; the slip people make, if there is one; one sentence that leads to the next step. Where one of the three destinations uses it: one place, in a sentence or two. A second consequence, a second way to see the same thing, a survey of uses: leave out. The last one names what to practise next.
@@ -68,12 +72,13 @@ Follow it. Where a detail turns out wrong or impractical when you build it (exac
 ### Phase 1, now: compose, then report and stop
 Your report covers:
 - the files and skills;
-- the checkpoints and their fields;
+- the checkpoints and their fields; for each checkpoint, how many minutes somebody fluent needs, and on what they spend them;
 - the variant modes, and how the numbers stay exact;
 - how each wrong answer fails, and which variants were rejected;
 - the figures: where they are and what they show;
 - the awkward variants you looked at;
 - the words on every page, and the reason for a page over 550;
+- for a code problem, one script that holds the reference and its largest test and prints the time, made to run from stdin alone: the orchestrator times it on the Pi, where the site judges, before the limit is settled;
 - the concepts you linked, and those that are missing;
 - anything in `draw.py` that got in the way. Report it; do not edit `judge/`;
 - 3–4 screenshot paths.

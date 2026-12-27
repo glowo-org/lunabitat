@@ -2,15 +2,37 @@
 
 A checkpoint folder holds ref.py and wrong/wa_*.py, each defining `answer(p) -> dict`: one value
 per field (a number, a list for a vector, a list of rows for a matrix), computed from the variant's
-parameters `p` (F-011; `{}` for a problem without variants). The checkpoint's frontmatter may set:
+parameters `p` (F-011; `{}` for a problem without variants). ref.py's may be `answer(p, got=None)`: it is
+then called again with what the learner sent, for answers that go on from the learner's own, such as a
+walk judged step by step, or for any table that keeps some rules. It may then `raise answers.Refused("...")` for
+an answer that is none, such as a test on five pages where twenty are asked, or `answers.Missed("...")` for one that is
+well formed and does not do what is asked: the learner reads the reason. `answers.whole(v)` reads a count, also one typed
+as `0.55*180`. The checkpoint's frontmatter may set:
 
     fields: [x, P]          the fields in the order the form shows them (default: ref's order)
     label_x: "..."          markdown shown before the field (default `$x$`); may use the variant's parameters
+    label_P_rows: [...]     names in front of the rows of boxes, and label_P_columns: [...] above the columns, plain
+                            words, as many as there are; a translation lays its own over them, like label_P
+    label_P_accepted: "..." what is said to be accepted on the submit page, where many answers are, in place of "within
+                            0.0001 of the exact value"
     up_to_P: scale          compare up to sign, scale, order (a set of numbers) or span (one vector per
                             row; any basis of the same subspace passes)
     shape_P: free           do not show the expected shape: the learner types rows (needed when the
                             shape itself is part of the answer, e.g. the dimension of a null space)
     tolerance: 1e-4         absolute and relative tolerance (default DEFAULT_TOLERANCE)
+    on_P: land              the learner answers on a figure (D-031): `land(p)` of figures.py returns draw.Handles,
+                            things to place, one per entry of the field, in the place of the boxes
+    within_P: 0.3           how far from its place each may be: a distance in the units of the figure, or degrees for
+                            arrows; may use the variant's parameters. Each is judged by itself
+                            Where a whole stretch is right (any cut between two scores), ref.py returns the learner's
+                            own place inside it, and else a place further from it than within_P
+    figure_P: photo         a figure of the pages shown again above the field, on the submit page, where the brief is not in
+                            sight: `photo(p)` of figures.py
+    marks_P: program        the learner marks lines of a listing (D-031): `program(p)` of figures.py returns its text,
+                            or (heading, text) for a table, whose heading cannot be marked (what stands in it before a
+                            tab names the column of the line numbers),
+                            and the field is the list of the right line numbers, from 1. All marks are judged
+                            together, and the result says neither which one is right nor how many are
 
 An entry may be a decimal or an exact expression: `2/3`, `-sqrt(3)/2`, `pi/4`, `2^-3`, `cos(pi/6)`.
 The submission is JSON: {"fields": {"x": "2/3", "v": ["1", "0"], "P": [["1", "0"], ["0", "1"]],
@@ -42,6 +64,20 @@ _UNARY = {ast.UAdd: operator.pos, ast.USub: operator.neg}
 
 class AnswerError(ValueError):
     """An entry or a submission that cannot be read; the message is for the learner."""
+
+
+class Refused(AnswerError):
+    """An answer that breaks a rule the page states; raised by ref.py, the message is for the learner."""
+
+
+class Missed(AnswerError):
+    """A well-formed answer that does not do what is asked, with what it misses; raised by ref.py."""
+
+
+def whole(v: float) -> int | None:
+    """The whole number a typed value stands for, or None: 0.55 * 180 comes out a little above 99."""
+    n = round(v)
+    return n if abs(v - n) < 1e-6 else None
 
 
 def evaluate(text: str) -> float:
@@ -94,8 +130,9 @@ def as_array(value) -> np.ndarray:
     return a
 
 
-def field_specs(meta: dict, expected: dict, render=lambda s: s) -> list[dict]:
-    """What the form shows for each field: name, label, shape (None when free), how it is compared."""
+def field_specs(meta: dict, expected: dict, render=lambda s: s, handles=None, listing=None, figure=None) -> list[dict]:
+    """What the form shows for each field: name, label, shape (None when free), how it is compared. `handles` draws
+    the figure of a field that is answered on one, `listing` writes the text whose lines are marked, `figure` draws one of the pages."""
     names = meta.get("fields") or list(expected)
     names = [names] if isinstance(names, str) else list(names)
     missing = [n for n in names if n not in expected]
@@ -108,10 +145,92 @@ def field_specs(meta: dict, expected: dict, render=lambda s: s) -> list[dict]:
             raise ValueError(f"up_to_{name}: {up_to!r} is not one of {', '.join(UP_TO)}")
         free = str(meta.get(f"shape_{name}", "")).lower() == "free" or up_to == "span"
         a = as_array(expected[name])
-        out.append({"name": name, "label": render(str(meta.get(f"label_{name}", f"${name}$"))),
-                    "shape": None if free else list(a.shape), "up_to": up_to,
-                    "tolerance": float(meta.get("tolerance", DEFAULT_TOLERANCE))})
+        spec = {"name": name, "label": render(str(meta.get(f"label_{name}", f"${name}$"))),
+                "shape": None if free else list(a.shape), "up_to": up_to,
+                "tolerance": float(meta.get("tolerance", DEFAULT_TOLERANCE))}
+        for side, k in (("rows", 0), ("columns", 1)):
+            if (given := meta.get(f"label_{name}_{side}")) is not None:
+                if spec["shape"] is None or len(spec["shape"]) <= k or not isinstance(given, list) or len(given) != spec["shape"][k]:
+                    raise ValueError(f"label_{name}_{side} is a list with one name for each of the {side} of boxes")
+                spec[side] = [render(str(w)) for w in given]
+        if meta.get(f"label_{name}_accepted"):
+            spec["accepted"] = render(str(meta[f"label_{name}_accepted"]))
+        if meta.get(f"figure_{name}") and figure:
+            spec["figure"] = figure(str(meta[f"figure_{name}"]))
+        if meta.get(f"on_{name}"):
+            spec.update(_on_figure(meta, name, a, up_to or free, render, handles))
+        elif meta.get(f"marks_{name}"):
+            spec.update(_on_listing(meta, name, a, up_to or free, listing))
+        out.append(spec)
     return out
+
+
+def _on_listing(meta: dict, name: str, expected: np.ndarray, compared: bool, listing) -> dict:
+    """The text whose lines a field marks."""
+    if compared or listing is None:
+        raise ValueError(f"{name} marks lines: it takes no up_to_{name} or shape_{name}")
+    made = listing(str(meta[f"marks_{name}"]))
+    heading, text = made if isinstance(made, tuple) else (None, made)
+    text = text.strip("\n")
+    rows, right = text.split("\n"), expected.ravel()
+    if expected.ndim != 1 or not len(right) or len(set(right)) < len(right) or any(n != int(n) or not 1 <= n <= len(rows) for n in right):
+        raise ValueError(f"{name} marks lines: a list of different line numbers from 1 to {len(rows)}, not {expected.tolist()}")
+    if blank := [int(n) for n in right if not rows[int(n) - 1].strip()]:
+        raise ValueError(f"{name}: line {blank[0]} is blank")
+    return {"shape": None, "listing": text} | ({"heading": heading} if heading else {})
+
+
+def _on_figure(meta: dict, name: str, expected: np.ndarray, compared: bool, render, handles) -> dict:
+    """The figure a field is answered on, and how near each entry has to be."""
+    if compared or handles is None:
+        raise ValueError(f"{name} is answered on a figure: it takes no up_to_{name} or shape_{name}")
+    if meta.get(f"within_{name}") is None:
+        raise ValueError(f"{name} is answered on a figure: within_{name} says how near is near enough")
+    figure = handles(str(meta[f"on_{name}"]))
+    want = [len(figure.items), 2] if figure.kind == "point" else [len(figure.items)]
+    if list(expected.shape) != want:
+        raise ValueError(f"{name} has shape {tuple(expected.shape)}, and its figure asks for {tuple(want)}")
+    within = float(render(str(meta[f"within_{name}"])))
+    if not within > 0:
+        raise ValueError(f"within_{name} is {within}")
+    return {"within": within, "handles": figure.config()}
+
+
+# What a hand can do on a figure: a mark closer than this is a matter of luck and of the screen.
+FINEST_PIXELS, FINEST_DEGREES = 5.0, 5.0
+
+
+def figure_errors(meta: dict, expected: dict, specs: list[dict], handles) -> list[str]:
+    """What makes a figure unfit to answer on (verify, on every variant)."""
+    out = []
+    for f in (f for f in specs if "handles" in f):
+        figure, c = handles(str(meta[f"on_{f['name']}"])), f["handles"]
+        finest = FINEST_DEGREES if figure.kind == "arrow" else FINEST_PIXELS
+        if figure.pixels(f["within"]) < finest:
+            unit = "degrees" if figure.kind == "arrow" else "pixels"
+            out.append(f"{f['name']}: within {f['within']:g} is {figure.pixels(f['within']):.1f} {unit} on the figure, finer than a hand can place ({finest:g})")
+        waiting = np.array([{"point": i["at"], "x": i["at"][0], "y": i["at"][1], "arrow": i.get("to", 0)}[figure.kind] for i in c["items"]], dtype=float)
+        near = near_enough(expected[f["name"]], waiting, f)
+        if any(near):
+            out.append(f"{f['name']}: handle {near.index(True)} waits where it belongs")
+        left, top, right, bottom = c["frame"]
+        ox, sx, oy, sy = c["map"]
+        for k, v in enumerate(as_array(expected[f["name"]])):
+            x, y = {"point": lambda: v, "x": lambda: (v, c["items"][k]["at"][1]), "y": lambda: (c["items"][k]["at"][0], v),
+                    "arrow": lambda: c["items"][k]["at"]}[figure.kind]()
+            if not (left - 0.5 <= ox + sx * x <= right + 0.5 and top - 0.5 <= oy + sy * y <= bottom + 0.5):
+                out.append(f"{f['name']}: the answer for handle {k} lies outside the figure")
+    return out
+
+
+def near_enough(expected, got: np.ndarray, spec: dict) -> list[bool]:
+    """For a field answered on a figure, whether each thing stands where it belongs."""
+    d = as_array(got) - as_array(expected)
+    if spec["handles"]["kind"] == "arrow":
+        d = np.abs((d + 180) % 360 - 180)
+    else:
+        d = np.hypot(d[:, 0], d[:, 1]) if d.ndim == 2 else np.abs(d)
+    return [bool(x <= spec["within"]) for x in d]
 
 
 def read_submission(text: str, specs: list[dict]) -> dict[str, np.ndarray]:
@@ -158,6 +277,13 @@ def read_submission(text: str, specs: list[dict]) -> dict[str, np.ndarray]:
 def compare(expected, got: np.ndarray, spec: dict) -> tuple[bool, str | None]:
     """Whether a typed value matches the reference, and a hint that gives nothing away."""
     exp = as_array(expected)
+    if "handles" in spec:
+        if got.shape != exp.shape:
+            return False, f"should have shape {exp.shape}"
+        near = near_enough(exp, got, spec)
+        return all(near), None if all(near) else f"{sum(near)} of {len(near)} in place"
+    if "listing" in spec:
+        return sorted(set(got.ravel())) == sorted(set(exp.ravel())), None
     tol = spec["tolerance"]
     up_to = spec["up_to"]
     if up_to == "span":

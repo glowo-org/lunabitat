@@ -1,0 +1,1 @@
+Edit nothing in the repo; download nothing (read a paper's abstract page if you must, save no file); delete nothing you did not create; start no dev server of your own; never open or print `web/.env`. Do the work yourself, without starting other agents. Other agents work on other problems beside you: complaints of verify about those are not yours. The web walk passes.

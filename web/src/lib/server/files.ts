@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { error } from '@sveltejs/kit';
 
-const TYPES: Record<string, string> = { '.png': 'image/png', '.npz': 'application/octet-stream' };
+const TYPES: Record<string, string> = { '.png': 'image/png', '.npz': 'application/octet-stream', '.py': 'text/x-python; charset=utf-8' };
 
 /** A file from `dir`; `name` must already be checked against a strict pattern (no path parts). */
 export async function sendFile(dir: string, name: string, opts: { download?: string; cache?: string } = {}): Promise<Response> {

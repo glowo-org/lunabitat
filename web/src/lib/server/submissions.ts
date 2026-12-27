@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { bestScore } from '$lib/score';
 import type { Feedback, Score, Submission, TestResult, TestVisual, Verdict } from '$lib/types';
 import { db } from './db';
 import { DATA } from './paths';
@@ -61,6 +62,14 @@ export async function listSubmissions(userId: number, slug?: string, limit = 500
 	return rows.map(toSubmission);
 }
 
+/** The user's best score at a step scored in a unit of its own (D-031), over all their attempts; null for any other step. */
+export async function personalBest(userId: number, s: Submission): Promise<Score | null> {
+	if (!s.score || !('value' in s.score)) return null;
+	const rows = await db()<{ verdict: Verdict; score: Score }[]>`
+		select verdict, score from submissions
+		where user_id = ${userId} and slug = ${s.slug} and checkpoint = ${s.checkpoint ?? 0} and score ? 'value'`;
+	return bestScore(rows);
+}
 
 /** One of the user's submissions with its code; another user's submission counts as missing. */
 export async function getSubmission(

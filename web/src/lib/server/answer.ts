@@ -1,5 +1,6 @@
 const MAX_CODE_BYTES = 256 * 1024;
 import { DEFAULT_GRADER, isGrader, type GraderId } from '$lib/graders';
+import { refusal, type Edit } from '$lib/edits';
 import type { AnswerField } from '$lib/types';
 
 const MAX_PREDICTIONS_BYTES = 64 * 1024 * 1024; // judge/judge.py MAX_PREDICTIONS_MB
@@ -17,7 +18,8 @@ export type Answer = { code: string; upload?: { name: string; data: Buffer }; gr
 export async function readAnswer(
 	form: FormData,
 	kind: 'code' | 'predictions' | 'text' | 'answer',
-	fields: AnswerField[] = []
+	fields: AnswerField[] = [],
+	edit: Edit | null = null
 ): Promise<Answer | { message: string; code: string }> {
 	const file = form.get('file');
 	if (kind === 'answer') return readFields(form, fields);
@@ -42,7 +44,15 @@ export async function readAnswer(
 	if (file instanceof File && file.size > 0) code = await file.text();
 	if (!code.trim()) return { message: 'The solution is empty.', code };
 	if (new TextEncoder().encode(code).length > MAX_CODE_BYTES) return { message: 'The solution is larger than 256 KB.', code };
+	const refused = edit && refusal(edit, code);
+	if (refused) return { message: refused, code };
 	return { code };
+}
+
+/** What is still missing in a form that is not complete. */
+function unfinished(fields: AnswerField[]): string {
+	const parts = [fields.some((f) => f.handles) && 'place everything on the figure', fields.some((f) => f.listing) && 'mark at least one line', fields.some((f) => !f.handles && !f.listing) && 'fill in every box'].filter(Boolean).join(', ');
+	return `${parts[0].toUpperCase()}${parts.slice(1)}.`;
 }
 
 /**
@@ -77,7 +87,7 @@ function readFields(form: FormData, fields: AnswerField[]): Answer | { message: 
 	}
 	const code = JSON.stringify({ fields: values });
 	if (!fields.length) return { message: 'This checkpoint has no form.', code };
-	if (empty) return { message: 'Fill in every box.', code };
+	if (empty) return { message: unfinished(fields), code };
 	if (long) return { message: `An entry is longer than ${MAX_ENTRY_CHARS} characters.`, code };
 	return { code };
 }

@@ -40,6 +40,7 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --frozen
+      - run: python3 problems/briefs/tools/brief.py map  # guides, prompts and tools are where one looks for them
       - run: uv run judge/judge.py envs
       - run: uv run judge/judge.py verify
 

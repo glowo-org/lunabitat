@@ -2,9 +2,10 @@
 	import Verdict from '$lib/Verdict.svelte';
 	import Visuals from '$lib/Visuals.svelte';
 	import { graderLabel } from '$lib/graders';
-	import type { Submission } from '$lib/types';
+	import { markText, scoreText } from '$lib/score';
+	import type { Score, Submission } from '$lib/types';
 
-	let { s, machines = [] }: { s: Submission; machines?: { name: string; caps: string[] }[] } = $props();
+	let { s, machines = [], best = null }: { s: Submission; machines?: { name: string; caps: string[] }[]; best?: Score | null } = $props();
 
 	// A queued submission that no machine online can take (e.g. it needs a GPU and the desktop is off).
 	let missing = $derived(
@@ -12,7 +13,7 @@
 	);
 
 	const pct = (x: number) => `${Math.floor(x * 100)}%`;
-	const ms = (t: number | null) => (t === null ? '' : `${Math.round(t * 1000)} ms`);
+	const ms = (t: number | null | undefined) => (t == null ? '' : `${Math.round(t * 1000)} ms`); // a run that broke off has none
 </script>
 
 <div class="summary">
@@ -28,11 +29,17 @@
 	{#if s.worker}
 		<p class="muted">{s.verdict === 'RUNNING' ? 'Judging on' : 'Judged on'} {s.worker}.</p>
 	{/if}
-	{#if s.verdict === 'AC' && !s.feedback}
+	{#if s.verdict === 'AC' && !s.feedback && s.n_tests !== 1}
 		<p class="muted">Passed all {s.n_tests} tests.</p>
 	{/if}
-	{#if s.score && s.feedback?.fields}
-		<p><strong>{s.score.correct} of {s.score.total} answers right</strong>; every box must be right.</p>
+	{#if s.score && 'value' in s.score}
+		<p>
+			Score <strong>{scoreText(s.score)}</strong>; to pass: {markText(s.score)}.{#if best}{' '}Your best: <strong>{scoreText(best)}</strong>.{/if}
+		</p>
+	{:else if s.score?.total === 1 && s.feedback?.fields}
+		<!-- one answer, judged as a whole: the verdict has said it -->
+	{:else if s.score && s.feedback?.fields}
+		<p><strong>{s.score.correct} of {s.score.total} answers right</strong>; all of them must be.</p>
 	{:else if s.score && s.feedback}
 		<p>
 			<strong>{s.score.correct} of {s.score.total} points</strong>; {pct(s.score.need)} of the points are needed.
@@ -50,14 +57,16 @@
 
 {#if s.feedback?.fields}
 	<!-- An answer form (D-018): which fields are right; the values stay hidden for the next try. -->
+	{#if s.feedback.fields.length > 1 || s.feedback.fields[0]?.message}
 	<ul class="fields">
 		{#each s.feedback.fields as f (f.name)}
 			<li>
-				<code>{f.name}</code>
-				<span class={f.ok ? 'ok' : 'bad'}>{f.ok ? 'right' : 'wrong'}</span>{#if f.message}<span class="muted"> · {f.message}</span>{/if}
+				{#if s.feedback.fields.length > 1}<code>{f.name}</code>{/if}
+				<span class={f.ok ? 'ok' : 'bad'}>{f.ok ? 'right' : 'wrong'}</span>{#if f.message}<span class="muted">&nbsp;· {f.message}</span>{/if}
 			</li>
 		{/each}
 	</ul>
+	{/if}
 {:else if s.feedback?.criteria}
 	<!-- A written answer (D-012): the grader's points, comment and quote for each rubric criterion. -->
 	{#if graderLabel(s.grader) ?? s.feedback.model}<p class="muted">Graded by {graderLabel(s.grader) ?? s.feedback.model}.</p>{/if}
@@ -79,7 +88,7 @@
 {:else if s.tests?.length}
 	<table class="grid tests">
 		<thead>
-			<tr><th>Test</th><th>Result</th><th>Time</th><th>Memory</th>{#if s.score}<th>Right</th>{/if}</tr>
+			<tr><th>Test</th><th>Result</th><th>Time</th><th>Memory</th>{#if s.score}<th>{'value' in s.score ? 'Score' : 'Right'}</th>{/if}</tr>
 		</thead>
 		<tbody>
 			{#each s.tests as t (t.test)}
@@ -88,7 +97,7 @@
 					<td class={t.verdict === 'OK' ? 'ok' : 'bad'}>{t.verdict}</td>
 					<td>{ms(t.time)}</td>
 					<td>{t.mem ? `${Math.round(t.mem)} MB` : ''}</td>
-					{#if s.score}<td>{t.score ? `${t.score.correct}/${t.score.total}` : ''}</td>{/if}
+					{#if s.score}<td>{t.score ? ('value' in t.score ? scoreText(t.score) : `${t.score.correct}/${t.score.total}`) : ''}</td>{/if}
 				</tr>
 			{/each}
 		</tbody>
@@ -96,8 +105,12 @@
 {/if}
 
 {#if s.visuals?.length}
-	<h2>Sample tests</h2>
-	<p class="muted">Only the sample tests are drawn; the other tests stay hidden.</p>
+	{#if s.n_tests === s.visuals.length}
+		<h2>{s.n_tests === 1 ? 'The test' : 'The tests'}</h2>
+	{:else}
+		<h2>Sample tests</h2>
+		<p class="muted">Only the sample tests are drawn; the other tests stay hidden.</p>
+	{/if}
 	{#each s.visuals as v (v.test)}
 		<section class="sample">
 			<h3>Test {v.test + 1}</h3>

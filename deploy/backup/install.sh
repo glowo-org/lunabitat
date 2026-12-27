@@ -2,7 +2,7 @@
 # Makes this machine keep the backups of the Pi (D-009):
 #   deploy/backup/install.sh [<ssh target of the Pi>]     e.g. glowo@192.168.1.20, or a Host of ~/.ssh/config
 # A timer of your user (no sudo) looks a few minutes after boot and every 6 hours whether the newest
-# backup here is older than two days, and pulls a new one if so. The script is copied out of the
+# backup here is older than three days, and pulls a new one if so. The script is copied out of the
 # repository, so the timer does not depend on the branch that is checked out: run this again after
 # a change to pull.sh.
 set -euo pipefail
