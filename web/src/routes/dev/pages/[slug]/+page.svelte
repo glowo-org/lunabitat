@@ -35,7 +35,7 @@
 		</div>
 		{#each page.fields ?? [] as f (f.name)}
 			<p class="muted form">On the submit page: {@html f.labelHtml}</p>
-			{#if f.handles}<Place handles={f.handles} field={f.name} value={() => undefined} />{:else if f.listing}<Marks listing={f.listing} field={f.name} value={() => undefined} />{/if}
+			{#if f.handles}<Place handles={f.handles} field={f.name} value={() => undefined} />{:else if f.listing}<Marks listing={f.listing} heading={f.heading} field={f.name} value={() => undefined} />{/if}
 		{/each}
 	</article>
 {/each}

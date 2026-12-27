@@ -5,12 +5,15 @@
 
 	let {
 		listing,
+		heading,
 		field,
 		value,
 		fixed = false,
 		right = null
 	}: {
 		listing: string;
+		/** Names the columns of a table; no line to mark. */
+		heading?: string;
 		field: string;
 		/** What an input of the form holds: the draft, or what was sent. */
 		value: (input: string) => string | undefined;
@@ -37,6 +40,7 @@
 
 <div class="marks" bind:this={root}>
 	<ol class:right={right === true} class:wrong={right === false}>
+		{#if heading}<li class="heading"><span class="line"><span class="n"></span><code>{heading}</code></span></li>{/if}
 		{#each lines as text, i (i)}
 			{@const on = marked.includes(i + 1)}
 			<li class:on>
@@ -85,6 +89,10 @@
 		color: inherit;
 		font: inherit;
 		text-align: left;
+	}
+	.heading {
+		border-bottom: 1px solid var(--border);
+		color: var(--muted);
 	}
 	button.line {
 		cursor: pointer;

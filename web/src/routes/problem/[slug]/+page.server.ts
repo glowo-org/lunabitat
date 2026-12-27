@@ -52,7 +52,7 @@ export const load: PageServerLoad = async ({ params, locals, cookies }) => {
 		open: null,
 		// Streamed: the first view after a change to the problem draws the samples (a few seconds).
 		samples: getSamples(problem.slug, 0)
-			.then(({ samples, reference, inputs }) => ({ samples, reference, inputs }))
+			.then(({ dir: _, ...found }) => found)
 			.catch((e) => {
 				console.error(`samples of ${problem.slug}`, e);
 				return null;

@@ -36,6 +36,8 @@
 		<p>
 			Score <strong>{scoreText(s.score)}</strong>; to pass: {markText(s.score)}.{#if best}{' '}Your best: <strong>{scoreText(best)}</strong>.{/if}
 		</p>
+	{:else if s.score?.total === 1 && s.feedback?.fields}
+		<!-- one answer, judged as a whole: the verdict has said it -->
 	{:else if s.score && s.feedback?.fields}
 		<p><strong>{s.score.correct} of {s.score.total} answers right</strong>; all of them must be.</p>
 	{:else if s.score && s.feedback}
@@ -53,7 +55,7 @@
 	{/if}
 </div>
 
-{#if s.feedback?.fields}
+{#if s.feedback?.fields && (s.feedback.fields.length > 1 || s.feedback.fields[0]?.message)}
 	<!-- An answer form (D-018): which fields are right; the values stay hidden for the next try. -->
 	<ul class="fields">
 		{#each s.feedback.fields as f (f.name)}

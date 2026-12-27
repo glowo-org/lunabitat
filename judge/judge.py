@@ -920,7 +920,8 @@ def answer_page(problem: dict, p: dict, lang: str = "en") -> tuple[dict, list[di
     """ref.py's values for the variant and the fields the form shows for them (labels in `lang` when the
     problem was loaded in it)."""
     ref = _import(problem["dir"] / "ref.py", f"ref_{problem['key']}").answer(p)
-    return ref, answers.field_specs(problem, ref, render=_filler(problem, p, lang), handles=_handles(problem, p, lang), listing=_listing(problem, p, lang))
+    return ref, answers.field_specs(problem, ref, render=_filler(problem, p, lang), handles=_handles(problem, p, lang), listing=_listing(problem, p, lang),
+                                     figure=lambda name: draw.to_html(_made_by(problem, name, p, lang)))
 
 
 def _from_theirs(problem: dict, p: dict, got: dict, expected: dict) -> dict:
@@ -946,11 +947,12 @@ def _made_by(problem: dict, name: str, p: dict, lang: str):
 
 def _listing(problem: dict, p: dict, lang: str = "en"):
     """Writes the text whose lines a field marks (D-031), by the name `marks_<field>` gives it."""
-    def write_it(name: str) -> str:
-        text = _made_by(problem, name, p, lang)
-        if not isinstance(text, str) or not text.strip():
-            raise TypeError(f"{problem['slug']}: lines of {name} are marked, so it returns their text")
-        return text
+    def write_it(name: str) -> str | tuple[str, str]:
+        made = _made_by(problem, name, p, lang)
+        parts = made if isinstance(made, tuple) and len(made) == 2 else (made,)
+        if not all(isinstance(t, str) and t.strip() for t in parts):
+            raise TypeError(f"{problem['slug']}: lines of {name} are marked, so it returns their text, or (heading, text)")
+        return made
 
     return write_it
 

@@ -22,7 +22,10 @@ an answer that is none, such as a test on five pages where twenty are asked: the
                             arrows; may use the variant's parameters. Each is judged by itself
                             Where a whole stretch is right (any cut between two scores), ref.py returns the learner's
                             own place inside it, and else a place further from it than within_P
+    figure_P: photo         a figure of the pages shown again above the field, on the submit page, where the brief is not in
+                            sight: `photo(p)` of figures.py
     marks_P: program        the learner marks lines of a listing (D-031): `program(p)` of figures.py returns its text,
+                            or (heading, text) for a table, whose heading cannot be marked,
                             and the field is the list of the right line numbers, from 1. All marks are judged
                             together, and the result says neither which one is right nor how many are
 
@@ -112,9 +115,9 @@ def as_array(value) -> np.ndarray:
     return a
 
 
-def field_specs(meta: dict, expected: dict, render=lambda s: s, handles=None, listing=None) -> list[dict]:
+def field_specs(meta: dict, expected: dict, render=lambda s: s, handles=None, listing=None, figure=None) -> list[dict]:
     """What the form shows for each field: name, label, shape (None when free), how it is compared. `handles` draws
-    the figure of a field that is answered on one, `listing` writes the text whose lines are marked."""
+    the figure of a field that is answered on one, `listing` writes the text whose lines are marked, `figure` draws one of the pages."""
     names = meta.get("fields") or list(expected)
     names = [names] if isinstance(names, str) else list(names)
     missing = [n for n in names if n not in expected]
@@ -135,6 +138,8 @@ def field_specs(meta: dict, expected: dict, render=lambda s: s, handles=None, li
                 if spec["shape"] is None or len(spec["shape"]) <= k or not isinstance(given, list) or len(given) != spec["shape"][k]:
                     raise ValueError(f"label_{name}_{side} is a list with one name for each of the {side} of boxes")
                 spec[side] = [render(str(w)) for w in given]
+        if meta.get(f"figure_{name}") and figure:
+            spec["figure"] = figure(str(meta[f"figure_{name}"]))
         if meta.get(f"on_{name}"):
             spec.update(_on_figure(meta, name, a, up_to or free, render, handles))
         elif meta.get(f"marks_{name}"):
@@ -147,13 +152,15 @@ def _on_listing(meta: dict, name: str, expected: np.ndarray, compared: bool, lis
     """The text whose lines a field marks."""
     if compared or listing is None:
         raise ValueError(f"{name} marks lines: it takes no up_to_{name} or shape_{name}")
-    text = listing(str(meta[f"marks_{name}"])).strip("\n")
+    made = listing(str(meta[f"marks_{name}"]))
+    heading, text = made if isinstance(made, tuple) else (None, made)
+    text = text.strip("\n")
     rows, right = text.split("\n"), expected.ravel()
     if expected.ndim != 1 or not len(right) or len(set(right)) < len(right) or any(n != int(n) or not 1 <= n <= len(rows) for n in right):
         raise ValueError(f"{name} marks lines: a list of different line numbers from 1 to {len(rows)}, not {expected.tolist()}")
     if blank := [int(n) for n in right if not rows[int(n) - 1].strip()]:
         raise ValueError(f"{name}: line {blank[0]} is blank")
-    return {"shape": None, "listing": text}
+    return {"shape": None, "listing": text} | ({"heading": heading} if heading else {})
 
 
 def _on_figure(meta: dict, name: str, expected: np.ndarray, compared: bool, render, handles) -> dict:

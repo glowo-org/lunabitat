@@ -67,7 +67,7 @@ export const load: PageServerLoad = async ({ params, locals, url, cookies }) => 
 		samples:
 			page.kind === 'brief' && page.part === 0
 				? getSamples(problem.slug, k)
-						.then(({ samples, reference, inputs }) => ({ samples, reference, inputs }))
+						.then(({ dir: _, ...found }) => found)
 						.catch((e) => {
 							console.error(`samples of ${problem.slug} checkpoint ${k}`, e);
 							return null;

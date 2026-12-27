@@ -232,10 +232,12 @@
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -- rendered server-side from the problem's own files -->
 					{@html f.labelHtml ?? f.name}{#if f.up_to}<span class="muted">&nbsp;· {COMPARED[f.up_to]}</span>{/if}
 				</div>
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- drawn by the judge from the problem's own files -->
+				{#if f.figure}<div class="figure">{@html f.figure}</div>{/if}
 				{#if f.handles}
 					<Place handles={f.handles} field={f.name} value={(name) => boxes[name]} />
 				{:else if f.listing}
-					<Marks listing={f.listing} field={f.name} value={(name) => boxes[name]} />
+					<Marks listing={f.listing} heading={f.heading} field={f.name} value={(name) => boxes[name]} />
 				{:else if f.shape === null}
 					<textarea
 						name="f:{f.name}"
@@ -320,6 +322,10 @@
 	.field {
 		display: grid;
 		gap: 0.35rem;
+	}
+	.figure :global(svg) {
+		max-width: 100%;
+		height: auto;
 	}
 	.field .label {
 		line-height: 1.6;

@@ -77,6 +77,10 @@ export type AnswerField = {
 	within?: number;
 	/** A text whose lines are marked (D-031): the field holds their numbers, from 1. */
 	listing?: string;
+	/** The line above the listing that names its columns; it cannot be marked. */
+	heading?: string;
+	/** A figure of the brief shown again above the field, as HTML drawn by the judge. */
+	figure?: string;
 };
 
 /** A figure to answer on (judge/draw.py `Handles`): `map` is [x of 0, pixels per unit, y of 0, pixels per unit up],
