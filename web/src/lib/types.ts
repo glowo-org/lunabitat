@@ -176,8 +176,9 @@ export type Verdict = 'QUEUED' | 'RUNNING' | 'AC' | 'WA' | 'TLE' | 'RTE' | 'MLE'
 
 /** Items right (F-009): `correct` of `total`; AC needs every test to reach `need`. */
 export type ShareScore = { score: number; correct: number; total: number; need: number };
-/** A measured value in a unit of its own (D-031), the mean over the tests, with its pass mark. */
-export type UnitScore = { value: number; unit: string; better: 'higher' | 'lower'; pass: number };
+/** A measured value in a unit of its own (D-031), the mean or the worst over the tests, with its pass mark;
+ * `and` says in words what else must hold. */
+export type UnitScore = { value: number; unit: string; better: 'higher' | 'lower'; pass: number; and?: string };
 export type Score = ShareScore | UnitScore;
 
 export type TestResult = {

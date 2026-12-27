@@ -49,7 +49,9 @@ A problem lives in problems/<slug>/:
                  correct / total over all tests; AC still means every test reached `need`.
                  A score in a unit of its own (D-031): {"value": 14, "unit": "sweeps", "better":
                  "higher" or "lower", "pass": 13}; the result reports the mean over the tests
-                 beside the verdict, and check() says itself, with ok, whether the mark was reached
+                 beside the verdict, and check() says itself, with ok, whether the mark was reached.
+                 Where every test must reach the mark, "over": "worst" reports the worst test; "and":
+                 "damage at most 4" says beside the pass mark what else must hold
     base.py      optional (D-031): the program the learner is given and may change in a few places;
                  the frontmatter says in how many lines, `max_changed_lines: 2` (judge/edits.py). The
                  editor starts from it, it stands word for word on the page, and verify makes sure
@@ -565,16 +567,22 @@ BETTER = ("higher", "lower")
 
 
 def _total_score(scores: list[dict | None]) -> dict:
-    """One score for all tests: items right out of all (F-009), or the mean of a measured value (D-031)."""
+    """One score for all tests: items right out of all (F-009), or a measured value (D-031), the mean or the worst."""
     scored = [s for s in scores if s]
     if any("value" in s for s in scored):
         first = scored[0]
-        if any({k: s.get(k) for k in ("unit", "better", "pass")} != {k: first.get(k) for k in ("unit", "better", "pass")} for s in scored):
+        same = ("unit", "better", "pass", "over", "and")
+        if any({k: s.get(k) for k in same} != {k: first.get(k) for k in same} for s in scored):
             raise ValueError("every test of a problem scores in the same unit, direction and pass mark")
+        if first.get("over", "mean") not in ("mean", "worst"):
+            raise ValueError("a score in a unit is taken `over` the tests as their mean or their worst")
         if first["better"] not in BETTER or not str(first["unit"]).strip():
             raise ValueError(f"a score in a unit needs `unit` and `better`: {' or '.join(BETTER)}")
-        value = sum(float(s["value"]) for s in scored) / len(scored)
-        return {"value": value, "unit": str(first["unit"]), "better": first["better"], "pass": float(first["pass"])}
+        values = [float(s["value"]) for s in scored]
+        worst = min(values) if first["better"] == "higher" else max(values)
+        out = {"value": worst if first.get("over") == "worst" else sum(values) / len(values),
+               "unit": str(first["unit"]), "better": first["better"], "pass": float(first["pass"])}
+        return out | ({"and": str(first["and"])} if first.get("and") else {})
     correct = sum(int(s["correct"]) for s in scored)
     total = sum(int(s["total"]) for s in scored)
     return {"score": correct / total if total else 0.0, "correct": correct, "total": total, "need": max(float(s["need"]) for s in scored)}
