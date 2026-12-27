@@ -73,7 +73,7 @@ if (r.status === 303 && /attempt\/\d+/.test(r.location ?? '')) {
 r = await req('GET', `/problem/${slug}`);
 let t = text(r.text);
 check(r.status === 200 && /Start an attempt/.test(t), 'overview offers "Start an attempt"');
-check(/Checkpoint 1: Softmax regression by hand/.test(t) && /Checkpoint 2:/.test(t), 'overview lists both checkpoints');
+check(/The checkpoints open one by one/.test(t) && !/Softmax regression by hand/.test(t), 'overview does not name the checkpoints');
 
 // Start, and see where it lands.
 r = await req('POST', `/problem/${slug}/attempt?/start`, {});
