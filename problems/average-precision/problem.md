@@ -3,7 +3,7 @@ title: Average Precision
 subject: cv
 rating: 1500
 tags: [detection, metrics, sorting]
-similar: [nms, box-iou, confusion-matrix]
+similar: [nms, box-iou, confusion-matrix, one-dog-one-box]
 skills: [average-precision, precision-recall-curves, intersection-over-union]
 assumes: [intersection-over-union]
 gist: Average precision of one class of detections over a set of images, at several IoU thresholds, by all-point interpolation.
