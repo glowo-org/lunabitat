@@ -31,7 +31,8 @@ export const listProblems = cached(10_000, async (): Promise<Problem[]> => {
 		addedDates()
 	]);
 	return (JSON.parse(stdout) as Problem[])
-		.map((p) => ({ ...p, added: added.get(p.slug) }))
+		// a problem still being written may lack its tags; it must not take the pages of the others with it
+		.map((p) => ({ ...p, tags: p.tags ?? [], added: added.get(p.slug) }))
 		.sort((a, b) => a.rating - b.rating || a.slug.localeCompare(b.slug));
 });
 

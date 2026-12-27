@@ -58,8 +58,8 @@
 	<ul class="fields">
 		{#each s.feedback.fields as f (f.name)}
 			<li>
-				<code>{f.name}</code>
-				<span class={f.ok ? 'ok' : 'bad'}>{f.ok ? 'right' : 'wrong'}</span>{#if f.message}<span class="muted"> · {f.message}</span>{/if}
+				{#if s.feedback.fields.length > 1}<code>{f.name}</code>{/if}
+				<span class={f.ok ? 'ok' : 'bad'}>{f.ok ? 'right' : 'wrong'}</span>{#if f.message}<span class="muted">&nbsp;· {f.message}</span>{/if}
 			</li>
 		{/each}
 	</ul>

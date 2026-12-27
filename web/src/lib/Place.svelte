@@ -65,12 +65,14 @@
 	/** A name stands beyond the handle, on the side its line does not come from; beside an upright rule. */
 	function beside(k: number): Spot {
 		const [X, Y] = spot(h, k, places[k]);
-		if (h.rule && h.kind === 'x' && places[k]) return [X + (X > h.width - 30 ? -19 : 19), Y];
+		const far = right && h.items[k].name ? 29 : 19; // a name with its mark is wider, and there is a ring around the point
+		if (h.rule && h.kind === 'x' && places[k]) return [X + (X > h.width - 2 * far ? -far : far), Y];
 		const from = h.kind === 'arrow' ? spotOf(h.items[k].at) : origin(h, k, places);
 		const d = from ? [X - from[0], Y - from[1]] : [0, -1];
 		const len = Math.hypot(d[0], d[1]);
 		const [ux, uy] = len < 6 ? [0, -1] : [d[0] / len, d[1] / len];
-		return [Math.min(Math.max(X + ux * 19, 8), h.width - 8), Math.min(Math.max(Y + uy * 19, 9), h.height - 9)];
+		const out = 19 + (far - 19) * Math.abs(ux); // further out to the side, where the words are wide
+		return [Math.min(Math.max(X + ux * out, 8), h.width - 8), Math.min(Math.max(Y + uy * out, 9), h.height - 9)];
 	}
 	const spotOf = ([x, y]: Spot): Spot => [h.map[0] + h.map[1] * x, h.map[2] + h.map[3] * y];
 	const verdict = (k: number) => (right ? (right[k] ? 'right' : 'wrong') : null);
