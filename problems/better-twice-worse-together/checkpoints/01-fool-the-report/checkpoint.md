@@ -40,3 +40,10 @@ A test needs enough pages, and its counts must make sense. So a table is refused
 - when one of the four numbers under *seen* is below 20 or above 200;
 - when a program has more pages right than it has seen;
 - when a count is negative, or not a whole number.
+
+<!-- hints -->
+Can one team pick a harder test than the other?
+
+<!-- hint -->
+By how much could B on easy pages beat A on hard ones?
+<!-- /hints -->

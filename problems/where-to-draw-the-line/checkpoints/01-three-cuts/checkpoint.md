@@ -23,3 +23,7 @@ Three groups of people want to use the network, and each group needs its own cut
 On the next page, drag the cuts A, B and C to their places. Each has a lane of its own there, below the photos, and a line that goes up through them, so that you see which photos the cut is between.
 
 For each cut, only one pair of neighbouring photos is correct. Anywhere between these two passes.
+
+<!-- hints -->
+For cut C: start at the left end?
+<!-- /hints -->

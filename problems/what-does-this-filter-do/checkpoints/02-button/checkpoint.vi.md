@@ -38,3 +38,13 @@ Bộ chấm lại đặt 200 bộ lọc khác nhau vào sau `act`, trong bốn t
 Một bộ lọc được tính là tìm ra khi cả chín trọng số của bạn đều lệch không quá 0.02 so với trọng số thật. Bạn đạt khi tìm ra cả 200 bộ lọc, và kết quả cho biết bạn tìm ra bao nhiêu bộ lọc trong mỗi test.
 
 Nếu bạn gọi lần thứ tư, hoặc gửi một ảnh không theo các quy tắc, mọi thứ dừng lại với một thông báo lỗi. Dòng cuối của thông báo cho biết sai ở đâu.
+
+<!-- hints -->
+Nếu cả chín tổng đều xuất phát từ cùng một mức trên 0 thì sao?
+
+<!-- hint -->
+Một điểm ảnh nên chênh với các điểm ảnh còn lại bao nhiêu? Hãy nghĩ tới cả phép cắt lẫn phép làm tròn.
+
+<!-- hint -->
+Với bộ lọc tìm cạnh: điểm ảnh đó có thể chênh theo hai chiều.
+<!-- /hints -->

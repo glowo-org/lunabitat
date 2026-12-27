@@ -31,3 +31,10 @@ Now the same network goes to a second bridge, and the three cuts stay at the sam
 The points of the three cuts on the second bridge: A′ for the cut A, B′ for B, and C′ for C. On the next page, they wait beside the figure. Drag each of them to its place.
 
 The numbers below the figure say where a point is, recall first. A point passes if it is at most 0.025 away from its place. That is about the size of the dot.
+
+<!-- hints -->
+Picture one cut's alarms on the second bridge.
+
+<!-- hint -->
+Count the right and the false ones separately?
+<!-- /hints -->

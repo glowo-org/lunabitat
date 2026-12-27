@@ -19,3 +19,7 @@ Có ba nhóm người muốn dùng mạng này, và mỗi nhóm cần một ngư
 Ở trang sau, hãy kéo các ngưỡng A, B và C vào đúng chỗ. Ở đó mỗi ngưỡng có một làn riêng bên dưới các ảnh, và một đường thẳng đi lên xuyên qua chúng, để bạn thấy ngưỡng nằm giữa hai ảnh nào.
 
 Với mỗi ngưỡng, chỉ có một cặp ảnh cạnh nhau là đúng. Đặt ở đâu giữa hai ảnh đó cũng được.
+
+<!-- hints -->
+Ngưỡng C: thử đi từ đầu bên trái?
+<!-- /hints -->

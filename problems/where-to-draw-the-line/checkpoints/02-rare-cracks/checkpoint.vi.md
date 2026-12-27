@@ -27,3 +27,10 @@ Bây giờ vẫn mạng đó được đem sang cây cầu thứ hai, và ba ng�
 Điểm của ba ngưỡng trên cây cầu thứ hai: A′ cho ngưỡng A, B′ cho B, và C′ cho C. Ở trang sau, chúng chờ sẵn bên cạnh hình. Hãy kéo từng điểm vào đúng chỗ.
 
 Các con số bên dưới hình cho biết một điểm đang ở đâu, recall trước. Một điểm được tính là đúng nếu cách chỗ của nó không quá 0.025. Khoảng đó chừng bằng cỡ của dấu chấm.
+
+<!-- hints -->
+Hình dung các báo động của một ngưỡng trên cầu thứ hai.
+
+<!-- hint -->
+Đếm riêng báo động đúng và báo nhầm?
+<!-- /hints -->

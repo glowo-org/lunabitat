@@ -49,3 +49,10 @@ act(np.array([[10, 20, 30], [40, 50, 60]]))
 ```
 
 Only the weight on the right is not 0, so every pixel gets the value of its right neighbour.
+
+<!-- hints -->
+When would a sum show only one weight?
+
+<!-- hint -->
+In which sums does one pixel appear, and with which weight?
+<!-- /hints -->

@@ -38,3 +38,10 @@ Một phép thử cần đủ số trang, và các số đếm phải hợp lý.
 - khi một trong bốn số ở cột *đã thử* nhỏ hơn 20 hoặc lớn hơn 200;
 - khi một chương trình có số trang đúng nhiều hơn số trang đã thử;
 - khi một số đếm là số âm, hoặc không phải số nguyên.
+
+<!-- hints -->
+Phép thử của một nhóm có thể khó hơn của nhóm kia không?
+
+<!-- hint -->
+Tỉ lệ đúng của B trên trang dễ có thể cao hơn của A trên trang khó đến mức nào?
+<!-- /hints -->

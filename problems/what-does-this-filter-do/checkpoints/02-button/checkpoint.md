@@ -41,3 +41,13 @@ The judge again puts 200 different filters behind `act`, in four tests of 50:
 A filter is found when each of your nine weights is within 0.02 of the true one. You pass when all 200 are found, and the result shows how many you found in each test.
 
 A fourth call, or a picture that breaks the rules, stops everything with an error. Its last line says what was wrong.
+
+<!-- hints -->
+What if all nine sums started at the same level above 0?
+
+<!-- hint -->
+How much should one pixel differ from the rest? Think of the cut and of the rounding.
+
+<!-- hint -->
+For edge filters, that pixel can differ in two directions.
+<!-- /hints -->

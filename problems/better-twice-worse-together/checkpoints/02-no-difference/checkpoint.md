@@ -20,3 +20,10 @@ If it takes only printed pages, the report will name A. If it takes only handwri
 The mix of the test of A at which both programs have the same overall share. The test of B stays as it is.
 
 It is a number from 0 (only printed pages) to 1 (only handwritten pages), not a percent. Do not round it: a fraction is fine.
+
+<!-- hints -->
+From mix 0 to mix 1, how does A's overall share move?
+
+<!-- hint -->
+How far along that path is B's overall share?
+<!-- /hints -->

@@ -46,3 +46,10 @@ act(np.array([[10, 20, 30], [40, 50, 60]]))
 ```
 
 Chỉ có trọng số bên phải khác 0, nên mỗi điểm ảnh nhận giá trị của điểm lân cận bên phải nó.
+
+<!-- hints -->
+Khi nào một tổng chỉ cho thấy đúng một trọng số?
+
+<!-- hint -->
+Một điểm ảnh có mặt trong những tổng nào, và đi với trọng số nào?
+<!-- /hints -->

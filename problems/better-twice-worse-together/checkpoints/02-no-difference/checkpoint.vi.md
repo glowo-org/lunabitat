@@ -17,3 +17,10 @@ Nếu nhóm này chỉ lấy trang in, bản báo cáo sẽ chọn A. Nếu ch�
 Phần trang viết tay trong phép thử của A mà ở đó hai chương trình có tỉ lệ đúng chung bằng nhau. Phép thử của B giữ nguyên.
 
 Đây là một số từ 0 (chỉ có trang in) đến 1 (chỉ có trang viết tay), không phải phần trăm. Đừng làm tròn: gõ phân số cũng được.
+
+<!-- hints -->
+Khi phần trang viết tay tăng từ 0 đến 1, tỉ lệ đúng chung của A di chuyển thế nào?
+
+<!-- hint -->
+Đi được bao xa trên đường đó thì tới tỉ lệ đúng chung của B?
+<!-- /hints -->
