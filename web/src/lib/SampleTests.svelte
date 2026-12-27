@@ -38,6 +38,12 @@
 					then submit them with <code>np.save("predictions.npy", predictions)</code>.
 				</p>
 			{/if}
+			{#if found.try}
+				<p>
+					<a href="{base}/{found.try}{query}" download>Download <code>try.py</code></a> to run your code at home: put it beside your
+					<code>solution.py</code> and run <code>python try.py</code>. It plays a few games of its own.
+				</p>
+			{/if}
 			{#if found.samples.length}
 				<h3>Samples</h3>
 				{#each found.samples as sample (sample.test)}

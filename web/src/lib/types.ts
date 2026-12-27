@@ -189,7 +189,7 @@ export type VisualRow = { label: string | null; panels: Panel[] };
 export type TestVisual = { test: number; rows: VisualRow[]; npz?: string };
 
 /** `inputs`: a predictions checkpoint's test set without answers, to download (D-011). */
-export type Samples = { samples: TestVisual[]; reference: Score | null; inputs?: string };
+export type Samples = { samples: TestVisual[]; reference: Score | null; inputs?: string; try?: string };
 
 export type Submission = {
 	id: number;

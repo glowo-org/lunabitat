@@ -71,6 +71,10 @@ A problem lives in problems/<slug>/:
 
                  solve(**args, act=act) is called once per game; check() gets the results stacked and
                  the dicts of end() as args["_games"]. Only the solution's own time counts
+    try.py       optional, beside system.py: what the learner downloads to run a solution at home, so that nobody
+                 has to write an `act` first. A short program that says `from solution import solve`, plays a
+                 few games of its own (never one of the judge's) and prints what came out. It shows the rules
+                 of the page, not the trick; verify runs it with the reference
     visual.py    optional: render(args, expected, got, v) -> rows, how to draw a test (judge/visual.py)
     figures.py   optional: one function per figure of the pages, f(p) -> a drawing (judge/draw.py, D-020);
                  p is the variant's parameters, None on the overview or without variants. A page
@@ -1061,8 +1065,9 @@ def samples(slug: str, checkpoint: int = 0) -> dict:
     else:
         folder, n = prepare_inputs(problem)
     h = hashlib.sha256(Path(visual.__file__).read_bytes() + Path(__file__).read_bytes())
-    if (problem["dir"] / "visual.py").is_file():
-        h.update((problem["dir"] / "visual.py").read_bytes())
+    for name in ("visual.py", "try.py"):
+        if (problem["dir"] / name).is_file():
+            h.update((problem["dir"] / name).read_bytes())
     dest = folder / f"samples-{h.hexdigest()[:12]}"
     manifest = dest / "manifest.json"
     with _locked(problem["key"]):
@@ -1091,6 +1096,9 @@ def _write_samples(problem: dict, folder: Path, n: int, dest: Path) -> None:
     if problem["kind"] == "predictions":
         np.savez(dest / "inputs.npz", **{k: v for k, v in _load_args(folder, 0).items() if not k.startswith("_")})
         manifest["inputs"] = "inputs.npz"
+    if (problem["dir"] / "try.py").is_file():
+        shutil.copyfile(problem["dir"] / "try.py", dest / "try.py")
+        manifest["try"] = "try.py"
     (dest / "manifest.json").write_text(json.dumps(manifest))
 
 
@@ -1342,6 +1350,9 @@ def _verify_one(slug: str, k: int) -> bool:
         line = f"{name}: ref {res['verdict']}{_score_text(res)}"
         ok &= res["verdict"] == "AC"
         samples(slug, k)  # a drawing or sample bug fails verification too
+        if unfit := _try_errors(problem):
+            print(f"{name}: ERROR " + "; ".join(unfit))
+            return False
     except Exception as e:  # noqa: BLE001
         print(f"{name}: ERROR {type(e).__name__}: {e}")
         return False
@@ -1369,6 +1380,23 @@ def _own_errors(problem: dict) -> list[str]:
     """What the step's own selfcheck.py finds wrong."""
     file = problem["dir"] / "selfcheck.py"
     return [str(e) for e in _import(file, f"selfcheck_{problem['key']}").errors()] if file.is_file() else []
+
+
+def _try_errors(problem: dict) -> list[str]:
+    """Whether try.py, which the learner runs at home beside a solution.py, runs with the reference and says something."""
+    file = problem["dir"] / "try.py"
+    if not file.is_file():
+        return []
+    with tempfile.TemporaryDirectory(prefix="luna-") as work:
+        shutil.copyfile(file, Path(work) / "try.py")
+        shutil.copyfile(problem["dir"] / "ref.py", Path(work) / "solution.py")
+        try:
+            r = subprocess.run([str(problem.get("python") or envs.python_for(problem)), "try.py"], cwd=work, capture_output=True, text=True, timeout=30)
+        except subprocess.TimeoutExpired:
+            return ["try.py takes more than 30 s with the reference"]
+    if r.returncode or not r.stdout.strip():
+        return ["try.py does not run with the reference: " + (r.stderr.strip().splitlines() or ["it prints nothing"])[-1]]
+    return []
 
 
 def _edit_errors(problem: dict) -> list[str]:

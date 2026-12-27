@@ -70,8 +70,8 @@ def main() -> None:
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         fn = getattr(module, entry)
-    except BaseException:
-        report(test=-1, status="error", detail=_tail(traceback.format_exc()))
+    except BaseException as e:
+        report(test=-1, status="error", detail=_told(e))
         return
 
     for i in range(n):
@@ -83,8 +83,8 @@ def main() -> None:
             t0 = time.perf_counter()
             out = _games(fn, args, i, ask, np) if play else fn(**args)
             elapsed = time.perf_counter() - t0 - waited
-        except BaseException:
-            report(test=i, status="error", detail=_tail(traceback.format_exc()))
+        except BaseException as e:
+            report(test=i, status="error", detail=_told(e))
             return
         try:
             if out is None:
@@ -93,8 +93,8 @@ def main() -> None:
             if arr.dtype == object:
                 raise TypeError(f"the output is no array of numbers or of text (got {type(out).__name__})")
             np.save(os.path.join(tests_dir, f"{i}.{suffix}.npy"), arr, allow_pickle=False)
-        except BaseException:
-            report(test=i, status="error", detail=_tail(traceback.format_exc()))
+        except BaseException as e:
+            report(test=i, status="error", detail=_told(e))
             return
         peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024  # Linux reports KiB
         report(test=i, status="done", time=elapsed, mem=peak_mb)
@@ -121,12 +121,27 @@ def _games(fn, args: dict, test: int, ask, np):
             return np.asarray(reply) if isinstance(reply, list) else reply
 
         result = fn(**args, **opened.get("args", {}), act=act)
+        if result is None:
+            raise TypeError("the function returned None: is a `return` missing?")
+        try:
+            shape = np.shape(result)
+        except ValueError:
+            raise TypeError("the function returned a list whose rows have different lengths") from None
+        if out and shape != np.shape(out[0]):
+            raise TypeError(f"the function returned an array of shape {shape} in game {game + 1}, and of shape {np.shape(out[0])} in game 1")
         ask(test=test, status="ended", result=plain(result))
         out.append(result)
         game += 1
 
 
-def _tail(text: str, lines: int = 12) -> str:
+def _told(e: BaseException, lines: int = 12) -> str:
+    """The error as Python writes it, without the frames of this file: they are the judge's, not the learner's."""
+    t = traceback.TracebackException.from_exception(e)
+    seen = t
+    while seen:
+        seen.stack = traceback.StackSummary.from_list([f for f in seen.stack if f.filename != __file__ and not f.filename.startswith("<frozen")])
+        seen = seen.__cause__ or (None if seen.__suppress_context__ else seen.__context__)
+    text = "".join(t.format()) if t.stack else "".join(t.format_exception_only())
     return "\n".join(text.strip().splitlines()[-lines:])
 
 
