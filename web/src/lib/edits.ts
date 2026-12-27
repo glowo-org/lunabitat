@@ -38,11 +38,18 @@ export function changes(base: string, text: string): { n: number; lines: number[
 	return { n: d[a.length][b.length], lines: fresh.reverse() };
 }
 
-/** Why a submission would not be taken, or null; the judge also looks for two statements on one line. */
+/** How many `;` part statements: those in strings and comments do not. */
+export function semicolons(text: string): number {
+	const rest = text.replace(/'''[^]*?'''|"""[^]*?"""|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|#.*/g, '');
+	return rest.split(';').length - 1;
+}
+
+/** Why a submission would not be taken, or null. */
 export function refusal({ base, max }: Edit, text: string): string | null {
 	const { n, lines: fresh } = changes(base, text);
 	if (n > max) return `${n} lines differ from the given program, and at most ${max} may.`;
 	const rows = text.replaceAll('\r\n', '\n').split('\n');
 	const long = fresh.find((k) => rows[k - 1].trimEnd().length > MAX_LINE);
-	return long ? `Line ${long} has ${rows[long - 1].trimEnd().length} characters; a line you change may have ${MAX_LINE}.` : null;
+	if (long) return `Line ${long} has ${rows[long - 1].trimEnd().length} characters; a line you change may have ${MAX_LINE}.`;
+	return semicolons(text) > semicolons(base) ? 'A line holds one statement: no `;`.' : null;
 }

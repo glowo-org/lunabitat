@@ -194,7 +194,7 @@
 				<dd>within {tolerance} of the exact value; every box must be right</dd>
 			{/if}
 		{:else}
-			<dt>Language</dt>
+			<dt>{step.edit ? 'Program' : 'Language'}</dt>
 			<dd>
 				{#if step.edit}
 					the given program, with at most {step.edit.max} {step.edit.max === 1 ? 'line' : 'lines'} changed, added or removed; blank lines
