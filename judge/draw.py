@@ -1686,18 +1686,40 @@ class Handles:
     `from` (a point, or the number of an earlier handle: a line is drawn from there) and, for an arrow, `to` (the
     direction it waits in, 0 if left out). `at` and `to` are on the page, so they must not give the answer away.
     Nothing counts as placed until the learner has moved it. `read=True` writes the coordinates below the figure,
-    `join=True` draws a line through the handles in their order (a graph through its points)."""
+    `join=True` draws a line through the handles in their order (a graph through its points), `rule=True` a line across
+    the frame through every placed "x" or "y" handle (a cut, a threshold). `beside=True` makes room on the right, where
+    the handles wait: points then need no `at`, and an "x" handle keeps only the height of its own."""
 
     KINDS = ("point", "x", "y", "arrow")
 
-    def __init__(self, drawing: Plane, kind: str, items: list, read: bool = False, join: bool = False):
+    def __init__(self, drawing: Plane, kind: str, items: list, read: bool = False, join: bool = False,
+                 rule: bool = False, beside: bool = False):
         if kind not in self.KINDS:
             raise ValueError(f"handles are {', '.join(self.KINDS)}, not {kind!r}")
         if not isinstance(drawing, Plane) or isinstance(drawing, Space):
             raise TypeError("handles are placed on a Plane or a Graph")
         if not items:
             raise ValueError("a figure to answer on needs at least one handle")
-        self.drawing, self.kind, self.items, self.read, self.join = drawing, kind, items, read, join
+        if rule and kind not in ("x", "y"):
+            raise ValueError('rule=True draws a line through an "x" or a "y" handle')
+        self.drawing, self.kind, self.items, self.read, self.join, self.rule = drawing, kind, items, read, join, rule
+        if beside:
+            self._beside()
+
+    ROOM = 56  # pixels on the right of a drawing whose handles wait beside it
+
+    def _beside(self):
+        """Every handle in a column to the right of the drawing."""
+        if self.kind not in ("point", "x"):
+            raise ValueError('only "point" and "x" handles can wait beside the figure')
+        f = self.drawing
+        (ox, oy), (ax, _), (_, by) = f.px((0, 0)), f.px((1, 0)), f.px((0, 1))
+        _, top, _, bottom = f._frame()
+        x = (f.width + self.ROOM / 2 - 6 - ox) / (ax - ox)
+        gap = min((bottom - top) / (len(self.items) + 1), 64)
+        middle = (top + bottom) / 2 - gap * (len(self.items) - 1) / 2
+        self.items = [{**i, "at": (x, i["at"][1] if self.kind == "x" else (middle + k * gap - oy) / (by - oy))} for k, i in enumerate(self.items)]
+        f.width += self.ROOM
 
     def config(self) -> dict:
         """What the web needs to show the drawing and to turn its pixels into the coordinates of the figure."""
@@ -1718,7 +1740,7 @@ class Handles:
             out.append(item)
         return {"kind": self.kind, "svg": f.svg().replace("\n", " "), "width": round(f.width, 2), "height": round(f.height, 2),
                 "map": [ox, ax - ox, oy, by - oy], "frame": [float(v) for v in f._frame()], "items": out,
-                "read": self.read, "join": self.join}
+                "read": self.read, "join": self.join, "rule": self.rule}
 
     def pixels(self, distance: float) -> float:
         """How long a distance in the units of the figure is on the page; for an arrow, the degrees themselves."""

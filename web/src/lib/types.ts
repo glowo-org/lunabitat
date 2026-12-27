@@ -90,6 +90,8 @@ export type Handles = {
 	read: boolean;
 	/** Draw a line through the handles in their order. */
 	join: boolean;
+	/** Draw a line across the frame through every placed slider. */
+	rule?: boolean;
 };
 
 export type Problem = {

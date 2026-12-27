@@ -3,7 +3,7 @@
 	// finger or arrow keys. In a form it keeps the values in hidden inputs, empty until a handle has been moved;
 	// with `right` it only shows what was sent and which of it was right.
 	import { tick } from 'svelte';
-	import { dragged, inputs, nudged, origin, readPlaces, said, spot, type Place, type Spot } from '$lib/place';
+	import { dragged, grip, inputs, nudged, origin, readPlaces, rule, said, spot, type Place, type Spot } from '$lib/place';
 	import type { Handles } from '$lib/types';
 	import { head, hold, shaftEnd } from '$lib/widgets/plane';
 
@@ -62,9 +62,10 @@
 	}
 
 	const nameOf = (k: number) => h.items[k].name || String(k + 1);
-	/** A name stands beyond the handle, on the side its line does not come from. */
+	/** A name stands beyond the handle, on the side its line does not come from; beside an upright rule. */
 	function beside(k: number): Spot {
 		const [X, Y] = spot(h, k, places[k]);
+		if (h.rule && h.kind === 'x' && places[k]) return [X + (X > h.width - 30 ? -19 : 19), Y];
 		const from = h.kind === 'arrow' ? spotOf(h.items[k].at) : origin(h, k, places);
 		const d = from ? [X - from[0], Y - from[1]] : [0, -1];
 		const len = Math.hypot(d[0], d[1]);
@@ -92,6 +93,8 @@
 			{#each h.items as item, k (k)}
 				{@const S = spot(h, k, places[k])}
 				{@const from = origin(h, k, places)}
+				{@const across = rule(h, k, places[k])}
+				{#if across}<line x1={across[0]} y1={across[1]} x2={across[2]} y2={across[3]} stroke={item.color} stroke-width="2.2" />{/if}
 				{#if from}<line x1={from[0]} y1={from[1]} x2={S[0]} y2={S[1]} stroke={item.color} class="line" />{/if}
 				{#if h.kind === 'arrow'}
 					{@const O = spotOf(item.at)}
@@ -152,8 +155,7 @@
 			{#each inputs(h, field, k) as name, i (name)}<input type="hidden" {name} value={places[k]?.[i] ?? ''} />{/each}
 		{/each}
 		<p class="muted hint">
-			{placed} of {h.items.length} placed. Drag {h.kind === 'arrow' ? 'the tip of an arrow to turn it' : 'a point to its place'}, or
-			focus one and use the arrow keys (Shift for larger steps).
+			{placed} of {h.items.length} placed. Drag {grip(h)}, or focus one and use the arrow keys (Shift for larger steps).
 			{#if placed}<button type="button" class="secondary" onclick={again}>Start over</button>{/if}
 		</p>
 	{/if}

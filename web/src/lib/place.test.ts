@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ARROW, dragged, inputs, nudged, origin, readPlaces, said, spot, toPixels } from './place.ts';
+import { ARROW, dragged, grip, inputs, nudged, origin, readPlaces, rule, said, spot, toPixels } from './place.ts';
 import type { Handles } from './types.ts';
 
 // x from 0 to 10 over 300 pixels from 20, y from 0 (bottom, 220) to 4 (top, 20)
@@ -30,6 +30,16 @@ test('a slider keeps to its axis', () => {
 	assert.deepEqual(dragged(y, 0, [300, 120], null), [2]);
 	assert.deepEqual(spot(y, 0, [2]), [80, 120]);
 	assert.deepEqual(nudged(y, 0, 'ArrowUp', true, [2]), [2.2]);
+});
+
+test('a rule runs across the frame through a placed slider', () => {
+	const x = { ...make('x', [{ at: [2, 3], name: '', color: '#000' }]), rule: true };
+	assert.deepEqual(rule(x, 0, [5]), [170, 20, 170, 220]);
+	assert.equal(rule(x, 0, null), null);
+	assert.deepEqual(rule({ ...x, kind: 'y' }, 0, [2]), [20, 120, 320, 120]);
+	assert.equal(rule({ ...x, rule: false }, 0, [5]), null);
+	assert.equal(grip(x), 'a line by its point to the left or right');
+	assert.equal(grip({ ...x, rule: false }), 'a point to the left or right');
 });
 
 test('an arrow turns, counterclockwise as seen', () => {

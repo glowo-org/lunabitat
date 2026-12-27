@@ -1434,6 +1434,9 @@ def _verify_answer(slug: str, k: int, problem: dict) -> bool:
     if not wrongs:
         print(f"{name}: ERROR an answer checkpoint needs at least one wrong/wa_*.py")
         return False
+    if unfit := _own_errors(problem):
+        print(f"{name}: ERROR " + "; ".join(unfit))
+        return False
     passed = {w.name: [] for w in wrongs}
     with tempfile.TemporaryDirectory(prefix="luna-") as work:
         sub = Path(work) / "answer.json"

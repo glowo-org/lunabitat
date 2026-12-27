@@ -17,6 +17,8 @@ walk judged step by step. The checkpoint's frontmatter may set:
                             things to place, one per entry of the field, in the place of the boxes
     within_P: 0.3           how far from its place each may be: a distance in the units of the figure, or degrees for
                             arrows; may use the variant's parameters. Each is judged by itself
+                            Where a whole stretch is right (any cut between two scores), ref.py returns the learner's
+                            own place inside it, and else a place further from it than within_P
     marks_P: program        the learner marks lines of a listing (D-031): `program(p)` of figures.py returns its text,
                             and the field is the list of the right line numbers, from 1. All marks are judged
                             together, and the result says neither which one is right nor how many are

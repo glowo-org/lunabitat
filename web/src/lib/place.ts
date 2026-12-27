@@ -78,6 +78,24 @@ export function origin(h: Handles, k: number, places: Place[]): Spot | null {
 	return typeof from === 'number' ? spot(h, from, places[from]) : toPixels(h, from);
 }
 
+/** The line across the frame through a placed slider, in pixels (x1, y1, x2, y2); null where there is none. */
+export function rule(h: Handles, k: number, place: Place): [number, number, number, number] | null {
+	if (!h.rule || !place) return null;
+	const [X, Y] = spot(h, k, place);
+	const [left, top, right, bottom] = h.frame;
+	return h.kind === 'x' ? [X, top, X, bottom] : [left, Y, right, Y];
+}
+
+/** What the learner is told to take hold of. */
+export function grip(h: Handles): string {
+	return {
+		arrow: 'the tip of an arrow to turn it',
+		point: 'a point to its place',
+		x: `a ${h.rule ? 'line by its' : ''} point to the left or right`.replace('  ', ' '),
+		y: `a ${h.rule ? 'line by its' : ''} point up or down`.replace('  ', ' ')
+	}[h.kind];
+}
+
 /** The names of the form's inputs for handle k of a field, as answer.ts reads them. */
 export function inputs(h: Handles, field: string, k: number): string[] {
 	return h.kind === 'point' ? [`f:${field}:${k}:0`, `f:${field}:${k}:1`] : [`f:${field}:${k}`];
