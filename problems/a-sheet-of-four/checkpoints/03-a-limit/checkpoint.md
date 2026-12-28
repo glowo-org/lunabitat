@@ -18,4 +18,4 @@ One try is one picture, from the same generator as before. It is good with chanc
 
 The number on which this average settles: how many pictures the shop makes for one customer, on average over very many customers.
 
-It does not have to be a whole number, so do not round it to one.
+Do not round it to a whole number.
