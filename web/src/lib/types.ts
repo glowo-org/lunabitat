@@ -101,6 +101,8 @@ export type Handles = {
 	join: boolean;
 	/** Draw a line across the frame through every placed slider. */
 	rule?: boolean;
+	/** Write below the figure how long the line to each placed point is, in the units of the figure. */
+	measure?: boolean;
 };
 
 export type Problem = {

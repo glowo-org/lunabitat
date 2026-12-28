@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ARROW, dragged, grip, inputs, nudged, origin, readPlaces, rule, said, spot, toPixels } from './place.ts';
+import { ARROW, dragged, grip, inputs, leg, nudged, origin, reach, readout, readPlaces, rule, said, spot, toPixels } from './place.ts';
 import type { Handles } from './types.ts';
 
 // x from 0 to 10 over 300 pixels from 20, y from 0 (bottom, 220) to 4 (top, 20)
@@ -60,6 +60,17 @@ test('an arrow turns, counterclockwise as seen', () => {
 test('a line starts at a point of the figure or at another handle', () => {
 	assert.deepEqual(origin(two, 0, [null, null]), [20, 220]);
 	assert.deepEqual(origin(two, 1, [[5, 2], null]), [170, 120]);
+});
+
+test('a line is there, and has a length, once both its ends are placed', () => {
+	assert.deepEqual([leg(two, 0, [null, null]), leg(two, 1, [null, [5, 2]]), leg(two, 1, [[5, 2], [8, 6]])], [false, false, true]);
+	assert.equal(reach(two, 1, [[5, 2], [8, 6]]), 5);
+	assert.equal(reach(two, 1, [null, [8, 6]]), null);
+	const h = { ...two, measure: true };
+	assert.equal(readout({ ...h, read: false }, 1, [[5, 2], [8, 6]]), '5 long');
+	assert.equal(readout({ ...h, read: true }, 1, [[5, 2], [8, 6]]), '(8, 6), 5 long');
+	assert.equal(readout({ ...h, read: false }, 1, [[5, 2], null]), 'not placed');
+	assert.equal(readout({ ...h, measure: false, read: true }, 1, [[5, 2], [8, 6]]), '(8, 6)');
 });
 
 test('the form: names of the inputs, and back', () => {
