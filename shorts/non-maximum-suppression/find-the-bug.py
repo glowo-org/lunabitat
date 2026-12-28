@@ -38,7 +38,7 @@ def check(p):
     assert run(code(p["t"])) == [2, 1] and run(p["lines"]) != [2, 1]
 
 
-ASK = {"en": "This should be greedy NMS. Which line has the bug?", "vi": "Đoạn này phải là NMS tham lam. Dòng nào có lỗi?"}
+ASK = {"en": "A detector returned several boxes around each object; `scores` holds one score per box. This should drop the duplicates by greedy NMS and put the boxes it keeps in `kept`. Which line has the bug?", "vi": "Mô hình phát hiện vật trả về nhiều hộp quanh mỗi vật; `scores` giữ điểm của từng hộp. Đoạn này phải bỏ các hộp trùng bằng NMS tham lam, và đưa các hộp được giữ vào `kept`. Dòng nào có lỗi?"}
 # no-break spaces keep the indentation on the page
 LINES = ["`{{ lines[%d] | replace('    ', '\u00a0' * 4) }}`" % k for k in range(5)]
 BAD = "bad"

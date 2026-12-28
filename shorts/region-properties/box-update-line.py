@@ -53,16 +53,16 @@ def check(p):
 
 
 ASK = {
-    "en": "`x` holds columns, `y` rows, and `ids` the box index of each pixel. With bounds initialised correctly, which line gets a bound wrong?",
-    "vi": "`x` giữ chỉ số cột, `y` giữ chỉ số hàng, còn `ids` cho biết điểm ảnh thuộc hộp nào. Các biên đã được khởi tạo đúng. Dòng nào tính sai một biên?",
+    "en": "An image has several regions. For each region `k`, this code finds the bounding box: columns `x0[k]` to `x1[k]`, rows `y0[k]` to `y1[k]`. Pixel `i` is at column `x[i]`, row `y[i]`, in region `ids[i]`. Which line is wrong?",
+    "vi": "Ảnh có nhiều vùng. Với mỗi vùng `k`, đoạn mã này tìm hộp bao: từ cột `x0[k]` đến cột `x1[k]`, từ hàng `y0[k]` đến hàng `y1[k]`. Điểm ảnh thứ `i` nằm ở cột `x[i]`, hàng `y[i]`, thuộc vùng `ids[i]`. Dòng nào sai?",
 }
 LINES = ["`{{ lines[" + str(i) + "] }}`" for i in range(4)]
 BAD = "bad"
 WHY = {
-    "en": "Use `{{ fixed }}`. For example, two pixels at (column 4, row 0) and (column 7, row 2) give `{{ bound }} = {{ want }}`.",
-    "vi": "Dùng `{{ fixed }}`. Chẳng hạn, với hai điểm ảnh ở (cột 4, hàng 0) và (cột 7, hàng 2), ta có `{{ bound }} = {{ want }}`.",
+    "en": "`{{ bound }}` is the {{ ['first column', 'first row', 'last column', 'last row'][bad] }} of the region: the {{ ['smallest `x`', 'smallest `y`', 'largest `x`', 'largest `y`'][bad] }} among its pixels. So the line is `{{ fixed }}`.",
+    "vi": "`{{ bound }}` là {{ ['cột đầu tiên', 'hàng đầu tiên', 'cột cuối cùng', 'hàng cuối cùng'][bad] }} của vùng, tức là {{ ['`x` nhỏ nhất', '`y` nhỏ nhất', '`x` lớn nhất', '`y` lớn nhất'][bad] }} trong các điểm ảnh của nó. Vậy dòng đúng là `{{ fixed }}`.",
 }
 HINTS = [
-    {"en": "`x0`, `y1`: what does each name tell you?", "vi": "`x0`, `y1`: mỗi cái tên cho biết điều gì?"},
+    {"en": "Take one region: where does its box begin, and where does it end?", "vi": "Lấy một vùng: hộp của nó bắt đầu ở đâu, kết thúc ở đâu?"},
     {"en": "`min` or `max`? Column or row?", "vi": "`min` hay `max`? Cột hay hàng?"},
 ]

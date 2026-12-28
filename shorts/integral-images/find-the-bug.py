@@ -38,8 +38,8 @@ def check(p):
 
 
 ASK = {
-    "en": "This should compute `image[y0:y1, x0:x1].sum()`. Which line has the bug?",
-    "vi": "Đoạn này phải tính `image[y0:y1, x0:x1].sum()`. Dòng nào có lỗi?",
+    "en": "`S` should be the integral image of an `H` × `W` image, with an extra row and column of zeros in front. `total` should then be the sum of `image[y0:y1, x0:x1]`. Which line has the bug?",
+    "vi": "`S` phải là ảnh tích phân của một ảnh `H` × `W`, có thêm một hàng và một cột số 0 ở đầu. Sau đó, `total` phải là tổng của `image[y0:y1, x0:x1]`. Dòng nào có lỗi?",
 }
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[3] }}`"]
 BAD = "bad"
