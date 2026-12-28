@@ -20,8 +20,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Each slice gathers one fixed position inside every {{ k }} × {{ k }} window. The pooled output will have {{ h }} rows and {{ w }} columns. How many slices do you stack?",
-    "vi": "Mỗi lát cắt lấy cùng một vị trí trong tất cả các cửa sổ {{ k }} × {{ k }}. Kết quả pooling có {{ h }} hàng và {{ w }} cột. Cần xếp bao nhiêu lát cắt?",
+    "en": "Code does max pooling over {{ k }} × {{ k }} windows without looping over them. Each slice of the image takes one fixed position from every window; the maximum over the stacked slices is the output, with {{ h }} rows and {{ w }} columns. How many slices are stacked?",
+    "vi": "Đoạn mã tính max pooling với cửa sổ {{ k }} × {{ k }} mà không lặp qua từng cửa sổ. Mỗi lát cắt của ảnh lấy cùng một vị trí trong mọi cửa sổ. Xếp chồng các lát cắt rồi lấy giá trị lớn nhất thì được kết quả, có {{ h }} hàng và {{ w }} cột. Cần xếp bao nhiêu lát cắt?",
 }
 ANSWER = "answer"
 SLIPS = [

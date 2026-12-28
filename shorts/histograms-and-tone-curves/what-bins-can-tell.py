@@ -25,8 +25,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A row's four equal bin counts from dark to bright are [{{ counts | join(', ') }}]. Which facts can you determine from these counts alone? Tick all.",
-    "vi": "Số đếm ở bốn khoảng (bin) bằng nhau của một hàng, từ tối đến sáng, là [{{ counts | join(', ') }}]. Chỉ từ các số đếm này, bạn xác định được những gì? Chọn tất cả.",
+    "en": "The histogram of one row of pixels has four equal bins, from dark to bright, with the counts [{{ counts | join(', ') }}]. Which facts can you determine from these counts alone? Tick all.",
+    "vi": "Biểu đồ tần suất của một hàng điểm ảnh có bốn khoảng (bin) bằng nhau, từ tối đến sáng, với số đếm lần lượt là [{{ counts | join(', ') }}]. Chỉ từ các số đếm này, bạn xác định được những gì? Chọn tất cả.",
 }
 RIGHT = [
     {"en":"The row has {{ total }} pixels.","vi":"Hàng có {{ total }} điểm ảnh."},

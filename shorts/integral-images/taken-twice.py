@@ -42,8 +42,8 @@ def figures(p, lang):
 
 
 ASK = {
-    "en": "For the sum in the outlined window you take $S[y_1, x_1]$ and subtract $S[y_0, x_1]$ and $S[y_1, x_0]$. Which part has then been subtracted twice?",
-    "vi": "Để có tổng trong cửa sổ được viền, bạn lấy $S[y_1, x_1]$ rồi trừ $S[y_0, x_1]$ và $S[y_1, x_0]$. Phần nào đã bị trừ hai lần?",
+    "en": "$S$ is the integral image of `image`. For the sum of the outlined window, `image[y0:y1, x0:x1]`, you take $S[y_1, x_1]$ and subtract $S[y_0, x_1]$ and $S[y_1, x_0]$. Which part has then been subtracted twice?",
+    "vi": "$S$ là ảnh tích phân của `image`. Để có tổng của cửa sổ được viền, `image[y0:y1, x0:x1]`, bạn lấy $S[y_1, x_1]$ rồi trừ $S[y_0, x_1]$ và $S[y_1, x_0]$. Phần nào đã bị trừ hai lần?",
 }
 RIGHT = "![](figure:b0)"
 WRONG = [

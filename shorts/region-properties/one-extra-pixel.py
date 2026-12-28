@@ -30,8 +30,8 @@ def check(p):
 
 
 ASK = {
-    "en": "In a label map, one label has the bounding box $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$, last column and row included. Add a pixel of that label at column {{ x }}, row {{ y }}. Which bounds change? Tick all.",
-    "vi": "Trên bản đồ nhãn, một nhãn có hộp bao $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$, gồm cả hàng và cột cuối. Thêm một điểm ảnh cùng nhãn ở cột {{ x }}, hàng {{ y }}. Những biên nào thay đổi? Chọn tất cả.",
+    "en": "In a label map, the bounding box of one label goes from column $x_0 = {{ box[0] }}$ to column $x_1 = {{ box[2] }}$ and from row $y_0 = {{ box[1] }}$ to row $y_1 = {{ box[3] }}$, both ends included. Add a pixel of that label at column {{ x }}, row {{ y }}. Which bounds change? Tick all.",
+    "vi": "Trên bản đồ nhãn, hộp bao của một nhãn đi từ cột $x_0 = {{ box[0] }}$ đến cột $x_1 = {{ box[2] }}$ và từ hàng $y_0 = {{ box[1] }}$ đến hàng $y_1 = {{ box[3] }}$, kể cả hai đầu. Thêm một điểm ảnh cùng nhãn ở cột {{ x }}, hàng {{ y }}. Những biên nào thay đổi? Chọn tất cả.",
 }
 RIGHT = ["${{ x_change }}$", "${{ y_change }}$"]
 WRONG = [

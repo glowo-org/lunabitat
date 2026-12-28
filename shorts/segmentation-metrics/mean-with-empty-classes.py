@@ -31,8 +31,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Two classes have IoUs of {{ a }} and {{ b }}. Two more classes appear in neither map; such a class counts as IoU 1. What is the mean IoU over all four classes?",
-    "vi": "Hai lớp có IoU lần lượt là {{ a }} và {{ b }}. Hai lớp còn lại không xuất hiện ở bản đồ nào; lớp như vậy được tính IoU bằng 1. IoU trung bình của cả bốn lớp là bao nhiêu?",
+    "en": "Two classes have IoUs of {{ a }} and {{ b }}. Two more classes appear in neither the true nor the predicted label map; such a class counts as IoU 1. What is the mean IoU over all four classes?",
+    "vi": "Hai lớp có IoU lần lượt là {{ a }} và {{ b }}. Hai lớp còn lại không xuất hiện trong bản đồ nhãn thật lẫn bản đồ dự đoán; lớp như vậy được tính IoU bằng 1. IoU trung bình của cả bốn lớp là bao nhiêu?",
 }
 ANSWER = "mean"
 SLIPS = [

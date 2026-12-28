@@ -35,8 +35,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Compare {{ n }},000 pixels with {{ k }} centres, all RGB colours in float64. The table of squared distances fits the {{ budget }} MB limit, but the array of RGB differences takes {{ tensor }} MB. Which change keeps every array within the limit?",
-    "vi": "So {{ n }} nghìn điểm ảnh với {{ k }} tâm, tất cả là màu RGB ở float64. Bảng bình phương khoảng cách nằm trong giới hạn {{ budget }} MB, nhưng mảng hiệu theo ba kênh chiếm {{ tensor }} MB. Cách nào giữ được mọi mảng trong giới hạn?",
+    "en": "You need the table of squared distances from {{ n }},000 pixels to the centres of {{ k }} colour groups, all RGB in float64. It fits the {{ budget }} MB limit, but the array of RGB differences takes {{ tensor }} MB. Which change keeps every array within the limit?",
+    "vi": "Bạn cần bảng bình phương khoảng cách từ {{ n }} nghìn điểm ảnh tới tâm của {{ k }} nhóm màu, tất cả là RGB ở float64. Bảng này nằm trong giới hạn {{ budget }} MB, nhưng mảng hiệu theo ba kênh chiếm {{ tensor }} MB. Cách nào giữ được mọi mảng trong giới hạn?",
 }
 RIGHT = {
     "en": "{% if right == 'expand' %}Expand the square and use a matrix product.{% endif %}",

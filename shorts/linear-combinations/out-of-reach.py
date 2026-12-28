@@ -26,8 +26,8 @@ def check(p):
 
 
 ASK = {
-    "en": r"Walk only along $a_1 = {{ a1 | tex }}$ and $a_2 = {{ a2 | tex }}$, forwards or backwards, as far as you like. Which point can you reach?",
-    "vi": r"Chỉ đi dọc theo $a_1 = {{ a1 | tex }}$ và $a_2 = {{ a2 | tex }}$, xuôi hay ngược, xa bao nhiêu tuỳ ý. Bạn tới được điểm nào?",
+    "en": r"Start at the origin and walk only along $a_1 = {{ a1 | tex }}$ and $a_2 = {{ a2 | tex }}$, forwards or backwards, as far as you like. Which point can you reach?",
+    "vi": r"Xuất phát từ gốc toạ độ, bạn chỉ đi dọc theo $a_1 = {{ a1 | tex }}$ và $a_2 = {{ a2 | tex }}$, xuôi hay ngược, xa bao nhiêu tuỳ ý. Bạn tới được điểm nào?",
 }
 RIGHT = "$({{ right | join(', ') }})$"
 WRONG = [

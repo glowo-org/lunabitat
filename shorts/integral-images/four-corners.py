@@ -27,8 +27,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The table $S$ has an extra first row and column of zeros. Which gives the sum of `image[{{ y0 }}:{{ y1 }}, {{ x0 }}:{{ x1 }}]`?",
-    "vi": "Bảng $S$ có thêm một hàng đầu và một cột đầu toàn số 0. Biểu thức nào cho tổng của `image[{{ y0 }}:{{ y1 }}, {{ x0 }}:{{ x1 }}]`?",
+    "en": "$S$ is the integral image of `image`, with an extra first row and column of zeros. Which gives the sum of `image[{{ y0 }}:{{ y1 }}, {{ x0 }}:{{ x1 }}]`?",
+    "vi": "$S$ là ảnh tích phân của `image`, có thêm một hàng đầu và một cột đầu toàn số 0. Biểu thức nào cho tổng của `image[{{ y0 }}:{{ y1 }}, {{ x0 }}:{{ x1 }}]`?",
 }
 RIGHT = "${{ texts[0] }}$"
 WRONG = [

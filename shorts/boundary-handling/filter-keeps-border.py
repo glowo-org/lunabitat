@@ -6,8 +6,8 @@ COMPOSER = "GPT-6.2 Sol"
 REVIEWER = "Opus 5.6"
 
 ASK = {
-    "en": "Apply a centred 3 × 3 median filter to an image with 2 rows and 3 columns. Outside values copy the nearest border pixel. Which input positions get an output pixel?",
-    "vi": "Lọc trung vị 3 × 3 quanh tâm trên ảnh có 2 hàng và 3 cột. Vị trí ngoài ảnh lấy giá trị của điểm ảnh biên gần nhất. Những vị trí nào trong ảnh vào có điểm ảnh đầu ra?",
+    "en": "A 3 × 3 median filter centres its window on a pixel and writes the median there. The image has 2 rows and 3 columns; outside it, the nearest border pixel is copied. At which positions of the image is there an output?",
+    "vi": "Bộ lọc trung vị đặt tâm cửa sổ 3 × 3 vào một điểm ảnh rồi ghi trung vị ở đúng vị trí đó. Ảnh có 2 hàng và 3 cột; vị trí ngoài ảnh lấy giá trị của điểm ảnh biên gần nhất. Những vị trí nào của ảnh có đầu ra?",
 }
 RIGHT = {"en": "All 6 positions", "vi": "Cả 6 vị trí"}
 WRONG = [

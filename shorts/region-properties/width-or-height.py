@@ -26,8 +26,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A box $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$ includes its last column and row. What is its {{ 'width in columns' if width else 'height in rows' }}?",
-    "vi": "Hộp $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$ gồm cả cột và hàng cuối. Hộp {{ 'rộng bao nhiêu cột' if width else 'cao bao nhiêu hàng' }}?",
+    "en": "A box covers columns $x_0$ to $x_1$ and rows $y_0$ to $y_1$, both ends included. Here $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$. What is its {{ 'width in columns' if width else 'height in rows' }}?",
+    "vi": "Một hộp gồm các cột từ $x_0$ đến $x_1$ và các hàng từ $y_0$ đến $y_1$, kể cả hai đầu. Ở đây $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$. Hộp {{ 'rộng bao nhiêu cột' if width else 'cao bao nhiêu hàng' }}?",
 }
 ANSWER = "answer"
 SLIPS = [

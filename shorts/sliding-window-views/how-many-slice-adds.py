@@ -25,8 +25,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The code filters an image of shape {{ h }} × {{ w }} with a {{ k }} × {{ k }} kernel that has no zeros. It does not loop over pixels: it adds up shifted slices of the image, each times one weight. How many slices does it add?",
-    "vi": "Đoạn mã lọc ảnh {{ h }} × {{ w }} bằng kernel {{ k }} × {{ k }} không có ô nào bằng 0. Nó không lặp qua từng điểm ảnh mà cộng các lát cắt lệch của ảnh, mỗi lát cắt nhân với một trọng số. Có bao nhiêu lát cắt được cộng?",
+    "en": "The code filters an image of shape {{ h }} × {{ w }} with a {{ k }} × {{ k }} kernel without zeros. It does not loop over pixels: it adds up shifted slices, each as large as the image, times one weight. How many slices does it add?",
+    "vi": "Đoạn mã lọc ảnh {{ h }} × {{ w }} bằng kernel {{ k }} × {{ k }} không có ô nào bằng 0. Nó không lặp qua từng điểm ảnh mà cộng các lát cắt lệch, mỗi lát cắt to bằng cả ảnh và nhân với một trọng số. Có bao nhiêu lát cắt được cộng?",
 }
 ANSWER = "answer"
 SLIPS = [

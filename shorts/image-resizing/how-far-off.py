@@ -19,8 +19,8 @@ def check(p):
 
 
 ASK = {
-    "en": "You shrink an image {{ s }} times and read the input at $i \\cdot {{ s }}$ instead of $(i + 0.5) \\cdot {{ s }} - 0.5$. By how many input pixels are you off?",
-    "vi": "Bạn thu nhỏ ảnh {{ s }} lần và đọc ảnh vào tại $i \\cdot {{ s }}$ thay vì $(i + 0.5) \\cdot {{ s }} - 0.5$. Bạn bị lệch bao nhiêu điểm ảnh của ảnh vào?",
+    "en": "You shrink an image {{ s }} times. For output pixel $i$ you read the input at $i \\cdot {{ s }}$ instead of $(i + 0.5) \\cdot {{ s }} - 0.5$. By how many input pixels are you off?",
+    "vi": "Bạn thu nhỏ ảnh {{ s }} lần. Với điểm ảnh ra số $i$, bạn đọc ảnh vào tại $i \\cdot {{ s }}$ thay vì $(i + 0.5) \\cdot {{ s }} - 0.5$. Bạn bị lệch bao nhiêu điểm ảnh của ảnh vào?",
 }
 ANSWER = "answer"
 SLIPS = [

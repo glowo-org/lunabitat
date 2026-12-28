@@ -29,8 +29,8 @@ def check(p):
 
 
 ASK = {
-    "en": "In $M = {{ table | tex }}$, rows are true classes and columns are predicted classes, starting at 0. Which misclassification occurs most often?",
-    "vi": "Trong $M = {{ table | tex }}$, hàng là lớp thật, cột là lớp dự đoán, đánh số từ 0. Kiểu nhầm nào xảy ra nhiều nhất?",
+    "en": "In the confusion matrix $M = {{ table | tex }}$, rows are true classes and columns are predicted classes, starting at 0. Which misclassification occurs most often?",
+    "vi": "Trong ma trận nhầm lẫn $M = {{ table | tex }}$, hàng là lớp thật, cột là lớp dự đoán, đánh số từ 0. Kiểu nhầm nào xảy ra nhiều nhất?",
 }
 RIGHT = {"en": "true {{ source }}, predicted {{ target }}", "vi": "thật là {{ source }}, đoán là {{ target }}"}
 WRONG = [
