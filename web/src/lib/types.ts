@@ -312,6 +312,14 @@ export type Roadmap = {
 	next: { block: string; problem: string } | null;
 };
 
+/** Where a problem stands on the roadmap, as its page says it. */
+export type MapPlace = {
+	/** The skills it trains, each with the block it is in; null while the problem is unsolved, which its page says. */
+	skills: { id: string; block: string; title: string; subject: string }[] | null;
+	/** For a gate, the block it closes; its skills are not listed, since its steps are found one by one. */
+	gate: { skill: string; block: string; title: string; subject: string } | null;
+};
+
 /** One version of a short question (F-012) in one language, as `judge.py shorts` renders it. */
 export type ShortPage = {
 	ask: string;

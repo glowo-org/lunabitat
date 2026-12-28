@@ -24,8 +24,8 @@ def check(p):
 
 
 ASK = {
-    "en": "An image has {{ h }} rows. Windows are {{ k }} rows high and start at rows 0 and {{ s }}. Which of these rows are in neither window? Tick all.",
-    "vi": "Ảnh có {{ h }} hàng. Cửa sổ cao {{ k }} hàng, bắt đầu ở hàng 0 và hàng {{ s }}. Những hàng nào dưới đây nằm ngoài cả hai cửa sổ? Chọn tất cả.",
+    "en": "An image has {{ h }} rows. Windows are {{ k }} rows high and start at rows 0 and {{ s }}. Of the four rows below, which are in neither window? Tick all.",
+    "vi": "Ảnh có {{ h }} hàng. Cửa sổ cao {{ k }} hàng, bắt đầu ở hàng 0 và hàng {{ s }}. Trong bốn hàng dưới đây, những hàng nào nằm ngoài cả hai cửa sổ? Chọn tất cả.",
 }
 RIGHT = ["`{{ good[0] }}`", "`{{ good[1] }}`"]
 WRONG = [
@@ -33,8 +33,8 @@ WRONG = [
     ("`{{ bad[1] }}`", {"en": "That is the first row of the second window, so it counts.", "vi": "Đó là hàng đầu của cửa sổ thứ hai, nên nằm trong cửa sổ."}),
 ]
 WHY = {
-    "en": "The first window covers rows 0 to {{ k - 1 }}, and the second {{ s }} to {{ last }}. Rows {{ good | sort | join(' and ') }} fall between them.",
-    "vi": "Cửa sổ đầu phủ hàng 0 đến {{ k - 1 }}, cửa sổ sau phủ hàng {{ s }} đến {{ last }}. Hàng {{ good | sort | join(' và ') }} nằm giữa hai cửa sổ.",
+    "en": "The first window covers rows 0 to {{ k - 1 }}, and the second {{ s }} to {{ last }}. {% if s - k > 2 %}So every row from {{ k }} to {{ s - 1 }} is in neither. Only {{ good | sort | join(' and ') }} are among the options.{% else %}So rows {{ good | sort | join(' and ') }} are in neither.{% endif %}",
+    "vi": "Cửa sổ đầu phủ hàng 0 đến {{ k - 1 }}, cửa sổ sau phủ hàng {{ s }} đến {{ last }}. {% if s - k > 2 %}Vậy mọi hàng từ {{ k }} đến {{ s - 1 }} đều nằm ngoài cả hai. Trong số đó, các lựa chọn chỉ có hàng {{ good | sort | join(' và ') }}.{% else %}Vậy hàng {{ good | sort | join(' và ') }} nằm ngoài cả hai.{% endif %}",
 }
 HINTS = [
     {"en": "Where does each window end?", "vi": "Mỗi cửa sổ kết thúc ở hàng nào?"},

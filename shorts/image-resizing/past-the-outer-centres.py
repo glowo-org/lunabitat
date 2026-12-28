@@ -33,8 +33,8 @@ WRONG = [({"en": "output pixel {{ wrong[%d] }}" % k, "vi": "điểm ảnh ra s�
           {"en": "Output pixel {{ wrong[%d] }} falls at {{ wrong_at[%d] | num }}. The input centres run from 0 to {{ n_in - 1 }}, so that is not outside." % (k, k),
            "vi": "Điểm ảnh ra số {{ wrong[%d] }} rơi vào {{ wrong_at[%d] | num }}. Các tâm của ảnh vào chạy từ 0 đến {{ n_in - 1 }}, nên chỗ đó không nằm ngoài." % (k, k)}) for k in range(3)]
 WHY = {
-    "en": r"Output pixel {{ right[0] }} falls at $\tfrac{ {{ right[0] }} + 0.5 }{ {{ s }} } - 0.5 = {{ right_at[0] | num }}$, before the first centre at 0. The other end mirrors this. Bilinear resizing clips such positions to the border pixel.",
-    "vi": r"Điểm ảnh ra số {{ right[0] }} rơi vào $\tfrac{ {{ right[0] }} + 0.5 }{ {{ s }} } - 0.5 = {{ right_at[0] | num }}$, trước tâm đầu ở 0. Đầu kia đối xứng y như vậy. Khi nội suy song tuyến tính (bilinear), các vị trí này được kéo về điểm ảnh ở biên.",
+    "en": r"Output pixel {{ right[0] }} falls at $\tfrac{ {{ right[0] }} + 0.5 }{ {{ s }} } - 0.5 = {{ right_at[0] | num }}$, before the first centre at 0.{% if right[0] %} Output pixel 0 lies even further out, but is not among the options.{% endif %} The other end mirrors this. Bilinear resizing clips such positions to the border pixel.",
+    "vi": r"Điểm ảnh ra số {{ right[0] }} rơi vào $\tfrac{ {{ right[0] }} + 0.5 }{ {{ s }} } - 0.5 = {{ right_at[0] | num }}$, trước tâm đầu ở 0.{% if right[0] %} Điểm ảnh ra số 0 còn nằm xa hơn nữa, nhưng không có trong các lựa chọn.{% endif %} Đầu kia đối xứng y như vậy. Khi nội suy song tuyến tính (bilinear), các vị trí này được kéo về điểm ảnh ở biên.",
 }
 HINTS = [
     {"en": "Where does each output centre land?", "vi": "Mỗi tâm ra rơi vào đâu?"},

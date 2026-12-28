@@ -7,6 +7,8 @@ import { contentLang } from '$lib/server/lang';
 import { mentionsFor } from '$lib/server/mentions';
 import { checkpointOf, deliverable, getProblem, getSamples, listProblems, localize, similarTo } from '$lib/server/problems';
 import { solvedSlugs } from '$lib/server/submissions';
+import { getSyllabus } from '$lib/server/syllabus';
+import { placeOf } from '$lib/roadmap/roadmap';
 import type { ContentLang, Problem } from '$lib/types';
 import type { PageServerLoad } from './$types';
 
@@ -32,7 +34,8 @@ export const load: PageServerLoad = async ({ params, locals, cookies }) => {
 		similar: similarTo(problem, await listProblems()),
 		recent: await listEntries(user.id, problem.slug, 5),
 		html: renderMarkdown(problem.statement, problem.figures, shutBy(listed, solved.has(listed.slug)), await mentionsFor(user.id, solved, listed.slug)),
-		warnings: warningsFor(listed, lang)
+		warnings: warningsFor(listed, lang),
+		place: placeOf(listed, (await getSyllabus()).blocks, solved.has(listed.slug))
 	};
 	if (problem.checkpoints?.length) {
 		// D-014: the statement is an overview; the checkpoints' briefs are pages of an attempt.

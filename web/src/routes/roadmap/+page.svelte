@@ -20,14 +20,16 @@
 	const address = (v: string, s: string) => `?${v === 'memory' ? 'view=memory&' : ''}subject=${s}`;
 
 	// The subject comes from the address (?subject=cv), so a tab can be linked to; without one, it is the
-	// subject to go on with. The skill shown is the one the server picked for that subject until the
-	// learner picks another (a writable derived).
+	// subject to go on with. The skill shown is the one the address names (?skill=nms, from a problem's
+	// page), else the one the server picked for that subject, until the learner picks another (a writable
+	// derived).
 	let next = $derived(map.next ? map.blocks[map.next.block] : null);
+	let asked = $derived(map.skills[page.url.searchParams.get('skill') ?? '']);
 	let here = $derived(
-		map.subjects.find((s) => s.id === page.url.searchParams.get('subject')) ?? map.subjects.find((s) => s.id === next?.subject) ?? map.subjects[0]
+		map.subjects.find((s) => s.id === (asked ? map.blocks[asked.block].subject : page.url.searchParams.get('subject'))) ?? map.subjects.find((s) => s.id === next?.subject) ?? map.subjects[0]
 	);
 	let subject = $derived(here?.id ?? '');
-	let chosen = $derived(here?.start ?? null);
+	let chosen = $derived(asked?.id ?? here?.start ?? null);
 	/** The stages the learner has opened or folded; the others are folded but for the one to work on. */
 	let opened = $state<Record<string, boolean>>({});
 
@@ -149,7 +151,7 @@
 	{#if here?.aim}<p class="muted small">Where the core leads: {here.aim}</p>{/if}
 </div>
 <div class="layout">
-	<Stages {map} {subject} kicker={(s) => STAGE[s.state]} {note} about isOpen={(id) => opened[id] ?? id === here?.stage} ontoggle={(id, open) => (opened[id] = open)}>
+	<Stages {map} {subject} kicker={(s) => STAGE[s.state]} {note} about isOpen={(id) => opened[id] ?? (id === here?.stage || id === (asked && map.blocks[asked.block].stage))} ontoggle={(id, open) => (opened[id] = open)}>
 		{#snippet row(b, n)}
 			<div class="row" id="block-{b.id}">
 				<div class="label">

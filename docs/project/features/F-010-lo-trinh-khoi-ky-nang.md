@@ -8,7 +8,7 @@ status: building
 version: v3
 area: problems
 links: [I-002, D-013, D-014, D-016, F-001]
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 **Problem**: Bạn "không biết học gì tiếp" (I-002), và không biết đã vững một chủ đề chưa.
 
@@ -21,3 +21,5 @@ updated: 2026-12-22
 **Bạn đổi** (2026-12-22): bài chốt chỉ đánh dấu khối là đã học, không gắn với kỹ năng: không nằm trong danh sách bài luyện, không đổi màu kỹ năng, không tính vào trí nhớ (M-009). Nếu bài chốt làm mọi kỹ năng thành vững thì người học dễ lười ôn.
 
 **Giao diện** (bạn chọn 2026-12-18): lưới kỹ năng tô màu theo tiến độ.
+
+**Từ trang bài tập** (bạn yêu cầu 2026-12-28): giải xong thì cột bên phải có khối kỹ năng của bài, bấm vào thì lộ trình mở đúng kỹ năng đó, để theo dõi tiến độ. Chưa giải thì khối này chỉ có một lời nhắn. Bài chốt thì lúc nào cũng ghi khối của nó.
