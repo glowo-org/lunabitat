@@ -17,3 +17,10 @@ Every slope stays as the table says, however the greys change. The score of your
 ## What to submit
 
 The smallest limit $\varepsilon$ with which the score can reach 0, by the slopes. You can type a calculation instead of its result. A decimal must be right to five decimal places.
+
+<!-- hints -->
+Try $\varepsilon = 0.001$: how much can the score move, at most?
+
+<!-- hint -->
+How should a teal pixel change to help most? And a red one?
+<!-- /hints -->

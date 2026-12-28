@@ -25,3 +25,10 @@ The slopes are still ${{ show.ga }}$ in $a$ and ${{ show.gb }}$ in $b$. Which of
 ## What to submit
 
 This push: $\Delta a$ in the top box and $\Delta b$ in the bottom box, each with its sign. You can type a calculation instead of its result.
+
+<!-- hints -->
+The angle between your push and the gradient?
+
+<!-- hint -->
+What does this angle do to their [dot product](concept:dot-product)?
+<!-- /hints -->

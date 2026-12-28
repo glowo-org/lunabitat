@@ -13,3 +13,10 @@ Mọi độ dốc giữ nguyên như trong bảng, dù các mức xám thay đ�
 ## Cần nộp
 
 Giới hạn $\varepsilon$ nhỏ nhất mà với nó điểm số có thể về đến 0, tính theo độ dốc. Bạn có thể gõ một phép tính thay cho kết quả của nó. Số thập phân phải đúng đến năm chữ số thập phân.
+
+<!-- hints -->
+Thử với $\varepsilon = 0.001$: điểm số thay đổi được nhiều nhất bao nhiêu?
+
+<!-- hint -->
+Một điểm ảnh xanh ngọc nên thay đổi thế nào để giúp được nhiều nhất? Còn một điểm ảnh đỏ?
+<!-- /hints -->

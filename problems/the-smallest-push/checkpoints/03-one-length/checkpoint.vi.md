@@ -23,3 +23,10 @@ Cú đẩy của bạn phải có độ dài ${{ show.L }}$. Bạn có thể d�
 ## Cần nộp
 
 Cú đẩy đó: $\Delta a$ ở ô trên và $\Delta b$ ở ô dưới, mỗi số kèm dấu của nó. Bạn có thể gõ một phép tính thay cho kết quả của nó.
+
+<!-- hints -->
+Góc giữa cú đẩy của bạn và gradient?
+
+<!-- hint -->
+Góc này làm [tích vô hướng (dot product)](concept:dot-product) của chúng thay đổi thế nào?
+<!-- /hints -->
