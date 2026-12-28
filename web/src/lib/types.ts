@@ -170,7 +170,7 @@ export type OpenProblem = {
 	attempt: { id: number; passed: number; checkpoints: number } | null;
 };
 
-import type { Reason, ShortKind } from './memory/shorts';
+import type { Reason, ShortKind, Sure } from './memory/shorts';
 
 export type Verdict = 'QUEUED' | 'RUNNING' | 'AC' | 'WA' | 'TLE' | 'RTE' | 'MLE' | 'JUDGE_ERROR';
 
@@ -374,3 +374,32 @@ export type ShortResult = {
 	/** The model that wrote the question. */
 	composer: string | null;
 };
+/** A short question answered before, as the list of the recent ones shows it. */
+export type ShortDone = {
+	/** Of the answer. */
+	id: number;
+	at: string;
+	skill: string;
+	/** The question on one line, without its figure and code; null once it is no longer in the bank. */
+	askHtml: string | null;
+	outcome: 'right' | 'wrong' | 'forgotten';
+	sure: Sure | null;
+	hints: number;
+	ms: number;
+	/** The learner reported the question: the answer does not count. */
+	void: boolean;
+};
+/** One learner day (`dayOf`) of them, newest first. `whole` is false for the day at which the list ends. */
+export type ShortsDay = { day: number; ago: number; answered: number; right: number; whole: boolean; shorts: ShortDone[] };
+/** All of one, opened from that list. */
+export type ShortReview = {
+	skill: string;
+	kind: ShortKind;
+	askHtml: string;
+	options: string[] | null;
+	/** Option indexes, or the number typed; null for "I don't remember". */
+	answer: number[] | string | null;
+	/** The question was rewritten since: the answer was given to another text or another key. */
+	changed: boolean;
+	composer: string | null;
+} & Pick<ShortResult, 'key' | 'value' | 'slipHtml' | 'whyHtml'>;

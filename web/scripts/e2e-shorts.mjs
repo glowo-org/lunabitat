@@ -31,6 +31,7 @@ const req = async (url, body, type = 'json') => {
 };
 
 check((await req('/shorts/next')).status === 303, 'signed out, the questions stay shut');
+check((await req('/submissions/shorts/1')).status === 303, 'and so do the answers given');
 await req('/login', { username: user, password: pass }, 'form');
 check(cookie.startsWith('session='), 'log in');
 const page = await req('/shorts');
@@ -39,6 +40,7 @@ check(!page.text.includes('katex-error'), 'its formulas render');
 
 const start = (await req('/shorts/next')).json.today.answered;
 let last = null;
+const given = [];
 for (let i = 0; i < Number(many); i++) {
 	const { card } = (await req('/shorts/next')).json;
 	if (!card) {
@@ -67,10 +69,19 @@ for (let i = 0; i < Number(many); i++) {
 		const rated = await req('/shorts/next', { answerId: r.answerId, sure: 'guess' });
 		check(rated.status === 200 && !!rated.json.today, 'a right answer can be called a lucky guess');
 	}
+	given.push({ answerId: r.answerId, name: `${card.id}#${card.version}`, answer: q.kind === 'number' && answer !== null ? String(Number(Number(answer.replace(',', '.')).toFixed(6))) : answer, r });
 	last = { id: card.id };
 }
 const end = (await req('/shorts/next')).json;
 check(end.today.answered > start, `the day counts the answers (${start} → ${end.today.answered}, ${end.today.correct} right)`);
+const list = await req('/submissions?view=shorts');
+check(list.status === 200 && list.text.includes('Today') && !list.text.includes('katex-error'), 'Submissions lists the short questions of the day');
+for (const g of given) {
+	const v = (await req(`/submissions/shorts/${g.answerId}`)).json;
+	const as = (x) => JSON.stringify(x);
+	check(!v.changed && as(v.answer) === as(g.answer) && ['key', 'value', 'slipHtml', 'whyHtml'].every((k) => as(v[k]) === as(g.r[k])), `${g.name} opens there as it was answered`);
+}
+check((await req('/submissions/shorts/999999999')).status === 404, 'an answer that is not there is not found');
 const { card } = end;
 if (card) {
 	check(card.hints.length >= 1 && !card.hints.some((h) => h.includes('{{')), 'a question comes with hints');

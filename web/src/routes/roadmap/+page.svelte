@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import Rating from '$lib/Rating.svelte';
 	import { grouped, subjectName } from '$lib/subjects';
+	import ViewTabs from '$lib/ViewTabs.svelte';
 	import type { BlockState, RoadmapStage, SkillState, StageState } from '$lib/types';
 	import type { PageProps } from './$types';
 	import Memory from './Memory.svelte';
@@ -104,11 +105,7 @@
 
 <div class="head">
 	<h1>Roadmap</h1>
-	<nav class="views" aria-label="View">
-		{#each VIEWS as v (v.id)}
-			<a href={address(v.id, subject)} aria-current={view === v.id ? 'page' : undefined} data-sveltekit-replacestate data-sveltekit-noscroll>{v.label}</a>
-		{/each}
-	</nav>
+	<ViewTabs views={VIEWS.map((v) => ({ ...v, href: address(v.id, subject) }))} current={view} />
 </div>
 
 {#if next && map.next && view === 'progress'}
@@ -241,23 +238,6 @@
 {/if}
 
 <style>
-	.views {
-		display: inline-flex;
-		border: 1px solid var(--border);
-		border-radius: 6px;
-		overflow: hidden;
-		background: var(--panel);
-	}
-	.views a {
-		padding: 0.35rem 0.9rem;
-		color: var(--muted);
-		font-weight: 600;
-		text-decoration: none;
-	}
-	.views a[aria-current] {
-		background: var(--text);
-		color: #fff;
-	}
 	.head {
 		display: flex;
 		flex-wrap: wrap;
