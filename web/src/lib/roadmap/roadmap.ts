@@ -2,7 +2,7 @@
 // coloured by its practice problems. A gate counts for its block alone: passed, the block is learnt, and
 // its skills keep the colour their own problems gave them. A stage is done once every block in it is
 // learnt; one without a gate yet keeps it open. Nothing is locked: what is still missing is said. Pure: server/roadmap.ts reads the history.
-import type { Block, BlockState, GateResult, Roadmap, RoadmapBlock, RoadmapStage, SkillState, StageState, Syllabus } from '../types.ts';
+import type { Block, BlockState, GateResult, MapPlace, Problem, Roadmap, RoadmapBlock, RoadmapStage, SkillState, StageState, Syllabus } from '../types.ts';
 
 export type Input = {
 	syllabus: Syllabus;
@@ -103,6 +103,19 @@ export function drawRoadmap({ syllabus, problems, solved, attempted, results }: 
 		next: next && { block: next.id, problem: task(next, skills, solved)! }
 	};
 }
+
+/** Where a problem stands on the map: under the skills it trains, or at the end of a block, as its gate. */
+export function placeOf(p: Pick<Problem, 'slug' | 'skills' | 'after_ac'>, blocks: Block[], solved: boolean): MapPlace {
+	const at = (b: Block) => ({ block: b.id, title: b.title, subject: b.subject });
+	const closes = blocks.find((b) => b.gate === p.slug);
+	if (closes) return { skills: [], kept: 0, gate: { skill: Object.keys(closes.skills)[0], ...at(closes) } };
+	const own = (p.skills ?? []).flatMap((id) => blocks.filter((b) => id in b.skills).map((b) => ({ id, ...at(b) })));
+	const skills = own.filter((k) => solved || !p.after_ac?.includes(k.id));
+	return { skills, kept: own.length - skills.length, gate: null };
+}
+
+/** The address that shows a skill on the map, its block in sight. */
+export const onMap = (skill: string, block: string) => `/roadmap?skill=${skill}#block-${block}`;
 
 /** The core stages first, then the branches; each in the order of the file. */
 export function inOrder<T extends { kind: RoadmapStage['kind'] }>(stages: T[]): T[] {

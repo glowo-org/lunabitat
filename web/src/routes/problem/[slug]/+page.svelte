@@ -2,6 +2,7 @@
 	import { widgets } from '$lib/widgets';
 	import AttemptVerdict from '$lib/AttemptVerdict.svelte';
 	import Rating from '$lib/Rating.svelte';
+	import { onMap } from '$lib/roadmap/roadmap';
 	import SampleTests from '$lib/SampleTests.svelte';
 	import { subjectName } from '$lib/subjects';
 	import Verdict from '$lib/Verdict.svelte';
@@ -91,6 +92,33 @@
 				{#each data.problem.tags as t (t)}<a class="tag" href="/?tag={t}">{t}</a>{/each}
 			</div>
 		</section>
+
+		{#if data.place.gate}
+			{@const g = data.place.gate}
+			<section class="panel">
+				<h3>On the roadmap</h3>
+				<p>The gate of <a href={onMap(g.skill, g.block)}>{g.title}</a> <span class="muted">· {subjectName(g.subject)}</span></p>
+			</section>
+		{:else if data.place.skills.length || data.place.kept}
+			<section class="panel">
+				<h3>Skills</h3>
+				<ul class="skills">
+					{#each data.place.skills as k (k.id)}
+						<li>
+							<a href={onMap(k.id, k.block)} title="Show it on the roadmap">{k.id}</a>
+							<span class="muted">{subjectName(k.subject)} · {k.title}</span>
+						</li>
+					{/each}
+				</ul>
+				{#if data.place.kept}
+					{@const one = data.place.kept === 1}
+					<p class="muted kept">
+						{one ? 'One' : data.place.kept}{data.place.skills.length ? ' more' : ''} {one ? 'skill appears' : 'skills appear'} once you solve this
+						problem: {one ? 'its name gives' : 'their names give'} the solution away.
+					</p>
+				{/if}
+			</section>
+		{/if}
 
 		<section class="panel">
 			<h3>{data.multi ? 'Recent attempts' : 'Recent submissions'}</h3>
@@ -209,6 +237,17 @@
 	aside p {
 		margin: 0;
 		font-size: 0.9em;
+	}
+	.skills {
+		gap: 0.5rem;
+		font-size: 0.9em;
+	}
+	.skills span {
+		display: block;
+		font-size: 0.87em;
+	}
+	.skills + .kept {
+		margin-top: 0.5rem;
 	}
 	table {
 		width: 100%;

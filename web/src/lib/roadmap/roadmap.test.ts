@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { bySubject, grouped } from '../subjects.ts';
 import type { Block, GateResult, Stage, Syllabus } from '../types.ts';
-import { drawRoadmap } from './roadmap.ts';
+import { drawRoadmap, placeOf } from './roadmap.ts';
 
 const stage = (id: string, kind: Stage['kind'] = 'core', needs: string[] = []): Stage => ({
 	id, subject: id.split('/')[0], n: Number(id.split('/')[1]), title: id, kind, needs, goal: null, read: null
@@ -101,4 +101,13 @@ test('an empty syllabus draws an empty map', () => {
 test('subjects stand in the order of the maps, under what they are for', () => {
 	assert.deepEqual(['zoology', 'bits-and-bobs', 'ml', 'linalg', 'rl', 'cv'].sort(bySubject), ['cv', 'rl', 'linalg', 'ml', 'bits-and-bobs', 'zoology']);
 	assert.deepEqual(grouped(['ml', 'bits-and-bobs', 'cv', 'ml']).map((g) => g.ids), [['cv'], ['ml'], ['bits-and-bobs']]);
+});
+
+test('where a problem stands: under its skills, but for those that give it away; a gate at its block', () => {
+	const at = (p: Parameters<typeof placeOf>[0], solved = false) => placeOf(p, syllabus.blocks, solved);
+	const two = { slug: 'two', skills: ['edge', 'mix'], after_ac: ['mix', 'a concept that is no skill'] };
+	assert.deepEqual(at(two), { skills: [{ id: 'edge', block: 'see', title: 'see', subject: 'cv' }], kept: 1, gate: null });
+	assert.deepEqual([at(two, true).skills.map((k) => k.id), at(two, true).kept], [['edge', 'mix'], 0]);
+	assert.deepEqual(at({ slug: 'vectors-gate', skills: ['mix', 'dot'] }), { skills: [], kept: 0, gate: { skill: 'mix', block: 'vectors', title: 'vectors', subject: 'linalg' } });
+	assert.deepEqual(at({ slug: 'none' }), { skills: [], kept: 0, gate: null });
 });
