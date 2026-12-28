@@ -6,9 +6,9 @@ summary: The code for the new ways of answering is built and the first six probl
 level: tech
 status: active
 links: [D-031, D-032, D-011, D-018, W-026]
-updated: 2026-12-27
+updated: 2026-12-28
 ---
-**State** (2026-12-27): the owner picked six of the 18 ideas ("soạn sáu bài ★"), and all six are composed, reviewed, mended and in both languages: `where-to-draw-the-line`, `better-twice-worse-together`, `what-does-this-filter-do`, `one-dog-one-box`, `the-error-has-a-shape`, `stripes-that-are-not-there`. **They wait for the owner to try them.** Prompts, reports and decisions of each: `data/drafts/formats-2/` (`agents.txt` first). Checkpoint 3 of `better-twice-worse-together` stays a sum (the owner, 2026-12-27; a harder question was proposed). The other twelve ideas, `data/drafts/ideas-2/ideas.md`, wait for what the owner says of the six; those about RL also for `random-variables`, and `one-more-try` for the table to play by hand.
+**State** (2026-12-27): the owner picked six of the 18 ideas ("soạn sáu bài ★"), and all six are composed, reviewed, mended and in both languages: `where-to-draw-the-line`, `better-twice-worse-together`, `what-does-this-filter-do`, `one-dog-one-box`, `the-error-has-a-shape`, `stripes-that-are-not-there`. **They are on the site since PR 71 (2026-12-27) and wait for the owner to try them.** Prompts, reports and decisions of each: `data/drafts/formats-2/` (`agents.txt` first). Checkpoint 3 of `better-twice-worse-together` stays a sum (the owner, 2026-12-27; a harder question was proposed). The other twelve ideas, `data/drafts/ideas-2/ideas.md`, wait for what the owner says of the six; those about RL also for `random-variables`, and `one-more-try` for the table to play by hand.
 
 **Open, for the owner**: how many problems start mid-project (recommended: no fixed share, about one per new block that has a model or data to dissect). Whether a step scored in a unit takes submissions after it is accepted, until the learner ends the attempt (A, recommended), or not (B, as now): **not answered, do not build A**.
 

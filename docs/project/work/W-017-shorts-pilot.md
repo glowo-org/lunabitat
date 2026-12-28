@@ -24,6 +24,7 @@ updated: 2026-12-28
 **Models** (the owner, 2026-12-23): author and summaries Opus 5.6, high; who answers first and writes the hints Sonnet 5.6, high; reviewer and second reader Opus 5.6, xhigh. One agent, one job, one after the other. The page names only the model that wrote a question.
 
 **What was learnt**
+- A fault the owner finds in a question becomes a check in both reviewers' prompts, not a rule in `shorts/README.md` (the owner, 2026-12-28).
 - A question may use only concepts its reader has met for certain; any other is left out, or explained where it stands. Blind readers who know everything do not notice such a word; one told to read as somebody who solved one problem and nothing else does.
 - GPT-6.2 Sol: no wrong key in three batches. Weak: options that give the key away by their pattern, questions that do not need their skill, a thing named but never introduced (a matrix $M$, a slice, a label map).
 - The new kinds (find where it breaks, judge a claim, the next step, one change) are good and hold in `choice`; their own weakness is a rule the key rests on that the question does not say (strictly above, which magnitude, what a limit forbids), found in five of sixteen.
