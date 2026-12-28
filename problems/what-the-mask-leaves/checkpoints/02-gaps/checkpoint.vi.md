@@ -17,3 +17,10 @@ Chương trình của bạn vẫn như trước. Mỗi đoạn văn có {{ words
 Số khoảng trống trong một đoạn văn, tính trung bình trên rất nhiều đoạn văn.
 
 Đừng làm tròn thành số nguyên.
+
+<!-- hints -->
+Nếu mỗi khoảng trống chỉ đếm một từ, bạn đếm từ nào?
+
+<!-- hint -->
+Khi nào từ thứ 6 được đếm? Còn từ đầu tiên của đoạn văn? Còn từ cuối cùng?
+<!-- /hints -->

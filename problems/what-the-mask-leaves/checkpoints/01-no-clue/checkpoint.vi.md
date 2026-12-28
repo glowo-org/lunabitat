@@ -19,3 +19,10 @@ Mỗi đoạn văn của chương trình có {{ words }} từ. Với mỗi từ,
 Số từ bị che không có manh mối trong một đoạn văn, tính trung bình trên rất nhiều đoạn văn.
 
 Đừng làm tròn thành số nguyên.
+
+<!-- hints -->
+Tỉ lệ đoạn văn có từ thứ 6 màu xanh lá là bao nhiêu?
+
+<!-- hint -->
+Trong 1000 đoạn văn, bao nhiêu từ đầu tiên có màu xanh lá? Còn từ thứ hai?
+<!-- /hints -->

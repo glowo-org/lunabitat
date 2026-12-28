@@ -17,3 +17,10 @@ Mỗi lần thử là một ảnh, của cùng chương trình tạo ảnh (imag
 Con số mà trung bình này tiến dần về: tiệm tạo bao nhiêu ảnh cho một khách, tính trung bình trên rất nhiều khách.
 
 Đáp án không nhất thiết là số nguyên, nên đừng làm tròn thành số nguyên.
+
+<!-- hints -->
+Tỉ lệ khách mà tiệm chỉ tạo 1 ảnh là bao nhiêu? Đúng 2 ảnh?
+
+<!-- hint -->
+Tất cả các tỉ lệ đó cộng lại có bằng 1 không?
+<!-- /hints -->

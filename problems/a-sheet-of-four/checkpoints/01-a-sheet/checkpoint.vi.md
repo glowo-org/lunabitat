@@ -15,3 +15,10 @@ Chương trình bắt đầu mỗi ảnh từ những số ngẫu nhiên mới. 
 Xác suất để tờ tiếp theo có đúng {{ k }} ảnh đạt trong bốn ảnh, không hơn và không kém.
 
 Đây là một số từ 0 đến 1, không phải phần trăm.
+
+<!-- hints -->
+Vẽ thử hai tờ khác nhau mà cùng đúng yêu cầu.
+
+<!-- hint -->
+Để không sót tờ nào: đánh số bốn chỗ từ 1 đến 4.
+<!-- /hints -->

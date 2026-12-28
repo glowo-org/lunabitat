@@ -17,3 +17,10 @@ The generator is still the same. Each picture is good with chance {{ show.c }}, 
 What the shop pays for one customer, on average over very many customers, in cents.
 
 Do not round it to whole cents. A decimal must be right to four decimal places, or type the calculation.
+
+<!-- hints -->
+What is one try now?
+
+<!-- hint -->
+"At least one good picture": what is the opposite?
+<!-- /hints -->

@@ -22,3 +22,10 @@ Every text of your program has {{ words }} words. For each word it draws a new r
 How many hidden words without a clue a text has, on average over very many texts.
 
 Do not round it to a whole number.
+
+<!-- hints -->
+How often is word 6 green?
+
+<!-- hint -->
+In 1000 texts, how many first words are green? Second words?
+<!-- /hints -->

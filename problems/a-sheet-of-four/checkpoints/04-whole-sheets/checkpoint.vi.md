@@ -15,3 +15,10 @@ Chương trình vẫn như cũ. Mỗi ảnh có xác suất đạt là {{ show.c
 Số tiền mà tiệm tốn cho một khách, tính trung bình trên rất nhiều khách, bằng xu.
 
 Đừng làm tròn thành số xu nguyên. Số thập phân phải đúng đến bốn chữ số thập phân, hoặc bạn gõ luôn phép tính.
+
+<!-- hints -->
+Bây giờ mỗi lần thử là gì?
+
+<!-- hint -->
+Ngược lại với “ít nhất một ảnh đạt” là gì?
+<!-- /hints -->

@@ -20,3 +20,10 @@ Your program is the same as before. Its texts have {{ words }} words, and it hid
 How many gaps a text has, on average over very many texts.
 
 Do not round it to a whole number.
+
+<!-- hints -->
+Which one word of each gap would you count?
+
+<!-- hint -->
+When does word 6 count? And the first word of the text? And the last?
+<!-- /hints -->

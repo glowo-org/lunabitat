@@ -18,3 +18,7 @@ Mỗi đoạn văn vẫn có {{ words }} từ. Khi một đoạn văn đã có x
 Số khoảng trống trong một đoạn văn, tính trung bình trên rất nhiều đoạn văn thuộc cả hai loại.
 
 Đừng làm tròn thành số nguyên.
+
+<!-- hints -->
+Trong 1000 đoạn văn, bao nhiêu khoảng trống nằm ở các đoạn có mặt nạ nhẹ?
+<!-- /hints -->

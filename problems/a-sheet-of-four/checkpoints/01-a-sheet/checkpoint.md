@@ -17,3 +17,10 @@ The generator starts each picture from new random numbers. So the tries are inde
 The probability that on the next sheet exactly {{ k }} of the four pictures {% if k == 1 %}is{% else %}are{% endif %} good, not more and not fewer.
 
 It is a number from 0 to 1, not a percent.
+
+<!-- hints -->
+Draw two different sheets that both fit the question.
+
+<!-- hint -->
+To miss no sheet: number the places 1 to 4.
+<!-- /hints -->

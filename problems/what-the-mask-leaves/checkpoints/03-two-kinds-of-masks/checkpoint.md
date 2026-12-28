@@ -21,3 +21,7 @@ The texts still have {{ words }} words. Once a text has its chance, its words ar
 How many gaps a text has, on average over very many texts of both kinds together.
 
 Do not round it to a whole number.
+
+<!-- hints -->
+In 1000 texts, how many gaps come from light masks?
+<!-- /hints -->

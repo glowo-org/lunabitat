@@ -19,3 +19,10 @@ One try is one picture, from the same generator as before. It is good with chanc
 The number on which this average settles: how many pictures the shop makes for one customer, on average over very many customers.
 
 Do not round it to a whole number.
+
+<!-- hints -->
+How often does the shop make just 1 picture? Just 2?
+
+<!-- hint -->
+Do all these chances add up to 1?
+<!-- /hints -->
