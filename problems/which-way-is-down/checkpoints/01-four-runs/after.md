@@ -1,6 +1,6 @@
 ## Straight across the lines
 
-Look at point {{ show.worst }}, and at the level line through it. Close to the point, the line is almost straight, and the next lines lie beside it. You want to reach a smaller loss on the shortest way. That way goes straight across the lines, at a right angle. Every other way is longer for the same change of the loss, so it is less steep.
+Look at point {{ show.worst }}, and at the level line through it. Close to the point, the line is almost straight. The line of a slightly smaller loss lies right beside it, even if it is not drawn. You want to reach a smaller loss on the shortest way. That way goes straight across the lines, at a right angle. Every other way is longer for the same change of the loss, so it is less steep.
 
 ![Blue: the steepest way down, at a right angle to the level line. Orange: the straight way to the lowest point.](figure:steepest_ways)
 

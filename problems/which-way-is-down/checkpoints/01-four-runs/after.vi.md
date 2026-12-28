@@ -1,6 +1,6 @@
 ## Cắt thẳng qua các đường mức
 
-Hãy nhìn điểm {{ show.worst }}, và đường mức (level line) đi qua nó. Ngay sát điểm này, đường mức gần như là đường thẳng, và các đường bên cạnh nằm dọc theo nó. Bạn muốn tới chỗ có mất mát (loss) nhỏ hơn bằng đường ngắn nhất. Đường đó cắt thẳng qua các đường mức, theo một góc vuông. Mọi đường khác đều dài hơn cho cùng một thay đổi của mất mát, nên kém dốc hơn.
+Hãy nhìn điểm {{ show.worst }}, và đường mức (level line) đi qua nó. Ngay sát điểm này, đường mức gần như là đường thẳng. Đường mức của một mất mát nhỏ hơn một chút nằm sát bên nó, dù không được vẽ ra. Bạn muốn tới chỗ có mất mát (loss) nhỏ hơn bằng đường ngắn nhất. Đường đó cắt thẳng qua các đường mức, theo một góc vuông. Mọi đường khác đều dài hơn cho cùng một thay đổi của mất mát, nên kém dốc hơn.
 
 ![Xanh dương: hướng xuống nhanh nhất, vuông góc với đường mức. Cam: đường thẳng tới điểm thấp nhất.](figure:steepest_ways)
 

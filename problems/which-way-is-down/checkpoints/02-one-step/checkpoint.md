@@ -27,3 +27,10 @@ Nobody gives you the gradient. But you have the map.
 Where each of the three runs stands after one step with $\eta = {{ show.rate }}$. On the next page, the points A′, B′ and C′ wait at A, B and C. Drag each one to its place.
 
 A point passes if it is at most 0.5 away from the right place, which is half a square of the grid. Below the map, the form says how long each of your steps is. Everything else you can measure by eye.
+
+<!-- hints -->
+What do the lines around A tell you about steepness?
+
+<!-- hint -->
+Through A, from one line to the next: how far, and along which way?
+<!-- /hints -->

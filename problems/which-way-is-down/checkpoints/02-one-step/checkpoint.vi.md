@@ -23,3 +23,10 @@ Không ai cho bạn gradient. Nhưng bạn có bản đồ.
 Chỗ đứng của mỗi lượt trong ba lượt huấn luyện sau một bước với $\eta = {{ show.rate }}$. Ở trang sau, các điểm A′, B′ và C′ đang chờ tại A, B và C. Hãy kéo mỗi điểm tới chỗ của nó.
 
 Một điểm cách chỗ đúng nhiều nhất 0.5, tức nửa ô lưới, thì đạt. Bên dưới bản đồ, biểu mẫu cho biết mỗi bước của bạn dài bao nhiêu. Mọi thứ khác bạn ước lượng bằng mắt được.
+
+<!-- hints -->
+Các đường mức quanh A cho bạn biết gì về độ dốc?
+
+<!-- hint -->
+Đi qua A, từ một đường mức sang đường kế tiếp: bao xa, và đo theo hướng nào?
+<!-- /hints -->

@@ -17,3 +17,10 @@ From each point, some ways lead down and others lead up. How steep a way is depe
 On the next page, an arrow waits at each of the four points. Turn it to the steepest way down from its point. All arrows have the same length, because here only the direction counts.
 
 An arrow passes if it is at most 15° off. On a clock, this is half of the way from one hour to the next.
+
+<!-- hints -->
+Which way from the point keeps the loss the same?
+
+<!-- hint -->
+Which way does a small step take you furthest from the level line?
+<!-- /hints -->

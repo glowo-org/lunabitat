@@ -13,3 +13,10 @@ Từ mỗi điểm, có hướng đi xuống, có hướng đi lên. Mỗi hư�
 Ở trang sau, tại mỗi điểm trong bốn điểm có một mũi tên đang chờ. Hãy xoay nó theo hướng xuống nhanh nhất từ điểm đó. Mọi mũi tên đều dài bằng nhau, vì ở đây chỉ có hướng là quan trọng.
 
 Mũi tên lệch nhiều nhất 15° thì đạt. Trên mặt đồng hồ, đó là một nửa khoảng từ giờ này sang giờ kế tiếp.
+
+<!-- hints -->
+Từ điểm đó, đi hướng nào thì mất mát giữ nguyên?
+
+<!-- hint -->
+Đi một bước nhỏ theo hướng nào thì ra xa đường mức nhất?
+<!-- /hints -->
