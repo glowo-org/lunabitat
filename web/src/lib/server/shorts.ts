@@ -5,7 +5,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { dayOf } from '$lib/memory/replay';
 import { pickNext, stuck, type Reason, type Sure } from '$lib/memory/shorts';
-import type { ContentLang, ShortCard, ShortPage, ShortQuestion, ShortReason, ShortResult } from '$lib/types';
+import type { ContentLang, ShortCard, ShortDone, ShortPage, ShortQuestion, ShortReason, ShortResult, ShortReview, ShortsDay } from '$lib/types';
 import { problemsFor } from './concepts';
 import { db } from './db';
 import { renderMarkdown } from './markdown';
@@ -89,6 +89,26 @@ export function readNumber(text: string): number | null {
 }
 
 const same = (a: number[], b: number[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+/** A key that is a number, as the page writes it. */
+const asText = (x: number) => String(Number(x.toFixed(6)));
+
+/** An answer as `short_answers` keeps it: option indexes, a number, or null for "I don't remember". */
+type Kept = number[] | number | null;
+
+/** Whether an answer is right, and if it is not, what its mistake is where the question names it. */
+function grade(q: ShortQuestion, version: number, page: ShortPage, kept: Kept): { correct: boolean; slip: string | null } {
+	const key = q.versions[version].key;
+	if (kept === null) return { correct: false, slip: null };
+	if (typeof kept === 'number') {
+		const correct = Math.abs(kept - (key as number)) < 1e-6;
+		// a wrong value is recognised when it is typed rounded, to two decimals or more
+		const near = Number.isInteger(kept) ? 1e-6 : 0.0051;
+		return { correct, slip: correct ? null : ((page.slips as [number, string][] | undefined)?.find(([v]) => Math.abs(v - kept) < near)?.[1] ?? null) };
+	}
+	const correct = same(kept, key as number[]);
+	if (correct || !page.slips) return { correct, slip: null };
+	return { correct, slip: kept.filter((i) => !(key as number[]).includes(i)).map((i) => (page.slips as (string | null)[])[i]).filter(Boolean).join(' ') || null };
+}
 
 /** Grade an answer and keep it. `answer` is null for "I don't remember". */
 export async function answerShort(
@@ -102,28 +122,20 @@ export async function answerShort(
 	if (!q || !version) return { refused: 'This question has changed. Load the next one.' };
 	const page = version[lang];
 
-	let correct = false;
-	let slip: string | null = null;
-	let kept: number[] | number | null = null;
+	let kept: Kept = null;
 	if (q.kind === 'number') {
 		if (sent.answer !== null) {
 			const x = typeof sent.answer === 'string' ? readNumber(sent.answer) : null;
 			if (x === null) return { refused: 'Type a number, such as -3, 2.5 or 1/2.' };
 			kept = x;
-			correct = Math.abs(x - (version.key as number)) < 1e-6;
-			// a wrong value is recognised when it is typed rounded, to two decimals or more
-			const near = Number.isInteger(x) ? 1e-6 : 0.0051;
-			if (!correct) slip = (page.slips as [number, string][] | undefined)?.find(([v]) => Math.abs(v - x) < near)?.[1] ?? null;
 		}
 	} else if (sent.answer !== null) {
-		const key = version.key as number[];
 		const picked = Array.isArray(sent.answer) ? sent.answer : [];
 		const n = page.options!.length;
 		if (!picked.length || new Set(picked).size !== picked.length || picked.some((i) => !Number.isInteger(i) || i < 0 || i >= n)) return { refused: 'Pick an answer first.' };
 		kept = q.kind === 'multi' ? picked.toSorted((a, b) => a - b) : picked;
-		correct = same(kept, key);
-		if (!correct && page.slips) slip = kept.filter((i) => !key.includes(i)).map((i) => (page.slips as (string | null)[])[i]).filter(Boolean).join(' ') || null;
 	}
+	const { correct, slip } = grade(q, sent.version, page, kept);
 
 	const skills = [q.skill, ...q.also];
 	const ms = Math.round(Math.min(Math.max(0, sent.ms || 0), 3_600_000));
@@ -141,13 +153,68 @@ export async function answerShort(
 		answerId: row.id,
 		correct,
 		key: q.kind === 'number' ? null : (version.key as number[]),
-		value: q.kind === 'number' ? String(Number((version.key as number).toFixed(6))) : null,
+		value: q.kind === 'number' ? asText(version.key as number) : null,
 		slipHtml: slip && inline(slip, page),
 		whyHtml: renderMarkdown(page.why, page.figures),
 		skill: q.skill,
 		fadesIn: counts ? ((await fadesIn(userId, answers))[q.skill] ?? null) : null,
 		enough: !correct && stuck(mine),
 		composer: q.composer
+	};
+}
+
+/** The text of a question without what takes a block of its own: figures, code, formulas on their own line. */
+const oneLine = (ask: string) => ask.replace(/```[^]*?```|\$\$[^]*?\$\$|!\[[^\]]*\]\(figure:[\w-]+\)/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** The questions the user answered last, reported ones too, day by day and newest first. */
+export async function recentShorts(userId: number, lang: ContentLang, limit = 100): Promise<{ days: ShortsDay[] }> {
+	type Row = { id: number; question: string; version: number; skills: string[]; correct: boolean; forgotten: boolean; ms: number; hints: number; sure: Sure | null; void: boolean; created_at: Date };
+	const [{ questions }, rows] = await Promise.all([
+		listShorts(),
+		db()<Row[]>`
+			select id, question, version, skills, correct, answer is null as forgotten, ms, hints, sure, void, created_at
+			from short_answers where user_id = ${userId} order by id desc limit ${limit}`
+	]);
+	const today = dayOf(Date.now());
+	const days = [...Map.groupBy(rows, (r) => dayOf(r.created_at))].map(([day, own]): ShortsDay => {
+		const shorts = own.map((r): ShortDone => {
+			const page = questions.get(r.question)?.versions[r.version]?.[lang];
+			return {
+				id: r.id, at: r.created_at.toISOString(), skill: r.skills[0],
+				askHtml: page ? inline(oneLine(page.ask), page) : null,
+				outcome: r.correct ? 'right' : r.forgotten ? 'forgotten' : 'wrong',
+				sure: r.sure, hints: r.hints, ms: r.ms, void: r.void
+			};
+		});
+		const counted = shorts.filter((s) => !s.void);
+		return { day, ago: today - day, answered: counted.length, right: counted.filter((s) => s.outcome === 'right').length, whole: true, shorts };
+	});
+	if (rows.length === limit && days.length) days.at(-1)!.whole = false;
+	return { days };
+}
+
+/** One of the user's answers with its question, the key and why; null when it is not theirs, or the question is gone. */
+export async function reviewShort(userId: number, answerId: number, lang: ContentLang): Promise<ShortReview | null> {
+	if (!Number.isInteger(answerId) || answerId <= 0) return null;
+	const [row] = await db()<{ question: string; version: number; answer: Kept; correct: boolean }[]>`
+		select question, version, answer, correct from short_answers where id = ${answerId} and user_id = ${userId}`;
+	const q = row && (await listShorts()).questions.get(row.question);
+	const version = q?.versions[row.version];
+	if (!q || !version) return null;
+	const page = version[lang];
+	const fits = row.answer === null || (Array.isArray(row.answer) ? !!page.options && row.answer.every((i) => i < page.options!.length) : q.kind === 'number');
+	const graded = fits ? grade(q, row.version, page, row.answer) : null;
+	// the file keeps no history: an answer that would be graded otherwise today was given to another text
+	const changed = graded?.correct !== row.correct;
+	return {
+		skill: q.skill, kind: q.kind, composer: q.composer, changed,
+		askHtml: renderMarkdown(page.ask, page.figures),
+		options: page.options?.map((o) => inline(o, page)) ?? null,
+		answer: typeof row.answer === 'number' ? asText(row.answer) : row.answer,
+		key: q.kind === 'number' ? null : (version.key as number[]),
+		value: q.kind === 'number' ? asText(version.key as number) : null,
+		slipHtml: graded?.slip && !changed ? inline(graded.slip, page) : null,
+		whyHtml: renderMarkdown(page.why, page.figures)
 	};
 }
 
