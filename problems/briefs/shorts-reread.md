@@ -8,6 +8,7 @@ A. {n} short questions that were written or changed after the first review, whic
    - exactly one defensible key on every version, not only those on the sheet (reason about what `make` can draw; run it where useful);
    - `check(p)` really is a second way to the answer;
    - each slip describes the mistake that leads to that option or number, on every version, and WHY is true on every version;
+   - where more things fit than the options hold (rows 2 to 4 lie between two windows, the options offer 2 and 3): the question asks about the options alone, and WHY names everything that fits, then what of it was offered (the owner, 2026-12-28);
    - it trains the skill of its folder, and assumes only that skill, its prerequisites in problems/syllabus/, and what `ALSO` lists;
    - whether it can be answered without the skill;
    - SECONDS is realistic;
