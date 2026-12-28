@@ -106,8 +106,8 @@ test('subjects stand in the order of the maps, under what they are for', () => {
 test('where a problem stands: under its skills once it is solved; a gate at its block from the start', () => {
 	const at = (p: Parameters<typeof placeOf>[0], solved = false) => placeOf(p, syllabus.blocks, solved);
 	const two = { slug: 'two', skills: ['edge', 'mix'] };
-	assert.deepEqual(at(two), { skills: [], gate: null });
+	assert.deepEqual(at(two), { skills: null, gate: null });
 	assert.deepEqual(at(two, true), { skills: [{ id: 'edge', block: 'see', title: 'see', subject: 'cv' }, { id: 'mix', block: 'vectors', title: 'vectors', subject: 'linalg' }], gate: null });
 	assert.deepEqual(at({ slug: 'vectors-gate', skills: ['mix', 'dot'] }), { skills: [], gate: { skill: 'mix', block: 'vectors', title: 'vectors', subject: 'linalg' } });
-	assert.deepEqual(at({ slug: 'none' }, true), { skills: [], gate: null });
+	assert.deepEqual([at({ slug: 'none' }), at({ slug: 'none' }, true)], [{ skills: [], gate: null }, { skills: [], gate: null }]);
 });

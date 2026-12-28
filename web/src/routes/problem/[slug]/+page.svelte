@@ -96,8 +96,18 @@
 		{#if data.place.gate}
 			{@const g = data.place.gate}
 			<section class="panel">
-				<h3>On the roadmap</h3>
-				<p>The gate of <a href={onMap(g.skill, g.block)}>{g.title}</a> <span class="muted">· {subjectName(g.subject)}</span></p>
+				<h3>Gate of</h3>
+				<ul class="skills">
+					<li>
+						<a href={onMap(g.skill, g.block)} title="Show it on the roadmap">{g.title}</a>
+						<span class="muted">{subjectName(g.subject)}</span>
+					</li>
+				</ul>
+			</section>
+		{:else if !data.place.skills}
+			<section class="panel">
+				<h3>Skills</h3>
+				<p class="muted">Solve this problem to see the skills it trains.</p>
 			</section>
 		{:else if data.place.skills.length}
 			<section class="panel">

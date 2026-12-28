@@ -113,8 +113,8 @@ export function placeOf(p: Pick<Problem, 'slug' | 'skills'>, blocks: Block[], so
 	const at = (b: Block) => ({ block: b.id, title: b.title, subject: b.subject });
 	const closes = blocks.find((b) => b.gate === p.slug);
 	if (closes) return { skills: [], gate: { skill: Object.keys(closes.skills)[0], ...at(closes) } };
-	const ids = solved ? (p.skills ?? []) : [];
-	return { skills: ids.flatMap((id) => blocks.filter((b) => id in b.skills).map((b) => ({ id, ...at(b) }))), gate: null };
+	const skills = (p.skills ?? []).flatMap((id) => blocks.filter((b) => id in b.skills).map((b) => ({ id, ...at(b) })));
+	return { skills: skills.length && !solved ? null : skills, gate: null };
 }
 
 /** The address that shows a skill on the map, its block in sight. */
