@@ -6,8 +6,8 @@ COMPOSER = "GPT-6.2 Sol"
 REVIEWER = "Opus 5.6"
 
 ASK = {
-    "en": "The code filters an image by adding one shifted slice of it for each kernel entry. The 3 × 3 kernel, not flipped, has rows `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Which slices can be skipped, whatever the image? Tick all.",
-    "vi": "Đoạn mã lọc ảnh bằng cách cộng các lát cắt lệch của ảnh, mỗi ô của kernel một lát cắt. Kernel 3 × 3 (không lật) có ba hàng `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Với mọi ảnh, có thể bỏ qua những lát cắt nào? Chọn tất cả.",
+    "en": "The code filters an image by adding one shifted slice of it for each kernel entry. The 3 × 3 kernel, not flipped, has rows `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Which of these can always be skipped? Tick all.",
+    "vi": "Đoạn mã lọc ảnh bằng cách cộng các lát cắt lệch của ảnh, mỗi ô của kernel một lát cắt. Kernel 3 × 3 (không lật) có ba hàng `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Trong bốn lát cắt dưới đây, những lát cắt nào luôn bỏ qua được, dù là ảnh nào? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "The top-left entry's slice", "vi": "Lát cắt ứng với ô trên cùng bên trái"},
@@ -24,8 +24,8 @@ WRONG = [
     ),
 ]
 WHY = {
-    "en": "The top-left and bottom-middle weights are 0. Each of their image slices is multiplied by 0 before adding, so it contributes nothing.",
-    "vi": "Trọng số của ô trên cùng bên trái và ô giữa hàng cuối đều bằng 0. Hai lát cắt này được nhân với 0 trước khi cộng, nên không đóng góp gì.",
+    "en": "A slice whose weight is 0 is multiplied by 0 before adding, so it contributes nothing. Six of the nine weights are 0. Only two of them are among the options: top-left and bottom-middle.",
+    "vi": "Lát cắt có trọng số 0 được nhân với 0 trước khi cộng, nên không đóng góp gì. Kernel này có sáu trọng số 0, nhưng các lựa chọn chỉ có hai: ô trên cùng bên trái và ô giữa hàng cuối.",
 }
 HINTS = [
     {"en": "What is each slice multiplied by?", "vi": "Mỗi lát cắt được nhân với số nào?"},
