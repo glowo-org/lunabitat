@@ -103,11 +103,11 @@ test('subjects stand in the order of the maps, under what they are for', () => {
 	assert.deepEqual(grouped(['ml', 'bits-and-bobs', 'cv', 'ml']).map((g) => g.ids), [['cv'], ['ml'], ['bits-and-bobs']]);
 });
 
-test('where a problem stands: under its skills, but for those that give it away; a gate at its block', () => {
+test('where a problem stands: under its skills once it is solved; a gate at its block from the start', () => {
 	const at = (p: Parameters<typeof placeOf>[0], solved = false) => placeOf(p, syllabus.blocks, solved);
-	const two = { slug: 'two', skills: ['edge', 'mix'], after_ac: ['mix', 'a concept that is no skill'] };
-	assert.deepEqual(at(two), { skills: [{ id: 'edge', block: 'see', title: 'see', subject: 'cv' }], kept: 1, gate: null });
-	assert.deepEqual([at(two, true).skills.map((k) => k.id), at(two, true).kept], [['edge', 'mix'], 0]);
-	assert.deepEqual(at({ slug: 'vectors-gate', skills: ['mix', 'dot'] }), { skills: [], kept: 0, gate: { skill: 'mix', block: 'vectors', title: 'vectors', subject: 'linalg' } });
-	assert.deepEqual(at({ slug: 'none' }), { skills: [], kept: 0, gate: null });
+	const two = { slug: 'two', skills: ['edge', 'mix'] };
+	assert.deepEqual(at(two), { skills: [], gate: null });
+	assert.deepEqual(at(two, true), { skills: [{ id: 'edge', block: 'see', title: 'see', subject: 'cv' }, { id: 'mix', block: 'vectors', title: 'vectors', subject: 'linalg' }], gate: null });
+	assert.deepEqual(at({ slug: 'vectors-gate', skills: ['mix', 'dot'] }), { skills: [], gate: { skill: 'mix', block: 'vectors', title: 'vectors', subject: 'linalg' } });
+	assert.deepEqual(at({ slug: 'none' }, true), { skills: [], gate: null });
 });

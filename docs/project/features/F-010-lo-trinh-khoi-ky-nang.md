@@ -22,4 +22,4 @@ updated: 2026-12-28
 
 **Giao diện** (bạn chọn 2026-12-18): lưới kỹ năng tô màu theo tiến độ.
 
-**Từ trang bài tập** (bạn yêu cầu 2026-12-28): cột bên phải có khối kỹ năng của bài, bấm vào thì lộ trình mở đúng kỹ năng đó. Tên kỹ năng nào làm lộ lời giải thì chỉ hiện sau khi giải xong. Bài chốt thì chỉ ghi khối của nó.
+**Từ trang bài tập** (bạn yêu cầu 2026-12-28): giải xong thì cột bên phải có khối kỹ năng của bài, bấm vào thì lộ trình mở đúng kỹ năng đó, để theo dõi tiến độ. Chưa giải thì không có khối này. Bài chốt thì lúc nào cũng ghi khối của nó.

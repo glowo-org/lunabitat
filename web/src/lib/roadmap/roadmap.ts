@@ -104,14 +104,17 @@ export function drawRoadmap({ syllabus, problems, solved, attempted, results }: 
 	};
 }
 
-/** Where a problem stands on the map: under the skills it trains, or at the end of a block, as its gate. */
-export function placeOf(p: Pick<Problem, 'slug' | 'skills' | 'after_ac'>, blocks: Block[], solved: boolean): MapPlace {
+/**
+ * Where a problem stands on the map: under the skills it trains, or at the end of a block, as its gate.
+ * The skills are for following one's progress from a solved problem; before that they say nothing, and
+ * some of their names would give the solution away.
+ */
+export function placeOf(p: Pick<Problem, 'slug' | 'skills'>, blocks: Block[], solved: boolean): MapPlace {
 	const at = (b: Block) => ({ block: b.id, title: b.title, subject: b.subject });
 	const closes = blocks.find((b) => b.gate === p.slug);
-	if (closes) return { skills: [], kept: 0, gate: { skill: Object.keys(closes.skills)[0], ...at(closes) } };
-	const own = (p.skills ?? []).flatMap((id) => blocks.filter((b) => id in b.skills).map((b) => ({ id, ...at(b) })));
-	const skills = own.filter((k) => solved || !p.after_ac?.includes(k.id));
-	return { skills, kept: own.length - skills.length, gate: null };
+	if (closes) return { skills: [], gate: { skill: Object.keys(closes.skills)[0], ...at(closes) } };
+	const ids = solved ? (p.skills ?? []) : [];
+	return { skills: ids.flatMap((id) => blocks.filter((b) => id in b.skills).map((b) => ({ id, ...at(b) }))), gate: null };
 }
 
 /** The address that shows a skill on the map, its block in sight. */

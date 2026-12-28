@@ -99,7 +99,7 @@
 				<h3>On the roadmap</h3>
 				<p>The gate of <a href={onMap(g.skill, g.block)}>{g.title}</a> <span class="muted">· {subjectName(g.subject)}</span></p>
 			</section>
-		{:else if data.place.skills.length || data.place.kept}
+		{:else if data.place.skills.length}
 			<section class="panel">
 				<h3>Skills</h3>
 				<ul class="skills">
@@ -110,13 +110,6 @@
 						</li>
 					{/each}
 				</ul>
-				{#if data.place.kept}
-					{@const one = data.place.kept === 1}
-					<p class="muted kept">
-						{one ? 'One' : data.place.kept}{data.place.skills.length ? ' more' : ''} {one ? 'skill appears' : 'skills appear'} once you solve this
-						problem: {one ? 'its name gives' : 'their names give'} the solution away.
-					</p>
-				{/if}
 			</section>
 		{/if}
 
@@ -245,9 +238,6 @@
 	.skills span {
 		display: block;
 		font-size: 0.87em;
-	}
-	.skills + .kept {
-		margin-top: 0.5rem;
 	}
 	table {
 		width: 100%;
