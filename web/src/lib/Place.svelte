@@ -74,6 +74,11 @@
 		const out = 19 + (far - 19) * Math.abs(ux); // further out to the side, where the words are wide
 		return [Math.min(Math.max(X + ux * out, 8), h.width - 8), Math.min(Math.max(Y + uy * out, 9), h.height - 9)];
 	}
+	/** The line to a handle is there once both its ends are: one that still waits is not a step anybody took. */
+	const leg = (k: number) => {
+		const from = h.items[k].from;
+		return Boolean(places[k] && (typeof from !== 'number' || places[from]));
+	};
 	const spotOf = ([x, y]: Spot): Spot => [h.map[0] + h.map[1] * x, h.map[2] + h.map[3] * y];
 	const verdict = (k: number) => (right ? (right[k] ? 'right' : 'wrong') : null);
 </script>
@@ -97,7 +102,7 @@
 				{@const from = origin(h, k, places)}
 				{@const across = rule(h, k, places[k])}
 				{#if across}<line x1={across[0]} y1={across[1]} x2={across[2]} y2={across[3]} stroke={item.color} stroke-width="2.2" />{/if}
-				{#if from}<line x1={from[0]} y1={from[1]} x2={S[0]} y2={S[1]} stroke={item.color} class="line" />{/if}
+				{#if from && leg(k)}<line x1={from[0]} y1={from[1]} x2={S[0]} y2={S[1]} stroke={item.color} class="line" />{/if}
 				{#if h.kind === 'arrow'}
 					{@const O = spotOf(item.at)}
 					{@const E = shaftEnd(O, S)}
