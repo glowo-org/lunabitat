@@ -10,22 +10,25 @@ Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ c
 
 ## Trước khi làm, mở file này
 
-Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trước. Bảng có máy kiểm (`python3 problems/briefs/tools/brief.py map`, chạy cả trong CI): file hướng dẫn, lời giao hay công cụ mới mà chưa ghi vào thì báo lỗi. Claude Code cũng tự chạy hai chốt chặn (`.claude/settings.json`, bạn đồng ý 2026-12-26): đầu phiên và sau mỗi compaction báo tình trạng của bảng; agent nào được giao bằng lời giao không có gốc từ bản đã duyệt thì bị từ chối.
+Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trước. Bảng có máy kiểm (`python3 problems/briefs/tools/brief.py map`, chạy cả trong CI): file hướng dẫn, lời giao hay công cụ mới mà chưa ghi vào thì báo lỗi. Claude Code dùng `.claude/settings.json`, Codex dùng `.codex/hooks.json` sau khi bạn tin cậy các hook. Kiểm bảng tra đầu phiên và sau compaction, kiểm lời giao trước khi giao agent. Nếu hook chưa chạy, kiểm thủ công theo `problems/briefs/README.md`.
 
 | Việc | Mở trước, theo thứ tự |
 |---|---|
+| Đầu phiên và sau compaction | `AGENTS.md` (Codex) hoặc `CLAUDE.md` (Claude Code), `REPO.md`, W-026 mục Now |
 | Bất cứ việc gì giao cho agent (ý tưởng, soạn, soát, dịch, gợi ý, khái niệm, Shorts) | `problems/briefs/README.md`: chọn dòng của việc đó; lời giao chỉ tạo bằng `brief.py fill`, rồi báo owner những dòng khác bản duyệt |
 | Lời giao cho GPT | `problems/briefs/README.md`, rồi bản mới nhất trong `data/drafts/shorts/`; gửi owner bằng file |
 | Thêm hay sửa bài | `problems/AUTHORING.md`; docstring của `judge/judge.py` |
 | Bản đồ kỹ năng, khối, chặng | `problems/SYLLABUS.md`, `problems/syllabus/` |
 | Shorts | `shorts/README.md`, W-017 |
 | Khái niệm | `concepts/README.md` |
-| Bộ chấm, web, cách trả lời mới | `README.md`, `CLAUDE.md`; việc dở dang ở W-029 |
+| Bộ chấm, web, cách trả lời mới | `README.md`, `REPO.md`; việc dở dang ở W-029 |
 | Deploy, sao lưu, máy chấm | `DEPLOY.md` |
 | Trí nhớ kỹ năng, lộ trình, việc v3 chưa xây | `docs/project/reference/R-001-v3-sketch.md` |
 | Đang làm gì, việc gì tiếp theo | W-026; mỗi đợt có `agents.txt` trong thư mục của nó ở `data/drafts/` |
 
 ## Cách làm việc với owner
+
+- Từ 2026-12-29, các quy tắc làm việc của Claude cũng áp dụng cho Codex. Giữ nguyên lời giao và phân công mô hình đã duyệt. Nếu thiếu mô hình thì chờ bạn chọn. Không thay tên mô hình trong cấu hình chấm bài.
 
 - Trả lời owner bằng **tiếng Việt**, xưng "mình", gọi owner là "bạn". Code, commit, mục tầng design/tech viết tiếng Anh; mục tầng owner viết tiếng Việt.
 - Secret: thêm chỗ trống vào `.env` rồi nhờ owner điền. Không hỏi secret trong chat, không in file chứa secret.

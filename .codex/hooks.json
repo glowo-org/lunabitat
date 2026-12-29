@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/problems/briefs/tools/brief.py\" codex-start",
+            "timeout": 20,
+            "statusMessage": "Kiểm Wayfold và bảng tra"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/problems/briefs/tools/brief.py\" before-compact",
+            "timeout": 20,
+            "statusMessage": "Nhắc lưu tiến độ"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(Agent|SendMessage|spawn_agent|send_input|multi_agent_v1[._]+(spawn_agent|send_input))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/problems/briefs/tools/brief.py\" codex-guard",
+            "timeout": 20,
+            "statusMessage": "Kiểm lời giao"
+          }
+        ]
+      }
+    ]
+  }
+}
