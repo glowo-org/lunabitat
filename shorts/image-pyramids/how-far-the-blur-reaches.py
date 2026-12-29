@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -23,8 +24,8 @@ def check(p):
 
 
 ASK = {
-    "en": "After {{ levels }} Gaussian pyramid reductions, a pixel lines up with original column {{ centre }}, far from the border. Each blur reaches two columns on either side on its own grid. What is the rightmost original column that contributes?",
-    "vi": "Sau {{ levels }} lần giảm của kim tự tháp Gauss, một điểm ảnh thẳng với cột ban đầu {{ centre }}, xa biên. Mỗi phép làm mờ vươn hai cột về mỗi phía trên lưới của nó. Cột ban đầu xa nhất về bên phải có góp vào kết quả là cột nào?",
+    "en": "After {{ levels }} Gaussian pyramid reductions, an output pixel is centred on input column {{ centre }}, far from the border. Each blur uses two columns on each side of its centre at that level. What is the rightmost input column that contributes?",
+    "vi": "Sau {{ levels }} lần giảm của kim tự tháp Gauss, tâm một điểm ảnh trùng với cột {{ centre }} của ảnh gốc, xa biên. Mỗi lần làm mờ lấy hai cột mỗi bên tâm trên lưới của mức đó. Cột nào xa nhất về bên phải trong ảnh gốc còn góp vào kết quả?",
 }
 ANSWER = "answer"
 SLIPS = [

@@ -1,8 +1,9 @@
 """Tell when fine repeating stripes become flat in a Gaussian pyramid."""
 KIND = "choice"
-SECONDS = 25
+SECONDS = 30
 ALSO = ["anti-aliased-downsampling"]
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 WEIGHTS = [1, 4, 6, 4, 1]
 
@@ -34,15 +35,15 @@ def check(p):
 
 
 ASK = {
-    "en": "Every row repeats `{{ pattern }}` across 17 columns. Make two Gaussian pyramid reductions using `[1,4,6,4,1]/16` and reflect padding without repeating the edge. At what level are all columns first equal? The input is level 0.",
-    "vi": "Mỗi hàng lặp dãy `{{ pattern }}` trên 17 cột. Giảm hai mức kim tự tháp Gauss với `[1,4,6,4,1]/16` và đệm phản chiếu không lặp mép. Từ mức nào mọi cột bằng nhau? Ảnh gốc là mức 0.",
+    "en": "An image has 9 identical rows, each repeating `{{ pattern }}` across 17 columns. Reduce twice with `[1,4,6,4,1]/16` and reflect padding without repeating the edge. At which Gaussian pyramid level do the columns first match? The input is level 0.",
+    "vi": "Ảnh có 9 hàng giống nhau, mỗi hàng lặp `{{ pattern }}` trên 17 cột. Giảm hai mức với `[1,4,6,4,1]/16` và đệm phản chiếu không lặp mép. Ở mức Gauss nào mọi cột lần đầu có cùng giá trị? Ảnh gốc là mức 0.",
 }
 RIGHT = {"en": "Level {{ first_flat }}", "vi": "Mức {{ first_flat }}"}
 WRONG = [
     ({"en": "Level {{ other }}", "vi": "Mức {{ other }}"},
      {"en": "{% if coarse %}The first blur weakens these wider stripes, but the retained columns still alternate.{% else %}The first blur gives the same value everywhere, before a second reduction is needed.{% endif %}",
       "vi": "{% if coarse %}Lần làm mờ đầu làm các sọc rộng này yếu đi, nhưng các cột được giữ vẫn có hai giá trị xen kẽ.{% else %}Lần làm mờ đầu đã cho cùng một giá trị ở mọi nơi, chưa cần đến lần giảm thứ hai.{% endif %}"}),
-    ({"en": "Neither level", "vi": "Cả hai mức đều còn sọc"},
+    ({"en": "Neither level", "vi": "Không mức nào"},
      {"en": "A blur of alternating high and low columns balances the two values, so that fine pattern disappears.", "vi": "Khi các cột cao thấp xen kẽ, phép làm mờ cân bằng hai giá trị và làm mất mẫu sọc mịn đó."}),
 ]
 WHY = {
@@ -51,6 +52,5 @@ WHY = {
 }
 
 HINTS = [
-    {"en": "The blur weights over the repeating pattern.", "vi": "Các trọng số làm mờ trên dãy lặp."},
-    {"en": "The pattern on the first reduced row.", "vi": "Dãy trên hàng sau lần giảm đầu."},
+    {"en": "{% if coarse %}Compare two consecutive retained columns after the first blur.{% else %}The weight on even and odd columns.{% endif %}", "vi": "{% if coarse %}So hai cột liên tiếp được giữ lại sau lần làm mờ đầu.{% else %}Tổng trọng số ở cột chẵn và cột lẻ.{% endif %}"},
 ]

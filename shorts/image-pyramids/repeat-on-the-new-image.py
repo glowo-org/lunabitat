@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 CODE = ["current = image", "for i in range(levels):", "    current = reduce(current)", "return current"]
 BUGS = [
@@ -52,8 +53,8 @@ def check(p):
 
 
 ASK = {
-    "en": "`reduce(a)` makes one Gaussian pyramid level from image `a`. This code should return the image after exactly `levels` reductions, where `levels` is at least 2. Which line is wrong?",
-    "vi": "`reduce(a)` giảm ảnh `a` một mức theo kim tự tháp Gauss. Đoạn mã phải trả về ảnh sau đúng `levels` lần giảm, với `levels` ít nhất bằng 2. Dòng nào sai?",
+    "en": "`image` is level 0, and `reduce(a)` makes the next Gaussian pyramid level from `a`. The code starts at level 0, advances one level per loop turn and returns `current` at level `levels` ($\\ge2$). Which line breaks that plan?",
+    "vi": "`image` là ảnh mức 0. `reduce(a)` tạo mức Gauss tiếp theo từ ảnh `a`. Mã phải bắt đầu ở mức 0, giảm một mức mỗi lượt rồi trả về `current` ở mức `levels` ($\\ge2$). Dòng nào làm sai quy trình này?",
 }
 LINES = ["`{{ lines[%d] }}`" % i for i in range(4)]
 BAD = "bad"
@@ -63,5 +64,5 @@ WHY = {
 }
 
 HINTS = [
-    {"en": "A trace with `levels = 2`.", "vi": "Chạy thử từng dòng với `levels = 2`."},
+    {"en": "Track the level held in `current`.", "vi": "Theo dõi mức của ảnh đang nằm trong `current`."},
 ]

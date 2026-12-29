@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -27,8 +28,8 @@ WRONG = [
     ("{{ long }}", {"en": "This adds one more centre on the four-column grid, so the reduced row is one column too wide.", "vi": "Chiều rộng này chứa thêm một tâm trên lưới cách 4 cột, nên ảnh thu được thừa một cột."}),
 ]
 WHY = {
-    "en": "After two reductions the centres line up with original columns $0,4,8,\\ldots$. There are {{ width }} such columns for original widths {{ lowest }} through {{ highest }}.",
-    "vi": "Sau hai lần giảm, các tâm thẳng với các cột ban đầu $0,4,8,\\ldots$. Có đúng {{ width }} cột như vậy khi chiều rộng ban đầu từ {{ lowest }} đến {{ highest }}.",
+    "en": "After two reductions, retained centres are at original columns $0,4,8,\\ldots$. Widths {{ lowest }} through {{ highest }} retain {{ width }} columns. The options include {{ right[0] }} and {{ right[1] }} from that range.",
+    "vi": "Sau hai lần giảm, các tâm được giữ ở cột $0,4,8,\\ldots$ của ảnh gốc. Chiều rộng từ {{ lowest }} đến {{ highest }} đều cho {{ width }} cột. Trong các phương án có {{ right[0] }} và {{ right[1] }} thuộc khoảng đó.",
 }
 
 HINTS = [

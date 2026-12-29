@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -22,8 +23,8 @@ def check(p):
 
 
 ASK = {
-    "en": "In a row of 7 pixels, column {{ up }} goes up by {{ amount }} and column {{ down }} goes down by the same amount. With a radius-1 box filter, which means rise among columns {{ centres | join(' and ') }}? Count from 0.",
-    "vi": "Trong một hàng 7 điểm ảnh, cột {{ up }} tăng {{ amount }} và cột {{ down }} giảm cùng một lượng. Với bộ lọc hộp bán kính 1, trong hai cột {{ centres | join(' và ') }}, cột nào có giá trị trung bình tăng? Đếm từ 0.",
+    "en": "In a row of 7 pixels, the value at column {{ up }} rises by {{ amount }}. The value at column {{ down }} falls by the same amount. After a radius-1 box filter, which outputs rise among columns {{ centres | join(\" and \") }}? Count from 0.",
+    "vi": "Trong một hàng 7 điểm ảnh, giá trị ở cột {{ up }} tăng {{ amount }}, còn ở cột {{ down }} giảm cùng lượng đó. Sau khi lọc hộp bán kính 1, cột nào trong hai cột {{ centres | join(\" và \") }} có giá trị tăng? Đếm từ 0.",
 }
 RIGHT = {"en": "Only column {{ right }}", "vi": "Chỉ cột {{ right }}"}
 WRONG = [

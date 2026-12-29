@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 25
 ALSO = ["fancy-indexing"]
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -28,8 +29,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Use nearest neighbour to resize a NumPy image `a` from {{ h }} rows and {{ w }} columns to two rows and two columns. The row indices are `{{ rows }}`. Use half-pixel centres, taking the right column at ties. Which read works?",
-    "vi": "Dùng láng giềng gần nhất để thu ảnh NumPy `a` từ {{ h }} hàng, {{ w }} cột xuống 2 hàng, 2 cột. Chỉ số hàng đã tính là `{{ rows }}`. Dùng tâm điểm ảnh, gặp ranh giới thì lấy cột bên phải. Cách lấy nào đúng?",
+    "en": "Resize 2D NumPy image `a` from {{ h }} rows and {{ w }} columns to $2 \\times 2$. Read input rows `{{ rows }}`. Use half-pixel centres and take the right column at ties. Which nearest-neighbour read is correct?",
+    "vi": "Thu ảnh NumPy hai chiều `a` từ {{ h }} hàng, {{ w }} cột xuống $2 \\times 2$. Lấy các hàng đầu vào `{{ rows }}`. Dùng tâm lệch nửa điểm ảnh, lấy cột bên phải nếu tâm nằm trên ranh giới. Lệnh lấy mẫu nào đúng?",
 }
 RIGHT = "`a[{{ rows }}][:, {{ cols }}]`"
 WRONG = [

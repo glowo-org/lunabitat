@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 25
 ALSO = ["separable-filters"]
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 WEIGHTS = [6, 4, 1]
 
@@ -29,8 +30,8 @@ def check(p):
 
 
 ASK = {
-    "en": "An $11 \\times 11$ image is zero except for 256 at ({{ sy }}, {{ sx }}). Reduce it one Gaussian pyramid level. Each blur pass uses `[1,4,6,4,1]/16`. What is the result at ({{ y }}, {{ x }})? Coordinates are (row, column), from 0.",
-    "vi": "Ảnh $11 \\times 11$ bằng 0 trừ giá trị 256 tại ({{ sy }}, {{ sx }}). Giảm một mức kim tự tháp Gauss, mỗi lượt làm mờ dùng `[1,4,6,4,1]/16`. Kết quả tại ({{ y }}, {{ x }}) là bao nhiêu? Toạ độ là (hàng, cột), tính từ 0.",
+    "en": "An $11 \\times 11$ image is zero except for 256 at ({{ sy }}, {{ sx }}). Build level 1 of its Gaussian pyramid, using `[1,4,6,4,1]/16` for each blur pass. What is the level-1 value at ({{ y }}, {{ x }})? Use (row, column), from 0.",
+    "vi": "Ảnh $11 \\times 11$ có giá trị 0 ở mọi nơi, trừ điểm ({{ sy }}, {{ sx }}) có giá trị 256. Tạo mức 1 của kim tự tháp Gauss, dùng `[1,4,6,4,1]/16` cho mỗi lượt làm mờ. Điểm ({{ y }}, {{ x }}) ở mức 1 có giá trị bao nhiêu? Toạ độ là (hàng, cột), tính từ 0.",
 }
 ANSWER = "answer"
 SLIPS = [

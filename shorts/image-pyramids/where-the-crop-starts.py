@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -25,8 +26,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Build two Gaussian pyramids: one from a wide image, one from that image cropped on the left. Both start counting columns at 0 in their own image. After {{ levels }} reductions, which crop start makes the two centre grids line up?",
-    "vi": "Dựng hai kim tự tháp Gauss, từ ảnh rộng và từ chính ảnh đó sau khi cắt bớt bên trái. Mỗi ảnh đếm cột từ 0. Sau {{ levels }} lần giảm, bắt đầu cắt lấy từ cột nào của ảnh gốc để hai lưới tâm trùng nhau?",
+    "en": "Crop a wide image on the left. Number each image’s columns from 0. After {{ levels }} Gaussian pyramid reductions of both images, which listed original column should the crop start at so its centres align with whole-image centres?",
+    "vi": "Cắt bớt bên trái một ảnh rộng. Đếm cột từ 0 ở mỗi ảnh. Sau {{ levels }} lần giảm theo kim tự tháp Gauss, phải bắt đầu ảnh cắt ở cột gốc nào dưới đây để các tâm của nó trùng với tâm của ảnh nguyên?",
 }
 RIGHT = {"en": "Original column {{ right }}", "vi": "Cột {{ right }} của ảnh gốc"}
 WRONG = [
@@ -36,8 +37,8 @@ WRONG = [
      {"en": "The crop starts in an odd original column, which is already off the whole-image grid after one reduction.", "vi": "Ảnh cắt bắt đầu ở một cột lẻ của ảnh gốc, vốn đã lệch khỏi lưới của ảnh nguyên sau lần giảm đầu."}),
 ]
 WHY = {
-    "en": "The whole-image centres are {{ spacing }} original columns apart, starting at 0. The crop keeps its own first centre, so the grids align when it starts at a multiple of {{ spacing }}.",
-    "vi": "Các tâm của ảnh nguyên cách nhau {{ spacing }} cột ban đầu, kể từ cột 0. Ảnh cắt giữ tâm đầu tiên của nó, nên hai lưới trùng khi cột bắt đầu là bội của {{ spacing }}.",
+    "en": "The whole-image centres start at 0 and are {{ spacing }} original columns apart. Any valid crop start divisible by {{ spacing }} aligns. Of the options, only column {{ right }} does.",
+    "vi": "Các tâm của ảnh nguyên bắt đầu ở cột 0 và cách nhau {{ spacing }} cột gốc. Vị trí bắt đầu hợp lệ nào là bội của {{ spacing }} cũng cho các tâm trùng nhau. Trong các phương án, chỉ cột {{ right }} thoả điều đó.",
 }
 
 HINTS = [

@@ -4,6 +4,7 @@ from draw import canvas
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -49,8 +50,8 @@ WRONG = [
     ("{{ labels[3] }}", {"en": "This point is in an odd row already, so it loses alignment in the first reduction.", "vi": "Điểm này nằm ở hàng lẻ ngay từ đầu, nên mất vị trí trùng tâm sau lần giảm đầu."}),
 ]
 WHY = {
-    "en": "After one reduction the centres are two original pixels apart. After two reductions they are four apart, so both original indices must be multiples of 4.",
-    "vi": "Sau một lần giảm, các tâm cách nhau hai điểm ảnh ban đầu. Sau hai lần giảm, khoảng cách là bốn, nên cả hai chỉ số ban đầu phải là bội của 4.",
+    "en": "After two reductions, each axis keeps indices 0, 4 and 8. All nine row-column combinations align. Among the marked positions, {{ labels[0] }} and {{ labels[1] }} are on that grid.",
+    "vi": "Sau hai lần giảm, mỗi chiều giữ các chỉ số 0, 4 và 8. Cả chín cách ghép hàng với cột đều trùng tâm. Trong các vị trí đánh dấu, {{ labels[0] }} và {{ labels[1] }} nằm trên lưới đó.",
 }
 
 HINTS = [

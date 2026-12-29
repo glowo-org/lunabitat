@@ -4,21 +4,19 @@ from draw import canvas
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
     source = int(rng.choice([4, 6, 8]))
-    target = 3 * source // 2
-    marked = int(rng.choice(list(range(1, source - 1, 2))))
-    hits, misses = [], []
-    for i in range(target):
-        cell = ((2 * i + 1) * source) // (2 * target)
-        if cell == marked:
-            hits.append(i)
-        elif abs(cell - marked) == 1:
-            misses.append(i)
-    return {"source": source, "target": target, "marked": marked, "positions": hits + misses[:2],
-            "labels": [str(s) for s in rng.permutation(list("ABCD"))]}
+    tie_left = bool(rng.integers(2))
+    target = (3 if tie_left else 5) * source // 2
+    marked = int(rng.choice(list(range(1 if tie_left else 2, source - 1, 2))))
+    centres = [((2 * i + 1) * source) // (2 * target) for i in range(target)]
+    hits = [i for i, column in enumerate(centres) if column == marked]
+    before, after = hits[0] - 1, hits[-1] + 1
+    return {"source": source, "target": target, "marked": marked, "positions": hits + [before, after],
+            "tie_left": tie_left, "labels": [str(s) for s in rng.permutation(list("ABCD"))]}
 
 
 def check(p):
@@ -28,7 +26,9 @@ def check(p):
     left = p["marked"]
     centres = [width * (i + Fraction(1, 2)) for i in p["positions"]]
     assert [left <= x < left + 1 for x in centres] == [True, True, False, False]
-    assert left in centres
+    assert (left if p["tie_left"] else left + 1) in centres
+    assert left - 1 <= centres[2] < left
+    assert left + 1 <= centres[3] < left + 2
 
 
 def figures(p, lang):
@@ -55,11 +55,11 @@ ASK = {
 RIGHT = ["{{ labels[0] }}", "{{ labels[1] }}"]
 WRONG = [
     ("{{ labels[2] }}", {"en": "That centre still falls to the left of the orange pixel.", "vi": "Tâm này vẫn nằm bên trái điểm ảnh màu cam."}),
-    ("{{ labels[3] }}", {"en": "That centre reaches the pixel just after the orange one.", "vi": "Tâm này rơi vào điểm ảnh ngay sau điểm màu cam."}),
+    ("{{ labels[3] }}", {"en": "{% if tie_left %}This centre lands inside the next input pixel.{% else %}This centre is on the orange pixel’s right border, so it takes the next pixel.{% endif %}", "vi": "{% if tie_left %}Tâm này nằm trong điểm ảnh ngay sau điểm màu cam.{% else %}Tâm này nằm đúng mép phải của điểm ảnh màu cam, nên chép điểm ảnh bên phải mép đó.{% endif %}"}),
 ]
 WHY = {
-    "en": "{{ labels[0] }} lies on the orange pixel's left border and takes the pixel on its right. {{ labels[1] }} falls inside the orange pixel.",
-    "vi": "Tâm {{ labels[0] }} nằm đúng mép trái của điểm ảnh màu cam, nên chép điểm ảnh bên phải mép đó. Tâm {{ labels[1] }} nằm bên trong điểm ảnh màu cam.",
+    "en": "{% if tie_left %}{{ labels[0] }} is on the left border and takes the orange pixel. {{ labels[1] }} lands inside it.{% else %}{{ labels[0] }} and {{ labels[1] }} land inside the orange pixel. {{ labels[3] }} is on its right border and takes the next pixel.{% endif %}",
+    "vi": "{% if tie_left %}Tâm {{ labels[0] }} nằm đúng mép trái và chép điểm ảnh màu cam. Tâm {{ labels[1] }} nằm bên trong điểm màu cam.{% else %}Tâm {{ labels[0] }} và {{ labels[1] }} nằm trong điểm ảnh màu cam. Tâm {{ labels[3] }} nằm đúng mép phải và chép điểm ảnh kế tiếp.{% endif %}",
 }
 
 HINTS = [

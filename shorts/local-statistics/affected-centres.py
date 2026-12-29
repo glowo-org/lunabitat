@@ -4,6 +4,7 @@ from draw import canvas
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -12,7 +13,12 @@ def make(rng):
     far = [(y, x + 2), (y + 2, x + 1)]
     positions = near + far
     labels = [str(s) for s in rng.permutation(list("ABCD"))]
-    return {"point": [y, x], "positions": positions, "labels": labels}
+    flip_rows, flip_cols = (bool(v) for v in rng.integers(2, size=2))
+
+    def transform(row, col):
+        return (4 - row if flip_rows else row, 4 - col if flip_cols else col)
+
+    return {"point": transform(y, x), "positions": [transform(*pos) for pos in positions], "labels": labels}
 
 
 def check(p):
@@ -40,17 +46,17 @@ def figures(p, lang):
 
 
 ASK = {
-    "en": "The input pixel marked + gets brighter. Apply a box filter of radius 1. Which labelled pixels get brighter in the filtered image? Tick all.\n\n![](figure:image)",
-    "vi": "Điểm ảnh đầu vào có dấu + sáng lên. Áp dụng bộ lọc hộp bán kính 1. Điểm ảnh nào có chữ cái sẽ sáng lên trong ảnh đã lọc? Chọn tất cả.\n\n![](figure:image)",
+    "en": "The input pixel marked + gets brighter. Apply a radius-1 box filter, clipping at the image border. At which lettered positions does the filtered value increase? Tick all.\n\n![](figure:image)",
+    "vi": "Điểm ảnh đánh dấu + sáng lên. Áp dụng bộ lọc hộp bán kính 1, cắt cửa sổ theo biên ảnh. Giá trị sau lọc tăng ở vị trí mang chữ cái nào? Chọn tất cả.\n\n![](figure:image)",
 }
 RIGHT = ["{{ labels[0] }}", "{{ labels[1] }}"]
 WRONG = [
     ("{{ labels[2] }}", {"en": "This window reaches just one column to either side, and + is two columns away.", "vi": "Cửa sổ này chỉ vươn sang mỗi bên một cột, còn dấu + cách hai cột."}),
-    ("{{ labels[3] }}", {"en": "This window reaches just one row up, and + is two rows above it.", "vi": "Cửa sổ này chỉ vươn lên một hàng, còn dấu + nằm cao hơn hai hàng."}),
+    ("{{ labels[3] }}", {"en": "This window reaches only one row on either side, and + is two rows away.", "vi": "Cửa sổ này chỉ vươn một hàng mỗi phía, còn dấu + cách hai hàng."}),
 ]
 WHY = {
-    "en": "The windows centred at {{ labels[0] }} and {{ labels[1] }} include +. Each gains from the brighter pixel, including the window that reaches it diagonally.",
-    "vi": "Hai cửa sổ có tâm tại {{ labels[0] }} và {{ labels[1] }} đều chứa dấu +. Cả hai đều tăng giá trị trung bình, kể cả cửa sổ chạm dấu + theo đường chéo.",
+    "en": "Every position at most one row and one column from + gets brighter, including + itself. Among the labelled positions, {{ labels[0] }} and {{ labels[1] }} are in that square.",
+    "vi": "Mọi vị trí cách dấu + nhiều nhất một hàng và một cột đều sáng lên, kể cả chính nó. Trong các vị trí có chữ cái, chỉ {{ labels[0] }} và {{ labels[1] }} nằm trong ô vuông đó.",
 }
 
 HINTS = [

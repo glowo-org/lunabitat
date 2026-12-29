@@ -2,10 +2,11 @@
 KIND = "multi"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 ASK = {
-    "en": "Make a photo negative by replacing every brightness $v$ with $1-v$. At a pixel where the Sobel components were unequal and nonzero, which statements are true? Tick all.",
-    "vi": "Tạo ảnh âm bản bằng cách thay mỗi giá trị độ sáng $v$ bằng $1-v$. Tại một điểm ảnh mà cả hai thành phần Sobel ban đầu khác nhau và đều khác 0, phát biểu nào đúng? Chọn tất cả.",
+    "en": "Replace each brightness $v$ in a photo with $1-v$. At an interior pixel, both Sobel components were nonzero and unequal. What is true after the change? Tick all.",
+    "vi": "Thay độ sáng $v$ của mỗi điểm ảnh bằng $1-v$. Tại một điểm ảnh xa biên, hai thành phần Sobel ban đầu đều khác 0 và khác nhau. Sau khi đổi, phát biểu nào đúng? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "Both components change sign.", "vi": "Cả hai thành phần đều đổi dấu."},
@@ -24,5 +25,5 @@ WHY = {
 
 HINTS = [
     {"en": "The difference between opposite sides.", "vi": "Hiệu giữa hai bên đối diện."},
-    {"en": "A gradient arrow and its length.", "vi": "Mũi tên gradient và độ dài của nó."},
+    {"en": "Reverse an arrow and compare its length.", "vi": "Đảo chiều mũi tên gradient rồi so độ dài."},
 ]

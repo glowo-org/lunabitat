@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 ASK = {
     "en": "Compare reversing a row before or after nearest-neighbour resizing. Use half-pixel centres and take the right pixel at ties. When must both orders give the same row? Tick all.",
@@ -23,6 +24,6 @@ WHY = {
 }
 
 HINTS = [
-    {"en": "A centre and its mirror.", "vi": "Một tâm và vị trí đối xứng với nó."},
-    {"en": "Two input pixels, one output centre.", "vi": "Hai điểm ảnh vào, một tâm đầu ra."},
+    {"en": "An output centre and its mirror.", "vi": "Một tâm đầu ra và vị trí đối xứng với nó."},
+    {"en": "What happens to the side of a tie when you flip the input?", "vi": "Khi lật hàng đầu vào, hai phía của đường biên đổi chỗ thế nào?"},
 ]

@@ -3,10 +3,11 @@ KIND = "multi"
 SECONDS = 15
 ALSO = ["integral-images"]
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 ASK = {
-    "en": "You built the integral image of a photo for a box filter. After which changes does the usual four-corner formula still give the right window sums using that table? Tick all.",
-    "vi": "Bạn đã lập ảnh tích phân của một bức ảnh để chạy bộ lọc hộp. Sau những thay đổi nào công thức bốn góc vẫn cho tổng đúng khi dùng bảng đó? Chọn tất cả.",
+    "en": "You built an integral image for a box filter. Which changes let you reuse that table to get correct sums for every requested window? Clip each window at the image border. Tick all.",
+    "vi": "Bạn đã lập ảnh tích phân cho bộ lọc hộp. Thay đổi nào vẫn cho phép dùng bảng đó để tính đúng tổng của mọi cửa sổ cần xét? Cắt cửa sổ theo biên ảnh. Chọn tất cả.",
 }
 RIGHT = [
     {"en": "Change the box radius.", "vi": "Đổi bán kính cửa sổ."},

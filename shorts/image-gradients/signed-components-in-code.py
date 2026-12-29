@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 CODE = ["gx = (patch * K).sum()", "gy = (patch * K.T).sum()", "components = (gx, gy)"]
 BUGS = [
@@ -39,8 +40,8 @@ def check(p):
 
 
 ASK = {
-    "en": "At the centre of `patch`, compute the signed Sobel pair `(gx, gy)`. `K` is the horizontal Sobel kernel with positive weights on the right. Which line is wrong?",
-    "vi": "Tính cặp thành phần Sobel có dấu `(gx, gy)` tại tâm của `patch`. `K` là kernel Sobel theo chiều ngang, có trọng số dương ở bên phải. Dòng nào sai?",
+    "en": "Find the signed Sobel pair `(gx, gy)` at the centre of the $3 \\times 3$ pixel array `patch`. `K` is the horizontal kernel. Positive weights go on the right for `gx` and below for `gy`. Which line is wrong?",
+    "vi": "Tính cặp Sobel có dấu `(gx, gy)` tại tâm vùng ảnh `patch` cỡ $3 \\times 3$. `K` là kernel ngang. Trọng số dương nằm bên phải với `gx` và bên dưới với `gy`. Dòng nào sai?",
 }
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
 BAD = "bad"
@@ -50,8 +51,5 @@ WHY = {
 }
 
 HINTS = [
-    {
-        "en": "{% if bad == 2 %}Brighter above, slightly brighter to the left.{% else %}Where do the positive weights land?{% endif %}",
-        "vi": "{% if bad == 2 %}Sáng hơn ở phía trên, nhỉnh hơn một chút về bên trái.{% else %}Các trọng số dương nằm ở phía nào?{% endif %}",
-    },
+    {"en": "{% if bad == 2 %}A patch brighter on the right and darker below.{% else %}Where do the positive weights land?{% endif %}", "vi": "{% if bad == 2 %}Một vùng ảnh sáng hơn về bên phải và tối hơn về phía dưới.{% else %}Các trọng số dương nằm ở phía nào?{% endif %}"},
 ]

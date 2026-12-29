@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -22,8 +23,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A patch has Sobel components $(g_x,g_y)=({{ gx }},{{ gy }})$ at its centre. Turn the patch a quarter turn clockwise: its top becomes its right. What are the new $(g_x,g_y)$?",
-    "vi": "Tại tâm một vùng ảnh, hai thành phần Sobel là $(g_x,g_y)=({{ gx }},{{ gy }})$. Xoay vùng ảnh một phần tư vòng theo chiều kim đồng hồ, để cạnh trên sang bên phải. Cặp $(g_x,g_y)$ mới là gì?",
+    "en": "A patch has Sobel components $(g_x,g_y)=({{ gx }},{{ gy }})$ at its centre. Positive directions are right and down, respectively. Turn the patch a quarter turn clockwise. What are the new $(g_x,g_y)$?",
+    "vi": "Tại tâm vùng ảnh, hai thành phần Sobel là $(g_x,g_y)=({{ gx }},{{ gy }})$. Chiều dương lần lượt hướng sang phải và xuống dưới. Xoay vùng ảnh một phần tư vòng theo chiều kim đồng hồ. Cặp $(g_x,g_y)$ mới là gì?",
 }
 RIGHT = "$({{ right | join(', ') }})$"
 WRONG = [
@@ -37,6 +38,6 @@ WHY = {
 }
 
 HINTS = [
-    {"en": "A gradient arrow on the patch.", "vi": "Mũi tên gradient trên vùng ảnh."},
-    {"en": "Which way is positive on each image axis?", "vi": "Chiều dương của mỗi trục ảnh hướng về đâu?"},
+    {"en": "The gradient arrow turns with the patch.", "vi": "Mũi tên gradient xoay cùng vùng ảnh."},
+    {"en": "Where does the old down direction point?", "vi": "Chiều hướng xuống ban đầu quay về phía nào?"},
 ]

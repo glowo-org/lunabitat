@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -37,6 +38,5 @@ WHY = {
 }
 
 HINTS = [
-    {"en": "Corner weights and middle-row weights.", "vi": "Trọng số ở góc và ở hàng giữa."},
-    {"en": "The same background level on both sides.", "vi": "Hai bên có cùng giá trị nền."},
+    {"en": "The corner and middle-row weights on top of a constant background.", "vi": "Trọng số ở góc và ở hàng giữa, trên cùng một nền."},
 ]

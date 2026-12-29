@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -9,7 +10,7 @@ def make(rng):
     used = [((2 * i + 1) * source) // (2 * target) for i in range(target)]
     unused = sorted(set(range(source)) - set(used))
     options = unused[:2] + used[:2]
-    return {"source": source, "target": target, "used": used, "options": options}
+    return {"source": source, "target": target, "used": used, "unused": unused, "options": options}
 
 
 def check(p):
@@ -33,8 +34,8 @@ WRONG = [
     ("{{ options[3] }}", {"en": "The second output centre lands in this column, so the resize reads it.", "vi": "Tâm đầu ra thứ hai rơi vào cột này, nên phép thu ảnh có đọc cột đó."}),
 ]
 WHY = {
-    "en": "The output centres land in input columns {{ used | join(', ') }}, following the right-hand rule at a tie. All other columns are skipped.",
-    "vi": "Các tâm đầu ra rơi vào các cột {{ used | join(', ') }}, với quy tắc lấy bên phải tại ranh giới. Mọi cột còn lại đều bị bỏ qua.",
+    "en": "The centres read columns {{ used | join(\", \") }}. The skipped columns are {{ unused | join(\", \") }}, of which {{ options[0] }} and {{ options[1] }} are listed.",
+    "vi": "Các tâm đọc cột {{ used | join(\", \") }}. Các cột bị bỏ qua là {{ unused | join(\", \") }}. Trong các phương án có {{ options[0] }} và {{ options[1] }}.",
 }
 
 HINTS = [

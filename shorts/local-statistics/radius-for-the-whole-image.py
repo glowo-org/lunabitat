@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -31,7 +32,7 @@ ASK = {
 ANSWER = "answer"
 SLIPS = [
     ("half", {"en": "A window that fits at the centre can still miss the far side when centred at a corner.", "vi": "Cửa sổ vừa ở tâm ảnh vẫn có thể bỏ sót mép đối diện khi đặt tâm ở góc."}),
-    ("diagonal", {"en": "The radius reaches independently along rows and columns, so the two distances do not add.", "vi": "Bán kính được tính riêng theo hàng và theo cột, nên không cộng hai khoảng cách lại."}),
+    ("diagonal", {"en": "The radius reaches independently along rows and columns, so adding the two distances overstates the needed radius.", "vi": "Cửa sổ vuông vươn theo cả hàng và cột. Cộng hai khoảng cách cho bán kính lớn hơn mức cần thiết."}),
 ]
 WHY = {
     "en": "From a corner the window must reach {{ h - 1 }} rows and {{ w - 1 }} columns. A square window needs a radius equal to the larger distance, {{ answer }}.",
@@ -39,6 +40,5 @@ WHY = {
 }
 
 HINTS = [
-    {"en": "A window centred at a corner.", "vi": "Cửa sổ có tâm ở một góc ảnh."},
-    {"en": "How far along rows? How far along columns?", "vi": "Cách bao nhiêu hàng? Cách bao nhiêu cột?"},
+    {"en": "The row and column gaps from one corner to the opposite corner.", "vi": "Khoảng cách theo hàng và theo cột giữa hai góc đối diện."},
 ]

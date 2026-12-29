@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 20
 ALSO = ["boundary-handling"]
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):

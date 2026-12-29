@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -30,7 +31,7 @@ def check(p):
 
 ASK = {
     "en": "Resize a row from {{ source }} pixels to {{ middle }}, then resize that result to 1 pixel. Use nearest neighbour with half-pixel centres at both steps, taking the right pixel at a tie. Which original index is copied? Count from 0.",
-    "vi": "Đổi kích thước một hàng từ {{ source }} xuống {{ middle }} điểm ảnh, rồi thu kết quả còn 1 điểm ảnh. Cả hai lần đều dùng láng giềng gần nhất theo tâm, gặp ranh giới thì lấy bên phải. Điểm cuối chép chỉ số nào của hàng ban đầu? Đếm từ 0.",
+    "vi": "Đổi kích thước một hàng từ {{ source }} xuống {{ middle }} điểm ảnh, rồi thu kết quả còn 1 điểm ảnh. Cả hai lần đều dùng láng giềng gần nhất theo tâm, gặp ranh giới thì lấy bên phải. Điểm ảnh duy nhất ở đầu ra chép điểm ảnh có chỉ số nào của hàng ban đầu? Đếm từ 0.",
 }
 ANSWER = "answer"
 SLIPS = [

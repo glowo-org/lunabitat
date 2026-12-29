@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -29,8 +30,8 @@ SLIPS = [
     ("last", {"en": "The last centre is inside the last input pixel, but the centre before it falls one pixel earlier.", "vi": "Tâm cuối cùng nằm trong điểm ảnh vào cuối cùng, còn tâm ngay trước đó rơi vào điểm ảnh trước nó."}),
 ]
 WHY = {
-    "en": "The output centres drift by a little less than one input pixel at a time. The two near the middle both land in input pixel {{ answer }}, counting a centre on its left border as inside.",
-    "vi": "Mỗi bước giữa hai tâm đầu ra ngắn hơn một điểm ảnh vào. Hai tâm gần giữa cùng rơi vào điểm ảnh vào {{ answer }}, kể cả khi một tâm nằm đúng mép trái của nó.",
+    "en": "Output pixels {{ answer }} and {{ answer + 1 }} both land in input pixel {{ answer }}. {% if width % 2 == 0 %}The first of the two lands on its left border, which counts as inside.{% else %}They straddle the middle of that input pixel.{% endif %}",
+    "vi": "Hai tâm đầu ra ở vị trí {{ answer }} và {{ answer + 1 }} đều rơi vào điểm ảnh đầu vào {{ answer }}. {% if width % 2 == 0 %}Tâm đầu tiên nằm đúng mép trái và được tính vào điểm ảnh đó.{% else %}Hai tâm nằm hai bên tâm của điểm ảnh vào này.{% endif %}",
 }
 
 HINTS = [

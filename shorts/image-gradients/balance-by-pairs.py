@@ -4,6 +4,7 @@ from draw import canvas
 KIND = "multi"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 ASK = {
     "en": "Each option adds 1 to both named pixels. Which edits leave both Sobel components at E unchanged? Tick all.\n\n![](figure:patch)",
@@ -15,8 +16,8 @@ WRONG = [
     ("C + I", {"en": "Both pixels are on the right, so the horizontal component rises.", "vi": "Cả hai điểm đều nằm bên phải, nên thành phần ngang tăng."}),
 ]
 WHY = {
-    "en": "The pixels of each correct pair are opposite each other across E. Their Sobel weights cancel in both directions.",
-    "vi": "Hai điểm của mỗi cặp đúng nằm đối xứng qua E. Trọng số Sobel của chúng triệt tiêu nhau theo cả hai chiều.",
+    "en": "An equal increase at opposite pixels cancels both Sobel responses. The four pairs are A + I, B + H, C + G and D + F. Of those, the options show A + I and D + F.",
+    "vi": "Tăng đều hai điểm đối xứng qua E thì hai phần tăng triệt tiêu nhau trong cả hai thành phần Sobel. Có bốn cặp: A + I, B + H, C + G và D + F. Trong các phương án có A + I và D + F.",
 }
 
 

@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -25,8 +26,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The darkest value at level 1 is {{ low }} and the brightest is {{ high }}. Which reported pixel values at level 2 are impossible for a Gaussian pyramid? Tick all.",
-    "vi": "Ở mức 1, giá trị tối nhất là {{ low }} và sáng nhất là {{ high }}. Giá trị điểm ảnh nào ở mức 2 là không thể có trong kim tự tháp Gauss? Chọn tất cả.",
+    "en": "Level 1 ranges from {{ low }} to {{ high }}. Which listed values are impossible at level 2 of this Gaussian pyramid? Use reflect padding and tick all.",
+    "vi": "Ở mức 1, giá trị nhỏ nhất là {{ low }} và lớn nhất là {{ high }}. Trong các giá trị dưới đây, giá trị nào không thể xuất hiện ở mức 2? Dùng đệm phản chiếu và chọn tất cả.",
 }
 RIGHT = ["{{ below }}", "{{ above }}"]
 WRONG = [
@@ -34,8 +35,8 @@ WRONG = [
     ("{{ mid }}", {"en": "A value between the extremes is possible, either from a flat patch or from mixing pixel values.", "vi": "Giá trị ở giữa hai mức có thể đến từ một vùng phẳng hoặc từ việc trộn giá trị các điểm ảnh."}),
 ]
 WHY = {
-    "en": "The blur forms an average with nonnegative weights that sum to one. The pixels retained from that average stay between {{ low }} and {{ high }}.",
-    "vi": "Phép làm mờ lấy trung bình với các trọng số không âm có tổng bằng 1. Các điểm ảnh được giữ sau bước đó vẫn nằm trong khoảng từ {{ low }} đến {{ high }}.",
+    "en": "With reflection, the blur averages values between {{ low }} and {{ high }}. Any value in that interval can survive in a large constant patch. Of the options, only {{ below }} and {{ above }} are outside it.",
+    "vi": "Với đệm phản chiếu, phép làm mờ lấy trung bình các giá trị từ {{ low }} đến {{ high }}. Một vùng đủ lớn có giá trị đồng nhất có thể giữ nguyên bất kỳ giá trị nào trong khoảng đó. Chỉ {{ below }} và {{ above }} nằm ngoài khoảng.",
 }
 
 HINTS = [

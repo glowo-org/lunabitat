@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 15
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 OUTCOMES = ["lower", "same", "higher"]
 LABELS = {
@@ -30,8 +31,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A box window has mean {{ old }}. You increase its radius, keeping its centre fixed. The newly included pixels have mean {{ added }}. What happens to the window mean?",
-    "vi": "Một cửa sổ hộp có giá trị trung bình {{ old }}. Bạn tăng bán kính và giữ nguyên tâm. Các điểm ảnh mới lọt vào cửa sổ có giá trị trung bình {{ added }}. Giá trị trung bình của cửa sổ thay đổi thế nào?",
+    "en": "A box filter window has mean {{ old }}. You increase its radius, keeping its centre fixed. The newly included pixels have mean {{ added }}. What happens to the window mean?",
+    "vi": "Một cửa sổ của bộ lọc hộp có giá trị trung bình {{ old }}. Bạn tăng bán kính và giữ nguyên tâm. Các điểm ảnh mới lọt vào cửa sổ có giá trị trung bình {{ added }}. Giá trị trung bình của cửa sổ thay đổi thế nào?",
 }
 RIGHT = {"en": "{{ en[0] }}", "vi": "{{ vi[0] }}"}
 WRONG = [

@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -28,8 +29,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A test row has {{ width }} different pixel values. You suspect a nearest-neighbour resize uses each output pixel’s left edge instead of its centre. At ties both methods take the pixel to the right. Which output width would reveal the bug?",
-    "vi": "Một hàng thử có {{ width }} điểm ảnh mang các giá trị khác nhau. Bạn nghi phép đổi kích thước dùng mép trái thay cho tâm điểm ảnh ra. Cả hai cách đều lấy bên phải khi gặp ranh giới. Chiều rộng đầu ra nào sẽ lộ lỗi?",
+    "en": "A test row has {{ width }} distinct pixels. A nearest-neighbour resize may sample at each output pixel’s left edge. The correct version uses its centre. At boundaries both take the right pixel. Which listed output width exposes the bug?",
+    "vi": "Một hàng thử có {{ width }} điểm ảnh với các giá trị khác nhau. Phép đổi kích thước bằng láng giềng gần nhất có thể lấy theo mép trái của từng điểm ảnh ra thay vì theo tâm. Gặp ranh giới, cả hai cách lấy bên phải. Chiều rộng nào dưới đây làm lộ lỗi?",
 }
 RIGHT = "{{ right }}"
 WRONG = [
@@ -37,8 +38,8 @@ WRONG = [
     ("{{ wrong[1] }}", {"en": "This whole-number enlargement fits each output pixel entirely inside one input pixel.", "vi": "Khi phóng to theo hệ số nguyên này, mỗi điểm ảnh ra nằm trọn trong một điểm ảnh vào."}),
 ]
 WHY = {
-    "en": "At width {{ right }}, the first centre picks input pixel {{ centre_first }}, while the first left edge picks pixel 0. The row's distinct values make that difference visible.",
-    "vi": "Với chiều rộng {{ right }}, tâm đầu tiên chọn điểm ảnh vào {{ centre_first }}, còn mép trái đầu tiên chọn điểm ảnh 0. Các giá trị khác nhau làm lộ sự sai lệch.",
+    "en": "At width {{ right }}, the first centre reads column {{ centre_first }} and the first left edge reads column 0. This also works at other widths, such as 1. Only {{ right }} exposes the difference among the options.",
+    "vi": "Với chiều rộng {{ right }}, tâm đầu tiên lấy cột {{ centre_first }}, còn mép trái đầu tiên lấy cột 0. Chiều rộng khác, như 1, cũng làm lộ lỗi. Trong các phương án chỉ có {{ right }} làm được điều đó.",
 }
 
 HINTS = [

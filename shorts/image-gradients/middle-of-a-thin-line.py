@@ -2,6 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -30,8 +31,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A one-pixel-wide {{ 'vertical' if vertical else 'horizontal' }} stripe has value {{ stripe }} on a background of {{ level }}. Away from the ends, check a pixel on the stripe and its two neighbours across it. How many have zero Sobel magnitude?",
-    "vi": "Một sọc {{ 'dọc' if vertical else 'ngang' }} rộng một điểm ảnh có giá trị {{ stripe }} trên nền {{ level }}. Xét một điểm trên sọc, xa hai đầu, và hai điểm ngay hai bên sọc. Có bao nhiêu điểm có độ lớn Sobel bằng 0?",
+    "en": "A one-pixel-wide {{ 'vertical' if vertical else 'horizontal' }} stripe has value {{ stripe }} on a background of {{ level }}. Away from the image border, take a stripe pixel and its two immediate {{ 'horizontal' if vertical else 'vertical' }} neighbours. How many have zero Sobel magnitude?",
+    "vi": "Một sọc {{ 'dọc' if vertical else 'ngang' }} rộng một điểm ảnh có giá trị {{ stripe }} trên nền {{ level }}. Xa biên ảnh, xét một điểm trên sọc cùng hai điểm kề nó theo chiều {{ 'ngang' if vertical else 'dọc' }}. Có bao nhiêu điểm có độ lớn Sobel bằng 0?",
 }
 ANSWER = "answer"
 SLIPS = [
