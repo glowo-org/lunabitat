@@ -2,17 +2,17 @@
 id: W-017
 kind: work
 title: Short questions (F-012), the bank goes on growing
-summary: 293 short questions, on 42 skills of the new maps; next, Opus writes for what the owner learns next.
+summary: 293 short questions, on 42 skills of the new maps; next, write for what the owner learns next.
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021, W-026]
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 **Goal**: F-012 option A. Serves F-005. Rules and who does what: `shorts/README.md`; format: `judge/shorts.py`; prompts: `problems/briefs/shorts-*.md`; page `/shorts`, proof sheet `/dev/shorts`; memory rules M-009.
 
 **Done**: PRs 46 to 50, 56, 57, 59, 61, 63 (70 questions by GPT-6.2 Sol) and 65 (2026-12-25, the first 46 by Opus 5.6). The briefs of the last batch as sent, with every report: `data/drafts/shorts-opus-1/`. Left as seen: `color-segmentation/rule-for-a-mixed-colour` is yellow in 6 of 12 versions, `image-pyramid/one-level-in-code` has its last line wrong in 3 of 6.
 
-**Next** (job 4 of W-026), by Opus 5.6 now that GPT is done, where pictures help:
+**Next** (job 4 of W-026), where pictures help:
 - what the owner learns next: `cross-product`, `elimination`, `determinant`, `matrix-inverse`, `rank-nullspace`; in CV `image-gradient`, `intensity-stretch`, `laplacian`, `homogeneous-coordinates`, `pinhole-camera`. Read production again first (solved problems, `short_reports`), over SSH, read-only.
 - A skill with a concept of its name in `concepts/` needs no `_summary.py`: now also `cross-product`, `elimination`, `matrix-inverse`, `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`.
 - The skills have the names of the new maps (D-027) since 2026-12-26; a question that moved keeps its numbers by `SEED`.
@@ -21,7 +21,7 @@ updated: 2026-12-28
 
 **Read again for one thing** (the owner, 2026-12-28): does the text say what the question is about, and what each name in it holds? The 84 questions with code by the orchestrator (five rewritten), the 209 without by a fresh reader who saw neither skill nor key (nineteen rewritten, and one word in a twentieth): all their answers were right, so a blind score does not find this fault. Fourteen of the nineteen were GPT's, five from Opus 5.5. The check stands in both reviewers' prompts now. `data/drafts/shorts-names/`.
 
-**Models** (the owner, 2026-12-23): author and summaries Opus 5.6, high; who answers first and writes the hints Sonnet 5.6, high; reviewer and second reader Opus 5.6, xhigh. One agent, one job, one after the other. The page names only the model that wrote a question.
+**Models** in Codex follow the Codex assignments in `problems/briefs/README.md`. In Claude Code (the owner, 2026-12-23): author and summaries Opus 5.6, high; who answers first and writes the hints Sonnet 5.6, high; reviewer and second reader Opus 5.6, xhigh. One agent, one job, one after the other. The page names only the model that wrote a question.
 
 **What was learnt**
 - A fault the owner finds in a question becomes a check in both reviewers' prompts, not a rule in `shorts/README.md` (the owner, 2026-12-28).

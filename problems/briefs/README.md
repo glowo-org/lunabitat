@@ -2,6 +2,21 @@
 
 The text given to agents, word for word, for work whose result the owner approved. **Use them as they are.** Fill in only `{branch}`, `{scratchpad}`, `{subject}`, `{block}`, `{ideas}`, the problem, and the kind of problem where the text says "linear-algebra". To change anything else, propose it to the owner first, with the reason, and wait for a yes; then change the file here, in a commit that names the approval.
 
+## Codex agent assignments (owner, 2026-12-30)
+
+Choose by the job assigned to the agent. These settings take precedence over the Claude Code models and efforts in the process table below when working in Codex.
+
+| Job | Model | Reasoning effort |
+|---|---|---|
+| Generate and revise ideas | `gpt-6.3-astra` | `high` |
+| Write concepts and See why summaries | `gpt-6.2-sol` | `high` |
+| Blind solve and write hints for problems or Shorts | `gpt-6.2-sol` | `high` |
+| All other jobs, including composition, fixes, translation, Shorts authorship, every review and reread | `gpt-6.2-sol` | `xhigh` |
+
+Use a fresh reviewer even when the model is the same. Run at most three agents at once and only one reviewer at a time. Ask the owner before substituting another model.
+
+## Approved briefs and process
+
 | Work | Briefs | Approved by its result | Process |
 |---|---|---|---|
 | Revise a problem: figures, a plainer voice, Vietnamese (D-020, D-021) | `revise.md`, `revise-review.md`, and per problem `revise-prompts.md` | PRs 41 and 42, 13 linear-algebra problems | Opus, effort high. One agent revises (phase 1); a fresh one reviews, one reviewer at a time; the agent that revised applies the review and translates (phase 2; the owner, 2026-12-19) |

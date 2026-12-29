@@ -28,7 +28,7 @@ Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trư
 
 ## Cách làm việc với owner
 
-- Từ 2026-12-29, các quy tắc làm việc của Claude cũng áp dụng cho Codex. Giữ nguyên lời giao và phân công mô hình đã duyệt. Nếu thiếu mô hình thì chờ bạn chọn. Không thay tên mô hình trong cấu hình chấm bài.
+- Từ 2026-12-29, các quy tắc làm việc của Claude cũng áp dụng cho Codex. Giữ nguyên lời giao đã duyệt. Chọn mô hình và mức suy luận cho agent Codex theo bảng **Codex agent assignments** trong `problems/briefs/README.md` (bạn chọn 2026-12-30). Nếu thiếu mô hình thì chờ bạn chọn. Không thay tên mô hình trong cấu hình chấm bài.
 
 - Trả lời owner bằng **tiếng Việt**, xưng "mình", gọi owner là "bạn". Code, commit, mục tầng design/tech viết tiếng Anh; mục tầng owner viết tiếng Việt.
 - Secret: thêm chỗ trống vào `.env` rồi nhờ owner điền. Không hỏi secret trong chat, không in file chứa secret.
@@ -36,8 +36,8 @@ Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trư
 - Không viết tài liệu bàn giao riêng. Việc dở dang ghi vào `work/`.
 - Bước cần root/sudo, hoặc đẩy lên dịch vụ bên ngoài (GitHub…): chuẩn bị sẵn rồi hỏi owner.
 - PR: không bật Auto-fix và không đề nghị bật; CI đỏ thì bạn tự báo (bạn nhắc 2026-12-11).
-- Claude (Opus 5.6) chủ yếu làm việc trực tiếp với bạn để xây Lunabitat (bạn nhắc 2026-12-08). Mở rộng kho đề (M-007): một subagent Opus 5.6 (xhigh) đề xuất ý tưởng, Claude xem lại rồi báo bạn, bạn chọn thì mới soạn. Opus 5.6 (xhigh) soạn (cả hai việc trước đó của Fable 5.2, bạn đổi 2026-12-26), một Opus 5.6 khác soát, rồi một agent Opus 5.6 nữa sửa theo soát và dịch tiếng Việt; Sonnet 5.6 viết gợi ý. Effort của từng việc ghi ở `problems/briefs/README.md`.
-- Bạn có ChatGPT Plus, tự tạo nhánh trên repo GitHub được; Claude soạn sẵn lời giao để bạn chuyển (bạn nói 2026-12-18). GPT-6.3 Astra: ý tưởng, góp ý và việc trọng điểm, như vai lên ý tưởng và soạn đề ở đây. GPT-6.2 Sol: việc soạn nhiều; câu hỏi ngắn thì từ 2026-12-24 do Opus 5.6 viết (W-017).
+- Trong Claude Code, Claude (Opus 5.6) chủ yếu làm việc trực tiếp với bạn để xây Lunabitat (bạn nhắc 2026-12-08). Mở rộng kho đề (M-007): một subagent Opus 5.6 (xhigh) đề xuất ý tưởng, Claude xem lại rồi báo bạn, bạn chọn thì mới soạn. Opus 5.6 (xhigh) soạn (cả hai việc trước đó của Fable 5.2, bạn đổi 2026-12-26), một Opus 5.6 khác soát, rồi một agent Opus 5.6 nữa sửa theo soát và dịch tiếng Việt; Sonnet 5.6 viết gợi ý. Effort của từng việc ghi ở `problems/briefs/README.md`.
+- Khi chuyển lời giao thủ công sang ChatGPT, bạn có ChatGPT Plus, tự tạo nhánh trên repo GitHub được; Claude soạn sẵn lời giao để bạn chuyển (bạn nói 2026-12-18). GPT-6.3 Astra: ý tưởng, góp ý và việc trọng điểm, như vai lên ý tưởng và soạn đề ở đây. GPT-6.2 Sol: việc soạn nhiều; câu hỏi ngắn thì từ 2026-12-24 do Opus 5.6 viết (W-017).
 - **Phiên trao đổi với bạn** (bạn nhắc 2026-12-18): Claude tập trung lập kế hoạch, ý tưởng, chiến lược, xây phần lõi và trao đổi với bạn. Việc lặp đi lặp lại (soạn câu hỏi, gợi ý, tóm tắt "See why", hình bấm thử, dịch…) thì giao subagent: một agent làm, một agent khác soát; Claude không làm tay.
 - Bài cần thêm mã nguồn thì Claude xây và thử xong phần đó trước, rồi mới giao agent soạn; đổi gì trong mã nguồn thì báo bạn (bạn nhắc 2026-12-26).
 - **Bài tốt không bắt người đã thạo kỹ năng mất nhiều thời gian** (bạn nhắc 2026-12-26): thời gian phải nằm ở chỗ suy nghĩ, không ở gõ, tính tay, chờ máy hay làm đi làm lại. Chọn format để bớt những phần đó. Áp dụng cho cả bài lẫn Shorts.
