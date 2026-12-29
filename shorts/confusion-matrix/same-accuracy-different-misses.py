@@ -38,8 +38,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Two models label the same pixels. Rows are true classes, columns are predicted classes. A: ${{ a | tex }}$. B: ${{ b | tex }}$. Somebody concludes: “Same accuracy, so both find class {{ label }} equally well.” What do the counts show?",
-    "vi": "Hai mô hình dự đoán trên cùng nhóm điểm ảnh. Hàng là lớp thật, cột là lớp dự đoán. A: ${{ a | tex }}$. B: ${{ b | tex }}$. Có người kết luận: “Độ chính xác bằng nhau, vậy hai mô hình tìm lớp {{ label }} tốt như nhau.” Các số đếm cho thấy gì?",
+    "en": "Two models label the same pixels. In their confusion matrices, rows are true classes and columns are predicted classes. A: ${{ a | tex }}$. B: ${{ b | tex }}$. Somebody concludes: “Same accuracy, so both find class {{ label }} equally well.” What do the counts show?",
+    "vi": "Hai mô hình dự đoán trên cùng nhóm điểm ảnh. Trong ma trận nhầm lẫn của chúng, hàng là lớp thật, cột là lớp dự đoán. A: ${{ a | tex }}$. B: ${{ b | tex }}$. Có người kết luận: “Độ chính xác bằng nhau, vậy hai mô hình tìm lớp {{ label }} tốt như nhau.” Các số đếm cho thấy gì?",
 }
 RIGHT = {"en": "{{ better }} gets more class {{ label }} pixels right.",
          "vi": "{{ better }} đoán đúng nhiều điểm ảnh lớp {{ label }} hơn."}

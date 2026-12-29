@@ -41,8 +41,8 @@ def check(p):
 
 
 ASK = {
-    "en": "`pad` adds one row and column of zeros on each side of an `h` × `w` image. `part[y, x]` should read `image[y+dy, x+dx]` with `(dy, dx)=({{ dy }}, {{ dx }})`. Which line has the wrong start?",
-    "vi": "`pad` thêm một hàng và một cột số 0 ở mỗi phía của ảnh `h` × `w`. `part[y, x]` phải đọc `image[y+dy, x+dx]` với `(dy, dx)=({{ dy }}, {{ dx }})`. Dòng nào tính sai điểm bắt đầu?",
+    "en": "To filter an `h` × `w` image, code takes one shifted slice per kernel weight: `part[y, x]` is `image[y+dy, x+dx]`, here with `(dy, dx)=({{ dy }}, {{ dx }})`. `pad` is the image with a border of zeros, 1 pixel wide. Which line is wrong?",
+    "vi": "Để lọc một ảnh `h` × `w`, đoạn mã lấy một lát cắt lệch cho mỗi trọng số của kernel: `part[y, x]` là `image[y+dy, x+dx]`, ở đây `(dy, dx)=({{ dy }}, {{ dx }})`. `pad` là ảnh đó, thêm một viền số 0 rộng 1 điểm ảnh. Dòng nào sai?",
 }
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
 BAD = "bad"

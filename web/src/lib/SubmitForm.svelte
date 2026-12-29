@@ -161,7 +161,7 @@
 		{:else if step.kind === 'answer'}
 			{#if shown.length}
 				<dt>Answer</dt>
-				<dd>on the figure{typed.length ? ', and in the boxes' : ''} below; each thing you place is judged by itself, and all of them must be right</dd>
+				<dd>on the figure{typed.length ? ', and in the boxes' : ''} below; each thing you place gets its own mark, and all of them must be right</dd>
 			{/if}
 			{#if listed.length}
 				<dt>{shown.length ? 'Marks' : 'Answer'}</dt>

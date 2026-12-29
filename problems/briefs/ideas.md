@@ -20,7 +20,17 @@ Each block needs practice problems for its skills, then a **gate** (F-010): a mu
 
 **Propose:**
 - For each block, 3–5 practice problems, so every skill is trained at least once and the central ones (differentiation-rules, exponentials-and-sigmoid; conditional-probability, bayes-rule) twice, plus one gate.
-- At most one code problem per block, like lu-partial-pivoting; the rest are answer checkpoints with variants. For a code problem, say what keeps a learner from passing it by copying the statement or by one library call; if nothing does, do not propose it.
+- Choose the way of answering by the goal of the problem; no way has a quota. These are built (D-031; the docstrings of `judge/judge.py` and `judge/answers.py` say how each works):
+  - numbers, vectors, matrices or a table typed into a form, with variants;
+  - things placed on a figure: points, sliders, arrows;
+  - lines marked in a list, a program or a log, judged all together;
+  - a function written from nothing;
+  - a given program of which only a few lines may change;
+  - code that plays turn by turn against a hidden system;
+  - data to download and a file of predictions to hand in;
+  - an answer in one's own words, graded by a model.
+  A score may have a unit of its own, with a pass mark. If an idea needs a way that is not built, say what is missing.
+- For a problem in which the learner writes or changes code, say what keeps a learner from passing it by copying the statement or by one library call; if nothing does, do not propose it.
 - Every problem must be rooted in a situation the learner will meet on the way to one of the three destinations: an exposure or tone curve, a sigmoid that saturates, a loss that falls and then climbs, a learning rate, a reward that decays with time, a detector's hits and false alarms, a test set that leaks, a noisy label, two cameras that fail together, a sampler that picks a token, a player who must choose between two machines, and so on. The skill has to be the natural tool for it, not decoration. Where only a bare situation of everyday life carries the idea (dice, cards, a test for a disease), it may stand, once.
 - Simulation belongs to these blocks (`train:` in the syllabus): say where a few lines of code that must agree with the hand answer would teach more than another field.
 

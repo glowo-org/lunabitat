@@ -1689,13 +1689,15 @@ class Handles:
     direction it waits in, 0 if left out). `at` and `to` are on the page, so they must not give the answer away.
     Nothing counts as placed until the learner has moved it. `read=True` writes the coordinates below the figure,
     `join=True` draws a line through the handles in their order (a graph through its points), `rule=True` a line across
-    the frame through every placed "x" or "y" handle (a cut, a threshold). `beside=True` makes room on the right, where
+    the frame through every placed "x" or "y" handle (a cut, a threshold), `measure=True` writes below the figure how
+    long the line to each placed point is, in its units (an answer whose length counts: no ruler for the eye is fair
+    on a slant). `beside=True` makes room on the right, where
     the handles wait: points then need no `at`, and an "x" handle keeps only the height of its own."""
 
     KINDS = ("point", "x", "y", "arrow")
 
     def __init__(self, drawing: Plane, kind: str, items: list, read: bool = False, join: bool = False,
-                 rule: bool = False, beside: bool = False):
+                 rule: bool = False, beside: bool = False, measure: bool = False):
         if kind not in self.KINDS:
             raise ValueError(f"handles are {', '.join(self.KINDS)}, not {kind!r}")
         if not isinstance(drawing, Plane) or isinstance(drawing, Space):
@@ -1704,7 +1706,12 @@ class Handles:
             raise ValueError("a figure to answer on needs at least one handle")
         if rule and kind not in ("x", "y"):
             raise ValueError('rule=True draws a line through an "x" or a "y" handle')
+        if measure:
+            (ox, oy), (ax, _), (_, by) = drawing.px((0, 0)), drawing.px((1, 0)), drawing.px((0, 1))
+            if kind != "point" or any(i.get("from") is None for i in items) or abs(abs(ax - ox) - abs(by - oy)) > 1e-6:
+                raise ValueError('measure=True needs "point" handles that each have a `from`, on one scale for both axes')
         self.drawing, self.kind, self.items, self.read, self.join, self.rule = drawing, kind, items, read, join, rule
+        self.measure = measure
         if beside:
             self._beside()
 
@@ -1742,7 +1749,7 @@ class Handles:
             out.append(item)
         return {"kind": self.kind, "svg": f.svg().replace("\n", " "), "width": round(f.width, 2), "height": round(f.height, 2),
                 "map": [ox, ax - ox, oy, by - oy], "frame": [float(v) for v in f._frame()], "items": out,
-                "read": self.read, "join": self.join, "rule": self.rule}
+                "read": self.read, "join": self.join, "rule": self.rule, "measure": self.measure}
 
     def pixels(self, distance: float) -> float:
         """How long a distance in the units of the figure is on the page; for an arrow, the degrees themselves."""

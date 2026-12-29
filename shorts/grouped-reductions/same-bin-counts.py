@@ -23,8 +23,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A counter receives the bin indices [{{ idx | join(', ') }}]. Which lists give exactly the same count at every index? Tick all.",
-    "vi": "Bộ đếm nhận dãy chỉ số khoảng (bin) [{{ idx | join(', ') }}]. Những dãy nào cho đúng cùng số đếm ở mọi khoảng? Chọn tất cả.",
+    "en": "A histogram is built from the bin index of each pixel, here [{{ idx | join(', ') }}]. Which lists of indices give exactly the same count in every bin? Tick all.",
+    "vi": "Biểu đồ tần suất (histogram) được đếm từ chỉ số khoảng (bin) của từng điểm ảnh, ở đây là [{{ idx | join(', ') }}]. Những dãy chỉ số nào cho đúng cùng số đếm ở mọi khoảng? Chọn tất cả.",
 }
 RIGHT = [
     "[{{ moves[0] | join(', ') }}]",
@@ -39,5 +39,5 @@ WHY = {
     "vi": "Số đếm chỉ phụ thuộc vào số lần mỗi chỉ số xuất hiện. Đổi thứ tự đọc vẫn cho cùng kết quả.",
 }
 HINTS = [
-    {"en": "What does a counter forget?", "vi": "Bộ đếm không nhớ điều gì?"},
+    {"en": "What does a histogram forget?", "vi": "Biểu đồ tần suất không nhớ điều gì?"},
 ]

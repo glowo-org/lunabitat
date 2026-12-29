@@ -4,8 +4,8 @@
 Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ các môn nền tới ba đích: thị giác máy tính, học tăng cường cho mô hình lớn, và mô hình sinh (D-025). Claude research và soạn đề theo chủ đề, độ khó, hoặc tương tự bài cũ. Mỗi bài có bộ chấm tự động: AC, WA, TLE, RTE, hoặc metric vượt ngưỡng. Bài cần data thật thì sẽ nhờ bạn tự chụp quanh mình (F-004, chưa làm).
 
 - **Người dùng**: 1 người (owner).
-- **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; v2 (2026-12-26) cũng đã phát hành; đang làm v3, luyện hằng ngày trên bản đồ ba đích (D-028). Kho có 119 bài: 36 bài đại số tuyến tính, 31 bài CV, 20 bài Bits & Bobs, 12 bài xác suất, 6 bài học sâu, 6 bài giải tích, 4 bài tín hiệu, 4 bài học máy, cùng 293 câu ngắn (Shorts) cho 42 kỹ năng; mô hình ngôn ngữ, RL và mô hình sinh chưa có bài.
-- **Đang làm**: sáu bài đầu của các cách trả lời mới (D-031, W-029) đã soạn xong, chờ bạn làm thử; 12 ý tưởng còn lại chờ sau đó. 10 bài của hai khối đạo hàm và xác suất đã lên trang chính, chờ bạn duyệt; thứ tự chung ở W-026.
+- **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; v2 (2026-12-26) cũng đã phát hành; đang làm v3, luyện hằng ngày trên bản đồ ba đích (D-028). Kho có 123 bài: 36 bài đại số tuyến tính, 31 bài CV, 20 bài Bits & Bobs, 14 bài xác suất, 8 bài giải tích, 6 bài học sâu, 4 bài tín hiệu, 4 bài học máy, cùng 293 câu ngắn (Shorts) cho 42 kỹ năng; mô hình ngôn ngữ, RL và mô hình sinh chưa có bài.
+- **Đang làm**: sáu bài đầu của các cách trả lời mới (D-031, W-029) đã soạn xong, chờ bạn làm thử; 12 ý tưởng còn lại chờ sau đó. Hai khối tiếp theo, hạ gradient và biến ngẫu nhiên: bạn chọn mười bài, bốn bài đầu đã soạn xong, chờ bạn làm thử rồi mới soạn sáu bài còn lại (2026-12-28). 10 bài của hai khối đạo hàm và xác suất đã lên trang chính, chờ bạn duyệt; thứ tự chung ở W-026.
 - **Mảng (`area`)**: `problems` (bản đồ kỹ năng, kho đề, sinh đề), `judge` (bộ chấm), `web` (chạy trên Pi5), `compute` (các máy chấm).
 
 ## Trước khi làm, mở file này
@@ -46,6 +46,13 @@ Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trư
   - Lời giao mới được duyệt thì lưu vào `problems/briefs/` ngay, không để ở thư mục tạm.
 - **Kho khái niệm, lệnh tìm và mọi trao đổi với agent đều bằng tiếng Anh** (bạn nhắc 2026-12-22); tiếng Việt chỉ là phần người học đọc.
 - Bạn chọn hay đổi ý gì thì Claude ghi vào tài liệu trước khi làm: phiên có thể tự compaction giữa chừng (2026-12-22).
+- **Khi bạn nói "mình chạy compaction nhé"** (bạn nhắc 2026-12-28): Claude tự ghi hết ra tài liệu rồi báo đã sẵn sàng hay chưa, bạn không phải liệt kê. Ghi vào mục **Now** ở đầu W-026, chi tiết của đợt nào thì vào `agents.txt` của đợt đó:
+  - vừa xong gì, đang làm gì, bước tiếp theo là gì và làm bằng lời giao nào;
+  - câu đang hỏi bạn mà chưa có trả lời, ghi nguyên văn, và những gì bạn vừa chọn, nhắc hay sửa trong phiên;
+  - agent nào đang chạy, mã của nó, nhận kết quả rồi thì làm gì;
+  - nhánh đang đứng, những gì chưa commit, chưa đẩy, chưa merge; việc nhỏ đã thấy mà chưa làm.
+  Sau đó chạy kiểm tra tài liệu và commit.
+- **Khi bạn nói "phiên vừa được compaction"**: Claude chạy `--start`, đọc mục **Now** của W-026 và `agents.txt` được nhắc ở đó, báo ngắn đang ở đâu, hỏi lại câu còn chờ, rồi làm tiếp.
 - Bạn chủ yếu dùng máy tính, ít khi dùng điện thoại (bạn nhắc 2026-12-19): trên điện thoại trang chỉ cần đọc và bấm được, bớt phần không cần thiết, không tốn công làm đẹp.
 - Ít agent chạy cùng lúc (bạn nhắc 2026-11-27): nhiều agent dễ mất kiểm soát, khó fallback, nhanh cạn usage, và Fable đắt. Mặc định tối đa 3 agent cùng lúc; cần nhiều hơn thì hỏi trước. Agent soát chạy lần lượt, không bao giờ 2 agent soát cùng lúc (dễ conflict).
 

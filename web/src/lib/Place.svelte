@@ -3,7 +3,7 @@
 	// finger or arrow keys. In a form it keeps the values in hidden inputs, empty until a handle has been moved;
 	// with `right` it only shows what was sent and which of it was right.
 	import { tick } from 'svelte';
-	import { dragged, grip, inputs, nudged, origin, readPlaces, rule, said, spot, type Place, type Spot } from '$lib/place';
+	import { dragged, grip, inputs, leg, nudged, origin, readout, readPlaces, rule, said, spot, type Place, type Spot } from '$lib/place';
 	import type { Handles } from '$lib/types';
 	import { head, hold, shaftEnd } from '$lib/widgets/plane';
 
@@ -67,7 +67,7 @@
 		const [X, Y] = spot(h, k, places[k]);
 		const far = right && h.items[k].name ? 29 : 19; // a name with its mark is wider, and there is a ring around the point
 		if (h.rule && h.kind === 'x' && places[k]) return [X + (X > h.width - 2 * far ? -far : far), Y];
-		const from = h.kind === 'arrow' ? spotOf(h.items[k].at) : origin(h, k, places);
+		const from = h.kind === 'arrow' ? spotOf(h.items[k].at) : leg(h, k, places) ? origin(h, k, places) : null;
 		const d = from ? [X - from[0], Y - from[1]] : [0, -1];
 		const len = Math.hypot(d[0], d[1]);
 		const [ux, uy] = len < 6 ? [0, -1] : [d[0] / len, d[1] / len];
@@ -97,7 +97,7 @@
 				{@const from = origin(h, k, places)}
 				{@const across = rule(h, k, places[k])}
 				{#if across}<line x1={across[0]} y1={across[1]} x2={across[2]} y2={across[3]} stroke={item.color} stroke-width="2.2" />{/if}
-				{#if from}<line x1={from[0]} y1={from[1]} x2={S[0]} y2={S[1]} stroke={item.color} class="line" />{/if}
+				{#if from && leg(h, k, places)}<line x1={from[0]} y1={from[1]} x2={S[0]} y2={S[1]} stroke={item.color} class="line" />{/if}
 				{#if h.kind === 'arrow'}
 					{@const O = spotOf(item.at)}
 					{@const E = shaftEnd(O, S)}
@@ -110,10 +110,12 @@
 				{/if}
 			{/each}
 			<!-- names and marks over every line, and the parts to take hold of on top of all -->
-			{#each h.items as item, k (k)}
+			{#each h.items as _, k (k)}
 				{@const S = spot(h, k, places[k])}
-				{@const N = beside(k)}
 				{#if verdict(k)}<circle cx={S[0]} cy={S[1]} r="10" fill="none" stroke-width="2.4" class={verdict(k)} />{/if}
+			{/each}
+			{#each h.items as item, k (k)}
+				{@const N = beside(k)}
 				{#if item.name || verdict(k)}
 					<text x={N[0]} y={N[1]} fill={item.color}>
 						{item.name}{#if verdict(k)}<tspan class="mark {verdict(k)}" dx={item.name ? 3 : 0}>{right![k] ? '✓' : '✗'}</tspan>{/if}
@@ -147,9 +149,9 @@
 		</svg>
 	</div>
 
-	{#if h.read}
+	{#if h.read || h.measure}
 		<p class="readout">
-			{#each h.items as item, k (k)}<span style:color={item.color}>{nameOf(k)}: {said(h, places[k])}</span>{/each}
+			{#each h.items as item, k (k)}<span style:color={item.color}>{nameOf(k)}: {readout(h, k, places)}</span>{/each}
 		</p>
 	{/if}
 	{#if !fixed}

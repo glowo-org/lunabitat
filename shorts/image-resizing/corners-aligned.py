@@ -22,8 +22,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A row of {{ n_in }} pixels is resized to {{ n_out }} so that the first centres fall on each other and the last ones too (align corners). How far apart are two neighbouring samples, in input pixels?",
-    "vi": "Một hàng {{ n_in }} điểm ảnh được đổi cỡ thành {{ n_out }} sao cho hai tâm đầu trùng nhau và hai tâm cuối cũng vậy (align corners). Hai mẫu kề nhau cách nhau bao nhiêu điểm ảnh của ảnh vào?",
+    "en": "A row of {{ n_in }} pixels is resized to {{ n_out }} so that the first output centre falls on the first input centre, and the last on the last (align corners). How far apart are two neighbouring output centres, in input pixels?",
+    "vi": "Một hàng {{ n_in }} điểm ảnh được đổi cỡ thành {{ n_out }} sao cho tâm đầu của ảnh ra trùng với tâm đầu của ảnh vào, và tâm cuối trùng với tâm cuối (align corners). Hai tâm kề nhau của ảnh ra cách nhau bao nhiêu điểm ảnh của ảnh vào?",
 }
 ANSWER = "answer"
 SLIPS = [("ratio", {"en": "That is the ratio of the sizes, for half-pixel centres. Here count the steps between centres.", "vi": "Đó là tỉ lệ hai kích thước, dùng cho tâm lệch nửa điểm ảnh. Ở đây hãy đếm số bước giữa các tâm."})]

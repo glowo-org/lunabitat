@@ -78,6 +78,20 @@ export function origin(h: Handles, k: number, places: Place[]): Spot | null {
 	return typeof from === 'number' ? spot(h, from, places[from]) : toPixels(h, from);
 }
 
+/** Whether a handle's line is there: once both its ends are placed. One that still waits is not a step anybody took. */
+export function leg(h: Handles, k: number, places: Place[]): boolean {
+	const from = h.items[k].from;
+	return from !== undefined && Boolean(places[k]) && (typeof from !== 'number' || Boolean(places[from]));
+}
+
+/** How long that line is, in the units of the figure; null where there is none. */
+export function reach(h: Handles, k: number, places: Place[]): number | null {
+	if (!leg(h, k, places)) return null;
+	const from = h.items[k].from!;
+	const [x, y] = typeof from === 'number' ? places[from]! : from;
+	return Math.hypot(places[k]![0] - x, places[k]![1] - y);
+}
+
 /** The line across the frame through a placed slider, in pixels (x1, y1, x2, y2); null where there is none. */
 export function rule(h: Handles, k: number, place: Place): [number, number, number, number] | null {
 	if (!h.rule || !place) return null;
@@ -110,10 +124,18 @@ export function readPlaces(h: Handles, field: string, value: (input: string) => 
 	});
 }
 
+const n = (v: number) => String(Number(v.toPrecision(3))).replace('-', '−');
+
+/** What stands below the figure for handle k: its place, the length of its line, or both. */
+export function readout(h: Handles, k: number, places: Place[]): string {
+	const long = h.measure ? reach(h, k, places) : null;
+	const place = h.read || long === null ? said(h, places[k]) : '';
+	return [place, long === null ? '' : `${n(long)} long`].filter(Boolean).join(', ');
+}
+
 /** A place in words: "(1.5, −2)", "40°". */
 export function said(h: Handles, place: Place): string {
 	if (!place) return 'not placed';
-	const n = (v: number) => String(Number(v.toPrecision(3))).replace('-', '−');
 	if (h.kind === 'arrow') return `${n(place[0])}°`;
 	return h.kind === 'point' ? `(${n(place[0])}, ${n(place[1])})` : n(place[0]);
 }

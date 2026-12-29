@@ -28,8 +28,8 @@ def check(p):
 
 
 ASK = {
-    "en": "At a fixed threshold, the between-class variance is {{ old | num }}. Replace every pixel by {{ copies }} identical copies. What is this variance now, at the same threshold?",
-    "vi": "Ở một ngưỡng cố định, phương sai giữa hai lớp là {{ old | num }}. Thay mỗi điểm ảnh bằng {{ copies }} điểm ảnh giống hệt nó. Vẫn ở ngưỡng đó, phương sai giữa hai lớp giờ là bao nhiêu?",
+    "en": "A threshold splits the pixels of an image into two classes, with a between-class variance of {{ old | num }}. Replace every pixel by {{ copies }} identical copies. What is this variance now, at the same threshold?",
+    "vi": "Một ngưỡng chia các điểm ảnh của một ảnh thành hai lớp, với phương sai giữa hai lớp là {{ old | num }}. Thay mỗi điểm ảnh bằng {{ copies }} điểm ảnh giống hệt nó. Vẫn ở ngưỡng đó, phương sai giữa hai lớp giờ là bao nhiêu?",
 }
 ANSWER = "score"
 SLIPS = [

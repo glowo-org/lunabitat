@@ -6,7 +6,7 @@ summary: 293 short questions, on 42 skills of the new maps; next, Opus writes fo
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021, W-026]
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 **Goal**: F-012 option A. Serves F-005. Rules and who does what: `shorts/README.md`; format: `judge/shorts.py`; prompts: `problems/briefs/shorts-*.md`; page `/shorts`, proof sheet `/dev/shorts`; memory rules M-009.
 
@@ -19,9 +19,12 @@ updated: 2026-12-27
 
 **Trial with the new goals** (the owner, 2026-12-26: GPT is to thicken the bank with the new formats): 16 questions for GPT-6.2 Sol, four per skill for `broadcasting`, `confusion-matrix`, `convolution-2d`, `non-maximum-suppression`: break it, judge a claim, the next step, one change. The kinds there are (`choice`, `multi`) hold them, so `main` is enough. Prompt: `data/drafts/shorts/brief-gpt-6.2-sol-4.md`, beside the earlier ones that were sent to GPT (git-ignored; into `problems/briefs/` once the owner approves the result). GPT pushed `gpt/shorts-find-judge-repair` (2026-12-27, sixteen questions, no error but the missing hints); merged locally into `claude/new-formats`; finished the same day with hints, review and second reader (`data/drafts/shorts-gpt-4/`): **fifteen stay**, one could be answered without its skill; they wait for the owner to try them. For the next batch: a question on broadcasting that asks what one changed row, column or entry of a distance table shows (sketch in `review-report.md` there), and more for `image-gradients`, which has one. A question answered on a figure (`Handles`) would be a new kind in `judge/shorts.py`: not built.
 
+**Read again for one thing** (the owner, 2026-12-28): does the text say what the question is about, and what each name in it holds? The 84 questions with code by the orchestrator (five rewritten), the 209 without by a fresh reader who saw neither skill nor key (nineteen rewritten, and one word in a twentieth): all their answers were right, so a blind score does not find this fault. Fourteen of the nineteen were GPT's, five from Opus 5.5. The check stands in both reviewers' prompts now. `data/drafts/shorts-names/`.
+
 **Models** (the owner, 2026-12-23): author and summaries Opus 5.6, high; who answers first and writes the hints Sonnet 5.6, high; reviewer and second reader Opus 5.6, xhigh. One agent, one job, one after the other. The page names only the model that wrote a question.
 
 **What was learnt**
+- A fault the owner finds in a question becomes a check in both reviewers' prompts, not a rule in `shorts/README.md` (the owner, 2026-12-28).
 - A question may use only concepts its reader has met for certain; any other is left out, or explained where it stands. Blind readers who know everything do not notice such a word; one told to read as somebody who solved one problem and nothing else does.
 - GPT-6.2 Sol: no wrong key in three batches. Weak: options that give the key away by their pattern, questions that do not need their skill, a thing named but never introduced (a matrix $M$, a slice, a label map).
 - The new kinds (find where it breaks, judge a claim, the next step, one change) are good and hold in `choice`; their own weakness is a rule the key rests on that the question does not say (strictly above, which magnitude, what a limit forbids), found in five of sixteen.

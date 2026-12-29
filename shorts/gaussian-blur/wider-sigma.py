@@ -6,8 +6,8 @@ COMPOSER = "Opus 5.5"
 REVIEWER = "Opus 5.5"
 
 ASK = {
-    "en": "You make $\\sigma$ larger and normalise again. What happens to the centre weight of the kernel?",
-    "vi": "Bạn tăng $\\sigma$ rồi chuẩn hoá lại. Hệ số ở tâm của kernel thay đổi thế nào?",
+    "en": "You make the $\\sigma$ of a Gaussian kernel larger and normalise the kernel again. What happens to its centre weight?",
+    "vi": "Bạn tăng $\\sigma$ của một kernel Gauss rồi chuẩn hoá lại kernel đó. Hệ số ở tâm của nó thay đổi thế nào?",
 }
 RIGHT = {"en": "it gets smaller", "vi": "nó nhỏ đi"}
 WRONG = [

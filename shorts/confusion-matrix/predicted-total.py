@@ -26,8 +26,8 @@ def check(p):
 
 
 ASK = {
-    "en": "In $M = {{ table | tex }}$, rows are true labels and columns are predicted labels, starting at 0. How many pixels were predicted as class {{ label }}?",
-    "vi": "Trong $M = {{ table | tex }}$, hàng là nhãn thật, cột là nhãn dự đoán, đánh số từ 0. Có bao nhiêu điểm ảnh được dự đoán là lớp {{ label }}?",
+    "en": "In the confusion matrix $M = {{ table | tex }}$, rows are true labels and columns are predicted labels, starting at 0. How many pixels were predicted as class {{ label }}?",
+    "vi": "Trong ma trận nhầm lẫn $M = {{ table | tex }}$, hàng là nhãn thật, cột là nhãn dự đoán, đánh số từ 0. Có bao nhiêu điểm ảnh được dự đoán là lớp {{ label }}?",
 }
 ANSWER = "answer"
 SLIPS = [

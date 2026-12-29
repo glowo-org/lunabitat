@@ -36,8 +36,8 @@ def check(p):
 
 
 ASK = {
-    "en": "In ${{ grid | tex }}$, what is the box of label {{ label }}? Use $[x_0,y_0,x_1,y_1]$ in column, row order, starting at 0 and including the last column and row.",
-    "vi": "Trong ${{ grid | tex }}$, hộp của nhãn {{ label }} là gì? Viết $[x_0,y_0,x_1,y_1]$ theo thứ tự cột, hàng. Chỉ số bắt đầu từ 0 và hộp gồm cả cột, hàng cuối.",
+    "en": "In the label map ${{ grid | tex }}$, what is the bounding box of label {{ label }}? Use $[x_0,y_0,x_1,y_1]$ in column, row order, starting at 0 and including the last column and row.",
+    "vi": "Trong bản đồ nhãn ${{ grid | tex }}$, hộp bao của nhãn {{ label }} là gì? Viết $[x_0,y_0,x_1,y_1]$ theo thứ tự cột, hàng. Chỉ số bắt đầu từ 0 và hộp gồm cả cột, hàng cuối.",
 }
 RIGHT = "$[{{ box | join(', ') }}]$"
 WRONG = [
