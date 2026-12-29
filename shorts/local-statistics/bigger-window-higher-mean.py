@@ -44,3 +44,7 @@ WHY = {
     "en": "The new mean combines the old mean {{ old }} with the added pixels' mean {{ added }}, weighted by their pixel counts.",
     "vi": "Giá trị trung bình mới gộp trung bình cũ {{ old }} với trung bình {{ added }} của nhóm mới, theo số điểm ảnh của mỗi nhóm.",
 }
+
+HINTS = [
+    {"en": "A mean made from two groups.", "vi": "Giá trị trung bình khi gộp hai nhóm."},
+]

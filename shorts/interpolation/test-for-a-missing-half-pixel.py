@@ -40,3 +40,7 @@ WHY = {
     "en": "At width {{ right }}, the first centre picks input pixel {{ centre_first }}, while the first left edge picks pixel 0. The row's distinct values make that difference visible.",
     "vi": "Với chiều rộng {{ right }}, tâm đầu tiên chọn điểm ảnh vào {{ centre_first }}, còn mép trái đầu tiên chọn điểm ảnh 0. Các giá trị khác nhau làm lộ sự sai lệch.",
 }
+
+HINTS = [
+    {"en": "The first output pixel's left edge and centre.", "vi": "Mép trái và tâm của điểm ảnh ra đầu tiên."},
+]

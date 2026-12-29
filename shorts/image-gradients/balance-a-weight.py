@@ -35,3 +35,8 @@ WHY = {
     "en": "The middle-left pixel is {{ bump }} above the background {{ level }} and has weight −2. The upper-right pixel has weight +1, so it must be {{ 2 * bump }} above the background: $v = {{ answer }}$.",
     "vi": "Điểm giữa bên trái cao hơn nền {{ level }} một lượng {{ bump }} và có trọng số −2. Góc trên bên phải có trọng số +1, nên phải cao hơn nền {{ 2 * bump }}, tức $v = {{ answer }}$.",
 }
+
+HINTS = [
+    {"en": "Corner weights and middle-row weights.", "vi": "Trọng số ở góc và ở hàng giữa."},
+    {"en": "The same background level on both sides.", "vi": "Hai bên có cùng giá trị nền."},
+]

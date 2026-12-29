@@ -49,3 +49,8 @@ WHY = {
     "en": "{% if coarse %}Level 1 still alternates between {{ first[0] | num }} and {{ first[1] | num }}. The next blur gives the two values equal total weight, leaving only {{ base }}.{% else %}The first blur gives equal total weight to high and low columns, leaving only {{ base }} right away.{% endif %}",
     "vi": "{% if coarse %}Ở mức 1, các cột vẫn xen kẽ {{ first[0] | num }} và {{ first[1] | num }}. Lần làm mờ sau cho hai giá trị tổng trọng số bằng nhau, nên chỉ còn {{ base }}.{% else %}Lần làm mờ đầu cho các cột cao và thấp tổng trọng số bằng nhau, nên ảnh còn lại chỉ có giá trị {{ base }}.{% endif %}",
 }
+
+HINTS = [
+    {"en": "The blur weights over the repeating pattern.", "vi": "Các trọng số làm mờ trên dãy lặp."},
+    {"en": "The pattern on the first reduced row.", "vi": "Dãy trên hàng sau lần giảm đầu."},
+]

@@ -21,3 +21,8 @@ WHY = {
     "en": "Bright and dark switch, so right minus left and below minus above both change sign. Squaring the components removes the signs.",
     "vi": "Sáng và tối đổi vai, nên hiệu giữa bên phải và bên trái cũng như hiệu giữa phía dưới và phía trên đều đổi dấu. Khi bình phương, dấu của mỗi thành phần biến mất.",
 }
+
+HINTS = [
+    {"en": "The difference between opposite sides.", "vi": "Hiệu giữa hai bên đối diện."},
+    {"en": "A gradient arrow and its length.", "vi": "Mũi tên gradient và độ dài của nó."},
+]

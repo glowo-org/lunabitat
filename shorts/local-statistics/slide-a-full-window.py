@@ -34,3 +34,7 @@ WHY = {
     "en": "The sum changes by $ {{ enter }} - {{ leave }} = {{ diff }}$. The mean changes by a third of that, giving {{ answer }}.",
     "vi": "Tổng thay đổi $ {{ enter }} - {{ leave }} = {{ diff }}$. Giá trị trung bình thay đổi một phần ba lượng đó, thành {{ answer }}.",
 }
+
+HINTS = [
+    {"en": "The window sum before and after.", "vi": "Tổng trong cửa sổ trước và sau khi trượt."},
+]

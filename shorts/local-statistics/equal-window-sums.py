@@ -36,3 +36,7 @@ WHY = {
     "en": "The corner divides {{ total }} by 4, giving {{ corner }}. The full window divides by 9, giving {{ interior }}, so the difference is {{ answer }}.",
     "vi": "Cửa sổ góc chia {{ total }} cho 4, được {{ corner }}. Cửa sổ nguyên vẹn chia cho 9, được {{ interior }}, nên hiệu là {{ answer }}.",
 }
+
+HINTS = [
+    {"en": "How many pixels in each window?", "vi": "Mỗi cửa sổ có bao nhiêu điểm ảnh?"},
+]

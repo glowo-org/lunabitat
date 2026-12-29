@@ -30,3 +30,7 @@ WHY = {
     "en": "After two reductions the centres line up with original columns $0,4,8,\\ldots$. There are {{ width }} such columns for original widths {{ lowest }} through {{ highest }}.",
     "vi": "Sau hai lần giảm, các tâm thẳng với các cột ban đầu $0,4,8,\\ldots$. Có đúng {{ width }} cột như vậy khi chiều rộng ban đầu từ {{ lowest }} đến {{ highest }}.",
 }
+
+HINTS = [
+    {"en": "The last centre that still fits.", "vi": "Tâm cuối cùng còn nằm trong ảnh."},
+]

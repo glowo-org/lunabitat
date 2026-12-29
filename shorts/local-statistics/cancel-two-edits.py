@@ -38,3 +38,8 @@ WHY = {
     "en": "The window at {{ right }} includes only the increase. The window at {{ other }} includes both, so its sum stays the same.",
     "vi": "Cửa sổ tại cột {{ right }} chỉ chứa điểm có giá trị tăng. Cửa sổ tại cột {{ other }} chứa cả hai điểm đã đổi, nên tổng không đổi.",
 }
+
+HINTS = [
+    {"en": "Which columns does each window cover?", "vi": "Mỗi cửa sổ phủ những cột nào?"},
+    {"en": "Opposite changes in the same sum.", "vi": "Hai thay đổi trái dấu trong cùng một tổng."},
+]

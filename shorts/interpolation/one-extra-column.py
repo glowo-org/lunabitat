@@ -32,3 +32,8 @@ WHY = {
     "en": "The output centres drift by a little less than one input pixel at a time. The two near the middle both land in input pixel {{ answer }}, counting a centre on its left border as inside.",
     "vi": "Mỗi bước giữa hai tâm đầu ra ngắn hơn một điểm ảnh vào. Hai tâm gần giữa cùng rơi vào điểm ảnh vào {{ answer }}, kể cả khi một tâm nằm đúng mép trái của nó.",
 }
+
+HINTS = [
+    {"en": "Spacing between neighbouring output centres.", "vi": "Khoảng cách giữa hai tâm đầu ra liền nhau."},
+    {"en": "Where do the centres nearest the midpoint land?", "vi": "Các tâm gần giữa hàng nhất rơi vào đâu?"},
+]

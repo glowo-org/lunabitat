@@ -39,3 +39,8 @@ WHY = {
     "en": "The whole-image centres are {{ spacing }} original columns apart, starting at 0. The crop keeps its own first centre, so the grids align when it starts at a multiple of {{ spacing }}.",
     "vi": "Các tâm của ảnh nguyên cách nhau {{ spacing }} cột ban đầu, kể từ cột 0. Ảnh cắt giữ tâm đầu tiên của nó, nên hai lưới trùng khi cột bắt đầu là bội của {{ spacing }}.",
 }
+
+HINTS = [
+    {"en": "The spacing of the final centres.", "vi": "Khoảng cách giữa các tâm sau lần giảm cuối."},
+    {"en": "Where is the crop's column 0 on the original grid?", "vi": "Cột 0 của ảnh cắt nằm ở đâu trên lưới ban đầu?"},
+]

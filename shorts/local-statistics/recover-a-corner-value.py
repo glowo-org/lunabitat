@@ -37,3 +37,8 @@ WHY = {
     "en": "The corner window has four pixels. Its mean changes by {{ after_mean - before }}, so its sum and the one edited pixel both change by {{ gain }}, bringing the pixel to {{ answer }}.",
     "vi": "Cửa sổ ở góc có bốn điểm ảnh. Giá trị trung bình thay đổi {{ after_mean - before }}, nên tổng và điểm ảnh duy nhất được sửa cùng thay đổi {{ gain }}, đưa điểm ảnh đó đến {{ answer }}.",
 }
+
+HINTS = [
+    {"en": "The change in the corner window's total.", "vi": "Mức thay đổi của tổng trong cửa sổ ở góc."},
+    {"en": "How many pixels does that mean cover?", "vi": "Giá trị trung bình đó tính trên bao nhiêu điểm ảnh?"},
+]

@@ -36,3 +36,8 @@ WHY = {
     "en": "The padded window has three identical rows. In each, the right value is {{ b }} and the left value is {{ a }}, giving $4({{ b }} - {{ a }}) = {{ answer }}$.",
     "vi": "Cửa sổ sau khi đệm có ba hàng giống nhau. Mỗi hàng có giá trị bên phải là {{ b }} và bên trái là {{ a }}, nên $g_x = 4({{ b }} - {{ a }}) = {{ answer }}$.",
 }
+
+HINTS = [
+    {"en": "The padded window at column {{ at }}.", "vi": "Cửa sổ sau khi đệm ở cột {{ at }}."},
+    {"en": "Sobel weights above and below the middle row.", "vi": "Trọng số Sobel ở trên và dưới hàng giữa."},
+]

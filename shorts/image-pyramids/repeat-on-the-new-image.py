@@ -61,3 +61,7 @@ WHY = {
     "en": "Use `{{ fixed }}`. {{ en }}",
     "vi": "Dùng `{{ fixed }}`. {{ vi }}",
 }
+
+HINTS = [
+    {"en": "A trace with `levels = 2`.", "vi": "Chạy thử từng dòng với `levels = 2`."},
+]

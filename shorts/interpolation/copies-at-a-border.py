@@ -61,3 +61,7 @@ WHY = {
     "en": "{{ labels[0] }} lies on the orange pixel's left border and takes the pixel on its right. {{ labels[1] }} falls inside the orange pixel.",
     "vi": "Tâm {{ labels[0] }} nằm đúng mép trái của điểm ảnh màu cam, nên chép điểm ảnh bên phải mép đó. Tâm {{ labels[1] }} nằm bên trong điểm ảnh màu cam.",
 }
+
+HINTS = [
+    {"en": "Where do the dashed lines meet the input row?", "vi": "Các nét đứt chạm hàng đầu vào ở đâu?"},
+]

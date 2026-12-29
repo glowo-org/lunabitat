@@ -40,3 +40,8 @@ WHY = {
     "en": "The two output centres pick columns {{ cols | join(' and ') }}. Read those two columns from each of the selected rows.",
     "vi": "Hai tâm đầu ra chọn cột {{ cols | join(' và ') }}. Lấy cả hai cột đó ở mỗi hàng đã chọn.",
 }
+
+HINTS = [
+    {"en": "The two output centres along a row.", "vi": "Hai tâm điểm ảnh đầu ra trên một hàng."},
+    {"en": "A grid of pixels or just pairs of indices?", "vi": "Một lưới điểm ảnh hay chỉ từng cặp chỉ số?"},
+]

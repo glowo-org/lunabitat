@@ -26,3 +26,7 @@ def figures(p, lang):
     f.matrix([list("ABC"), list("DEF"), list("GHI")], at=(40, 29), cell=44,
              brackets=False, fills={(1, 1): "blue"})
     return {"patch": f}
+
+HINTS = [
+    {"en": "The two pixels' weights in each kernel.", "vi": "Trọng số của hai điểm ảnh trong từng kernel."},
+]

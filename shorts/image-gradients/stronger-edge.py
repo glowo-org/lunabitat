@@ -39,3 +39,7 @@ WHY = {
     "en": "The squared magnitude is {{ squares[0] }} at A and {{ squares[1] }} at B. The larger one also has the larger square root.",
     "vi": "Bình phương độ lớn gradient tại A là {{ squares[0] }}, còn tại B là {{ squares[1] }}. Số lớn hơn cũng có căn bậc hai lớn hơn.",
 }
+
+HINTS = [
+    {"en": "The length of a gradient arrow.", "vi": "Độ dài của mũi tên gradient."},
+]

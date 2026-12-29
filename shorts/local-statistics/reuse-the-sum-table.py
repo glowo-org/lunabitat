@@ -22,3 +22,7 @@ WHY = {
     "en": "The table stores sums of the input pixels. A new radius or centre asks for a different rectangle in that same input.",
     "vi": "Bảng lưu các tổng của điểm ảnh đầu vào. Đổi bán kính hoặc dời tâm chỉ đổi hình chữ nhật cần tính tổng trên cùng ảnh đó.",
 }
+
+HINTS = [
+    {"en": "What does the integral image store?", "vi": "Ảnh tích phân lưu những gì?"},
+]

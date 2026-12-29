@@ -35,3 +35,7 @@ WHY = {
     "en": "The rightward reach grows by 2 and 4{% if levels == 3 %} and 8{% endif %} original columns at the successive levels. Add {{ reach }} to {{ centre }} to get {{ answer }}.",
     "vi": "Qua mỗi lần làm mờ, tầm với sang phải tăng thêm lần lượt 2 và 4{% if levels == 3 %} rồi 8{% endif %} cột ban đầu. Cộng {{ reach }} vào {{ centre }}, được {{ answer }}.",
 }
+
+HINTS = [
+    {"en": "Column spacing on each blur's grid.", "vi": "Khoảng cách giữa các cột trên lưới của mỗi lần làm mờ."},
+]

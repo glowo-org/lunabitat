@@ -31,3 +31,7 @@ WHY = {
     "en": "All {{ width }} output centres lie within the one input column. They all read column 0.",
     "vi": "Cả {{ width }} tâm đầu ra đều nằm trong cột đầu vào duy nhất, nên tất cả chép cột 0.",
 }
+
+HINTS = [
+    {"en": "What can each index point to?", "vi": "Mỗi chỉ số có thể trỏ đến cột nào?"},
+]

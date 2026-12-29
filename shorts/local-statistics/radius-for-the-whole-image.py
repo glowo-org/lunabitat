@@ -37,3 +37,8 @@ WHY = {
     "en": "From a corner the window must reach {{ h - 1 }} rows and {{ w - 1 }} columns. A square window needs a radius equal to the larger distance, {{ answer }}.",
     "vi": "Từ một góc, cửa sổ phải vươn {{ h - 1 }} hàng và {{ w - 1 }} cột. Bán kính của cửa sổ vuông bằng khoảng cách lớn hơn, tức {{ answer }}.",
 }
+
+HINTS = [
+    {"en": "A window centred at a corner.", "vi": "Cửa sổ có tâm ở một góc ảnh."},
+    {"en": "How far along rows? How far along columns?", "vi": "Cách bao nhiêu hàng? Cách bao nhiêu cột?"},
+]

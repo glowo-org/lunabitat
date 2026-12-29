@@ -37,3 +37,7 @@ WHY = {
     "en": "The blur forms an average with nonnegative weights that sum to one. The pixels retained from that average stay between {{ low }} and {{ high }}.",
     "vi": "Phép làm mờ lấy trung bình với các trọng số không âm có tổng bằng 1. Các điểm ảnh được giữ sau bước đó vẫn nằm trong khoảng từ {{ low }} đến {{ high }}.",
 }
+
+HINTS = [
+    {"en": "A weighted average of nearby values.", "vi": "Trung bình có trọng số của các giá trị lân cận."},
+]

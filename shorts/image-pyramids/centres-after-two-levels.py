@@ -52,3 +52,7 @@ WHY = {
     "en": "After one reduction the centres are two original pixels apart. After two reductions they are four apart, so both original indices must be multiples of 4.",
     "vi": "Sau một lần giảm, các tâm cách nhau hai điểm ảnh ban đầu. Sau hai lần giảm, khoảng cách là bốn, nên cả hai chỉ số ban đầu phải là bội của 4.",
 }
+
+HINTS = [
+    {"en": "The new indices on the level 1 grid.", "vi": "Các chỉ số mới trên lưới ở mức 1."},
+]

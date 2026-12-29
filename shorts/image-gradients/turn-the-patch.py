@@ -35,3 +35,8 @@ WHY = {
     "en": "The old downward change now points left, giving $g_x={{ right[0] }}$. The old rightward change now points down, giving $g_y={{ right[1] }}$.",
     "vi": "Thay đổi theo chiều xuống trước đây giờ hướng sang trái, nên $g_x={{ right[0] }}$. Thay đổi theo chiều sang phải giờ hướng xuống, nên $g_y={{ right[1] }}$.",
 }
+
+HINTS = [
+    {"en": "A gradient arrow on the patch.", "vi": "Mũi tên gradient trên vùng ảnh."},
+    {"en": "Which way is positive on each image axis?", "vi": "Chiều dương của mỗi trục ảnh hướng về đâu?"},
+]

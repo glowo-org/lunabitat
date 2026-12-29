@@ -41,3 +41,8 @@ WHY = {
     "en": "The retained centre was ({{ 2 * y }}, {{ 2 * x }}). The dot is {{ dy }} rows and {{ dx }} columns away, giving $256({{ wy }}/16)({{ wx }}/16) = {{ answer }}$.",
     "vi": "Tâm được giữ vốn ở ({{ 2 * y }}, {{ 2 * x }}). Điểm sáng cách tâm {{ dy }} hàng và {{ dx }} cột, nên giá trị là $256({{ wy }}/16)({{ wx }}/16) = {{ answer }}$.",
 }
+
+HINTS = [
+    {"en": "The output centre on the original grid.", "vi": "Tâm đầu ra trên lưới ban đầu."},
+    {"en": "A blur weight in each direction.", "vi": "Một trọng số làm mờ theo mỗi chiều."},
+]

@@ -21,3 +21,8 @@ WHY = {
     "en": "Without ties, each output centre and its mirror pick mirrored input pixels. At a tie, both centres choose the pixel on the right, which can change the result unless the values match.",
     "vi": "Khi không có tâm trên ranh giới, hai tâm đối xứng sẽ chép hai điểm ảnh vào đối xứng. Tại ranh giới, quy tắc lấy bên phải có thể làm kết quả khác đi nếu các giá trị khác nhau.",
 }
+
+HINTS = [
+    {"en": "A centre and its mirror.", "vi": "Một tâm và vị trí đối xứng với nó."},
+    {"en": "Two input pixels, one output centre.", "vi": "Hai điểm ảnh vào, một tâm đầu ra."},
+]

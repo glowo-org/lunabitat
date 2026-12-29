@@ -42,3 +42,7 @@ WHY = {
     "en": "On the stripe, both sides are {{ level }}, so the gradient is zero. At each neighbour, one side is {{ stripe }} and the other is {{ level }}, giving magnitude {{ side_magnitude }}.",
     "vi": "Ngay trên sọc, hai bên đều có giá trị {{ level }}, nên gradient bằng 0. Tại mỗi điểm kề sọc, một bên là {{ stripe }} và bên kia là {{ level }}, nên độ lớn gradient là {{ side_magnitude }}.",
 }
+
+HINTS = [
+    {"en": "Both sides of each Sobel window.", "vi": "Hai bên của mỗi cửa sổ Sobel."},
+]

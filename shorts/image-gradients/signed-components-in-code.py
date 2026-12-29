@@ -48,3 +48,10 @@ WHY = {
     "en": "Use `{{ fixed }}`. The signed pair goes across first (right minus left), then down (below minus above).",
     "vi": "Dùng `{{ fixed }}`. Trong cặp có dấu, thành phần ngang đứng trước (phải trừ trái), rồi đến thành phần dọc (dưới trừ trên).",
 }
+
+HINTS = [
+    {
+        "en": "{% if bad == 2 %}Brighter above, slightly brighter to the left.{% else %}Where do the positive weights land?{% endif %}",
+        "vi": "{% if bad == 2 %}Sáng hơn ở phía trên, nhỉnh hơn một chút về bên trái.{% else %}Các trọng số dương nằm ở phía nào?{% endif %}",
+    },
+]

@@ -52,3 +52,7 @@ WHY = {
     "en": "The windows centred at {{ labels[0] }} and {{ labels[1] }} include +. Each gains from the brighter pixel, including the window that reaches it diagonally.",
     "vi": "Hai cửa sổ có tâm tại {{ labels[0] }} và {{ labels[1] }} đều chứa dấu +. Cả hai đều tăng giá trị trung bình, kể cả cửa sổ chạm dấu + theo đường chéo.",
 }
+
+HINTS = [
+    {"en": "A window around each letter.", "vi": "Cửa sổ quanh từng chữ cái."},
+]

@@ -41,3 +41,8 @@ WHY = {
     "en": "The final centre is on the left border of pixel {{ selected }} of the middle row. That pixel copied original pixel {{ answer }}.",
     "vi": "Tâm cuối cùng nằm ngay mép trái của điểm ảnh {{ selected }} trong hàng trung gian. Điểm đó đã chép điểm ảnh {{ answer }} của hàng ban đầu.",
 }
+
+HINTS = [
+    {"en": "The midpoint of the {{ middle }}-pixel row.", "vi": "Trung điểm của hàng {{ middle }} điểm ảnh."},
+    {"en": "The source of that middle-row pixel.", "vi": "Điểm đó trong hàng trung gian đã chép từ đâu?"},
+]

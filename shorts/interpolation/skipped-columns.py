@@ -36,3 +36,7 @@ WHY = {
     "en": "The output centres land in input columns {{ used | join(', ') }}, following the right-hand rule at a tie. All other columns are skipped.",
     "vi": "Các tâm đầu ra rơi vào các cột {{ used | join(', ') }}, với quy tắc lấy bên phải tại ranh giới. Mọi cột còn lại đều bị bỏ qua.",
 }
+
+HINTS = [
+    {"en": "Where do the {{ target }} output centres land?", "vi": "{{ target }} tâm đầu ra rơi vào đâu?"},
+]
