@@ -1,0 +1,42 @@
+"""Choose the NumPy read that gathers both resized axes."""
+KIND = "choice"
+SECONDS = 25
+ALSO = ["fancy-indexing"]
+COMPOSER = "GPT-6.2 Sol"
+
+
+def make(rng):
+    h = int(rng.integers(3, 6))
+    w = int(rng.choice([4, 6, 8, 10]))
+    rows = [(2 * i + 1) * h // 4 for i in range(2)]
+    cols = [(2 * j + 1) * w // 4 for j in range(2)]
+    edges = [j * w // 2 for j in range(2)]
+    return {"h": h, "w": w, "rows": rows, "cols": cols, "edges": edges}
+
+
+def check(p):
+    from fractions import Fraction
+
+    import numpy as np
+
+    image = np.arange(p["h"] * p["w"]).reshape(p["h"], p["w"])
+    centres = [Fraction(1, 4), Fraction(3, 4)]
+    want = [[image[int(y * p["h"]), int(x * p["w"])] for x in centres] for y in centres]
+    rows, cols, edges = p["rows"], p["cols"], p["edges"]
+    candidates = [image[rows][:, cols], image[rows, cols], image[rows][:, edges]]
+    assert [candidate.tolist() == want for candidate in candidates] == [True, False, False]
+
+
+ASK = {
+    "en": "Use nearest neighbour to resize a NumPy image `a` from {{ h }} rows and {{ w }} columns to two rows and two columns. The row indices are `{{ rows }}`. Use half-pixel centres, taking the right column at ties. Which read works?",
+    "vi": "Dùng láng giềng gần nhất để thu ảnh NumPy `a` từ {{ h }} hàng, {{ w }} cột xuống 2 hàng, 2 cột. Chỉ số hàng đã tính là `{{ rows }}`. Dùng tâm điểm ảnh, gặp ranh giới thì lấy cột bên phải. Cách lấy nào đúng?",
+}
+RIGHT = "`a[{{ rows }}][:, {{ cols }}]`"
+WRONG = [
+    ("`a[{{ rows }}, {{ cols }}]`", {"en": "Two index lists in the same brackets pair up, so this returns two pixels instead of a 2 by 2 grid.", "vi": "Hai danh sách trong cùng cặp ngoặc vuông ghép chỉ số theo cặp, nên chỉ lấy hai điểm ảnh thay vì một lưới 2 nhân 2."}),
+    ("`a[{{ rows }}][:, {{ edges }}]`", {"en": "Those columns come from the left edges of the output pixels rather than their centres.", "vi": "Các cột đó được chọn theo mép trái của điểm ảnh ra thay vì theo tâm."}),
+]
+WHY = {
+    "en": "The two output centres pick columns {{ cols | join(' and ') }}. Read those two columns from each of the selected rows.",
+    "vi": "Hai tâm đầu ra chọn cột {{ cols | join(' và ') }}. Lấy cả hai cột đó ở mỗi hàng đã chọn.",
+}
