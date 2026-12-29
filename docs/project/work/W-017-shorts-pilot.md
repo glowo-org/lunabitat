@@ -12,6 +12,8 @@ updated: 2026-12-30
 
 **Done**: PRs 46 to 50, 56, 57, 59, 61, 63 (70 questions by GPT-6.2 Sol) and 65 (2026-12-25, the first 46 by Opus 5.6). The briefs of the last batch as sent, with every report: `data/drafts/shorts-opus-1/`. Left as seen: `color-segmentation/rule-for-a-mixed-colour` is yellow in 6 of 12 versions, `image-pyramid/one-level-in-code` has its last line wrong in 3 of 6.
 
+**In progress** (2026-12-30, owner approved): first Codex batch in `data/drafts/shorts-codex-1/`, eight new questions each on image-gradients, local-statistics, interpolation and image-pyramids. Preserve the ten existing questions and use the existing concept and summaries. Branch `codex/shorts-1`. Read `agents.txt` for progress.
+
 **Next** (job 4 of W-026), where pictures help:
 - what the owner learns next: `cross-product`, `elimination`, `determinant`, `matrix-inverse`, `rank-nullspace`; in CV `image-gradient`, `intensity-stretch`, `laplacian`, `homogeneous-coordinates`, `pinhole-camera`. Read production again first (solved problems, `short_reports`), over SSH, read-only.
 - A skill with a concept of its name in `concepts/` needs no `_summary.py`: now also `cross-product`, `elimination`, `matrix-inverse`, `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`.
