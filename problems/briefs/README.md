@@ -2,6 +2,21 @@
 
 The text given to agents, word for word, for work whose result the owner approved. **Use them as they are.** Fill in only `{branch}`, `{scratchpad}`, `{subject}`, `{block}`, `{ideas}`, the problem, and the kind of problem where the text says "linear-algebra". To change anything else, propose it to the owner first, with the reason, and wait for a yes; then change the file here, in a commit that names the approval.
 
+## Codex agent assignments (owner, 2026-12-30)
+
+Choose by the job assigned to the agent. These settings take precedence over the Claude Code models and efforts in the process table below when working in Codex.
+
+| Job | Model | Reasoning effort |
+|---|---|---|
+| Generate and revise ideas | `gpt-6.3-astra` | `high` |
+| Write concepts and See why summaries | `gpt-6.2-sol` | `high` |
+| Blind solve and write hints for problems or Shorts | `gpt-6.2-sol` | `high` |
+| All other jobs, including composition, fixes, translation, Shorts authorship, every review and reread | `gpt-6.2-sol` | `xhigh` |
+
+Use a fresh reviewer even when the model is the same. Run at most three agents at once and only one reviewer at a time. Ask the owner before substituting another model.
+
+## Approved briefs and process
+
 | Work | Briefs | Approved by its result | Process |
 |---|---|---|---|
 | Revise a problem: figures, a plainer voice, Vietnamese (D-020, D-021) | `revise.md`, `revise-review.md`, and per problem `revise-prompts.md` | PRs 41 and 42, 13 linear-algebra problems | Opus, effort high. One agent revises (phase 1); a fresh one reviews, one reviewer at a time; the agent that revised applies the review and translates (phase 2; the owner, 2026-12-19) |
@@ -19,7 +34,9 @@ Changed since: `shorten.md` and `shorten-review.md` look for the concepts there 
 
 **Never write a prompt from memory.** `python3 problems/briefs/tools/brief.py fill <approved>[,<approved>] <out> [--add extra.md] name=value …` writes it from the texts here and sets apart what is added for the job; `brief.py check <prompt>` lists every line that differs, and the owner is told those lines before the prompt goes out. A new prompt or tool gets its line in this file, a new guide its row in the table of `docs/project/PROJECT.md`: `brief.py map` fails until it has one, here and in CI.
 
-Claude Code holds to this by itself (hooks in `.claude/settings.json`, the owner, 2026-12-26). `brief.py guard` runs before an agent is started or sent its next prompt: it refuses a call that names no prompt file, a file that names no approved text, and long orders written beside the file; for one it lets through it shows the owner how many approved lines are kept and how many are added. Agents that only look things up (Explore, Plan, web-fetch) pass. Work that no row covers: begin the file with `<!-- new work: why no approved text fits -->`, and the owner is asked. `brief.py start` tells every session, and every compaction, the state of the table. What they do not see: whether the approved text chosen is the right one for the job, whether a row describes its file well, prompts given to other sessions or inside a workflow, and prompts sent to GPT.
+Claude Code uses `.claude/settings.json`. Codex uses trusted project hooks in `.codex/hooks.json`. `brief.py guard` runs before an agent is started or sent its next prompt: it refuses a call that names no prompt file, a file that names no approved text, a missing approved line, and long orders written beside the file; for one it lets through it shows the owner how many approved lines are kept and how many are added. Agents that only look things up (Explore, Plan, web-fetch) pass. Work that no row covers: begin the file with `<!-- new work: why no approved text fits -->`, and the owner is asked in Claude Code. Codex denies the call until a new brief is approved and added here. `brief.py start` tells every session, and every compaction, the state of the table. What they do not see: whether the approved text chosen is the right one for the job, whether a row describes its file well, prompts given to other sessions or inside a workflow, and prompts sent to GPT.
+
+In Codex, review the project hooks in /hooks before relying on them. SessionStart (including compact) adds the Wayfold report and W-026 Now. PreCompact shows a reminder only. Save progress during work. Without hooks, run the startup checks in AGENTS.md and pipe the proposed call as JSON (`tool_name`, `tool_input`) into `python3 problems/briefs/tools/brief.py codex-guard`. Respect every denial and show additions before dispatch. Run `python3 problems/briefs/tools/test_hooks.py` to exercise both clients.
 
 **Tools** (`problems/briefs/tools/`): `brief.py` (above; its `guard` and `start` are run by the hooks); `report.py` an agent's last report as a file; `brief-sheet.py` and `hint-sheets.sh` the briefs without the pages after, for hint writers; `verify-parts.sh` the whole bank in five parts; `scan-all.mjs` every page in both languages for broken formulas and figures; `cdp.mjs` a headless browser; `concept-shot.sh` a concept at the panel's width; `count.py` and `count-steps.py` words per page; `short-sheet.py`, `short-pictures.py`, `walk-shorts.mjs` for Shorts.
 

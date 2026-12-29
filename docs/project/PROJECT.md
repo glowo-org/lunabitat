@@ -5,27 +5,30 @@ Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ c
 
 - **Người dùng**: 1 người (owner).
 - **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; v2 (2026-12-26) cũng đã phát hành; đang làm v3, luyện hằng ngày trên bản đồ ba đích (D-028). Kho có 123 bài: 36 bài đại số tuyến tính, 31 bài CV, 20 bài Bits & Bobs, 14 bài xác suất, 8 bài giải tích, 6 bài học sâu, 4 bài tín hiệu, 4 bài học máy, cùng 293 câu ngắn (Shorts) cho 42 kỹ năng; mô hình ngôn ngữ, RL và mô hình sinh chưa có bài.
-- **Đang làm**: sáu bài đầu của các cách trả lời mới (D-031, W-029) đã soạn xong, chờ bạn làm thử; 12 ý tưởng còn lại chờ sau đó. Hai khối tiếp theo, hạ gradient và biến ngẫu nhiên: bạn chọn mười bài, bốn bài đầu đã soạn xong, chờ bạn làm thử rồi mới soạn sáu bài còn lại (2026-12-28). 10 bài của hai khối đạo hàm và xác suất đã lên trang chính, chờ bạn duyệt; thứ tự chung ở W-026.
+- **Đang làm**: sáu bài đầu của các cách trả lời mới (D-031, W-029) đã soạn xong, chờ bạn làm thử; 12 ý tưởng còn lại chờ sau đó. Hai khối tiếp theo, hạ gradient và biến ngẫu nhiên: bạn chọn mười bài, bạn đã duyệt bốn bài đầu của PR #74 (2026-12-30), còn sáu bài. 10 bài của hai khối đạo hàm và xác suất đã lên trang chính, chờ bạn duyệt; thứ tự chung ở W-026.
 - **Mảng (`area`)**: `problems` (bản đồ kỹ năng, kho đề, sinh đề), `judge` (bộ chấm), `web` (chạy trên Pi5), `compute` (các máy chấm).
 
 ## Trước khi làm, mở file này
 
-Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trước. Bảng có máy kiểm (`python3 problems/briefs/tools/brief.py map`, chạy cả trong CI): file hướng dẫn, lời giao hay công cụ mới mà chưa ghi vào thì báo lỗi. Claude Code cũng tự chạy hai chốt chặn (`.claude/settings.json`, bạn đồng ý 2026-12-26): đầu phiên và sau mỗi compaction báo tình trạng của bảng; agent nào được giao bằng lời giao không có gốc từ bản đã duyệt thì bị từ chối.
+Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trước. Bảng có máy kiểm (`python3 problems/briefs/tools/brief.py map`, chạy cả trong CI): file hướng dẫn, lời giao hay công cụ mới mà chưa ghi vào thì báo lỗi. Claude Code dùng `.claude/settings.json`, Codex dùng `.codex/hooks.json` sau khi bạn tin cậy các hook. Kiểm bảng tra đầu phiên và sau compaction, kiểm lời giao trước khi giao agent. Nếu hook chưa chạy, kiểm thủ công theo `problems/briefs/README.md`.
 
 | Việc | Mở trước, theo thứ tự |
 |---|---|
+| Đầu phiên và sau compaction | `AGENTS.md` (Codex) hoặc `CLAUDE.md` (Claude Code), `REPO.md`, W-026 mục Now |
 | Bất cứ việc gì giao cho agent (ý tưởng, soạn, soát, dịch, gợi ý, khái niệm, Shorts) | `problems/briefs/README.md`: chọn dòng của việc đó; lời giao chỉ tạo bằng `brief.py fill`, rồi báo owner những dòng khác bản duyệt |
 | Lời giao cho GPT | `problems/briefs/README.md`, rồi bản mới nhất trong `data/drafts/shorts/`; gửi owner bằng file |
 | Thêm hay sửa bài | `problems/AUTHORING.md`; docstring của `judge/judge.py` |
 | Bản đồ kỹ năng, khối, chặng | `problems/SYLLABUS.md`, `problems/syllabus/` |
 | Shorts | `shorts/README.md`, W-017 |
 | Khái niệm | `concepts/README.md` |
-| Bộ chấm, web, cách trả lời mới | `README.md`, `CLAUDE.md`; việc dở dang ở W-029 |
+| Bộ chấm, web, cách trả lời mới | `README.md`, `REPO.md`; việc dở dang ở W-029 |
 | Deploy, sao lưu, máy chấm | `DEPLOY.md` |
 | Trí nhớ kỹ năng, lộ trình, việc v3 chưa xây | `docs/project/reference/R-001-v3-sketch.md` |
 | Đang làm gì, việc gì tiếp theo | W-026; mỗi đợt có `agents.txt` trong thư mục của nó ở `data/drafts/` |
 
 ## Cách làm việc với owner
+
+- Từ 2026-12-29, các quy tắc làm việc của Claude cũng áp dụng cho Codex. Giữ nguyên lời giao đã duyệt. Chọn mô hình và mức suy luận cho agent Codex theo bảng **Codex agent assignments** trong `problems/briefs/README.md` (bạn chọn 2026-12-30). Nếu thiếu mô hình thì chờ bạn chọn. Không thay tên mô hình trong cấu hình chấm bài.
 
 - Trả lời owner bằng **tiếng Việt**, xưng "mình", gọi owner là "bạn". Code, commit, mục tầng design/tech viết tiếng Anh; mục tầng owner viết tiếng Việt.
 - Secret: thêm chỗ trống vào `.env` rồi nhờ owner điền. Không hỏi secret trong chat, không in file chứa secret.
@@ -33,8 +36,8 @@ Không làm theo trí nhớ, nhất là sau compaction: mở file ở đây trư
 - Không viết tài liệu bàn giao riêng. Việc dở dang ghi vào `work/`.
 - Bước cần root/sudo, hoặc đẩy lên dịch vụ bên ngoài (GitHub…): chuẩn bị sẵn rồi hỏi owner.
 - PR: không bật Auto-fix và không đề nghị bật; CI đỏ thì bạn tự báo (bạn nhắc 2026-12-11).
-- Claude (Opus 5.6) chủ yếu làm việc trực tiếp với bạn để xây Lunabitat (bạn nhắc 2026-12-08). Mở rộng kho đề (M-007): một subagent Opus 5.6 (xhigh) đề xuất ý tưởng, Claude xem lại rồi báo bạn, bạn chọn thì mới soạn. Opus 5.6 (xhigh) soạn (cả hai việc trước đó của Fable 5.2, bạn đổi 2026-12-26), một Opus 5.6 khác soát, rồi một agent Opus 5.6 nữa sửa theo soát và dịch tiếng Việt; Sonnet 5.6 viết gợi ý. Effort của từng việc ghi ở `problems/briefs/README.md`.
-- Bạn có ChatGPT Plus, tự tạo nhánh trên repo GitHub được; Claude soạn sẵn lời giao để bạn chuyển (bạn nói 2026-12-18). GPT-6.3 Astra: ý tưởng, góp ý và việc trọng điểm, như vai lên ý tưởng và soạn đề ở đây. GPT-6.2 Sol: việc soạn nhiều; câu hỏi ngắn thì từ 2026-12-24 do Opus 5.6 viết (W-017).
+- Trong Claude Code, Claude (Opus 5.6) chủ yếu làm việc trực tiếp với bạn để xây Lunabitat (bạn nhắc 2026-12-08). Mở rộng kho đề (M-007): một subagent Opus 5.6 (xhigh) đề xuất ý tưởng, Claude xem lại rồi báo bạn, bạn chọn thì mới soạn. Opus 5.6 (xhigh) soạn (cả hai việc trước đó của Fable 5.2, bạn đổi 2026-12-26), một Opus 5.6 khác soát, rồi một agent Opus 5.6 nữa sửa theo soát và dịch tiếng Việt; Sonnet 5.6 viết gợi ý. Effort của từng việc ghi ở `problems/briefs/README.md`.
+- Khi chuyển lời giao thủ công sang ChatGPT, bạn có ChatGPT Plus, tự tạo nhánh trên repo GitHub được; Claude soạn sẵn lời giao để bạn chuyển (bạn nói 2026-12-18). GPT-6.3 Astra: ý tưởng, góp ý và việc trọng điểm, như vai lên ý tưởng và soạn đề ở đây. GPT-6.2 Sol: việc soạn nhiều; câu hỏi ngắn thì từ 2026-12-24 do Opus 5.6 viết (W-017).
 - **Phiên trao đổi với bạn** (bạn nhắc 2026-12-18): Claude tập trung lập kế hoạch, ý tưởng, chiến lược, xây phần lõi và trao đổi với bạn. Việc lặp đi lặp lại (soạn câu hỏi, gợi ý, tóm tắt "See why", hình bấm thử, dịch…) thì giao subagent: một agent làm, một agent khác soát; Claude không làm tay.
 - Bài cần thêm mã nguồn thì Claude xây và thử xong phần đó trước, rồi mới giao agent soạn; đổi gì trong mã nguồn thì báo bạn (bạn nhắc 2026-12-26).
 - **Bài tốt không bắt người đã thạo kỹ năng mất nhiều thời gian** (bạn nhắc 2026-12-26): thời gian phải nằm ở chỗ suy nghĩ, không ở gõ, tính tay, chờ máy hay làm đi làm lại. Chọn format để bớt những phần đó. Áp dụng cho cả bài lẫn Shorts.
