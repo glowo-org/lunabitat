@@ -1,45 +1,44 @@
-"""Reduce a stack of offset slices along the axis that holds the offsets."""
+"""Choose a stack layout for the median at each window position."""
 KIND = "choice"
-SECONDS = 20
+SECONDS = 25
 SEED = "sliding-windows/median-across-slices"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["median-and-bilateral-filters"]
 
 
 def make(rng):
-    h, w = rng.choice([3, 4, 5, 6, 7], 2, replace=False).tolist()
-    axis = int(rng.integers(3))
-    shape = [h, w]
-    shape.insert(axis, 9)
-    return {"h": h, "w": w, "shape": shape, "axis": shape.index(9), "others": [i for i in range(3) if i != axis]}
+    reduce_axis = int(rng.integers(3))
+    axis = 2 - reduce_axis
+    k = int(rng.choice([3, 5]))
+    return {"k": k, "n": k * k, "reduce_axis": reduce_axis, "axis": axis,
+            "wrong": [i for i in range(3) if i != axis]}
 
 
 def check(p):
     import numpy as np
+    from numpy.lib.stride_tricks import sliding_window_view
 
-    image = np.arange(p["h"] * p["w"]).reshape(p["h"], p["w"])
-    padded = np.pad(image, 1, mode="edge")
-    slices = np.stack([padded[y:y + p["h"], x:x + p["w"]] for y in range(3) for x in range(3)], axis=p["axis"])
-    reference = [[np.median(padded[y:y + 3, x:x + 3]) for x in range(p["w"])] for y in range(p["h"])]
-    assert list(slices.shape) == p["shape"]
-    assert np.array_equal(np.median(slices, axis=p["axis"]), reference)
-    assert all(not np.array_equal(np.median(slices, axis=i), reference) for i in p["others"])
+    k, n = p["k"], p["n"]
+    size = n + k - 1
+    image = np.random.default_rng(3).permutation(size ** 2).reshape(size, size)
+    parts = [image[y:y + n, x:x + n] for y, x in np.ndindex(k, k)]
+    expected = np.median(sliding_window_view(image, (k, k)), axis=(2, 3))
+    for axis in range(3):
+        stack = np.stack(parts, axis=axis)
+        assert stack.shape == (n, n, n)
+        result = np.median(stack.swapaxes(0, 2), axis=p["reduce_axis"]).T
+        assert np.array_equal(result, expected) == (axis == p["axis"])
 
 
 ASK = {
-    "en": "A 3 × 3 median filter stacks 9 offset slices of a {{ h }} × {{ w }} image. The stack has shape `({{ shape | join(', ') }})`. Which axis should the median use, counting from 0?",
-    "vi": "Bộ lọc trung vị 3 × 3 xếp 9 lát cắt lệch của ảnh {{ h }} × {{ w }} thành mảng `({{ shape | join(', ') }})`. Lấy trung vị theo trục nào, đếm từ 0?",
+    "en": "For a {{ k }} × {{ k }} median filter, `parts` contains {{ n }} slices of shape {{ n }} × {{ n }}, one per window offset. The last line is `med = np.median(v.swapaxes(0, 2), axis={{ reduce_axis }}).T`. Which line makes `v` so `med` takes a median for each window?",
+    "vi": "Để lọc trung vị {{ k }} × {{ k }}, `parts` chứa {{ n }} lát cắt kích thước {{ n }} × {{ n }}, mỗi lát ứng với một vị trí trong cửa sổ. Dòng cuối là `med = np.median(v.swapaxes(0, 2), axis={{ reduce_axis }}).T`. Dòng nào tạo `v` để `med` lấy trung vị của từng cửa sổ?",
 }
-RIGHT = "`axis={{ axis }}`"
+RIGHT = "`v = np.stack(parts, axis={{ axis }})`"
 WRONG = [
-    ("`axis={{ others[0] }}`", {"en": "That combines different output rows. One median uses the nine values for a single pixel.", "vi": "Cách này gộp các hàng khác nhau của ảnh ra. Trung vị phải lấy từ chín giá trị của cùng một điểm ảnh."}),
-    ("`axis={{ others[1] }}`", {"en": "That combines different output columns. Keep the column of the pixel fixed.", "vi": "Cách này gộp các cột khác nhau của ảnh ra. Cần giữ nguyên cột của điểm ảnh."}),
+    ("`v = np.stack(parts, axis={{ wrong[0] }})`", {"en": "After the transpose, the median runs along a spatial axis and mixes windows.", "vi": "Sau khi chuyển vị, phép lấy trung vị chạy theo một trục không gian và trộn các cửa sổ."}),
+    ("`v = np.stack(parts, axis={{ wrong[1] }})`", {"en": "This puts the slice axis where the median leaves it untouched.", "vi": "Cách này đặt trục lát cắt ở vị trí mà phép lấy trung vị không gộp."}),
 ]
 WHY = {
-    "en": "Axis {{ axis }} holds the 9 values from one 3 × 3 window. Taking the median there leaves the {{ h }} × {{ w }} positions.",
-    "vi": "Trục {{ axis }} chứa 9 giá trị của một cửa sổ 3 × 3. Lấy trung vị theo trục đó thì còn {{ h }} × {{ w }} vị trí.",
+    "en": "The swap exchanges axes 0 and 2. The slice axis must be {{ axis }} in `v` so it lands at axis {{ reduce_axis }} after the swap.",
+    "vi": "Phép đổi trục hoán đổi trục 0 và trục 2. Trục lát cắt phải là trục {{ axis }} trong `v` để sang trục {{ reduce_axis }} sau khi đổi trục.",
 }
-HINTS = [
-    {"en": "After the median, which axis should be gone?", "vi": "Lấy trung vị xong, trục nào phải biến mất?"},
-]

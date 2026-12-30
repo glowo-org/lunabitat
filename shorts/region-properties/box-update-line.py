@@ -3,8 +3,6 @@ KIND = "line"
 SECONDS = 25
 SEED = "region-stats/box-update-line"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["grouped-reductions"]
 
 LINES_OF_CODE = [
     "np.minimum.at(x0, ids, x)", "np.minimum.at(y0, ids, y)",
@@ -62,7 +60,3 @@ WHY = {
     "en": "`{{ bound }}` is the {{ ['first column', 'first row', 'last column', 'last row'][bad] }} of the region: the {{ ['smallest `x`', 'smallest `y`', 'largest `x`', 'largest `y`'][bad] }} among its pixels. So the line is `{{ fixed }}`.",
     "vi": "`{{ bound }}` là {{ ['cột đầu tiên', 'hàng đầu tiên', 'cột cuối cùng', 'hàng cuối cùng'][bad] }} của vùng, tức là {{ ['`x` nhỏ nhất', '`y` nhỏ nhất', '`x` lớn nhất', '`y` lớn nhất'][bad] }} trong các điểm ảnh của nó. Vậy dòng đúng là `{{ fixed }}`.",
 }
-HINTS = [
-    {"en": "Take one region: where does its box begin, and where does it end?", "vi": "Lấy một vùng: hộp của nó bắt đầu ở đâu, kết thúc ở đâu?"},
-    {"en": "`min` or `max`? Column or row?", "vi": "`min` hay `max`? Cột hay hàng?"},
-]

@@ -1,38 +1,43 @@
-"""Why label masks are resized by nearest neighbour."""
+"""Choose a resizing rule that preserves the mask's class IDs."""
 KIND = "choice"
 SECONDS = 15
 SEED = "nearest-interpolation/label-mask"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
-
-COUNT = 6
-CLASSES = [("road", "đường"), ("person", "người"), ("car", "xe hơi"), ("tree", "cây"), ("sky", "trời")]
+COMPOSER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    low = int(rng.integers(0, 3))
-    names = [CLASSES[int(i)] for i in rng.permutation(5)[:3]]
-    return {"lo": low, "mid": low + 1, "hi": low + 2, "en": [n[0] for n in names], "vi": [n[1] for n in names]}
+    lo = int(rng.integers(0, 5))
+    step = int(rng.integers(1, 4))
+    hi = lo + 2 * step
+    return {"lo": lo, "hi": hi, "mid": (lo + hi) // 2}
 
 
 def check(p):
-    assert (p["lo"] + p["hi"]) / 2 == p["mid"]
+    import numpy as np
+
+    row = [p["lo"], p["hi"]]
+    # The middle output centre of a 2-to-3 resize is equidistant from both input centres.
+    assert int(round(np.interp(0.5, [0, 1], row))) == p["mid"] not in row
+    # A 2-to-1 area resize averages two input pixels with equal area.
+    assert int(round(np.mean(row))) == p["mid"] not in row
+    picks = (2 * np.arange(3) + 1) * len(row) // 6
+    assert set(np.take(row, picks)) <= set(row)
 
 
 ASK = {
-    "en": "In a label mask, {{ lo }} is {{ en[0] }}, {{ mid }} is {{ en[1] }} and {{ hi }} is {{ en[2] }}. You resize it by averaging and round the results. What can appear on the border between {{ en[0] }} and {{ en[2] }}?",
-    "vi": "Trong một mask nhãn, {{ lo }} là {{ vi[0] }}, {{ mid }} là {{ vi[1] }} và {{ hi }} là {{ vi[2] }}. Bạn đổi cỡ nó bằng cách lấy trung bình rồi làm tròn. Trên ranh giới giữa {{ vi[0] }} và {{ vi[2] }} có thể xuất hiện gì?",
+    "en": "A mask uses integer class IDs. For example, it can contain {{ lo }} and {{ hi }} but no {{ mid }}. Which resizing method guarantees that every output label is present in the input?",
+    "vi": "Một mask dùng số nguyên làm nhãn lớp. Ví dụ, mask có thể chứa {{ lo }} và {{ hi }} mà không có {{ mid }}. Cách đổi kích thước nào bảo đảm mọi nhãn ở ảnh ra đều có trong ảnh vào?",
 }
-RIGHT = {"en": "{{ en[1] }}", "vi": "{{ vi[1] }}"}
+RIGHT = {"en": "nearest neighbour", "vi": "lấy điểm gần nhất (nearest)"}
 WRONG = [
-    ({"en": "only {{ en[0] }} or {{ en[2] }}", "vi": "chỉ {{ vi[0] }} hoặc {{ vi[2] }}"}, {"en": "That is what nearest neighbour gives. An average makes new numbers.", "vi": "Đó là kết quả của nearest. Trung bình tạo ra các số mới."}),
-    ({"en": "a soft mix of {{ en[0] }} and {{ en[2] }}", "vi": "sự pha trộn mềm giữa {{ vi[0] }} và {{ vi[2] }}"}, {"en": "The numbers are names, not amounts. Half of each is the name of something else.", "vi": "Các số là tên, không phải lượng. Mỗi thứ một nửa lại là tên của thứ khác."}),
-    ({"en": "pixels without a label", "vi": "các điểm ảnh không có nhãn"}, {"en": "The rounded average is a perfectly valid label, so nothing warns you.", "vi": "Trung bình làm tròn xong là một nhãn hoàn toàn hợp lệ, nên không có gì cảnh báo bạn."}),
+    ({"en": "bilinear interpolation, then rounding", "vi": "nội suy song tuyến tính rồi làm tròn"},
+     {"en": "At a midpoint, bilinear can produce label {{ mid }} before rounding even begins.",
+      "vi": "Ở chính giữa, nội suy song tuyến tính có thể cho nhãn {{ mid }} ngay trước khi làm tròn."}),
+    ({"en": "average by pixel area, then round", "vi": "lấy trung bình theo diện tích điểm ảnh rồi làm tròn"},
+     {"en": "Two labels covering equal areas can average to {{ mid }}, even if that label is absent.",
+      "vi": "Hai nhãn chiếm diện tích bằng nhau có thể cho trung bình là {{ mid }}, dù nhãn đó không xuất hiện."}),
 ]
 WHY = {
-    "en": "$({{ lo }} + {{ hi }}) / 2 = {{ mid }}$: {{ en[1] }} where there is none. Nearest neighbour only copies, so it never invents a class.",
-    "vi": "$({{ lo }} + {{ hi }}) / 2 = {{ mid }}$: có {{ vi[1] }} ở nơi không hề có. Nearest chỉ chép, nên không bao giờ bịa ra một lớp.",
+    "en": "Nearest neighbour copies a single input label at every output position. Mixing two IDs can create a third.",
+    "vi": "Cách lấy điểm gần nhất chép một nhãn có sẵn vào mỗi vị trí đầu ra. Trộn hai mã nhãn có thể tạo ra mã thứ ba.",
 }
-HINTS = [
-    {"en": "To the resize, labels are only numbers.", "vi": "Với phép đổi cỡ, nhãn chỉ là những con số."},
-]

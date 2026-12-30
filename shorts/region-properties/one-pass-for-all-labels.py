@@ -1,30 +1,43 @@
-"""Choose updates by label to avoid rereading the entire map for every box."""
+"""Measure per-label column bounds in one pass."""
 KIND = "choice"
-SECONDS = 15
+SECONDS = 20
 SEED = "region-stats/one-pass-for-all-labels"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+
+
+def make(rng):
+    samples = rng.permutation([2, 3, 5]).tolist()
+    return {"columns": [samples[0], 4, samples[1], 1, samples[2]], "sample": samples, "right": "min(lo[k], x), max(hi[k], x)",
+            "wrong": ["min(lo[k], x), x", "x, max(hi[k], x)", "min(lo[k], x), max(lo[k], x)"]}
+
+
+def check(p):
+    from itertools import permutations
+
+    valid = []
+    for code in [p["right"], *p["wrong"]]:
+        outcomes = []
+        for order in permutations(p["sample"]):
+            lo, hi = [0, 99, 99], [0, -1, -1]
+            for k, x in zip([1, 2, 1, 2, 1], [order[0], 4, order[1], 1, order[2]]):
+                lo[k], hi[k] = eval(code, {"lo": lo, "hi": hi, "k": k, "x": x})
+            outcomes.append((lo, hi))
+        if all(result == ([0, 2, 1], [0, 5, 4]) for result in outcomes):
+            valid.append(code)
+    assert valid == [p["right"]]
+
 
 ASK = {
-    "en": "A label map marks 20 regions: every pixel of a region holds its label. You need the bounding box of each label. Your code scans every pixel once for each label. Which change finds all 20 boxes in a single scan?",
-    "vi": "Bản đồ nhãn đánh dấu 20 vùng: mọi điểm ảnh của một vùng mang nhãn của vùng đó. Bạn cần tìm hộp bao của từng nhãn. Đoạn mã hiện quét hết ảnh một lần cho mỗi nhãn. Đổi thế nào để chỉ quét một lần mà tìm được cả 20 hộp?",
+    "en": "A scan sees labels `k = [1, 2, 1, 2, 1]` at columns `x = {{ columns }}`. Which update keeps each label's left and right bounds in any scan order? Initially `lo` is large and `hi` is −1.",
+    "vi": "Một lượt quét đọc các nhãn `k = [1, 2, 1, 2, 1]` lần lượt tại các cột `x = {{ columns }}`. Cập nhật thế nào để có đúng biên trái và phải của hộp với mọi thứ tự quét? Ban đầu `lo` rất lớn, còn `hi` bằng −1.",
 }
-RIGHT = {"en": "At each pixel, update the bounds for its label.",
-         "vi": "Tại mỗi điểm ảnh, cập nhật các biên của nhãn ở điểm đó."}
+RIGHT = "`lo[k], hi[k] = {{ right }}`"
 WRONG = [
-    ({"en": "For each label, find its first pixel and stop.",
-      "vi": "Với mỗi nhãn, tìm điểm ảnh đầu tiên rồi dừng."},
-     {"en": "A later pixel of the same label may extend the box.",
-      "vi": "Một điểm cùng nhãn xuất hiện sau có thể làm hộp rộng thêm."}),
-    ({"en": "At each pixel with a label, update one shared box.",
-      "vi": "Tại mỗi điểm ảnh có nhãn, cập nhật một hộp chung."},
-     {"en": "One scan is enough for that, but the shared box surrounds all the labels together.",
-      "vi": "Chỉ cần quét một lần, nhưng hộp chung đó bao lấy mọi nhãn cùng lúc."}),
+    ("`lo[k], hi[k] = {{ wrong[0] }}`", {"en": "The last pixel can overwrite a larger right bound.", "vi": "Điểm ảnh cuối có thể ghi đè lên một biên phải lớn hơn."}),
+    ("`lo[k], hi[k] = {{ wrong[1] }}`", {"en": "The last pixel can overwrite a smaller left bound.", "vi": "Điểm ảnh cuối có thể ghi đè lên một biên trái nhỏ hơn."}),
+    ("`lo[k], hi[k] = {{ wrong[2] }}`", {"en": "The right update ignores the old right bound and can lose a larger column.", "vi": "Lệnh cập nhật biên phải bỏ qua biên phải cũ, nên có thể làm mất một chỉ số cột lớn hơn."}),
 ]
 WHY = {
-    "en": "Keep 20 boxes. A pixel of label 7 updates box 7 alone, so one scan fills all 20 boxes.",
-    "vi": "Giữ riêng 20 hộp. Một điểm nhãn 7 chỉ cập nhật hộp của nhãn 7, nên một lượt quét đủ để tìm cả 20 hộp.",
+    "en": "Each label needs both of its running extremes. Update its left bound with the smaller column and its right bound with the larger one.",
+    "vi": "Với mỗi nhãn, cần giữ cả hai biên đã tìm được. Cập nhật biên trái bằng cột nhỏ hơn, và biên phải bằng cột lớn hơn.",
 }
-HINTS = [
-    {"en": "What does each pixel already tell you?", "vi": "Mỗi điểm ảnh cho biết sẵn điều gì?"},
-]

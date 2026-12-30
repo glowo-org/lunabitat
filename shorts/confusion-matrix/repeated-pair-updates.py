@@ -1,50 +1,42 @@
-"""Repeated class pairs need one count for every occurrence."""
+"""Find the off-diagonal confusion count that gets the largest update."""
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["grouped-reductions"]
 
 
 def make(rng):
-    old = int(rng.integers(2, 6))
-    added = int(rng.choice([n for n in range(2, 6) if n != old + 1]))
-    i = int(rng.integers(2))
-    return {"old": old, "added": added, "i": i, "j": 1 - i,
-            "answer": old + added, "once": old + 1}
+    i, j, k = rng.permutation(3).tolist()
+    added = int(rng.integers(2, 4))
+    pairs = [(i, j)] * added + [(j, i), (i, i), (k, j)]
+    order = rng.permutation(len(pairs))
+    truth, pred = zip(*(pairs[t] for t in order))
+    return {"truth": truth, "pred": pred, "i": i, "j": j, "added": added,
+            "wrong_count": pairs.count((j, i))}
 
 
 def check(p):
     import numpy as np
 
-    matrix = np.zeros((2, 2), dtype=int)
-    matrix[p["i"], p["j"]] = p["old"]
-    truth = np.full(p["added"], p["i"])
-    pred = np.full(p["added"], p["j"])
-    np.add.at(matrix, (truth, pred), 1)
-    assert matrix[p["i"], p["j"]] == p["answer"]
-
-    buffered = matrix.copy()
-    buffered[p["i"], p["j"]] = p["old"]
-    buffered[truth, pred] += 1
-    assert buffered[p["i"], p["j"]] == p["once"] != p["added"]
+    encoded = 3 * np.array(p["truth"]) + np.array(p["pred"])
+    m = np.bincount(encoded, minlength=9).reshape(3, 3)
+    np.fill_diagonal(m, 0)
+    best = np.argwhere(m == m.max()).tolist()
+    assert best == [[p["i"], p["j"]]]
+    assert m[p["i"], p["j"]] == p["added"]
+    assert m[p["j"], p["i"]] == p["wrong_count"]
 
 
 ASK = {
-    "en": "$M[{{ i }},{{ j }}]$ already holds {{ old }}. Each of {{ added }} new pixels has true class {{ i }} and predicted class {{ j }}. What does `np.add.at(M, (truth, pred), 1)` leave in that entry?",
-    "vi": "$M[{{ i }},{{ j }}]$ đang bằng {{ old }}. Cả {{ added }} điểm ảnh mới đều có lớp thật {{ i }} và lớp dự đoán {{ j }}. Sau `np.add.at(M, (truth, pred), 1)`, ô đó bằng bao nhiêu?",
+    "en": "Add these pixels to a confusion matrix, with true classes on rows. True labels: `{{ truth | join(', ') }}`. Predicted labels in the same order: `{{ pred | join(', ') }}`. Which off-diagonal entry increases most, and by how much?",
+    "vi": "Thêm các điểm ảnh sau vào ma trận nhầm lẫn, với nhãn thật theo hàng. Nhãn thật: `{{ truth | join(', ') }}`. Nhãn dự đoán theo cùng thứ tự: `{{ pred | join(', ') }}`. Ô nào ngoài đường chéo tăng nhiều nhất, và tăng bao nhiêu?",
 }
-RIGHT = "{{ answer }}"
+RIGHT = "$M[{{ i }},{{ j }}]$: +{{ added }}"
 WRONG = [
-    ("{{ once }}", {"en": "`np.add.at` adds again at a repeated index instead of updating it only once.",
-                    "vi": "`np.add.at` cứ gặp lại một chỉ số thì cộng thêm, không gộp thành một lần cập nhật."}),
-    ("{{ added }}", {"en": "The increments are added to the old count, which was {{ old }}.",
-                     "vi": "Các lượt cộng thêm dồn vào số đếm cũ là {{ old }}."}),
+    ("$M[{{ j }},{{ i }}]$: +{{ added }}", {"en": "This swaps true and predicted labels. The repeated mistake has true class {{ i }}.", "vi": "Cách này đổi chỗ nhãn thật và nhãn dự đoán. Lỗi lặp lại có nhãn thật là {{ i }}."}),
+    ("$M[{{ i }},{{ j }}]$: +1", {"en": "Every pixel contributes, even when several pixels make the same mistake.", "vi": "Mỗi điểm ảnh đều được tính, kể cả khi nhiều điểm ảnh cùng bị nhầm theo một cách."}),
+    ("$M[{{ j }},{{ i }}]$: +1", {"en": "This cell does increase by 1, but the reverse mistake occurs more often.", "vi": "Ô này đúng là tăng 1, nhưng lỗi theo chiều ngược lại xảy ra nhiều hơn."}),
 ]
 WHY = {
-    "en": "All {{ added }} index pairs point to $M[{{ i }},{{ j }}]$. Each adds 1, taking it from {{ old }} to {{ answer }}.",
-    "vi": "Cả {{ added }} cặp chỉ số đều trỏ vào $M[{{ i }},{{ j }}]$. Mỗi cặp cộng 1, nên ô đó tăng từ {{ old }} lên {{ answer }}.",
+    "en": "{{ added }} pixels of true class {{ i }} were predicted as {{ j }}. They all add to row {{ i }}, column {{ j }}.",
+    "vi": "Có {{ added }} điểm ảnh mang nhãn thật {{ i }} được dự đoán thành {{ j }}. Tất cả cùng được cộng vào hàng {{ i }}, cột {{ j }}.",
 }
-HINTS = [
-    {"en": "Why `np.add.at` and not `M[truth, pred] += 1`?", "vi": "Sao lại dùng `np.add.at` mà không viết `M[truth, pred] += 1`?"},
-]

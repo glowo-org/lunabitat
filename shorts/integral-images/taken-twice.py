@@ -5,7 +5,6 @@ KIND = "choice"
 SECONDS = 20
 SEED = "integral-image/taken-twice"
 COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
 
 COUNT = 8
 
@@ -42,8 +41,8 @@ def figures(p, lang):
 
 
 ASK = {
-    "en": "$S$ is the integral image of `image`. For the sum of the outlined window, `image[y0:y1, x0:x1]`, you take $S[y_1, x_1]$ and subtract $S[y_0, x_1]$ and $S[y_1, x_0]$. Which part has then been subtracted twice?",
-    "vi": "$S$ là ảnh tích phân của `image`. Để có tổng của cửa sổ được viền, `image[y0:y1, x0:x1]`, bạn lấy $S[y_1, x_1]$ rồi trừ $S[y_0, x_1]$ và $S[y_1, x_0]$. Phần nào đã bị trừ hai lần?",
+    "en": "$S$ is the integral image with an extra zero row at the top and column at the left. For the sum of the purple window, `image[y0:y1, x0:x1]`, you take $S[y_1, x_1]$ and subtract $S[y_0, x_1]$ and $S[y_1, x_0]$. Which orange block was subtracted twice?",
+    "vi": "$S$ là ảnh tích phân có thêm một hàng 0 ở trên cùng và một cột 0 ở bên trái. Để tính tổng trong cửa sổ viền tím, `image[y0:y1, x0:x1]`, bạn lấy $S[y_1, x_1]$ rồi trừ $S[y_0, x_1]$ và $S[y_1, x_0]$. Khối màu cam nào bị trừ hai lần?",
 }
 RIGHT = "![](figure:b0)"
 WRONG = [
@@ -55,7 +54,3 @@ WHY = {
     "en": "Both start at the top left corner of the image, so both contain the block above and to the left of the window. That is why $S[y_0, x_0]$ is added back.",
     "vi": "Cả hai đều bắt đầu từ góc trên bên trái của ảnh, nên đều chứa khối nằm phía trên bên trái cửa sổ. Vì vậy phải cộng $S[y_0, x_0]$ trở lại.",
 }
-HINTS = [
-    {"en": "Every $S[y, x]$ starts at which corner?", "vi": "Mọi $S[y, x]$ đều bắt đầu từ góc nào?"},
-    {"en": "Draw both blocks: where do they overlap?", "vi": "Vẽ cả hai khối: chúng chồng lên nhau ở đâu?"},
-]

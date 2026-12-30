@@ -1,38 +1,43 @@
-"""Keep both box axes when taking the largest coordinate gap for each pair."""
+"""Find the coordinate axis of a pairwise broadcast."""
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+
+EXPRESSIONS = [
+    ("a.T[:, :, None]", "b.T[:, None, :]"),
+    ("a[:, :, None]", "b.T[None, :, :]"),
+    ("a[:, None, :]", "b[None, :, :]"),
+]
 
 
 def make(rng):
-    sizes = rng.choice([2, 3, 5, 6, 7], 2, replace=False).tolist()
     axis = int(rng.integers(3))
-    sizes.insert(axis, 4)
-    return {"shape": sizes, "axis": axis, "wrong": [i for i in range(3) if i != axis]}
+    n, m = rng.choice([3, 4, 5], size=2, replace=False).tolist()
+    a, b = EXPRESSIONS[axis]
+    return {"n": n, "m": m, "a": a, "b": b, "axis": axis,
+            "wrong": [i for i in range(3) if i != axis]}
 
 
 def check(p):
     import numpy as np
 
-    gaps = np.ones(p["shape"]) * np.arange(20, 24).reshape([4 if n == 4 else 1 for n in p["shape"]])
-    good = [i for i in range(3) if (gaps.max(axis=i) == 23).all()]
-    assert good == [p["axis"]]
+    rng = np.random.default_rng(5)
+    a, b = rng.integers(0, 10, (p["n"], 4)), rng.integers(0, 10, (p["m"], 4))
+    d = np.abs(eval(p["a"], {"a": a}) - eval(p["b"], {"b": b}))
+    expected = np.array([[max(abs(x - y)) for y in b] for x in a])
+    assert [i for i in range(3) if np.array_equal(d.max(axis=i), expected)] == [p["axis"]]
 
 
 ASK = {
-    "en": "An array of shape `({{ shape | join(', ') }})` holds four coordinate gaps for each pair of boxes from two lists. To get the largest gap of each pair, along which axis do you take `max`, counting from 0?",
-    "vi": "Mảng kích thước `({{ shape | join(', ') }})` chứa bốn độ chênh toạ độ cho mỗi cặp hộp lấy từ hai danh sách. Muốn có độ chênh lớn nhất của mỗi cặp thì lấy `max` theo trục nào, đếm từ 0?",
+    "en": "`a` and `b` hold {{ n }} and {{ m }} boxes, one row of four coordinates per box. Let `d = abs({{ a }} - {{ b }})`. Which axis should `d.max` use for the largest coordinate gap in each pair?",
+    "vi": "`a` và `b` lần lượt chứa {{ n }} và {{ m }} hộp, mỗi hộp là một hàng có bốn tọa độ. Đặt `d = abs({{ a }} - {{ b }})`. Lấy `d.max` theo trục nào để có chênh lệch tọa độ lớn nhất của từng cặp?",
 }
 RIGHT = "`axis={{ axis }}`"
 WRONG = [
-    ("`axis={{ wrong[0] }}`", {"en": "This takes a maximum across boxes in one list, mixing different pairs.", "vi": "Cách này lấy giá trị lớn nhất qua các hộp trong một danh sách, làm lẫn các cặp."}),
-    ("`axis={{ wrong[1] }}`", {"en": "This takes a maximum across boxes in the other list, mixing different pairs.", "vi": "Cách này lấy giá trị lớn nhất qua các hộp trong danh sách còn lại, làm lẫn các cặp."}),
+    ("`axis={{ wrong[0] }}`", {"en": "This combines different boxes in `a`.", "vi": "Trục này gộp các hộp khác nhau trong `a`."}),
+    ("`axis={{ wrong[1] }}`", {"en": "This combines different boxes in `b`.", "vi": "Trục này gộp các hộp khác nhau trong `b`."}),
 ]
 WHY = {
-    "en": "Axis {{ axis }} of `({{ shape | join(', ') }})` has length 4. Taking its maximum leaves one gap for every pair of boxes.",
-    "vi": "Trục {{ axis }} của mảng `({{ shape | join(', ') }})` dài 4. Lấy giá trị lớn nhất theo trục đó thì mỗi cặp hộp còn một độ chênh.",
+    "en": "The existing coordinate axis meets the coordinate axis from the other array at axis {{ axis }}. The two other axes index boxes.",
+    "vi": "Hai trục tọa độ ban đầu gặp nhau ở trục {{ axis }}. Hai trục còn lại dùng để chọn hộp.",
 }
-HINTS = [
-    {"en": "After `max`, which axis should be gone?", "vi": "Sau `max`, trục nào phải biến mất?"},
-]

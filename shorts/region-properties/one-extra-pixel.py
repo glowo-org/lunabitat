@@ -1,49 +1,44 @@
-"""Find exactly which box bounds move when a label gains a pixel."""
-KIND = "multi"
+"""Merge two labels' tight bounding boxes."""
+KIND = "choice"
 SECONDS = 20
 SEED = "region-stats/one-extra-pixel"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
 
 
 def make(rng):
-    x0, y0 = rng.integers(2, 5, size=2).tolist()
-    x1, y1 = x0 + 2, y0 + 2
-    left, top = rng.integers(0, 2, size=2).tolist()
-    x = x0 - 1 if left else x1 + 1
-    y = y0 - 1 if top else y1 + 1
-    return {"box": [x0, y0, x1, y1], "x": x, "y": y,
-            "x_change": "x_0" if x < x0 else "x_1", "x_stay": "x_1" if x < x0 else "x_0",
-            "y_change": "y_0" if y < y0 else "y_1", "y_stay": "y_1" if y < y0 else "y_0"}
+    x, y = rng.integers(0, 5, size=2).tolist()
+    a, b = [x, y + 1, x + 2, y + 3], [x + 1, y, x + 3, y + 2]
+    if rng.integers(2):
+        a, b = b, a
+    box = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
+    return {"a": a, "b": b, "box": box, "overlap": [x + 1, y + 1, x + 2, y + 2],
+            "wrong_low": [*a[:2], *box[2:]], "wrong_high": [*box[:2], *b[2:]]}
 
 
 def check(p):
-    import numpy as np
+    from itertools import product
 
-    x0, y0, x1, y1 = p["box"]
-    points = np.array([[x0, y0], [x1, y1], [p["x"], p["y"]]])
-    new = [*points.min(axis=0), *points.max(axis=0)]
-    names = ("x_0", "y_0", "x_1", "y_1")
-    changed = {k for k, a, b in zip(names, p["box"], new) if a != b}
-    assert changed == {p["x_change"], p["y_change"]}
-    assert set(names) - changed == {p["x_stay"], p["y_stay"]}
+    def pixels(box):
+        x0, y0, x1, y1 = box
+        return set(product(range(x0, x1 + 1), range(y0, y1 + 1)))
+
+    both = pixels(p["a"]) | pixels(p["b"])
+    options = [p["box"], p["overlap"], p["wrong_low"], p["wrong_high"]]
+    assert [box for box in options if pixels(box) >= both] == [p["box"]]
+    assert pixels(p["overlap"]) == pixels(p["a"]) & pixels(p["b"])
 
 
 ASK = {
-    "en": "In a label map, the bounding box of one label goes from column $x_0 = {{ box[0] }}$ to column $x_1 = {{ box[2] }}$ and from row $y_0 = {{ box[1] }}$ to row $y_1 = {{ box[3] }}$, both ends included. Add a pixel of that label at column {{ x }}, row {{ y }}. Which bounds change? Tick all.",
-    "vi": "Trên bản đồ nhãn, hộp bao của một nhãn đi từ cột $x_0 = {{ box[0] }}$ đến cột $x_1 = {{ box[2] }}$ và từ hàng $y_0 = {{ box[1] }}$ đến hàng $y_1 = {{ box[3] }}$, kể cả hai đầu. Thêm một điểm ảnh cùng nhãn ở cột {{ x }}, hàng {{ y }}. Những biên nào thay đổi? Chọn tất cả.",
+    "en": "Two regions have tight boxes $[{{ a | join(', ') }}]$ and $[{{ b | join(', ') }}]$. Merge the regions. What is the new tight box? Use $[x_0,y_0,x_1,y_1]$ with both ends included.",
+    "vi": "Hai vùng có hộp bao sát lần lượt là $[{{ a | join(', ') }}]$ và $[{{ b | join(', ') }}]$. Gộp hai vùng lại thì hộp bao sát mới là gì? Dùng $[x_0,y_0,x_1,y_1]$, tính cả hai đầu.",
 }
-RIGHT = ["${{ x_change }}$", "${{ y_change }}$"]
+RIGHT = "$[{{ box | join(', ') }}]$"
 WRONG = [
-    ("${{ x_stay }}$", {"en": "Column {{ x }} extends the box at ${{ x_change }}$ only.",
-                        "vi": "Cột {{ x }} chỉ nới hộp ở biên ${{ x_change }}$."}),
-    ("${{ y_stay }}$", {"en": "Row {{ y }} extends the box at ${{ y_change }}$ only.",
-                        "vi": "Hàng {{ y }} chỉ nới hộp ở biên ${{ y_change }}$."}),
+    ("$[{{ overlap | join(', ') }}]$", {"en": "This gives only the overlap of the two boxes.", "vi": "Đây chỉ là phần giao của hai hộp."}),
+    ("$[{{ wrong_low | join(', ') }}]$", {"en": "Keeping the first top-left corner clips part of the second region.", "vi": "Giữ góc trên bên trái của hộp thứ nhất sẽ cắt mất một phần vùng thứ hai."}),
+    ("$[{{ wrong_high | join(', ') }}]$", {"en": "Keeping the second bottom-right corner clips part of the first region.", "vi": "Giữ góc dưới bên phải của hộp thứ hai sẽ cắt mất một phần vùng thứ nhất."}),
 ]
 WHY = {
-    "en": "Column {{ x }} is outside {{ box[0] }}–{{ box[2] }} and becomes ${{ x_change }}$. Row {{ y }} is outside {{ box[1] }}–{{ box[3] }} and becomes ${{ y_change }}$.",
-    "vi": "Cột {{ x }} nằm ngoài khoảng {{ box[0] }}–{{ box[2] }} nên thành biên ${{ x_change }}$. Hàng {{ y }} nằm ngoài khoảng {{ box[1] }}–{{ box[3] }} nên thành biên ${{ y_change }}$.",
+    "en": "Take the smaller left and top bounds and the larger right and bottom bounds. That gives $[{{ box | join(', ') }}]$.",
+    "vi": "Lấy biên trái và biên trên nhỏ hơn, rồi lấy biên phải và biên dưới lớn hơn. Ta được $[{{ box | join(', ') }}]$.",
 }
-HINTS = [
-    {"en": "Column, then row: outside on which side?", "vi": "Xét cột, rồi hàng: điểm mới vượt ra phía nào?"},
-]

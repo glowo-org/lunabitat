@@ -2,7 +2,6 @@
 KIND = "multi"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
 COUNT = 10
 
 
@@ -28,8 +27,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Two small images are kept as vectors $q$ and $c$ of their pixel values. More light makes every value in {% if both %}both{% else %}$c${% endif %} {{ k | num }} times as large{% if not both %}; $q$ stays as it was{% endif %}. Which numbers are always multiplied by exactly {{ k | num }}? Tick all.",
-    "vi": "Hai ảnh nhỏ được lưu thành hai vectơ $q$ và $c$, mỗi phần tử là giá trị của một điểm ảnh. Ánh sáng mạnh hơn làm mọi phần tử của {% if both %}cả hai vectơ{% else %}$c${% endif %} lớn gấp {{ k | num }} lần{% if not both %}, còn $q$ giữ nguyên{% endif %}. Những số nào luôn bằng đúng {{ k | num }} lần số cũ? Chọn tất cả.",
+    "en": "Two small images give nonzero vectors $q$ and $c$ of pixel values. More light makes every value in {% if both %}both{% else %}$c${% endif %} {{ k | num }} times as large{% if not both %}; $q$ stays as it was{% endif %}. Which numbers are always multiplied by exactly {{ k | num }}? Tick all.",
+    "vi": "Hai ảnh nhỏ cho hai vectơ khác 0 $q$ và $c$, mỗi phần tử là giá trị của một điểm ảnh. Ánh sáng mạnh hơn làm mọi phần tử của {% if both %}cả hai vectơ{% else %}$c${% endif %} lớn gấp {{ k | num }} lần{% if not both %}, còn $q$ giữ nguyên{% endif %}. Những số nào luôn bằng đúng {{ k | num }} lần số cũ? Chọn tất cả.",
 }
 RIGHT = ["${{ once }}$", "$\\lVert c \\rVert$"]
 WRONG = [
@@ -43,7 +42,3 @@ WHY = {
     "en": "{% if both %}The factor {{ k | num }} comes out of a length or a distance once, and out of $q \\cdot c$ twice.{% else %}The factor {{ k | num }} comes out of $q \\cdot c$ once and out of $\\lVert c \\rVert$ once.{% endif %} The cosine is $q \\cdot c$ divided by both lengths, so there {% if both %}all of them cancel{% else %}the two cancel{% endif %}: it does not depend on the light.",
     "vi": "{% if both %}Hệ số {{ k | num }} đưa ra ngoài được một lần từ độ dài hay khoảng cách, và hai lần từ $q \\cdot c$.{% else %}Hệ số {{ k | num }} xuất hiện một lần trong $q \\cdot c$ và một lần trong $\\lVert c \\rVert$.{% endif %} Cosin bằng $q \\cdot c$ chia cho cả hai độ dài, nên {% if both %}các hệ số đó triệt tiêu hết{% else %}hai hệ số đó triệt tiêu nhau{% endif %}: cosin không phụ thuộc vào ánh sáng.",
 }
-HINTS = [
-    {"en": "Count the factors of {{ k | num }} inside each formula.", "vi": "Đếm số thừa số {{ k | num }} trong mỗi công thức."},
-    {"en": "Picture {% if both %}both arrows{% else %}only the arrow $c${% endif %} stretched: what about the angle, the gap between tips?", "vi": "Hình dung {% if both %}cả hai mũi tên{% else %}riêng mũi tên $c${% endif %} dài ra: góc thế nào, khoảng hở giữa hai đầu thế nào?"},
-]

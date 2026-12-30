@@ -1,42 +1,48 @@
-"""Count whole-slice additions rather than individual pixel additions."""
-KIND = "number"
-SECONDS = 15
+"""Size the running sum for shifted slices over valid strided windows."""
+KIND = "choice"
+SECONDS = 25
 SEED = "shifted-slices/how-many-slice-adds"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
 
 
 def make(rng):
-    k = int(rng.choice([3, 5, 7, 9]))
-    h, w = rng.choice(range(10, 15), 2, replace=False).tolist()
-    return {"k": k, "h": h, "w": w, "answer": k ** 2, "pixels": h * w}
+    s = int(rng.integers(2, 4))
+    h, w = rng.choice([6, 8, 10], 2, replace=False).tolist()
+    k = 3
+    shape = ((h - k) // s + 1, (w - k) // s + 1)
+    return {"h": h, "w": w, "s": s, "shape": shape,
+            "unit": (h - k + 1, w - k + 1), "taps": (k, k, *shape)}
 
 
 def check(p):
     import numpy as np
+    from numpy.lib.stride_tricks import sliding_window_view
 
-    k, h, w = p["k"], p["h"], p["w"]
-    image, kernel = np.arange(h * w).reshape(h, w) % 11, np.arange(1, k * k + 1).reshape(k, k)
-    pad = np.pad(image, k // 2)
-    slices = [kernel[dy, dx] * pad[dy:dy + h, dx:dx + w] for dy in range(k) for dx in range(k)]
-    windows = np.lib.stride_tricks.sliding_window_view(pad, (k, k))
-    assert np.array_equal(sum(slices), (windows * kernel).sum((2, 3)))
-    assert len(slices) == p["answer"] and len({p["answer"], k, p["pixels"]}) == 3
+    image = np.arange(p["h"] * p["w"]).reshape(p["h"], p["w"])
+    windows = sliding_window_view(image, (3, 3))[::p["s"], ::p["s"]]
+    expected = windows.sum(axis=(2, 3))
+    assert p["shape"] == list(expected.shape)
+    assert all(p[name] != list(expected.shape) for name in ("unit", "taps"))
+
+    h, w = p["shape"]
+    s = p["s"]
+    acc = np.zeros(p["shape"], dtype=int)
+    for y, x in np.ndindex(3, 3):
+        acc += image[y:y + s * h:s, x:x + s * w:s]
+    assert np.array_equal(acc, expected)
 
 
 ASK = {
-    "en": "The code filters an image of shape {{ h }} × {{ w }} with a {{ k }} × {{ k }} kernel without zeros. It does not loop over pixels: it adds up shifted slices, each as large as the image, times one weight. How many slices does it add?",
-    "vi": "Đoạn mã lọc ảnh {{ h }} × {{ w }} bằng kernel {{ k }} × {{ k }} không có ô nào bằng 0. Nó không lặp qua từng điểm ảnh mà cộng các lát cắt lệch, mỗi lát cắt to bằng cả ảnh và nhân với một trọng số. Có bao nhiêu lát cắt được cộng?",
+    "en": "Sum each full 3 × 3 window of a {{ h }} × {{ w }} image with stride {{ s }}. The loop adds one slice to `acc` for each offset inside the window. What shape should `acc` have to hold the sums?",
+    "vi": "Tính tổng cho từng cửa sổ 3 × 3 nằm trọn trong ảnh {{ h }} × {{ w }}, với bước trượt {{ s }}. Đoạn mã lặp qua các vị trí bên trong cửa sổ, mỗi lượt cộng một lát cắt vào `acc`. `acc` cần có kích thước nào để khi vòng lặp kết thúc, nó chính là kết quả?",
 }
-ANSWER = "answer"
-SLIPS = [
-    ("k", {"en": "That counts only one row or column of the kernel.", "vi": "Đó mới là số ô trong một hàng hoặc một cột của kernel."}),
-    ("pixels", {"en": "That counts image pixels. Each addition works on a whole slice and corresponds to one kernel entry.", "vi": "Đó là số điểm ảnh. Mỗi phép cộng xử lý cả một lát cắt và ứng với một ô của kernel."}),
+RIGHT = "`({{ shape | join(', ') }})`"
+WRONG = [
+    ("`({{ unit | join(', ') }})`", {"en": "This gives each start a slot as if the stride were 1.", "vi": "Cách này dành một ô cho mỗi vị trí bắt đầu như khi bước trượt bằng 1."}),
+    ("`({{ taps | join(', ') }})`", {"en": "This saves a separate slice for every position inside a window. A running sum combines them as it goes.", "vi": "Cách này dành một lát cắt riêng cho từng vị trí trong cửa sổ. Mảng tổng gộp chúng ngay sau mỗi lượt."}),
+    ("`({{ h }}, {{ w }})`", {"en": "This gives each input pixel a slot even where no window starts.", "vi": "Cách này dành một ô cho mỗi điểm ảnh đầu vào, kể cả chỗ không có cửa sổ bắt đầu."}),
 ]
 WHY = {
-    "en": "Each kernel entry has its own slice, so the code adds {{ k }} × {{ k }} = {{ answer }} slices. The size of the image does not matter.",
-    "vi": "Mỗi ô của kernel có một lát cắt riêng, nên đoạn mã cộng {{ k }} × {{ k }} = {{ answer }} lát cắt. Kích thước của ảnh không ảnh hưởng.",
+    "en": "At each offset the slice has one value per window start. The full windows at stride {{ s }} give a grid of shape `({{ shape | join(', ') }})`, so the sum has that shape too.",
+    "vi": "Ở mỗi vị trí trong cửa sổ, lát cắt có một giá trị cho mỗi cửa sổ. Với bước trượt {{ s }}, các cửa sổ trọn vẹn tạo thành lưới `({{ shape | join(', ') }})`, nên mảng tổng cũng có kích thước đó.",
 }
-HINTS = [
-    {"en": "What does the loop walk over?", "vi": "Vòng lặp đi qua những gì?"},
-]

@@ -1,9 +1,9 @@
-"""Opening or closing for a given flaw in a mask."""
+"""Choose an operation that reaches the pictured target mask."""
+from draw import bitmap
 KIND = "choice"
 SECONDS = 15
 SEED = "morphology/which-tool"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
 COUNT = 6
 # two black pixels along the border, where a closing sees less; the mask as it should be ("#" white), and the flaw: white pixels too many, or black ones where white belongs
 BLOCK = ["..................", "..................", "...########.......", "...########.......", "...########.......", "...########.......", "...########.......", "...########.......", "..................", ".................."]
@@ -39,10 +39,16 @@ def check(p):
     assert [k for k, v in out.items() if v == good] == ["opening" if p["opening"] else "closing"]
 
 
+def figures(p, lang):
+    before, target = ("Start", "Target") if lang == "en" else ("Ban đầu", "Kết quả cần có")
+    return {"a": bitmap(p["bad"], cell=12, title=before),
+            "b": bitmap(p["good"], cell=12, title=target)}
+
+
 OPEN, CLOSE = {"en": "opening", "vi": "phép mở (opening)"}, {"en": "closing", "vi": "phép đóng (closing)"}
 ASK = {
-    "en": "Your mask (white objects on black) has {{ en }}. Which one operation with a $3 \\times 3$ square removes the flaw and leaves everything else as it is?",
-    "vi": "Mask của bạn (vật trắng trên nền đen) có {{ vi }}. Phép nào, với hình vuông $3 \\times 3$, xoá được lỗi đó mà giữ nguyên mọi thứ khác?",
+    "en": "Which operation with a $3 \\times 3$ square turns the first mask into the second?\n\n![](figure:a) ![](figure:b)",
+    "vi": "Dùng phép nào với hình vuông $3 \\times 3$ để biến mask thứ nhất thành mask thứ hai?\n\n![](figure:a) ![](figure:b)",
 }
 RIGHT = {lang: "{% if opening %}" + OPEN[lang] + "{% else %}" + CLOSE[lang] + "{% endif %}" for lang in OPEN}
 WRONG = [
@@ -52,10 +58,6 @@ WRONG = [
     ({"en": "dilation", "vi": "phép giãn (dilation)"}, {"en": "{% if opening %}It adds white, and makes this flaw larger.{% else %}It removes the flaw, but the objects grow too.{% endif %}", "vi": "{% if opening %}Nó thêm trắng, nên làm lỗi này to thêm.{% else %}Nó xoá được lỗi, nhưng các vật cũng to ra.{% endif %}"}),
 ]
 WHY = {
-    "en": "{% if opening %}Opening is erosion, then dilation. The thin white parts vanish in the first step. The second gives the rest its size back.{% else %}Closing is dilation, then erosion. The thin black parts fill up in the first step. The second gives the objects their size back.{% endif %}",
-    "vi": "{% if opening %}Phép mở là co rồi giãn. Phần trắng mảnh biến mất ở bước đầu. Bước sau trả lại kích thước cho phần còn lại.{% else %}Phép đóng là giãn rồi co. Phần đen mảnh được lấp ở bước đầu. Bước sau trả lại kích thước cho các vật.{% endif %}",
+    "en": "{% if opening %}Opening is erosion, then dilation. The thin white parts vanish in the first step. The dilation restores the solid blocks in this mask.{% else %}Closing is dilation, then erosion. The thin black parts fill up in the first step. The erosion then removes the extra outer layer in this mask.{% endif %}",
+    "vi": "{% if opening %}Phép mở là co rồi giãn. Phần trắng mảnh biến mất ở bước đầu. Bước giãn phục hồi các khối đặc trong mask này.{% else %}Phép đóng là giãn rồi co. Phần đen mảnh được lấp ở bước đầu. Bước co bỏ lớp trắng vừa nở thêm ở bên ngoài mask này.{% endif %}",
 }
-HINTS = [
-    {"en": "Is the flaw extra white, or missing white?", "vi": "Lỗi này là thừa trắng hay thiếu trắng?"},
-    {"en": "Which operations leave the size of the objects alone?", "vi": "Phép nào không làm các vật đổi kích thước?"},
-]

@@ -1,39 +1,40 @@
-"""Count the real pixels of a clipped window along a side."""
-KIND = "number"
+"""Compare edge means with clipped and fixed-size windows."""
+KIND = "choice"
 SECONDS = 20
 SEED = "border-handling/count-at-a-side"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
 
 
 def make(rng):
-    r = int(rng.integers(1, 7))
-    return {"k": 2 * r + 1, "answer": (r + 1) * (2 * r + 1),
-            "whole": (2 * r + 1) ** 2, "below": r * (2 * r + 1)}
+    radius = int(rng.integers(1, 3))
+    side = 2 * radius + 1
+    level = side * int(rng.integers(1, 4))
+    padded = (radius + 1) * level // side
+    return {"side": side, "radius": radius, "level": level, "padded": padded}
 
 
 def check(p):
-    k = p["k"]
-    r = (k - 1) // 2
-    image = {(y, x) for y in range(k + 2) for x in range(k + 2)}
-    window = {(y, x) for y in range(-r, r + 1) for x in range(1, k + 1)}
-    assert len(window & image) == p["answer"]
+    import numpy as np
+
+    image = np.full((9, 9), p["level"])
+    r = p["radius"]
+    clipped = image[:r + 1, 4 - r:5 + r].mean()
+    padded = np.pad(image, r)[:p["side"], 4:4 + p["side"]].mean()
+    assert [clipped, padded] == [p["level"], p["padded"]]
+    assert clipped != padded
 
 
 ASK = {
-    "en": "{{ 'An' if k == 11 else 'A' }} {{ k }} by {{ k }} window is centred on a pixel in the top row. It sticks out of the image only at the top. How many of its positions are inside the image?",
-    "vi": "Cửa sổ {{ k }} × {{ k }} có tâm ở một điểm ảnh trên hàng đầu và chỉ thò ra ngoài ảnh ở phía trên. Có bao nhiêu vị trí trong cửa sổ nằm trong ảnh?",
+    "en": "Every pixel is {{ level }}. A {{ side }} × {{ side }} box filter is centred on the top row, away from the corners. Filter A clips the window. Filter B keeps its size with zero padding. What are the two outputs, A then B?",
+    "vi": "Mọi điểm ảnh đều bằng {{ level }}. Đặt tâm bộ lọc hộp {{ side }} × {{ side }} ở hàng trên cùng, cách xa hai góc. A cắt cửa sổ theo biên ảnh. B đệm số 0 để giữ nguyên kích thước cửa sổ. Kết quả của A rồi B là bao nhiêu?",
 }
-ANSWER = "answer"
-SLIPS = [
-    ("whole", {"en": "That is the whole window. Its rows above the centre row are outside the image.", "vi": "Đó là cả cửa sổ. Các hàng phía trên hàng giữa nằm ngoài ảnh."}),
-    ("below", {"en": "That leaves out the centre row, which lies on the top row of the image.", "vi": "Như vậy là bỏ sót hàng giữa, hàng nằm đúng trên hàng đầu của ảnh."}),
+RIGHT = "{{ level }}, {{ padded }}"
+WRONG = [
+    ("{{ padded }}, {{ level }}", {"en": "Clipping leaves the mean unchanged on a flat image. Counting the extra zeros lowers it.", "vi": "Cắt theo biên giữ nguyên trung bình trên ảnh có giá trị đồng nhất. Tính thêm các số 0 làm trung bình giảm."}),
+    ("{{ level }}, {{ level }}", {"en": "The fixed-size window counts padded zeros in its mean.", "vi": "Cửa sổ giữ nguyên kích thước tính cả phần đệm 0 vào trung bình."}),
+    ("{{ padded }}, {{ padded }}", {"en": "The clipped mean divides only by the number of pixels still inside the image.", "vi": "Trung bình của cửa sổ đã cắt chỉ chia cho số điểm ảnh còn nằm trong ảnh."}),
 ]
 WHY = {
-    "en": "The centre row and every row below it still fit. Each of those rows keeps all {{ k }} columns.",
-    "vi": "Hàng giữa và các hàng phía dưới vẫn nằm trong ảnh. Mỗi hàng đó giữ đủ {{ k }} cột.",
+    "en": "A averages only pixels of value {{ level }}. In B, only {{ radius + 1 }} of the {{ side }} rows have that value, reducing the mean to {{ padded }}.",
+    "vi": "A chỉ lấy trung bình các điểm ảnh có giá trị {{ level }}. Ở B, chỉ {{ radius + 1 }} trong {{ side }} hàng có giá trị đó, nên trung bình giảm còn {{ padded }}.",
 }
-HINTS = [
-    {"en": "Which rows of the window stick out?", "vi": "Những hàng nào của cửa sổ thò ra ngoài?"},
-    {"en": "And the row through the centre: inside or outside?", "vi": "Còn hàng đi qua tâm: nằm trong hay ngoài ảnh?"},
-]

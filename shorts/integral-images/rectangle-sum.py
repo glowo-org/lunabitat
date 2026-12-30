@@ -3,7 +3,6 @@ KIND = "number"
 SECONDS = 20
 SEED = "integral-image/rectangle-sum"
 COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
 
 
 def make(rng):
@@ -25,8 +24,8 @@ def check(p):
 
 
 ASK = {
-    "en": "In an integral image, $S[y_1, x_1] = {{ br }}$, $S[y_0, x_1] = {{ tr }}$, $S[y_1, x_0] = {{ bl }}$ and $S[y_0, x_0] = {{ tl }}$. What is the sum of `image[y0:y1, x0:x1]`?",
-    "vi": "Trong một ảnh tích phân, $S[y_1, x_1] = {{ br }}$, $S[y_0, x_1] = {{ tr }}$, $S[y_1, x_0] = {{ bl }}$ và $S[y_0, x_0] = {{ tl }}$. Tổng của `image[y0:y1, x0:x1]` là bao nhiêu?",
+    "en": "The integral image $S$ has an extra zero row on top and an extra zero column on the left. Here $S[y_1, x_1] = {{ br }}$, $S[y_0, x_1] = {{ tr }}$, $S[y_1, x_0] = {{ bl }}$ and $S[y_0, x_0] = {{ tl }}$. What is the sum of `image[y0:y1, x0:x1]`?",
+    "vi": "Ảnh tích phân $S$ có thêm một hàng 0 ở trên cùng và một cột 0 ở bên trái. Biết $S[y_1, x_1] = {{ br }}$, $S[y_0, x_1] = {{ tr }}$, $S[y_1, x_0] = {{ bl }}$ và $S[y_0, x_0] = {{ tl }}$. Tổng của `image[y0:y1, x0:x1]` là bao nhiêu?",
 }
 ANSWER = "answer"
 SLIPS = [
@@ -37,7 +36,3 @@ WHY = {
     "en": "${{ br }} - {{ tr }} - {{ bl }} + {{ tl }} = {{ answer }}$. Taking off the strip above and the strip on the left removes their common corner twice, so it comes back once.",
     "vi": "${{ br }} - {{ tr }} - {{ bl }} + {{ tl }} = {{ answer }}$. Bỏ dải phía trên và dải bên trái thì góc chung của chúng bị trừ hai lần, nên phải cộng lại một lần.",
 }
-HINTS = [
-    {"en": "Which parts of the big block lie outside the window?", "vi": "Phần nào của khối lớn nằm ngoài cửa sổ?"},
-    {"en": "One corner block gets subtracted twice.", "vi": "Có một khối ở góc bị trừ hai lần."},
-]

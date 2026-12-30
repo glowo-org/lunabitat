@@ -3,8 +3,6 @@ KIND = "multi"
 SECONDS = 25
 SEED = "scatter-add/start-column-extrema"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["region-properties"]
 
 
 def make(rng):
@@ -48,7 +46,3 @@ WHY = {
     "en": "A minimum can only go down, so it must not start below the last column, {{ last }}. A maximum can only go up, so it must not start above column 0.",
     "vi": "Giá trị nhỏ nhất chỉ có thể giảm, nên không được khởi tạo nhỏ hơn cột cuối, {{ last }}. Giá trị lớn nhất chỉ có thể tăng, nên không được khởi tạo lớn hơn cột 0.",
 }
-HINTS = [
-    {"en": "Which way can a running minimum move? A maximum?", "vi": "Giá trị nhỏ nhất chỉ đổi theo chiều nào? Giá trị lớn nhất?"},
-    {"en": "Hard cases: a label only in column 0, or only in column {{ last }}.", "vi": "Trường hợp khó: một nhãn chỉ nằm ở cột 0, hoặc chỉ ở cột {{ last }}."},
-]

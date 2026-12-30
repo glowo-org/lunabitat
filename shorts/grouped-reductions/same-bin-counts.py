@@ -1,43 +1,54 @@
-"""Recognise which changes to repeated indices preserve bin counts."""
-KIND = "multi"
-SECONDS = 20
+"""Distinguish repeated-index updates from an overwrite or short count."""
+KIND = "choice"
+SECONDS = 25
 SEED = "scatter-add/same-bin-counts"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+
+UPDATES = [
+    "np.add.at(counts, idx, 1)",
+    "counts[idx] += 1",
+    "counts = np.bincount(idx, minlength=len(counts))",
+    "counts += np.bincount(idx)",
+]
 
 
 def make(rng):
-    first, second, third = rng.choice(range(1, 7), 3, replace=False).tolist()
-    return {"a": first, "b": second, "idx": [first, second, first],
-            "moves": [[second, first, first], [first, first, second], [first, second, second], [first, second, third]]}
+    idx = rng.choice([0, 1, 2], 2, replace=False).tolist()
+    repeated, single = idx
+    idx.insert(int(rng.integers(3)), repeated)
+    start = rng.integers(1, 4, size=4).tolist()
+    target = start.copy()
+    target[repeated] += 2
+    target[single] += 1
+    return {"idx": idx, "start": start, "target": target}
 
 
 def check(p):
     import numpy as np
 
-    bins = max(p["idx"]) + 1
-    expected = np.bincount(p["idx"], minlength=bins)
-    matches = [i for i, moved in enumerate(p["moves"])
-               if np.array_equal(np.bincount(moved, minlength=bins), expected)]
-    assert matches == [0, 1]
+    good = []
+    for expr in UPDATES:
+        scope = {"np": np, "counts": np.array(p["start"]), "idx": np.array(p["idx"])}
+        try:
+            exec(expr, scope)
+        except ValueError:
+            continue
+        if scope["counts"].tolist() == p["target"]:
+            good.append(expr)
+    assert good == [UPDATES[0]]
 
 
 ASK = {
-    "en": "A histogram is built from the bin index of each pixel, here [{{ idx | join(', ') }}]. Which lists of indices give exactly the same count in every bin? Tick all.",
-    "vi": "Biểu đồ tần suất (histogram) được đếm từ chỉ số khoảng (bin) của từng điểm ảnh, ở đây là [{{ idx | join(', ') }}]. Những dãy chỉ số nào cho đúng cùng số đếm ở mọi khoảng? Chọn tất cả.",
+    "en": "The NumPy array `counts` holds {{ start }}. The next pixels have bin indices `idx = {{ idx }}`. Which update accumulates all these pixels into the existing four bins?",
+    "vi": "Mảng NumPy `counts` đang chứa {{ start }}. Các điểm ảnh mới có chỉ số khoảng `idx = {{ idx }}`. Lệnh nào cộng dồn đủ các điểm ảnh này vào bốn khoảng hiện có?",
 }
-RIGHT = [
-    "[{{ moves[0] | join(', ') }}]",
-    "[{{ moves[1] | join(', ') }}]",
-]
+RIGHT = "`" + UPDATES[0] + "`"
 WRONG = [
-    ("[{{ moves[2] | join(', ') }}]", {"en":"This repeats {{ b }} instead of {{ a }}, so the two bin counts swap.","vi":"Dãy này lặp {{ b }} thay vì {{ a }}, nên số đếm của hai khoảng đổi chỗ."}),
-    ("[{{ moves[3] | join(', ') }}]", {"en":"Replacing the repeated {{ a }} with another index moves one count to a different bin.","vi":"Thay chỉ số {{ a }} lặp lại bằng chỉ số khác sẽ chuyển một lượt đếm sang khoảng khác."}),
+    ("`" + UPDATES[1] + "`", {"en": "Fancy indexing writes the same increment back at a repeated index, so it counts that bin only once.", "vi": "Lập chỉ số bằng mảng ghi lại cùng một giá trị ở chỉ số lặp, nên khoảng đó chỉ được tăng một lần."}),
+    ("`" + UPDATES[2] + "`", {"en": "This replaces the previous counts with counts from the new pixels only.", "vi": "Cách này thay số đếm cũ bằng số đếm chỉ từ các điểm ảnh mới."}),
+    ("`" + UPDATES[3] + "`", {"en": "Without a minimum length the count array ends before the empty last bin.", "vi": "Khi không đặt độ dài tối thiểu, mảng số đếm kết thúc trước khoảng trống cuối cùng."}),
 ]
 WHY = {
-    "en": "Only how often each index occurs matters. Reading the same indices in a different order does not change the counts.",
-    "vi": "Số đếm chỉ phụ thuộc vào số lần mỗi chỉ số xuất hiện. Đổi thứ tự đọc vẫn cho cùng kết quả.",
+    "en": "`np.add.at` increments once for every occurrence of an index, starting from the existing counts. The result is {{ target }}.",
+    "vi": "`np.add.at` bắt đầu từ số đếm hiện có và tăng một lần cho mỗi lần chỉ số xuất hiện. Kết quả là {{ target }}.",
 }
-HINTS = [
-    {"en": "What does a histogram forget?", "vi": "Biểu đồ tần suất không nhớ điều gì?"},
-]

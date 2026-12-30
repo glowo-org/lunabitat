@@ -1,32 +1,42 @@
-"""Skip the shifted slices whose weights are zero."""
+"""Match the nonzero corner taps of a kernel to full-window slices."""
 KIND = "multi"
-SECONDS = 15
+SECONDS = 20
 SEED = "shifted-slices/skip-zero-weights"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+
+SLICES = ["I[:-2, :-2]", "I[:-2, 2:]", "I[2:, :-2]", "I[2:, 2:]"]
+
+
+def make(rng):
+    keep = sorted(rng.choice(4, size=2, replace=False).tolist())
+    skip = [i for i in range(4) if i not in keep]
+    kernel = [[int(0 in keep), 0, int(1 in keep)], [0, 0, 0], [int(2 in keep), 0, int(3 in keep)]]
+    return {"kernel": kernel, "keep": [SLICES[i] for i in keep], "skip": [SLICES[i] for i in skip]}
+
+
+def check(p):
+    import numpy as np
+    from numpy.lib.stride_tricks import sliding_window_view
+
+    image = (2 ** np.arange(20)).reshape(4, 5)
+    windows = sliding_window_view(image, (3, 3))
+    expected = (windows * p["kernel"]).sum(axis=(-2, -1))
+    for i, left in enumerate(SLICES):
+        for right in SLICES[i + 1:]:
+            values = eval(left, {"I": image}) + eval(right, {"I": image})
+            assert np.array_equal(values, expected) == ({left, right} == set(p["keep"]))
+
 
 ASK = {
-    "en": "The code filters an image by adding one shifted slice of it for each kernel entry. The 3 × 3 kernel, not flipped, has rows `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Which of these can always be skipped? Tick all.",
-    "vi": "Đoạn mã lọc ảnh bằng cách cộng các lát cắt lệch của ảnh, mỗi ô của kernel một lát cắt. Kernel 3 × 3 (không lật) có ba hàng `[0, 1, 0]`, `[0, 2, -1]`, `[0, 0, 0]`. Trong bốn lát cắt dưới đây, những lát cắt nào luôn bỏ qua được, dù là ảnh nào? Chọn tất cả.",
+    "en": "Use the 3 × 3 kernel `{{ kernel }}` on image `I`, without flipping it or padding the image. Which slices must be added to get the result for all full windows? Tick all.",
+    "vi": "Dùng kernel 3 × 3 `{{ kernel }}` trên ảnh `I`, giữ nguyên chiều kernel và không đệm ảnh. Cần cộng những lát cắt nào để có kết quả cho mọi cửa sổ trọn vẹn? Chọn tất cả.",
 }
-RIGHT = [
-    {"en": "The top-left entry's slice", "vi": "Lát cắt ứng với ô trên cùng bên trái"},
-    {"en": "The bottom-middle entry's slice", "vi": "Lát cắt ứng với ô ở giữa hàng cuối"},
-]
+RIGHT = ["`{{ keep[0] }}`", "`{{ keep[1] }}`"]
 WRONG = [
-    (
-        {"en": "The top-middle entry's slice", "vi": "Lát cắt ứng với ô ở giữa hàng đầu"},
-        {"en": "Its weight is 1. This slice adds the pixels one row above wherever they exist.", "vi": "Trọng số là 1. Lát cắt này cộng các điểm ảnh ở hàng trên tại những nơi có điểm ảnh."},
-    ),
-    (
-        {"en": "The middle-right entry's slice", "vi": "Lát cắt ứng với ô bên phải của hàng giữa"},
-        {"en": "Its weight is −1. This slice subtracts pixels from the right wherever they exist.", "vi": "Trọng số là −1. Lát cắt này trừ các điểm ảnh bên phải tại những nơi có điểm ảnh."},
-    ),
+    ("`{{ skip[0] }}`", {"en": "The crop reads a corner whose kernel weight is 0.", "vi": "Lát cắt này đọc một ô góc có trọng số 0."}),
+    ("`{{ skip[1] }}`", {"en": "That shifted slice would be multiplied by 0.", "vi": "Lát cắt lệch này sẽ được nhân với 0."}),
 ]
 WHY = {
-    "en": "A slice whose weight is 0 is multiplied by 0 before adding, so it contributes nothing. Six of the nine weights are 0. Only two of them are among the options: top-left and bottom-middle.",
-    "vi": "Lát cắt có trọng số 0 được nhân với 0 trước khi cộng, nên không đóng góp gì. Kernel này có sáu trọng số 0, nhưng các lựa chọn chỉ có hai: ô trên cùng bên trái và ô giữa hàng cuối.",
+    "en": "The two nonzero taps choose `{{ keep[0] }}` and `{{ keep[1] }}`. From each window these slices read the corners with weight 1.",
+    "vi": "Hai ô có trọng số khác 0 ứng với `{{ keep[0] }}` và `{{ keep[1] }}`. Trong mỗi cửa sổ, hai lát cắt này đọc đúng các góc có trọng số 1.",
 }
-HINTS = [
-    {"en": "What is each slice multiplied by?", "vi": "Mỗi lát cắt được nhân với số nào?"},
-]

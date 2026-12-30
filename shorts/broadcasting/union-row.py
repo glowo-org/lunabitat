@@ -2,8 +2,6 @@
 KIND = "number"
 SECONDS = 25
 COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
-ALSO = ["intersection-over-union"]
 
 
 def make(rng):
@@ -44,6 +42,3 @@ WHY = {
     "en": "`a[:, None]` is a column: row {{ i }} uses `a[{{ i }}]`, and column {{ j }} uses `b[{{ j }}]`. So {{ a[i] }} + {{ b[j] }} − {{ inter[i][j] }} = {{ answer }}.",
     "vi": "`a[:, None]` là một cột: hàng {{ i }} dùng `a[{{ i }}]`, cột {{ j }} dùng `b[{{ j }}]`. Vậy {{ a[i] }} + {{ b[j] }} − {{ inter[i][j] }} = {{ answer }}.",
 }
-HINTS = [
-    {"en": "What do all numbers in row {{ i }} of `u` share?", "vi": "Các số ở hàng {{ i }} của `u` có chung điều gì?"},
-]
