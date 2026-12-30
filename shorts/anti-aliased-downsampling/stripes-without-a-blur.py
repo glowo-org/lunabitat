@@ -1,42 +1,48 @@
-"""What the finest stripes become when an image is halved without a blur."""
+"""Identify a prefilter from the result of halving fine stripes."""
 KIND = "choice"
 SECONDS = 20
 SEED = "image-pyramid/stripes-without-a-blur"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
-COUNT = 6
+COMPOSER = "GPT-6.2 Sol"
+
+COUNT = 8
 
 
 def make(rng):
-    return {"pattern": str(rng.choice(["columns", "rows", "board"])), "white": bool(rng.integers(2))}
+    a = int(rng.integers(0, 10))
+    step = int(rng.integers(1, 5))
+    b = a + 2 * step
+    middle = (a + b) // 2
+    values = [middle, a, b]
+    observed = int(rng.integers(len(values)))
+    return {"a": a, "b": b, "mean": middle, "observed": values[observed],
+            "right": observed, "wrong": [k for k in range(3) if k != observed], "values": values}
 
 
 def check(p):
     import numpy as np
 
-    y, x = np.mgrid[0:8, 0:8]
-    on = {"columns": x, "rows": y, "board": x + y}[p["pattern"]] % 2 == 0
-    image = np.where(on == p["white"], 1, 0)
-    assert set(image.ravel()) == {0, 1} and (image[::2, ::2] == int(p["white"])).all()
+    row = np.tile([p["a"], p["b"]], 8)
+    blur = np.convolve(row, np.array([1, 2, 1]) / 4, mode="valid")[1::2]
+    alternatives = [blur, row[::2], row[1::2]]
+    assert [np.all(values == p["observed"]) for values in alternatives] == [k == p["right"] for k in range(3)]
 
 
 ASK = {
-    "en": "{% set a, b = ('white', 'black') if white else ('black', 'white') %}{% if pattern == 'board' %}An image is a chessboard with squares of one pixel, and pixel (0, 0) is {{ a }}.{% else %}{{ pattern | capitalize }} 0, 1, 2, 3, … of an image are {{ a }}, {{ b }}, {{ a }}, {{ b }}, ….{% endif %} You keep only rows and columns 0, 2, 4, …, **without** blurring first. What is the small image like?",
-    "vi": "{% set a, b = ('trắng', 'đen') if white else ('đen', 'trắng') %}{% if pattern == 'board' %}Ảnh là một bàn cờ có mỗi ô đúng một điểm ảnh, và điểm ảnh (0, 0) màu {{ a }}.{% else %}Các {{ 'cột' if pattern == 'columns' else 'hàng' }} 0, 1, 2, 3, … của một ảnh lần lượt có màu {{ a }}, {{ b }}, {{ a }}, {{ b }}, ….{% endif %} Bạn chỉ giữ các hàng và cột 0, 2, 4, …, **không** làm mờ trước. Ảnh nhỏ trông thế nào?",
+    "en": "A long row repeats {{ a }}, {{ b }}, {{ a }}, {{ b }}, …. It is halved and the interior comes out all {{ observed }}. Which method was used? The blur, if used, has weights $(1, 2, 1)/4$.",
+    "vi": "Một hàng dài lặp lại {{ a }}, {{ b }}, {{ a }}, {{ b }}, …. Sau khi giảm một nửa, phần xa hai đầu chỉ còn giá trị {{ observed }}. Cách nào đã được dùng? Nếu có làm mờ, bộ lọc dùng hệ số $(1, 2, 1)/4$.",
 }
-RIGHT = {"en": "all {{ 'white' if white else 'black' }}", "vi": "toàn màu {{ 'trắng' if white else 'đen' }}"}
+OPTIONS = {
+    "en": "{% set methods = ['blur, then take the even positions', 'take the even positions, then blur', 'take the odd positions, then blur'] %}",
+    "vi": "{% set methods = ['làm mờ rồi lấy các vị trí chẵn', 'lấy các vị trí chẵn rồi làm mờ', 'lấy các vị trí lẻ rồi làm mờ'] %}",
+}
+RIGHT = {lang: text + "{{ methods[right] }}" for lang, text in OPTIONS.items()}
 WRONG = [
-    ({"en": "all {{ 'black' if white else 'white' }}", "vi": "toàn màu {{ 'đen' if white else 'trắng' }}"},
-     {"en": "Pixel (0, 0) is kept, and it is {{ 'white' if white else 'black' }}.", "vi": "Điểm ảnh (0, 0) được giữ lại, và nó màu {{ 'trắng' if white else 'đen' }}."}),
-    ({"en": "all gray", "vi": "toàn màu xám"},
-     {"en": "Blurring first would give that. Here every kept pixel is copied as it is, black or white.", "vi": "Làm mờ trước thì mới ra như vậy. Ở đây mỗi điểm được giữ lại chép nguyên giá trị, đen hoặc trắng."}),
-    ({"en": "the same pattern, with fewer {{ 'squares' if pattern == 'board' else 'stripes' }}", "vi": "hoa văn như cũ, chỉ ít {{ 'ô' if pattern == 'board' else 'sọc' }} hơn"},
-     {"en": "Two neighbours in the small image were two pixels apart in the large one, and those have the same colour.", "vi": "Hai điểm cạnh nhau trong ảnh nhỏ vốn cách nhau hai điểm ảnh trong ảnh lớn, mà hai điểm như thế cùng màu."}),
+    ({lang: text + "{{ methods[wrong[%d]] }}" % i for lang, text in OPTIONS.items()},
+     {"en": "That order and phase give {{ values[wrong[%d]] }}, which differs from the observed value." % i,
+      "vi": "Với thứ tự và vị trí lấy mẫu đó, kết quả là {{ values[wrong[%d]] }}, khác giá trị quan sát được." % i})
+    for i in range(2)
 ]
 WHY = {
-    "en": "{% if pattern == 'board' %}Where row and column are both even, the chessboard{% else %}Every even-numbered {{ 'column' if pattern == 'columns' else 'row' }}{% endif %} is {{ 'white' if white else 'black' }}, and only those pixels are kept. The fine pattern turns into something false: aliasing. A blur first would give the true average, gray.",
-    "vi": "{% if pattern == 'board' %}Mọi ô có hàng và cột cùng chẵn{% else %}Mọi {{ 'cột' if pattern == 'columns' else 'hàng' }} chẵn{% endif %} đều màu {{ 'trắng' if white else 'đen' }}, và chỉ các điểm ảnh ở đó được giữ. Hoa văn mịn biến thành thứ không có thật: hiện tượng răng cưa (aliasing). Làm mờ trước thì được đúng mức trung bình, màu xám.",
+    "en": "Blurring first mixes the alternating values to {{ mean }}. Sampling first leaves only {{ a }} on even positions or {{ b }} on odd positions, and blurring that constant row keeps the same value.",
+    "vi": "Làm mờ trước trộn hai giá trị xen kẽ thành {{ mean }}. Lấy mẫu trước chỉ còn {{ a }} nếu lấy vị trí chẵn hoặc {{ b }} nếu lấy vị trí lẻ. Làm mờ hàng đồng nhất đó vẫn cho cùng giá trị.",
 }
-HINTS = [
-    {"en": "Look only at the pixels you keep.", "vi": "Chỉ nhìn vào những điểm ảnh được giữ lại."},
-]

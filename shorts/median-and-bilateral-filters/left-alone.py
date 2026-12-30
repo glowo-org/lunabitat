@@ -2,27 +2,22 @@
 KIND = "multi"
 SECONDS = 25
 SEED = "rank-filter/left-alone"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
 
 ASK = {
-    "en": "Black and white image, $3 \\times 3$ median. What comes out exactly as it went in? Tick all.",
-    "vi": "Ảnh đen trắng, bộ lọc trung vị $3 \\times 3$. Cái gì đi ra y như lúc đi vào? Chọn tất cả.",
+    "en": "Apply a $3 \\times 3$ median filter to a black and white image. All features are far from image borders. Which features stay unchanged? Tick all.",
+    "vi": "Dùng bộ lọc trung vị $3 \\times 3$ cho ảnh đen trắng. Các chi tiết đều ở xa biên ảnh. Chi tiết nào giữ nguyên? Chọn tất cả.",
 }
 RIGHT = [
-    {"en": "a straight edge between two large areas", "vi": "cạnh thẳng giữa hai vùng lớn"},
-    {"en": "the middle of a long vertical white line, 2 pixels thick", "vi": "phần giữa của một đường trắng dọc, dài, dày 2 điểm ảnh"},
+    {"en": "a straight edge along a row or column, away from corners", "vi": "một cạnh thẳng song song với hàng hoặc cột, xa các góc"},
+    {"en": "a vertical white strip, 2 pixels wide on black, far from its ends", "vi": "một dải trắng dọc rộng 2 điểm ảnh trên nền đen, ở xa hai đầu dải"},
 ]
 WRONG = [
-    ({"en": "the middle of a long vertical white line, 1 pixel thick", "vi": "phần giữa của một đường trắng dọc, dài, dày 1 điểm ảnh"}, {"en": "The thin line fills 3 of the 9 pixels, so black wins.", "vi": "Đường mảnh chiếm 3 trong 9 điểm, nên đen thắng."}),
-    ({"en": "the corner of a large white square", "vi": "góc của một hình vuông trắng lớn"}, {"en": "At the corner pixel only 4 of 9 are white, so it turns black.", "vi": "Ở điểm góc chỉ có 4 trong 9 điểm trắng, nên nó thành đen."}),
-    ({"en": "a single white pixel", "vi": "một điểm trắng đơn lẻ"}, {"en": "The single pixel is 1 against 8.", "vi": "Điểm đơn lẻ là 1 chọi 8."}),
+    ({"en": "a vertical white strip, 1 pixel wide on black, far from its ends", "vi": "một dải trắng dọc rộng 1 điểm ảnh trên nền đen, ở xa hai đầu dải"}, {"en": "The thin line fills 3 of the 9 pixels, so black wins.", "vi": "Đường mảnh chiếm 3 trong 9 điểm, nên đen thắng."}),
+    ({"en": "the corner of a large white square on black", "vi": "góc của một hình vuông trắng lớn trên nền đen"}, {"en": "At the corner pixel only 4 of 9 are white, so it turns black.", "vi": "Ở điểm góc chỉ có 4 trong 9 điểm trắng, nên nó thành đen."}),
+    ({"en": "an isolated white pixel on black", "vi": "một điểm trắng đơn lẻ trên nền đen"}, {"en": "The single pixel is 1 against 8.", "vi": "Điểm đơn lẻ là 1 chọi 8."}),
 ]
 WHY = {
-    "en": "Ask for each white pixel whether at least 5 of the 9 pixels around it are white. On a straight edge it is 6.",
-    "vi": "Với mỗi điểm trắng, hãy hỏi trong 9 điểm quanh nó có ít nhất 5 điểm trắng không. Trên cạnh thẳng là 6.",
+    "en": "The median takes the majority of the 9 pixels. On an aligned edge or a 2-pixel strip, every white pixel still sees at least 6 white pixels, and black pixels see at most 3.",
+    "vi": "Trung vị lấy màu chiếm đa số trong 9 điểm. Ở cạnh thẳng song song với hàng hoặc cột, hay dải rộng 2 điểm, mỗi điểm trắng vẫn thấy ít nhất 6 điểm trắng, còn điểm đen thấy nhiều nhất 3.",
 }
-HINTS = [
-    {"en": "Two colours: the median is a vote.", "vi": "Hai màu: trung vị là một cuộc bỏ phiếu."},
-    {"en": "For each shape, count the white among the nine.", "vi": "Với từng hình, đếm số điểm trắng trong chín ô."},
-]

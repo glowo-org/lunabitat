@@ -1,51 +1,42 @@
-"""A small row enlarged by nearest neighbour."""
-ALSO = ["interpolation"]
+"""Distinguish three maps at an interior output centre when enlarging."""
 KIND = "choice"
-SECONDS = 25
+SECONDS = 20
 SEED = "nearest-interpolation/enlarge-a-row"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
 
-COUNT = 10
+COUNT = 8
+SIZES = [(3, 5, 1), (3, 5, 3), (4, 5, 1), (4, 5, 3),
+         (4, 10, 3), (4, 10, 6), (7, 10, 3), (7, 10, 6)]
 
 
 def make(rng):
-    while True:
-        a, b = [(2, 3), (2, 5), (3, 4), (3, 5), (3, 7), (4, 6), (4, 7), (2, 7), (4, 5)][int(rng.integers(9))]
-        row = [int(v) for v in rng.choice(range(1, 10), a, replace=False)]
-        pick = lambda f: [row[f(i)] for i in range(b)]  # noqa: E731
-        right = pick(lambda i: ((2 * i + 1) * a) // (2 * b))
-        corner = pick(lambda i: (i * a) // b)
-        tail = row + [row[-1]] * (b - a)
-        tiled = [row[i % a] for i in range(b)]
-        if all(((2 * i + 1) * a) % (2 * b) for i in range(b)) and len({tuple(r) for r in (right, corner, tail, tiled)}) == 4:
-            return {"row": row, "n_out": b, "rows": [right, corner, tail, tiled]}
+    n, m, i = SIZES[int(rng.integers(len(SIZES)))]
+    return {"n": n, "m": m, "i": i, "at": (i + 0.5) * n / m - 0.5,
+            "plain": i * n / m, "corners": i * (n - 1) / (m - 1)}
 
 
 def check(p):
-    import numpy as np
+    from fractions import Fraction
 
-    a, b = len(p["row"]), p["n_out"]
-    centres = (np.arange(b) + 0.5) * a / b - 0.5
-    nearest = [p["row"][int(np.abs(np.arange(a) - c).argmin())] for c in centres]
-    assert [r == nearest for r in p["rows"]] == [True, False, False, False]
+    width = Fraction(p["n"], p["m"])
+    left = p["i"] * width - Fraction(1, 2)
+    right = left + width
+    assert [abs(2 * p[k] - float(left + right)) < 1e-9
+            for k in ("at", "plain", "corners")] == [True, False, False]
 
 
 ASK = {
-    "en": "The row $({{ row | join(', ') }})$ is enlarged to {{ n_out }} pixels by nearest neighbour, with half-pixel centres. What comes out?",
-    "vi": "Hàng $({{ row | join(', ') }})$ được phóng thành {{ n_out }} điểm ảnh theo điểm gần nhất (nearest), với tâm lệch nửa điểm ảnh. Kết quả là gì?",
+    "en": "Enlarge a row from {{ n }} to {{ m }} pixels with half-pixel centres. Where does output centre {{ i }} land? In both rows, pixel 0 has its centre at 0.",
+    "vi": "Phóng một hàng từ {{ n }} lên {{ m }} điểm ảnh theo quy ước tâm lệch nửa điểm ảnh. Tâm của điểm ảnh ra số {{ i }} rơi vào toạ độ nào? Ở cả hai hàng, điểm ảnh 0 có tâm tại 0.",
 }
-RIGHT = "$({{ rows[0] | join(', ') }})$"
+RIGHT = "{{ at | num }}"
 WRONG = [
-    ("$({{ rows[1] | join(', ') }})$", {"en": "That follows the left corners, so the first pixels get too large a share.", "vi": "Cách đó theo góc trái, nên các điểm đầu được phần quá lớn."}),
-    ("$({{ rows[2] | join(', ') }})$", {"en": "That pads the row. Enlarging spreads every pixel.", "vi": "Cách đó là đệm thêm vào cuối hàng. Phóng to thì mọi điểm đều giãn ra."}),
-    ("$({{ rows[3] | join(', ') }})$", {"en": "That repeats the whole row. Each pixel should stay next to its own copies.", "vi": "Cách đó lặp lại cả hàng. Mỗi điểm phải đứng cạnh các bản sao của chính nó."}),
+    ("{{ plain | num }}", {"en": "That scales the centre index directly and misses the half-pixel offsets.",
+                           "vi": "Cách đó nhân thẳng chỉ số tâm với tỉ lệ, bỏ qua hai độ lệch nửa điểm ảnh."}),
+    ("{{ corners | num }}", {"en": "That spaces the samples between the first and last input centres (align corners).",
+                             "vi": "Cách đó chia đều các vị trí lấy mẫu từ tâm đầu đến tâm cuối của ảnh vào (align corners)."}),
 ]
 WHY = {
-    "en": "Centres are symmetric, so the copies are shared out the same way from both ends of the row.",
-    "vi": "Các tâm nằm đối xứng, nên các bản sao được chia đều như nhau từ hai đầu của hàng.",
+    "en": r"The centre is at $({{ i }}+0.5)\cdot {{ n }}/{{ m }}={{ (at + 0.5) | num }}$ from the left edge. Subtract 0.5 to get {{ at | num }}.",
+    "vi": r"Tâm cách mép trái $({{ i }}+0.5)\cdot {{ n }}/{{ m }}={{ (at + 0.5) | num }}$. Trừ 0.5 để được toạ độ {{ at | num }}.",
 }
-HINTS = [
-    {"en": "Each output centre lands on which input pixel?", "vi": "Mỗi tâm ra rơi vào điểm ảnh vào nào?"},
-    {"en": "From the left edge, the centre of pixel 0 lies half a pixel in.", "vi": "Tính từ mép trái, tâm của điểm ảnh 0 nằm lùi vào nửa điểm ảnh."},
-]

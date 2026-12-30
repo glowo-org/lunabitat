@@ -1,33 +1,48 @@
-"""A final integer cast cannot recover labels already lost in a float."""
-KIND = "multi"
+"""Find the round trip that merges adjacent integer labels."""
+KIND = "choice"
 SECONDS = 20
 SEED = "dtype-care/lost-label"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+
+COUNT = 8
+
+
+def make(rng):
+    step = 4 * int(rng.integers(10))
+    low = 2**24 + step
+    types = ["float32", "float64", "int64"]
+    # At this magnitude float32 has only one value for every two integers.
+    spacing = 2 ** (low.bit_length() - 24)
+    exact = [low, low + 1]
+    results = [[spacing * round(v / spacing) for v in exact], exact, exact]
+    collapsed = [i for i, values in enumerate(results) if values[0] == values[1]]
+    return {"low": low, "high": low + 1, "types": types, "answer": collapsed[0],
+            "stored": results[collapsed[0]][0]}
+
+
+def check(p):
+    import numpy as np
+
+    labels = np.array([p["low"], p["high"]], dtype=np.int32)
+    for i, dtype in enumerate(p["types"]):
+        restored = labels.astype(dtype).astype(np.int32)
+        assert (restored[0] == restored[1]) == (i == p["answer"])
+        if i == p["answer"]:
+            assert restored.tolist() == [p["stored"]] * 2
+
 
 ASK = {
-    "en": "A nearest resize must keep two distinct `int32` labels. Both become 16 777 216 if cast to `float32`. Which sequences preserve the labels and return an `int32` image? Tick all.",
-    "vi": "Đổi cỡ theo điểm gần nhất phải giữ hai nhãn `int32` khác nhau. Cả hai thành 16 777 216 nếu đổi sang `float32`. Những cách nào giữ nguyên nhãn và trả ảnh kiểu `int32`? Chọn tất cả.",
+    "en": "A mask has two `int32` labels, `{{ low }}` and `{{ high }}`. Which intermediate dtype merges them when you convert the mask there and back to `int32`?",
+    "vi": "Một mask có hai nhãn kiểu `int32`, `{{ low }}` và `{{ high }}`. Khi đổi mask sang một kiểu trung gian rồi đổi về `int32`, kiểu nào làm hai nhãn thành một?",
 }
-RIGHT = [
-    {"en": "Copy the pixels directly in `int32`.", "vi": "Chép trực tiếp các điểm ảnh kiểu `int32`."},
-    {"en": "Copy in `int64`, then cast to `int32`.", "vi": "Chép bằng `int64`, rồi đổi về `int32`."},
-]
+RIGHT = "`{{ types[answer] }}`"
 WRONG = [
-    (
-        {"en": "Copy in `float32`, then cast to `int32`.", "vi": "Chép bằng `float32`, rồi đổi về `int32`."},
-        {"en": "The cast back gives two copies of the same integer. The earlier cast erased the difference.", "vi": "Đổi kiểu trở lại cho hai bản chép của cùng một số nguyên. Lần đổi kiểu trước đã làm mất sự khác biệt."},
-    ),
-    (
-        {"en": "Copy in `int32`, then cast to `float32`.", "vi": "Chép bằng `int32`, rồi đổi sang `float32`."},
-        {"en": "The final cast makes both labels equal and changes the requested output type.", "vi": "Lần đổi kiểu cuối làm hai nhãn bằng nhau và đổi cả kiểu số đầu ra."},
-    ),
+    ("`float64`", {"en": "Float64 has enough significant bits to represent both integers exactly.",
+                   "vi": "Kiểu float64 có đủ bit có nghĩa để biểu diễn chính xác cả hai số nguyên."}),
+    ("`int64`", {"en": "Both labels fit exactly in the wider integer type.",
+                 "vi": "Kiểu số nguyên rộng hơn giữ được chính xác cả hai nhãn."}),
 ]
 WHY = {
-    "en": "Both labels fit exactly in `int32` and in the wider `int64`. Any step through `float32` turns both into the same 16 777 216.",
-    "vi": "Cả hai nhãn đều giữ nguyên trong `int32` và kiểu rộng hơn là `int64`. Qua `float32` thì cả hai thành cùng một số 16 777 216.",
+    "en": "Above $2^{24}$, consecutive `float32` values are two integers apart here. Both labels round to `{{ stored }}`, so the final cast cannot tell them apart.",
+    "vi": "Trong khoảng này trên $2^{24}$, hai giá trị `float32` liên tiếp cách nhau 2. Cả hai nhãn cùng được làm tròn thành `{{ stored }}`, nên đổi về kiểu cũ cũng không tách được chúng.",
 }
-HINTS = [
-    {"en": "At which step could the two labels merge?", "vi": "Ở bước nào hai nhãn có thể nhập làm một?"},
-    {"en": "The type that comes out matters too.", "vi": "Kiểu số ở đầu ra cũng quan trọng."},
-]

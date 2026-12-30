@@ -1,60 +1,64 @@
-"""What two passes of a maximum make of two white pixels."""
+"""Choose two passes that grow two dots into squares."""
+KIND = "choice"
+SECONDS = 22
+SEED = "separable-filter/two-dots-two-passes"
+COMPOSER = "GPT-6.2 Sol"
+
 from draw import bitmap
 
-KIND = "choice"
-SECONDS = 25
-SEED = "separable-filter/two-dots-two-passes"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
-COUNT = 8
-H, W = 8, 11
-
-
-def spread(m, down, along):
-    """Every pixel takes the largest value at most `down` rows and `along` columns away."""
-    return [[max(m[a][b] for a in range(max(0, i - down), min(H, i + down + 1)) for b in range(max(0, j - along), min(W, j + along + 1)))
-             for j in range(W)] for i in range(H)]
+H, W = 5, 11
 
 
 def make(rng):
-    while True:
-        (a, b), (c, d) = [(int(rng.integers(2, H - 2)), int(rng.integers(2, W - 2))) for _ in range(2)]
-        if a == c or not 2 <= abs(b - d) <= 5:
-            continue
-        m = [[int((i, j) in ((a, b), (c, d))) for j in range(W)] for i in range(H)]
-        across, up = spread(m, 0, 1), spread(m, 1, 0)
-        cross = [[max(across[i][j], up[i][j]) for j in range(W)] for i in range(H)]
-        return {"mask": m, "pictures": [spread(across, 1, 0), cross, across, spread(m, 2, 2)]}
+    y1, y2 = (int(v) for v in rng.integers(1, H - 1, size=2))
+    x1, x2 = int(rng.integers(1, 4)), int(rng.integers(7, 10))
+    dots = [(y1, x1), (y2, x2)]
+    before = [[int((y, x) in dots) for x in range(W)] for y in range(H)]
+    # In a square maximum, each white dot reaches one place in both directions.
+    after = [[int(any(max(abs(a - y), abs(b - x)) <= 1 for a, b in dots))
+              for x in range(W)] for y in range(H)]
+    return {"before": before, "after": after}
 
 
 def check(p):
     import numpy as np
 
-    m = np.pad(np.array(p["mask"]), 1)
-    rows = np.maximum(np.maximum(m[:, :-2], m[:, 1:-1]), m[:, 2:])
-    out = np.maximum(np.maximum(rows[:-2], rows[1:-1]), rows[2:])
-    assert [np.array_equal(out, np.array(g)) for g in p["pictures"]] == [True, False, False, False]
+    before = np.array(p["before"])
+
+    def spread(image, axis):
+        pad = [(1, 1) if i == axis else (0, 0) for i in range(2)]
+        windows = np.lib.stride_tricks.sliding_window_view(np.pad(image, pad), 3, axis=axis)
+        return windows.max(axis=-1)
+
+    horizontal, vertical = spread(before, 1), spread(before, 0)
+    candidates = [spread(horizontal, 0), np.maximum(horizontal, vertical),
+                  spread(horizontal, 1), spread(vertical, 0)]
+    assert [np.array_equal(p["after"], image) for image in candidates] == [True, False, False, False]
 
 
 def figures(p, lang):
-    return {"mask": bitmap(p["mask"], cell=16), **{f"r{k}": bitmap(g, cell=14) for k, g in enumerate(p["pictures"])}}
+    return {"a": bitmap(p["before"], cell=16), "b": bitmap(p["after"], cell=16)}
 
 
 ASK = {
-    "en": "![](figure:mask)\n\nFirst pass: every pixel takes the largest value among itself and its left and right neighbours. Second pass, on that result: the same with the neighbours above and below. White is 1, black is 0. What comes out?",
-    "vi": "![](figure:mask)\n\nLượt đầu: mỗi điểm ảnh nhận giá trị lớn nhất trong chính nó và hai điểm sát bên trái, bên phải. Lượt sau, trên kết quả đó: làm như vậy với hai điểm sát phía trên, phía dưới. Trắng là 1, đen là 0. Kết quả là hình nào?",
+    "en": "Start ![](figure:a)\n\nTarget ![](figure:b)\n\nWhich two passes of a 3-pixel maximum turn the first mask into the second? White is 1. Treat the outside as black.",
+    "vi": "Ban đầu ![](figure:a)\n\nKết quả cần có ![](figure:b)\n\nHai lượt nào, mỗi lượt lấy giá trị lớn nhất của 3 điểm ảnh, biến mask đầu thành mask sau? Trắng là 1. Bên ngoài ảnh là đen.",
 }
-RIGHT = "![](figure:r0)"
+RIGHT = {"en": "across each row, then down each column of the result",
+         "vi": "theo từng hàng, rồi theo từng cột của kết quả lượt đầu"}
 WRONG = [
-    ("![](figure:r1)", {"en": "The corners are missing. The second pass starts from the widened dots, so all three pixels of each spread up and down.", "vi": "Thiếu các góc. Lượt sau bắt đầu từ các chấm đã rộng ra, nên cả ba điểm ảnh của mỗi chấm đều lan lên và xuống."}),
-    ("![](figure:r2)", {"en": "That is the first pass alone. The second one is still to come.", "vi": "Đó mới là kết quả của lượt đầu. Còn lượt sau nữa."}),
-    ("![](figure:r3)", {"en": "Each direction gets one pass only, so a dot grows by one pixel on each side, not two.", "vi": "Mỗi hướng chỉ có một lượt, nên mỗi phía của chấm chỉ thêm một điểm ảnh, không phải hai."}),
+    ({"en": "across rows and down columns on the original, then take the larger result at each pixel",
+      "vi": "theo hàng và theo cột trên ảnh ban đầu, rồi lấy kết quả lớn hơn tại mỗi điểm"},
+     {"en": "That gives a cross at each dot. Neither pass sees the new pixels made by the other.",
+      "vi": "Cách đó tạo một dấu cộng ở mỗi chấm. Không lượt nào dùng các điểm mới do lượt kia tạo ra."}),
+    ({"en": "across each row twice", "vi": "theo từng hàng hai lượt"},
+     {"en": "That can spread the dots sideways, but never into another row.",
+      "vi": "Cách đó chỉ lan chấm sang hai bên, không lan sang hàng khác."}),
+    ({"en": "down each column twice", "vi": "theo từng cột hai lượt"},
+     {"en": "That can spread the dots up and down, but never into another column.",
+      "vi": "Cách đó chỉ lan chấm lên xuống, không lan sang cột khác."}),
 ]
 WHY = {
-    "en": "The first pass makes each dot 3 pixels wide. The second makes that whole piece 3 pixels high. Together they are one maximum over a $3 \\times 3$ square.",
-    "vi": "Lượt đầu làm mỗi chấm rộng 3 điểm ảnh. Lượt sau làm cả đoạn đó cao 3 điểm ảnh. Hai lượt gộp lại chính là lấy giá trị lớn nhất trên hình vuông $3 \\times 3$.",
+    "en": "A row pass widens each dot to three pixels. The column pass spreads that full width to three rows, giving the same result as a $3 \\times 3$ maximum.",
+    "vi": "Lượt theo hàng làm mỗi chấm rộng ba điểm ảnh. Lượt theo cột lan cả dải đó ra ba hàng, cho cùng kết quả với phép lấy giá trị lớn nhất trên cửa sổ $3 \\times 3$.",
 }
-HINTS = [
-    {"en": "Follow one white pixel through both passes.", "vi": "Lần theo một điểm trắng qua cả hai lượt."},
-    {"en": "After the first pass, what is there to spread?", "vi": "Sau lượt đầu, có những gì để lan tiếp?"},
-]

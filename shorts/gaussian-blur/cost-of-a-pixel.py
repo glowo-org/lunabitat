@@ -1,39 +1,47 @@
-"""Multiplications per pixel for a separable Gaussian."""
-ALSO = ["separable-filters"]
-KIND = "number"
-SECONDS = 15
+"""Decide whether an exact Gaussian blur fits a multiplication budget."""
+KIND = "choice"
+SECONDS = 20
 SEED = "gaussian-kernel/cost-of-a-pixel"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
 
-COUNT = 8
+COUNT = 9
 
 
 def make(rng):
-    n = int(rng.choice([5, 7, 9, 11, 13, 15, 21, 25, 31]))
-    return {"n": n, "answer": 2 * n, "square": n * n}
+    n = int(rng.choice([3, 5, 7, 9, 11, 13, 15]))
+    budget = 2 * n + int(rng.choice([-1, 0, 2]))
+    direct, split = n * n, n + n
+    return {"n": n, "budget": budget, "direct": direct, "split": split, "fits": split <= budget}
 
 
 def check(p):
     import numpy as np
 
-    k = np.arange(1, p["n"] + 1, dtype=float)
-    assert np.linalg.matrix_rank(np.outer(k, k)) == 1 and p["answer"] == k.size + k.size
+    x = np.arange(p["n"]) - p["n"] // 2
+    one = np.exp(-(x ** 2) / 20)
+    grid = np.exp(-(x[:, None] ** 2 + x[None, :] ** 2) / 20)
+    assert np.allclose(grid, one[:, None] * one[None, :])
+    assert np.count_nonzero(grid) == p["direct"] > p["budget"]
+    assert (np.count_nonzero(one) + np.count_nonzero(one) <= p["budget"]) == p["fits"]
 
 
 ASK = {
-    "en": "You blur with a{{ 'n' if n == 11 }} ${{ n }} \\times {{ n }}$ Gaussian the fast way, as two 1D passes. How many multiplications does each pixel cost?",
-    "vi": "Bạn làm mờ bằng Gauss ${{ n }} \\times {{ n }}$ theo cách nhanh, gồm hai lượt 1D. Mỗi điểm ảnh tốn bao nhiêu phép nhân?",
+    "en": "You need an exact, isotropic $ {{ n }} \\times {{ n }}$ Gaussian blur. You can afford {{ budget }} multiplications per pixel. Can you fit the budget? You may use 1D passes if they give the same blur. Count one multiplication per tap in each pass.",
+    "vi": "Bạn cần làm mờ Gauss đẳng hướng $ {{ n }} \\times {{ n }}$ và có tối đa {{ budget }} phép nhân cho mỗi điểm ảnh. Có cách nào vừa giới hạn đó không? Có thể dùng các lượt 1D nếu cho cùng kết quả. Mỗi hệ số trong mỗi lượt cần một phép nhân.",
 }
-ANSWER = "answer"
-SLIPS = [
-    ("square", {"en": "That is the direct way, one multiplication per entry of the 2D kernel.", "vi": "Đó là cách trực tiếp, mỗi phần tử của kernel 2D một phép nhân."}),
-    ("n", {"en": "That is one pass. There are two.", "vi": "Đó là một lượt. Có hai lượt."}),
+RIGHT = {
+    "en": "{{ 'Yes' if fits else 'No' }}: the cheaper way takes {{ split }}.",
+    "vi": "{{ 'Có' if fits else 'Không' }}: cách ít phép nhân hơn cần {{ split }} phép.",
+}
+WRONG = [
+    ({"en": "No: it takes {{ direct }}.", "vi": "Không: cần {{ direct }} phép nhân."},
+     {"en": "That counts the full 2D kernel. An isotropic Gaussian can use two 1D passes.",
+      "vi": "Số đó tính cả kernel 2D. Gauss đẳng hướng có thể làm bằng hai lượt 1D."}),
+    ({"en": "Yes: it takes {{ n }}.", "vi": "Có: cần {{ n }} phép nhân."},
+     {"en": "That is the cost along one direction. The other direction needs a pass too.",
+      "vi": "Số đó mới tính một hướng. Hướng kia cũng cần một lượt."}),
 ]
 WHY = {
-    "en": "{{ n }} along the row and {{ n }} along the column make ${{ answer }}$, instead of ${{ n }}^2 = {{ square }}$.",
-    "vi": "{{ n }} phép theo hàng và {{ n }} phép theo cột, tất cả ${{ answer }}$, thay vì ${{ n }}^2 = {{ square }}$.",
+    "en": "The Gaussian splits into one {{ n }}-tap row pass and one {{ n }}-tap column pass, for {{ split }} multiplications. The full 2D pass takes {{ direct }}.",
+    "vi": "Kernel Gauss tách thành một lượt theo hàng và một lượt theo cột, mỗi lượt có {{ n }} hệ số, tổng cộng {{ split }} phép nhân. Một lượt 2D cần {{ direct }} phép nhân.",
 }
-HINTS = [
-    {"en": "In one pass, how long is the kernel?", "vi": "Trong một lượt, kernel dài bao nhiêu?"},
-]

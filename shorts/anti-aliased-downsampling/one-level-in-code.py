@@ -1,65 +1,53 @@
-"""The line that breaks one level of a pyramid."""
-KIND = "line"
-SECONDS = 30
+"""Choose code that saves a trace of fine stripes while dropping samples."""
+KIND = "choice"
+SECONDS = 22
 SEED = "image-pyramid/one-level-in-code"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
 
-RIGHT_CODE = [
-    'p = np.pad(image, 2, mode="reflect")',
-    "a = sum(k[i] * p[:, i : i+w] for i in range(5))",
-    "b = sum(k[i] * a[i : i+h, :] for i in range(5))",
-    "small = b[::2, ::2]",
+COUNT = 8
+CODE = [
+    "blur(row)[::d]",
+    "blur(row[::d])",
+    "blur(row[1::d])",
 ]
-BUGS = {
-    "odd": (3, "small = b[1::2, 1::2]"),
-    "no_blur": (3, "small = image[::2, ::2]"),
-    "crop": (3, "small = b[: h//2, : w//2]"),
-    "lost_pass": (2, "b = sum(k[i] * p[i : i+h, :] for i in range(5))"),
-    "early": (1, "a = sum(k[i] * p[:, i : i+w : 2] for i in range(5))"),
-    "pad": (0, 'p = np.pad(image, 1, mode="reflect")'),
-}
-COUNT = 6
 
 
 def make(rng):
-    slip = str(rng.choice(list(BUGS)))
-    bad, line = BUGS[slip]
-    return {"lines": [line if i == bad else c for i, c in enumerate(RIGHT_CODE)], "bad": bad, "slip": slip, "fixed": RIGHT_CODE[bad]}
+    d = int(rng.choice([2, 4]))
+    lo = 2 * int(rng.integers(0, 8))
+    hi = lo + 4
+    stripe = [lo, hi] * (d // 2)
+    values = [(lo + hi) // 2, stripe[0], stripe[1]]
+    return {"d": d, "stripe": stripe, "lo": lo, "hi": hi,
+            "code": CODE, "answer": values.index((lo + hi) // 2), "mean": values[0]}
 
 
 def check(p):
     import numpy as np
 
-    image, h, w = np.random.default_rng(6).random((9, 12)), 9, 12
+    row = np.tile(p["stripe"], 20)
     k = np.array([1, 4, 6, 4, 1]) / 16
 
-    def works(lines):
-        scope = {"np": np, "image": image, "k": k, "h": h, "w": w}
-        try:
-            exec("\n".join(lines), scope)
-        except ValueError:  # shapes that do not match
-            return False
-        return scope["small"].shape == want.shape and np.allclose(scope["small"], want)
+    def blur(values):
+        return np.convolve(np.pad(values, 2, mode="reflect"), k, mode="valid")
 
-    padded = np.pad(image, 2, mode="reflect")
-    want = np.array([[(padded[y:y + 5, x:x + 5] * np.outer(k, k)).sum() for x in range(0, w, 2)] for y in range(0, h, 2)])
-    assert not works(p["lines"])
-    repairs = [i for i, c in enumerate(RIGHT_CODE) if works(p["lines"][:i] + [c] + p["lines"][i + 1:])]
-    assert repairs == [p["bad"]]
+    answer = [np.all(eval(code, {}, {"row": row, "blur": blur, "d": p["d"]})[2:-2] == p["mean"])
+              for code in p["code"]]
+    assert answer == [i == p["answer"] for i in range(len(p["code"]))]
 
 
 ASK = {
-    "en": "This should make the next level of a pyramid from an `h` × `w` image: blur it, then keep rows and columns 0, 2, 4, …. `k` holds the weights $(1, 4, 6, 4, 1) / 16$. Which line is wrong?",
-    "vi": "Đoạn này phải tạo tầng tiếp theo của kim tự tháp ảnh (image pyramid) từ một ảnh `h` × `w`: làm mờ, rồi giữ các hàng và cột 0, 2, 4, …. `k` chứa các trọng số $(1, 4, 6, 4, 1) / 16$. Dòng nào sai?",
+    "en": "`row` repeats {{ stripe | join(', ') }}, …. Shrink by `d = {{ d }}` without turning the stripes into a solid band of either original colour. `blur` uses $(1,4,6,4,1)/16$. Which code gives a gray between the two? Ignore borders.",
+    "vi": "Hàng `row` lặp lại {{ stripe | join(', ') }}, …. Cần thu nhỏ đi `d = {{ d }}` lần mà không biến các sọc thành một dải chỉ có một trong hai màu ban đầu. `blur` làm mờ với hệ số $(1,4,6,4,1)/16$. Đoạn mã nào cho mức xám ở giữa? Bỏ qua biên.",
 }
-LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[3] }}`"]
-BAD = "bad"
-WHY = {
-    "en": "It should be `{{ fixed }}`. {% if slip == 'odd' %}`1::2` keeps rows and columns 1, 3, 5, ….{% elif slip == 'no_blur' %}This halves the original, so the blur is never used.{% elif slip == 'crop' %}This cuts out the top left quarter instead of taking every second pixel.{% elif slip == 'lost_pass' %}The second pass must go on from `a`, or the first one is lost.{% elif slip == 'early' %}As it stands, it already drops every second column, and the last line halves the columns once more.{% else %}A kernel of 5 weights reaches 2 pixels to each side.{% endif %}",
-    "vi": "Dòng đúng là `{{ fixed }}`. {% if slip == 'odd' %}`1::2` giữ các hàng và cột 1, 3, 5, ….{% elif slip == 'no_blur' %}Dòng này lấy từ ảnh gốc, nên phần làm mờ không hề được dùng.{% elif slip == 'crop' %}Dòng này cắt lấy góc phần tư trên bên trái, chứ không lấy cách một điểm.{% elif slip == 'lost_pass' %}Lượt sau phải làm tiếp từ `a`, nếu không thì lượt đầu bị bỏ mất.{% elif slip == 'early' %}Viết như trên thì đã bỏ một nửa số cột, rồi dòng cuối lại bỏ thêm một nửa số cột còn lại.{% else %}Kernel có 5 trọng số thì với ra 2 điểm ảnh về mỗi phía.{% endif %}",
-}
-HINTS = [
-    {"en": "Each line: what goes in, what should come out?", "vi": "Mỗi dòng: lấy gì vào, phải cho ra gì?"},
-    {"en": "One pixel of `small`: which pixels of `image` is it made from?", "vi": "Một điểm ảnh của `small` được tính từ những điểm nào của `image`?"},
+RIGHT = "`{{ code[answer] }}`"
+WRONG = [
+    ("`{{ code[1] }}`", {"en": "The slice has only {{ lo }} values; the blur cannot recover the missing stripes.",
+                          "vi": "Lát cắt chỉ còn giá trị {{ lo }}. Làm mờ sau đó không thể khôi phục các sọc đã mất."}),
+    ("`{{ code[2] }}`", {"en": "Shifting the slice changes the sampled colour to {{ hi }}, but still loses the other one.",
+                          "vi": "Dời điểm bắt đầu lát cắt đổi màu được lấy thành {{ hi }}, nhưng màu còn lại vẫn mất."}),
 ]
+WHY = {
+    "en": "The first blur must see both colours. It gives {{ mean }} before the slice, while a slice taken first already has only one colour.",
+    "vi": "Phép làm mờ phải nhìn thấy cả hai màu. Làm mờ trước cho {{ mean }}, còn cắt lấy mẫu trước thì chỉ giữ một màu.",
+}

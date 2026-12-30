@@ -1,48 +1,37 @@
-"""Identify the pixels whose difference needs a signed type."""
-KIND = "multi"
-SECONDS = 20
+"""Read a negative difference stored in a NumPy unsigned-byte array."""
+KIND = "number"
+SECONDS = 15
 SEED = "dtype-care/unsigned-difference"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-
 
 def make(rng):
-    a = rng.integers(3, 7, 4).tolist()
-    jumps = rng.permutation([-2, 0, 1, 2]).tolist()
-    b = [x + d for x, d in zip(a, jumps)]
-    differences = [x - y for x, y in zip(a, b)]
-    return {"a": a, "b": b, "differences": differences,
-            "good": [i for i, d in enumerate(differences) if d < 0],
-            "bad": [i for i, d in enumerate(differences) if d >= 0]}
+    a, gap = int(rng.integers(1, 10)), int(rng.integers(1, 10))
+    b = a + gap
+    return {"a": a, "b": b, "answer": (a - b) % 256, "signed": a - b, "zero": 0, "gap": gap}
 
 
 def check(p):
     import numpy as np
 
-    a, b = np.array(p["a"], dtype=np.uint8), np.array(p["b"], dtype=np.uint8)
-    wide = a.astype(np.int16) - b
-    correct = (a - b) == wide
-    assert wide.tolist() == p["differences"]
-    assert np.flatnonzero(~correct).tolist() == p["good"]
-    assert np.flatnonzero(correct).tolist() == p["bad"]
+    a, b = (np.array([p[k]], dtype=np.uint8) for k in ("a", "b"))
+    result = a - b
+    assert result.dtype == np.uint8 and int(result[0]) == p["answer"]
 
 
 ASK = {
-    "en": "Pixels `a={{ a }}` and `b={{ b }}` have type `uint8` (0 to 255). At which indices does `a - b` not store the exact difference? Tick all.",
-    "vi": "Các điểm ảnh `a={{ a }}` và `b={{ b }}` có kiểu `uint8` (0 đến 255). Ở những chỉ số nào `a - b` không lưu được hiệu chính xác? Chọn tất cả.",
+    "en": "Two NumPy arrays are `a = [{{ a }}]` and `b = [{{ b }}]`, both `uint8`. What value does `a - b` store?",
+    "vi": "Hai mảng NumPy `a = [{{ a }}]` và `b = [{{ b }}]` đều có kiểu `uint8`. Kết quả `a - b` lưu giá trị bao nhiêu?",
 }
-RIGHT = ["`{{ good[0] }}`", "`{{ good[1] }}`"]
-WRONG = [
-    ("`{{ bad[%d] }}`" % i, {
-        "en": "This exact difference is {{ differences[bad[%d]] }}, which fits in `uint8`." % i,
-        "vi": "Hiệu chính xác ở đây là {{ differences[bad[%d]] }}, vẫn chứa được bằng `uint8`." % i,
-    })
-    for i in range(2)
+ANSWER = "answer"
+SLIPS = [
+    ("signed", {"en": "That is the exact signed difference. NumPy keeps this result in uint8.",
+                "vi": "Đó là hiệu có dấu chính xác. NumPy vẫn lưu kết quả này bằng uint8."}),
+    ("zero", {"en": "NumPy wraps a negative byte result instead of clipping it to zero.",
+              "vi": "Với byte không dấu, NumPy cho kết quả âm quay vòng chứ không kéo về 0."}),
+    ("gap", {"en": "That is the absolute difference. Subtraction does not take the absolute value.",
+             "vi": "Đó là trị tuyệt đối của hiệu. Phép trừ không tự lấy trị tuyệt đối."}),
 ]
 WHY = {
-    "en": "The true differences are {{ differences | join(', ') }} in order. Only {{ differences[good[0]] }} and {{ differences[good[1]] }} are below 0 and wrap around.",
-    "vi": "Các hiệu chính xác lần lượt là {{ differences | join(', ') }}. Chỉ {{ differences[good[0]] }} và {{ differences[good[1]] }} nhỏ hơn 0, nên bị quay vòng.",
+    "en": "The true difference is {{ signed }}. It wraps modulo 256 in `uint8`, giving {{ answer }}.",
+    "vi": "Hiệu chính xác là {{ signed }}. Trong `uint8`, nó quay vòng theo môđun 256 thành {{ answer }}.",
 }
-HINTS = [
-    {"en": "Think about the sign of each difference.", "vi": "Để ý dấu của từng hiệu."},
-]

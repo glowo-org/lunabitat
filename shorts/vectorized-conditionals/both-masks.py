@@ -1,48 +1,53 @@
-"""Combine two pixel conditions with elementwise and."""
-KIND = "multi"
-SECONDS = 20
+"""Combine two pixel thresholds and a glare exception."""
+KIND = "choice"
+SECONDS = 22
 SEED = "vector-branches/both-masks"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+
+from itertools import product
 
 
 def make(rng):
-    patterns = [(True, True), (True, True), (True, False), (False, True)]
-    order = rng.permutation(len(patterns))
-    pairs = [patterns[i] for i in order]
-    a = [x for x, _ in pairs]
-    b = [y for _, y in pairs]
-    right = ["ABCD"[i] for i, (x, y) in enumerate(pairs) if x and y]
-    a_only = "ABCD"[pairs.index((True, False))]
-    b_only = "ABCD"[pairs.index((False, True))]
-    return {"a": a, "b": b, "right": right, "a_only": a_only, "b_only": b_only}
+    low = int(rng.integers(2, 7))
+    high = int(rng.integers(2, 7))
+    tests = [
+        ("(r > %d) & (v > %d) & ~g" % (low, high), lambda a, b, glare: a and b and not glare),
+        ("((r > %d) | (v > %d)) & ~g" % (low, high), lambda a, b, glare: (a or b) and not glare),
+        ("(r > %d) & ((v > %d) | ~g)" % (low, high), lambda a, b, glare: a and (b or not glare)),
+        ("(r > %d) & (v > %d) & g" % (low, high), lambda a, b, glare: a and b and glare),
+    ]
+    cases = list(product((False, True), repeat=3))
+    wanted = {(True, True, False)}
+    matching = [i for i, (_, predicate) in enumerate(tests) if {c for c in cases if predicate(*c)} == wanted]
+    answer, = matching
+    return {"low": low, "high": high, "options": [code for code, _ in tests], "answer": answer}
 
 
 def check(p):
     import numpy as np
 
-    a, b = np.array(p["a"]), np.array(p["b"])
-    labels = np.array(list("ABCD"))
-    assert labels[np.logical_and(a, b)].tolist() == p["right"]
-    assert labels[a & ~b].tolist() == [p["a_only"]]
-    assert labels[b & ~a].tolist() == [p["b_only"]]
+    # One pixel for every combination of the two threshold results and glare.
+    r, v, g = np.array(list(product((0, 1), repeat=3))).T
+    r, v = r + p["low"], v + p["high"]
+    scope = {"r": r, "v": v, "g": g.astype(bool)}
+    actual = [np.flatnonzero(eval(code, {}, scope)).tolist() for code in p["options"]]
+    assert [indices == [6] for indices in actual] == [i == p["answer"] for i in range(len(actual))]
 
 
 ASK = {
-    "en": "The masks for pixels A, B, C, D are `a = {{ a }}` and `b = {{ b }}`. Which pixels have `True` in `a & b` (both masks true)? Tick all.",
-    "vi": "Hai mask theo thứ tự điểm ảnh A, B, C, D là `a = {{ a }}` và `b = {{ b }}`. Điểm nào có `True` trong `a & b` (cả hai mask cùng đúng)? Chọn tất cả.",
+    "en": "NumPy arrays `r` and `v` hold redness and brightness per pixel. Boolean mask `g` marks glare. Keep pixels with redness over {{ low }} and brightness over {{ high }}, excluding glare. Which mask does that?",
+    "vi": "Hai mảng NumPy `r` và `v` chứa độ đỏ và độ sáng của từng điểm ảnh. Mask Boolean `g` đánh dấu vùng loá. Hãy giữ những điểm ảnh có độ đỏ trên {{ low }}, độ sáng trên {{ high }} và không bị loá. Mask nào làm đúng?",
 }
-RIGHT = ["{{ right[0] }}", "{{ right[1] }}"]
+RIGHT = "`{{ options[answer] }}`"
 WRONG = [
-    ("{{ a_only }}", {"en": "For {{ a_only }}, only `a` is true. The `&` needs both.",
-                       "vi": "Ở {{ a_only }}, chỉ `a` là `True`. Toán tử `&` cần cả hai cùng đúng."}),
-    ("{{ b_only }}", {"en": "For {{ b_only }}, only `b` is true. The `&` needs both.",
-                       "vi": "Ở {{ b_only }}, chỉ `b` là `True`. Toán tử `&` cần cả hai cùng đúng."}),
+    ("`{{ options[1] }}`", {"en": "That accepts a pixel with only one high score. Both scores must pass.",
+                           "vi": "Cách đó nhận cả điểm ảnh chỉ đạt một ngưỡng. Điểm ảnh phải đạt cả hai."}),
+    ("`{{ options[2] }}`", {"en": "A red pixel could pass with low brightness, or with glare if it is bright.",
+                           "vi": "Điểm đỏ có thể lọt qua dù thiếu sáng, hoặc dù bị loá nếu đủ sáng."}),
+    ("`{{ options[3] }}`", {"en": "That requires glare as well as the high scores. Invert the glare mask.",
+                           "vi": "Cách đó chỉ giữ điểm bị loá mà đạt cả hai ngưỡng. Cần đảo mask vùng loá."}),
 ]
 WHY = {
-    "en": "Only {{ right[0] }} and {{ right[1] }} have two true entries. {{ a_only }} is false in `b` and {{ b_only }} is false in `a`.",
-    "vi": "Chỉ {{ right[0] }} và {{ right[1] }} có `True` ở cả hai mask. Điểm {{ a_only }} có `False` trong `b`, còn {{ b_only }} có `False` trong `a`.",
+    "en": "Use elementwise `&` to enforce both thresholds and `~g` to require that the pixel has no glare.",
+    "vi": "Dùng `&` theo từng phần tử để áp cả hai ngưỡng, rồi kết hợp với `~g` để loại những điểm ảnh bị loá.",
 }
-HINTS = [
-    {"en": "`a` and `b`, one position at a time.", "vi": "`a` và `b`: xét từng vị trí một."},
-]

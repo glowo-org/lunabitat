@@ -3,10 +3,8 @@ from draw import bitmap
 
 KIND = "choice"
 SECONDS = 30
-ALSO = ["interpolation"]
 SEED = "nearest-interpolation/shrink-a-picture"
 COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
 
 H, W = 6, 9
 
@@ -35,7 +33,7 @@ def figures(p, lang):
 
 ASK = {
     "en": "![](figure:image)\n\nThis image has 6 rows and 9 columns. Nearest neighbour shrinks it to 2 rows and 3 columns: each output pixel copies the input pixel its centre falls into. What comes out?",
-    "vi": "![](figure:image)\n\nẢnh này có 6 hàng và 9 cột. Phép nearest thu nhỏ nó còn 2 hàng và 3 cột: mỗi điểm ảnh ra chép điểm ảnh vào mà tâm của nó rơi vào. Kết quả là hình nào?",
+    "vi": "![](figure:image)\n\nẢnh này có 6 hàng và 9 cột. Phép lấy điểm gần nhất (nearest) thu ảnh còn 2 hàng và 3 cột. Mỗi điểm ảnh ra chép điểm ảnh vào chứa tâm của nó. Kết quả là hình nào?",
 }
 RIGHT = "![](figure:r0)"
 WRONG = [
@@ -47,7 +45,3 @@ WHY = {
     "en": "Each output pixel covers a block of $3 \\times 3$ input pixels, and its centre falls in the middle one. So only rows 1 and 4 and columns 1, 4 and 7 are read, counted from 0.",
     "vi": "Mỗi điểm ảnh ra phủ một khối $3 \\times 3$ điểm ảnh vào, và tâm của nó rơi vào điểm ở giữa. Nên chỉ hàng 1, 4 và cột 1, 4, 7 được đọc (đếm từ 0).",
 }
-HINTS = [
-    {"en": "How big a block does one output pixel cover?", "vi": "Một điểm ảnh ra phủ một khối lớn cỡ nào?"},
-    {"en": "Where in that block is the centre?", "vi": "Tâm nằm ở đâu trong khối đó?"},
-]

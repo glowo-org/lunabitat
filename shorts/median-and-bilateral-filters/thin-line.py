@@ -2,8 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 SEED = "rank-filter/thin-line"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
 
 COUNT = 8
 
@@ -26,8 +25,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A long straight white line, {{ t }} pixel{{ 's' if t > 1 }} thick, on black. What does a ${{ k }} \\times {{ k }}$ median filter do to it?",
-    "vi": "Một đường thẳng trắng dài, dày {{ t }} điểm ảnh, trên nền đen. Bộ lọc trung vị ${{ k }} \\times {{ k }}$ làm gì với nó?",
+    "en": "Far from its ends, a vertical white strip is {{ t }} pixel{{ 's' if t > 1 }} wide on black. What happens to its width under a ${{ k }} \\times {{ k }}$ median filter? Ignore image borders.",
+    "vi": "Xa hai đầu, một dải trắng dọc rộng {{ t }} điểm ảnh trên nền đen. Chiều rộng của dải thay đổi thế nào khi dùng bộ lọc trung vị ${{ k }} \\times {{ k }}$? Bỏ qua biên ảnh.",
 }
 STAYS, GOES = {"en": "it stays as it is", "vi": "nó giữ nguyên"}, {"en": "it disappears", "vi": "nó biến mất"}
 RIGHT = {lang: "{% if stays %}" + STAYS[lang] + "{% else %}" + GOES[lang] + "{% endif %}" for lang in STAYS}
@@ -35,13 +34,9 @@ WRONG = [
     ({lang: "{% if stays %}" + GOES[lang] + "{% else %}" + STAYS[lang] + "{% endif %}" for lang in STAYS},
      {"en": "Count the white columns in a window centred on the line: {{ t }} of {{ k }}. That is {{ 'more' if stays else 'less' }} than half.", "vi": "Đếm số cột trắng trong cửa sổ đặt giữa đường: {{ t }} trên {{ k }}. Như vậy là {{ 'hơn' if stays else 'chưa tới' }} một nửa."}),
     ({"en": "it turns gray and wider", "vi": "nó xám đi và rộng ra"}, {"en": "That is what a mean filter does. A median returns a value that is in the window.", "vi": "Đó là việc của bộ lọc trung bình. Trung vị trả về một giá trị có sẵn trong cửa sổ."}),
-    ({"en": "it gets thinner", "vi": "nó mảnh đi"}, {"en": "A straight line stays whole or goes completely.", "vi": "Một đường thẳng hoặc còn nguyên, hoặc mất hẳn."}),
+    ({"en": "it gets thinner", "vi": "nó mảnh đi"}, {"en": "Away from the ends of this vertical strip, either all its white columns have a white majority or none do.", "vi": "Xa hai đầu dải dọc, hoặc cửa sổ ở mọi cột trắng đều có đa số điểm trắng, hoặc không cột nào có."}),
 ]
 WHY = {
     "en": "The median picks the majority. White wins when the line is thicker than half the window: {{ t }} against {{ k }} / 2.",
     "vi": "Trung vị chọn bên đa số. Trắng thắng khi đường dày hơn nửa cửa sổ: {{ t }} so với {{ k }} / 2.",
 }
-HINTS = [
-    {"en": "Black against white: the median is a vote.", "vi": "Đen đấu với trắng: trung vị là một cuộc bỏ phiếu."},
-    {"en": "How much of the window can the line fill?", "vi": "Đường thẳng lấp được bao nhiêu phần cửa sổ?"},
-]

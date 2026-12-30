@@ -1,23 +1,40 @@
-"""A padded median window also has a position at each image corner."""
+"""Compare zero and replicated padding at a median-filter corner."""
 KIND = "choice"
-SECONDS = 15
+SECONDS = 17
 SEED = "sliding-windows/filter-keeps-border"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+
+def make(rng):
+    v = int(rng.integers(1, 20))
+    valid = 4
+    window = 9
+    zero = sorted([v] * valid + [0] * (window - valid))[window // 2]
+    return {"v": v, "zero": zero, "replicate": v}
+
+
+def check(p):
+    import numpy as np
+
+    image = np.full((2, 3), p["v"])
+    black = np.pad(image, 1, mode="constant")[:3, :3]
+    edge = np.pad(image, 1, mode="edge")[:3, :3]
+    assert (np.median(black), np.median(edge)) == (p["zero"], p["replicate"])
+
 
 ASK = {
-    "en": "A 3 × 3 median filter centres its window on a pixel and writes the median there. The image has 2 rows and 3 columns; outside it, the nearest border pixel is copied. At which positions of the image is there an output?",
-    "vi": "Bộ lọc trung vị đặt tâm cửa sổ 3 × 3 vào một điểm ảnh rồi ghi trung vị ở đúng vị trí đó. Ảnh có 2 hàng và 3 cột; vị trí ngoài ảnh lấy giá trị của điểm ảnh biên gần nhất. Những vị trí nào của ảnh có đầu ra?",
+    "en": "Every pixel in a 2 × 3 image is {{ v }}. A centred 3 × 3 median filter reads the top-left corner. What is the output there with zero padding and with replicate padding?",
+    "vi": "Mọi điểm ảnh của ảnh 2 × 3 đều có giá trị {{ v }}. Đặt tâm cửa sổ trung vị 3 × 3 ở góc trên bên trái. Kết quả ở đó là bao nhiêu khi đệm 0 và khi lặp điểm ảnh biên?",
 }
-RIGHT = {"en": "All 6 positions", "vi": "Cả 6 vị trí"}
+RIGHT = {"en": "Zero: {{ zero }}. Replicate: {{ replicate }}.", "vi": "Đệm 0: {{ zero }}. Lặp biên: {{ replicate }}."}
 WRONG = [
-    ({"en": "The 2 positions in the middle column", "vi": "2 vị trí ở cột giữa"}, {"en": "The border rule supplies missing columns too, so the first and last columns also have outputs.", "vi": "Quy tắc ở biên bù cả các cột còn thiếu, nên cột đầu và cột cuối cũng có đầu ra."}),
-    ({"en": "None of the 6 positions", "vi": "Không có vị trí nào trong 6 vị trí"}, {"en": "An unpadded window would not fit. Copying border pixels supplies the missing space.", "vi": "Cửa sổ sẽ không vừa nếu để nguyên ảnh. Việc chép điểm ảnh biên bù đủ phần còn thiếu."}),
+    ({"en": "Zero: {{ v }}. Replicate: {{ v }}.", "vi": "Đệm 0: {{ v }}. Lặp biên: {{ v }}."},
+     {"en": "A zero-padded window includes its five outside zeros in the median.",
+      "vi": "Khi đệm 0, trung vị tính cả năm số 0 nằm ngoài ảnh."}),
+    ({"en": "Zero: 0. Replicate: 0.", "vi": "Đệm 0: 0. Lặp biên: 0."},
+     {"en": "Replicate padding copies the border value into all five missing positions.",
+      "vi": "Lặp biên nghĩa là chép giá trị biên vào cả năm vị trí còn thiếu."}),
 ]
 WHY = {
-    "en": "Each centred window can read one row or column beyond the image by copying border values. The 2 × 3 image therefore gives 2 × 3 outputs.",
-    "vi": "Cửa sổ quanh mỗi điểm ảnh có thể đọc thêm một hàng hoặc một cột ngoài ảnh nhờ chép giá trị biên. Vì vậy ảnh 2 × 3 cho kết quả 2 × 3.",
+    "en": "Only four of the nine positions lie inside the image. Zero padding makes 0 the majority; replicate padding fills the rest with {{ v }}, so the median stays {{ v }}.",
+    "vi": "Chỉ bốn trong chín vị trí nằm trong ảnh. Khi đệm 0, số 0 chiếm đa số. Khi lặp biên, các chỗ còn thiếu đều nhận {{ v }}, nên trung vị vẫn là {{ v }}.",
 }
-HINTS = [
-    {"en": "What is the copied border for?", "vi": "Chép thêm giá trị ở biên để làm gì?"},
-]

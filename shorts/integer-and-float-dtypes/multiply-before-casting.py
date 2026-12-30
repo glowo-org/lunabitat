@@ -1,54 +1,39 @@
-"""Find the bin-index multiplication that wraps an unsigned byte."""
-KIND = "line"
+"""Distinguish a wide pixel product from a cast after wrapping."""
+KIND = "choice"
 SECONDS = 20
-ALSO = ["histograms-and-tone-curves"]
 SEED = "histogram/multiply-before-casting"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-
 
 def make(rng):
-    bins = int(rng.choice([2, 3, 4, 5, 6, 8, 10]))
-    value = int(rng.integers(130, 250))
-    lines = [f"pixels = np.array([{value}], dtype=np.uint8)", f"scaled = (pixels * {bins}).astype(int)",
-             "idx = scaled // 256", f"counts = np.bincount(idx, minlength={bins})"]
-    if rng.integers(2):  # the same in other lines, so that the slip does not always stand second
-        lines = [f"bins = {bins}", lines[0], "idx = (pixels * bins).astype(int) // 256", "counts = np.bincount(idx, minlength=bins)"]
-    bad = next(i for i, line in enumerate(lines) if ".astype" in line)
-    return {"bins": bins, "v": value, "lines": lines, "bad": bad}
+    v = int(rng.choice([90, 110, 120, 130, 150, 170, 200]))
+    b = int(rng.integers(3, 6))
+    wide = v * b
+    return {"v": v, "b": b, "want": wide // 256, "wrapped": (wide % 256) // 256,
+            "product": wide, "byte": wide % 256}
 
 
 def check(p):
     import numpy as np
 
-    expected, _ = np.histogram([p["v"]], np.linspace(0, 256, p["bins"] + 1))
-    scope = {"np": np}
-    exec("\n".join(p["lines"]), scope)
-    assert not np.array_equal(scope["counts"], expected)
-    for i in range(len(p["lines"])):
-        lines = p["lines"].copy()
-        for by in (str(p["bins"]), "bins"):
-            lines[i] = lines[i].replace(f"(pixels * {by}).astype(int)", f"pixels.astype(int) * {by}")
-        exec("\n".join(lines), scope)
-        assert np.array_equal(scope["counts"], expected) == (i == p["bad"])
+    pixels = np.array([p["v"]], dtype=np.uint8)
+    a = (pixels.astype(np.int32) * p["b"]) // 256
+    b = (pixels * p["b"]).astype(np.int32) // 256
+    assert (int(a[0]), int(b[0])) == (p["want"], p["wrapped"])
+    assert a[0] != b[0]
 
 
 ASK = {
-    "en": "Image pixels come as `uint8`. This code should count them with the bin index `v * {{ bins }} // 256`. Which line has the mistake?",
-    "vi": "Điểm ảnh của ảnh vốn có kiểu `uint8`. Đoạn mã này phải đếm chúng theo chỉ số khoảng (bin) `v * {{ bins }} // 256`. Dòng nào sai?",
+    "en": "`p` is a NumPy `uint8` array with one pixel, {{ v }}. What do A and B store?\n\n`A = (p.astype('int32') * {{ b }}) // 256`\n\n`B = (p * {{ b }}).astype('int32') // 256`",
+    "vi": "Mảng NumPy `p` có kiểu `uint8` và chứa một điểm ảnh giá trị {{ v }}. A và B lưu giá trị nào?\n\n`A = (p.astype('int32') * {{ b }}) // 256`\n\n`B = (p * {{ b }}).astype('int32') // 256`",
 }
-LINES = [
-    "`{{ lines[0] }}`",
-    "`{{ lines[1] }}`",
-    "`{{ lines[2] }}`",
-    "`{{ lines[3] }}`",
+RIGHT = "A: {{ want }}, B: {{ wrapped }}"
+WRONG = [
+    ("A: {{ want }}, B: {{ want }}", {"en": "B converts the result after the byte multiplication has already overflowed.",
+                                     "vi": "B đổi kiểu sau khi phép nhân bằng byte đã bị tràn."}),
+    ("A: {{ wrapped }}, B: {{ wrapped }}", {"en": "A converts the array before multiplying, so the full product fits.",
+                                           "vi": "A đổi kiểu mảng trước khi nhân nên chứa được tích đầy đủ."}),
 ]
-BAD = "bad"
 WHY = {
-    "en": "Convert the pixels to a wider integer type before multiplying. Converting the product comes too late: it has already overflowed.",
-    "vi": "Đổi điểm ảnh sang kiểu số nguyên rộng hơn trước khi nhân. Nếu đổi kiểu sau khi nhân thì giá trị đã bị tràn.",
+    "en": "A widens first and divides {{ product }} by 256. B multiplies in `uint8` and wraps to {{ byte }} before casting, so its quotient is 0.",
+    "vi": "A đổi sang kiểu rộng trước rồi chia nguyên {{ product }} cho 256. B nhân bằng `uint8` nên tích quay vòng thành {{ byte }} trước khi đổi kiểu. Thương của B là 0.",
 }
-HINTS = [
-    {"en": "How large can a `uint8` get?", "vi": "`uint8` chứa được số lớn tới đâu?"},
-    {"en": "Follow one pixel value through every line.", "vi": "Lần theo một giá trị điểm ảnh qua từng dòng."},
-]

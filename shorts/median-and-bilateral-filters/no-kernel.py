@@ -1,14 +1,12 @@
 """The filter that no kernel can express."""
-ALSO = ["convolution-2d"]
 KIND = "choice"
 SECONDS = 15
 SEED = "rank-filter/no-kernel"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
 
 ASK = {
-    "en": "Which of these cannot be written as sliding one fixed kernel over the image?",
-    "vi": "Phép nào không thể viết thành việc trượt một kernel cố định trên ảnh?",
+    "en": "Ignore image borders. Which operation cannot be computed by sliding a fixed set of weights and summing the products?",
+    "vi": "Bỏ qua biên ảnh. Phép nào không thể tính bằng cách trượt một bộ trọng số cố định rồi cộng các tích?",
 }
 RIGHT = {"en": "the median of a $3 \\times 3$ window", "vi": "trung vị của cửa sổ $3 \\times 3$"}
 WRONG = [
@@ -20,6 +18,3 @@ WHY = {
     "en": "A kernel gives each place in the window a fixed weight. The median gives all the weight to one pixel, and which one depends on the values.",
     "vi": "Kernel cho mỗi vị trí trong cửa sổ một hệ số cố định. Trung vị dồn hết cho một điểm, và điểm nào thì tuỳ vào các giá trị.",
 }
-HINTS = [
-    {"en": "A kernel's weights never look at the pixels.", "vi": "Hệ số của kernel không bao giờ phụ thuộc vào giá trị điểm ảnh."},
-]

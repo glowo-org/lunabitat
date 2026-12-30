@@ -2,12 +2,11 @@
 KIND = "multi"
 SECONDS = 30
 SEED = "separable-filter/what-changes-the-blur"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
 
 ASK = {
-    "en": "A Gaussian blur, the same in both directions, runs as two 1D passes: along the rows, then along the columns of that result. Which of these can give a **different** image? Tick all.",
-    "vi": "Một phép làm mờ Gauss, như nhau theo cả hai hướng, chạy thành hai lượt 1D: theo hàng, rồi theo cột trên kết quả đó. Cách làm nào dưới đây có thể cho ra ảnh **khác**? Chọn tất cả.",
+    "en": "A Gaussian blur, the same in both directions, runs as two 1D passes: along the rows, then along the columns of that result. Use exact arithmetic and the same zero padding at the image edges. Which of these can give a **different** image? Tick all.",
+    "vi": "Một phép làm mờ Gauss, như nhau theo cả hai hướng, chạy thành hai lượt 1D: theo hàng, rồi theo cột trên kết quả đó. Tính chính xác và dùng cùng quy ước đệm 0 ở biên ảnh. Cách làm nào dưới đây có thể cho ra ảnh **khác**? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "running both passes along the rows", "vi": "chạy cả hai lượt theo hàng"},
@@ -25,7 +24,3 @@ WHY = {
     "en": "Each direction needs one pass, and the second must build on the first. Both passes along the rows never mix pixels of different rows; a second pass on the original loses the first.",
     "vi": "Mỗi hướng cần một lượt, và lượt sau phải làm tiếp trên kết quả của lượt đầu. Chạy cả hai lượt theo hàng thì các hàng không bao giờ trộn vào nhau; quay lại ảnh gốc thì lượt đầu mất tác dụng.",
 }
-HINTS = [
-    {"en": "Which neighbours must each pixel end up mixing?", "vi": "Cuối cùng, mỗi điểm ảnh phải trộn với những điểm lân cận nào?"},
-    {"en": "Where does the second pass read from?", "vi": "Lượt sau đọc giá trị từ đâu?"},
-]

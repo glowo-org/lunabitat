@@ -3,8 +3,6 @@ KIND = "choice"
 SECONDS = 20
 SEED = "iou/nms-from-areas"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["non-maximum-suppression"]
 
 
 def make(rng):
@@ -44,7 +42,3 @@ WHY = {
     "en": "IoU is {{ share }} divided by {{ union }}. NMS keeps A first and removes B only if that ratio exceeds {{ t }}.",
     "vi": "IoU bằng {{ share }} chia {{ union }}. NMS giữ A trước và chỉ loại B khi tỉ lệ này vượt {{ t }}.",
 }
-HINTS = [
-    {"en": "Which box is taken first?", "vi": "Hộp nào được lấy trước?"},
-    {"en": "IoU: which area over which?", "vi": "IoU: diện tích nào chia cho diện tích nào?"},
-]

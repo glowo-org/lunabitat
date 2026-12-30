@@ -1,37 +1,47 @@
-"""The step between samples when the corner centres are aligned."""
-KIND = "number"
-SECONDS = 25
+"""Distinguish centre spacing for align corners and half-pixel resize."""
+KIND = "choice"
+SECONDS = 18
 SEED = "pixel-centres/corners-aligned"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
 
-COUNT = 8
-SIZES = [(5, 9), (9, 5), (9, 3), (5, 3), (3, 5), (7, 4), (4, 7), (13, 4), (11, 6), (6, 11), (3, 9), (9, 17)]
+SIZES = [(5, 4), (13, 4), (10, 4), (5, 8), (8, 5), (7, 5),
+         (16, 5), (4, 5), (7, 4), (10, 5)]
 
 
 def make(rng):
-    a, b = SIZES[int(rng.integers(len(SIZES)))]
-    return {"n_in": a, "n_out": b, "answer": (a - 1) / (b - 1), "ratio": round(a / b, 4)}
+    n, m = SIZES[int(rng.integers(len(SIZES)))]
+    return {"n": n, "m": m, "corners": (n - 1) / (m - 1), "centres": n / m}
 
 
 def check(p):
-    import numpy as np
+    from fractions import Fraction
 
-    places = np.linspace(0, p["n_in"] - 1, p["n_out"])
-    assert np.allclose(np.diff(places), p["answer"])
+    for method in ("corners", "centres"):
+        # The correct step spans the full length on its own ruler.
+        step = Fraction(p[method]).limit_denominator(10)
+        gaps = p["m"] - (method == "corners")
+        width = p["n"] - (method == "corners")
+        assert step * gaps == width
+    assert p["corners"] != p["centres"]
 
 
 ASK = {
-    "en": "A row of {{ n_in }} pixels is resized to {{ n_out }} so that the first output centre falls on the first input centre, and the last on the last (align corners). How far apart are two neighbouring output centres, in input pixels?",
-    "vi": "Một hàng {{ n_in }} điểm ảnh được đổi cỡ thành {{ n_out }} sao cho tâm đầu của ảnh ra trùng với tâm đầu của ảnh vào, và tâm cuối trùng với tâm cuối (align corners). Hai tâm kề nhau của ảnh ra cách nhau bao nhiêu điểm ảnh của ảnh vào?",
+    "en": "Resize a row from {{ n }} pixels to {{ m }}. Which pair gives the spacing of neighbouring samples, in input pixels?",
+    "vi": "Đổi cỡ một hàng từ {{ n }} thành {{ m }} điểm ảnh. Cặp nào cho đúng khoảng cách giữa hai vị trí lấy mẫu liền nhau, tính theo điểm ảnh vào?",
 }
-ANSWER = "answer"
-SLIPS = [("ratio", {"en": "That is the ratio of the sizes, for half-pixel centres. Here count the steps between centres.", "vi": "Đó là tỉ lệ hai kích thước, dùng cho tâm lệch nửa điểm ảnh. Ở đây hãy đếm số bước giữa các tâm."})]
-WHY = {
-    "en": r"From the first centre to the last it is {{ n_in - 1 }} input pixels, crossed in {{ n_out - 1 }} steps: $\tfrac{ {{ n_in - 1 }} }{ {{ n_out - 1 }} } = {{ answer | num }}$.",
-    "vi": r"Từ tâm đầu tới tâm cuối là {{ n_in - 1 }} điểm ảnh của ảnh vào, đi trong {{ n_out - 1 }} bước: $\tfrac{ {{ n_in - 1 }} }{ {{ n_out - 1 }} } = {{ answer | num }}$.",
-}
-HINTS = [
-    {"en": "First centre to last: how far in the input?", "vi": "Từ tâm đầu đến tâm cuối của ảnh vào: dài bao nhiêu?"},
-    {"en": "The output cuts it into how many gaps?", "vi": "Ảnh ra chia đoạn đó thành mấy khoảng?"},
+RIGHT = r"Align corners: $\tfrac{ {{ n-1 }} }{ {{ m-1 }} }$. Half-pixel: $\tfrac{ {{ n }} }{ {{ m }} }$."
+WRONG = [
+    (r"Align corners: $\tfrac{ {{ n }} }{ {{ m }} }$. Half-pixel: $\tfrac{ {{ n-1 }} }{ {{ m-1 }} }$.",
+     {"en": "The two spacings are swapped. Align corners spans from centre to centre.",
+      "vi": "Hai khoảng cách bị đảo chỗ. Align corners lấy độ dài từ tâm đầu đến tâm cuối."}),
+    (r"Align corners: $\tfrac{ {{ n }} }{ {{ m-1 }} }$. Half-pixel: $\tfrac{ {{ n-1 }} }{ {{ m }} }$.",
+     {"en": "Each fraction mixes a full row measurement with a centre-to-centre one.",
+      "vi": "Mỗi phân số trộn số đo cả hàng với số đo từ tâm đầu đến tâm cuối."}),
 ]
+RIGHT = {"en": RIGHT, "vi": RIGHT.replace("Half-pixel", "Tâm lệch nửa điểm ảnh")}
+WRONG = [({"en": text, "vi": text.replace("Half-pixel", "Tâm lệch nửa điểm ảnh")}, slip) for text, slip in WRONG]
+
+WHY = {
+    "en": "Align corners spans {{ n-1 }} input pixels in {{ m-1 }} gaps. Half-pixel centres split the full width {{ n }} into {{ m }} equal pixels.",
+    "vi": "Align corners chia đoạn {{ n-1 }} điểm ảnh từ tâm đầu đến tâm cuối thành {{ m-1 }} khoảng. Quy ước tâm lệch nửa điểm ảnh chia cả bề rộng {{ n }} thành {{ m }} phần bằng nhau.",
+}
