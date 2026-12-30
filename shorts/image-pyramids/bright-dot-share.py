@@ -6,14 +6,15 @@ COMPOSER = "GPT-6.2 Sol"
 REVIEWER = "GPT-6.2 Sol"
 
 WEIGHTS = [6, 4, 1]
+OFFSETS = [(dy, dx) for dy in range(-2, 3) for dx in range(-2, 3) if dy or dx]
 
 
 def make(rng):
-    dy, dx = [(1, 1), (1, 2), (2, 1)][int(rng.integers(3))]
+    dy, dx = OFFSETS[int(rng.integers(len(OFFSETS)))]
     y, x = (int(v) for v in rng.integers(2, 4, size=2))
-    return {"y": y, "x": x, "dy": dy, "dx": dx, "sy": 2 * y + dy, "sx": 2 * x + dx,
-            "wy": WEIGHTS[dy], "wx": WEIGHTS[dx], "answer": WEIGHTS[dy] * WEIGHTS[dx],
-            "plus": WEIGHTS[dy] + WEIGHTS[dx], "skipped": 0}
+    wy, wx = WEIGHTS[abs(dy)], WEIGHTS[abs(dx)]
+    return {"y": y, "x": x, "dy": abs(dy), "dx": abs(dx), "sy": 2 * y + dy, "sx": 2 * x + dx,
+            "wy": wy, "wx": wx, "answer": wy * wx, "plus": wy + wx, "skipped": 0}
 
 
 def check(p):

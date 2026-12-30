@@ -24,8 +24,8 @@ def check(p):
     centres = [Fraction(1, 4), Fraction(3, 4)]
     want = [[image[int(y * p["h"]), int(x * p["w"])] for x in centres] for y in centres]
     rows, cols, edges = p["rows"], p["cols"], p["edges"]
-    candidates = [image[rows][:, cols], image[rows, cols], image[rows][:, edges]]
-    assert [candidate.tolist() == want for candidate in candidates] == [True, False, False]
+    candidates = [image[rows][:, cols], image[rows, cols], image[rows][:, edges], image[rows, edges]]
+    assert [candidate.tolist() == want for candidate in candidates] == [True, False, False, False]
 
 
 ASK = {
@@ -36,10 +36,11 @@ RIGHT = "`a[{{ rows }}][:, {{ cols }}]`"
 WRONG = [
     ("`a[{{ rows }}, {{ cols }}]`", {"en": "Two index lists in the same brackets pair up, so this returns two pixels instead of a 2 by 2 grid.", "vi": "Hai danh sách trong cùng cặp ngoặc vuông ghép chỉ số theo cặp, nên chỉ lấy hai điểm ảnh thay vì một lưới 2 nhân 2."}),
     ("`a[{{ rows }}][:, {{ edges }}]`", {"en": "Those columns come from the left edges of the output pixels rather than their centres.", "vi": "Các cột đó được chọn theo mép trái của điểm ảnh ra thay vì theo tâm."}),
+    ("`a[{{ rows }}, {{ edges }}]`", {"en": "That pairs up row and column indices and uses columns from the left edges, so both the shape and the samples are wrong.", "vi": "Cách này ghép chỉ số hàng với cột theo từng cặp và lấy cột theo mép trái, nên sai cả kích thước lẫn điểm ảnh được lấy."}),
 ]
 WHY = {
-    "en": "The two output centres pick columns {{ cols | join(' and ') }}. Read those two columns from each of the selected rows.",
-    "vi": "Hai tâm đầu ra chọn cột {{ cols | join(' và ') }}. Lấy cả hai cột đó ở mỗi hàng đã chọn.",
+    "en": "The two output centres pick columns {{ cols | join(' and ') }}. Read both columns from each selected row to make the full grid.",
+    "vi": "Hai tâm đầu ra chọn cột {{ cols | join(' và ') }}. Lấy cả hai cột đó ở mỗi hàng đã chọn để có đủ lưới điểm ảnh.",
 }
 
 HINTS = [

@@ -4,13 +4,17 @@ SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
 REVIEWER = "GPT-6.2 Sol"
 
+SIZES = [(6, 2), (8, 2), (10, 2), (8, 4), (10, 4), (12, 4), (7, 3), (8, 3), (9, 3), (11, 5)]
+
 
 def make(rng):
-    source, middle = [(6, 2), (8, 2), (10, 2), (8, 4), (10, 4), (12, 4)][int(rng.integers(6))]
+    source, middle = SIZES[int(rng.integers(len(SIZES)))]
     selected = middle // 2
     answer = ((2 * selected + 1) * source) // (2 * middle)
+    tie = middle % 2 == 0
     return {"source": source, "middle": middle, "selected": selected, "answer": answer,
-            "direct": source // 2, "left_tie": ((2 * selected - 1) * source) // (2 * middle)}
+            "tie": tie, "shortcut": source // 2 if tie else answer + 1,
+            "previous": ((2 * selected - 1) * source) // (2 * middle)}
 
 
 def check(p):
@@ -25,8 +29,9 @@ def check(p):
     row = list(range(p["source"]))
     first = shrink(row, p["middle"])
     assert shrink(first, 1) == [p["answer"]]
-    assert shrink(row, 1) == [p["direct"]]
-    assert first[p["selected"] - 1] == p["left_tie"]
+    assert shrink(row, 1) == [p["shortcut"] if p["tie"] else p["answer"]]
+    assert shrink(list(range(p["middle"])), 1) == [p["selected"]]
+    assert first[p["selected"] - 1] == p["previous"]
 
 
 ASK = {
@@ -35,12 +40,14 @@ ASK = {
 }
 ANSWER = "answer"
 SLIPS = [
-    ("direct", {"en": "Going straight to one pixel skips the intermediate row, whose pixel centres are different.", "vi": "Thu thẳng còn một điểm ảnh bỏ qua hàng trung gian, vốn có các tâm ở vị trí khác."}),
-    ("left_tie", {"en": "At the second resize the centre lands between two pixels and takes the one on the right.", "vi": "Ở lần thu thứ hai, tâm nằm giữa hai điểm ảnh và chọn điểm bên phải."}),
+    ("shortcut", {"en": "{% if tie %}Going straight to one pixel skips the intermediate row, whose pixel centres are different.{% else %}Count the original columns from zero, not one.{% endif %}",
+                  "vi": "{% if tie %}Thu thẳng còn một điểm ảnh sẽ bỏ qua các tâm của hàng trung gian.{% else %}Hãy đánh số cột của hàng ban đầu từ 0.{% endif %}"}),
+    ("previous", {"en": "{% if tie %}At the second resize, the centre on the boundary takes the pixel on the right.{% else %}The final centre lands in the middle pixel of the intermediate row. Use that pixel's source.{% endif %}",
+                  "vi": "{% if tie %}Ở lần thu thứ hai, tâm nằm trên ranh giới nên lấy điểm ảnh bên phải.{% else %}Tâm cuối nằm trong điểm chính giữa của hàng trung gian. Lần ngược từ điểm đó.{% endif %}"}),
 ]
 WHY = {
-    "en": "The final centre is on the left border of pixel {{ selected }} of the middle row. That pixel copied original pixel {{ answer }}.",
-    "vi": "Tâm cuối cùng nằm ngay mép trái của điểm ảnh {{ selected }} trong hàng trung gian. Điểm đó đã chép điểm ảnh {{ answer }} của hàng ban đầu.",
+    "en": "The final centre {% if tie %}lies on the left border of{% else %}lies in the middle of{% endif %} intermediate pixel {{ selected }}. That pixel copied original pixel {{ answer }}.",
+    "vi": "Tâm cuối nằm {% if tie %}ngay mép trái{% else %}ở chính giữa{% endif %} điểm ảnh {{ selected }} trong hàng trung gian. Điểm đó chép điểm ảnh {{ answer }} của hàng ban đầu.",
 }
 
 HINTS = [

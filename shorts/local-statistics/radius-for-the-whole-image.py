@@ -31,7 +31,7 @@ ASK = {
 }
 ANSWER = "answer"
 SLIPS = [
-    ("half", {"en": "A window that fits at the centre can still miss the far side when centred at a corner.", "vi": "Cửa sổ vừa ở tâm ảnh vẫn có thể bỏ sót mép đối diện khi đặt tâm ở góc."}),
+    ("half", {"en": "That radius covers the image from a middle pixel. A corner window has to reach farther.", "vi": "Bán kính đó đủ để phủ cả ảnh từ một điểm ảnh ở giữa. Cửa sổ ở góc phải vươn xa hơn."}),
     ("diagonal", {"en": "The radius reaches independently along rows and columns, so adding the two distances overstates the needed radius.", "vi": "Cửa sổ vuông vươn theo cả hàng và cột. Cộng hai khoảng cách cho bán kính lớn hơn mức cần thiết."}),
 ]
 WHY = {

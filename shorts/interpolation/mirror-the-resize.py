@@ -25,5 +25,5 @@ WHY = {
 
 HINTS = [
     {"en": "An output centre and its mirror.", "vi": "Một tâm đầu ra và vị trí đối xứng với nó."},
-    {"en": "What happens to the side of a tie when you flip the input?", "vi": "Khi lật hàng đầu vào, hai phía của đường biên đổi chỗ thế nào?"},
+    {"en": "What changes at a border between input pixels?", "vi": "Điều gì thay đổi ở ranh giới giữa hai điểm ảnh vào?"},
 ]

@@ -1,4 +1,4 @@
-"""Tell when fine repeating stripes become flat in a Gaussian pyramid."""
+"""Compare Gaussian reduction with dropping samples without a blur."""
 KIND = "choice"
 SECONDS = 30
 ALSO = ["anti-aliased-downsampling"]
@@ -9,48 +9,61 @@ WEIGHTS = [1, 4, 6, 4, 1]
 
 
 def make(rng):
-    base = int(rng.integers(5, 9))
-    amplitude = int(rng.choice([2, 4]))
-    coarse = bool(rng.integers(2))
-    pattern = [base + amplitude, base, base - amplitude, base] if coarse else [base + amplitude, base - amplitude]
-    first = [sum(w * pattern[(i + j - 2) % len(pattern)] for j, w in enumerate(WEIGHTS)) / 16
-             for i in range(0, len(pattern), 2)]
-    first_flat = 1 if len(set(first)) == 1 else 2
-    return {"pattern": pattern, "first_flat": first_flat, "other": 3 - first_flat, "base": base,
-            "first": first, "coarse": coarse}
+    base = int(rng.integers(8, 13))
+    amplitude = int(rng.choice([-8, -4, 4, 8]))
+    level = int(rng.choice([1, 2]))
+    column = int(rng.choice([2, 3])) if level == 1 else 2
+    delta = amplitude if (column * 2**level) % 4 == 0 else -amplitude
+    smooth = base + delta // 4 if level == 1 else base
+    bare = base + delta
+    wrong_smooth = base if level == 1 else base + amplitude // 4
+    wrong_bare = base - delta
+    return {"pattern": [base + amplitude, base, base - amplitude, base], "base": base,
+            "level": level, "column": column, "source_column": column * 2**level,
+            "smooth": smooth, "bare": bare, "wrong_smooth": wrong_smooth, "wrong_bare": wrong_bare,
+            "first": [base + amplitude // 4, base - amplitude // 4]}
 
 
 def check(p):
     import numpy as np
 
-    row = np.resize(p["pattern"], 17)
-    image = np.tile(row, (9, 1))
-    kernel = np.outer(WEIGHTS, WEIGHTS) / 256
-    flat = []
-    for _ in range(2):
-        windows = np.lib.stride_tricks.sliding_window_view(np.pad(image, 2, mode="reflect"), (5, 5))
-        image = (windows[::2, ::2] * kernel).sum(axis=(-2, -1))
-        flat.append(np.all(image == p["base"]))
-    assert flat == [p["first_flat"] == 1, True]
+    image = np.tile(np.resize(p["pattern"], 17), (9, 1))
+    blurred = image
+    bare = image
+    for _ in range(p["level"]):
+        padded = np.pad(blurred, 2, mode="reflect")
+        rows = np.lib.stride_tricks.sliding_window_view(padded, 5, axis=1) @ (np.array(WEIGHTS) / 16)
+        columns = np.lib.stride_tricks.sliding_window_view(rows, 5, axis=0) @ (np.array(WEIGHTS) / 16)
+        blurred = columns[::2, ::2]
+        bare = bare[::2, ::2]
+    got = (blurred[1, p["column"]], bare[1, p["column"]])
+    assert got == (p["smooth"], p["bare"])
+    assert got[0] != p["wrong_smooth"] and got[1] != p["wrong_bare"]
 
 
 ASK = {
-    "en": "An image has 9 identical rows, each repeating `{{ pattern }}` across 17 columns. Reduce twice with `[1,4,6,4,1]/16` and reflect padding without repeating the edge. At which Gaussian pyramid level do the columns first match? The input is level 0.",
-    "vi": "Ảnh có 9 hàng giống nhau, mỗi hàng lặp `{{ pattern }}` trên 17 cột. Giảm hai mức với `[1,4,6,4,1]/16` và đệm phản chiếu không lặp mép. Ở mức Gauss nào mọi cột lần đầu có cùng giá trị? Ảnh gốc là mức 0.",
+    "en": "Nine identical rows repeat `{{ pattern }}` across 17 columns. Use a Gaussian pyramid with `[1,4,6,4,1]/16` and reflect padding. At level {{ level }}, what is the value in column {{ column }}, with blur and without it? Index from 0.",
+    "vi": "Ảnh có 9 hàng cùng lặp `{{ pattern }}` qua 17 cột. Dùng kim tự tháp Gauss với kernel `[1,4,6,4,1]/16` và đệm phản chiếu. Ở mức {{ level }}, cột {{ column }} có giá trị nào khi làm mờ và khi bỏ làm mờ? Đếm từ 0.",
 }
-RIGHT = {"en": "Level {{ first_flat }}", "vi": "Mức {{ first_flat }}"}
+RIGHT = "({{ smooth }}, {{ bare }})"
 WRONG = [
-    ({"en": "Level {{ other }}", "vi": "Mức {{ other }}"},
-     {"en": "{% if coarse %}The first blur weakens these wider stripes, but the retained columns still alternate.{% else %}The first blur gives the same value everywhere, before a second reduction is needed.{% endif %}",
-      "vi": "{% if coarse %}Lần làm mờ đầu làm các sọc rộng này yếu đi, nhưng các cột được giữ vẫn có hai giá trị xen kẽ.{% else %}Lần làm mờ đầu đã cho cùng một giá trị ở mọi nơi, chưa cần đến lần giảm thứ hai.{% endif %}"}),
-    ({"en": "Neither level", "vi": "Không mức nào"},
-     {"en": "A blur of alternating high and low columns balances the two values, so that fine pattern disappears.", "vi": "Khi các cột cao thấp xen kẽ, phép làm mờ cân bằng hai giá trị và làm mất mẫu sọc mịn đó."}),
+    ("({{ wrong_smooth }}, {{ bare }})",
+     {"en": "{% if level == 1 %}The first reduction weakens the stripes but still leaves two alternating values.{% else %}The first level still alternates. Blurring once more gives the two values equal weight.{% endif %}",
+      "vi": "{% if level == 1 %}Lần giảm đầu làm sọc nhạt đi, nhưng vẫn còn hai giá trị xen kẽ.{% else %}Mức 1 vẫn có hai giá trị xen kẽ. Lần làm mờ tiếp theo cho hai giá trị tổng trọng số bằng nhau.{% endif %}"}),
+    ("({{ smooth }}, {{ wrong_bare }})",
+     {"en": "Without blur, the value is copied directly from original column {{ source_column }}.",
+      "vi": "Khi bỏ làm mờ, chép giá trị trực tiếp từ cột {{ source_column }} của ảnh gốc."}),
+    ("({{ wrong_smooth }}, {{ wrong_bare }})",
+     {"en": "Track the retained column back to the original image. With blur, use the values around each retained centre as well.",
+      "vi": "Lần ngược cột được giữ về ảnh gốc. Khi làm mờ, tính cả các giá trị quanh mỗi tâm được giữ."}),
 ]
 WHY = {
-    "en": "{% if coarse %}Level 1 still alternates between {{ first[0] | num }} and {{ first[1] | num }}. The next blur gives the two values equal total weight, leaving only {{ base }}.{% else %}The first blur gives equal total weight to high and low columns, leaving only {{ base }} right away.{% endif %}",
-    "vi": "{% if coarse %}Ở mức 1, các cột vẫn xen kẽ {{ first[0] | num }} và {{ first[1] | num }}. Lần làm mờ sau cho hai giá trị tổng trọng số bằng nhau, nên chỉ còn {{ base }}.{% else %}Lần làm mờ đầu cho các cột cao và thấp tổng trọng số bằng nhau, nên ảnh còn lại chỉ có giá trị {{ base }}.{% endif %}",
+    "en": "Skipping blur copies column {{ source_column }}, giving {{ bare }}. {% if level == 1 %}The first blur leaves a quarter of the centre's difference from {{ base }}, giving {{ smooth }}.{% else %}The first blurred level alternates {{ first[0] }} and {{ first[1] }}. The next blur gives them equal total weight, yielding {{ smooth }}.{% endif %}",
+    "vi": "Bỏ làm mờ thì chép cột {{ source_column }}, được {{ bare }}. {% if level == 1 %}Lượt làm mờ đầu chỉ giữ một phần tư độ chênh giữa tâm và {{ base }}, nên được {{ smooth }}.{% else %}Mức 1 có {{ first[0] }} và {{ first[1] }} xen kẽ. Lượt làm mờ tiếp cho hai giá trị tổng trọng số bằng nhau, nên được {{ smooth }}.{% endif %}",
 }
-
 HINTS = [
-    {"en": "{% if coarse %}Compare two consecutive retained columns after the first blur.{% else %}The weight on even and odd columns.{% endif %}", "vi": "{% if coarse %}So hai cột liên tiếp được giữ lại sau lần làm mờ đầu.{% else %}Tổng trọng số ở cột chẵn và cột lẻ.{% endif %}"},
+    {"en": "The centre's original column in both pyramids.",
+     "vi": "Cột gốc ứng với tâm trong cả hai kim tự tháp."},
+    {"en": "{% if level == 1 %}The five weights around that original centre.{% else %}Which values alternate after the first reduction?{% endif %}",
+     "vi": "{% if level == 1 %}Năm trọng số quanh tâm trên lưới gốc.{% else %}Hai giá trị nào xen kẽ sau lần giảm đầu?{% endif %}"},
 ]

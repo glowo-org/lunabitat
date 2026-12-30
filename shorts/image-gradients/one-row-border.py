@@ -25,8 +25,8 @@ def check(p):
 
 
 ASK = {
-    "en": "An image has just one row, `[{{ a }}, {{ b }}]`. What is the horizontal Sobel component $g_x$ at column {{ at }}, counting from 0? Use replicate padding.",
-    "vi": "Ảnh chỉ có một hàng, `[{{ a }}, {{ b }}]`. Thành phần Sobel theo chiều ngang $g_x$ tại cột {{ at }} bằng bao nhiêu? Đếm từ 0 và dùng đệm lặp biên.",
+    "en": "An image has just one row, `[{{ a }}, {{ b }}]`. What is the horizontal Sobel component $g_x$ at column {{ at }}, counting from 0? Use replicate padding and unscaled Sobel, positive to the right.",
+    "vi": "Ảnh chỉ có một hàng, `[{{ a }}, {{ b }}]`. Thành phần Sobel theo chiều ngang $g_x$ tại cột {{ at }} bằng bao nhiêu? Đếm từ 0. Dùng đệm lặp biên và Sobel không chuẩn hóa, chiều dương sang phải.",
 }
 ANSWER = "answer"
 SLIPS = [

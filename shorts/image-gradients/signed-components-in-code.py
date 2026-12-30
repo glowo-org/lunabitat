@@ -6,20 +6,35 @@ REVIEWER = "GPT-6.2 Sol"
 
 CODE = ["gx = (patch * K).sum()", "gy = (patch * K.T).sum()", "components = (gx, gy)"]
 BUGS = [
-    (0, "gx = (patch * K[:, ::-1]).sum()"),
-    (0, "gx = (patch * K.T).sum()"),
-    (1, "gy = (patch * K[:, ::-1].T).sum()"),
-    (1, "gy = (patch * K).sum()"),
-    (2, "components = (gy, gx)"),
-    (2, "components = (abs(gx), abs(gy))"),
+    (0, "gx = (patch * K[:, ::-1]).sum()", "flip_x"),
+    (0, "gx = (patch * K.T[::-1, :]).sum()", "swap_x"),
+    (1, "gy = (patch * K[:, ::-1].T).sum()", "flip_y"),
+    (1, "gy = (patch * K[::-1, :]).sum()", "swap_y"),
+    (0, "gx = (patch[1, :] * K[1, :]).sum()", "middle_row"),
+    (1, "gy = (patch[:, 1] * K[1, :]).sum()", "middle_column"),
 ]
+REASONS = {
+    "flip_x": ("Reversing K's columns puts the positive weights on the left.",
+               "Đảo thứ tự cột của K đưa trọng số dương sang trái."),
+    "swap_x": ("Transposing K puts the positive weights below. The row reversal then puts them above.",
+               "Chuyển vị K đưa trọng số dương xuống dưới. Sau đó đảo thứ tự hàng lại đưa chúng lên trên."),
+    "flip_y": ("Reversing K's columns before transposing puts the positive weights above.",
+               "Đảo thứ tự cột của K trước khi chuyển vị đưa trọng số dương lên trên."),
+    "middle_row": ("The outer rows also contribute to the horizontal Sobel component.",
+                    "Hai hàng ngoài cũng góp vào thành phần Sobel theo chiều ngang."),
+    "middle_column": ("The outer columns also contribute to the vertical Sobel component.",
+                       "Hai cột ngoài cũng góp vào thành phần Sobel theo chiều dọc."),
+    "swap_y": ("Reversing K's rows still measures the horizontal change. Transpose K to measure vertically.",
+               "Đảo thứ tự hàng của K vẫn đo thay đổi theo chiều ngang. Cần chuyển vị K để đo theo chiều dọc."),
+}
 
 
 def make(rng):
-    bad, replacement = BUGS[int(rng.integers(len(BUGS)))]
+    bad, replacement, reason = BUGS[int(rng.integers(len(BUGS)))]
     lines = CODE.copy()
     lines[bad] = replacement
-    return {"bad": bad, "lines": lines, "fixed": CODE[bad]}
+    en, vi = REASONS[reason]
+    return {"bad": bad, "lines": lines, "fixed": CODE[bad], "en": en, "vi": vi}
 
 
 def check(p):
@@ -46,10 +61,9 @@ ASK = {
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
 BAD = "bad"
 WHY = {
-    "en": "Use `{{ fixed }}`. The signed pair goes across first (right minus left), then down (below minus above).",
-    "vi": "Dùng `{{ fixed }}`. Trong cặp có dấu, thành phần ngang đứng trước (phải trừ trái), rồi đến thành phần dọc (dưới trừ trên).",
+    "en": "Use `{{ fixed }}`. {{ en }}",
+    "vi": "Dùng `{{ fixed }}`. {{ vi }}",
 }
-
 HINTS = [
-    {"en": "{% if bad == 2 %}A patch brighter on the right and darker below.{% else %}Where do the positive weights land?{% endif %}", "vi": "{% if bad == 2 %}Một vùng ảnh sáng hơn về bên phải và tối hơn về phía dưới.{% else %}Các trọng số dương nằm ở phía nào?{% endif %}"},
+    {"en": "Follow the weights through each flip and transpose.", "vi": "Theo dõi các trọng số qua mỗi lần lật và chuyển vị."},
 ]

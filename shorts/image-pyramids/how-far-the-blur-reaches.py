@@ -24,12 +24,12 @@ def check(p):
 
 
 ASK = {
-    "en": "After {{ levels }} Gaussian pyramid reductions, an output pixel is centred on input column {{ centre }}, far from the border. Each blur uses two columns on each side of its centre at that level. What is the rightmost input column that contributes?",
-    "vi": "Sau {{ levels }} lần giảm của kim tự tháp Gauss, tâm một điểm ảnh trùng với cột {{ centre }} của ảnh gốc, xa biên. Mỗi lần làm mờ lấy hai cột mỗi bên tâm trên lưới của mức đó. Cột nào xa nhất về bên phải trong ảnh gốc còn góp vào kết quả?",
+    "en": "After {{ levels }} Gaussian pyramid reductions, an output pixel is centred on input column {{ centre }}, far from the border. Each blur reaches two columns to either side on the grid it blurs. What is the rightmost input column that contributes?",
+    "vi": "Sau {{ levels }} lần giảm của kim tự tháp Gauss, tâm một điểm ảnh trùng với cột {{ centre }} của ảnh gốc, xa biên. Mỗi lần làm mờ lấy thêm hai cột mỗi bên tâm trên lưới đang được làm mờ. Cột nào xa nhất về bên phải trong ảnh gốc còn góp vào kết quả?",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("once", {"en": "That is the reach of only one blur on the original grid.", "vi": "Đó là tầm với của một lần làm mờ trên lưới ban đầu."}),
+    ("once", {"en": "That is the reach of only one blur on the original grid.", "vi": "Kết quả đó chỉ tính một lần làm mờ trên lưới ban đầu."}),
     ("same_grid", {"en": "Later blurs cover two columns on a coarser grid, so those columns are farther apart on the original grid.", "vi": "Các lần làm mờ sau vươn hai cột trên lưới thưa hơn, nên tính theo lưới ban đầu thì khoảng cách xa hơn."}),
 ]
 WHY = {

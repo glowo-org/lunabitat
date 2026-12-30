@@ -9,12 +9,14 @@ def make(rng):
     width = int(rng.integers(3, 9))
     highest = 4 * width
     lowest = highest - 3
-    return {"width": width, "lowest": lowest, "highest": highest, "right": [lowest, highest],
-            "short": lowest - 1, "long": highest + 1}
+    right = sorted(int(n) for n in rng.choice(range(lowest, highest + 1), 2, replace=False))
+    outside = [lowest - 3, lowest - 2, lowest - 1, highest + 1, highest + 2, highest + 3]
+    wrong = sorted(int(n) for n in rng.choice(outside, 2, replace=False))
+    return {"width": width, "lowest": lowest, "highest": highest, "right": right, "wrong": wrong}
 
 
 def check(p):
-    widths = p["right"] + [p["short"], p["long"]]
+    widths = p["right"] + p["wrong"]
     assert [len(range(n)[::2][::2]) == p["width"] for n in widths] == [True, True, False, False]
 
 
@@ -24,8 +26,10 @@ ASK = {
 }
 RIGHT = ["{{ right[0] }}", "{{ right[1] }}"]
 WRONG = [
-    ("{{ short }}", {"en": "This is one pixel too short for the last required centre on the four-column grid.", "vi": "Chiều rộng này thiếu một điểm ảnh nên không tới được tâm cuối cần giữ trên lưới cách 4 cột."}),
-    ("{{ long }}", {"en": "This adds one more centre on the four-column grid, so the reduced row is one column too wide.", "vi": "Chiều rộng này chứa thêm một tâm trên lưới cách 4 cột, nên ảnh thu được thừa một cột."}),
+    ("{{ wrong[%d] }}" % i,
+     {"en": "Keeping columns 0, 4, 8, … at this width gives {{ (wrong[%d] + 3) // 4 }} columns." % i,
+      "vi": "Giữ các cột 0, 4, 8, … ở chiều rộng này thì được {{ (wrong[%d] + 3) // 4 }} cột." % i})
+    for i in range(2)
 ]
 WHY = {
     "en": "After two reductions, retained centres are at original columns $0,4,8,\\ldots$. Widths {{ lowest }} through {{ highest }} retain {{ width }} columns. The options include {{ right[0] }} and {{ right[1] }} from that range.",

@@ -10,7 +10,8 @@ def make(rng):
     spacing = 2**levels
     right = spacing * int(rng.integers(1, 4))
     return {"levels": levels, "spacing": spacing, "right": right,
-            "half": right - spacing // 2, "odd": right + 1}
+            "half": right + spacing // 2 * int(rng.choice([-1, 1])),
+            "odd": right + int(rng.choice([-3, -1, 1, 3]))}
 
 
 def check(p):
@@ -26,8 +27,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Crop a wide image on the left. Number each image’s columns from 0. After {{ levels }} Gaussian pyramid reductions of both images, which listed original column should the crop start at so its centres align with whole-image centres?",
-    "vi": "Cắt bớt bên trái một ảnh rộng. Đếm cột từ 0 ở mỗi ảnh. Sau {{ levels }} lần giảm theo kim tự tháp Gauss, phải bắt đầu ảnh cắt ở cột gốc nào dưới đây để các tâm của nó trùng với tâm của ảnh nguyên?",
+    "en": "Cut off some columns from the left of a wide image. Number each image’s columns from 0. After {{ levels }} Gaussian pyramid reductions, which listed crop start makes the two grids of pixel centres line up?",
+    "vi": "Bỏ vài cột bên trái của một ảnh rộng. Đánh số cột từ 0 ở mỗi ảnh. Sau {{ levels }} lần giảm theo kim tự tháp Gauss, ảnh cắt phải bắt đầu ở cột nào dưới đây để tâm điểm ảnh trên hai lưới trùng nhau?",
 }
 RIGHT = {"en": "Original column {{ right }}", "vi": "Cột {{ right }} của ảnh gốc"}
 WRONG = [

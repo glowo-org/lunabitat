@@ -38,5 +38,5 @@ WHY = {
 }
 
 HINTS = [
-    {"en": "The corner and middle-row weights on top of a constant background.", "vi": "Trọng số ở góc và ở hàng giữa, trên cùng một nền."},
+    {"en": "Compare the upper-right and middle-left weights.", "vi": "So trọng số ở góc trên phải và giữa bên trái."},
 ]

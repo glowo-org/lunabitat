@@ -46,17 +46,17 @@ def figures(p, lang):
 
 
 ASK = {
-    "en": "The input pixel marked + gets brighter. Apply a radius-1 box filter, clipping at the image border. At which lettered positions does the filtered value increase? Tick all.\n\n![](figure:image)",
-    "vi": "Điểm ảnh đánh dấu + sáng lên. Áp dụng bộ lọc hộp bán kính 1, cắt cửa sổ theo biên ảnh. Giá trị sau lọc tăng ở vị trí mang chữ cái nào? Chọn tất cả.\n\n![](figure:image)",
+    "en": "Only the input pixel marked + gets brighter. Apply a radius-1 box filter, clipping at the image border. At which lettered positions does the filtered value increase? Tick all.\n\n![](figure:image)",
+    "vi": "Chỉ điểm ảnh đánh dấu + sáng lên. Áp dụng bộ lọc hộp bán kính 1, cắt cửa sổ theo biên ảnh. Giá trị sau lọc tăng ở vị trí mang chữ cái nào? Chọn tất cả.\n\n![](figure:image)",
 }
 RIGHT = ["{{ labels[0] }}", "{{ labels[1] }}"]
 WRONG = [
-    ("{{ labels[2] }}", {"en": "This window reaches just one column to either side, and + is two columns away.", "vi": "Cửa sổ này chỉ vươn sang mỗi bên một cột, còn dấu + cách hai cột."}),
-    ("{{ labels[3] }}", {"en": "This window reaches only one row on either side, and + is two rows away.", "vi": "Cửa sổ này chỉ vươn một hàng mỗi phía, còn dấu + cách hai hàng."}),
+    ("{{ labels[2] }}", {"en": "The + is two columns away. A radius-1 window reaches at most one column from its centre.", "vi": "Dấu + cách hai cột. Cửa sổ bán kính 1 chỉ vươn tối đa một cột tính từ tâm."}),
+    ("{{ labels[3] }}", {"en": "The + is two rows away. A radius-1 window reaches at most one row from its centre.", "vi": "Dấu + cách hai hàng. Cửa sổ bán kính 1 chỉ vươn tối đa một hàng tính từ tâm."}),
 ]
 WHY = {
-    "en": "Every position at most one row and one column from + gets brighter, including + itself. Among the labelled positions, {{ labels[0] }} and {{ labels[1] }} are in that square.",
-    "vi": "Mọi vị trí cách dấu + nhiều nhất một hàng và một cột đều sáng lên, kể cả chính nó. Trong các vị trí có chữ cái, chỉ {{ labels[0] }} và {{ labels[1] }} nằm trong ô vuông đó.",
+    "en": "The filtered value rises wherever the window covers +, including at + itself. Among the labelled positions, {{ labels[0] }} and {{ labels[1] }} are at most one row and one column from +.",
+    "vi": "Giá trị sau lọc tăng ở mọi vị trí có cửa sổ chứa dấu +, kể cả chính vị trí đó. Trong các vị trí có chữ cái, chỉ {{ labels[0] }} và {{ labels[1] }} cách dấu + tối đa một hàng và một cột.",
 }
 
 HINTS = [

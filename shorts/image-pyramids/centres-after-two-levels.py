@@ -41,8 +41,8 @@ def figures(p, lang):
 
 
 ASK = {
-    "en": "Each Gaussian pyramid reduction blurs, then keeps even rows and columns, starting at 0. Which marked grid positions still line up with pixel centres after two reductions? Tick all.\n\n![](figure:grid)",
-    "vi": "Mỗi lần giảm của kim tự tháp Gauss làm mờ rồi giữ hàng và cột chỉ số chẵn, tính từ 0. Sau hai lần giảm, vị trí nào được đánh dấu vẫn trùng với tâm điểm ảnh? Chọn tất cả.\n\n![](figure:grid)",
+    "en": "The grid shows the original image. Which marked positions line up with pixel centres at level 2 of its Gaussian pyramid? The original is level 0. Tick all.\n\n![](figure:grid)",
+    "vi": "Hình vẽ là lưới điểm ảnh gốc, ở mức 0 của kim tự tháp Gauss. Vị trí được đánh dấu nào trùng với tâm điểm ảnh ở mức 2? Chọn tất cả.\n\n![](figure:grid)",
 }
 RIGHT = ["{{ labels[0] }}", "{{ labels[1] }}"]
 WRONG = [

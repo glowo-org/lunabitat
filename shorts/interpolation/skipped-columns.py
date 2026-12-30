@@ -9,7 +9,8 @@ def make(rng):
     source, target = [(4, 2), (5, 2), (5, 3), (6, 2), (6, 3), (7, 3)][int(rng.integers(6))]
     used = [((2 * i + 1) * source) // (2 * target) for i in range(target)]
     unused = sorted(set(range(source)) - set(used))
-    options = unused[:2] + used[:2]
+    options = sorted(int(i) for i in rng.choice(unused, 2, replace=False))
+    options += sorted(int(i) for i in rng.choice(used, 2, replace=False))
     return {"source": source, "target": target, "used": used, "unused": unused, "options": options}
 
 
@@ -30,12 +31,12 @@ ASK = {
 }
 RIGHT = ["{{ options[0] }}", "{{ options[1] }}"]
 WRONG = [
-    ("{{ options[2] }}", {"en": "The first output centre lands in this column, so the resize reads it.", "vi": "Tâm đầu ra thứ nhất rơi vào cột này, nên phép thu ảnh có đọc cột đó."}),
-    ("{{ options[3] }}", {"en": "The second output centre lands in this column, so the resize reads it.", "vi": "Tâm đầu ra thứ hai rơi vào cột này, nên phép thu ảnh có đọc cột đó."}),
+    ("{{ options[2] }}", {"en": "An output centre lands in this column, so the resize reads it.", "vi": "Có một tâm đầu ra rơi vào cột này, nên cột đó được lấy mẫu."}),
+    ("{{ options[3] }}", {"en": "An output centre lands in this column, so the resize reads it.", "vi": "Có một tâm đầu ra rơi vào cột này, nên cột đó được lấy mẫu."}),
 ]
 WHY = {
     "en": "The centres read columns {{ used | join(\", \") }}. The skipped columns are {{ unused | join(\", \") }}, of which {{ options[0] }} and {{ options[1] }} are listed.",
-    "vi": "Các tâm đọc cột {{ used | join(\", \") }}. Các cột bị bỏ qua là {{ unused | join(\", \") }}. Trong các phương án có {{ options[0] }} và {{ options[1] }}.",
+    "vi": "Các tâm đầu ra rơi vào các cột {{ used | join(\", \") }}. Các cột bị bỏ qua là {{ unused | join(\", \") }}. Trong các phương án có {{ options[0] }} và {{ options[1] }}.",
 }
 
 HINTS = [

@@ -39,5 +39,4 @@ WHY = {
 
 HINTS = [
     {"en": "The gradient arrow turns with the patch.", "vi": "Mũi tên gradient xoay cùng vùng ảnh."},
-    {"en": "Where does the old down direction point?", "vi": "Chiều hướng xuống ban đầu quay về phía nào?"},
 ]

@@ -1,68 +1,67 @@
 """Find the line that breaks a loop of full pyramid reductions."""
 KIND = "line"
-SECONDS = 20
+SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
 REVIEWER = "GPT-6.2 Sol"
 
-CODE = ["current = image", "for i in range(levels):", "    current = reduce(current)", "return current"]
+CODE = ["current = image", "for _ in range(levels):", "    smoothed = blur(current)",
+        "    current = smoothed[::2, ::2]", "return current"]
 BUGS = [
-    (0, "current = reduce(image)"),
-    (1, "for i in range(1, levels):"),
-    (1, "for i in range(levels + 1):"),
-    (2, "    current = reduce(image)"),
-    (2, "    current = current[::2, ::2]"),
-    (3, "return reduce(current)"),
-]
-SLIPS = [
-    ("The initialization already spends one reduction.", "Bước khởi tạo đã giảm ảnh một lần."),
-    ("Starting at 1 skips one turn of the loop.", "Bắt đầu từ 1 bỏ mất một lượt lặp."),
-    ("The loop makes one extra reduction.", "Vòng lặp giảm ảnh thừa một lần."),
-    ("Each turn must reduce the previous result.", "Mỗi lượt phải giảm ảnh thu được ở lượt trước."),
-    ("This slices the grid without applying the blur.", "Dòng này lấy cách điểm trên lưới mà chưa làm mờ."),
-    ("The loop has already made every reduction.", "Vòng lặp đã thực hiện đủ số lần giảm."),
+    (2, "    smoothed = blur(image)", "Blur the previous level on each turn.", "Mỗi lượt phải làm mờ ảnh ở mức vừa tạo."),
+    (2, "    smoothed = current", "A reduction blurs the previous level before taking every other pixel.",
+     "Mỗi lần giảm phải làm mờ ảnh ở mức trước rồi mới lấy cách điểm."),
+    (2, "    smoothed = blur(current)[::2, ::2]", "This already reduces the grid. The next line would halve it again.",
+     "Dòng này đã lấy cách điểm trên lưới. Dòng tiếp theo lại giảm nửa lưới một lần nữa."),
+    (3, "    current = smoothed[1::2, 1::2]", "Keep even indices in both axes, starting at zero.",
+     "Giữ chỉ số chẵn theo cả hai chiều, bắt đầu từ 0."),
+    (3, "    current = smoothed[::2, 2::2]", "Column 0 belongs to the reduced grid too.",
+     "Lưới sau khi giảm cũng phải giữ cột 0."),
+    (3, "    current = smoothed[::2, :]", "Keep every other column as well as every other row.",
+     "Giữ lại các cột chẵn cũng như các hàng chẵn."),
 ]
 
 
 def make(rng):
-    index = int(rng.integers(len(BUGS)))
-    bad, replacement = BUGS[index]
+    bad, replacement, en, vi = BUGS[int(rng.integers(len(BUGS)))]
     lines = CODE.copy()
     lines[bad] = replacement
-    return {"bad": bad, "lines": lines, "fixed": CODE[bad], "en": SLIPS[index][0], "vi": SLIPS[index][1]}
+    return {"bad": bad, "lines": lines, "fixed": CODE[bad], "en": en, "vi": vi}
 
 
 def check(p):
     import numpy as np
 
-    image = np.zeros((17, 17))
-    image[8, 8] = 256
+    image = np.arange(17 * 17, dtype=float).reshape(17, 17)
     weights = np.array([1, 4, 6, 4, 1]) / 16
+    kernel = np.outer(weights, weights)
 
-    def reduce(a):
+    def blur(a):
         windows = np.lib.stride_tricks.sliding_window_view(np.pad(a, 2, mode="reflect"), (5, 5))
-        return (windows[::2, ::2] * np.outer(weights, weights)).sum(axis=(-2, -1))
+        return (windows * kernel).sum(axis=(-2, -1))
 
     def run(lines):
-        scope = {"image": image, "levels": 2, "reduce": reduce}
-        exec("def pyramid():\n" + "\n".join("    " + s for s in lines), scope)
+        scope = {"image": image, "levels": 2, "blur": blur}
+        exec("def pyramid():\n" + "\n".join("    " + line for line in lines), scope)
         return scope["pyramid"]()
 
-    want = reduce(reduce(image))
-    assert not np.array_equal(run(p["lines"]), want)
+    want = image
+    for _ in range(2):
+        filtered = blur(want)
+        h, w = filtered.shape
+        want = np.array([[filtered[y, x] for x in range(0, w, 2)] for y in range(0, h, 2)])
     assert [i for i, line in enumerate(CODE) if np.array_equal(run(p["lines"][:i] + [line] + p["lines"][i + 1:]), want)] == [p["bad"]]
 
 
 ASK = {
-    "en": "`image` is level 0, and `reduce(a)` makes the next Gaussian pyramid level from `a`. The code starts at level 0, advances one level per loop turn and returns `current` at level `levels` ($\\ge2$). Which line breaks that plan?",
-    "vi": "`image` là ảnh mức 0. `reduce(a)` tạo mức Gauss tiếp theo từ ảnh `a`. Mã phải bắt đầu ở mức 0, giảm một mức mỗi lượt rồi trả về `current` ở mức `levels` ($\\ge2$). Dòng nào làm sai quy trình này?",
+    "en": "`image` is the original image. `levels` is the number of Gaussian pyramid reductions (at least two). `blur(a)` smooths image `a` without resizing it. Which line prevents the code from returning the requested level?",
+    "vi": "`image` là ảnh gốc. `levels` là số lần giảm theo kim tự tháp Gauss (ít nhất hai). `blur(a)` làm mờ ảnh `a` và giữ nguyên kích thước. Dòng nào khiến mã trả về sai kết quả?",
 }
-LINES = ["`{{ lines[%d] }}`" % i for i in range(4)]
+LINES = ["`{{ lines[%d] }}`" % i for i in range(len(CODE))]
 BAD = "bad"
 WHY = {
     "en": "Use `{{ fixed }}`. {{ en }}",
     "vi": "Dùng `{{ fixed }}`. {{ vi }}",
 }
-
 HINTS = [
-    {"en": "Track the level held in `current`.", "vi": "Theo dõi mức của ảnh đang nằm trong `current`."},
+    {"en": "What happens to the previous level on each turn?", "vi": "Mỗi lượt xử lý ảnh ở mức trước thế nào?"},
 ]

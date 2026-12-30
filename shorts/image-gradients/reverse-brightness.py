@@ -15,8 +15,8 @@ RIGHT = [
 WRONG = [
     ({"en": "The two components become equal.", "vi": "Hai thành phần trở nên bằng nhau."},
      {"en": "Reversing brightness negates each component, so unequal components stay unequal.", "vi": "Đảo độ sáng làm từng thành phần đổi dấu, nên nếu chúng khác nhau thì sau đó vẫn khác nhau."}),
-    ({"en": "The gradient magnitude becomes negative.", "vi": "Độ lớn gradient trở thành số âm."},
-     {"en": "The gradient magnitude is a length and is always nonnegative.", "vi": "Độ lớn gradient là một độ dài, nên luôn không âm."}),
+    ({"en": "The gradient magnitude increases.", "vi": "Độ lớn gradient tăng."},
+     {"en": "Changing the signs leaves the squared components the same.", "vi": "Đổi dấu hai thành phần vẫn cho cùng hai bình phương."}),
 ]
 WHY = {
     "en": "Bright and dark switch, so right minus left and below minus above both change sign. Squaring the components removes the signs.",
@@ -25,5 +25,4 @@ WHY = {
 
 HINTS = [
     {"en": "The difference between opposite sides.", "vi": "Hiệu giữa hai bên đối diện."},
-    {"en": "Reverse an arrow and compare its length.", "vi": "Đảo chiều mũi tên gradient rồi so độ dài."},
 ]
