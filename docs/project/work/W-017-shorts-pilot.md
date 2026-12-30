@@ -2,7 +2,7 @@
 id: W-017
 kind: work
 title: Short questions (F-012), the bank goes on growing
-summary: 293 short questions, on 42 skills of the new maps; next, write for what the owner learns next.
+summary: 325 questions on 42 skills. The first Codex batch adds 32. Check older questions against D-034 before expanding further.
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021, W-026]
@@ -12,7 +12,7 @@ updated: 2026-12-30
 
 **Done**: PRs 46 to 50, 56, 57, 59, 61, 63 (70 questions by GPT-6.2 Sol) and 65 (2026-12-25, the first 46 by Opus 5.6). The briefs of the last batch as sent, with every report: `data/drafts/shorts-opus-1/`. Left as seen: `color-segmentation/rule-for-a-mixed-colour` is yellow in 6 of 12 versions, `image-pyramid/one-level-in-code` has its last line wrong in 3 of 6.
 
-**In progress** (2026-12-30, owner approved): first Codex batch in `data/drafts/shorts-codex-1/`, eight new questions each on image-gradients, local-statistics, interpolation and image-pyramids. Preserve the ten existing questions and use the existing concept and summaries. Branch `codex/shorts-1`. Read `agents.txt` for progress.
+**Ready locally** (2026-12-30): first Codex batch in `data/drafts/shorts-codex-1/`, eight new questions each on image-gradients, local-statistics, interpolation and image-pyramids. Preserve the ten existing questions and use the existing concept and summaries. Branch `codex/shorts-1`. Review and independent reread complete, including the two D-034 checks. The new content passed verify-shorts, rendering and answer checks. See IS-005 for issues with pre-existing explanations. Read `agents.txt` for the checks and reports.
 
 **Owner feedback** (2026-12-30, D-034): check `region-properties/width-or-height`, `vectorized-conditionals/first-max-branch`, and the original `image-pyramids` questions. A reader can answer by counting, or use the rule stated in the question. A mixed item gives credit to every skill. The owner approved both checks in the review and reread briefs. Keep the author guide and M-009 unchanged.
 
