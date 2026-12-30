@@ -8,39 +8,35 @@ TITLE = {"en": "Image pyramid", "vi": "Kim tự tháp ảnh (image pyramid)"}
 ALSO = ["Gaussian pyramid", "multiscale pyramid", "cv2.pyrDown"]
 
 TEXT = {
-    "en": r"""An **image pyramid** is a stack of ever smaller copies of an image. Level 0 is the image.
+    "en": r"""Level 0 is the original image. For each **Gaussian pyramid** level, blur both axes with `[1, 4, 6, 4, 1]/16`. Reflect without repeating the edge pixel. Keep rows and columns 0, 2, 4, …
 
-For the next level, **blur**, then keep rows and columns 0, 2, 4, …: half the height, half the width.
+- $n$ rows become $\lceil n/2 \rceil$. Likewise for columns.
+- At level $L$, centres are $2^L$ original pixels apart.
+- For large images with many levels, smaller levels total **about** a third of the original pixel count ($1/4 + 1/16 + \ldots$).
 
-- $n$ rows become $\lceil n / 2 \rceil$, at every level.
-- Pixel $(i, j)$ was $(2i, 2j)$ before halving. At level $L$, a pixel is $2^L$ image pixels wide.
-- All smaller levels together have a third of the image's pixels.
-
-**The trap.** Without the blur, fine detail vanishes or becomes false patterns: **aliasing**.
+Skipping blur can create false patterns (**aliasing**).
 
 ![](figure:try)""",
-    "vi": r"""**Kim tự tháp ảnh** là một chồng các bản sao ngày càng nhỏ của một ảnh. Tầng 0 là chính ảnh gốc.
+    "vi": r"""Ảnh gốc ở mức 0. Mỗi mức **kim tự tháp Gauss** làm mờ theo hai trục với `[1, 4, 6, 4, 1]/16`. Đệm phản chiếu, không lặp điểm biên. Giữ hàng và cột 0, 2, 4, …
 
-Để có tầng tiếp theo, **làm mờ**, rồi giữ các hàng và cột 0, 2, 4, …: cao một nửa, rộng một nửa.
+- $n$ hàng còn $\lceil n/2 \rceil$. Cột cũng vậy.
+- Ở mức $L$, hai tâm liên tiếp cách nhau $2^L$ điểm ảnh gốc.
+- Với ảnh lớn và nhiều mức, các mức nhỏ hơn cộng lại có **xấp xỉ** một phần ba số điểm ảnh gốc ($1/4 + 1/16 + \ldots$).
 
-- $n$ hàng còn $\lceil n / 2 \rceil$ hàng, ở tầng nào cũng vậy.
-- Điểm ảnh $(i, j)$ vốn là $(2i, 2j)$ trước khi giảm nửa. Ở tầng $L$, một điểm ảnh rộng bằng $2^L$ điểm ảnh gốc.
-- Mọi tầng nhỏ hơn cộng lại có số điểm ảnh bằng một phần ba ảnh gốc.
-
-**Chỗ dễ sai.** Không làm mờ thì chi tiết mịn biến mất hoặc thành hoa văn không có thật: **răng cưa (aliasing)**.
+Bỏ làm mờ có thể sinh hoa văn giả (**aliasing**).
 
 ![](figure:try)""",
 }
 
 LABELS = {
     "en": {"image": "image", "bare": "halved without a blur", "blurred": "blurred before each halving", "columns": "{n} columns", "width": "stripe width",
-           "times": "halvings", "pixel": "1 small pixel = {n} columns", "stripe": "1 stripe, in small pixels: {n}",
+           "times": "halvings", "pixel": "Kept centres: {n} input columns apart",
            "hint": "Orange dots: the columns that are kept. Make the stripes finer, or halve again."},
     "vi": {"image": "ảnh gốc", "bare": "giảm nửa, không làm mờ", "blurred": "làm mờ trước mỗi lần giảm nửa", "columns": "{n} cột", "width": "độ rộng sọc",
-           "times": "số lần giảm nửa", "pixel": "1 điểm ảnh nhỏ = {n} cột", "stripe": "1 sọc = {n} điểm ảnh nhỏ",
+           "times": "số lần giảm nửa", "pixel": "Các tâm được giữ cách nhau {n} cột gốc",
            "hint": "Chấm cam: các cột được giữ lại. Thử cho sọc hẹp hơn, hoặc giảm nửa thêm lần nữa."},
 }
 
 
 def figures(p, lang):
-    return {"try": Widget("halving", {"columns": 80, "width": 3, "widths": [1, 8], "times": 2, "labels": LABELS[lang]})}
+    return {"try": Widget("halving", {"columns": 81, "reflect": True, "width": 3, "widths": [1, 8], "times": 2, "labels": LABELS[lang]})}

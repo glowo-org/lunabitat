@@ -204,6 +204,15 @@ test('halving: the middle row of the example of gaussian-pyramid, the border fol
 	assert.deepEqual(halve(row, 3, false), row.filter((_, x) => x % 8 === 0));
 });
 
+test('Gaussian pyramid summary reflects at both ends of the visible 81-column row', () => {
+	const row = stripes(3, 0, 81);
+	assert.deepEqual([1, 2, 3].map((n) => halve(row, n, true).length), [41, 21, 11]);
+	const twice = halve(row, 2, true);
+	// The second pass reflects the first level’s first three samples (0, 5/16, 14/16).
+	assert.equal(twice[0], (8 * 5 + 2 * 14) / 256);
+	assert.equal(twice.at(-1), twice[0]);
+});
+
 test('stripes narrower than a small pixel: false or plain without the blur, gray with it', () => {
 	assert.ok(halve(stripes(1, 0, 80), 1, false).every((v) => v === 0));
 	assert.ok(halve(stripes(1, 0, 80), 1, true).every((v) => v === 0.5));

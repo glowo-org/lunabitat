@@ -1,7 +1,7 @@
 <!--
 	A row of fine stripes, and what is left of it after one, two or three halvings, without a blur and with
 	one, all drawn equally wide so that the stripes can be compared.
-	Config (judge/draw.py Widget "halving"): columns, a multiple of 8; width, the stripes to start with, and
+	Config (judge/draw.py Widget "halving"): columns; reflect to blur the displayed row with reflect padding; width, the stripes to start with, and
 	widths [smallest, largest]; times, the halvings to start with (1 to 3); labels { image, bare, blurred, columns,
 	width, times, pixel, stripe, hint }: {n} in `columns` is their number, in `pixel` how many columns a small
 	pixel spans; {n} in `stripe` is how many small pixels a stripe is wide
@@ -12,7 +12,7 @@
 	import { COLOURS, fmt } from './plane';
 
 	type Words = 'image' | 'bare' | 'blurred' | 'columns' | 'width' | 'times' | 'pixel' | 'stripe' | 'hint';
-	type Config = { columns: number; width: number; widths: [number, number]; times: number; labels: Record<Words, string> };
+	type Config = { columns: number; reflect?: boolean; width: number; widths: [number, number]; times: number; labels: Record<Exclude<Words, 'stripe'>, string> & { stripe?: string } };
 	let { config }: { config: Config } = $props();
 	const uid = $props.id();
 	const CELL = 4; // a column of the image, a whole number of pixels: the drawing must not alias itself
@@ -28,11 +28,14 @@
 	const labels = $derived(config.labels);
 	const W = $derived(config.columns * CELL);
 	const step = $derived(2 ** times);
-	const image = $derived(stripes(width, -ASIDE, config.columns + ASIDE));
-	/** The small row, without what lies beyond the ends. */
-	const small = (blur: boolean) => halve(image, times, blur).slice(ASIDE / step, (ASIDE + config.columns) / step);
+	const image = $derived(stripes(width, 0, config.columns));
+	const extended = $derived(config.reflect ? image : stripes(width, -ASIDE, config.columns + ASIDE));
+	const small = (blur: boolean) => {
+		const reduced = halve(extended, times, blur);
+		return config.reflect ? reduced : reduced.slice(ASIDE / step, (ASIDE + config.columns) / step);
+	};
 	const strips = $derived([
-		{ name: labels.image, y: 20, row: image.slice(ASIDE, -ASIDE) },
+		{ name: labels.image, y: 20, row: image },
 		{ name: labels.bare, y: 94, row: small(false) },
 		{ name: labels.blurred, y: 156, row: small(true) }
 	]);
@@ -50,7 +53,7 @@
 			{#each row as v, x (x)}<rect x={PAD + x * cell} {y} width={W - x * cell} height={HIGH} fill={gray(v)} />{/each}
 			<rect x={PAD} {y} width={W} height={HIGH} fill="none" stroke="#6b7280" />
 		{/each}
-		{#each { length: config.columns / step }, x (x)}<circle cx={PAD + (x * step + 0.5) * CELL} cy="64" r="2" fill={COLOURS.orange} />{/each}
+		{#each { length: Math.ceil(config.columns / step) }, x (x)}<circle cx={PAD + (x * step + 0.5) * CELL} cy="64" r="2" fill={COLOURS.orange} />{/each}
 	</svg>
 	<div class="sliders">
 		<label for="{uid}-width">{labels.width}</label>
@@ -63,7 +66,7 @@
 	</div>
 	<div class="read">
 		<span>{say(labels.pixel, step)}</span>
-		<span>{say(labels.stripe, width / step)}</span>
+		{#if labels.stripe}<span>{say(labels.stripe, width / step)}</span>{/if}
 	</div>
 	<p class="hint">{labels.hint}</p>
 </div>

@@ -11,7 +11,7 @@ TEXT = {
 
 $$\lfloor (i + 0.5) \cdot \tfrac{n_{in}}{n_{out}} \rfloor$$
 
-Rows and columns each use their own $n_{in}$ and $n_{out}$. No new value appears. That makes photos blocky, and it is what label masks need: the average of class 1 and class 3 would be class 2, which is not there.
+At a tie, take the pixel to the right or below. Rows and columns each use their own $n_{in}$ and $n_{out}$. Copying keeps label masks valid. Averaging labels 1 and 3 could invent class 2.
 
 **Bilinear** mixes the four input pixels around that centre, the nearer the more: smoother photos, with new values in between.
 
@@ -20,7 +20,7 @@ Rows and columns each use their own $n_{in}$ and $n_{out}$. No new value appears
 
 $$\lfloor (i + 0.5) \cdot \tfrac{n_{in}}{n_{out}} \rfloor$$
 
-Hàng và cột, mỗi chiều dùng $n_{in}$ và $n_{out}$ của riêng nó. Không có giá trị mới nào xuất hiện. Vì vậy ảnh chụp bị vỡ khối, nhưng mask nhãn lại cần đúng như thế: trung bình của lớp 1 và lớp 3 sẽ là lớp 2, một lớp không hề có ở đó.
+Nếu tâm nằm trên ranh giới, chọn điểm bên phải hoặc phía dưới. Hàng và cột, mỗi chiều dùng $n_{in}$ và $n_{out}$ của riêng nó. Sao chép giữ đúng nhãn trong mask. Lấy trung bình nhãn 1 và 3 có thể tạo ra lớp 2 không có trong ảnh.
 
 **Song tuyến tính (bilinear)** thì trộn bốn điểm ảnh vào quanh tâm đó, điểm càng gần càng được tính nhiều: ảnh chụp mượt hơn, và có giá trị mới ở giữa.
 
@@ -28,10 +28,10 @@ Hàng và cột, mỗi chiều dùng $n_{in}$ và $n_{out}$ của riêng nó. Kh
 }
 
 LABELS = {
-    "en": {"in": "input", "out": "output", "centres": "half-pixel centres", "plain": "", "corners": "", "hint": "The dots are the centres of the output pixels. Enlarging copies some pixels more than once, shrinking skips some."},
-    "vi": {"in": "ảnh vào", "out": "ảnh ra", "centres": "tâm lệch nửa điểm ảnh", "plain": "", "corners": "", "hint": "Các chấm là tâm của các điểm ảnh ra. Phóng to thì có điểm ảnh được chép nhiều lần, thu nhỏ thì có điểm ảnh bị bỏ qua."},
+    "en": {"in": "input", "out": "output", "centres": "half-pixel centres", "plain": "", "corners": "", "hint": "The dots show where the output centres fall on the input row. Enlarging copies some pixels more than once, shrinking skips some."},
+    "vi": {"in": "ảnh vào", "out": "ảnh ra", "centres": "tâm lệch nửa điểm ảnh", "plain": "", "corners": "", "hint": "Các chấm cho biết tâm các điểm ảnh ra nằm ở đâu trên hàng đầu vào. Phóng to thì có điểm ảnh được chép nhiều lần, thu nhỏ thì có điểm ảnh bị bỏ qua."},
 }
 
 
 def figures(p, lang):
-    return {"try": Widget("resize", {"n_in": 5, "n_out": 8, "align": "centres", "choose": ["centres"], "edge": True, "labels": LABELS[lang]})}
+    return {"try": Widget("resize", {"n_in": 4, "n_out": 6, "min": 1, "align": "centres", "choose": ["centres"], "edge": True, "labels": LABELS[lang]})}

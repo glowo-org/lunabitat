@@ -7,18 +7,18 @@ TITLE = {"en": "Statistics of every window", "vi": "Thống kê trên từng c�
 ALSO = ["local mean", "local variance", "windowed statistics", "moving average", "box filter"]
 
 TEXT = {
-    "en": r"""**Local statistics** are the mean, variance or covariance of the window around each pixel. All come from window means (the bars):
+    "en": r"""**Local statistics** describe a window around each pixel. The bars are window means.
 
 $$\sigma^2 = \overline{x^2} - \bar{x}^2 \qquad \sigma_{xy} = \overline{xy} - \bar{x}\,\bar{y}$$
 
-$x$ and $y$ are two images. Build one [integral image](concept:integral-images) for each thing you average: $x$, $x^2$, $xy$. Then any window takes the same time. To count, sum a mask of 0 and 1. A maximum or median cannot come from sums.
+For variance of image $x$ and covariance with $y$, build [integral images](concept:integral-images) of $x$, $y$, $x^2$ and $xy$. Each sum then takes constant time. To count, sum a binary mask.
 
-**The trap.** At the [border](concept:boundary-handling) the window is cut: centred on the top row, $5 \times 5$ keeps 3 rows. Divide by the pixels left.""",
-    "vi": r"""**Thống kê cục bộ** là trung bình, phương sai hoặc hiệp phương sai của cửa sổ quanh mỗi điểm ảnh. Tất cả tính được từ các trung bình trên cửa sổ (dấu gạch trên đầu):
+At a [clipped border](concept:boundary-handling), divide by the remaining pixel count. A $5 \times 5$ window centred on the top row keeps three rows if the image has at least three.""",
+    "vi": r"""**Thống kê cục bộ** mô tả cửa sổ quanh mỗi điểm ảnh. Dấu gạch trên đầu chỉ trung bình trong cửa sổ.
 
 $$\sigma^2 = \overline{x^2} - \bar{x}^2 \qquad \sigma_{xy} = \overline{xy} - \bar{x}\,\bar{y}$$
 
-$x$ và $y$ là hai ảnh. Mỗi thứ cần lấy trung bình thì dựng một [ảnh tích phân](concept:integral-images): $x$, $x^2$, $xy$. Khi đó cửa sổ to hay nhỏ đều tốn thời gian như nhau. Muốn đếm thì cộng một mask gồm 0 và 1. Giá trị lớn nhất và trung vị không tính được từ các tổng.
+Để tính phương sai ảnh $x$ và hiệp phương sai với ảnh $y$, lập [ảnh tích phân](concept:integral-images) cho $x$, $y$, $x^2$ và $xy$. Mỗi tổng khi ấy tính trong thời gian hằng số. Muốn đếm thì cộng mask nhị phân.
 
-**Chỗ dễ sai.** Ở [biên](concept:boundary-handling), cửa sổ bị cắt: cửa sổ $5 \times 5$ có tâm ở hàng đầu chỉ còn 3 hàng. Hãy chia cho số điểm ảnh còn lại.""",
+Khi cắt cửa sổ ở [biên](concept:boundary-handling), chia cho số điểm ảnh còn lại. Cửa sổ $5 \times 5$ có tâm ở hàng đầu còn ba hàng nếu ảnh cao ít nhất ba hàng.""",
 }
