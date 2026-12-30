@@ -1,9 +1,7 @@
 """The matrix that projects every vector of the plane onto one direction."""
 KIND = "choice"
 SECONDS = 30
-ALSO = ["plane-transformations"]
 COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
 COUNT = 10
 
 
@@ -42,7 +40,3 @@ WHY = {
     "en": "The columns show where $(1, 0)$ and $(0, 1)$ land. The projection of $(1, 0)$ is $\\tfrac{ {{ d[0] }} }{ {{ dd }} }\\,d = ({{ first[0] | num }}, {{ first[1] | num }})$. That is the first column.",
     "vi": "Các cột cho biết $(1, 0)$ và $(0, 1)$ rơi vào đâu. Hình chiếu của $(1, 0)$ là $\\tfrac{ {{ d[0] }} }{ {{ dd }} }\\,d = ({{ first[0] | num }}, {{ first[1] | num }})$. Đó là cột thứ nhất.",
 }
-HINTS = [
-    {"en": "Where must $(1, 0)$ land?", "vi": "$(1, 0)$ phải rơi vào đâu?"},
-    {"en": "Its shadow on $d$, and $d$ is not a unit arrow.", "vi": "Bóng của nó trên $d$, mà $d$ không phải vectơ đơn vị."},
-]

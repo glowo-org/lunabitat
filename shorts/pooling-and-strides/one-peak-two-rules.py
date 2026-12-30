@@ -1,43 +1,45 @@
-"""Compare the maximum and the median when one response is strong."""
+"""Compare how two strides copy a single peak to the output."""
 KIND = "choice"
-SECONDS = 15
+SECONDS = 20
 SEED = "pooling/one-peak-two-rules"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["median-and-bilateral-filters"]
 
 
 def make(rng):
-    base = int(rng.integers(0, 5))
-    peak = base + int(rng.integers(2, 6))
-    tile = [base] * 8 + [peak]
-    return {"base": base, "peak": peak, "answer": [max(tile), sorted(tile)[4]]}
+    column = int(rng.choice([1, 2, 3, 4]))
+    starts = [[start for start in range(0, 4, s) if start <= column < start + 3] for s in (1, 2)]
+    return {"peak": int(rng.integers(6, 10)), "column": column, "counts": [len(group) for group in starts], "starts": starts}
 
 
 def check(p):
     import numpy as np
 
-    window = np.full((3, 3), p["base"])
-    window[1, 1] = p["peak"]
-    assert [np.max(window), np.median(window)] == p["answer"]
-    assert p["answer"][0] != p["answer"][1]
+    image = np.zeros((3, 6))
+    image[1, p["column"]] = p["peak"]
+    windows = np.lib.stride_tricks.sliding_window_view(image, (3, 3))[0]
+    assert [np.count_nonzero(windows[::s].max(axis=(1, 2)) == p["peak"]) for s in (1, 2)] == p["counts"]
 
 
 ASK = {
-    "en": "A $3 \\times 3$ window has one {{ peak }} in the centre and eight {{ base }}s around it. What do max pooling and the median (middle value after sorting) give, in that order?",
-    "vi": "Cửa sổ $3 \\times 3$ có một ô {{ peak }} ở giữa và tám ô {{ base }} xung quanh. Max pooling và trung vị (giá trị đứng giữa sau khi sắp xếp) lần lượt cho bao nhiêu?",
+    "en": "A 3 × 6 map is zero except for one {{ peak }} in column {{ column }} (counting from 0). Use 3 × 3 max pooling with full windows only. How many output entries are {{ peak }} at stride 1 and at stride 2, respectively?",
+    "vi": "Bản đồ 3 × 6 toàn số 0, trừ một ô số {{ peak }} ở cột {{ column }} (đánh số từ 0). Dùng max pooling 3 × 3 và chỉ lấy cửa sổ nằm trọn bên trong. Với bước 1 và bước 2, đầu ra lần lượt có bao nhiêu ô số {{ peak }}?",
 }
-RIGHT = "$({{ answer[0] }}, {{ answer[1] }})$"
+RIGHT = "$({{ counts[0] }}, {{ counts[1] }})$"
 WRONG = [
-    ("$({{ base }}, {{ base }})$", {"en": "Max pooling keeps the peak even if it occurs only once.",
-                                    "vi": "Max pooling giữ đỉnh, dù giá trị đó chỉ xuất hiện một lần."}),
-    ("$({{ peak }}, {{ peak }})$", {"en": "{{ peak }} comes last in sorted order, so it does not give the median.",
-                                    "vi": "Sau khi sắp xếp, {{ peak }} đứng cuối nên không phải trung vị."}),
+    ("$({{ counts[1] }}, {{ counts[0] }})$", {
+        "en": "These counts are in reverse order: stride 1 uses more starts that reach the peak.",
+        "vi": "Hai số bị đảo thứ tự: bước 1 có nhiều vị trí bắt đầu phủ tới ô số {{ peak }} hơn.",
+    }),
+    ("$(1, 1)$", {
+        "en": "A peak can appear in more than one output when the windows overlap.",
+        "vi": "Khi các cửa sổ chồng lên nhau, một đỉnh có thể xuất hiện ở nhiều ô đầu ra.",
+    }),
+    ("$(4, 2)$", {
+        "en": "That counts every full window. Only windows covering the peak return {{ peak }}.",
+        "vi": "Đó là số cửa sổ nằm trọn bên trong. Chỉ cửa sổ nào phủ ô số {{ peak }} mới cho ra {{ peak }}.",
+    }),
 ]
 WHY = {
-    "en": "The largest value is {{ peak }}. The first eight sorted values are {{ base }}, so the fifth, the median, is {{ base }}.",
-    "vi": "Giá trị lớn nhất là {{ peak }}. Tám ô đầu sau khi sắp xếp đều bằng {{ base }}, nên ô thứ năm, tức trung vị, bằng {{ base }}.",
+    "en": "The windows covering the peak start at columns {{ starts[0] | join(', ') }} for stride 1 and {{ starts[1] | join(', ') }} for stride 2.",
+    "vi": "Các cửa sổ phủ ô số {{ peak }} bắt đầu ở cột {{ starts[0] | join(', ') }} với bước 1, và ở cột {{ starts[1] | join(', ') }} với bước 2.",
 }
-HINTS = [
-    {"en": "Sort the nine: where does {{ peak }} land?", "vi": "Sắp xếp chín số: {{ peak }} đứng ở đâu?"},
-]

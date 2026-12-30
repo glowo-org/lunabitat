@@ -2,8 +2,7 @@
 KIND = "multi"
 SECONDS = 30
 SEED = "cross-correlation/same-either-way"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
 
 SAME = [
     [[1, 2, 1], [2, 4, 2], [1, 2, 1]],
@@ -44,8 +43,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Convolution flips the kernel top to bottom and left to right, then slides it. Cross-correlation slides it as it stands. For which kernels do both give the same result on every image? Tick all.",
-    "vi": "Tích chập (convolution) lật kernel, cả trên xuống dưới lẫn trái sang phải, rồi mới trượt. Tương quan chéo (cross-correlation) để nguyên kernel mà trượt. Với kernel nào, hai phép cho cùng kết quả trên mọi ảnh? Chọn tất cả.",
+    "en": "For which kernels do convolution and cross-correlation agree on every image? Use the kernel centre as anchor and the same padding for both. Tick all.",
+    "vi": "Với kernel nào thì tích chập và tương quan chéo cho cùng kết quả trên mọi ảnh? Cả hai phép đều đặt tâm kernel tại điểm ảnh đang xét và đệm biên như nhau. Chọn tất cả.",
 }
 RIGHT = ["${{ same[0] | tex }}$", "${{ same[1] | tex }}$"]
 WRONG = [
@@ -58,7 +57,3 @@ WHY = {
     "en": "The two flips together are half a turn: each weight changes places with the one straight across the centre. Both give the same when those pairs are equal.",
     "vi": "Hai lần lật gộp lại là quay nửa vòng: mỗi trọng số đổi chỗ với trọng số đối diện nó qua tâm. Hai phép cho cùng kết quả khi từng cặp như vậy bằng nhau.",
 }
-HINTS = [
-    {"en": "When does flipping leave a kernel unchanged?", "vi": "Khi nào lật xong kernel vẫn y như cũ?"},
-    {"en": "Where does each weight land after both flips?", "vi": "Sau cả hai lần lật, mỗi trọng số rơi vào đâu?"},
-]

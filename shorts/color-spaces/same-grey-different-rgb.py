@@ -1,55 +1,46 @@
-"""Recognise different RGB mixtures with the same weighted sum."""
-KIND = "multi"
+"""Trade intensity between pure channels to nearly preserve luma."""
+KIND = "choice"
 SECONDS = 25
 SEED = "luma/same-grey-different-rgb"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+
+NAMES = {"en": ["red", "green", "blue"], "vi": ["đỏ", "xanh lá", "xanh dương"]}
 
 
 def make(rng):
-    n = int(rng.choice([10, 20, 30]))
-    first = int(rng.integers(2))
-    same_total = [0, 0, n] if first else [n, 0, n]
-    candidates = [[2 * n, 0, 0], [0, n, 0], [0, 0, 6 * n], same_total, [0, n, n]]
-    base = candidates.pop(first)
-    grey = sum(w * v for w, v in zip((3, 6, 1), base)) // 10
-    right = [p for p in candidates if sum(w * v for w, v in zip((3, 6, 1), p)) == 10 * grey]
-    wrong = [p for p in candidates if p not in right]
-    values = [sum(w * v for w, v in zip((3, 6, 1), p)) // 10 for p in wrong]
-    return {"base": base, "grey": grey, "right": right, "wrong": wrong, "values": values,
-            "terms": [f"{w} · {max(rgb)}" for rgb in right
-                      for w, v in zip(("0.3", "0.6", "0.1"), rgb) if v]}
+    source, target, ratio = [(0, 1, 0.5), (1, 0, 2), (1, 2, 5), (2, 1, 0.2)][int(rng.integers(4))]
+    level = int(rng.choice([30, 40, 50]))
+    choices = [int(level * k) for k in [1, 2, 0.5, 5, 0.2]]
+    weight = [299, 587, 114]
+    answer = min(choices, key=lambda value: abs(weight[target] * value - weight[source] * level))
+    opposite = int(level / ratio)
+    wrong = [level, opposite if opposite <= 255 else level // 2]
+    return {"level": level, "answer": answer, "wrong": wrong, "source": source, "target": target,
+            "names": {lang: [names[source], names[target]] for lang, names in NAMES.items()}}
 
 
 def check(p):
-    from fractions import Fraction
+    import numpy as np
 
-    def grey(rgb):
-        r, g, b = rgb
-        return Fraction(3 * (r + 2 * g) + b, 10)
-
-    assert grey(p["base"]) == p["grey"]
-    assert all(grey(rgb) == p["grey"] for rgb in p["right"])
-    assert [grey(rgb) for rgb in p["wrong"]] == p["values"]
-    assert all(value != p["grey"] for value in p["values"])
+    choices = np.array([p["answer"], *p["wrong"]])
+    colors = np.eye(3)[[p["source"], p["target"]]]
+    luma = colors @ [0.299, 0.587, 0.114]
+    errors = abs(luma[1] * choices - luma[0] * p["level"])
+    assert 0 == int(errors.argmin()) and np.count_nonzero(errors == errors.min()) == 1
 
 
 ASK = {
-    "en": "Use $Y = 0.3R + 0.6G + 0.1B$. Which other RGB pixels have the same grayscale value as $({{ base | join(', ') }})$? Tick all.",
-    "vi": "Dùng $Y = 0.3R + 0.6G + 0.1B$. Những điểm ảnh RGB nào có cùng mức xám với $({{ base | join(', ') }})$? Chọn tất cả.",
+    "en": "A pure {{ names.en[0] }} pixel has its active channel at {{ level }} on a 0–255 scale. Which active-channel value makes a pure {{ names.en[1] }} pixel closest in BT.601 luma?",
+    "vi": "Một điểm ảnh màu {{ names.vi[0] }} thuần có kênh duy nhất khác 0 bằng {{ level }} trên thang 0–255. Với màu {{ names.vi[1] }} thuần, giá trị nào của kênh khác 0 cho luma BT.601 gần nhất?",
 }
-RIGHT = ["$({{ right[0] | join(', ') }})$", "$({{ right[1] | join(', ') }})$"]
+RIGHT = "{{ answer }}"
 WRONG = [
-    ("$({{ wrong[0] | join(', ') }})$", {"en": "The same total across channels can give a lower weighted sum, here {{ values[0] }}.",
-                                         "vi": "Tổng ba kênh có thể bằng nhau nhưng khi nhân trọng số thì mức xám thấp hơn, ở đây là {{ values[0] }}."}),
-    ("$({{ wrong[1] | join(', ') }})$", {"en": "Green alone already gives {{ grey }}. The added blue raises it to {{ values[1] }}.",
-                                         "vi": "Riêng kênh xanh lá đã cho {{ grey }}. Thêm xanh dương làm mức xám tăng lên {{ values[1] }}."}),
+    ("{{ wrong[0] }}", {"en": "Equal channel values would tie under a mean, but these channels have different luma weights.",
+                       "vi": "Hai giá trị bằng nhau thì cùng mức xám nếu lấy trung bình, nhưng các kênh này có trọng số luma khác nhau."}),
+    ("{{ wrong[1] }}", {"en": "That changes the channel value in the opposite direction from what the new weight needs.",
+                       "vi": "Cách này đổi giá trị kênh theo chiều ngược với chiều cần để bù trọng số mới."}),
 ]
 WHY = {
-    "en": "The given pixel gives {{ grey }}. The two matching pixels give {{ terms[0] }} = {{ grey }} and {{ terms[1] }} = {{ grey }}.",
-    "vi": "Điểm ảnh đã cho có mức xám {{ grey }}. Hai điểm ảnh cùng mức xám cho {{ terms[0] }} = {{ grey }} và {{ terms[1] }} = {{ grey }}.",
+    "en": "The new channel needs {% if answer > level %}a larger{% else %}a smaller{% endif %} value to compensate for its {% if answer > level %}smaller{% else %}larger{% endif %} luma weight. Of these choices, {{ answer }} comes closest.",
+    "vi": "Kênh mới cần giá trị {% if answer > level %}lớn hơn{% else %}nhỏ hơn{% endif %} để bù cho trọng số luma {% if answer > level %}nhỏ hơn{% else %}lớn hơn{% endif %}. Trong các lựa chọn, {{ answer }} cho luma gần nhất.",
 }
-HINTS = [
-    {"en": "What number must each pixel reach?", "vi": "Mỗi điểm ảnh phải đạt đúng con số nào?"},
-    {"en": "Same channel total, same gray?", "vi": "Tổng ba kênh bằng nhau thì mức xám có bằng nhau không?"},
-]

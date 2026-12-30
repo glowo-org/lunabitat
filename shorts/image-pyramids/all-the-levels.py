@@ -1,41 +1,46 @@
-"""How many pixels all the smaller levels of a pyramid hold."""
-KIND = "number"
-SECONDS = 20
+"""Find the first Gaussian level within a finite pixel budget."""
+KIND = "choice"
+SECONDS = 25
 SEED = "image-pyramid/all-the-levels"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
-COUNT = 8
+COMPOSER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    n = 12 * int(rng.integers(1, 11))
-    return {"n": n, "answer": n // 3, "halves": n, "first": n // 4}
+    h = int(rng.choice([7, 9, 11]))
+    w = int(rng.choice([7, 9, 11]))
+    h1, w1 = (h + 1) // 2, (w + 1) // 2
+    h2, w2 = (h1 + 1) // 2, (w1 + 1) // 2
+    budget = int(rng.choice([h1 * w1, h1 * w1 - 1]))
+    areas = [h * w, h1 * w1, h2 * w2]
+    right = next(i for i, area in enumerate(areas) if area <= budget)
+    return {"h": h, "w": w, "h1": h1, "w1": w1, "h2": h2, "w2": w2, "budget": budget,
+            "right": right, "other": 3 - right}
 
 
 def check(p):
-    h, w = 3000, 1000 * p["n"] // 3  # an image of n million pixels
-    assert h * w == p["n"] * 10**6
-    total = 0
-    while min(h, w) > 1:
-        h, w = (h + 1) // 2, (w + 1) // 2
-        total += h * w
-    assert round(total / 10**6) == p["answer"]
+    import numpy as np
+
+    grid = np.zeros((p["h"], p["w"]))
+    levels = [grid, grid[::2, ::2], grid[::4, ::4]]
+    assert next(i for i, level in enumerate(levels) if level.size <= p["budget"]) == p["right"]
+    assert levels[1].shape == (p["h1"], p["w1"])
+    assert levels[2].shape == (p["h2"], p["w2"])
 
 
 ASK = {
-    "en": "An image has {{ n }} million pixels. You build its pyramid: each level has half the height and half the width of the one before, down to a few pixels. To the nearest million, how many million pixels do all the **smaller** levels hold together?",
-    "vi": "Một ảnh có {{ n }} triệu điểm ảnh. Bạn dựng kim tự tháp ảnh (image pyramid) của nó: mỗi tầng cao bằng một nửa và rộng bằng một nửa tầng trước, đến khi chỉ còn vài điểm ảnh. Tất cả các tầng **nhỏ hơn** cộng lại có bao nhiêu triệu điểm ảnh, làm tròn đến triệu?",
+    "en": "Level 0 of a Gaussian pyramid is {{ h }} × {{ w }}. What is the first level with at most {{ budget }} pixels? Use the usual grid anchored at the top-left pixel.",
+    "vi": "Mức 0 của kim tự tháp Gauss có kích thước {{ h }} × {{ w }}. Mức đầu tiên có tối đa {{ budget }} điểm ảnh là mức nào? Dùng lưới lấy mẫu bắt đầu từ điểm ảnh góc trên trái.",
 }
-ANSWER = "answer"
-SLIPS = [
-    ("halves", {"en": "That would be right if each level had half the pixels. Half the height and half the width leave a quarter.", "vi": "Điều đó đúng nếu mỗi tầng còn một nửa số điểm ảnh. Cao một nửa và rộng một nửa thì chỉ còn một phần tư."}),
-    ("first", {"en": "That is the first smaller level alone. The others add a little more.", "vi": "Đó mới là tầng nhỏ đầu tiên. Các tầng sau còn thêm một ít nữa."}),
+RIGHT = "{{ right }}"
+WRONG = [
+    ("0", {"en": "Level 0 is the original image, which is already over budget.",
+           "vi": "Mức 0 là ảnh gốc, đã vượt số điểm ảnh cho phép."}),
+    ("{{ other }}", {
+        "en": "{% if right == 1 %}That level fits too, but level 1 already meets the budget.{% else %}Rounding down on these odd dimensions drops valid samples. Level 1 is still over budget.{% endif %}",
+        "vi": "{% if right == 1 %}Mức đó cũng đủ nhỏ, nhưng mức 1 đã đạt giới hạn.{% else %}Làm tròn xuống ở hai kích thước lẻ sẽ bỏ mất điểm lấy mẫu. Mức 1 vẫn chưa đủ nhỏ.{% endif %}",
+    }),
 ]
 WHY = {
-    "en": "Each level has a quarter of the pixels of the one before, and $\\tfrac14 + \\tfrac1{16} + \\tfrac1{64} + \\dots = \\tfrac13$. A whole pyramid costs only a third more than the image: ${{ n }} / 3 = {{ answer }}$.",
-    "vi": "Mỗi tầng có số điểm ảnh bằng một phần tư tầng trước, và $\\tfrac14 + \\tfrac1{16} + \\tfrac1{64} + \\dots = \\tfrac13$. Cả kim tự tháp chỉ tốn thêm một phần ba so với ảnh gốc: ${{ n }} / 3 = {{ answer }}$.",
+    "en": "Level 1 is {{ h1 }} × {{ w1 }} because both odd dimensions round up. {% if right == 1 %}That already fits.{% else %}Level 2 is {{ h2 }} × {{ w2 }} and is the first to fit.{% endif %}",
+    "vi": "Mức 1 có kích thước {{ h1 }} × {{ w1 }} vì cả hai kích thước lẻ đều làm tròn lên. {% if right == 1 %}Mức này vừa đạt giới hạn.{% else %}Mức 2 có kích thước {{ h2 }} × {{ w2 }} và là mức đầu tiên đạt giới hạn.{% endif %}",
 }
-HINTS = [
-    {"en": "Each level: what share of the one before?", "vi": "Mỗi tầng bằng bao nhiêu phần của tầng trước?"},
-    {"en": "As shares of the image, they get smaller and smaller: where does their sum stop?", "vi": "So với ảnh gốc, các phần cứ nhỏ dần: tổng của chúng tiến tới đâu?"},
-]

@@ -2,8 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 SEED = "cross-correlation/positive-at-the-edge"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
 
 GX = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]
 GY = [[-1, -2, -1], [0, 0, 0], [1, 2, 1]]
@@ -34,8 +33,8 @@ def check(p):
 
 
 ASK = {
-    "en": "An image is {{ low }} everywhere in its {{ dark }} half and {{ high }} everywhere in its {{ bright }} half. Which kernel gives a **positive** number at a pixel next to the edge between them? Cross-correlation, no flipping.",
-    "vi": "Trong một ảnh, nửa {{ dark_vi }} toàn {{ low }}, nửa {{ bright_vi }} toàn {{ high }}. Tại một điểm ảnh sát ranh giới giữa hai nửa, kernel nào cho số **dương**? Dùng tương quan chéo (cross-correlation), không lật kernel.",
+    "en": "An image is {{ low }} everywhere in its {{ dark }} half and {{ high }} everywhere in its {{ bright }} half. Which kernel gives a **positive** number under cross-correlation at a pixel next to that boundary, away from the outer edges?",
+    "vi": "Trong một ảnh, nửa {{ dark_vi }} toàn {{ low }}, nửa {{ bright_vi }} toàn {{ high }}. Ở điểm ảnh sát ranh giới giữa hai nửa và xa biên ngoài, kernel nào cho kết quả tương quan chéo **dương**?",
 }
 RIGHT = "${{ kernels[0] | tex }}$"
 WRONG = [
@@ -48,7 +47,3 @@ WHY = {
     "en": "The kernel is not flipped, so its positive weights must lie on the brighter side, here the {{ bright }}. The output is $4 \\cdot {{ high }} - 4 \\cdot {{ low }} = {{ value }}$.",
     "vi": "Kernel không bị lật, nên các trọng số dương phải nằm ở phía sáng hơn, ở đây là {{ bright_vi }}. Kết quả là $4 \\cdot {{ high }} - 4 \\cdot {{ low }} = {{ value }}$.",
 }
-HINTS = [
-    {"en": "Which kernels can see this edge at all?", "vi": "Kernel nào thấy được ranh giới này?"},
-    {"en": "Which side should their positive weights be on?", "vi": "Các trọng số dương của chúng nên nằm ở phía nào?"},
-]

@@ -1,34 +1,47 @@
-"""One pixel of a weighted blend of two images."""
-KIND = "number"
+"""Pick a weighted combination that cancels a shared brightness offset."""
+KIND = "choice"
 SECONDS = 20
 SEED = "linear-combination/blend-pixel"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    a, b = [int(v) for v in rng.choice([20, 40, 60, 100, 120, 160, 180, 200, 220], 2, replace=False)]
-    quarter = int(rng.choice([1, 3]))  # the weight of A, in quarters
-    return {"a": a, "b": b, "wa": f"0.{25 * quarter}", "wb": f"0.{100 - 25 * quarter}",
-            "answer": (quarter * a + (4 - quarter) * b) / 4, "swapped": ((4 - quarter) * a + quarter * b) / 4}
+    level = int(rng.choice([20, 30, 40, 50, 60, 80]))
+    offset = int(rng.choice([4, 10, 20]))
+    pixels = [2 * level, level]
+    weights = [[1, -1], [0, 1], [0.5, 0], [1.5, -2]]
+    if rng.integers(2):
+        pixels.reverse()
+        weights = [w[::-1] for w in weights]
+    sums = [sum(w) for w in weights]
+    good = sums.index(0)
+    return {"a": pixels[0], "b": pixels[1], "target": level, "offset": offset, "key": weights[good],
+            "wrong": weights[1:], "sums": sums[1:]}
 
 
 def check(p):
-    # the blend lies between the two, at the distance from B that A's weight says
-    assert abs((p["answer"] - p["b"]) - float(p["wa"]) * (p["a"] - p["b"])) < 1e-9
-    assert float(p["wa"]) + float(p["wb"]) == 1
+    import numpy as np
+
+    w = np.array([p["key"], *p["wrong"]])
+    pixels = np.array([p["a"], p["b"]])
+    assert (w @ pixels == p["target"]).all()
+    assert (w @ (pixels + p["offset"]) == p["target"]).tolist() == [True, False, False, False]
+    assert np.array_equal((w @ (pixels + p["offset"]) - p["target"])[1:], np.array(p["sums"]) * p["offset"])
 
 
 ASK = {
-    "en": r"Two photos are blended as ${{ wa }}\,A + {{ wb }}\,B$. At one pixel, $A = {{ a }}$ and $B = {{ b }}$. What is the blended value?",
-    "vi": r"Hai ảnh được trộn theo ${{ wa }}\,A + {{ wb }}\,B$. Tại một điểm ảnh, $A = {{ a }}$ và $B = {{ b }}$. Giá trị sau khi trộn là bao nhiêu?",
+    "en": "At one pixel, $A = {{ a }}$ and $B = {{ b }}$. Every listed weight pair gives {{ target }} in $aA + bB$. Add {{ offset }} to both input values. Which $(a,b)$ still gives {{ target }}?",
+    "vi": "Tại một điểm ảnh, $A = {{ a }}$ và $B = {{ b }}$. Mọi cặp hệ số dưới đây đều cho giá trị {{ target }} trong $aA + bB$. Cộng {{ offset }} vào cả hai giá trị đầu vào. Cặp $(a,b)$ nào vẫn cho {{ target }}?",
 }
-ANSWER = "answer"
-SLIPS = [("swapped", {"en": "The two weights changed places: $A$ goes with ${{ wa }}$.", "vi": "Hai hệ số bị đổi chỗ: $A$ đi với ${{ wa }}$."})]
-WHY = {
-    "en": r"${{ wa }} \cdot {{ a }} + {{ wb }} \cdot {{ b }} = {{ answer | num }}$. Both weights are positive and add up to 1, so the result lies between the two values.",
-    "vi": r"${{ wa }} \cdot {{ a }} + {{ wb }} \cdot {{ b }} = {{ answer | num }}$. Hai hệ số đều dương và cộng lại bằng 1, nên kết quả nằm giữa hai giá trị.",
-}
-HINTS = [
-    {"en": "Three quarters go to which photo?", "vi": "Ba phần tư thuộc về ảnh nào?"},
+RIGHT = "$({{ key | join(', ') }})$"
+WRONG = [
+    ("$({{ wrong[%d] | join(', ') }})$" % i, {
+        "en": "These weights sum to {{ sums[%d] }}, so the common shift does not cancel." % i,
+        "vi": "Tổng hai hệ số là {{ sums[%d] }}, nên phần tăng chung không triệt tiêu." % i,
+    })
+    for i in range(3)
 ]
+WHY = {
+    "en": "The added part is $ {{ offset }}(a+b)$. With weights {{ key | join(' and ') }}, the sum is zero, so the result stays {{ target }}.",
+    "vi": "Phần cộng thêm là $ {{ offset }}(a+b)$. Hai hệ số {{ key | join(' và ') }} có tổng bằng 0, nên kết quả vẫn là {{ target }}.",
+}

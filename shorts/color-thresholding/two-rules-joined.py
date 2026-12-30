@@ -1,43 +1,43 @@
-"""How many pixels are left when two colour masks are joined with and, or with or."""
-KIND = "number"
+"""Identify what leaks into a bright-red mask when AND becomes OR."""
+KIND = "choice"
 SECONDS = 20
 SEED = "color-segmentation/two-rules-joined"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
-
+COMPOSER = "GPT-6.2 Sol"
 
 def make(rng):
-    dot = int(rng.choice([20, 30, 40, 50, 60, 80]))
-    white, dull = [int(v) * 100 for v in rng.choice(range(1, 9), 2, replace=False)]
-    either, both = dot + white + dull, bool(rng.integers(2))
-    return {"dot": dot, "white": white, "dull": dull, "both": both, "op": "&" if both else "|",
-            "answer": dot if both else either, "other": either if both else dot, "twice": either + dot}
+    dim = int(rng.integers(5, 8)) / 10
+    gray = int(rng.integers(2, 5)) / 10
+    pixels = [(1, 1, 1), (dim, 0.1, 0.1), (gray, gray, gray)]
+    tests = [(r > 0.8, r - max(g, b) > 0.3) for r, g, b in pixels]
+    added = [name for name, (bright, red) in zip("ABC", tests) if bright != red]
+    return {"pixels": pixels, "added": " + ".join(added)}
 
 
 def check(p):
     import numpy as np
 
-    bright = np.repeat([True, True, False, False], [p["dot"], p["white"], p["dull"], 1000])
-    red = np.repeat([True, False, True, False], [p["dot"], p["white"], p["dull"], 1000])
-    assert np.count_nonzero(eval(f"bright {p['op']} red")) == p["answer"]
-    assert p["twice"] == bright.sum() + red.sum()
+    r, g, b = np.array(p["pixels"]).T
+    bright = r > 0.8
+    red = (r - g > 0.3) & (r - b > 0.3)
+    together = bright & red
+    either = bright | red
+    assert p["added"] == " + ".join(np.array(list("ABC"))[either & ~together])
 
 
 ASK = {
-    "en": "The mask `bright` holds a red dot ({{ dot }} pixels) and some white highlights ({{ white }} pixels). The mask `red` holds the same dot and some dark red patches ({{ dull }} pixels). How many pixels are in `bright {{ op }} red`?",
-    "vi": "Mask `bright` gồm một chấm đỏ ({{ dot }} điểm ảnh) và vài đốm sáng trắng ({{ white }} điểm ảnh). Mask `red` gồm chính chấm đỏ đó và vài mảng đỏ sẫm ({{ dull }} điểm ảnh). `bright {{ op }} red` có bao nhiêu điểm ảnh?",
+    "en": "A mask requires $R > 0.8$ AND redness above 0.3. Change AND to OR. Which rejected RGB pixels now get in? A $({{ pixels[0] | join(', ') }})$, B $({{ pixels[1] | join(', ') }})$, C $({{ pixels[2] | join(', ') }})$.",
+    "vi": "Mask đòi $R > 0.8$ VÀ độ đỏ trên 0.3. Đổi VÀ thành HOẶC. Những điểm ảnh RGB nào trước đây bị loại, nay lọt vào? A $({{ pixels[0] | join(', ') }})$, B $({{ pixels[1] | join(', ') }})$, C $({{ pixels[2] | join(', ') }})$.",
 }
-ANSWER = "answer"
-SLIPS = [
-    ("other", {"en": "{% if both %}That is `|`, which keeps what is in either mask. `&` asks for both.{% else %}That is `&`, which asks for both. `|` keeps what is in either mask.{% endif %}",
-               "vi": "{% if both %}Đó là `|`, giữ những gì có trong ít nhất một mask. `&` đòi có trong cả hai.{% else %}Đó là `&`, đòi có trong cả hai. `|` giữ những gì có trong ít nhất một mask.{% endif %}"}),
-    ("twice", {"en": "{% if both %}That adds up the two masks. `&` keeps only what they share.{% else %}That counts the dot twice. It is in both masks, but its pixels are the same.{% endif %}",
-               "vi": "{% if both %}Đó là tổng số điểm ảnh của hai mask. `&` chỉ giữ phần chung.{% else %}Bạn đã đếm chấm đỏ hai lần. Nó có trong cả hai mask, nhưng vẫn là những điểm ảnh ấy.{% endif %}"}),
+RIGHT = "{{ added }}"
+WRONG = [
+    ("A", {"en": "The dark red patch B now gets in too, through redness alone.",
+           "vi": "Mảng đỏ sẫm B cũng lọt vào nhờ đủ đỏ."}),
+    ("B", {"en": "The white highlight A also gets in, through brightness alone.",
+           "vi": "Đốm trắng A cũng lọt vào nhờ đủ sáng."}),
+    ("A + B + C", {"en": "Dark gray C still fails both tests.",
+                   "vi": "Màu xám tối C vẫn không đạt ngưỡng nào."}),
 ]
 WHY = {
-    "en": "{% if both %}Highlights are not red and the patches are not bright, so only the dot is in both masks. That is why the rule for the dot asks for both.{% else %}${{ dot }} + {{ white }} + {{ dull }} = {{ answer }}$: the dot once, and everything that each mask let in by mistake.{% endif %}",
-    "vi": "{% if both %}Đốm trắng thì không đỏ, mảng đỏ sẫm thì không sáng, nên chỉ chấm đỏ có trong cả hai mask. Vì vậy quy tắc tìm chấm đỏ đòi cả hai điều kiện.{% else %}${{ dot }} + {{ white }} + {{ dull }} = {{ answer }}$: chấm đỏ tính một lần, cộng với mọi thứ mà từng mask để lọt vào.{% endif %}",
+    "en": "A has a high red channel but no red advantage. B has a red advantage but lower brightness. C has neither.",
+    "vi": "A có kênh đỏ cao nhưng không trội hơn hai kênh kia. B có kênh đỏ trội nhưng kém sáng. C không có đặc điểm nào trong hai đặc điểm đó.",
 }
-HINTS = [
-    {"en": "Which pixels are in both masks?", "vi": "Những điểm ảnh nào có trong cả hai mask?"},
-]

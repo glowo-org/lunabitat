@@ -1,86 +1,67 @@
-"""The mask that one rule on the channels gives, as pictures."""
+"""Read a mask's white leak and choose the gate that explains it."""
 from draw import bitmap, canvas, rgb
 
 KIND = "choice"
-SECONDS = 30
+SECONDS = 20
 SEED = "color-segmentation/which-mask"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
 
-H, W = 7, 13
-COLOURS = {"wall": (0.3, 0.4, 0.5), "dot": (1, 0.1, 0.1), "white": (1, 1, 1), "dull": (0.5, 0.1, 0.1)}
-#: the rule, what it keeps, and why
-RULES = {
-    "bright": (["R > 0.7", "R > 0.8"], ["dot", "white"], "White has $R = 1$, just like the red square. This rule never looks at $G$ and $B$.", "Màu trắng cũng có $R = 1$ như ô đỏ tươi. Quy tắc này không hề xét $G$ và $B$."),
-    "red": ([r"R - \max(G, B) > 0.2", r"R - \max(G, B) > 0.3"], ["dot", "dull"], "White gives $1 - 1 = 0$ and drops out. Dark red gives $0.5 - 0.1 = 0.4$ and passes.", "Màu trắng cho $1 - 1 = 0$ nên bị loại. Đỏ sẫm cho $0.5 - 0.1 = 0.4$ nên lọt qua."),
-    "strict": ([r"R - \max(G, B) > 0.5", r"R - \max(G, B) > 0.6"], ["dot"], "Only bright red gives $1 - 0.1 = 0.9$. Dark red gives 0.4 and white gives 0.", "Chỉ đỏ tươi cho $1 - 0.1 = 0.9$. Đỏ sẫm cho 0.4, còn trắng cho 0."),
-    "any": (["R > 0.4"], ["dot", "white", "dull"], "All three have $R$ of 0.5 or more. Only the wall, with $R = 0.3$, is below.", "Cả ba đều có $R$ từ 0.5 trở lên. Chỉ bức tường, với $R = 0.3$, là thấp hơn."),
-}
-NAMES = {"white": ("White", "Màu trắng"), "dull": ("Dark red", "Đỏ sẫm")}
-
-
-def slip(rule, right, shown):
-    """Why a mask is not what the rule gives: the squares on which the two differ, with their numbers."""
-    en, vi, t = [], [], rule.split(" > ")[1]
-    for s in ("white", "dull"):
-        if (s in right) == (s in shown):
-            continue
-        r, other = COLOURS[s][0], max(COLOURS[s][1:])
-        value = f"${r:g} - {other:g} = {r - other:g}$" if "max" in rule else f"$R = {r:g}$"
-        if s in right:
-            en.append(f"{NAMES[s][0]} has {value}, above {t}, so it stays.")
-            vi.append(f"{NAMES[s][1]} có {value}, lớn hơn {t}, nên được giữ.")
-        else:
-            en.append(f"{NAMES[s][0]} has {value}, not above {t}, so it drops out.")
-            vi.append(f"{NAMES[s][1]} có {value}, không vượt {t}, nên bị loại.")
-    return " ".join(en), " ".join(vi)
+COLOURS = [(0.9, 0.1, 0.1), (1, 1, 1), (0.6, 0.1, 0.1), (0.3, 0.4, 0.5)]
 
 
 def make(rng):
-    # three squares side by side, 2, 3 and 4 pixels wide, in any order
-    sizes, order = {"dot": 2, "white": 3, "dull": 4}, [str(s) for s in rng.permutation(["dot", "white", "dull"])]
-    scene, at = [["wall"] * W for _ in range(H)], 1
-    for s in order:
-        top = int(rng.integers(1, H - sizes[s]))
-        for i in range(sizes[s]):
-            for j in range(sizes[s]):
-                scene[top + i][at + j] = s
-        at += sizes[s] + 1
-    kind = str(rng.choice(list(RULES)))
-    kinds = [kind, *(k for k in RULES if k != kind)]
-    texts, kept, en, vi = RULES[kind]
-    rule = str(rng.choice(texts))
-    slips = [slip(rule, kept, RULES[k][1]) for k in kinds[1:]]
-    return {"scene": scene, "rule": rule, "masks": [[[int(c in RULES[k][1]) for c in row] for row in scene] for k in kinds],
-            "en": en, "vi": vi, "slip_en": [a for a, _ in slips], "slip_vi": [b for _, b in slips]}
+    order = rng.permutation([0, 1, 2]).tolist()
+    offsets = rng.integers(1, 4, 3).tolist()
+    scene = [[3] * 13 for _ in range(7)]
+    for i, colour in enumerate(order):
+        for y in range(offsets[i], offsets[i] + colour + 1):
+            for x in range(1 + 4 * i, 2 + 4 * i + colour):
+                scene[y][x] = colour
+    bright = [r > 0.7 for r, _, _ in COLOURS]
+    return {"scene": scene, "mask": [[int(bright[c]) for c in row] for row in scene]}
 
 
 def check(p):
     import numpy as np
 
-    image = np.array([[COLOURS[c] for c in row] for row in p["scene"]])
-    value = image[..., 0] - (np.sort(image[..., 1:])[..., -1] if "max" in p["rule"] else 0)
-    mask = value > float(p["rule"].split(">")[1])
-    assert [bool((np.array(m, bool) == mask).all()) for m in p["masks"]] == [True, False, False, False]
+    image = np.array(COLOURS)[p["scene"], :]
+    r, g, b = np.moveaxis(image, -1, 0)
+    bright = r > 0.7
+    red = (r - g > 0.4) & (r - b > 0.4)
+    predicates = [bright, red, bright & red, bright | red]
+    assert [np.array_equal(mask, p["mask"]) for mask in predicates] == [True, False, False, False]
 
 
 def figures(p, lang):
-    cell = 22
-    f = canvas(W * cell + 8, H * cell + 8)
+    cell = 15
+    picture = canvas(13 * cell + 8, 7 * cell + 8)
     for i, row in enumerate(p["scene"]):
         for j, c in enumerate(row):
             x, y = 4 + j * cell, 4 + i * cell
-            f.polygon([(x, y), (x + cell, y), (x + cell, y + cell), (x, y + cell)], color=rgb(COLOURS[c]), opacity=1, width=0.4)
-    return {"scene": f, **{f"r{k}": bitmap(m, cell=14) for k, m in enumerate(p["masks"])}}
+            picture.polygon([(x, y), (x + cell, y), (x + cell, y + cell), (x, y + cell)],
+                            color=rgb(COLOURS[c]), opacity=1, stroke=False)
+    names = ("Image", "Mask") if lang == "en" else ("Ảnh", "Mask")
+    picture.title = names[0]
+    return {"a": picture, "b": bitmap(p["mask"], cell=cell, title=names[1])}
 
 
 ASK = {
-    "en": "![](figure:scene)\n\nIn $(R, G, B)$: bright red $(1, 0.1, 0.1)$, dark red $(0.5, 0.1, 0.1)$, white $(1, 1, 1)$, wall $(0.3, 0.4, 0.5)$. Which mask does the rule ${{ rule }}$ give?",
-    "vi": "![](figure:scene)\n\nTheo $(R, G, B)$: đỏ tươi $(1, 0.1, 0.1)$, đỏ sẫm $(0.5, 0.1, 0.1)$, trắng $(1, 1, 1)$, tường $(0.3, 0.4, 0.5)$. Quy tắc ${{ rule }}$ cho ra mask nào?",
+    "en": "Image ![Bright red, white and dark red patches](figure:a)\n\nMask ![The mask keeps the bright red and white patches](figure:b)\n\nHere white is bright, and dark red passes the redness test. Which rule made the mask?",
+    "vi": "Ảnh ![Các mảng đỏ tươi, trắng và đỏ sẫm](figure:a)\n\nMask ![Mask giữ mảng đỏ tươi và mảng trắng](figure:b)\n\nỞ đây màu trắng đạt ngưỡng sáng, còn đỏ sẫm đạt ngưỡng độ đỏ. Quy tắc nào tạo ra mask này?",
 }
-RIGHT = "![](figure:r0)"
-WRONG = [("![](figure:r%d)" % (k + 1), {"en": "{{ slip_en[%d] }}" % k, "vi": "{{ slip_vi[%d] }}" % k}) for k in range(3)]
-WHY = {"en": "{{ en }}", "vi": "{{ vi }}"}
-HINTS = [
-    {"en": "What number does each colour get?", "vi": "Mỗi màu cho ra con số nào?"},
+RIGHT = {"en": "Test brightness alone.", "vi": "Chỉ xét độ sáng."}
+WRONG = [
+    ({"en": "Test redness alone.", "vi": "Chỉ xét độ đỏ."},
+     {"en": "A redness test rejects white and would keep the dark red patch here.",
+      "vi": "Xét độ đỏ thì loại màu trắng và giữ mảng đỏ sẫm trong ảnh này."}),
+    ({"en": "Require both tests.", "vi": "Đòi đạt cả hai ngưỡng."},
+     {"en": "Requiring redness as well as brightness would drop white.",
+      "vi": "Nếu đòi vừa sáng vừa đỏ thì màu trắng bị loại."}),
+    ({"en": "Require either test.", "vi": "Đạt một trong hai ngưỡng là đủ."},
+     {"en": "Either test would also keep the dark red patch because it passes the redness test.",
+      "vi": "Chỉ cần đạt một ngưỡng thì mảng đỏ sẫm cũng được giữ, vì nó đạt ngưỡng độ đỏ."}),
 ]
+WHY = {
+    "en": "The white patch goes through even though its red channel has no advantage over green or blue. The dark red patch is too dim for the brightness test.",
+    "vi": "Mảng trắng lọt qua dù kênh đỏ không cao hơn kênh xanh lá hay xanh dương. Mảng đỏ sẫm không đủ sáng nên bị loại.",
+}

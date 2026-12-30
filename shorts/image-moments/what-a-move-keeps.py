@@ -1,8 +1,7 @@
 """Which measures of a shape stay the same when it moves."""
 KIND = "multi"
 SECONDS = 25
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
 
 COUNT = 10
 WAYS = {
@@ -39,8 +38,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A white shape is moved {{ en }} and stays inside the image. $x$ is the column of a white pixel, $y$ its row, and $(c_x, c_y)$ the centroid. Which of these stay the same? Tick all.",
-    "vi": "Một hình trắng được dời {{ vi }} và vẫn nằm trọn trong ảnh. $x$ là cột của một điểm ảnh trắng, $y$ là hàng của nó, còn $(c_x, c_y)$ là trọng tâm (centroid). Những đại lượng nào không đổi? Chọn tất cả.",
+    "en": "A white shape with a well-defined long axis is moved {{ en }} and stays inside the image. $x$ is the column of a white pixel, $y$ its row, and $(c_x, c_y)$ the centroid. Which of these stay the same? Tick all.",
+    "vi": "Một hình trắng có trục dài duy nhất. Dời hình {{ vi }} sao cho hình vẫn nằm trọn trong ảnh. $x$ là cột của một điểm ảnh trắng, $y$ là hàng của nó, còn $(c_x, c_y)$ là trọng tâm (centroid). Những đại lượng nào không đổi? Chọn tất cả.",
 }
 RIGHT = [
     r"$\sum ({{ a }} - c_{{ a }})^2$",
@@ -55,7 +54,3 @@ WHY = {
     "en": "The centroid moves with the shape, so ${{ a }} - c_{{ a }}$ is the same for every pixel. Whatever is built from such differences, the angle too, ignores where the shape is.",
     "vi": "Trọng tâm đi theo hình, nên ${{ a }} - c_{{ a }}$ của từng điểm ảnh vẫn như cũ. Những gì tính từ các hiệu này, kể cả góc, đều không phụ thuộc vị trí của hình.",
 }
-HINTS = [
-    {"en": "Measured from the image, or from the shape?", "vi": "Đo theo ảnh, hay đo theo chính hình đó?"},
-    {"en": "Moved {{ en }}: does $x$ or $y$ change?", "vi": "Dời {{ vi }} thì $x$ hay $y$ thay đổi?"},
-]

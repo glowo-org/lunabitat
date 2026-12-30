@@ -1,42 +1,47 @@
-"""How far the red channel stands above both other channels."""
-KIND = "number"
-SECONDS = 15
+"""Recall which rival channel limits a red mask's contrast score."""
+KIND = "choice"
+SECONDS = 20
 SEED = "color-segmentation/redness-of-a-pixel"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    while True:
-        # the answer first: with three channels drawn at random it is 0.1 more often than not
-        answer, top = int(rng.integers(1, 7)), int(rng.integers(2, 9))
-        r, low = answer + top, int(rng.integers(1, top))
-        # the order follows from the numbers, so no version is another one with G and B swapped
-        g, b = (top, low) if (answer + low) % 2 else (low, top)
-        out = {"answer": answer, "low": r - low, "both": r - g - b}
-        if 6 <= r <= 10 and out["both"] != 0:
-            return {"r": r / 10, "g": g / 10, "b": b / 10, "top": max(g, b) / 10, **{k: v / 10 for k, v in out.items()}}
+    rival = int(rng.integers(1, 3))
+    rgb = [0.8, 0.2, 0.2]
+    rgb[rival] = float(rng.choice([0.4, 0.5, 0.6]))
+    scores = [round(rgb[0] - max(rgb[i] - 0.1 if i == c else rgb[i] for i in (1, 2)), 2)
+              for c in (1, 2)]
+    improves = [name for name, score in zip("GB", scores) if score > rgb[0] - max(rgb[1:])]
+    return {"rgb": rgb, "rival": "RGB"[rival], "right": improves[0], "other": "RGB"[3 - rival]}
 
 
 def check(p):
-    # the largest step, in tenths, by which R can come down and still not be below G or below B
-    r, g, b = (round(10 * p[k]) for k in "rgb")
-    assert max(s for s in range(11) if r - s >= g and r - s >= b) == round(10 * p["answer"])
+    import numpy as np
+
+    r, g, b = p["rgb"]
+    # Red must clear both channel gaps.
+    original = min(r - g, r - b)
+    changed = np.array([[r - g + 0.1, r - b], [r - g, r - b + 0.1]]).min(axis=1)
+    assert [c for c, score in zip("GB", changed) if score > original + 1e-9] == [p["right"]]
 
 
 ASK = {
-    "en": "To find red things, you compute `r - np.maximum(g, b)` for every pixel. What does it give for the pixel $(R, G, B) = ({{ r | num }}, {{ g | num }}, {{ b | num }})$?",
-    "vi": "Để tìm các vật màu đỏ, bạn tính `r - np.maximum(g, b)` cho từng điểm ảnh. Điểm ảnh $(R, G, B) = ({{ r | num }}, {{ g | num }}, {{ b | num }})$ cho kết quả bao nhiêu?",
+    "en": "A pixel is $(R,G,B) = ({{ rgb | join(', ') }})$. For the red laser mask's redness score, which single change raises the score: lowering $G$ by 0.1 or lowering $B$ by 0.1?",
+    "vi": "Một điểm ảnh có $(R,G,B) = ({{ rgb | join(', ') }})$. Để tăng độ đỏ dùng trong mask chấm laser, cần thay đổi gì: giảm $G$ đi 0.1 hay giảm $B$ đi 0.1?",
 }
-ANSWER = "answer"
-SLIPS = [
-    ("low", {"en": "That takes off the smaller of the two. Red has to stand out from the larger one too.", "vi": "Bạn đã trừ kênh nhỏ hơn. Đỏ phải nổi hơn cả kênh lớn hơn nữa."}),
-    ("both", {"en": "That takes off both channels. `np.maximum` keeps only the larger one.", "vi": "Bạn đã trừ cả hai kênh. `np.maximum` chỉ giữ kênh lớn hơn."}),
+RIGHT = {"en": "Only lower {{ right }}.", "vi": "Chỉ giảm {{ right }}."}
+WRONG = [
+    ({"en": "Only lower {{ other }}.", "vi": "Chỉ giảm {{ other }}."},
+     {"en": "{{ other }} is already the lower rival channel. It does not limit the score.",
+      "vi": "{{ other }} vốn đã là kênh đối thủ thấp hơn, nên không quyết định điểm độ đỏ."}),
+    ({"en": "Either change raises it.", "vi": "Giảm kênh nào điểm cũng tăng."},
+     {"en": "Lowering the smaller rival channel leaves the strongest rival unchanged.",
+      "vi": "Giảm kênh đối thủ thấp hơn vẫn giữ nguyên kênh đối thủ mạnh nhất."}),
+    ({"en": "Neither change raises it.", "vi": "Giảm kênh nào điểm cũng không tăng."},
+     {"en": "A red score compares channels, so it can rise even when $R$ stays fixed.",
+      "vi": "Điểm độ đỏ so sánh các kênh, nên vẫn có thể tăng khi $R$ giữ nguyên."}),
 ]
 WHY = {
-    "en": "${{ r | num }} - {{ top | num }} = {{ answer | num }}$. Red is at least this much above each of the other two channels.",
-    "vi": "${{ r | num }} - {{ top | num }} = {{ answer | num }}$. Kênh đỏ cao hơn mỗi kênh kia ít nhất chừng đó.",
+    "en": "The score is $R - \\max(G,B)$. Only lowering {{ rival }} lowers the larger rival channel.",
+    "vi": "Điểm độ đỏ là $R - \\max(G,B)$. Chỉ khi giảm {{ rival }} thì giá trị lớn hơn trong hai kênh đối thủ mới giảm.",
 }
-HINTS = [
-    {"en": "Here `np.maximum(g, b)` is just one number.", "vi": "Ở đây `np.maximum(g, b)` chỉ là một con số."},
-]

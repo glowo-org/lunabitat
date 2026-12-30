@@ -2,8 +2,7 @@
 KIND = "choice"
 SECONDS = 28
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["boundary-handling", "image-gradients"]
+ALSO = ["boundary-handling"]
 
 GY = [[-1, -2, -1], [0, 0, 0], [1, 2, 1]]
 
@@ -37,7 +36,7 @@ def check(p):
 
 ASK = {
     "en": "Sobel’s `gy` at row {{ y }}, column 1 (from 0): outside `I`, it should read the nearest border pixel. Each option gives `I` (3×3), one value per row, top first. Which makes `gy` wrong?\n\n```python\n{{ code }}\n```",
-    "vi": "Tính `gy` của Sobel tại hàng {{ y }}, cột 1 (đếm từ 0). Ngoài ảnh phải lấy điểm ảnh biên gần nhất. Mỗi phương án ghi giá trị ba hàng của ảnh `I` cỡ 3×3, từ trên xuống; mỗi hàng chỉ có một giá trị. Ảnh nào cho `gy` sai?\n\n```python\n{{ code }}\n```",
+    "vi": "Ngoài ảnh, Sobel cần lấy điểm ảnh biên gần nhất. Ảnh nào làm mã tính sai? Mỗi giá trị ứng với cả một hàng của ảnh, từ trên xuống.\n\n```python\n{{ code }}\n```",
 }
 RIGHT = "`{{ right }}`"
 WRONG = [
@@ -50,7 +49,3 @@ WHY = {
     "en": "At this border the outside row should copy {{ right[y] }}, but `np.pad(I, 1)` inserts 0. The code gives {{ got }} instead of {{ want }}.",
     "vi": "Ở biên này, hàng ngoài ảnh phải chép giá trị {{ right[y] }}, nhưng `np.pad(I, 1)` chèn số 0. Kết quả ra {{ got }}, trong khi đúng là {{ want }}.",
 }
-HINTS = [
-    {"en": "What does `np.pad` fill in by default?", "vi": "Mặc định `np.pad` đệm giá trị gì?"},
-    {"en": "Which row of the window lies outside `I`?", "vi": "Hàng nào của cửa sổ nằm ngoài ảnh `I`?"},
-]

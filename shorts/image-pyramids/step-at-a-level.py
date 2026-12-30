@@ -1,39 +1,48 @@
-"""How far a step at a small level reaches in the first image."""
-KIND = "number"
-SECONDS = 15
+"""Choose the finest pyramid grid that fits a displacement search."""
+KIND = "choice"
+SECONDS = 25
 SEED = "image-pyramid/step-at-a-level"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    level, step = int(rng.integers(2, 5)), int(rng.integers(1, 6))
-    return {"level": level, "step": step, "scale": 2**level, "answer": step * 2**level, "less": step * 2 ** (level - 1), "area": step * 4**level}
+    scale = int(rng.choice([2, 4]))
+    radius = int(rng.choice([2, 3, 4]))
+    start = scale * int(rng.choice([1, 2]))
+    shift = scale * radius
+    end = start + shift
+    right = next(l for l in range(3) if start % (2 ** l) == end % (2 ** l) == 0 and shift <= radius * (2 ** l))
+    return {"start": start, "end": end, "shift": shift, "radius": radius,
+            "right": right, "other": 3 - right, "scale": scale, "aligned2": start % 4 == end % 4 == 0}
 
 
 def check(p):
-    import numpy as np
-
-    columns = np.arange(400)  # each pixel remembers its column in the first image
-    for _ in range(p["level"]):
-        columns = columns[::2]
-    assert columns[3 + p["step"]] - columns[3] == p["answer"]
+    grid = list(range(31))
+    good = []
+    for level in range(3):
+        if p["start"] in grid and p["end"] in grid:
+            delta = grid.index(p["end"]) - grid.index(p["start"])
+            if delta <= p["radius"]:
+                good.append(level)
+        grid = grid[::2]
+    assert min(good) == p["right"]
+    assert p["aligned2"] == (p["start"] in range(0, 31, 4) and p["end"] in range(0, 31, 4))
 
 
 ASK = {
-    "en": "In a pyramid, the image itself is level 0, and each level has half the height and half the width of the one before. At level {{ level }}, an object moves {{ step }} pixel{{ 's' if step > 1 }} to the right. How many pixels is that in the image itself?",
-    "vi": "Trong một kim tự tháp ảnh (image pyramid), ảnh gốc là tầng 0, và mỗi tầng cao bằng một nửa, rộng bằng một nửa tầng trước. Ở tầng {{ level }}, một vật dịch sang phải {{ step }} điểm ảnh. Trong ảnh gốc, nó dịch bao nhiêu điểm ảnh?",
+    "en": "A point moves from column {{ start }} to {{ end }} at level 0. At which finest Gaussian pyramid level do both columns land on sample centres and fit a {{ radius }}-pixel search to the right? Count columns from 0.",
+    "vi": "Một điểm đi từ cột {{ start }} sang cột {{ end }} ở mức 0. Mức nào của kim tự tháp Gauss giữ ảnh lớn nhất mà cả hai cột vẫn trùng tâm lấy mẫu và độ dời không quá {{ radius }} điểm ảnh? Đánh số cột từ 0.",
 }
-ANSWER = "answer"
-SLIPS = [
-    ("less", {"en": "That is one halving too few. The image itself is level 0, so level {{ level }} has been halved {{ level }} times.", "vi": "Như vậy là thiếu một lần giảm nửa. Ảnh gốc là tầng 0, nên tầng {{ level }} đã giảm nửa {{ level }} lần."}),
-    ("area", {"en": "The number of pixels shrinks 4 times per level, but a length only 2 times.", "vi": "Số điểm ảnh giảm 4 lần sau mỗi tầng, nhưng độ dài chỉ giảm 2 lần."}),
+RIGHT = "{{ right }}"
+WRONG = [
+    ("0", {"en": "The motion is {{ shift }} original pixels, beyond the search limit.",
+           "vi": "Độ dời ở ảnh gốc là {{ shift }} điểm ảnh, vượt giới hạn tìm kiếm."}),
+    ("{{ other }}", {
+        "en": "{% if right == 2 %}Level 1 still sees a motion of {{ 2 * radius }} pixels.{% elif not aligned2 %}At level 2, at least one column falls between sample centres.{% else %}Level 2 fits too, but level 1 already meets the search limit and keeps a larger image.{% endif %}",
+        "vi": "{% if right == 2 %}Ở mức 1, độ dời vẫn là {{ 2 * radius }} điểm ảnh.{% elif not aligned2 %}Ở mức 2, ít nhất một cột nằm giữa hai tâm lấy mẫu.{% else %}Mức 2 cũng được, nhưng mức 1 đã đủ để tìm và giữ ảnh lớn hơn.{% endif %}",
+    }),
 ]
 WHY = {
-    "en": "Each level halves every length, so one pixel at level {{ level }} is $2^{{ level }} = {{ scale }}$ pixels wide in the image: ${{ step }} \\cdot {{ scale }} = {{ answer }}$.",
-    "vi": "Mỗi tầng giảm mọi độ dài đi một nửa, nên một điểm ảnh ở tầng {{ level }} rộng bằng $2^{{ level }} = {{ scale }}$ điểm ảnh trong ảnh gốc: ${{ step }} \\cdot {{ scale }} = {{ answer }}$.",
+    "en": "At level {{ right }}, the centres are {{ scale }} original columns apart and both columns are on that grid. The motion becomes {{ shift }} / {{ scale }} = {{ radius }} pixels, just within the search.",
+    "vi": "Ở mức {{ right }}, hai tâm kề nhau cách {{ scale }} cột ảnh gốc và cả hai cột đều nằm trên lưới đó. Độ dời còn {{ shift }} / {{ scale }} = {{ radius }} điểm ảnh, vừa đủ để tìm.",
 }
-HINTS = [
-    {"en": "How wide is one pixel of level {{ level }}?", "vi": "Một điểm ảnh ở tầng {{ level }} rộng bằng bao nhiêu?"},
-    {"en": "Count the halvings from level 0.", "vi": "Đếm số lần giảm nửa kể từ tầng 0."},
-]

@@ -1,60 +1,57 @@
-"""The line that breaks a cross-correlation written with shifted slices."""
+"""Find a scalar cross-correlation defect at an interior pixel."""
 KIND = "line"
-SECONDS = 30
-ALSO = ["sliding-window-views"]
+SECONDS = 25
 SEED = "cross-correlation/line-that-flips"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
 
-RIGHT_CODE = ["p = np.pad(image, r)", "for dy, dx in np.ndindex(k, k):", "    part = p[dy : dy + h, dx : dx + w]", "    out += K[dy, dx] * part"]
-BUGS = {
-    "flip_k": (3, "    out += K[k - 1 - dy, k - 1 - dx] * part"),
-    "swap": (3, "    out += K[dx, dy] * part"),
-    "keep": (3, "    out = K[dy, dx] * part"),
-    "flip_part": (2, "    part = p[2*r-dy : 2*r-dy+h, 2*r-dx : 2*r-dx+w]"),
-    "still": (2, "    part = p[r : r + h, r : r + w]"),
-    "half": (1, "for dy, dx in np.ndindex(r, r):"),
-    "pad": (0, "p = np.pad(image, k)"),
-}
-COUNT = 7
+CODE = [
+    "total = 0",
+    "for i, j in np.ndindex(K.shape):",
+    "    weight = K[i, j]",
+    "    pixel = I[y + i - r, x + j - r]",
+    "    total += weight * pixel",
+]
+BUGS = [
+    (2, "    weight = K[-1 - i, -1 - j]", "It uses the weight across the centre.", "Dòng này lấy trọng số ở phía đối diện qua tâm."),
+    (2, "    weight = K[j, i]", "It swaps the kernel's rows and columns.", "Dòng này đổi chỗ hàng và cột của kernel."),
+    (3, "    pixel = I[y + r - i, x + r - j]", "It reads the pixel across the centre.", "Dòng này đọc điểm ảnh ở phía đối diện qua tâm."),
+    (3, "    pixel = I[y + j - r, x + i - r]", "It swaps the row and column offsets.", "Dòng này đổi chỗ độ lệch theo hàng và theo cột."),
+    (4, "    total = weight * pixel", "It overwrites the previous products instead of adding them.", "Dòng này ghi đè các tích trước đó thay vì cộng dồn."),
+    (4, "    total += weight + pixel", "Each contribution is a product of the weight and the pixel.", "Mỗi số hạng phải là tích của trọng số và giá trị điểm ảnh."),
+]
+COUNT = 6
 
 
 def make(rng):
-    slip = str(rng.choice(list(BUGS)))
-    bad, line = BUGS[slip]
-    return {"lines": [line if i == bad else c for i, c in enumerate(RIGHT_CODE)], "bad": bad, "slip": slip, "fixed": RIGHT_CODE[bad].strip()}
+    bad, wrong, en, vi = BUGS[int(rng.integers(len(BUGS)))]
+    lines = CODE.copy()
+    lines[bad] = wrong
+    return {"lines": lines, "bad": bad, "fixed": CODE[bad].strip(), "en": en, "vi": vi}
 
 
 def check(p):
     import numpy as np
 
     rng = np.random.default_rng(2)
-    image, K = rng.random((6, 7)), rng.random((3, 3))
+    for r in (1, 2):
+        image = rng.integers(0, 10, (9, 9))
+        kernel = rng.integers(-3, 4, (2 * r + 1, 2 * r + 1))
+        y, x = 4, 5
+        expected = (kernel * image[y-r:y+r+1, x-r:x+r+1]).sum()
 
-    def out(lines):
-        scope = {"np": np, "image": image, "K": K, "k": 3, "r": 1, "h": 6, "w": 7, "out": np.zeros((6, 7))}
-        exec("\n".join(lines), scope)
-        return scope["out"]
+        def run(lines):
+            scope = {"np": np, "I": image, "K": kernel, "y": y, "x": x, "r": r}
+            exec("\n".join(lines), scope)
+            return scope["total"]
 
-    inside = lambda y, x: 0 <= y < 6 and 0 <= x < 7  # noqa: E731
-    want = np.array([[sum(K[a, b] * image[y + a - 1, x + b - 1] for a in range(3) for b in range(3) if inside(y + a - 1, x + b - 1)) for x in range(7)] for y in range(6)])
-    works = lambda lines: np.allclose(out(lines), want)  # noqa: E731
-    assert not works(p["lines"])
-    repairs = [i for i, c in enumerate(RIGHT_CODE) if works(p["lines"][:i] + [c] + p["lines"][i + 1:])]
-    assert repairs == [p["bad"]]
+        repairs = [i for i, line in enumerate(CODE) if run(p["lines"][:i] + [line] + p["lines"][i+1:]) == expected]
+        assert run(p["lines"]) != expected and repairs == [p["bad"]]
 
 
 ASK = {
-    "en": "This should cross-correlate an `h` × `w` image with a `k` × `k` kernel `K`, with zero padding. `k` is odd, `r = k // 2`, and `out` starts as `h` × `w` zeros. Which line is wrong?",
-    "vi": "Đoạn này phải tính tương quan chéo (cross-correlation) của ảnh `h` × `w` với kernel `K` cỡ `k` × `k`, đệm 0. `k` lẻ, `r = k // 2`, và `out` ban đầu là mảng `h` × `w` toàn số 0. Dòng nào sai?",
+    "en": "Compute the cross-correlation of image `I` and a square kernel `K` at interior pixel `(y, x)`. The kernel has width `2*r + 1`. Which line has the bug?",
+    "vi": "Tính tương quan chéo của ảnh `I` với kernel vuông `K` tại điểm ảnh `(y, x)` ở xa biên. Kernel rộng `2*r + 1`. Dòng nào có lỗi?",
 }
-LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[3] }}`"]
+LINES = ["`{{ lines[%d] }}`" % k for k in range(5)]
 BAD = "bad"
-WHY = {
-    "en": "It should be `{{ fixed }}`. {% if slip in ('flip_k', 'flip_part') %}As it stands, each weight meets the pixel on the opposite side: the kernel is flipped, which is convolution.{% elif slip == 'swap' %}`dy` counts rows and `dx` columns, so `K[dx, dy]` uses the transposed kernel.{% elif slip == 'keep' %}The output is the sum over all weights, and `=` keeps only the last one.{% elif slip == 'still' %}This slice never moves, so every weight meets the same pixel.{% elif slip == 'half' %}Every weight needs its turn, and there are `k` × `k` of them.{% else %}At `dy = dx = r`, the centre weight, the slice must be the image itself, so the padding is `r` wide.{% endif %}",
-    "vi": "Dòng đúng là `{{ fixed }}`. {% if slip in ('flip_k', 'flip_part') %}Viết như trên thì mỗi trọng số gặp điểm ảnh ở phía đối diện: kernel bị lật, tức là tích chập.{% elif slip == 'swap' %}`dy` đếm hàng, `dx` đếm cột, nên `K[dx, dy]` dùng nhầm kernel chuyển vị.{% elif slip == 'keep' %}Kết quả là tổng trên mọi trọng số, còn `=` chỉ giữ lại trọng số cuối.{% elif slip == 'still' %}Lát cắt này đứng yên, nên trọng số nào cũng gặp cùng một điểm ảnh.{% elif slip == 'half' %}Trọng số nào cũng phải đến lượt, mà có `k` × `k` trọng số.{% else %}Tại `dy = dx = r`, tức trọng số ở tâm, lát cắt phải là chính ảnh gốc, nên phần đệm rộng `r`.{% endif %}",
-}
-HINTS = [
-    {"en": "Each weight meets which pixel of the image?", "vi": "Mỗi trọng số gặp điểm ảnh nào của ảnh?"},
-    {"en": "Follow the top left output pixel through the whole loop.", "vi": "Lần theo điểm ảnh ra ở góc trên bên trái qua cả vòng lặp."},
-]
+WHY = {"en": "Use `{{ fixed }}`. {{ en }}", "vi": "Dùng `{{ fixed }}`. {{ vi }}"}

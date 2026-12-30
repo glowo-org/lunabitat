@@ -1,42 +1,40 @@
-"""Count the integer values in bin 0, when the number of bins divides 256 and when it does not."""
-KIND = "number"
-SECONDS = 20
+"""Distinguish equal-width ranges from fixed rounded integer widths."""
+KIND = "choice"
+SECONDS = 25
 SEED = "histogram/uneven-first-bin"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
 
 
 def make(rng):
-    bins = int(rng.choice([3, 4, 5, 6, 7, 8, 9, 10, 12, 15]))
-    width, remainder = divmod(256, bins)
-    last = width if remainder else width - 1  # the largest value in bin 0
-    return {"bins": bins, "width": width, "remainder": remainder, "last": last,
-            "answer": last + 1, "wrong": width if remainder else width + 1}
+    bins = int(rng.choice([b for b in range(3, 21) if 0 < 2 * (256 % b) <= b]))
+    floor = 256 // bins
+    first = (256 + bins - 1) // bins
+    second = (512 + bins - 1) // bins
+    return {"bins": bins, "right": [first, second], "floor": [floor, 2 * floor], "fixed": [first, 2 * first]}
 
 
 def check(p):
-    counts = [0] * p["bins"]
-    for value in range(256):
-        counts[value * p["bins"] // 256] += 1
-    assert counts[0] == p["answer"] != p["wrong"]
-    assert p["width"] * p["bins"] + p["remainder"] == 256
+    from fractions import Fraction
+
+    # Find the first integer that reaches each boundary on the unrounded grid.
+    starts = [next(v for v in range(256) if Fraction(v, 256) >= Fraction(i, p["bins"])) for i in (1, 2)]
+    assert starts == p["right"]
+    assert starts not in [p["floor"], p["fixed"]]
+    assert p["floor"] != p["fixed"]
 
 
 ASK = {
-    "en": "An integer value `v` from 0 to 255 falls into bin `v * {{ bins }} // 256`. Dividing 256 by {{ bins }} gives {{ width }} remainder {{ remainder }}. How many distinct values fall into bin 0?",
-    "vi": "Một giá trị nguyên `v` từ 0 đến 255 rơi vào khoảng (bin) số `v * {{ bins }} // 256`. Chia 256 cho {{ bins }} được {{ width }} dư {{ remainder }}. Khoảng 0 chứa bao nhiêu giá trị khác nhau?",
+    "en": "Split the range $[0, 256)$ into {{ bins }} equal-width bins, numbered from 0. Include the left edge in each bin. For integer inputs, what are the first values in bins 1 and 2, respectively?",
+    "vi": "Chia dải $[0, 256)$ thành {{ bins }} khoảng bằng nhau, đánh số từ 0. Mỗi khoảng lấy cả đầu trái. Hai giá trị nguyên đầu tiên của khoảng 1 và khoảng 2 lần lượt là bao nhiêu?",
 }
-ANSWER = "answer"
-SLIPS = [
-    ("wrong", {
-        "en": "{% if remainder %}The values run from 0 to {{ width }}, and both ends count.{% else %}`{{ width }} * {{ bins }}` is exactly 256, so {{ width }} is already in bin 1.{% endif %}",
-        "vi": "{% if remainder %}Các giá trị chạy từ 0 đến {{ width }}, và cả hai đầu đều được tính.{% else %}`{{ width }} * {{ bins }}` bằng đúng 256, nên {{ width }} đã sang khoảng 1.{% endif %}"}),
+RIGHT = "{{ right | join(', ') }}"
+WRONG = [
+    ("{{ floor | join(', ') }}", {"en": "This rounds the bin width down before placing boundaries, so it starts bin 1 too early.",
+                                 "vi": "Cách này làm tròn xuống độ rộng trước khi đặt ranh giới, nên khoảng 1 bắt đầu quá sớm."}),
+    ("{{ fixed | join(', ') }}", {"en": "Bin 1 starts there, but doubling its rounded start puts bin 2 too far along.",
+                                 "vi": "Khoảng 1 bắt đầu đúng chỗ đó, nhưng lấy đôi mốc đã làm tròn thì khoảng 2 bắt đầu quá muộn."}),
 ]
 WHY = {
-    "en": "Bin 0 holds every `v` with `v * {{ bins }}` below 256. ${{ last }} \\cdot {{ bins }} = {{ last * bins }}$ is below 256, but ${{ last + 1 }} \\cdot {{ bins }} = {{ (last + 1) * bins }}$ is not. So bin 0 holds the integers from 0 to {{ last }}: {{ answer }} values.",
-    "vi": "Muốn vào khoảng 0 thì `v * {{ bins }}` phải nhỏ hơn 256. ${{ last }} \\cdot {{ bins }} = {{ last * bins }}$ thì được, ${{ last + 1 }} \\cdot {{ bins }} = {{ (last + 1) * bins }}$ thì không. Vậy khoảng 0 gồm các số nguyên từ 0 đến {{ last }}, tất cả là {{ answer }} số.",
+    "en": "The real boundaries are $256/{{ bins }}$ and $512/{{ bins }}$. Take the first integer at or above each boundary separately: {{ right | join(' and ') }}.",
+    "vi": "Hai ranh giới thật là $256/{{ bins }}$ và $512/{{ bins }}$. Ở mỗi ranh giới, lấy số nguyên nhỏ nhất không thấp hơn nó: {{ right | join(' và ') }}.",
 }
-HINTS = [
-    {"en": "In bin 0, how large may `v * {{ bins }}` be?", "vi": "Ở khoảng 0, `v * {{ bins }}` được lớn tới đâu?"},
-    {"en": "Is `v = {{ width }}` itself still in? And `v = 0`?", "vi": "Riêng `v = {{ width }}` có còn nằm trong không? Còn `v = 0`?"},
-]

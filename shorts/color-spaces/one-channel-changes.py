@@ -1,46 +1,43 @@
-"""Use the weight of the only RGB channel that changes."""
-KIND = "number"
-SECONDS = 20
+"""Choose the equal-size edit that creates the weakest luma contrast."""
+KIND = "choice"
+SECONDS = 15
 SEED = "luma/one-channel-changes"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
 
 
 def make(rng):
-    grey = int(rng.integers(4, 8)) * 10
-    delta = int(rng.choice([-30, 30]))
-    channel = int(rng.integers(3))
-    weight = [3, 6, 1][channel]
-    shifted = delta * weight // 10
-    return {"grey": grey, "delta": delta, "channel": "RGB"[channel],
-            "level": grey + delta, "weight": weight / 10, "shifted": shifted,
-            "answer": grey + shifted, "mean": grey + delta // 3}
+    level = int(rng.choice([40, 60, 80, 100, 120, 140]))
+    step = int(rng.choice([20, 30, 40]))
+    weights = [299, 587, 114]
+    answer = min(range(3), key=lambda i: step * weights[i])
+    return {"level": level, "step": step, "answer": "RGB"[answer]}
 
 
 def check(p):
-    from fractions import Fraction
+    import numpy as np
 
-    rgb = [p["level"] if name == p["channel"] else p["grey"] for name in "RGB"]
-    y = sum(w * c for w, c in zip(map(Fraction, ("0.3", "0.6", "0.1")), rgb))
-    assert y == p["answer"] and y not in (p["mean"], p["grey"])
-    assert sum(rgb) / 3 == p["mean"]
+    old = np.full(3, p["level"])
+    edited = old + np.eye(3) * p["step"]
+    values = (edited @ [299, 587, 114] + 500) // 1000
+    diffs = values - p["level"]
+    assert len(set(diffs)) == 3 and "RGB"[int(diffs.argmin())] == p["answer"]
 
 
 ASK = {
-    "en": "An RGB pixel starts with all channels at {{ grey }}. Only {{ channel }} changes, to {{ level }}. Using $Y = 0.3R + 0.6G + 0.1B$, what is the new grayscale value?",
-    "vi": "Một điểm ảnh RGB ban đầu có cả ba kênh bằng {{ grey }}. Chỉ kênh {{ channel }} đổi thành {{ level }}. Dùng $Y = 0.3R + 0.6G + 0.1B$, mức xám mới bằng bao nhiêu?",
+    "en": "Two neighbouring RGB pixels both start at $({{ level }}, {{ level }}, {{ level }})$. Increase one channel of just one pixel by {{ step }}. Which channel creates the weakest edge in BT.601 grayscale?",
+    "vi": "Hai điểm ảnh RGB cạnh nhau đều có giá trị $({{ level }}, {{ level }}, {{ level }})$. Tăng một kênh của riêng một điểm thêm {{ step }}. Tăng kênh nào tạo ra chênh lệch mức xám BT.601 nhỏ nhất?",
 }
-ANSWER = "answer"
-SLIPS = [
-    ("mean", {"en": "That gives each channel one third of the weight. Channel {{ channel }} has weight {{ weight | num }} here.",
-              "vi": "Bạn cho mỗi kênh trọng số một phần ba. Ở đây kênh {{ channel }} có trọng số {{ weight | num }}."}),
-    ("grey", {"en": "That is the old grayscale value, before channel {{ channel }} changed.",
-              "vi": "Đó là mức xám cũ, trước khi kênh {{ channel }} thay đổi."}),
+RIGHT = "{{ answer }}"
+WRONG = [
+    ("R", {"en": "Red has a larger luma weight than blue, so it changes the gray value more.",
+           "vi": "Trọng số luma của đỏ lớn hơn của xanh dương, nên đỏ làm mức xám đổi nhiều hơn."}),
+    ("G", {"en": "Green has the strongest effect on BT.601 luma, so this gives the biggest edge.",
+           "vi": "Xanh lá ảnh hưởng mạnh nhất đến luma BT.601, nên tạo ra chênh lệch lớn nhất."}),
+    ({"en": "All three tie.", "vi": "Cả ba như nhau."},
+     {"en": "A plain mean would tie. BT.601 gives the channels different weights.",
+      "vi": "Lấy trung bình thì cả ba như nhau. BT.601 cho các kênh trọng số khác nhau."}),
 ]
 WHY = {
-    "en": "The weights sum to 1, so the starting grayscale value is {{ grey }}. Channel {{ channel }} changes by {{ delta }}, moving the gray by ${{ weight | num }} \\cdot ({{ delta }}) = {{ shifted }}$ to {{ answer }}.",
-    "vi": "Tổng trọng số bằng 1 nên mức xám ban đầu là {{ grey }}. Kênh {{ channel }} đổi một lượng {{ delta }}, làm mức xám đổi ${{ weight | num }} \\cdot ({{ delta }}) = {{ shifted }}$, thành {{ answer }}.",
+    "en": "Blue has the smallest luma weight. The same {{ step }}-unit edit in blue therefore changes the gray value least.",
+    "vi": "Xanh dương có trọng số luma nhỏ nhất, nên tăng kênh này thêm {{ step }} làm mức xám đổi ít nhất.",
 }
-HINTS = [
-    {"en": "One more unit of {{ channel }}: how much more $Y$?", "vi": "Kênh {{ channel }} tăng 1 thì $Y$ tăng bao nhiêu?"},
-]
