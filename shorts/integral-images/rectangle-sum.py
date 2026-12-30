@@ -36,3 +36,9 @@ WHY = {
     "en": "${{ br }} - {{ tr }} - {{ bl }} + {{ tl }} = {{ answer }}$. Taking off the strip above and the strip on the left removes their common corner twice, so it comes back once.",
     "vi": "${{ br }} - {{ tr }} - {{ bl }} + {{ tl }} = {{ answer }}$. Bỏ dải phía trên và dải bên trái thì góc chung của chúng bị trừ hai lần, nên phải cộng lại một lần.",
 }
+
+
+HINTS = [
+    {"en": "The region behind each corner sum.", "vi": "Vùng ảnh ứng với mỗi tổng ở góc."},
+    {"en": "The part shared by the two strips.", "vi": "Phần chung của hai dải."},
+]

@@ -41,3 +41,8 @@ WHY = {
     "en": "Blue has the smallest luma weight. The same {{ step }}-unit edit in blue therefore changes the gray value least.",
     "vi": "Xanh dương có trọng số luma nhỏ nhất, nên tăng kênh này thêm {{ step }} làm mức xám đổi ít nhất.",
 }
+
+
+HINTS = [
+    {"en": "Same change, different BT.601 weights.", "vi": "Cùng mức tăng, khác trọng số BT.601."},
+]

@@ -51,3 +51,7 @@ WHY = {
     "en": "Use elementwise `&` to enforce both thresholds and `~g` to require that the pixel has no glare.",
     "vi": "Dùng `&` theo từng phần tử để áp cả hai ngưỡng, rồi kết hợp với `~g` để loại những điểm ảnh bị loá.",
 }
+
+HINTS = [
+    {"en": "A pixel above both thresholds, with glare.", "vi": "Một điểm ảnh vượt cả hai ngưỡng và bị loá."},
+]

@@ -42,3 +42,8 @@ WHY = {
     "en": "Label {{ label }} spans columns {{ box[0] }} through {{ box[2] }} and rows {{ box[1] }} through {{ box[3] }}. Those four extremes set the box.",
     "vi": "Nhãn {{ label }} trải từ cột {{ box[0] }} đến cột {{ box[2] }} và từ hàng {{ box[1] }} đến hàng {{ box[3] }}. Đó là bốn biên của hộp.",
 }
+
+
+HINTS = [
+    {"en": "The outermost pixels of the target label.", "vi": "Những điểm ảnh ngoài cùng của nhãn cần tìm."},
+]

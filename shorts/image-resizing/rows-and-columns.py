@@ -45,3 +45,8 @@ WHY = {
     "en": "From the top and left edges, scale the centre by {{ H // h }} down and {{ W // w }} across. It lands in row {{ y }}, column {{ x }}.",
     "vi": "Tính từ mép trên và mép trái, nhân toạ độ tâm theo chiều dọc với {{ H // h }}, theo chiều ngang với {{ W // w }}. Tâm rơi vào hàng {{ y }}, cột {{ x }}.",
 }
+
+HINTS = [
+    {"en": "Two axes, two resize ratios.", "vi": "Tỉ lệ theo chiều dọc và theo chiều ngang."},
+    {"en": "The centre drawn on the input grid.", "vi": "Tâm điểm ảnh trên lưới ảnh vào."},
+]

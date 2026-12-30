@@ -65,3 +65,8 @@ WHY = {
     "en": "The white patch goes through even though its red channel has no advantage over green or blue. The dark red patch is too dim for the brightness test.",
     "vi": "Mảng trắng lọt qua dù kênh đỏ không cao hơn kênh xanh lá hay xanh dương. Mảng đỏ sẫm không đủ sáng nên bị loại.",
 }
+
+
+HINTS = [
+    {"en": "White and dark red as test cases.", "vi": "Thử xét hai mảng trắng và đỏ sẫm."},
+]

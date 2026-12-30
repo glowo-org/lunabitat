@@ -89,3 +89,8 @@ WHY = {
     "en": "Erosion removes the specks. Dilation regrows the part of the dot that remains, so counting afterward gives a closer area estimate.",
     "vi": "Phép co xoá các điểm nhiễu. Phép giãn làm phần còn lại của chấm nở ra, nên đếm sau đó cho diện tích sát hơn.",
 }
+
+HINTS = [
+    {"en": "A speck inside the square window.", "vi": "Một điểm nhiễu trong cửa sổ vuông."},
+    {"en": "How much of the disk is left?", "vi": "Chấm tròn còn lại diện tích bao nhiêu?"},
+]

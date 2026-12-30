@@ -36,3 +36,8 @@ WHY = {
     "en": "In output-pixel units, the first input centre is at {{ half | num }} from the edge. {% if first %}Output centres 0 through {{ first }} fall before it.{% else %}Only output centre 0 falls before it.{% endif %} Centre {{ after }} is at it or past it.",
     "vi": "Tính theo đơn vị điểm ảnh ra, tâm đầu tiên của ảnh vào cách mép trái {{ half | num }}. {% if first %}Các tâm ra từ số 0 đến số {{ first }} nằm trước đó.{% else %}Chỉ tâm ra số 0 nằm trước đó.{% endif %} Tâm số {{ after }} đã chạm hoặc qua vị trí ấy.",
 }
+
+HINTS = [
+    {"en": "Both rows on the same left edge.", "vi": "Hai hàng đặt chung mép trái."},
+    {"en": "The first input centre in output-pixel units.", "vi": "Tâm đầu tiên của ảnh vào, tính theo bề rộng điểm ảnh ra."},
+]

@@ -38,3 +38,8 @@ WHY = {
     "en": "The real boundaries are $256/{{ bins }}$ and $512/{{ bins }}$. Take the first integer at or above each boundary separately: {{ right | join(' and ') }}.",
     "vi": "Hai ranh giới thật là $256/{{ bins }}$ và $512/{{ bins }}$. Ở mỗi ranh giới, lấy số nguyên nhỏ nhất không thấp hơn nó: {{ right | join(' và ') }}.",
 }
+
+
+HINTS = [
+    {"en": "Exact bin edges, integer gray values.", "vi": "Ranh giới thật của các khoảng, mức xám nguyên."},
+]

@@ -49,3 +49,8 @@ WHY = {
     "en": "{{ pair[0] }} and {{ pair[1] }} are on opposite sides of a bin boundary. Counting from 0, bin {{ source }} loses one and bin {{ target }} gains one.",
     "vi": "{{ pair[0] }} và {{ pair[1] }} nằm hai bên ranh giới giữa hai khoảng. Đánh số từ 0 thì khoảng {{ source }} mất một điểm ảnh, còn khoảng {{ target }} thêm một điểm.",
 }
+
+
+HINTS = [
+    {"en": "Which bin contains each value?", "vi": "Mỗi giá trị thuộc khoảng nào?"},
+]

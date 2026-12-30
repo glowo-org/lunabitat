@@ -43,3 +43,7 @@ WHY = {
     "en": "The correct position is `(i + 0.5) * s - 0.5`. Compared with that, `{{ bugs[j] }}` shifts {{ shift | num }} input pixels to the {{ 'left' if left else 'right' }}.",
     "vi": "Vị trí đúng là `(i + 0.5) * s - 0.5`. So với vị trí đó, `{{ bugs[j] }}` làm lệch {{ shift | num }} điểm ảnh vào sang {{ 'trái' if left else 'phải' }}.",
 }
+
+HINTS = [
+    {"en": "Where should the first centre land?", "vi": "Tâm đầu tiên đáng lẽ rơi vào đâu?"},
+]

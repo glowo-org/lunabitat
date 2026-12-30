@@ -52,3 +52,9 @@ WHY = {
     "en": "`np.add.at` increments once for every occurrence of an index, starting from the existing counts. The result is {{ target }}.",
     "vi": "`np.add.at` bắt đầu từ số đếm hiện có và tăng một lần cho mỗi lần chỉ số xuất hiện. Kết quả là {{ target }}.",
 }
+
+
+HINTS = [
+    {"en": "The bin that appears twice.", "vi": "Khoảng có chỉ số xuất hiện hai lần."},
+    {"en": "The old counts and the unused last bin.", "vi": "Số đếm cũ và khoảng cuối không nhận thêm điểm ảnh."},
+]

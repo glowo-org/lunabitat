@@ -41,3 +41,8 @@ WHY = {
     "en": "The right window covers columns 2 and 3. Its maximum goes from {{ before }} to {{ after }}, a change of {{ answer }}.",
     "vi": "Cửa sổ bên phải phủ cột 2 và 3. Giá trị lớn nhất đổi từ {{ before }} thành {{ after }}, nên hiệu là {{ answer }}.",
 }
+
+
+HINTS = [
+    {"en": "Which columns can the right window see?", "vi": "Cửa sổ bên phải phủ những cột nào?"},
+]

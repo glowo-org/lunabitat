@@ -38,3 +38,8 @@ WHY = {
     "en": r"The centre is $({{ i }}+0.5)\cdot {{ n }}/{{ m }}={{ a | num }}$ from the edge, inside input pixel {{ cell }}. The other ruler starts half a pixel later, so it reads {{ b | num }}.",
     "vi": r"Tâm cách mép $({{ i }}+0.5)\cdot {{ n }}/{{ m }}={{ a | num }}$, trong điểm ảnh vào số {{ cell }}. Thước kia bắt đầu lùi vào nửa điểm ảnh nên cho số {{ b | num }}.",
 }
+
+HINTS = [
+    {"en": "One output centre on the edge ruler.", "vi": "Một tâm ra trên thước tính từ mép."},
+    {"en": "Which ruler starts farther in?", "vi": "Thước nào có mốc 0 lùi vào trong hơn?"},
+]

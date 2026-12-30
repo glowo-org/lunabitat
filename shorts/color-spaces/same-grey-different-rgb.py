@@ -44,3 +44,8 @@ WHY = {
     "en": "The new channel needs {% if answer > level %}a larger{% else %}a smaller{% endif %} value to compensate for its {% if answer > level %}smaller{% else %}larger{% endif %} luma weight. Of these choices, {{ answer }} comes closest.",
     "vi": "Kênh mới cần giá trị {% if answer > level %}lớn hơn{% else %}nhỏ hơn{% endif %} để bù cho trọng số luma {% if answer > level %}nhỏ hơn{% else %}lớn hơn{% endif %}. Trong các lựa chọn, {{ answer }} cho luma gần nhất.",
 }
+
+
+HINTS = [
+    {"en": "Luma per unit of each channel.", "vi": "Mỗi đơn vị của từng kênh góp bao nhiêu vào luma?"},
+]

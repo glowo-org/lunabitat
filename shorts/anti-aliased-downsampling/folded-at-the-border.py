@@ -38,3 +38,8 @@ WHY = {
     "en": "Blur first: the first window is $({{ v }}, 0, {{ v }})$ by reflection. Both neighbours contribute, giving {{ answer }} at the first kept sample.",
     "vi": "Làm mờ trước: nhờ phản chiếu, cửa sổ đầu tiên là $({{ v }}, 0, {{ v }})$. Cả hai điểm bên cạnh đều góp vào giá trị {{ answer }} của mẫu đầu tiên được giữ.",
 }
+
+HINTS = [
+    {"en": "The blur window at the first sample.", "vi": "Cửa sổ làm mờ tại vị trí lấy mẫu đầu tiên."},
+    {"en": "What reflects just outside the row?", "vi": "Điểm nào phản chiếu ra ngay ngoài mép hàng?"},
+]

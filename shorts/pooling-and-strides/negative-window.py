@@ -45,3 +45,9 @@ WHY = {
     "en": "The first window stays negative. Adding the column lets a second window fit, and that window keeps 0 over {{ row[2] }}.",
     "vi": "Kết quả của cửa sổ đầu vẫn âm. Cột mới giúp cửa sổ thứ hai nằm trọn trong bản đồ, và cửa sổ này giữ 0 vì 0 lớn hơn {{ row[2] }}.",
 }
+
+
+HINTS = [
+    {"en": "Which full windows fit each time?", "vi": "Mỗi lần có những cửa sổ nào nằm trọn bên trong?"},
+    {"en": "The largest entry in each window.", "vi": "Giá trị lớn nhất trong từng cửa sổ."},
+]

@@ -38,3 +38,9 @@ WHY = {
     "en": "The tight box has {{ box }} pixels. The L occupies {{ area }} of them because the arms share one pixel, leaving {{ answer }} background pixels.",
     "vi": "Hộp bao sát có {{ box }} điểm ảnh. Vùng chữ L chiếm {{ area }} điểm ảnh vì hai nhánh chung một ô, còn lại {{ answer }} điểm ảnh nền.",
 }
+
+
+HINTS = [
+    {"en": "The L inside the whole box.", "vi": "Vùng chữ L trong cả hộp bao."},
+    {"en": "How many times does the corner count?", "vi": "Ô góc chung được tính mấy lần?"},
+]

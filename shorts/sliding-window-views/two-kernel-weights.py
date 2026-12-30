@@ -37,3 +37,8 @@ WHY = {
     "en": "The centres form `r[1:-1]`. The second slice starts at index {{ side }} to pick the other weighted position in each window.",
     "vi": "Các ô giữa tạo thành `r[1:-1]`. Lát cắt thứ hai bắt đầu ở chỉ số {{ side }} để lấy ô có trọng số còn lại trong mỗi cửa sổ.",
 }
+
+
+HINTS = [
+    {"en": "The weighted pixels in the first window.", "vi": "Các điểm ảnh có trọng số trong cửa sổ đầu tiên."},
+]

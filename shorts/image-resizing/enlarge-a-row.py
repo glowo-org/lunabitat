@@ -40,3 +40,8 @@ WHY = {
     "en": r"The centre is at $({{ i }}+0.5)\cdot {{ n }}/{{ m }}={{ (at + 0.5) | num }}$ from the left edge. Subtract 0.5 to get {{ at | num }}.",
     "vi": r"Tâm cách mép trái $({{ i }}+0.5)\cdot {{ n }}/{{ m }}={{ (at + 0.5) | num }}$. Trừ 0.5 để được toạ độ {{ at | num }}.",
 }
+
+HINTS = [
+    {"en": "The width of one output pixel.", "vi": "Bề rộng của một điểm ảnh ra."},
+    {"en": "Two zeros: the edge and the first centre.", "vi": "Hai mốc 0: mép trái và tâm đầu tiên."},
+]

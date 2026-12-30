@@ -45,3 +45,8 @@ WHY = {
     "en": "The score is $R - \\max(G,B)$. Only lowering {{ rival }} lowers the larger rival channel.",
     "vi": "Điểm độ đỏ là $R - \\max(G,B)$. Chỉ khi giảm {{ rival }} thì giá trị lớn hơn trong hai kênh đối thủ mới giảm.",
 }
+
+
+HINTS = [
+    {"en": "The two channels competing with red.", "vi": "Hai kênh cạnh tranh với kênh đỏ."},
+]

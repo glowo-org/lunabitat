@@ -37,3 +37,9 @@ WHY = {
     "en": "Subtract the larger of $G$ and $B$ from $R$. The distractor scores {{ answer }}, which fails at equality, and the dot scores {{ dot_score }}, which passes.",
     "vi": "Lấy $R$ trừ kênh lớn hơn trong $G$ và $B$. Điểm nhiễu có độ đỏ {{ answer }}, vừa bằng ngưỡng nên bị loại, còn chấm laser có độ đỏ {{ dot_score }} nên được giữ.",
 }
+
+
+HINTS = [
+    {"en": "Redness scores for the two pixels.", "vi": "Độ đỏ của hai điểm ảnh."},
+    {"en": "What happens right at the threshold?", "vi": "Nếu độ đỏ đúng bằng ngưỡng thì sao?"},
+]

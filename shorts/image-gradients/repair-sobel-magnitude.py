@@ -57,3 +57,9 @@ WHY = {
     "en": "At {{ en[0] }}, the weight for ${{ component }}$ is 0, but the other kernel has a nonzero weight. Changing that pixel gives a nonzero gradient.",
     "vi": "Tại vị trí {{ vi[0] }}, trọng số ứng với ${{ component }}$ bằng 0, còn kernel kia có trọng số khác 0. Đổi điểm ảnh đó làm gradient khác 0.",
 }
+
+
+HINTS = [
+    {"en": "The weights in the ${{ component }}$ kernel.", "vi": "Các trọng số trong kernel của ${{ component }}$."},
+    {"en": "The other kernel at the same pixel.", "vi": "Kernel còn lại tại cùng điểm ảnh."},
+]

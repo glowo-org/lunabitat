@@ -58,3 +58,8 @@ WHY = {
     "en": "Demand a red advantage to reject the gray pixel with the same $R$. Demand high $R$ as well to reject the darker pixel with the same red advantage.",
     "vi": "Đòi kênh đỏ trội hơn hai kênh kia để loại điểm xám có cùng $R$. Đòi thêm $R$ cao để loại điểm tối hơn có cùng độ đỏ.",
 }
+
+
+HINTS = [
+    {"en": "Each rejected pixel shares what with the kept one?", "vi": "Mỗi điểm bị loại giống điểm được giữ ở đặc điểm nào?"},
+]

@@ -37,3 +37,8 @@ WHY = {
     "en": "A widens first and divides {{ product }} by 256. B multiplies in `uint8` and wraps to {{ byte }} before casting, so its quotient is 0.",
     "vi": "A đổi sang kiểu rộng trước rồi chia nguyên {{ product }} cho 256. B nhân bằng `uint8` nên tích quay vòng thành {{ byte }} trước khi đổi kiểu. Thương của B là 0.",
 }
+
+HINTS = [
+    {"en": "The dtype at the multiplication.", "vi": "Kiểu số ngay lúc nhân."},
+    {"en": "What fits in an unsigned byte?", "vi": "Một byte không dấu chứa được những số nào?"},
+]

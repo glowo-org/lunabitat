@@ -35,3 +35,9 @@ WHY = {
     "en": "The last entry is the sum of all pixels, up to ${{ side }}^2 \\cdot 255 \\approx {{ billions }}$ billion. `int32` ends at about 2.15 billion.",
     "vi": "Phần tử cuối là tổng của mọi điểm ảnh, tới ${{ side }}^2 \\cdot 255 \\approx {{ billions }}$ tỉ. `int32` dừng ở khoảng 2.15 tỉ.",
 }
+
+
+HINTS = [
+    {"en": "The largest possible prefix sum.", "vi": "Tổng tích lũy lớn nhất có thể có."},
+    {"en": "Exact integers near the largest sum.", "vi": "Các số nguyên gần tổng lớn nhất có được lưu chính xác không?"},
+]

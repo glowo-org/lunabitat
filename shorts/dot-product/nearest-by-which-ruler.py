@@ -46,3 +46,8 @@ WHY = {
     "en": "{{ raw }} has the larger dot product. With $q$ of length 1, the cosines are {{ cosines[0] | num }} for A and {{ cosines[1] | num }} for B, so {{ cos }} wins by cosine.",
     "vi": "{{ raw }} có tích vô hướng lớn hơn. Vì $q$ dài 1, cosin của A là {{ cosines[0] | num }} và của B là {{ cosines[1] | num }}, nên {{ cos }} thắng theo cosin.",
 }
+
+
+HINTS = [
+    {"en": "Vector lengths in the cosine formula.", "vi": "Độ dài vectơ trong công thức cosin."},
+]

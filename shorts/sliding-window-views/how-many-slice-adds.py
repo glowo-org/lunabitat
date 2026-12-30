@@ -46,3 +46,9 @@ WHY = {
     "en": "At each offset the slice has one value per window start. The full windows at stride {{ s }} give a grid of shape `({{ shape | join(', ') }})`, so the sum has that shape too.",
     "vi": "Ở mỗi vị trí trong cửa sổ, lát cắt có một giá trị cho mỗi cửa sổ. Với bước trượt {{ s }}, các cửa sổ trọn vẹn tạo thành lưới `({{ shape | join(', ') }})`, nên mảng tổng cũng có kích thước đó.",
 }
+
+
+HINTS = [
+    {"en": "What does one entry of `acc` hold?", "vi": "Mỗi ô của `acc` chứa gì?"},
+    {"en": "Window starts at stride {{ s }}.", "vi": "Các vị trí đặt cửa sổ với bước trượt {{ s }}."},
+]

@@ -60,3 +60,8 @@ WHY = {
     "en": "`{{ bound }}` is the {{ ['first column', 'first row', 'last column', 'last row'][bad] }} of the region: the {{ ['smallest `x`', 'smallest `y`', 'largest `x`', 'largest `y`'][bad] }} among its pixels. So the line is `{{ fixed }}`.",
     "vi": "`{{ bound }}` là {{ ['cột đầu tiên', 'hàng đầu tiên', 'cột cuối cùng', 'hàng cuối cùng'][bad] }} của vùng, tức là {{ ['`x` nhỏ nhất', '`y` nhỏ nhất', '`x` lớn nhất', '`y` lớn nhất'][bad] }} trong các điểm ảnh của nó. Vậy dòng đúng là `{{ fixed }}`.",
 }
+
+
+HINTS = [
+    {"en": "What does each edge measure?", "vi": "Mỗi biên ứng với tọa độ nào?"},
+]

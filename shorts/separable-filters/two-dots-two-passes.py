@@ -62,3 +62,7 @@ WHY = {
     "en": "A row pass widens each dot to three pixels. The column pass spreads that full width to three rows, giving the same result as a $3 \\times 3$ maximum.",
     "vi": "Lượt theo hàng làm mỗi chấm rộng ba điểm ảnh. Lượt theo cột lan cả dải đó ra ba hàng, cho cùng kết quả với phép lấy giá trị lớn nhất trên cửa sổ $3 \\times 3$.",
 }
+
+HINTS = [
+    {"en": "How could a corner turn white?", "vi": "Làm sao một góc của ô vuông chuyển thành trắng?"},
+]

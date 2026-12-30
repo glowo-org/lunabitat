@@ -40,3 +40,8 @@ WHY = {
     "en": "{{ added }} pixels of true class {{ i }} were predicted as {{ j }}. They all add to row {{ i }}, column {{ j }}.",
     "vi": "Có {{ added }} điểm ảnh mang nhãn thật {{ i }} được dự đoán thành {{ j }}. Tất cả cùng được cộng vào hàng {{ i }}, cột {{ j }}.",
 }
+
+
+HINTS = [
+    {"en": "The same ordered pair of labels.", "vi": "Cùng một cặp nhãn, theo đúng thứ tự."},
+]

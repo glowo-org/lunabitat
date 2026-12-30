@@ -46,3 +46,7 @@ WHY = {
     "en": "Blurring first mixes the alternating values to {{ mean }}. Sampling first leaves only {{ a }} on even positions or {{ b }} on odd positions, and blurring that constant row keeps the same value.",
     "vi": "Làm mờ trước trộn hai giá trị xen kẽ thành {{ mean }}. Lấy mẫu trước chỉ còn {{ a }} nếu lấy vị trí chẵn hoặc {{ b }} nếu lấy vị trí lẻ. Làm mờ hàng đồng nhất đó vẫn cho cùng giá trị.",
 }
+
+HINTS = [
+    {"en": "Can a blur change a constant row?", "vi": "Làm mờ có đổi được một hàng đồng nhất không?"},
+]

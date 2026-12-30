@@ -45,3 +45,8 @@ WHY = {
     "en": "At {{ right }}, two pixels fall in each class and the means differ by 3. The other nonempty split has fractions $1/4$ and $3/4$ and a mean gap of $10/3$, giving a slightly smaller score.",
     "vi": "Với ngưỡng {{ right }}, mỗi lớp có hai điểm ảnh và hai trung bình lệch nhau 3. Cách chia còn lại có tỉ lệ $1/4$ và $3/4$, chênh lệch trung bình $10/3$, nên điểm thấp hơn một chút.",
 }
+
+
+HINTS = [
+    {"en": "Class sizes and the gap between means.", "vi": "Số điểm ảnh mỗi lớp và chênh lệch giữa hai mức xám trung bình."},
+]

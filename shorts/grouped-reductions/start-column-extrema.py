@@ -46,3 +46,8 @@ WHY = {
     "en": "A minimum can only go down, so it must not start below the last column, {{ last }}. A maximum can only go up, so it must not start above column 0.",
     "vi": "Giá trị nhỏ nhất chỉ có thể giảm, nên không được khởi tạo nhỏ hơn cột cuối, {{ last }}. Giá trị lớn nhất chỉ có thể tăng, nên không được khởi tạo lớn hơn cột 0.",
 }
+
+
+HINTS = [
+    {"en": "A label in just one column.", "vi": "Một nhãn chỉ xuất hiện ở một cột."},
+]

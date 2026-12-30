@@ -44,3 +44,8 @@ WHY = {
     "en": "A slice picks the same corner from every window. The three slices already pick three different corners, and `{{ right }}` picks the last one.",
     "vi": "Mỗi lát cắt lấy cùng một góc từ mọi cửa sổ. Ba lát cắt đã lấy ba góc khác nhau, còn `{{ right }}` lấy góc còn lại.",
 }
+
+
+HINTS = [
+    {"en": "The corners of the first window.", "vi": "Các góc của cửa sổ đầu tiên."},
+]

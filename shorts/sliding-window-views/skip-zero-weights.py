@@ -40,3 +40,8 @@ WHY = {
     "en": "The two nonzero taps choose `{{ keep[0] }}` and `{{ keep[1] }}`. From each window these slices read the corners with weight 1.",
     "vi": "Hai ô có trọng số khác 0 ứng với `{{ keep[0] }}` và `{{ keep[1] }}`. Trong mỗi cửa sổ, hai lát cắt này đọc đúng các góc có trọng số 1.",
 }
+
+
+HINTS = [
+    {"en": "Where does each slice start?", "vi": "Mỗi lát cắt bắt đầu ở đâu?"},
+]

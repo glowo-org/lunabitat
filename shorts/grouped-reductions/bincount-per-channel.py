@@ -41,3 +41,8 @@ WHY = {
     "en": "Each channel owns a block of {{ bins }} counters, and `idx` selects a counter inside that block. The minimum length keeps even the empty counters.",
     "vi": "Mỗi kênh có một khối {{ bins }} bộ đếm, và `idx` chọn một ô trong khối đó. Độ dài tối thiểu giữ cả những ô có số đếm bằng 0.",
 }
+
+
+HINTS = [
+    {"en": "The start of each channel's row.", "vi": "Vị trí đầu hàng của mỗi kênh."},
+]

@@ -37,3 +37,9 @@ WHY = {
     "en": "C survives the lower threshold, so A cannot remove C at the higher one. At {{ high }}, B stays and must be the box that removes C.",
     "vi": "C qua được ngưỡng thấp, nên A cũng không thể loại C ở ngưỡng cao. Tại {{ high }}, B được giữ và phải là hộp đã loại C.",
 }
+
+
+HINTS = [
+    {"en": "Who could remove C in each run?", "vi": "Mỗi lần chạy, hộp nào có thể loại C?"},
+    {"en": "Could A remove C at the higher threshold?", "vi": "Ở ngưỡng cao hơn, A có thể loại C không?"},
+]

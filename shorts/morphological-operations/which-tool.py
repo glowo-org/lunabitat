@@ -61,3 +61,9 @@ WHY = {
     "en": "{% if opening %}Opening is erosion, then dilation. The thin white parts vanish in the first step. The dilation restores the solid blocks in this mask.{% else %}Closing is dilation, then erosion. The thin black parts fill up in the first step. The erosion then removes the extra outer layer in this mask.{% endif %}",
     "vi": "{% if opening %}Phép mở là co rồi giãn. Phần trắng mảnh biến mất ở bước đầu. Bước giãn phục hồi các khối đặc trong mask này.{% else %}Phép đóng là giãn rồi co. Phần đen mảnh được lấp ở bước đầu. Bước co bỏ lớp trắng vừa nở thêm ở bên ngoài mask này.{% endif %}",
 }
+
+
+HINTS = [
+    {"en": "What changed in the white areas?", "vi": "Các vùng trắng thay đổi ở đâu?"},
+    {"en": "What happens to thick blocks in one pass?", "vi": "Qua một lượt, các khối dày thay đổi ra sao?"},
+]

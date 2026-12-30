@@ -64,3 +64,8 @@ WHY = {
     "en": "The signs of $2c$ and $a-b$ reverse together. Arctan2 keeps both signs, so its angles differ by 180°, giving perpendicular axes after halving.",
     "vi": "Cả $2c$ và $a-b$ cùng đổi dấu. Arctan2 giữ được cả hai dấu, nên hai góc lệch 180°, chia đôi thì được hai trục vuông góc.",
 }
+
+
+HINTS = [
+    {"en": "What does a ratio lose about the signs?", "vi": "Lấy tỉ số thì mất thông tin gì về dấu?"},
+]

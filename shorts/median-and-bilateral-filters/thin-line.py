@@ -40,3 +40,8 @@ WHY = {
     "en": "The median picks the majority. White wins when the line is thicker than half the window: {{ t }} against {{ k }} / 2.",
     "vi": "Trung vị chọn bên đa số. Trắng thắng khi đường dày hơn nửa cửa sổ: {{ t }} so với {{ k }} / 2.",
 }
+
+HINTS = [
+    {"en": "White columns inside one filter window.", "vi": "Các cột trắng nằm trong một cửa sổ lọc."},
+    {"en": "A window centred at the strip's edge.", "vi": "Cửa sổ đặt tâm ở rìa dải trắng."},
+]

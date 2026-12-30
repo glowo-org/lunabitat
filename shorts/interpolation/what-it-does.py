@@ -21,3 +21,9 @@ WHY = {
     "en": "Nearest neighbour only copies. That is why it is blocky on photos, and the right choice where in-between values make no sense.",
     "vi": "Nearest chỉ chép lại. Vì vậy ảnh chụp bị vỡ khối, nhưng nó đúng là lựa chọn cho những nơi mà giá trị ở giữa không có nghĩa.",
 }
+
+
+HINTS = [
+    {"en": "Where does each output value come from?", "vi": "Giá trị của mỗi điểm ảnh ra đến từ đâu?"},
+    {"en": "A slanted edge on a larger grid.", "vi": "Một cạnh chéo trên lưới ảnh lớn hơn."},
+]

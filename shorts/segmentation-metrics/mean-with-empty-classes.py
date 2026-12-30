@@ -48,3 +48,8 @@ WHY = {
     "en": "{{ seen }} has one match out of two pixels in its union, and {{ missed }} is missed, so they score 0.5 and 0. {{ perfect }} matches perfectly and {{ absent }} is absent, so both add 1.",
     "vi": "{{ seen }} khớp ở một trong hai điểm ảnh thuộc hợp, còn {{ missed }} bị bỏ sót, nên có điểm lần lượt là 0.5 và 0. {{ perfect }} khớp hoàn toàn, {{ absent }} vắng mặt, nên cả hai đều góp 1.",
 }
+
+
+HINTS = [
+    {"en": "Intersection and union for each class.", "vi": "Phần giao và phần hợp của từng lớp."},
+]

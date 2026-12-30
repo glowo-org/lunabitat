@@ -35,3 +35,7 @@ WHY = {
     "en": "The true difference is {{ signed }}. It wraps modulo 256 in `uint8`, giving {{ answer }}.",
     "vi": "Hiệu chính xác là {{ signed }}. Trong `uint8`, nó quay vòng theo môđun 256 thành {{ answer }}.",
 }
+
+HINTS = [
+    {"en": "Below zero in an unsigned byte.", "vi": "Xuống dưới 0 trong một byte không dấu."},
+]

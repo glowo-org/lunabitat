@@ -69,3 +69,8 @@ ASK = {
 RIGHT = "![](figure:r0)"
 WRONG = [("![](figure:r%d)" % k, {"en": "{{ en[%d] }}" % k, "vi": "{{ vi[%d] }}" % k}) for k in (1, 2, 3)]
 WHY = {"en": "{{ en[0] }}", "vi": "{{ vi[0] }}"}
+
+
+HINTS = [
+    {"en": "Spread in $x$, spread in $y$.", "vi": "Độ trải theo $x$, độ trải theo $y$."},
+]

@@ -55,3 +55,8 @@ ASK = {
 LINES = ["`{{ lines[%d] }}`" % k for k in range(5)]
 BAD = "bad"
 WHY = {"en": "Use `{{ fixed }}`. {{ en }}", "vi": "Dùng `{{ fixed }}`. {{ vi }}"}
+
+
+HINTS = [
+    {"en": "Which pixel lines up with each weight?", "vi": "Mỗi trọng số khớp với điểm ảnh nào?"},
+]

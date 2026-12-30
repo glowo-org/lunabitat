@@ -36,3 +36,8 @@ WHY = {
     "en": "{{ c }} now has the highest score among the remaining boxes. Keep it and test it against {{ d }}.",
     "vi": "Trong các hộp còn lại, {{ c }} có điểm cao nhất. Giữ hộp này rồi đem so với {{ d }}.",
 }
+
+
+HINTS = [
+    {"en": "Boxes still waiting for a turn.", "vi": "Những hộp vẫn đang chờ đến lượt."},
+]

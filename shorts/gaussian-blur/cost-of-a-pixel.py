@@ -45,3 +45,7 @@ WHY = {
     "en": "The Gaussian splits into one {{ n }}-tap row pass and one {{ n }}-tap column pass, for {{ split }} multiplications. The full 2D pass takes {{ direct }}.",
     "vi": "Kernel Gauss tách thành một lượt theo hàng và một lượt theo cột, mỗi lượt có {{ n }} hệ số, tổng cộng {{ split }} phép nhân. Một lượt 2D cần {{ direct }} phép nhân.",
 }
+
+HINTS = [
+    {"en": "Can the Gaussian split by axis?", "vi": "Kernel Gauss có tách được theo từng trục không?"},
+]

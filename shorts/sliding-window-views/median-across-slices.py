@@ -42,3 +42,9 @@ WHY = {
     "en": "The swap exchanges axes 0 and 2. The slice axis must be {{ axis }} in `v` so it lands at axis {{ reduce_axis }} after the swap.",
     "vi": "Phép đổi trục hoán đổi trục 0 và trục 2. Trục lát cắt phải là trục {{ axis }} trong `v` để sang trục {{ reduce_axis }} sau khi đổi trục.",
 }
+
+
+HINTS = [
+    {"en": "Across slices or across window positions?", "vi": "Qua các lát cắt hay qua các vị trí cửa sổ?"},
+    {"en": "The slice axis before and after `swapaxes`.", "vi": "Trục lát cắt trước và sau `swapaxes`."},
+]

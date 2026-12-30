@@ -33,3 +33,8 @@ WHY = {
     "en": "A corner is one step across and one step down. The squared distances add in the exponent, so the weights multiply: ${{ side }} \\cdot {{ side }} = {{ answer | num }}$.",
     "vi": "Góc cách tâm một bước ngang và một bước dọc. Bình phương các khoảng cách cộng lại ở số mũ, nên các hệ số nhân với nhau: ${{ side }} \\cdot {{ side }} = {{ answer | num }}$.",
 }
+
+HINTS = [
+    {"en": "Squared distances to side and corner.", "vi": "Bình phương khoảng cách từ tâm đến giữa cạnh và đến góc."},
+    {"en": "How do the exponents compare?", "vi": "Hai số mũ của hàm Gauss liên hệ thế nào?"},
+]

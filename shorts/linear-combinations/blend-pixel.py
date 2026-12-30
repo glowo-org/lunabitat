@@ -45,3 +45,8 @@ WHY = {
     "en": "The added part is $ {{ offset }}(a+b)$. With weights {{ key | join(' and ') }}, the sum is zero, so the result stays {{ target }}.",
     "vi": "Phần cộng thêm là $ {{ offset }}(a+b)$. Hai hệ số {{ key | join(' và ') }} có tổng bằng 0, nên kết quả vẫn là {{ target }}.",
 }
+
+
+HINTS = [
+    {"en": "Where does the shared increase go?", "vi": "Phần tăng chung đi đâu trong tổ hợp?"},
+]

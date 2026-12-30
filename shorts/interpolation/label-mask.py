@@ -41,3 +41,8 @@ WHY = {
     "en": "Nearest neighbour copies a single input label at every output position. Mixing two IDs can create a third.",
     "vi": "Cách lấy điểm gần nhất chép một nhãn có sẵn vào mỗi vị trí đầu ra. Trộn hai mã nhãn có thể tạo ra mã thứ ba.",
 }
+
+
+HINTS = [
+    {"en": "Class IDs at a boundary.", "vi": "Mã nhãn lớp ở chỗ giáp ranh."},
+]

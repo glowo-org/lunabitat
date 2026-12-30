@@ -39,3 +39,7 @@ WHY = {
     "en": "The output pixel covers {{ s }} input pixels, from {{ left }} to {{ right }} on the edge ruler. Its centre is at {{ answer | num }}.",
     "vi": "Điểm ảnh ra phủ {{ s }} điểm ảnh vào, từ {{ left }} đến {{ right }} tính từ mép. Tâm của nó nằm tại {{ answer | num }}.",
 }
+
+HINTS = [
+    {"en": "The two edges of output pixel {{ i }}.", "vi": "Hai mép của điểm ảnh ra số {{ i }}."},
+]

@@ -40,3 +40,8 @@ WHY = {
     "en": "The tight box is $[{{ tight | join(', ') }}]$. Only ${{ right }}$ differs from the proposed box.",
     "vi": "Hộp bao sát nhãn là $[{{ tight | join(', ') }}]$. Chỉ biên ${{ right }}$ khác hộp đề xuất.",
 }
+
+
+HINTS = [
+    {"en": "Which pixel falls outside the box?", "vi": "Điểm ảnh nào nằm ngoài hộp?"},
+]

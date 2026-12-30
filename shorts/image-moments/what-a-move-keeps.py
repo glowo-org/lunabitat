@@ -54,3 +54,8 @@ WHY = {
     "en": "The centroid moves with the shape, so ${{ a }} - c_{{ a }}$ is the same for every pixel. Whatever is built from such differences, the angle too, ignores where the shape is.",
     "vi": "Trọng tâm đi theo hình, nên ${{ a }} - c_{{ a }}$ của từng điểm ảnh vẫn như cũ. Những gì tính từ các hiệu này, kể cả góc, đều không phụ thuộc vị trí của hình.",
 }
+
+
+HINTS = [
+    {"en": "Relative to the centroid or the origin?", "vi": "So với trọng tâm hay so với gốc toạ độ?"},
+]

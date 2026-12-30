@@ -38,3 +38,8 @@ WHY = {
     "en": "A stays in both runs because it has the higher score. B is removed only in the run whose threshold is below {{ iou }}.",
     "vi": "A có điểm cao hơn nên được giữ ở cả hai lần. B chỉ bị loại ở lần chạy có ngưỡng thấp hơn {{ iou }}.",
 }
+
+
+HINTS = [
+    {"en": "How much overlap does each threshold allow?", "vi": "Mỗi ngưỡng cho phép chồng lấn đến mức nào?"},
+]

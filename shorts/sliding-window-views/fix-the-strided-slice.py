@@ -41,3 +41,9 @@ WHY = {
     "en": "The first read is at {{ offset }}, and each next window moves the read by {{ s }}. The last read is at {{ last }}, so a stop at {{ stop }} includes it.",
     "vi": "Lần đọc đầu ở chỉ số {{ offset }}, rồi mỗi cửa sổ dịch vị trí đọc thêm {{ s }}. Lần cuối đọc ở chỉ số {{ last }}, nên dừng ở {{ stop }} thì lấy được nó.",
 }
+
+
+HINTS = [
+    {"en": "The last window that fits.", "vi": "Cửa sổ cuối cùng còn nằm trọn trong hàng."},
+    {"en": "Does the slice include its stop index?", "vi": "Lát cắt có lấy chỉ số dừng không?"},
+]

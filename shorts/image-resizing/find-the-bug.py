@@ -45,3 +45,7 @@ ASK = {
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[3] }}`"]
 BAD = "bad"
 WHY = {"en": "{{ en }} It should be `{{ fixed }}`.", "vi": "{{ vi }} Dòng đúng là `{{ fixed }}`."}
+
+HINTS = [
+    {"en": "The first output pixel on the input grid.", "vi": "Điểm ảnh ra đầu tiên trên lưới ảnh vào."},
+]

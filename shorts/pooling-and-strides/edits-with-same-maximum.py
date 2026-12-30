@@ -45,3 +45,9 @@ WHY = {
     "en": "The middle entry belongs to both windows. It was the maximum only in the window for {{ right }}.",
     "vi": "Ô ở giữa thuộc cả hai cửa sổ. Giá trị cũ của nó chỉ lớn nhất trong cửa sổ cho ra {{ right }}.",
 }
+
+
+HINTS = [
+    {"en": "Which windows contain the edited entry?", "vi": "Cửa sổ nào chứa ô vừa đổi?"},
+    {"en": "What was each window's maximum before?", "vi": "Trước khi đổi, giá trị lớn nhất của từng cửa sổ là gì?"},
+]

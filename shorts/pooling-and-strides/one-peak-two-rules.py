@@ -43,3 +43,9 @@ WHY = {
     "en": "The windows covering the peak start at columns {{ starts[0] | join(', ') }} for stride 1 and {{ starts[1] | join(', ') }} for stride 2.",
     "vi": "Các cửa sổ phủ ô số {{ peak }} bắt đầu ở cột {{ starts[0] | join(', ') }} với bước 1, và ở cột {{ starts[1] | join(', ') }} với bước 2.",
 }
+
+
+HINTS = [
+    {"en": "Which windows can see the peak?", "vi": "Cửa sổ nào phủ ô có giá trị lớn nhất?"},
+    {"en": "Possible starts at each stride.", "vi": "Các vị trí bắt đầu ứng với từng bước trượt."},
+]

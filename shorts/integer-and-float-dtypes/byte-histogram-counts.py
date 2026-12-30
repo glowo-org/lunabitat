@@ -36,3 +36,7 @@ WHY = {
     "en": "An unsigned byte stores the remainder modulo 256, so the three counts become {{ answer | join(', ') }}.",
     "vi": "Một byte không dấu lưu số dư khi chia cho 256, nên ba số đếm trở thành {{ answer | join(', ') }}.",
 }
+
+HINTS = [
+    {"en": "Past the range of an unsigned byte.", "vi": "Vượt miền giá trị của một byte không dấu."},
+]

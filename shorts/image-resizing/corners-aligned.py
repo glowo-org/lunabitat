@@ -45,3 +45,7 @@ WHY = {
     "en": "Align corners spans {{ n-1 }} input pixels in {{ m-1 }} gaps. Half-pixel centres split the full width {{ n }} into {{ m }} equal pixels.",
     "vi": "Align corners chia đoạn {{ n-1 }} điểm ảnh từ tâm đầu đến tâm cuối thành {{ m-1 }} khoảng. Quy ước tâm lệch nửa điểm ảnh chia cả bề rộng {{ n }} thành {{ m }} phần bằng nhau.",
 }
+
+HINTS = [
+    {"en": "Which part of the row gets divided?", "vi": "Mỗi quy ước chia đều đoạn nào của hàng?"},
+]

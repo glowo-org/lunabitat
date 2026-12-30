@@ -40,3 +40,9 @@ WHY = {
     "en": "The columns show where $(1, 0)$ and $(0, 1)$ land. The projection of $(1, 0)$ is $\\tfrac{ {{ d[0] }} }{ {{ dd }} }\\,d = ({{ first[0] | num }}, {{ first[1] | num }})$. That is the first column.",
     "vi": "Các cột cho biết $(1, 0)$ và $(0, 1)$ rơi vào đâu. Hình chiếu của $(1, 0)$ là $\\tfrac{ {{ d[0] }} }{ {{ dd }} }\\,d = ({{ first[0] | num }}, {{ first[1] | num }})$. Đó là cột thứ nhất.",
 }
+
+
+HINTS = [
+    {"en": "What do the matrix columns represent?", "vi": "Các cột của ma trận biểu diễn gì?"},
+    {"en": "Does the direction vector have unit length?", "vi": "Vectơ chỉ phương có độ dài bằng 1 không?"},
+]

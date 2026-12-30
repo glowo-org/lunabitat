@@ -44,3 +44,8 @@ WHY = {
     "en": "Level 1 is {{ h1 }} × {{ w1 }} because both odd dimensions round up. {% if right == 1 %}That already fits.{% else %}Level 2 is {{ h2 }} × {{ w2 }} and is the first to fit.{% endif %}",
     "vi": "Mức 1 có kích thước {{ h1 }} × {{ w1 }} vì cả hai kích thước lẻ đều làm tròn lên. {% if right == 1 %}Mức này vừa đạt giới hạn.{% else %}Mức 2 có kích thước {{ h2 }} × {{ w2 }} và là mức đầu tiên đạt giới hạn.{% endif %}",
 }
+
+
+HINTS = [
+    {"en": "Sample centres along an odd-length side.", "vi": "Các tâm lấy mẫu dọc theo một cạnh có độ dài lẻ."},
+]

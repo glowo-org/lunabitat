@@ -18,3 +18,8 @@ WHY = {
     "en": "Pick any $c_3$ you like. The other two vectors form a basis, so they give one way to write what is left. Every choice of $c_3$ gives a different recipe.",
     "vi": "Chọn $c_3$ tuỳ ý. Hai vectơ kia tạo thành một cơ sở, nên phần còn lại có đúng một cách viết. Mỗi $c_3$ cho một cách viết khác.",
 }
+
+HINTS = [
+    {"en": "How many arrows make a basis here?", "vi": "Cần mấy vectơ để lập một cơ sở?"},
+    {"en": "What if one coefficient is fixed?", "vi": "Nếu giữ cố định một hệ số thì sao?"},
+]

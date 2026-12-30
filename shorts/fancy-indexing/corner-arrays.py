@@ -49,3 +49,8 @@ WHY = {
     "en": "`{{ row }}` holds row bounds and `{{ col }}` holds column bounds. One pair of index arrays matches their entries position by position.",
     "vi": "`{{ row }}` chứa cận hàng, còn `{{ col }}` chứa cận cột. Đặt cả hai mảng chỉ số trong cùng cặp ngoặc vuông để ghép từng phần tử tương ứng.",
 }
+
+HINTS = [
+    {"en": "Pairs of indices or a grid?", "vi": "Từng cặp chỉ số hay cả một lưới?"},
+    {"en": "Which bounds belong to the row axis?", "vi": "Cận nào là chỉ số hàng?"},
+]

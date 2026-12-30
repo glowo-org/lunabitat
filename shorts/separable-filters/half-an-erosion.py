@@ -58,3 +58,7 @@ WHY = {
     "en": "The square needs {{ k }} samples in each direction. {% if right == 0 %}The width is ready, so a column pass supplies the height.{% else %}The first pass left the width too short. One more pass can fix the width or supply the height, but cannot do both.{% endif %}",
     "vi": "Cửa sổ vuông cần {{ k }} điểm ảnh theo mỗi hướng. {% if right == 0 %}Chiều rộng đã đủ, nên chỉ cần một lượt theo cột để có chiều cao.{% else %}Lượt đầu cho chiều rộng quá nhỏ. Một lượt nữa chỉ có thể sửa chiều rộng hoặc bổ sung chiều cao.{% endif %}",
 }
+
+HINTS = [
+    {"en": "The width and height already covered.", "vi": "Chiều rộng và chiều cao cửa sổ đã phủ."},
+]

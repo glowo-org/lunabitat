@@ -44,3 +44,7 @@ WHY = {
     "en": "A's centre {{ i }} lies halfway across the row at {{ mid | num }}. B reads at multiples of {{ s }}, and none equals {{ mid | num }}.",
     "vi": "Tâm số {{ i }} trong A rơi đúng giữa hàng vào, tại {{ mid | num }}. B đọc tại các bội số của {{ s }}, trong đó không có {{ mid | num }}.",
 }
+
+HINTS = [
+    {"en": "Where is halfway on the input ruler?", "vi": "Điểm giữa hàng vào ở đâu trên thước?"},
+]

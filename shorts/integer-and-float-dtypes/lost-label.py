@@ -46,3 +46,7 @@ WHY = {
     "en": "Above $2^{24}$, consecutive `float32` values are two integers apart here. Both labels round to `{{ stored }}`, so the final cast cannot tell them apart.",
     "vi": "Trong khoảng này trên $2^{24}$, hai giá trị `float32` liên tiếp cách nhau 2. Cả hai nhãn cùng được làm tròn thành `{{ stored }}`, nên đổi về kiểu cũ cũng không tách được chúng.",
 }
+
+HINTS = [
+    {"en": "Gaps between nearby representable numbers.", "vi": "Khoảng cách giữa các số biểu diễn được."},
+]

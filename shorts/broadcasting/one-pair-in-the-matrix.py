@@ -39,3 +39,8 @@ WHY = {
     "en": "In `{{ a }}` the boxes lie on the {{ 'first' if first else 'second' }} axis, so the {{ 'first' if first else 'second' }} index of `out` chooses from `a`. The other index chooses from `b`.",
     "vi": "Trong `{{ a }}`, các hộp nằm trên trục {{ 'đầu' if first else 'thứ hai' }}, nên chỉ số {{ 'đầu' if first else 'thứ hai' }} của `out` chọn hộp trong `a`. Chỉ số còn lại chọn hộp trong `b`.",
 }
+
+
+HINTS = [
+    {"en": "Which axis still indexes boxes from `a`?", "vi": "Trục nào vẫn dùng để chọn hộp trong `a`?"},
+]

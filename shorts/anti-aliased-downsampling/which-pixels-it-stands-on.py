@@ -45,3 +45,8 @@ WHY = {
     "en": "The white column is between input columns {{ stripe - 1 }} and {{ stripe + 1 }}. Blurring before dropping columns gives both a positive value, carried into small columns {{ hit | join(' and ') }}.",
     "vi": "Cột trắng nằm giữa hai cột vào số {{ stripe - 1 }} và {{ stripe + 1 }}. Làm mờ trước khi bỏ cột cho cả hai giá trị dương, nên ảnh nhỏ có vệt ở cột {{ hit | join(' và ') }}.",
 }
+
+HINTS = [
+    {"en": "What survives if you sample first?", "vi": "Nếu lấy mẫu trước, vạch trắng có còn không?"},
+    {"en": "The blur window and the kept columns.", "vi": "Cửa sổ làm mờ và các cột được giữ lại."},
+]

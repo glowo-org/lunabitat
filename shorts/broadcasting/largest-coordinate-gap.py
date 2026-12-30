@@ -41,3 +41,8 @@ WHY = {
     "en": "The existing coordinate axis meets the coordinate axis from the other array at axis {{ axis }}. The two other axes index boxes.",
     "vi": "Hai trục tọa độ ban đầu gặp nhau ở trục {{ axis }}. Hai trục còn lại dùng để chọn hộp.",
 }
+
+
+HINTS = [
+    {"en": "The coordinate axis before and after indexing.", "vi": "Trục tọa độ trước và sau khi lấy chỉ số."},
+]

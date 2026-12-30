@@ -41,3 +41,9 @@ WHY = {
     "en": "The expression with both full lists broadcasts to `({{ n }}, {{ k }}, 3)`. Each pixel–centre pair keeps all three channels, giving {{ sizes[0] }} numbers.",
     "vi": "Biểu thức này broadcast thành mảng `({{ n }}, {{ k }}, 3)`. Mỗi cặp điểm ảnh và tâm giữ đủ ba kênh, tổng cộng {{ sizes[0] }} số.",
 }
+
+
+HINTS = [
+    {"en": "The shapes after indexing.", "vi": "Kích thước của các mảng sau khi lấy chỉ số."},
+    {"en": "How many numbers per pair?", "vi": "Mỗi cặp cho bao nhiêu số?"},
+]

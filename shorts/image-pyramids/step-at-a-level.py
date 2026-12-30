@@ -46,3 +46,9 @@ WHY = {
     "en": "At level {{ right }}, the centres are {{ scale }} original columns apart and both columns are on that grid. The motion becomes {{ shift }} / {{ scale }} = {{ radius }} pixels, just within the search.",
     "vi": "Ở mức {{ right }}, hai tâm kề nhau cách {{ scale }} cột ảnh gốc và cả hai cột đều nằm trên lưới đó. Độ dời còn {{ shift }} / {{ scale }} = {{ radius }} điểm ảnh, vừa đủ để tìm.",
 }
+
+
+HINTS = [
+    {"en": "Spacing between sample centres at each level.", "vi": "Khoảng cách giữa các tâm lấy mẫu ở từng mức."},
+    {"en": "Search distance in which level's pixels?", "vi": "Độ dời tính theo điểm ảnh của mức nào?"},
+]

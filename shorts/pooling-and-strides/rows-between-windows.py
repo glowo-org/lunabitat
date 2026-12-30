@@ -39,3 +39,8 @@ WHY = {
     "en": "A stride of {{ k }} makes consecutive windows touch. A stride of {{ answer }} leaves row {{ k }} (counting from 0) between the first two windows, so a 9 there never reaches the output.",
     "vi": "Bước {{ k }} làm hai cửa sổ liên tiếp nằm sát nhau. Bước {{ answer }} chừa hàng {{ k }} (đánh số từ 0) giữa hai cửa sổ đầu, nên số 9 ở hàng đó không xuất hiện ở đầu ra.",
 }
+
+
+HINTS = [
+    {"en": "When do two windows just touch?", "vi": "Khi nào hai cửa sổ nằm sát nhau?"},
+]

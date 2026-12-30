@@ -38,3 +38,8 @@ WHY = {
     "en": "A averages only pixels of value {{ level }}. In B, only {{ radius + 1 }} of the {{ side }} rows have that value, reducing the mean to {{ padded }}.",
     "vi": "A chỉ lấy trung bình các điểm ảnh có giá trị {{ level }}. Ở B, chỉ {{ radius + 1 }} trong {{ side }} hàng có giá trị đó, nên trung bình giảm còn {{ padded }}.",
 }
+
+
+HINTS = [
+    {"en": "Which pixels count in each average?", "vi": "Mỗi phép lấy trung bình tính những điểm ảnh nào?"},
+]

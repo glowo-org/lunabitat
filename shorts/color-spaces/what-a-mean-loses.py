@@ -46,3 +46,8 @@ WHY = {
     "en": "The mean sees the same total at both pixels. Luma weights green most, then red, then blue, so {{ right }} is brighter.",
     "vi": "Hai điểm có tổng ba kênh bằng nhau. Luma cho trọng số lớn nhất ở xanh lá, rồi đỏ, rồi xanh dương, nên {{ right }} sáng hơn.",
 }
+
+
+HINTS = [
+    {"en": "Same RGB total. Same channel weights?", "vi": "Cùng tổng RGB. Trọng số các kênh có như nhau không?"},
+]

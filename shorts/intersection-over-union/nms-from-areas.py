@@ -42,3 +42,7 @@ WHY = {
     "en": "IoU is {{ share }} divided by {{ union }}. NMS keeps A first and removes B only if that ratio exceeds {{ t }}.",
     "vi": "IoU bằng {{ share }} chia {{ union }}. NMS giữ A trước và chỉ loại B khi tỉ lệ này vượt {{ t }}.",
 }
+
+HINTS = [
+    {"en": "Which areas go into the IoU ratio?", "vi": "Tỉ lệ IoU dùng những diện tích nào?"},
+]

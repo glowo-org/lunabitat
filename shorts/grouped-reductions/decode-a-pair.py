@@ -39,3 +39,9 @@ WHY = {
     "en": "Reserve {{ cols }} consecutive counters per row, then use `c` as the offset within the row. The minimum length reserves every row.",
     "vi": "Chừa {{ cols }} bộ đếm liên tiếp cho mỗi hàng, rồi dùng `c` làm vị trí trong hàng. Độ dài tối thiểu giữ đủ tất cả các hàng.",
 }
+
+
+HINTS = [
+    {"en": "The gap between two row starts.", "vi": "Khoảng cách giữa đầu hai hàng liên tiếp."},
+    {"en": "What if the last cells get no votes?", "vi": "Nếu những ô cuối không có phiếu thì sao?"},
+]

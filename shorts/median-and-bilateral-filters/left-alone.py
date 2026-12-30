@@ -21,3 +21,8 @@ WHY = {
     "en": "The median takes the majority of the 9 pixels. On an aligned edge or a 2-pixel strip, every white pixel still sees at least 6 white pixels, and black pixels see at most 3.",
     "vi": "Trung vị lấy màu chiếm đa số trong 9 điểm. Ở cạnh thẳng song song với hàng hoặc cột, hay dải rộng 2 điểm, mỗi điểm trắng vẫn thấy ít nhất 6 điểm trắng, còn điểm đen thấy nhiều nhất 3.",
 }
+
+HINTS = [
+    {"en": "A window at each feature's edge.", "vi": "Cửa sổ đặt ở rìa của từng chi tiết."},
+    {"en": "How many pixels of each colour?", "vi": "Có bao nhiêu điểm ảnh mỗi màu?"},
+]

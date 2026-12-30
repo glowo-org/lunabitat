@@ -46,3 +46,8 @@ WHY = {
     "en": "Use `{{ fix }}`. {% if bad == 2 %}White has no red advantage over either other channel.{% else %}White passes the brightness test, so it must also pass the red test to get through.{% endif %}",
     "vi": "Dùng `{{ fix }}`. {% if bad == 2 %}Ở điểm ảnh trắng, kênh đỏ không cao hơn hai kênh kia.{% else %}Màu trắng qua được ngưỡng sáng, nên phải đòi nó đạt cả điều kiện về độ đỏ mới được giữ.{% endif %}",
 }
+
+
+HINTS = [
+    {"en": "Where does the white pixel slip through?", "vi": "Điểm ảnh trắng lọt qua ở đâu?"},
+]

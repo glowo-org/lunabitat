@@ -40,3 +40,7 @@ WHY = {
     "en": "The first output column spans {{ s }} input columns. Its centre is {{ (s / 2) | num }} pixels from the left edge, so it reads column {{ answer }}.",
     "vi": "Cột đầu tiên của ảnh ra phủ {{ s }} cột vào. Tâm của nó cách mép trái {{ (s / 2) | num }} điểm ảnh nên đọc cột số {{ answer }}.",
 }
+
+HINTS = [
+    {"en": "Input columns under the first output column.", "vi": "Các cột vào nằm dưới cột ra đầu tiên."},
+]

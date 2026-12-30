@@ -68,3 +68,9 @@ WHY = {
     "en": "Otsu scores this split higher: it keeps the two nearby gray levels together and isolates the distant one. The first {{ cut }} occupied level{% if cut > 1 %}s{% endif %} contain {{ answer }} pixels.",
     "vi": "Otsu cho điểm cao hơn khi gộp hai mức xám gần nhau và tách riêng mức ở xa. Lớp tối lấy {{ cut }} mức có điểm ảnh đầu tiên, tổng cộng {{ answer }} điểm.",
 }
+
+
+HINTS = [
+    {"en": "Which split keeps each class more compact?", "vi": "Cách chia nào gom các mức xám trong mỗi lớp sát nhau hơn?"},
+    {"en": "Bar heights on the darker side.", "vi": "Chiều cao các cột phía mức xám thấp."},
+]

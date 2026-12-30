@@ -36,3 +36,9 @@ WHY = {
     "en": "The first two axes locate a window that fits. The last two give the row and column inside that window, so the shape is `{{ shape }}`.",
     "vi": "Hai trục đầu xác định vị trí của cửa sổ nằm trọn trong ảnh. Hai trục cuối xác định hàng và cột bên trong cửa sổ, nên kích thước là `{{ shape }}`.",
 }
+
+
+HINTS = [
+    {"en": "Window positions and pixels inside each window.", "vi": "Vị trí cửa sổ và điểm ảnh bên trong."},
+    {"en": "Where can the last full window start?", "vi": "Cửa sổ trọn vẹn cuối cùng bắt đầu ở đâu?"},
+]

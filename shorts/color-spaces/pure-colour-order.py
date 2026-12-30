@@ -42,3 +42,8 @@ WHY = {
     "en": "At equal channel values, green becomes brightest, red is in between, and blue is darkest.",
     "vi": "Khi giá trị kênh bằng nhau, xanh lá cho mức xám sáng nhất, đỏ đứng giữa, còn xanh dương tối nhất.",
 }
+
+
+HINTS = [
+    {"en": "Only one weight matters per spot.", "vi": "Mỗi đốm chỉ cần xét một trọng số."},
+]

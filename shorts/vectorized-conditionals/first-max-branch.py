@@ -38,3 +38,7 @@ WHY = {
     "en": "At index {{ tie }}, both masks are true. The outer where takes 1 there and uses the inner result only at positions where `a` is false.",
     "vi": "Tại chỉ số {{ tie }}, cả hai mask đều đúng. Hàm where bên ngoài chọn 1 ở đó, và chỉ dùng kết quả bên trong tại những vị trí `a` sai.",
 }
+
+HINTS = [
+    {"en": "Where do the two masks overlap?", "vi": "Hai mask cùng đúng ở điểm ảnh nào?"},
+]

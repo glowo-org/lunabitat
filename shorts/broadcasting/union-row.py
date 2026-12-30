@@ -42,3 +42,8 @@ WHY = {
     "en": "`a[:, None]` is a column: row {{ i }} uses `a[{{ i }}]`, and column {{ j }} uses `b[{{ j }}]`. So {{ a[i] }} + {{ b[j] }} − {{ inter[i][j] }} = {{ answer }}.",
     "vi": "`a[:, None]` là một cột: hàng {{ i }} dùng `a[{{ i }}]`, cột {{ j }} dùng `b[{{ j }}]`. Vậy {{ a[i] }} + {{ b[j] }} − {{ inter[i][j] }} = {{ answer }}.",
 }
+
+
+HINTS = [
+    {"en": "Which axis did `None` add to `a`?", "vi": "`None` thêm trục nào vào `a`?"},
+]

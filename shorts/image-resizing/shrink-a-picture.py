@@ -45,3 +45,7 @@ WHY = {
     "en": "Each output pixel covers a block of $3 \\times 3$ input pixels, and its centre falls in the middle one. So only rows 1 and 4 and columns 1, 4 and 7 are read, counted from 0.",
     "vi": "Mỗi điểm ảnh ra phủ một khối $3 \\times 3$ điểm ảnh vào, và tâm của nó rơi vào điểm ở giữa. Nên chỉ hàng 1, 4 và cột 1, 4, 7 được đọc (đếm từ 0).",
 }
+
+HINTS = [
+    {"en": "What area does one output pixel cover?", "vi": "Một điểm ảnh ra phủ vùng nào?"},
+]

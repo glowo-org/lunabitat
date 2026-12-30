@@ -41,3 +41,8 @@ WHY = {
     "en": "Each label needs both of its running extremes. Update its left bound with the smaller column and its right bound with the larger one.",
     "vi": "Với mỗi nhãn, cần giữ cả hai biên đã tìm được. Cập nhật biên trái bằng cột nhỏ hơn, và biên phải bằng cột lớn hơn.",
 }
+
+
+HINTS = [
+    {"en": "What can a later pixel overwrite?", "vi": "Điểm ảnh đến sau có thể ghi đè giá trị nào?"},
+]

@@ -39,3 +39,8 @@ WHY = {
     "en": "The second window starts {{ answer }} columns to the right of the first. Its two columns have values {{ row[answer] }} and {{ row[answer + 1] }}, so it returns {{ second }}.",
     "vi": "Cửa sổ thứ hai bắt đầu cách cửa sổ đầu {{ answer }} cột về bên phải. Hai cột của nó có giá trị {{ row[answer] }} và {{ row[answer + 1] }}, nên kết quả là {{ second }}.",
 }
+
+
+HINTS = [
+    {"en": "What sets the second window's start?", "vi": "Vị trí bắt đầu của cửa sổ thứ hai do đâu?"},
+]

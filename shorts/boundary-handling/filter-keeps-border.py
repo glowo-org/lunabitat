@@ -38,3 +38,8 @@ WHY = {
     "en": "Only four of the nine positions lie inside the image. Zero padding makes 0 the majority; replicate padding fills the rest with {{ v }}, so the median stays {{ v }}.",
     "vi": "Chỉ bốn trong chín vị trí nằm trong ảnh. Khi đệm 0, số 0 chiếm đa số. Khi lặp biên, các chỗ còn thiếu đều nhận {{ v }}, nên trung vị vẫn là {{ v }}.",
 }
+
+HINTS = [
+    {"en": "The part of the window outside the image.", "vi": "Phần cửa sổ nằm ngoài ảnh."},
+    {"en": "The middle value in the sorted window.", "vi": "Giá trị đứng giữa khi xếp các giá trị trong cửa sổ."},
+]

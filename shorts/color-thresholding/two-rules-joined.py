@@ -41,3 +41,9 @@ WHY = {
     "en": "A has a high red channel but no red advantage. B has a red advantage but lower brightness. C has neither.",
     "vi": "A có kênh đỏ cao nhưng không trội hơn hai kênh kia. B có kênh đỏ trội nhưng kém sáng. C không có đặc điểm nào trong hai đặc điểm đó.",
 }
+
+
+HINTS = [
+    {"en": "Which tests does each pixel pass?", "vi": "Mỗi điểm ảnh đạt những ngưỡng nào?"},
+    {"en": "What if the two tests disagree?", "vi": "Nếu chỉ đạt một trong hai ngưỡng thì sao?"},
+]

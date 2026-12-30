@@ -40,3 +40,9 @@ WHY = {
     "en": "Reversing puts 1 before 0, so 1 removes 0. Then box 2 is checked against box 1, giving {{ reverse }}.",
     "vi": "Đảo thứ tự đưa 1 lên trước 0, nên 1 loại 0. Sau đó hộp 2 được so với hộp 1, cho kết quả {{ reverse }}.",
 }
+
+
+HINTS = [
+    {"en": "The order within the tie.", "vi": "Thứ tự của hai hộp bằng điểm."},
+    {"en": "Which overlaps matter after the first pick?", "vi": "Sau khi chọn hộp đầu tiên, cần xét IoU nào?"},
+]

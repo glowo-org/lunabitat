@@ -40,3 +40,9 @@ WHY = {
     "en": "At {{ right }}, A lets both other boxes through. Then B removes C because {{ bc }} is above the threshold.",
     "vi": "Ở ngưỡng {{ right }}, A không loại hộp nào trong hai hộp kia. Sau đó B loại C vì {{ bc }} vượt ngưỡng.",
 }
+
+
+HINTS = [
+    {"en": "The order of the IoU checks.", "vi": "Thứ tự các lần so IoU."},
+    {"en": "Does C face a second comparison?", "vi": "C có được đem so lần thứ hai không?"},
+]

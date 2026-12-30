@@ -51,3 +51,7 @@ WHY = {
     "en": "The first blur must see both colours. It gives {{ mean }} before the slice, while a slice taken first already has only one colour.",
     "vi": "Phép làm mờ phải nhìn thấy cả hai màu. Làm mờ trước cho {{ mean }}, còn cắt lấy mẫu trước thì chỉ giữ một màu.",
 }
+
+HINTS = [
+    {"en": "Which pixels does `blur` get to see?", "vi": "`blur` nhận được những điểm ảnh nào?"},
+]

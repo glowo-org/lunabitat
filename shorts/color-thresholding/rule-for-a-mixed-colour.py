@@ -47,3 +47,8 @@ WHY = {
     "en": "The smaller of $R$ and $G$ must be above $B$. This means both channels win against blue, even if one is weaker than the other.",
     "vi": "Kênh nhỏ hơn trong $R$ và $G$ phải cao hơn $B$. Như vậy cả hai kênh đều cao hơn xanh dương, dù một kênh thấp hơn kênh kia.",
 }
+
+
+HINTS = [
+    {"en": "Try a colour with a missing channel.", "vi": "Thử một màu có một kênh bằng 0."},
+]

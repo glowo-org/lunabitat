@@ -51,3 +51,9 @@ WHY = {
     "en": "Both cuts split one pixel from three. Isolating {{ lo if key == 0 else hi }} gives the larger gap between means, so both {{ shared }} pixels land in the {{ 'object' if key == 0 else 'background' }} class.",
     "vi": "Cả hai cách chia đều tách một điểm khỏi ba điểm. Tách riêng mức {{ lo if key == 0 else hi }} cho độ chênh giữa hai trung bình lớn hơn, nên cả hai điểm mức {{ shared }} đều vào lớp {{ 'vật' if key == 0 else 'nền' }}.",
 }
+
+
+HINTS = [
+    {"en": "Where could the threshold split these values?", "vi": "Ngưỡng có thể chia các mức xám này ở đâu?"},
+    {"en": "Class sizes and the gap between means.", "vi": "Số điểm ảnh mỗi lớp và chênh lệch giữa hai mức xám trung bình."},
+]

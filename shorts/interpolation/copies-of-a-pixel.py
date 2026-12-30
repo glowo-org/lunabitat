@@ -39,3 +39,9 @@ WHY = {
     "en": "Exactly {{ across }} output column centres fall inside input column {{ col }}. Two output row centres fall inside input row 1, so there are {{ answer }} copies.",
     "vi": "Có đúng {{ across }} tâm cột của ảnh ra rơi vào cột {{ col }} của ảnh vào. Hai tâm hàng của ảnh ra rơi vào hàng 1, nên có {{ answer }} bản sao.",
 }
+
+
+HINTS = [
+    {"en": "Output pixel centres on the input grid.", "vi": "Tâm điểm ảnh ra trên lưới ảnh vào."},
+    {"en": "The row and column counts, separately.", "vi": "Đếm riêng theo hàng và theo cột."},
+]

@@ -42,3 +42,8 @@ WHY = {
     "en": "Take the smaller left and top bounds and the larger right and bottom bounds. That gives $[{{ box | join(', ') }}]$.",
     "vi": "Lấy biên trái và biên trên nhỏ hơn, rồi lấy biên phải và biên dưới lớn hơn. Ta được $[{{ box | join(', ') }}]$.",
 }
+
+
+HINTS = [
+    {"en": "The outer edges of the two boxes.", "vi": "Các biên ngoài cùng của hai hộp."},
+]

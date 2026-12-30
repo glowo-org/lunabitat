@@ -50,3 +50,9 @@ WHY = {
     "en": "Sampling keeps columns 0, 2, 4 and so on. Before any blur, that skips the white stripe at {{ column }}. Blurring afterwards cannot bring it back.",
     "vi": "Lấy mẫu giữ các cột 0, 2, 4,… Nếu lấy mẫu trước khi làm mờ, vạch ở cột {{ column }} sẽ mất. Làm mờ sau đó không lấy lại được vạch.",
 }
+
+
+HINTS = [
+    {"en": "Where does the sampling grid land?", "vi": "Lưới lấy mẫu rơi vào những cột nào?"},
+    {"en": "Can the stripe affect nearby pixels?", "vi": "Vạch trắng có ảnh hưởng đến các điểm ảnh lân cận không?"},
+]

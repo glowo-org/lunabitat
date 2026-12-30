@@ -40,3 +40,8 @@ WHY = {
     "en": r"The baseline reaches three standard deviations out, so use radius $\lceil 3 \cdot {{ sigma | num }} \rceil={{ r }}$. That is {{ r }} taps on each side and one in the centre.",
     "vi": r"Kernel ban đầu vươn tới ba lần độ lệch chuẩn, nên bán kính mới là $\lceil 3 \cdot {{ sigma | num }} \rceil={{ r }}$. Mỗi phía có {{ r }} hệ số và ở tâm có thêm một hệ số.",
 }
+
+HINTS = [
+    {"en": "Distance measured in standard deviations.", "vi": "Khoảng cách tính theo độ lệch chuẩn."},
+    {"en": "Two sides and the centre tap.", "vi": "Các hệ số ở hai phía và hệ số ở tâm."},
+]

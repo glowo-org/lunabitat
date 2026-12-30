@@ -56,3 +56,8 @@ WHY = {
     "en": "The slot that gives the largest gray value was read as green. The smallest was read as blue, leaving red in the other slot.",
     "vi": "Ô cho mức xám cao nhất được đọc là xanh lá. Ô cho mức thấp nhất được đọc là xanh dương, còn lại là đỏ.",
 }
+
+
+HINTS = [
+    {"en": "How do the BT.601 weights rank?", "vi": "Trọng số BT.601 của các kênh lớn nhỏ ra sao?"},
+]

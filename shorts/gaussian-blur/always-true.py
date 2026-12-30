@@ -21,3 +21,8 @@ WHY = {
     "en": "The weights sum to 1, and each depends only on the distance to the centre. Unit sum keeps a constant image unchanged. The centre is closest, and a quarter turn preserves all distances.",
     "vi": "Các hệ số cộng lại bằng 1, và mỗi hệ số chỉ phụ thuộc khoảng cách tới tâm. Tổng bằng 1 giữ nguyên ảnh đồng nhất. Tâm có khoảng cách nhỏ nhất, còn phép quay một phần tư vòng giữ nguyên mọi khoảng cách.",
 }
+
+HINTS = [
+    {"en": "The shape of the Gaussian bell.", "vi": "Hình dạng của chuông Gauss."},
+    {"en": "The total weight of the kernel.", "vi": "Tổng các hệ số của kernel."},
+]

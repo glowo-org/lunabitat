@@ -45,3 +45,9 @@ WHY = {
     "en": "The crop keeps the in-bounds source rows and columns. The padding puts zeros where the shifted read would leave the image.",
     "vi": "Phần cắt giữ lại các hàng và cột nguồn còn nằm trong ảnh. Phần đệm đặt số 0 vào những vị trí đọc ra ngoài ảnh.",
 }
+
+
+HINTS = [
+    {"en": "Which edge would read outside the image?", "vi": "Ở mép nào thì vị trí đọc nằm ngoài ảnh?"},
+    {"en": "The source pixels that are never read.", "vi": "Những điểm ảnh nguồn không được đọc đến."},
+]

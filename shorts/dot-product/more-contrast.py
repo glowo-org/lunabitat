@@ -42,3 +42,9 @@ WHY = {
     "en": "{% if both %}The factor {{ k | num }} comes out of a length or a distance once, and out of $q \\cdot c$ twice.{% else %}The factor {{ k | num }} comes out of $q \\cdot c$ once and out of $\\lVert c \\rVert$ once.{% endif %} The cosine is $q \\cdot c$ divided by both lengths, so there {% if both %}all of them cancel{% else %}the two cancel{% endif %}: it does not depend on the light.",
     "vi": "{% if both %}Hệ số {{ k | num }} đưa ra ngoài được một lần từ độ dài hay khoảng cách, và hai lần từ $q \\cdot c$.{% else %}Hệ số {{ k | num }} xuất hiện một lần trong $q \\cdot c$ và một lần trong $\\lVert c \\rVert$.{% endif %} Cosin bằng $q \\cdot c$ chia cho cả hai độ dài, nên {% if both %}các hệ số đó triệt tiêu hết{% else %}hai hệ số đó triệt tiêu nhau{% endif %}: cosin không phụ thuộc vào ánh sáng.",
 }
+
+
+HINTS = [
+    {"en": "Where does the factor {{ k | num }} appear?", "vi": "Hệ số {{ k | num }} xuất hiện ở đâu?"},
+    {"en": "Factors in a product, a difference, and a ratio.", "vi": "Hệ số trong tích, hiệu và tỉ số."},
+]

@@ -33,3 +33,7 @@ WHY = {
     "en": "Row {{ y }} occurs {{ r }} times and column {{ x }} occurs {{ c }} times. Every combination copies the same input pixel, so there are {{ answer }} copies.",
     "vi": "Hàng {{ y }} xuất hiện {{ r }} lần và cột {{ x }} xuất hiện {{ c }} lần. Mỗi cách ghép đều chép cùng điểm ảnh vào, nên có {{ answer }} bản chép.",
 }
+
+HINTS = [
+    {"en": "A grid made from repeated indices.", "vi": "Một lưới tạo từ các chỉ số lặp lại."},
+]

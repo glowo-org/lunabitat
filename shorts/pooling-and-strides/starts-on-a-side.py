@@ -39,3 +39,8 @@ WHY = {
     "en": "The last full window starts at {{ last_start }} and ends at {{ n - 2 }}. The next start is {{ answer }}, where there are too few columns for a window.",
     "vi": "Cửa sổ cuối nằm trọn bên trong bắt đầu ở cột {{ last_start }} và kết thúc ở cột {{ n - 2 }}. Vị trí bắt đầu tiếp theo là cột {{ answer }}, nơi không còn đủ cột cho một cửa sổ.",
 }
+
+
+HINTS = [
+    {"en": "Where can a full window start?", "vi": "Cửa sổ nằm trọn bên trong có thể bắt đầu ở đâu?"},
+]
