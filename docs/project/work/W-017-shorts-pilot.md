@@ -14,6 +14,8 @@ updated: 2026-12-30
 
 **In progress** (2026-12-30, owner approved): first Codex batch in `data/drafts/shorts-codex-1/`, eight new questions each on image-gradients, local-statistics, interpolation and image-pyramids. Preserve the ten existing questions and use the existing concept and summaries. Branch `codex/shorts-1`. Read `agents.txt` for progress.
 
+**Owner feedback** (2026-12-30, D-034): check `region-properties/width-or-height`, `vectorized-conditionals/first-max-branch`, and the original `image-pyramids` questions. A reader can answer by counting, or use the rule stated in the question. A mixed item gives credit to every skill. The owner approved both checks in the review and reread briefs. Keep the author guide and M-009 unchanged.
+
 **Next** (job 4 of W-026), where pictures help:
 - what the owner learns next: `cross-product`, `elimination`, `determinant`, `matrix-inverse`, `rank-nullspace`; in CV `image-gradient`, `intensity-stretch`, `laplacian`, `homogeneous-coordinates`, `pinhole-camera`. Read production again first (solved problems, `short_reports`), over SSH, read-only.
 - A skill with a concept of its name in `concepts/` needs no `_summary.py`: now also `cross-product`, `elimination`, `matrix-inverse`, `basis`, `rank-nullspace`, `orthogonal-matrix`, `gram-schmidt`.
