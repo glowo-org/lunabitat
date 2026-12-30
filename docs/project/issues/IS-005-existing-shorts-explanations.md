@@ -10,7 +10,7 @@ severity: medium
 links: [F-012, F-014, W-017]
 updated: 2026-12-30
 ---
-The first review of the Codex batch found these in material that predates the batch. Ask the owner before applying corrections.
+The first review of the Codex batch found these in material that predates the batch. Owner approved the corrections and independent review on 2026-12-30.
 
 - `shorts/image-pyramids/_summary.py` states an exact geometric-series total for a finite pyramid. Use an approximation under explicit size and rounding assumptions. `web/src/lib/widgets/Halving.svelte` extends the stripe pattern beyond the displayed image. Match the reflected boundary of `gaussian-pyramid` at each reduction.
 - `web/src/lib/widgets/Resize.svelte` marks rounded coordinates as exact. Check ties and both dimensions. Keep the bilinear material used by other questions in `shorts/interpolation/_summary.py`.
