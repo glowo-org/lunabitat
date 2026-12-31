@@ -11,6 +11,8 @@ A. The {n} questions, all of {folders}, written by {author}. First answer {scrat
    - where more things fit than the options hold (rows 2 to 4 lie between two windows, the options offer 2 and 3): the question asks about the options alone, and WHY names everything that fits, then what of it was offered (the owner, 2026-12-28);
    - it trains the skill of its folder, and assumes only that skill, its prerequisites in problems/syllabus/, and what `ALSO` lists;
    - whether it can be answered without the skill;
+   - Name what the learner must recall for each credited skill, including ALSO. If reading, counting or arithmetic alone suffices, rewrite the question or remove the unsupported skill.
+   - Point out any rule given away by the question or options. Keep the context and conventions needed for a unique answer. Move the tested rule to a hint or WHY, or change the task if removing it makes the question ambiguous.
    - SECONDS is realistic;
    - two questions of one skill that ask the same thing;
    - versions that differ in numbers only so slightly that the learner would recognise the answer;

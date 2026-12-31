@@ -4,7 +4,7 @@
 Lunabitat là kho bài luyện AI kiểu Codeforces, dẫn từng chặng từ các môn nền tới ba đích: thị giác máy tính, học tăng cường cho mô hình lớn, và mô hình sinh (D-025). Claude research và soạn đề theo chủ đề, độ khó, hoặc tương tự bài cũ. Mỗi bài có bộ chấm tự động: AC, WA, TLE, RTE, hoặc metric vượt ngưỡng. Bài cần data thật thì sẽ nhờ bạn tự chụp quanh mình (F-004, chưa làm).
 
 - **Người dùng**: 1 người (owner).
-- **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; v2 (2026-12-26) cũng đã phát hành; đang làm v3, luyện hằng ngày trên bản đồ ba đích (D-028). Kho có 123 bài: 36 bài đại số tuyến tính, 31 bài CV, 20 bài Bits & Bobs, 14 bài xác suất, 8 bài giải tích, 6 bài học sâu, 4 bài tín hiệu, 4 bài học máy, cùng 293 câu ngắn (Shorts) cho 42 kỹ năng; mô hình ngôn ngữ, RL và mô hình sinh chưa có bài.
+- **Đang ở**: v0 (2026-11-15) và v1 đã phát hành, chạy tại https://lunabitat.glowo.io.vn; v2 (2026-12-26) cũng đã phát hành; đang làm v3, luyện hằng ngày trên bản đồ ba đích (D-028). Kho có 123 bài: 36 bài đại số tuyến tính, 31 bài CV, 20 bài Bits & Bobs, 14 bài xác suất, 8 bài giải tích, 6 bài học sâu, 4 bài tín hiệu, 4 bài học máy, cùng 325 câu ngắn (Shorts) cho 42 kỹ năng; mô hình ngôn ngữ, RL và mô hình sinh chưa có bài.
 - **Đang làm**: sáu bài đầu của các cách trả lời mới (D-031, W-029) đã soạn xong, chờ bạn làm thử; 12 ý tưởng còn lại chờ sau đó. Hai khối tiếp theo, hạ gradient và biến ngẫu nhiên: bạn chọn mười bài, bạn đã duyệt bốn bài đầu của PR #74 (2026-12-30), còn sáu bài. 10 bài của hai khối đạo hàm và xác suất đã lên trang chính, chờ bạn duyệt; thứ tự chung ở W-026.
 - **Mảng (`area`)**: `problems` (bản đồ kỹ năng, kho đề, sinh đề), `judge` (bộ chấm), `web` (chạy trên Pi5), `compute` (các máy chấm).
 
