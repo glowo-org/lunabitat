@@ -1,19 +1,15 @@
 """Compare a box IoU computed from areas against a strict removal threshold."""
-KIND = "choice"
+KIND = "number"
 SECONDS = 20
 SEED = "iou/nms-from-areas"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    share = int(rng.integers(1, 5))
-    factor = int(rng.choice([2, 4]))
-    union = factor * share
-    threshold = float(rng.choice([0.2, 0.25, 0.5]))
-    kept = ["A"] if share / union > threshold else ["A", "B"]
-    other = ["A", "B"] if kept == ["A"] else ["A"]
-    return {"share": share, "union": union, "t": threshold,
-            "right": ", ".join(kept), "other": ", ".join(other), "drops": len(kept) == 1}
+    union = int(rng.choice([4, 5, 8, 10]))
+    share = int(rng.integers(1, union))
+    return {"share": share, "union": union, "answer": share / union, "inverse": union / share}
 
 
 def check(p):
@@ -22,27 +18,23 @@ def check(p):
     a = set(range(p["share"] + 1))
     b = set(range(1, p["union"]))
     iou = Fraction(len(a & b), len(a | b))
-    out = ["A"]
-    if iou <= Fraction(str(p["t"])):
-        out.append("B")
-    assert len(a & b) == p["share"] and len(a | b) == p["union"]
-    assert ", ".join(out) == p["right"] != p["other"]
+    assert iou == Fraction(p["share"], p["union"])
+    assert float(iou) == p["answer"] and float(1 / iou) == p["inverse"]
 
 
 ASK = {
-    "en": "Box A scores higher than B. Their intersection area is {{ share }} and their union area is {{ union }}. NMS removes a box only when its IoU is above {{ t }}. Which boxes does it keep, in order?",
-    "vi": "Hộp A có điểm cao hơn B. Diện tích phần giao là {{ share }}, phần hợp là {{ union }}. NMS chỉ loại một hộp khi IoU lớn hơn {{ t }}. Nó giữ các hộp nào, theo thứ tự nào?",
+    "en": "NMS has kept box A. A and B intersect over area {{ share }} and their union has area {{ union }}. B is removed if its IoU with A exceeds the threshold. What is the smallest threshold that keeps B?",
+    "vi": "NMS đã giữ hộp A. Phần giao của A với B có diện tích {{ share }}, phần hợp có diện tích {{ union }}. B bị loại nếu IoU với A vượt ngưỡng. Ngưỡng nhỏ nhất để giữ B là bao nhiêu?",
 }
-RIGHT = "{{ right }}"
-WRONG = [
-    ("{{ other }}", {"en":"{% if drops %}Their IoU is above the threshold, so A removes B.{% else %}Their IoU is at or below the threshold, so B stays eligible and is kept next.{% endif %}","vi":"{% if drops %}IoU vượt ngưỡng nên A loại B.{% else %}IoU không vượt ngưỡng nên sau A, NMS giữ tiếp B.{% endif %}"}),
-    ("B", {"en":"NMS starts with the higher-scoring box, A, and keeps it.","vi":"NMS bắt đầu với hộp điểm cao hơn là A và giữ hộp đó."}),
+ANSWER = "answer"
+SLIPS = [
+    ("inverse", {"en": "The areas are reversed. IoU divides the intersection area by the union area.",
+                 "vi": "Hai diện tích bị đảo chỗ. IoU lấy diện tích phần giao chia cho phần hợp."}),
 ]
 WHY = {
-    "en": "IoU is {{ share }} divided by {{ union }}. NMS keeps A first and removes B only if that ratio exceeds {{ t }}.",
-    "vi": "IoU bằng {{ share }} chia {{ union }}. NMS giữ A trước và chỉ loại B khi tỉ lệ này vượt {{ t }}.",
+    "en": "IoU is intersection over union, {{ share }}/{{ union }}. At that threshold the IoU equals the threshold, so B stays. Any smaller threshold removes B.",
+    "vi": "IoU là tỉ lệ diện tích phần giao trên phần hợp, {{ share }}/{{ union }}. Ở ngưỡng đó, IoU bằng ngưỡng nên B được giữ. Ngưỡng thấp hơn sẽ loại B.",
 }
-
 HINTS = [
-    {"en": "Which areas go into the IoU ratio?", "vi": "Tỉ lệ IoU dùng những diện tích nào?"},
+    {"en": "Which area goes under the fraction bar?", "vi": "Diện tích nào nằm ở mẫu số?"},
 ]

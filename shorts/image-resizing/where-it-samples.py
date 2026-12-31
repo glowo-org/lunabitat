@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 20
 SEED = "pixel-centres/where-it-samples"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 SIZES = [(8, 4, 1), (8, 4, 2), (12, 4, 1), (12, 4, 2), (16, 4, 1),
          (16, 4, 2), (20, 4, 1), (20, 4, 2), (20, 5, 3), (10, 5, 2)]

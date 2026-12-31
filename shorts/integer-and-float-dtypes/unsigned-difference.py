@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 15
 SEED = "dtype-care/unsigned-difference"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 def make(rng):
     a, gap = int(rng.integers(1, 10)), int(rng.integers(1, 10))

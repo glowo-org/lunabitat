@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 8
 CORNERS = [
@@ -35,8 +36,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Each row of `rects` is `[y0, x0, y1, x1]`. Read table `S` at the {{ en }} bounds of each rectangle. Take `p = rects[:, {{ cols[0] }}]` and `q = rects[:, {{ cols[1] }}]`. Which expression reads those corners, one value per rectangle?",
-    "vi": "Mỗi hàng của `rects` có dạng `[y0, x0, y1, x1]`. Cần đọc bảng `S` tại cặp cận ở góc {{ vi }} của từng hình chữ nhật. Đặt `p = rects[:, {{ cols[0] }}]` và `q = rects[:, {{ cols[1] }}]`. Biểu thức nào đọc đúng một giá trị tại góc đó của mỗi hình?",
+    "en": "Each row of `rects` is `[y0, x0, y1, x1]`. Read the 2D lookup table `S` at each rectangle’s {{ en }} bound pair. Take `p = rects[:, {{ cols[0] }}]` and `q = rects[:, {{ cols[1] }}]`. Which returns a 1D array, one value per rectangle?",
+    "vi": "Mỗi hàng của `rects` có dạng `[y0, x0, y1, x1]`. Bảng tra 2D `S` cần được đọc tại cặp cận ở góc {{ vi }} của từng hình. Đặt `p = rects[:, {{ cols[0] }}]` và `q = rects[:, {{ cols[1] }}]`. Biểu thức nào trả về mảng 1D, một giá trị tại góc đó cho mỗi hình?",
 }
 RIGHT = "`S[{{ row }}, {{ col }}]`"
 WRONG = [
@@ -51,6 +52,6 @@ WHY = {
 }
 
 HINTS = [
-    {"en": "Pairs of indices or a grid?", "vi": "Từng cặp chỉ số hay cả một lưới?"},
-    {"en": "Which bounds belong to the row axis?", "vi": "Cận nào là chỉ số hàng?"},
+    {"en": "Follow one rectangle through p and q.", "vi": "Theo dõi một hình chữ nhật qua p và q."},
+    {"en": "Could the row and column come from different rectangles?", "vi": "Hàng và cột có thể lấy từ hai hình khác nhau không?"},
 ]

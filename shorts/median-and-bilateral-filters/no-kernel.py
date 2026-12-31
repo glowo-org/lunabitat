@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 15
 SEED = "rank-filter/no-kernel"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 ASK = {
     "en": "Ignore image borders. Which operation cannot be computed by sliding a fixed set of weights and summing the products?",

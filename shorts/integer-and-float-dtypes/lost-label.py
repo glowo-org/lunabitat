@@ -1,52 +1,56 @@
 """Find the round trip that merges adjacent integer labels."""
-KIND = "choice"
-SECONDS = 20
+KIND = "multi"
+SECONDS = 27
 SEED = "dtype-care/lost-label"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 8
 
 
 def make(rng):
-    step = 4 * int(rng.integers(10))
-    low = 2**24 + step
-    types = ["float32", "float64", "int64"]
-    # At this magnitude float32 has only one value for every two integers.
-    spacing = 2 ** (low.bit_length() - 24)
-    exact = [low, low + 1]
-    results = [[spacing * round(v / spacing) for v in exact], exact, exact]
-    collapsed = [i for i, values in enumerate(results) if values[0] == values[1]]
-    return {"low": low, "high": low + 1, "types": types, "answer": collapsed[0],
-            "stored": results[collapsed[0]][0]}
+    k = int(rng.choice([4, 8, 12, 16, 20, 24]))
+    pairs = [(k - 1, k), (k + 4, k + 5), (k + 1, k + 2), (k + 2, k + 3)]
+    if rng.integers(2):
+        pairs[3] = (-k - 1, -k)
+
+    def rounded(offset):
+        return offset if offset <= 0 else 2 * round(offset / 2)
+
+    hits = [f"{a:+}, {b:+}" for a, b in pairs if rounded(a) == rounded(b)]
+    misses = [f"{a:+}, {b:+}" for a, b in pairs if rounded(a) != rounded(b)]
+    return {"hits": hits, "misses": misses}
 
 
 def check(p):
     import numpy as np
 
-    labels = np.array([p["low"], p["high"]], dtype=np.int32)
-    for i, dtype in enumerate(p["types"]):
-        restored = labels.astype(dtype).astype(np.int32)
-        assert (restored[0] == restored[1]) == (i == p["answer"])
-        if i == p["answer"]:
-            assert restored.tolist() == [p["stored"]] * 2
+    for key in ("hits", "misses"):
+        for pair in p[key]:
+            labels = 2 ** 24 + np.array(pair.split(", "), dtype=np.int32)
+            converted = labels.astype(np.float32).astype(np.int32)
+            assert (converted[0] == converted[1]) == (key == "hits")
 
 
 ASK = {
-    "en": "A mask has two `int32` labels, `{{ low }}` and `{{ high }}`. Which intermediate dtype merges them when you convert the mask there and back to `int32`?",
-    "vi": "Một mask có hai nhãn kiểu `int32`, `{{ low }}` và `{{ high }}`. Khi đổi mask sang một kiểu trung gian rồi đổi về `int32`, kiểu nào làm hai nhãn thành một?",
+    "en": r"A mask stores `int32` labels. It is cast to `float32` and back. Which pairs of labels merge? Each pair shows offsets from $2^{24}$. Tick all.",
+    "vi": r"Mask chứa các nhãn kiểu `int32`. Mask được đổi sang `float32` rồi đổi lại. Những cặp nhãn nào nhập thành một? Mỗi cặp ghi hai độ lệch so với $2^{24}$. Chọn tất cả.",
 }
-RIGHT = "`{{ types[answer] }}`"
+def pair(key, index):
+    return "{{ " + key + "[" + str(index) + "] }}"
+
+
+RIGHT = [pair("hits", i) for i in range(2)]
 WRONG = [
-    ("`float64`", {"en": "Float64 has enough significant bits to represent both integers exactly.",
-                   "vi": "Kiểu float64 có đủ bit có nghĩa để biểu diễn chính xác cả hai số nguyên."}),
-    ("`int64`", {"en": "Both labels fit exactly in the wider integer type.",
-                 "vi": "Kiểu số nguyên rộng hơn giữ được chính xác cả hai nhãn."}),
+    (pair("misses", i), {"en": "These two labels round to different float32 values.",
+                        "vi": "Hai nhãn này làm tròn thành hai giá trị float32 khác nhau."})
+    for i in range(2)
 ]
 WHY = {
-    "en": "Above $2^{24}$, consecutive `float32` values are two integers apart here. Both labels round to `{{ stored }}`, so the final cast cannot tell them apart.",
-    "vi": "Trong khoảng này trên $2^{24}$, hai giá trị `float32` liên tiếp cách nhau 2. Cả hai nhãn cùng được làm tròn thành `{{ stored }}`, nên đổi về kiểu cũ cũng không tách được chúng.",
+    "en": "Here float32 can store every integer below the cutoff and only even integers above it. At a tie, it rounds to the even significand, so an odd label rounds to the neighbouring multiple of four.",
+    "vi": "Ở đây float32 biểu diễn được mọi số nguyên dưới mốc, và chỉ các số chẵn phía trên mốc. Nếu nằm chính giữa, nó làm tròn về số có phần định trị chẵn, tức bội số của 4.",
 }
-
 HINTS = [
-    {"en": "Gaps between nearby representable numbers.", "vi": "Khoảng cách giữa các số biểu diễn được."},
+    {"en": "Spacing above and below the cutoff.", "vi": "Khoảng cách giữa các số biểu diễn được ở hai phía của mốc."},
+    {"en": "Nearest even significand at a tie.", "vi": "Khi cách đều, chọn số có phần định trị chẵn."},
 ]

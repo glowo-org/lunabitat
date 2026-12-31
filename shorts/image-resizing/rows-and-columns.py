@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 22
 SEED = "nearest-interpolation/rows-and-columns"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 SIZES = [(8, 9, 4, 3), (12, 8, 4, 4), (8, 12, 4, 4), (9, 8, 3, 4), (12, 9, 6, 3)]
 
@@ -13,7 +14,7 @@ def make(rng):
     y, x = (2 * i + 1) * H // (2 * h), (2 * j + 1) * W // (2 * w)
     top, left = i * H // h, j * W // w
     return {"H": H, "W": W, "h": h, "w": w, "i": i, "j": j,
-            "y": y, "x": x, "top": top, "left": left}
+            "y": y, "x": x, "top": top, "left": left, "later_y": min(y + 1, H - 1), "later_x": min(x + 1, W - 1)}
 
 
 def check(p):
@@ -25,11 +26,11 @@ def check(p):
     a = np.arange(H * W).reshape(H, W)
     expected = a.reshape(h, bh, w, bw)[:, bh // 2, :, bw // 2][p["i"], p["j"]]
     y, x, top, left = (p[k] for k in ("y", "x", "top", "left"))
-    assert [a[i, j] == expected for i, j in [(y, x), (y, left), (top, x), (top, left)]] == [True, False, False, False]
+    assert [a[i, j] == expected for i, j in [(y, x), (y, left), (top, x), (top, left), (p["later_y"], p["later_x"])]] == [True, False, False, False, False]
 
 
 ASK = {
-    "en": "Resize an image of {{ H }} × {{ W }} pixels to {{ h }} × {{ w }} (rows × columns) with half-pixel centres. Output pixel `[{{ i }}, {{ j }}]` copies the input pixel containing its centre. At a boundary take the later row or column. Which pixel does it copy?",
+    "en": "Resize an image of {{ H }} × {{ W }} pixels to {{ h }} × {{ w }} (rows × columns) with half-pixel centres. Output pixel `[{{ i }}, {{ j }}]` copies the input pixel containing its centre. At a boundary take the higher index. Which input pixel does it copy?",
     "vi": "Đổi cỡ ảnh {{ H }} × {{ W }} thành {{ h }} × {{ w }} (hàng × cột) theo quy ước tâm lệch nửa điểm ảnh. Điểm ảnh ra `[{{ i }}, {{ j }}]` chép điểm ảnh vào chứa tâm của nó. Nếu tâm đúng ở ranh giới, lấy hàng hoặc cột có chỉ số lớn hơn. Nó chép điểm ảnh nào?",
 }
 RIGHT = "`image[{{ y }}, {{ x }}]`"
@@ -38,8 +39,9 @@ WRONG = [
                                     "vi": "Hàng đúng. Với cột, cách đó dùng mép trái thay cho tâm."}),
     ("`image[{{ top }}, {{ x }}]`", {"en": "The column is right. For the row, that uses the top edge instead of the centre.",
                                     "vi": "Cột đúng. Với hàng, cách đó dùng mép trên thay cho tâm."}),
-    ("`image[{{ top }}, {{ left }}]`", {"en": "That maps the output pixel's top-left corner. Map the centre along each axis.",
-                                        "vi": "Cách đó đổi toạ độ góc trên bên trái của điểm ảnh ra. Hãy đổi toạ độ tâm theo từng trục."}),
+    ("`image[{{ later_y }}, {{ later_x }}]`",
+     {"en": "That moves past the containing cell along an axis.",
+      "vi": "Cách đó đi quá ô chứa tâm theo một trục."}),
 ]
 WHY = {
     "en": "From the top and left edges, scale the centre by {{ H // h }} down and {{ W // w }} across. It lands in row {{ y }}, column {{ x }}.",
@@ -48,5 +50,5 @@ WHY = {
 
 HINTS = [
     {"en": "Two axes, two resize ratios.", "vi": "Tỉ lệ theo chiều dọc và theo chiều ngang."},
-    {"en": "The centre drawn on the input grid.", "vi": "Tâm điểm ảnh trên lưới ảnh vào."},
+    {"en": "Where is the centre of that output cell?", "vi": "Tâm của ô ra đó nằm ở đâu?"},
 ]

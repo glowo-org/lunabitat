@@ -1,52 +1,50 @@
 """Find which coarse samples pick up a stripe between them."""
-KIND = "choice"
+KIND = "number"
 SECONDS = 20
 SEED = "image-pyramid/which-pixels-it-stands-on"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 8
 
 
 def make(rng):
-    left = int(rng.integers(2, 12))
-    stripe = 2 * left + 1
-    hit = [i for i in range(left + 4) if abs(2 * i - stripe) <= 2]
-    return {"stripe": stripe, "hit": hit, "left": left, "right": left + 1}
+    stripe = int(rng.integers(8, 22))
+    radius = int(rng.choice([1, 2]))
+    first = bool(rng.integers(2))
+    before = sum(i % 2 == 0 for i in range(stripe - radius, stripe + radius + 1))
+    after = (2 * radius + 1) if stripe % 2 == 0 else 0
+    return {"stripe": stripe, "radius": radius, "taps": 2 * radius + 1, "first": first,
+            "answer": before if first else after, "swapped": after if first else before}
 
 
 def check(p):
     import numpy as np
 
-    stripe = np.zeros(p["stripe"] + 9)
+    stripe = np.zeros(32)
     stripe[p["stripe"]] = 1
-    kernel = np.array([1, 4, 6, 4, 1]) / 16
-    small = np.convolve(stripe, kernel, mode="same")[::2]
-    assert np.flatnonzero(small).tolist() == p["hit"]
-    assert not stripe[::2].any()
+    weights = [1, 2, 1] if p["radius"] == 1 else [1, 4, 6, 4, 1]
+    kernel = np.array(weights) / sum(weights)
+    before = np.convolve(stripe, kernel, mode="same")[::2]
+    after = np.convolve(stripe[::2], kernel, mode="same")
+    actual, other = (before, after) if p["first"] else (after, before)
+    assert np.count_nonzero(actual) == p["answer"]
+    assert np.count_nonzero(other) == p["swapped"] != p["answer"]
 
 
 ASK = {
-    "en": "A black image has one white column at index {{ stripe }}. You halve its width by keeping even columns. With a centred 5-tap Gaussian blur available, which small columns can show a gray trace? All indices start at 0.",
-    "vi": "Một ảnh đen có đúng một cột trắng tại chỉ số {{ stripe }}. Bạn giảm một nửa chiều rộng bằng cách giữ các cột chẵn. Nếu dùng bộ lọc Gauss 5 hệ số đặt tâm, những cột nào của ảnh nhỏ có thể hiện vệt xám? Chỉ số bắt đầu từ 0.",
+    "en": "Only column {{ stripe }} is white in a 32-column black image. Halve its width by keeping even columns. Apply a centred horizontal {{ taps }}-tap Gaussian {{ 'before' if first else 'after' }} sampling. How many output columns show gray? Count columns from 0.",
+    "vi": "Trong ảnh đen rộng 32 cột, chỉ cột {{ stripe }} màu trắng. Giữ các cột chẵn để giảm nửa chiều rộng. Làm mờ Gauss theo hàng bằng {{ taps }} trọng số đặt đối xứng, {{ 'trước' if first else 'sau' }} khi lấy mẫu. Có bao nhiêu cột ra màu xám? Đếm từ 0.",
 }
-RIGHT = {"en": "Blur first: columns {{ hit | join(' and ') }}.", "vi": "Làm mờ trước: cột {{ hit | join(' và ') }}."}
-WRONG = [
-    ({"en": "Blur afterward: columns {{ hit | join(' and ') }}.", "vi": "Làm mờ sau: cột {{ hit | join(' và ') }}."},
-     {"en": "Keeping even columns first throws away the white column, so a later blur has nothing to spread.",
-      "vi": "Giữ cột chẵn trước sẽ bỏ mất cột trắng. Làm mờ sau đó thì không còn gì để lan ra."}),
-    ({"en": "Blur first: column {{ left }} only.", "vi": "Làm mờ trước: chỉ cột {{ left }}."},
-     {"en": "The blur reaches the next even input column as well.",
-      "vi": "Phép làm mờ còn lan tới cả cột chẵn kế tiếp của ảnh vào."}),
-    ({"en": "Blur first: column {{ right }} only.", "vi": "Làm mờ trước: chỉ cột {{ right }}."},
-     {"en": "The blur reaches the preceding even input column as well.",
-      "vi": "Phép làm mờ còn lan tới cả cột chẵn liền trước của ảnh vào."}),
+ANSWER = "answer"
+SLIPS = [
+    ("swapped", {"en": "That counts the trace with blur and sampling in the opposite order.",
+                 "vi": "Số đó đếm vệt xám khi đảo thứ tự làm mờ và lấy mẫu."}),
 ]
 WHY = {
-    "en": "The white column is between input columns {{ stripe - 1 }} and {{ stripe + 1 }}. Blurring before dropping columns gives both a positive value, carried into small columns {{ hit | join(' and ') }}.",
-    "vi": "Cột trắng nằm giữa hai cột vào số {{ stripe - 1 }} và {{ stripe + 1 }}. Làm mờ trước khi bỏ cột cho cả hai giá trị dương, nên ảnh nhỏ có vệt ở cột {{ hit | join(' và ') }}.",
+    "en": "{% if first %}The blur reaches from column {{ stripe-radius }} through {{ stripe+radius }}. The {{ answer }} even columns there survive sampling.{% elif stripe % 2 %}Column {{ stripe }} is odd and already gone when the blur runs.{% else %}Column {{ stripe }} survives sampling. The blur then spreads it across {{ taps }} columns of the small image.{% endif %}",
+    "vi": "{% if first %}Vệt làm mờ kéo dài từ cột {{ stripe-radius }} đến cột {{ stripe+radius }}. Trong đoạn đó có {{ answer }} cột chẵn được giữ.{% elif stripe % 2 %}Cột {{ stripe }} là cột lẻ, đã mất trước khi làm mờ.{% else %}Cột {{ stripe }} được giữ lại. Sau đó bộ lọc lan vệt ra {{ taps }} cột của ảnh nhỏ.{% endif %}",
 }
-
 HINTS = [
-    {"en": "What survives if you sample first?", "vi": "Nếu lấy mẫu trước, vạch trắng có còn không?"},
-    {"en": "The blur window and the kept columns.", "vi": "Cửa sổ làm mờ và các cột được giữ lại."},
+    {"en": "Is the blur window on the large grid or the small one?", "vi": "Cửa sổ làm mờ nằm trên lưới ảnh lớn hay ảnh nhỏ?"},
 ]

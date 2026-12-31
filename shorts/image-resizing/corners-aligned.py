@@ -1,51 +1,49 @@
 """Distinguish centre spacing for align corners and half-pixel resize."""
-KIND = "choice"
+KIND = "number"
 SECONDS = 18
 SEED = "pixel-centres/corners-aligned"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
-SIZES = [(5, 4), (13, 4), (10, 4), (5, 8), (8, 5), (7, 5),
-         (16, 5), (4, 5), (7, 4), (10, 5)]
+COUNT = 10
+SIZES = [(3, 2, True), (4, 2, True), (4, 3, True), (7, 4, True), (10, 5, True),
+         (3, 2, False), (7, 2, False), (6, 4, False), (9, 4, False), (5, 4, False),
+         (9, 5, True), (6, 2, False)]
 
 
 def make(rng):
-    n, m = SIZES[int(rng.integers(len(SIZES)))]
-    return {"n": n, "m": m, "corners": (n - 1) / (m - 1), "centres": n / m}
+    n, m, aligned = SIZES[int(rng.integers(len(SIZES)))]
+    corners, half = (n - 1) / (m - 1), n / m
+    return {"n": n, "m": m, "aligned": aligned,
+            "answer": corners if aligned else half, "other": half if aligned else corners}
 
 
 def check(p):
-    from fractions import Fraction
+    import numpy as np
 
-    for method in ("corners", "centres"):
-        # The correct step spans the full length on its own ruler.
-        step = Fraction(p[method]).limit_denominator(10)
-        gaps = p["m"] - (method == "corners")
-        width = p["n"] - (method == "corners")
-        assert step * gaps == width
-    assert p["corners"] != p["centres"]
+    n, m = p["n"], p["m"]
+    if p["aligned"]:
+        samples = np.linspace(0, n - 1, m)
+    else:
+        edges = np.linspace(-0.5, n - 0.5, m + 1)
+        samples = (edges[:-1] + edges[1:]) / 2
+    assert np.allclose(np.diff(samples), p["answer"])
+    assert not np.isclose(p["other"], p["answer"])
 
 
 ASK = {
-    "en": "Resize a row from {{ n }} pixels to {{ m }}. Which pair gives the spacing of neighbouring samples, in input pixels?",
-    "vi": "Đổi cỡ một hàng từ {{ n }} thành {{ m }} điểm ảnh. Cặp nào cho đúng khoảng cách giữa hai vị trí lấy mẫu liền nhau, tính theo điểm ảnh vào?",
+    "en": "Resize a row from {{ n }} pixels to {{ m }} using {{ 'align corners' if aligned else 'half-pixel centres' }}. How far apart are neighbouring sample positions, in input pixels?",
+    "vi": "Đổi cỡ một hàng từ {{ n }} thành {{ m }} điểm ảnh theo quy ước {{ 'align corners' if aligned else 'tâm lệch nửa điểm ảnh' }}. Hai vị trí lấy mẫu liền nhau cách nhau bao nhiêu, tính theo bề rộng điểm ảnh vào?",
 }
-RIGHT = r"Align corners: $\tfrac{ {{ n-1 }} }{ {{ m-1 }} }$. Half-pixel: $\tfrac{ {{ n }} }{ {{ m }} }$."
-WRONG = [
-    (r"Align corners: $\tfrac{ {{ n }} }{ {{ m }} }$. Half-pixel: $\tfrac{ {{ n-1 }} }{ {{ m-1 }} }$.",
-     {"en": "The two spacings are swapped. Align corners spans from centre to centre.",
-      "vi": "Hai khoảng cách bị đảo chỗ. Align corners lấy độ dài từ tâm đầu đến tâm cuối."}),
-    (r"Align corners: $\tfrac{ {{ n }} }{ {{ m-1 }} }$. Half-pixel: $\tfrac{ {{ n-1 }} }{ {{ m }} }$.",
-     {"en": "Each fraction mixes a full row measurement with a centre-to-centre one.",
-      "vi": "Mỗi phân số trộn số đo cả hàng với số đo từ tâm đầu đến tâm cuối."}),
+ANSWER = "answer"
+SLIPS = [
+    ("other", {"en": "That uses {{ 'half-pixel spacing' if aligned else 'align-corners spacing' }}.",
+               "vi": "Số đó dùng khoảng cách theo quy ước {{ 'tâm lệch nửa điểm ảnh' if aligned else 'align corners' }}."}),
 ]
-RIGHT = {"en": RIGHT, "vi": RIGHT.replace("Half-pixel", "Tâm lệch nửa điểm ảnh")}
-WRONG = [({"en": text, "vi": text.replace("Half-pixel", "Tâm lệch nửa điểm ảnh")}, slip) for text, slip in WRONG]
-
 WHY = {
-    "en": "Align corners spans {{ n-1 }} input pixels in {{ m-1 }} gaps. Half-pixel centres split the full width {{ n }} into {{ m }} equal pixels.",
-    "vi": "Align corners chia đoạn {{ n-1 }} điểm ảnh từ tâm đầu đến tâm cuối thành {{ m-1 }} khoảng. Quy ước tâm lệch nửa điểm ảnh chia cả bề rộng {{ n }} thành {{ m }} phần bằng nhau.",
+    "en": "{% if aligned %}The first and last centres span {{ n-1 }} input pixels in {{ m-1 }} equal gaps.{% else %}The whole width of {{ n }} input pixels is split into {{ m }} equal output pixels.{% endif %} The step is {{ answer | num }}.",
+    "vi": "{% if aligned %}Từ tâm đầu đến tâm cuối dài {{ n-1 }} điểm ảnh vào, chia thành {{ m-1 }} khoảng bằng nhau.{% else %}Cả hàng rộng {{ n }} điểm ảnh vào, chia thành {{ m }} điểm ảnh ra bằng nhau.{% endif %} Bước lấy mẫu là {{ answer | num }}.",
 }
-
 HINTS = [
-    {"en": "Which part of the row gets divided?", "vi": "Mỗi quy ước chia đều đoạn nào của hàng?"},
+    {"en": "Which stretch of the row gets divided?", "vi": "Quy ước này chia đều đoạn nào của hàng?"},
 ]

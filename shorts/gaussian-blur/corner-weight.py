@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 25
 SEED = "gaussian-kernel/corner-weight"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 8
 

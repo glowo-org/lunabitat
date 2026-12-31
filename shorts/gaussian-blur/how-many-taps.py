@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 20
 SEED = "gaussian-kernel/how-many-taps"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 import math
 

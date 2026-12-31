@@ -3,6 +3,7 @@ KIND = "multi"
 SECONDS = 25
 SEED = "gaussian-kernel/always-true"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 ASK = {
     "en": "Consider a centred, normalised, isotropic Gaussian kernel on an odd square, at least $3 \\times 3$. Ignore image borders. Which statements are true? Tick all.",
@@ -11,10 +12,10 @@ ASK = {
 RIGHT = [
     {"en": "a constant image keeps its value", "vi": "ảnh có giá trị đồng nhất giữ nguyên giá trị đó"},
     {"en": "the largest weight is in the centre", "vi": "hệ số lớn nhất nằm ở tâm"},
-    {"en": "it looks the same after a quarter turn", "vi": "quay một phần tư vòng, nó vẫn như cũ"},
+    {"en": "the kernel looks the same after a quarter turn", "vi": "kernel giữ nguyên khi quay một phần tư vòng"},
 ]
 WRONG = [
-    ({"en": "some weights far out are negative", "vi": "vài hệ số ở xa là số âm"}, {"en": "An exponential is never negative. Negative weights belong to sharpening and edge filters.", "vi": "Hàm mũ không bao giờ âm. Hệ số âm là của các bộ lọc làm nét và tìm cạnh."}),
+    ({"en": "some weights far out are negative", "vi": "vài hệ số ở xa là số âm"}, {"en": "An exponential is never negative. Every Gaussian weight is positive.", "vi": "Hàm mũ không bao giờ âm. Mọi trọng số Gauss đều dương."}),
     ({"en": "an isolated bright pixel on black keeps its value", "vi": "một điểm sáng đơn lẻ trên nền đen giữ nguyên giá trị"}, {"en": "A single bright pixel is spread over its neighbours.", "vi": "Một điểm sáng đơn lẻ bị dàn ra các điểm lân cận."}),
 ]
 WHY = {

@@ -3,14 +3,16 @@ KIND = "number"
 SECONDS = 20
 SEED = "pixel-centres/past-the-outer-centres"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 10
 
 
 def make(rng):
-    n, s = int(rng.integers(3, 7)), int(rng.integers(3, 9))
-    m = n * s
-    clipped = [i for i in range(m) if (i + 0.5) / s - 0.5 < 0]
+    n = int(rng.integers(2, 6))
+    m = int(rng.choice([3, 4, 5, 6, 7, 8, 9])) * n + int(rng.integers(2))
+    s = m / n
+    clipped = [i for i in range(m) if (2 * i + 1) * n < m]
     answer = len(clipped)
     return {"n": n, "s": s, "m": m, "answer": answer, "both": 2 * answer, "half": s / 2,
             "first": clipped[-1], "after": clipped[-1] + 1}
@@ -20,7 +22,7 @@ def check(p):
     from fractions import Fraction
 
     # In units of one output pixel, the first input centre is at s/2.
-    assert p["answer"] == sum(Fraction(2 * i + 1, 2) < Fraction(p["s"], 2) for i in range(p["m"]))
+    assert p["answer"] == sum(Fraction(2 * i + 1, 2) < Fraction(p["m"], 2 * p["n"]) for i in range(p["m"]))
 
 
 ASK = {

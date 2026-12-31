@@ -1,45 +1,40 @@
 """Compare zero and replicated padding at a median-filter corner."""
-KIND = "choice"
+KIND = "number"
 SECONDS = 17
 SEED = "sliding-windows/filter-keeps-border"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 def make(rng):
     v = int(rng.integers(1, 20))
-    valid = 4
-    window = 9
-    zero = sorted([v] * valid + [0] * (window - valid))[window // 2]
-    return {"v": v, "zero": zero, "replicate": v}
+    corner = bool(rng.integers(2))
+    return {"v": v, "corner": corner, "answer": v if corner else 0,
+            "other": 0 if corner else v}
 
 
 def check(p):
     import numpy as np
 
     image = np.full((2, 3), p["v"])
-    black = np.pad(image, 1, mode="constant")[:3, :3]
-    edge = np.pad(image, 1, mode="edge")[:3, :3]
-    assert (np.median(black), np.median(edge)) == (p["zero"], p["replicate"])
+    j = 0 if p["corner"] else 1
+    zeros = np.pad(image, 1, mode="constant")[:3, j:j+3]
+    repeated = np.pad(image, 1, mode="edge")[:3, j:j+3]
+    assert np.median(repeated) - np.median(zeros) == p["answer"] != p["other"]
 
 
 ASK = {
-    "en": "Every pixel in a 2 × 3 image is {{ v }}. A centred 3 × 3 median filter reads the top-left corner. What is the output there with zero padding and with replicate padding?",
-    "vi": "Mọi điểm ảnh của ảnh 2 × 3 đều có giá trị {{ v }}. Đặt tâm cửa sổ trung vị 3 × 3 ở góc trên bên trái. Kết quả ở đó là bao nhiêu khi đệm 0 và khi lặp điểm ảnh biên?",
+    "en": "A 2 × 3 image is all {{ v }}. Centre a 3 × 3 window at its {{ 'top-left' if corner else 'top-middle' }} pixel. How much higher is its median (middle sorted value) with replicate padding than with zero padding?",
+    "vi": "Ảnh 2 × 3 có mọi điểm ảnh bằng {{ v }}. Đặt tâm cửa sổ 3 × 3 ở ô {{ 'trên cùng bên trái' if corner else 'giữa hàng trên' }}. Trung vị (giá trị giữa khi xếp theo thứ tự) với đệm lặp biên cao hơn đệm 0 bao nhiêu?",
 }
-RIGHT = {"en": "Zero: {{ zero }}. Replicate: {{ replicate }}.", "vi": "Đệm 0: {{ zero }}. Lặp biên: {{ replicate }}."}
-WRONG = [
-    ({"en": "Zero: {{ v }}. Replicate: {{ v }}.", "vi": "Đệm 0: {{ v }}. Lặp biên: {{ v }}."},
-     {"en": "A zero-padded window includes its five outside zeros in the median.",
-      "vi": "Khi đệm 0, trung vị tính cả năm số 0 nằm ngoài ảnh."}),
-    ({"en": "Zero: 0. Replicate: 0.", "vi": "Đệm 0: 0. Lặp biên: 0."},
-     {"en": "Replicate padding copies the border value into all five missing positions.",
-      "vi": "Lặp biên nghĩa là chép giá trị biên vào cả năm vị trí còn thiếu."}),
+ANSWER = "answer"
+SLIPS = [
+    ("other", {"en": "The window has {{ 5 if corner else 3 }} positions outside the image. Check whether that is a majority.",
+               "vi": "Cửa sổ có {{ 5 if corner else 3 }} vị trí ngoài ảnh. Xem chúng có chiếm đa số không."}),
 ]
 WHY = {
-    "en": "Only four of the nine positions lie inside the image. Zero padding makes 0 the majority; replicate padding fills the rest with {{ v }}, so the median stays {{ v }}.",
-    "vi": "Chỉ bốn trong chín vị trí nằm trong ảnh. Khi đệm 0, số 0 chiếm đa số. Khi lặp biên, các chỗ còn thiếu đều nhận {{ v }}, nên trung vị vẫn là {{ v }}.",
+    "en": "Replicate padding fills every missing position with {{ v }}. With zero padding there are {{ 5 if corner else 3 }} zeros out of nine entries, so its median is {{ 0 if corner else v }}.",
+    "vi": "Đệm lặp biên điền {{ v }} vào mọi ô còn thiếu. Đệm 0 cho {{ 5 if corner else 3 }} số 0 trong chín ô, nên trung vị bằng {{ 0 if corner else v }}.",
 }
-
 HINTS = [
-    {"en": "The part of the window outside the image.", "vi": "Phần cửa sổ nằm ngoài ảnh."},
-    {"en": "The middle value in the sorted window.", "vi": "Giá trị đứng giữa khi xếp các giá trị trong cửa sổ."},
+    {"en": "How many window positions are outside?", "vi": "Có bao nhiêu vị trí trong cửa sổ nằm ngoài ảnh?"},
 ]

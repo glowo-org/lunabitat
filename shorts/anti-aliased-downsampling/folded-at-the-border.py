@@ -4,6 +4,7 @@ SECONDS = 25
 ALSO = ['boundary-handling']
 SEED = "image-pyramid/folded-at-the-border"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 8
 
@@ -24,8 +25,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Make one level of a Gaussian pyramid from the row $(0, {{ v }}, 0, 0, 0, 0)$. Use blur weights $(1, 2, 1)/4$, reflect padding without repeating the edge, and even sample indices. What is the first output value?",
-    "vi": "Tạo một tầng của kim tự tháp Gauss từ hàng $(0, {{ v }}, 0, 0, 0, 0)$. Dùng bộ lọc $(1, 2, 1)/4$, đệm phản chiếu không lặp điểm biên và lấy mẫu ở các chỉ số chẵn. Giá trị đầu tiên của hàng ra là bao nhiêu?",
+    "en": "Make one level of a Gaussian pyramid from the row $(0, {{ v }}, 0, 0, 0, 0)$. Use blur weights $(1, 2, 1)/4$, reflect padding without repeating the edge, and even sample indices. Index from 0. What is the first output value?",
+    "vi": "Tạo một tầng của kim tự tháp Gauss từ hàng $(0, {{ v }}, 0, 0, 0, 0)$. Dùng bộ lọc $(1, 2, 1)/4$, đệm phản chiếu không lặp điểm biên và lấy mẫu ở các chỉ số chẵn. Chỉ số bắt đầu từ 0. Giá trị đầu tiên của hàng ra là bao nhiêu?",
 }
 ANSWER = "answer"
 SLIPS = [
@@ -40,6 +41,6 @@ WHY = {
 }
 
 HINTS = [
-    {"en": "The blur window at the first sample.", "vi": "Cửa sổ làm mờ tại vị trí lấy mẫu đầu tiên."},
+    {"en": "When could the bright pixel disappear?", "vi": "Điểm ảnh sáng có thể mất ở bước nào?"},
     {"en": "What reflects just outside the row?", "vi": "Điểm nào phản chiếu ra ngay ngoài mép hàng?"},
 ]

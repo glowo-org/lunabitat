@@ -1,9 +1,10 @@
 """Choose a cleanup and measurement for a dot with isolated specks."""
-KIND = "choice"
+KIND = "order"
 SECONDS = 23
 ALSO = ['morphological-operations']
 SEED = "color-segmentation/area-of-the-dot"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 8
 
@@ -11,86 +12,52 @@ COUNT = 8
 def make(rng):
     radius = int(rng.integers(7, 14))
     k = int(rng.choice([3, 5]))
-    # Select the cleanup with the closest area among those removing all specks.
-    r = k // 2
-    disk = {(y, x) for y in range(-radius, radius + 1) for x in range(-radius, radius + 1)
-            if y * y + x * x <= radius * radius}
-    specks = {(-2 * radius, 0), (2 * radius, 0)}
-    mask = disk | specks
-    square = {(y, x) for y in range(-r, r + 1) for x in range(-r, r + 1)}
-
-    def shifted(dots, y, x):
-        return {(a + y, b + x) for a, b in dots}
-
-    def erode(dots):
-        return set.intersection(*(shifted(dots, y, x) for y, x in square))
-
-    def dilate(dots):
-        return set.union(*(shifted(dots, y, x) for y, x in square))
-
-    results = [dilate(erode(mask)), erode(dilate(mask)), erode(mask), mask]
-    possible = [i for i, dots in enumerate(results) if not dots & specks]
-    answer = min(possible, key=lambda i: abs(len(results[i]) - len(disk)))
-    return {"diameter": 2 * radius + 1, "k": k, "answer": answer}
+    return {"radius": radius, "diameter": 2 * radius + 1, "k": k}
 
 
 def check(p):
+    from itertools import permutations
+
     import numpy as np
     from numpy.lib.stride_tricks import sliding_window_view
 
-    radius, k = (p["diameter"] - 1) // 2, p["k"]
+    radius, k = p["radius"], p["k"]
     y, x = np.mgrid[-3 * radius:3 * radius + 1, -3 * radius:3 * radius + 1]
     disk = y * y + x * x <= radius * radius
     specks = (abs(y) == 2 * radius) & (x == 0)
     mask = disk | specks
 
-    def morph(m, erosion):
+    def morph(m, step):
         windows = sliding_window_view(np.pad(m, k // 2), (k, k))
-        return windows.all(axis=(-1, -2)) if erosion else windows.any(axis=(-1, -2))
+        return windows.all(axis=(-1, -2)) if step == "erode" else windows.any(axis=(-1, -2))
 
-    contracted = morph(mask, True)
-    results = [morph(contracted, False), morph(morph(mask, False), True), contracted, mask]
-    winner = results[p["answer"]]
-    assert not (winner & specks).any()
-    def error(m):
-        return abs(int(m.sum()) - int(disk.sum()))
-
-    assert all(i == p["answer"] or (result & specks).any() or error(result) > error(winner)
-               for i, result in enumerate(results))
+    errors = {}
+    for order in permutations(("erode", "dilate", "count")):
+        current = mask
+        for step in order:
+            if step == "count":
+                if not (specks & current).any():
+                    errors[order] = abs(int(current.sum()) - int(disk.sum()))
+                break
+            current = morph(current, step)
+    best = min(errors.values())
+    assert [order for order, error in errors.items() if error == best] == [("erode", "dilate", "count")]
 
 
 ASK = {
-    "en": "A mask has a white disk {{ diameter }} pixels across and scattered white specks one pixel wide. All are far apart, away from borders. Which route removes specks and best estimates the disk's area? Both operations use {{ k }} × {{ k }} squares.",
-    "vi": "Trong mask nhị phân, một chấm tròn rộng {{ diameter }} điểm ảnh và vài điểm nhiễu lẻ có màu trắng. Chúng nằm xa nhau và xa biên ảnh. Cách nào vừa xoá nhiễu vừa ước lượng diện tích chấm sát nhất? Phép co và phép giãn đều dùng hình vuông {{ k }} × {{ k }}.",
+    "en": "On a black mask are a white disk {{ diameter }} pixels wide and white single-pixel specks. All are far apart and away from the border. Order the steps to remove the specks and measure the disk as closely as possible.",
+    "vi": "Trên mask đen có một đĩa trắng rộng {{ diameter }} điểm ảnh và vài đốm trắng lẻ, mỗi đốm một điểm ảnh. Chúng cách xa nhau và xa biên. Xếp các bước để xoá đốm nhiễu và ước lượng diện tích đĩa sát nhất.",
 }
-OPTIONS = {
-    "en": ["erode, dilate, then count white pixels",
-           "dilate, erode, then count white pixels",
-           "erode, then count white pixels",
-           "count white pixels, then clean the mask"],
-    "vi": ["co, giãn, rồi đếm điểm ảnh trắng",
-           "giãn, co, rồi đếm điểm ảnh trắng",
-           "co rồi đếm điểm ảnh trắng",
-           "đếm điểm ảnh trắng rồi làm sạch mask"],
-}
-RIGHT = {lang: "{% set options = " + repr(options) + " %}{{ options[answer] }}" for lang, options in OPTIONS.items()}
-WRONG = [
-    ({lang: options[1] for lang, options in OPTIONS.items()},
-     {"en": "Dilation expands each speck to a square. The following erosion shrinks it back to one pixel.",
-      "vi": "Phép giãn nở mỗi điểm nhiễu thành hình vuông. Phép co sau đó thu nó lại thành một điểm."}),
-    ({lang: options[2] for lang, options in OPTIONS.items()},
-     {"en": "That removes the specks but also leaves the round dot too small.",
-      "vi": "Cách đó xoá nhiễu nhưng cũng làm chấm tròn nhỏ đi."}),
-    ({lang: options[3] for lang, options in OPTIONS.items()},
-     {"en": "Counting before cleanup includes the isolated specks in the area.",
-      "vi": "Đếm trước khi làm sạch sẽ tính cả các điểm nhiễu vào diện tích."}),
+STEPS = [
+    {"en": "erode with a {{ k }} × {{ k }} square", "vi": "co bằng cửa sổ vuông {{ k }} × {{ k }}"},
+    {"en": "dilate with a {{ k }} × {{ k }} square", "vi": "giãn bằng cửa sổ vuông {{ k }} × {{ k }}"},
+    {"en": "count the white pixels", "vi": "đếm các điểm ảnh trắng"},
 ]
 WHY = {
-    "en": "Erosion removes the specks. Dilation regrows the part of the dot that remains, so counting afterward gives a closer area estimate.",
-    "vi": "Phép co xoá các điểm nhiễu. Phép giãn làm phần còn lại của chấm nở ra, nên đếm sau đó cho diện tích sát hơn.",
+    "en": "Erosion removes the specks and shrinks the disk. Dilation restores most of the disk area before counting. Starting with dilation would keep the specks.",
+    "vi": "Phép co xoá đốm nhiễu và làm đĩa nhỏ đi. Phép giãn khôi phục phần lớn diện tích đĩa trước khi đếm. Nếu giãn trước thì các đốm nhiễu vẫn còn.",
 }
-
 HINTS = [
-    {"en": "A speck inside the square window.", "vi": "Một điểm nhiễu trong cửa sổ vuông."},
-    {"en": "How much of the disk is left?", "vi": "Chấm tròn còn lại diện tích bao nhiêu?"},
+    {"en": "Can a single pixel survive either first step?", "vi": "Một đốm đơn lẻ sẽ ra sao sau mỗi phép co hoặc giãn?"},
+    {"en": "Compare the disk’s area before and after dilation.", "vi": "So diện tích đĩa trước và sau phép giãn."},
 ]

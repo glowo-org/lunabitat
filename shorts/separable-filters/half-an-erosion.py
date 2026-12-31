@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 23
 SEED = "separable-filter/half-an-erosion"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 8
 
@@ -38,8 +39,8 @@ def check(p):
 
 
 ASK = {
-    "en": "You want a square erosion of side {{ k }}. The first pass used row windows of {{ first }} pixels. What one more 1D erosion makes the result match the square on every mask? Use centred windows.",
-    "vi": "Bạn muốn thực hiện phép co (erosion) với cửa sổ vuông cạnh {{ k }}. Lượt đầu đã co từng hàng bằng cửa sổ {{ first }} điểm ảnh. Cần thêm một lượt co 1D thế nào để khớp với cửa sổ vuông trên mọi mask? Các cửa sổ đều đặt giữa.",
+    "en": "Erosion takes the minimum in its window. For a {{ k }} × {{ k }} square erosion, the first pass used horizontal windows of length {{ first }}. Which next step works for every mask? Centre the windows. Ignore borders.",
+    "vi": "Phép co lấy giá trị nhỏ nhất trong cửa sổ. Cần co với cửa sổ vuông {{ k }} × {{ k }}. Lượt đầu co theo hàng bằng cửa sổ dài {{ first }}. Bước tiếp theo nào đúng với mọi mask? Cửa sổ đặt tâm ở giữa. Bỏ qua biên.",
 }
 OPTIONS = {
     "en": "{% set options = ['along each column, ' ~ k ~ ' pixels', 'along each row, ' ~ k ~ ' pixels', 'no single 1D pass can do it'] %}",
@@ -55,8 +56,8 @@ WRONG = [
       "vi": "{% if right == 0 %}Một lượt theo cột bổ sung đúng chiều cao mà không đổi chiều rộng.{% else %}Cách đó cho đúng chiều cao nhưng cửa sổ vẫn quá hẹp.{% endif %}"}),
 ]
 WHY = {
-    "en": "The square needs {{ k }} samples in each direction. {% if right == 0 %}The width is ready, so a column pass supplies the height.{% else %}The first pass left the width too short. One more pass can fix the width or supply the height, but cannot do both.{% endif %}",
-    "vi": "Cửa sổ vuông cần {{ k }} điểm ảnh theo mỗi hướng. {% if right == 0 %}Chiều rộng đã đủ, nên chỉ cần một lượt theo cột để có chiều cao.{% else %}Lượt đầu cho chiều rộng quá nhỏ. Một lượt nữa chỉ có thể sửa chiều rộng hoặc bổ sung chiều cao.{% endif %}",
+    "en": "The square needs {{ k }} samples along each axis. {% if right == 0 %}The width is ready, so a column pass supplies the height.{% else %}The first pass left the width too short. One more pass can fix the width or supply the height, but cannot do both.{% endif %}",
+    "vi": "Cửa sổ vuông cần {{ k }} điểm ảnh theo mỗi trục. {% if right == 0 %}Chiều rộng đã đủ, nên chỉ cần một lượt theo cột để có chiều cao.{% else %}Lượt đầu cho chiều rộng quá nhỏ. Một lượt nữa chỉ có thể sửa chiều rộng hoặc bổ sung chiều cao.{% endif %}",
 }
 
 HINTS = [

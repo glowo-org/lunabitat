@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 20
 SEED = "nearest-interpolation/line-that-vanishes"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 10
 SIZES = [(9, 3), (12, 3), (15, 3), (18, 3), (16, 4), (25, 5), (20, 4), (12, 4),

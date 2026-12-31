@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 20
 SEED = "nearest-interpolation/enlarge-a-row"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 8
 SIZES = [(3, 5, 1), (3, 5, 3), (4, 5, 1), (4, 5, 3),

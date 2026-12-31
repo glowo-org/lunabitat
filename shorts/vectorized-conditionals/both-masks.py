@@ -1,57 +1,53 @@
 """Combine two pixel thresholds and a glare exception."""
-KIND = "choice"
-SECONDS = 22
+KIND = "multi"
+SECONDS = 26
 SEED = "vector-branches/both-masks"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 from itertools import product
 
 
 def make(rng):
-    low = int(rng.integers(2, 7))
-    high = int(rng.integers(2, 7))
-    tests = [
-        ("(r > %d) & (v > %d) & ~g" % (low, high), lambda a, b, glare: a and b and not glare),
-        ("((r > %d) | (v > %d)) & ~g" % (low, high), lambda a, b, glare: (a or b) and not glare),
-        ("(r > %d) & ((v > %d) | ~g)" % (low, high), lambda a, b, glare: a and (b or not glare)),
-        ("(r > %d) & (v > %d) & g" % (low, high), lambda a, b, glare: a and b and glare),
-    ]
-    cases = list(product((False, True), repeat=3))
-    wanted = {(True, True, False)}
-    matching = [i for i, (_, predicate) in enumerate(tests) if {c for c in cases if predicate(*c)} == wanted]
-    answer, = matching
-    return {"low": low, "high": high, "options": [code for code, _ in tests], "answer": answer}
+    either = bool(rng.integers(2))
+    good, bad = [], []
+    for a, b, g in product((False, True), repeat=3):
+        keeps = (a or b) and not g if either else a and (b or not g)
+        (good if keeps else bad).append((a, b, g))
+
+    cases = [good[i] for i in rng.choice(len(good), 2, replace=False)]
+    cases.extend(bad[i] for i in rng.choice(len(bad), 2, replace=False))
+    rng.shuffle(cases)
+    a, b, g = map(list, zip(*cases))
+    kept = [i for i, case in enumerate(cases) if case in good]
+    return {"a": a, "b": b, "g": g, "either": either,
+            "kept": kept, "rejected": [i for i in range(4) if i not in kept]}
 
 
 def check(p):
     import numpy as np
 
-    # One pixel for every combination of the two threshold results and glare.
-    r, v, g = np.array(list(product((0, 1), repeat=3))).T
-    r, v = r + p["low"], v + p["high"]
-    scope = {"r": r, "v": v, "g": g.astype(bool)}
-    actual = [np.flatnonzero(eval(code, {}, scope)).tolist() for code in p["options"]]
-    assert [indices == [6] for indices in actual] == [i == p["answer"] for i in range(len(actual))]
+    a, b, g = [np.array(p[key], dtype=bool) for key in ("a", "b", "g")]
+    selected = (a | b) & ~g if p["either"] else a & (b | ~g)
+    assert np.flatnonzero(selected).tolist() == p["kept"]
+    assert np.flatnonzero(~selected).tolist() == p["rejected"]
 
 
 ASK = {
-    "en": "NumPy arrays `r` and `v` hold redness and brightness per pixel. Boolean mask `g` marks glare. Keep pixels with redness over {{ low }} and brightness over {{ high }}, excluding glare. Which mask does that?",
-    "vi": "Hai mảng NumPy `r` và `v` chứa độ đỏ và độ sáng của từng điểm ảnh. Mask Boolean `g` đánh dấu vùng loá. Hãy giữ những điểm ảnh có độ đỏ trên {{ low }}, độ sáng trên {{ high }} và không bị loá. Mask nào làm đúng?",
+    "en": "For four pixels, `a` marks high redness, `b` high brightness, and `g` glare. Counting from 0, which indices does `{{ '(a | b) & ~g' if either else 'a & (b | ~g)' }}` keep? Tick all.\n\n`a = {{ a }}`\n\n`b = {{ b }}`\n\n`g = {{ g }}`",
+    "vi": "Với bốn điểm ảnh, `a` đánh dấu độ đỏ cao, `b` độ sáng cao, `g` vùng loá. Biểu thức `{{ '(a | b) & ~g' if either else 'a & (b | ~g)' }}` giữ các chỉ số nào? Đếm từ 0 và chọn tất cả.\n\n`a = {{ a }}`\n\n`b = {{ b }}`\n\n`g = {{ g }}`",
 }
-RIGHT = "`{{ options[answer] }}`"
+RIGHT = ["{{ kept[0] }}", "{{ kept[1] }}"]
 WRONG = [
-    ("`{{ options[1] }}`", {"en": "That accepts a pixel with only one high score. Both scores must pass.",
-                           "vi": "Cách đó nhận cả điểm ảnh chỉ đạt một ngưỡng. Điểm ảnh phải đạt cả hai."}),
-    ("`{{ options[2] }}`", {"en": "A red pixel could pass with low brightness, or with glare if it is bright.",
-                           "vi": "Điểm đỏ có thể lọt qua dù thiếu sáng, hoặc dù bị loá nếu đủ sáng."}),
-    ("`{{ options[3] }}`", {"en": "That requires glare as well as the high scores. Invert the glare mask.",
-                           "vi": "Cách đó chỉ giữ điểm bị loá mà đạt cả hai ngưỡng. Cần đảo mask vùng loá."}),
+    ("{{ rejected[%d] }}" % i,
+     {"en": "{% if either %}Check the glare flag and whether either score is high at that index.{% else %}Check redness, then evaluate the conditions inside the parentheses.{% endif %}",
+      "vi": "{% if either %}Xem điểm ảnh đó có bị loá không và có đạt ít nhất một ngưỡng không.{% else %}Kiểm tra độ đỏ, rồi tính phần trong ngoặc.{% endif %}"})
+    for i in range(2)
 ]
 WHY = {
-    "en": "Use elementwise `&` to enforce both thresholds and `~g` to require that the pixel has no glare.",
-    "vi": "Dùng `&` theo từng phần tử để áp cả hai ngưỡng, rồi kết hợp với `~g` để loại những điểm ảnh bị loá.",
+    "en": "{% if either %}The mask keeps a pixel with at least one high score and no glare.{% else %}The mask needs high redness. Then it accepts either high brightness or no glare.{% endif %} That holds at indices {{ kept | join(' and ') }}.",
+    "vi": "{% if either %}Mask giữ điểm ảnh đạt ít nhất một ngưỡng và không bị loá.{% else %}Mask cần độ đỏ cao, và thêm ít nhất một trong hai điều kiện: độ sáng cao hoặc không bị loá.{% endif %} Điều kiện đúng tại chỉ số {{ kept | join(' và ') }}.",
 }
-
 HINTS = [
-    {"en": "A pixel above both thresholds, with glare.", "vi": "Một điểm ảnh vượt cả hai ngưỡng và bị loá."},
+    {"en": "Work inside the parentheses for each pixel.", "vi": "Xét phần trong ngoặc riêng cho từng điểm ảnh."},
 ]

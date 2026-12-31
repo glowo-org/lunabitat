@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 22
 SEED = "separable-filter/two-dots-two-passes"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 from draw import bitmap
 
@@ -14,10 +15,11 @@ def make(rng):
     x1, x2 = int(rng.integers(1, 4)), int(rng.integers(7, 10))
     dots = [(y1, x1), (y2, x2)]
     before = [[int((y, x) in dots) for x in range(W)] for y in range(H)]
-    # In a square maximum, each white dot reaches one place in both directions.
-    after = [[int(any(max(abs(a - y), abs(b - x)) <= 1 for a, b in dots))
+    square = bool(rng.integers(2))
+    after = [[int(any((max(abs(a - y), abs(b - x)) if square else abs(a - y) + abs(b - x)) <= 1
+                      for a, b in dots))
               for x in range(W)] for y in range(H)]
-    return {"before": before, "after": after}
+    return {"before": before, "after": after, "square": square}
 
 
 def check(p):
@@ -33,7 +35,7 @@ def check(p):
     horizontal, vertical = spread(before, 1), spread(before, 0)
     candidates = [spread(horizontal, 0), np.maximum(horizontal, vertical),
                   spread(horizontal, 1), spread(vertical, 0)]
-    assert [np.array_equal(p["after"], image) for image in candidates] == [True, False, False, False]
+    assert [np.array_equal(p["after"], image) for image in candidates] == [p["square"], not p["square"], False, False]
 
 
 def figures(p, lang):
@@ -41,28 +43,33 @@ def figures(p, lang):
 
 
 ASK = {
-    "en": "Start ![](figure:a)\n\nTarget ![](figure:b)\n\nWhich two passes of a 3-pixel maximum turn the first mask into the second? White is 1. Treat the outside as black.",
-    "vi": "Ban đầu ![](figure:a)\n\nKết quả cần có ![](figure:b)\n\nHai lượt nào, mỗi lượt lấy giá trị lớn nhất của 3 điểm ảnh, biến mask đầu thành mask sau? Trắng là 1. Bên ngoài ảnh là đen.",
+    "en": "Start ![](figure:a)\n\nTarget ![](figure:b)\n\nWhich option turns the first mask into the second? Each pass takes a centred 3-pixel maximum. White is 1. Treat the outside as black.",
+    "vi": "Ban đầu ![](figure:a)\n\nKết quả cần có ![](figure:b)\n\nPhương án nào biến mask đầu thành mask sau? Mỗi lượt lấy giá trị lớn nhất trong cửa sổ 3 điểm ảnh đặt tâm ở giữa. Trắng là 1. Bên ngoài ảnh là đen.",
 }
-RIGHT = {"en": "across each row, then down each column of the result",
-         "vi": "theo từng hàng, rồi theo từng cột của kết quả lượt đầu"}
+SEQUENTIAL = {
+    "en": "across each row, then down each column of the result",
+    "vi": "theo từng hàng, rồi theo từng cột trên kết quả lượt đầu",
+}
+PARALLEL = {
+    "en": "both directions on the original, then keep the larger value at each pixel",
+    "vi": "theo hai hướng trên mask gốc, rồi lấy giá trị lớn hơn ở từng điểm",
+}
+RIGHT = {lang: "{% if square %}" + SEQUENTIAL[lang] + "{% else %}" + PARALLEL[lang] + "{% endif %}"
+         for lang in SEQUENTIAL}
 WRONG = [
-    ({"en": "across rows and down columns on the original, then take the larger result at each pixel",
-      "vi": "theo hàng và theo cột trên ảnh ban đầu, rồi lấy kết quả lớn hơn tại mỗi điểm"},
-     {"en": "That gives a cross at each dot. Neither pass sees the new pixels made by the other.",
-      "vi": "Cách đó tạo một dấu cộng ở mỗi chấm. Không lượt nào dùng các điểm mới do lượt kia tạo ra."}),
+    ({lang: "{% if square %}" + PARALLEL[lang] + "{% else %}" + SEQUENTIAL[lang] + "{% endif %}"
+      for lang in SEQUENTIAL},
+     {"en": "{% if square %}Two passes on the original give only a cross, with no diagonal pixels.{% else %}Feeding one pass into the next spreads white to the diagonal pixels too.{% endif %}",
+      "vi": "{% if square %}Hai lượt cùng dùng mask gốc chỉ tạo dấu cộng, thiếu các điểm chéo.{% else %}Dùng kết quả lượt đầu cho lượt sau làm màu trắng lan cả sang các điểm chéo.{% endif %}"}),
     ({"en": "across each row twice", "vi": "theo từng hàng hai lượt"},
-     {"en": "That can spread the dots sideways, but never into another row.",
-      "vi": "Cách đó chỉ lan chấm sang hai bên, không lan sang hàng khác."}),
+     {"en": "That spreads white sideways only.", "vi": "Cách đó chỉ lan màu trắng sang hai bên."}),
     ({"en": "down each column twice", "vi": "theo từng cột hai lượt"},
-     {"en": "That can spread the dots up and down, but never into another column.",
-      "vi": "Cách đó chỉ lan chấm lên xuống, không lan sang cột khác."}),
+     {"en": "That spreads white up and down only.", "vi": "Cách đó chỉ lan màu trắng lên trên và xuống dưới."}),
 ]
 WHY = {
-    "en": "A row pass widens each dot to three pixels. The column pass spreads that full width to three rows, giving the same result as a $3 \\times 3$ maximum.",
-    "vi": "Lượt theo hàng làm mỗi chấm rộng ba điểm ảnh. Lượt theo cột lan cả dải đó ra ba hàng, cho cùng kết quả với phép lấy giá trị lớn nhất trên cửa sổ $3 \\times 3$.",
+    "en": "{% if square %}The row pass widens each dot to three pixels, then the column pass spreads that width over three rows. Reversing the two passes also makes the same squares.{% else %}Both passes start from the original dot, so each reaches direct neighbours along only its own axis. Taking the larger result makes a cross.{% endif %}",
+    "vi": "{% if square %}Lượt theo hàng làm mỗi chấm rộng ba điểm ảnh, rồi lượt theo cột trải dải đó ra ba hàng. Đảo thứ tự hai lượt cũng cho các hình vuông như vậy.{% else %}Cả hai lượt đều bắt đầu từ chấm gốc, nên mỗi lượt chỉ lan sang điểm liền kề theo trục của nó. Lấy giá trị lớn hơn cho hình dấu cộng.{% endif %}",
 }
-
 HINTS = [
-    {"en": "How could a corner turn white?", "vi": "Làm sao một góc của ô vuông chuyển thành trắng?"},
+    {"en": "Look at the diagonal neighbours of one dot.", "vi": "Nhìn các điểm kề chéo của một chấm."},
 ]
