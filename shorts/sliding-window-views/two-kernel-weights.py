@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 20
 SEED = "shifted-slices/two-kernel-weights"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -24,12 +25,12 @@ def check(p):
 
 
 ASK = {
-    "en": "Slide the three weights `{{ kernel }}` along a whole row `r`, starting on the left. Keep only full windows and use the weights in the given order. Which expression computes the weighted sums for all windows?",
-    "vi": "Trượt ba trọng số `{{ kernel }}` dọc hàng `r` từ trái sang phải. Chỉ lấy cửa sổ trọn vẹn và giữ nguyên thứ tự trọng số. Biểu thức nào tính tổng có trọng số cho mọi cửa sổ?",
+    "en": "Slide the three weights `{{ kernel }}` along row `r` with stride 1. Keep only full windows and use the weights in the given order. Which expression computes the weighted sums for all windows?",
+    "vi": "Trượt ba trọng số `{{ kernel }}` dọc hàng `r` với bước trượt 1. Chỉ lấy cửa sổ trọn vẹn và giữ nguyên thứ tự trọng số. Biểu thức nào tính tổng có trọng số cho mọi cửa sổ?",
 }
 RIGHT = "`{{ right }}`"
 WRONG = [
-    ("`{{ wrong[0] }}`", {"en": "The off-centre slice comes from the opposite side of each window.", "vi": "Lát cắt lệch lấy giá trị ở phía đối diện trong mỗi cửa sổ."}),
+    ("`{{ wrong[0] }}`", {"en": "The off-centre slice comes from the opposite side of each window.", "vi": "Lát cắt lấy vị trí đối xứng qua giữa cửa sổ."}),
     ("`{{ wrong[1] }}`", {"en": "The centre and its neighbour have swapped weights.", "vi": "Trọng số của ô giữa và ô bên cạnh bị đổi chỗ."}),
     ("`{{ wrong[2] }}`", {"en": "This takes both contributions from the centre slice.", "vi": "Cách này lấy cả hai phần đóng góp từ lát cắt ở giữa."}),
 ]

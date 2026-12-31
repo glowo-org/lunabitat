@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 20
 SEED = "iou/one-pair-in-the-matrix"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -26,8 +27,8 @@ def check(p):
 
 
 ASK = {
-    "en": "`a` and `b` each hold {{ n }} boxes, one per row. Broadcasting `{{ a }}` with `{{ b }}` gives the matrix of their IoUs, `out`. Which pair does `out[{{ i }}, {{ j }}]` compare?",
-    "vi": "`a` và `b` đều chứa {{ n }} hộp, mỗi hàng một hộp. Dùng broadcasting trên `{{ a }}` và `{{ b }}` để tính ma trận IoU `out`. Ô `out[{{ i }}, {{ j }}]` so sánh cặp nào?",
+    "en": "`a` and `b` each hold {{ n }} boxes, one per row. Broadcasting `{{ a }}` with `{{ b }}` gives the pairwise overlap scores `out`. Which pair does `out[{{ i }}, {{ j }}]` compare?",
+    "vi": "`a` và `b` đều chứa {{ n }} hộp, mỗi hàng một hộp. Dùng broadcasting trên `{{ a }}` và `{{ b }}` để tính bảng điểm chồng lấn `out`. Ô `out[{{ i }}, {{ j }}]` so sánh cặp nào?",
 }
 RIGHT = "`(a[{{ ia }}], b[{{ ib }}])`"
 WRONG = [

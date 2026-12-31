@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 25
 SEED = "scatter-add/decode-a-pair"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -19,16 +20,22 @@ def check(p):
     import numpy as np
 
     rows, cols = p["rows"], p["cols"]
-    r, c = np.array([0, 1, 1, 0]), np.array([1, 0, 0, 1])
-    table = np.zeros((rows, cols), dtype=int)
-    np.add.at(table, (r, c), 1)
-    good = [expr for expr in p["code"] if np.array_equal(eval(expr, {"np": np, "r": r, "c": c}), table.ravel())]
+    def always_works(expr):
+        for row, col in np.ndindex(rows, cols):
+            table = np.zeros((rows, cols), dtype=int)
+            table[row, col] = 1
+            scope = {"np": np, "r": np.array([row]), "c": np.array([col])}
+            if not np.array_equal(eval(expr, scope), table.ravel()):
+                return False
+        return True
+
+    good = [expr for expr in p["code"] if always_works(expr)]
     assert good == [p["code"][0]]
 
 
 ASK = {
-    "en": "Hough votes have row indices `r` and column indices `c`, both starting at 0. The vote table has {{ rows }} rows and {{ cols }} columns, some empty. Which counts can be reshaped to this table in row order?",
-    "vi": "Mỗi phiếu Hough có chỉ số hàng trong `r` và chỉ số cột trong `c`, đều đếm từ 0. Bảng có {{ rows }} hàng và {{ cols }} cột, có cả hàng hoặc cột trống. Kết quả nào có thể đổi kích thước thành bảng này theo thứ tự từng hàng?",
+    "en": "Each vote has its row index in `r` and column index in `c`, starting at 0. The table has {{ rows }} rows and {{ cols }} columns. Which counts always reshape in row order to the correct table, even when the last cells are empty?",
+    "vi": "Mỗi phiếu bầu có chỉ số hàng trong `r` và chỉ số cột trong `c`, đều bắt đầu từ 0. Bảng phiếu có {{ rows }} hàng và {{ cols }} cột. Kết quả đếm nào luôn reshape theo từng hàng thành đúng bảng, kể cả khi các ô cuối trống?",
 }
 RIGHT = "`{{ code[0] }}`"
 WRONG = [

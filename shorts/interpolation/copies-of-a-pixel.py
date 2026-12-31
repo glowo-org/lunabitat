@@ -1,8 +1,9 @@
 """Count copies across the two axes when only one scale is an integer."""
 KIND = "number"
-SECONDS = 25
+SECONDS = 30
 SEED = "nearest-interpolation/copies-of-a-pixel"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -29,7 +30,7 @@ def check(p):
 
 ASK = {
     "en": "Resize a 3-row, {{ width }}-column image to 6 rows and {{ out }} columns by nearest neighbour with half-pixel centres. How many output pixels copy input pixel `[1, {{ col }}]`? Count indices from 0.",
-    "vi": "Phóng ảnh từ 3 hàng, {{ width }} cột lên 6 hàng, {{ out }} cột theo điểm gần nhất (nearest), dùng quy ước tâm lệch nửa điểm ảnh. Có bao nhiêu điểm ảnh ra chép điểm ảnh vào `[1, {{ col }}]`? Chỉ số bắt đầu từ 0.",
+    "vi": "Phóng ảnh từ 3 hàng, {{ width }} cột lên 6 hàng, {{ out }} cột theo điểm gần nhất (nearest), dùng quy ước tâm lệch nửa điểm ảnh. Có bao nhiêu điểm ảnh ở ảnh ra lấy giá trị từ điểm ảnh nguồn `[1, {{ col }}]`? Chỉ số bắt đầu từ 0.",
 }
 ANSWER = "answer"
 SLIPS = [

@@ -1,48 +1,43 @@
-"""Choose a resizing rule that preserves the mask's class IDs."""
+"""Spot a resized mask that cannot have come from nearest neighbour."""
 KIND = "choice"
 SECONDS = 15
 SEED = "nearest-interpolation/label-mask"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    lo = int(rng.integers(0, 5))
+    lo = int(rng.integers(1, 5))
     step = int(rng.integers(1, 4))
     hi = lo + 2 * step
-    return {"lo": lo, "hi": hi, "mid": (lo + hi) // 2}
+    absent = int(rng.choice([lo - 1, (lo + hi) // 2, hi + 1]))
+    return {"lo": lo, "hi": hi, "absent": absent}
 
 
 def check(p):
     import numpy as np
 
-    row = [p["lo"], p["hi"]]
-    # The middle output centre of a 2-to-3 resize is equidistant from both input centres.
-    assert int(round(np.interp(0.5, [0, 1], row))) == p["mid"] not in row
-    # A 2-to-1 area resize averages two input pixels with equal area.
-    assert int(round(np.mean(row))) == p["mid"] not in row
-    picks = (2 * np.arange(3) + 1) * len(row) // 6
-    assert set(np.take(row, picks)) <= set(row)
+    row = np.array([p["lo"], p["hi"]])
+    choices = (p["lo"], p["absent"], p["hi"])
+    for size in range(2, 8):
+        source = (2 * np.arange(size) + 1) // size
+        output = np.take(row, source)
+        assert [label for label in choices if label not in output] == [p["absent"]]
 
 
 ASK = {
-    "en": "A mask uses integer class IDs. For example, it can contain {{ lo }} and {{ hi }} but no {{ mid }}. Which resizing method guarantees that every output label is present in the input?",
-    "vi": "Một mask dùng số nguyên làm nhãn lớp. Ví dụ, mask có thể chứa {{ lo }} và {{ hi }} mà không có {{ mid }}. Cách đổi kích thước nào bảo đảm mọi nhãn ở ảnh ra đều có trong ảnh vào?",
+    "en": "A class mask contains exactly two IDs: {{ lo }} and {{ hi }}. Which output ID would prove that the resize used something other than nearest neighbour?",
+    "vi": "Một mask nhãn chỉ chứa hai mã lớp {{ lo }} và {{ hi }}. Sau khi đổi kích thước, nhãn nào cho thấy ảnh ra không được tạo theo cách lấy điểm gần nhất (nearest)?",
 }
-RIGHT = {"en": "nearest neighbour", "vi": "lấy điểm gần nhất (nearest)"}
+RIGHT = "{{ absent }}"
 WRONG = [
-    ({"en": "bilinear interpolation, then rounding", "vi": "nội suy song tuyến tính rồi làm tròn"},
-     {"en": "At a midpoint, bilinear can produce label {{ mid }} before rounding even begins.",
-      "vi": "Ở chính giữa, nội suy song tuyến tính có thể cho nhãn {{ mid }} ngay trước khi làm tròn."}),
-    ({"en": "average by pixel area, then round", "vi": "lấy trung bình theo diện tích điểm ảnh rồi làm tròn"},
-     {"en": "Two labels covering equal areas can average to {{ mid }}, even if that label is absent.",
-      "vi": "Hai nhãn chiếm diện tích bằng nhau có thể cho trung bình là {{ mid }}, dù nhãn đó không xuất hiện."}),
+    ("{{ lo }}", {"en": "An output pixel can inherit this ID directly from an input pixel.", "vi": "Một điểm ảnh ra có thể lấy mã này trực tiếp từ một điểm ảnh vào."}),
+    ("{{ hi }}", {"en": "An output pixel can inherit this ID directly from an input pixel.", "vi": "Một điểm ảnh ra có thể lấy mã này trực tiếp từ một điểm ảnh vào."}),
 ]
 WHY = {
-    "en": "Nearest neighbour copies a single input label at every output position. Mixing two IDs can create a third.",
-    "vi": "Cách lấy điểm gần nhất chép một nhãn có sẵn vào mỗi vị trí đầu ra. Trộn hai mã nhãn có thể tạo ra mã thứ ba.",
+    "en": "Nearest neighbour takes one input label for each output pixel. The input has no label {{ absent }} to copy.",
+    "vi": "Cách lấy điểm gần nhất chép một nhãn có sẵn cho mỗi điểm ảnh ra. Ảnh vào không có nhãn {{ absent }} để chép.",
 }
-
-
 HINTS = [
-    {"en": "Class IDs at a boundary.", "vi": "Mã nhãn lớp ở chỗ giáp ranh."},
+    {"en": "What can happen where the labels meet?", "vi": "Ở ranh giới giữa hai nhãn có thể xảy ra gì?"},
 ]

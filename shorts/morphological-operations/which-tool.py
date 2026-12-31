@@ -4,6 +4,7 @@ KIND = "choice"
 SECONDS = 15
 SEED = "morphology/which-tool"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 COUNT = 6
 # two black pixels along the border, where a closing sees less; the mask as it should be ("#" white), and the flaw: white pixels too many, or black ones where white belongs
 BLOCK = ["..................", "..................", "...########.......", "...########.......", "...########.......", "...########.......", "...########.......", "...########.......", "..................", ".................."]

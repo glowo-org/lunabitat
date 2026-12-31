@@ -1,43 +1,49 @@
-"""Choose the next comparison after the first NMS pass."""
-KIND = "choice"
-SECONDS = 20
+"""Count IoU comparisons across the passes of greedy NMS."""
+KIND = "number"
+SECONDS = 25
 SEED = "nms/the-loop"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
     a, b, c, d = rng.permutation(list("ABCD")).tolist()
-    return {"a": a, "b": b, "c": c, "d": d, "scores": [a, b, c, d],
-            "right": f"{c}–{d}", "wrong": [f"{b}–{c}", f"{a}–{c}", f"{b}–{d}"]}
+    case = int(rng.integers(4))
+    links = [[a + b, a + c, b + d], [a + b, b + c, c + d],
+             [b + c, c + d], [c + d]][case]
+    return {"scores": [a, b, c, d], "overlap": ", ".join(links),
+            "links": links, "answer": 3 + case, "after_first": case}
 
 
 def check(p):
-    it = iter(p["scores"])
-    first = next(it)
-    removed = p["b"]
-    left = [box for box in it if box != removed]
-    visited = [(first, box) for box in p["scores"][1:]]
-    visited += [(left[0], box) for box in left[1:]]
-    comparison = "–".join(visited[3])
-    assert comparison == p["right"] and comparison not in p["wrong"]
+    overlap = {frozenset(pair) for pair in p["links"]}
+    removed = set()
+    tested = []
+    for rank, box in enumerate(p["scores"]):
+        if box in removed:
+            continue
+        for other in p["scores"][rank + 1:]:
+            if other in removed:
+                continue
+            tested.append((box, other))
+            if frozenset((box, other)) in overlap:
+                removed.add(other)
+    assert len(tested) == p["answer"]
+    assert sum(a != p["scores"][0] for a, _ in tested) == p["after_first"]
 
 
 ASK = {
-    "en": "Four boxes score from highest to lowest: {{ scores | join(', ') }}. The first NMS pass checks all pairs with {{ a }} and removes only {{ b }}. Which pair does the next pass compare?",
-    "vi": "Bốn hộp có điểm từ cao xuống thấp theo thứ tự {{ scores | join(', ') }}. Lượt NMS đầu so {{ a }} với từng hộp kia và chỉ loại {{ b }}. Lượt tiếp theo so cặp nào?",
+    "en": "Boxes score highest to lowest as {{ scores | join(', ') }}. Only pairs {{ overlap }} exceed the overlap threshold. How many pairwise IoUs does greedy NMS compute if it skips comparisons involving boxes already removed?",
+    "vi": "Các hộp có điểm giảm dần theo thứ tự {{ scores | join(', ') }}. Chỉ các cặp {{ overlap }} có IoU vượt ngưỡng. NMS tham lam tính IoU bao nhiêu lần nếu bỏ qua mọi phép so có hộp đã bị loại?",
 }
-RIGHT = "{{ right }}"
-WRONG = [
-    ("{{ wrong[0] }}", {"en": "Box {{ b }} is already removed. It cannot suppress {{ c }}.", "vi": "Hộp {{ b }} đã bị loại, nên không thể loại {{ c }}."}),
-    ("{{ wrong[1] }}", {"en": "This pair was checked during the first pass.", "vi": "Cặp này đã được so trong lượt đầu."}),
-    ("{{ wrong[2] }}", {"en": "Box {{ b }} has a higher score than {{ d }}, but it is already gone.", "vi": "Hộp {{ b }} có điểm cao hơn {{ d }}, nhưng đã bị loại."}),
+ANSWER = "answer"
+SLIPS = [
+    ("after_first", {"en": "That leaves out the three IoU checks in the first pass.", "vi": "Cách đếm này bỏ sót ba lần tính IoU ngay ở lượt đầu."}),
 ]
 WHY = {
-    "en": "{{ c }} now has the highest score among the remaining boxes. Keep it and test it against {{ d }}.",
-    "vi": "Trong các hộp còn lại, {{ c }} có điểm cao nhất. Giữ hộp này rồi đem so với {{ d }}.",
+    "en": "{{ scores[0] }} starts with three comparisons. Removing a box prevents it from taking part in any later pass, leaving {{ after_first }} more comparisons and {{ answer }} in total.",
+    "vi": "{{ scores[0] }} được so với ba hộp kia ở lượt đầu. Hộp đã loại không tham gia các lượt sau, nên còn {{ after_first }} lần so nữa, tổng cộng {{ answer }}.",
 }
-
-
 HINTS = [
-    {"en": "Boxes still waiting for a turn.", "vi": "Những hộp vẫn đang chờ đến lượt."},
+    {"en": "Who is left after the first pass?", "vi": "Hộp nào còn chờ xét sau lượt đầu?"},
 ]

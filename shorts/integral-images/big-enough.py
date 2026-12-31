@@ -1,9 +1,10 @@
 """A dtype that can hold the last entry of the table."""
 ALSO = ["integer-and-float-dtypes"]
 KIND = "choice"
-SECONDS = 25
+SECONDS = 30
 SEED = "integral-image/big-enough"
 COMPOSER = "Opus 5.5"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 8
 
@@ -27,13 +28,13 @@ ASK = {
 }
 RIGHT = "{% if wide %}`int64`{% else %}`int32`{% endif %}"
 WRONG = [
-    ("{% if wide %}`int32`{% else %}`int64`{% endif %}", {"en": "`int32` stops at about 2.15 billion. The last entry can reach {{ billions }} billion{% if not wide %}, so it fits{% endif %}.", "vi": "`int32` dừng ở khoảng 2.15 tỉ. Phần tử cuối có thể lên tới {{ billions }} tỉ{% if not wide %}, nên vẫn vừa{% endif %}."}),
+    ("{% if wide %}`int32`{% else %}`int64`{% endif %}", {"en": "`int32` stops at about 2.15 billion. The bottom-right entry can reach {{ billions }} billion{% if not wide %}, so it fits{% endif %}.", "vi": "`int32` dừng ở khoảng 2.15 tỉ. Ô dưới cùng bên phải có thể lên tới {{ billions }} tỉ{% if not wide %}, nên vẫn vừa{% endif %}."}),
     ("`float32`", {"en": "`float32` reaches that far, but above 16.7 million it skips whole numbers.", "vi": "`float32` với tới được, nhưng trên 16.7 triệu nó bỏ sót các số nguyên."}),
     ("`uint8`", {"en": "`uint8` wraps around after 255, so already the first few pixels break it.", "vi": "`uint8` quay vòng sau 255, nên chỉ vài điểm ảnh đầu đã hỏng."}),
 ]
 WHY = {
-    "en": "The last entry is the sum of all pixels, up to ${{ side }}^2 \\cdot 255 \\approx {{ billions }}$ billion. `int32` ends at about 2.15 billion.",
-    "vi": "Phần tử cuối là tổng của mọi điểm ảnh, tới ${{ side }}^2 \\cdot 255 \\approx {{ billions }}$ tỉ. `int32` dừng ở khoảng 2.15 tỉ.",
+    "en": "The bottom-right entry sums the whole image, up to ${{ side }}^2 \\cdot 255 \\approx {{ billions }}$ billion. `int32` ends at about 2.15 billion.",
+    "vi": "Ô dưới cùng bên phải là tổng của cả ảnh, tới ${{ side }}^2 \\cdot 255 \\approx {{ billions }}$ tỉ. `int32` dừng ở khoảng 2.15 tỉ.",
 }
 
 

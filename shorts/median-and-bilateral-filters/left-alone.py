@@ -6,12 +6,12 @@ COMPOSER = "GPT-6.2 Sol"
 REVIEWER = "GPT-6.2 Sol"
 
 ASK = {
-    "en": "Apply a $3 \\times 3$ median filter to a black and white image. All features are far from image borders. Which features stay unchanged? Tick all.",
-    "vi": "Dùng bộ lọc trung vị $3 \\times 3$ cho ảnh đen trắng. Các chi tiết đều ở xa biên ảnh. Chi tiết nào giữ nguyên? Chọn tất cả.",
+    "en": "Apply a $3 \\times 3$ median filter to a black and white image. Work far from image borders and from the ends of straight edges. Which features stay unchanged? Tick all.",
+    "vi": "Dùng bộ lọc trung vị $3 \\times 3$ cho ảnh đen trắng. Xét xa biên ảnh và xa hai đầu của cạnh thẳng. Chi tiết nào giữ nguyên? Chọn tất cả.",
 }
 RIGHT = [
-    {"en": "a straight edge along a row or column, away from corners", "vi": "một cạnh thẳng song song với hàng hoặc cột, xa các góc"},
-    {"en": "a 45° step edge, white on one side and black on the other", "vi": "một cạnh chéo 45°, một phía trắng và một phía đen"},
+    {"en": "a straight horizontal or vertical edge", "vi": "một cạnh thẳng ngang hoặc dọc"},
+    {"en": "a straight edge at 45°", "vi": "một cạnh thẳng nghiêng 45°"},
 ]
 WRONG = [
     ({"en": "a black 2 × 2 hole in a white region", "vi": "một lỗ đen 2 × 2 trong vùng trắng"}, {"en": "At a black pixel in the hole, five of the nine cells are white.", "vi": "Trong cửa sổ đặt tâm vào một ô đen của lỗ, năm trong chín ô là trắng."}),

@@ -1,49 +1,50 @@
-"""Merge two labels' tight bounding boxes."""
-KIND = "choice"
+"""Choose two coordinates of the tight box enclosing two merged labels."""
+KIND = "multi"
 SECONDS = 20
 SEED = "region-stats/one-extra-pixel"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
     x, y = rng.integers(0, 5, size=2).tolist()
-    a, b = [x, y + 1, x + 2, y + 3], [x + 1, y, x + 3, y + 2]
+    a, b = [x, y + 1, x + 2, y + 4], [x + 1, y, x + 3, y + 3]
+    if rng.integers(2):
+        a, b = [a[0], b[1], a[2], b[3]], [b[0], a[1], b[2], a[3]]
     if rng.integers(2):
         a, b = b, a
-    box = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
-    return {"a": a, "b": b, "box": box, "overlap": [x + 1, y + 1, x + 2, y + 2],
-            "wrong_low": [*a[:2], *box[2:]], "wrong_high": [*box[:2], *b[2:]]}
+    bounds = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
+    i, j = rng.choice(4, size=2, replace=False).tolist()
+    return {"a": a, "b": b, "i": i, "j": j, "bounds": bounds,
+            "names": ["x_0", "y_0", "x_1", "y_1"], "other_i": a[i] + b[i] - bounds[i],
+            "other_j": a[j] + b[j] - bounds[j]}
 
 
 def check(p):
-    from itertools import product
+    import numpy as np
 
-    def pixels(box):
-        x0, y0, x1, y1 = box
-        return set(product(range(x0, x1 + 1), range(y0, y1 + 1)))
-
-    both = pixels(p["a"]) | pixels(p["b"])
-    options = [p["box"], p["overlap"], p["wrong_low"], p["wrong_high"]]
-    assert [box for box in options if pixels(box) >= both] == [p["box"]]
-    assert pixels(p["overlap"]) == pixels(p["a"]) & pixels(p["b"])
+    mask = np.zeros((10, 10), dtype=bool)
+    for x0, y0, x1, y1 in (p["a"], p["b"]):
+        mask[y0:y1 + 1, x0:x1 + 1] = True
+    y, x = np.nonzero(mask)
+    assert [x.min(), y.min(), x.max(), y.max()] == p["bounds"]
+    for name in ("i", "j"):
+        assert p["other_" + name] != p["bounds"][p[name]]
 
 
 ASK = {
-    "en": "Two regions have tight boxes $[{{ a | join(', ') }}]$ and $[{{ b | join(', ') }}]$. Merge the regions. What is the new tight box? Use $[x_0,y_0,x_1,y_1]$ with both ends included.",
-    "vi": "Hai vùng có hộp bao sát lần lượt là $[{{ a | join(', ') }}]$ và $[{{ b | join(', ') }}]$. Gộp hai vùng lại thì hộp bao sát mới là gì? Dùng $[x_0,y_0,x_1,y_1]$, tính cả hai đầu.",
+    "en": "Merge two regions whose tight boxes are $[{{ a | join(', ') }}]$ and $[{{ b | join(', ') }}]$. Which two statements about their new tight box are true? Use inclusive $[x_0,y_0,x_1,y_1]$.",
+    "vi": "Gộp hai vùng có hộp bao sát $[{{ a | join(', ') }}]$ và $[{{ b | join(', ') }}]$. Hai nhận xét nào về hộp bao sát mới là đúng? Dùng $[x_0,y_0,x_1,y_1]$, tính cả hai đầu.",
 }
-RIGHT = "$[{{ box | join(', ') }}]$"
+RIGHT = ["${{ names[i] }}={{ bounds[i] }}$", "${{ names[j] }}={{ bounds[j] }}$"]
 WRONG = [
-    ("$[{{ overlap | join(', ') }}]$", {"en": "This gives only the overlap of the two boxes.", "vi": "Đây chỉ là phần giao của hai hộp."}),
-    ("$[{{ wrong_low | join(', ') }}]$", {"en": "Keeping the first top-left corner clips part of the second region.", "vi": "Giữ góc trên bên trái của hộp thứ nhất sẽ cắt mất một phần vùng thứ hai."}),
-    ("$[{{ wrong_high | join(', ') }}]$", {"en": "Keeping the second bottom-right corner clips part of the first region.", "vi": "Giữ góc dưới bên phải của hộp thứ hai sẽ cắt mất một phần vùng thứ nhất."}),
+    ("${{ names[i] }}={{ other_i }}$", {"en": "This edge would cut into one of the two regions.", "vi": "Biên này sẽ cắt mất một phần của một trong hai vùng."}),
+    ("${{ names[j] }}={{ other_j }}$", {"en": "This edge would cut into one of the two regions.", "vi": "Biên này sẽ cắt mất một phần của một trong hai vùng."}),
 ]
 WHY = {
-    "en": "Take the smaller left and top bounds and the larger right and bottom bounds. That gives $[{{ box | join(', ') }}]$.",
-    "vi": "Lấy biên trái và biên trên nhỏ hơn, rồi lấy biên phải và biên dưới lớn hơn. Ta được $[{{ box | join(', ') }}]$.",
+    "en": "The outer edges are the smaller starting coordinates and the larger ending coordinates. The box is $[{{ bounds | join(', ') }}]$.",
+    "vi": "Lấy tọa độ bắt đầu nhỏ hơn và tọa độ kết thúc lớn hơn trên mỗi trục. Hộp bao là $[{{ bounds | join(', ') }}]$.",
 }
-
-
 HINTS = [
-    {"en": "The outer edges of the two boxes.", "vi": "Các biên ngoài cùng của hai hộp."},
+    {"en": "Which edge encloses both regions?", "vi": "Biên nào bao được cả hai vùng?"},
 ]

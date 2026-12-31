@@ -2,6 +2,7 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 EXPRESSIONS = [
     ("a.T[:, :, None]", "b.T[:, None, :]"),

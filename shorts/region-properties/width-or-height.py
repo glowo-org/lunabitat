@@ -1,47 +1,47 @@
-"""Find the box bound that clips a region."""
-KIND = "choice"
+"""Measure the inclusive width or height of a region's tight box."""
+KIND = "number"
 SECONDS = 20
 SEED = "region-stats/width-or-height"
 COMPOSER = "GPT-6.2 Sol"
-BOUNDS = ["x_0", "y_0", "x_1", "y_1"]
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    x, y = rng.choice(range(1, 6), 2, replace=False).tolist()
-    points = [(x, y), (x + 1, y), (x + 1, y + 1), (x + 1, y + 2), (x + 2, y + 1)]
-    tight = [x, y, x + 2, y + 2]
-    box = tight.copy()
-    bad = int(rng.integers(4))
-    box[bad] += 1 if bad < 2 else -1
-    return {"points": points, "coords": ", ".join(f"({a},{b})" for a, b in points),
-            "box": box, "tight": tight, "right": BOUNDS[bad], "wrong": BOUNDS[:bad] + BOUNDS[bad + 1:]}
+    x, y = rng.integers(1, 6, size=2).tolist()
+    w, h = rng.choice([2, 3, 4], 2, replace=False).tolist()
+    points = [(x, y + j) for j in range(1, h)] + [(x + i, y) for i in range(w)]
+    rng.shuffle(points)
+    axis = int(rng.integers(2))
+    lo, size = (x, w) if axis == 0 else (y, h)
+    return {"points": points,
+            "axis": axis, "lo": lo, "hi": lo + size - 1, "answer": size, "exclusive": size - 1}
 
 
 def check(p):
-    xs, ys = zip(*p["points"])
-    tight = [min(xs), min(ys), max(xs), max(ys)]
-    assert tight == p["tight"]
-    assert [b for b, a, z in zip(BOUNDS, p["box"], tight) if a != z] == [p["right"]]
+    import numpy as np
+
+    grid = np.zeros((10, 10), dtype=bool)
+    for x, y in p["points"]:
+        grid[y, x] = True
+    rows, cols = np.where(grid)
+    a = (cols, rows)[p["axis"]]
+    assert (a.min(), a.max()) == (p["lo"], p["hi"])
+    assert len(range(a.min(), a.max() + 1)) == p["answer"]
+    assert a.max() - a.min() == p["exclusive"]
 
 
 ASK = {
-    "en": "The pixels of a label have coordinates $(x,y)$ at ${{ coords }}$. The proposed box $[x_0,y_0,x_1,y_1]=[{{ box | join(', ') }}]$ misses part of the label. Both ends are included. Which bound needs fixing?",
-    "vi": "Các điểm ảnh của một nhãn có tọa độ $(x,y)$ tại ${{ coords }}$. Hộp bao đề xuất $[x_0,y_0,x_1,y_1]=[{{ box | join(', ') }}]$ bỏ sót một phần nhãn. Hộp tính cả hai đầu. Cần sửa biên nào?",
+    "en": "A label's pixels are at column–row coordinates {% for x, y in points %}$({{ x }},{{ y }})${{ ', ' if not loop.last }}{% endfor %}. How many {{ 'columns' if axis == 0 else 'rows' }} does its tight bounding box span?",
+    "vi": "Các điểm ảnh của một nhãn có tọa độ (cột, hàng) là {% for x, y in points %}$({{ x }},{{ y }})${{ ', ' if not loop.last }}{% endfor %}. Hộp bao sát nhãn chiếm bao nhiêu {{ 'cột' if axis == 0 else 'hàng' }}?",
 }
-RIGHT = "${{ right }}$"
-WRONG = [
-    ("${{ wrong[" + str(i) + "] }}$", {
-        "en": "This bound already matches the corresponding extreme of the label.",
-        "vi": "Biên này đã trùng với tọa độ ngoài cùng tương ứng của nhãn.",
-    })
-    for i in range(3)
+ANSWER = "answer"
+SLIPS = [
+    ("exclusive", {"en": "That is the difference between the two extreme indices. Both endpoint pixels belong to the box.", "vi": "Đó là hiệu giữa hai chỉ số ngoài cùng. Hộp bao tính cả hai đầu."}),
 ]
 WHY = {
-    "en": "The tight box is $[{{ tight | join(', ') }}]$. Only ${{ right }}$ differs from the proposed box.",
-    "vi": "Hộp bao sát nhãn là $[{{ tight | join(', ') }}]$. Chỉ biên ${{ right }}$ khác hộp đề xuất.",
+    "en": "The bounding box covers indices {{ lo }} through {{ hi }} on that axis, including both ends. That makes {{ answer }}.",
+    "vi": "Trên trục đó, hộp bao đi từ chỉ số {{ lo }} đến {{ hi }}, tính cả hai đầu. Vậy có {{ answer }}.",
 }
-
-
 HINTS = [
-    {"en": "Which pixel falls outside the box?", "vi": "Điểm ảnh nào nằm ngoài hộp?"},
+    {"en": "The first and last occupied indices.", "vi": "Chỉ số đầu và cuối có điểm ảnh mang nhãn đó."},
 ]

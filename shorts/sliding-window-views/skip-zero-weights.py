@@ -3,6 +3,7 @@ KIND = "multi"
 SECONDS = 20
 SEED = "shifted-slices/skip-zero-weights"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 SLICES = ["I[:-2, :-2]", "I[:-2, 2:]", "I[2:, :-2]", "I[2:, 2:]"]
 

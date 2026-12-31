@@ -3,18 +3,20 @@ KIND = "choice"
 SECONDS = 20
 SEED = "region-stats/box-from-label-map"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
     label = int(rng.integers(1, 3))
     x, y = rng.integers(0, 2, size=2).tolist()
-    edge = x + 2 if rng.integers(2) else x
+    right = bool(rng.integers(2))
+    edge = x + 2 if right else x
     grid = [[0] * 4 for _ in range(4)]
     grid[y][edge] = label
-    grid[y + 1][x:x + 3] = [label] * 3
+    grid[y + 1][x + int(not right):x + 3 - int(right)] = [label] * 2
     grid[y + 2][x + 1] = 3 - label
     return {"grid": grid, "label": label, "box": [x, y, x + 2, y + 1],
-            "all": [x, y, x + 2, y + 2], "last": [x, y + 1, x + 2, y + 1]}
+            "all": [x, y, x + 2, y + 2], "last": [x + int(not right), y + 1, x + 2 - int(right), y + 1]}
 
 
 def check(p):
@@ -36,7 +38,7 @@ ASK = {
 RIGHT = "$[{{ box | join(', ') }}]$"
 WRONG = [
     ("$[{{ all | join(', ') }}]$", {"en": "This extends the box down to include the other label.", "vi": "Hộp này kéo dài xuống để chứa cả nhãn kia."}),
-    ("$[{{ last | join(', ') }}]$", {"en": "This skips the first row containing the target label.", "vi": "Hộp này bỏ sót hàng đầu tiên có nhãn cần tìm."}),
+    ("$[{{ last | join(', ') }}]$", {"en": "This uses only the lower row of the target label.", "vi": "Hộp này chỉ tính hàng dưới của nhãn cần tìm."}),
 ]
 WHY = {
     "en": "Label {{ label }} spans columns {{ box[0] }} through {{ box[2] }} and rows {{ box[1] }} through {{ box[3] }}. Those four extremes set the box.",

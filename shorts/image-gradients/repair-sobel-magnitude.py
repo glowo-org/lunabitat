@@ -2,12 +2,13 @@
 KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 POSITIONS = {
     (0, 1): ("top middle", "giữa hàng trên"),
     (2, 1): ("bottom middle", "giữa hàng dưới"),
-    (1, 0): ("middle left", "giữa hàng, bên trái"),
-    (1, 2): ("middle right", "giữa hàng, bên phải"),
+    (1, 0): ("middle left", "bên trái của hàng giữa"),
+    (1, 2): ("middle right", "bên phải của hàng giữa"),
     (0, 0): ("top left", "góc trên bên trái"),
     (2, 2): ("bottom right", "góc dưới bên phải"),
     (1, 1): ("centre", "ô chính giữa"),
@@ -42,7 +43,7 @@ def check(p):
 
 ASK = {
     "en": "All pixels in a 3 × 3 patch have the same brightness. Increase just one pixel by 1. Which edit increases the Sobel gradient magnitude at the centre while leaving ${{ component }}$ unchanged?",
-    "vi": "Mọi điểm ảnh trong một ô ảnh 3 × 3 có cùng độ sáng. Tăng đúng một điểm ảnh thêm 1. Chọn điểm nào để độ lớn gradient Sobel ở tâm tăng, còn ${{ component }}$ giữ nguyên?",
+    "vi": "Các điểm ảnh trong một vùng 3 × 3 có cùng độ sáng. Tăng độ sáng của đúng một điểm ảnh thêm 1. Chọn điểm nào để độ lớn gradient Sobel ở tâm tăng, còn ${{ component }}$ giữ nguyên?",
 }
 RIGHT = {"en": "{{ en[0] }}", "vi": "{{ vi[0] }}"}
 WRONG = [
@@ -61,5 +62,5 @@ WHY = {
 
 HINTS = [
     {"en": "The weights in the ${{ component }}$ kernel.", "vi": "Các trọng số trong kernel của ${{ component }}$."},
-    {"en": "The other kernel at the same pixel.", "vi": "Kernel còn lại tại cùng điểm ảnh."},
+    {"en": "Compare the two weights at one pixel.", "vi": "So hai trọng số tại cùng một điểm ảnh."},
 ]

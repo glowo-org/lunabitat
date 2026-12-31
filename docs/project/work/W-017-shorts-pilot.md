@@ -2,11 +2,11 @@
 id: W-017
 kind: work
 title: Short questions (F-012), the bank goes on growing
-summary: 325 questions on 42 skills. The first Codex batch adds 32. Check older questions against D-034 before expanding further.
+summary: 325 questions across 42 skills. The 116 questions flagged by the D-034 audit have been revised and independently reviewed. IS-005 is resolved locally.
 level: tech
 status: active
 links: [F-012, M-009, F-005, D-017, D-021, W-026]
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 **Goal**: F-012 option A. Serves F-005. Rules and who does what: `shorts/README.md`; format: `judge/shorts.py`; prompts: `problems/briefs/shorts-*.md`; page `/shorts`, proof sheet `/dev/shorts`; memory rules M-009.
 
@@ -14,7 +14,9 @@ updated: 2026-12-30
 
 **PR #76** (2026-12-30): first Codex batch in `data/drafts/shorts-codex-1/`, eight new questions each on image-gradients, local-statistics, interpolation and image-pyramids. Preserve the ten existing questions and use the existing concept and summaries. Branch `codex/shorts-1`. Review and independent reread complete, including the two D-034 checks. The new content passed verify-shorts, rendering and answer checks. See IS-005 for issues with pre-existing explanations. Read `agents.txt` for the checks and reports.
 
-**D-034 review complete** (2026-12-30): 293 pre-PR questions, all 42 skills. One blind Vietnamese version each and 2,846 saved versions compared with source. Two Markdown figure names gave clues on the blind sheet. Use neutral figure references next time. Recommendations: 177 keep, 86 rewrite only, 16 retag only, 14 both. See `data/drafts/shorts-recall-1/agents.txt`, `audit.tsv` and `ket-qua-soat-293.md`. No changes to existing questions, tags or memory. Owner approved revisions, IS-005 and independent review on 2026-12-30. Work in progress in `data/drafts/shorts-fix-1/`.
+**D-034 review complete** (2026-12-30): 293 pre-PR questions, all 42 skills. One blind Vietnamese version each and 2,846 saved versions compared with source. Two Markdown figure names gave clues on the blind sheet. Use neutral figure references next time. Recommendations: 177 keep, 86 rewrite only, 16 retag only, 14 both. See `data/drafts/shorts-recall-1/agents.txt`, `audit.tsv` and `ket-qua-soat-293.md`. The owner approved revisions, IS-005 and independent review on 2026-12-30.
+
+**Revisions completed locally** (2026-12-31): 116 questions fixed in three independently reviewed groups. The IDs, main skills and SEED values are preserved. Thirty questions have updated ALSO lists. Twenty-five changed format and 18 now have fewer variants. IS-005 corrected four explanations and two widgets. Checks covered 325 questions, 94 concepts, 11,000 extra generator inputs, 2,328 bilingual renders, 11,078 grading checks and 512 answers via the built dev app. Static layout passed at 360 and 680 px. The two widgets were exercised in a browser fixture. Full interactive Shorts navigation was unavailable. See `data/drafts/shorts-fix-1/agents.txt`. IS-006 covers the effect of changing questions on Submissions review.
 
 **Owner feedback** (2026-12-30, D-034): check `region-properties/width-or-height`, `vectorized-conditionals/first-max-branch`, and the original `image-pyramids` questions. A reader can answer by counting, or use the rule stated in the question. A mixed item gives credit to every skill. The owner approved both checks in the review and reread briefs. Keep the author guide and M-009 unchanged.
 

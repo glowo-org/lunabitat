@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 25
 SEED = "shifted-slices/zero-border-bands"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -32,8 +33,8 @@ def check(p):
 
 
 ASK = {
-    "en": "Make a shifted slice of `I` with the same shape as `I`. At `[y, x]` read `I[y + ({{ dy }}), x + ({{ dx }})]`, or 0 if outside. Which crop and pad expression works? `np.pad` here pads with zeros.",
-    "vi": "Tạo lát cắt lệch có cùng kích thước với ảnh `I`. Tại `[y, x]`, đọc `I[y + ({{ dy }}), x + ({{ dx }})]`, hoặc lấy 0 nếu ra ngoài ảnh. Biểu thức cắt và đệm nào đúng? Ở đây `np.pad` đệm bằng số 0.",
+    "en": "Shift image `I` of shape `(4, 5)` without changing its shape. At `[y, x]` read `I[y + ({{ dy }}), x + ({{ dx }})]`, or 0 if outside. Which crop and pad expression works? `np.pad` here pads with zeros.",
+    "vi": "Dịch ảnh `I` kích thước `(4, 5)` mà giữ nguyên kích thước. Tại `[y, x]`, đọc `I[y + ({{ dy }}), x + ({{ dx }})]`, hoặc lấy 0 nếu ra ngoài ảnh. Biểu thức cắt và đệm nào đúng? Ở đây `np.pad` đệm bằng số 0.",
 }
 RIGHT = "`{{ right }}`"
 WRONG = [

@@ -3,6 +3,7 @@ KIND = "line"
 SECONDS = 25
 SEED = "region-stats/box-update-line"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 LINES_OF_CODE = [
     "np.minimum.at(x0, ids, x)", "np.minimum.at(y0, ids, y)",
@@ -51,8 +52,8 @@ def check(p):
 
 
 ASK = {
-    "en": "An image has several regions. For each region `k`, this code finds the bounding box: columns `x0[k]` to `x1[k]`, rows `y0[k]` to `y1[k]`. Pixel `i` is at column `x[i]`, row `y[i]`, in region `ids[i]`. Which line is wrong?",
-    "vi": "Ảnh có nhiều vùng. Với mỗi vùng `k`, đoạn mã này tìm hộp bao: từ cột `x0[k]` đến cột `x1[k]`, từ hàng `y0[k]` đến hàng `y1[k]`. Điểm ảnh thứ `i` nằm ở cột `x[i]`, hàng `y[i]`, thuộc vùng `ids[i]`. Dòng nào sai?",
+    "en": "An image has several regions. For each region `k`, the code should find the tight bounding box: columns `x0[k]` to `x1[k]`, rows `y0[k]` to `y1[k]`. Pixel `i` is at column `x[i]`, row `y[i]`, in region `ids[i]`. Which line is wrong?",
+    "vi": "Ảnh có nhiều vùng. Với mỗi vùng `k`, đoạn mã cần tìm hộp bao sát: từ cột `x0[k]` đến cột `x1[k]`, từ hàng `y0[k]` đến hàng `y1[k]`. Điểm ảnh thứ `i` nằm ở cột `x[i]`, hàng `y[i]`, thuộc vùng `ids[i]`. Dòng nào sai?",
 }
 LINES = ["`{{ lines[" + str(i) + "] }}`" for i in range(4)]
 BAD = "bad"

@@ -3,6 +3,7 @@ KIND = "multi"
 SECONDS = 25
 SEED = "scatter-add/start-column-extrema"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -31,8 +32,8 @@ def check(p):
 
 
 ASK = {
-    "en": "An image has {{ width }} columns, numbered from 0, and every label occurs in it. `minimum.at` and `maximum.at` collect the smallest and the largest column of each label. Which starting values work for every label? Tick all.",
-    "vi": "Ảnh có {{ width }} cột, đánh số từ 0, và nhãn nào cũng xuất hiện trong ảnh. `minimum.at` và `maximum.at` tìm cột nhỏ nhất và cột lớn nhất của từng nhãn. Giá trị khởi tạo nào cho kết quả đúng với mọi nhãn? Chọn tất cả.",
+    "en": "An image has {{ width }} columns, numbered from 0, and every label occurs in it. `minimum.at` and `maximum.at` collect the smallest and the largest column of each label. Which starting values work for any such image? Tick all.",
+    "vi": "Ảnh có {{ width }} cột, đánh số từ 0, và nhãn nào cũng xuất hiện trong ảnh. `minimum.at` và `maximum.at` tìm cột nhỏ nhất và cột lớn nhất của từng nhãn. Giá trị khởi tạo nào cho kết quả đúng với mọi ảnh như vậy? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "Start each minimum at {{ low }}.", "vi": "Khởi tạo mỗi giá trị nhỏ nhất bằng {{ low }}."},

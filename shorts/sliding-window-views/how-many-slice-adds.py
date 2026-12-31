@@ -1,17 +1,20 @@
-"""Size the running sum for shifted slices over valid strided windows."""
-KIND = "choice"
-SECONDS = 25
+"""Find the accumulator axis length for aligned slices at non-unit stride."""
+KIND = "number"
+SECONDS = 20
 SEED = "shifted-slices/how-many-slice-adds"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    s = int(rng.integers(2, 4))
-    h, w = rng.choice([6, 8, 10], 2, replace=False).tolist()
-    k = 3
-    shape = ((h - k) // s + 1, (w - k) // s + 1)
-    return {"h": h, "w": w, "s": s, "shape": shape,
-            "unit": (h - k + 1, w - k + 1), "taps": (k, k, *shape)}
+    side = int(rng.choice([3, 4]))
+    stride = int(rng.choice([2, 3]))
+    h, w = rng.choice([9, 11, 13, 14], 2, replace=False).tolist()
+    axis = int(rng.integers(2))
+    dim = (h, w)[axis]
+    return {"side": side, "s": stride, "h": h, "w": w, "axis": axis,
+            "last": dim - side, "answer": (dim - side) // stride + 1,
+            "unit": dim - side + 1, "forgot_first": (dim - side) // stride}
 
 
 def check(p):
@@ -19,36 +22,26 @@ def check(p):
     from numpy.lib.stride_tricks import sliding_window_view
 
     image = np.arange(p["h"] * p["w"]).reshape(p["h"], p["w"])
-    windows = sliding_window_view(image, (3, 3))[::p["s"], ::p["s"]]
-    expected = windows.sum(axis=(2, 3))
-    assert p["shape"] == list(expected.shape)
-    assert all(p[name] != list(expected.shape) for name in ("unit", "taps"))
-
-    h, w = p["shape"]
-    s = p["s"]
-    acc = np.zeros(p["shape"], dtype=int)
-    for y, x in np.ndindex(3, 3):
-        acc += image[y:y + s * h:s, x:x + s * w:s]
-    assert np.array_equal(acc, expected)
+    s, k = p["s"], p["side"]
+    view = sliding_window_view(image, (k, k))
+    totals = view[::s, ::s].sum(axis=(-2, -1))
+    assert (totals.shape[p["axis"]], view.shape[p["axis"]]) == (p["answer"], p["unit"])
+    assert len(range(s, p["last"] + 1, s)) == p["forgot_first"]
 
 
 ASK = {
-    "en": "Sum each full 3 × 3 window of a {{ h }} × {{ w }} image with stride {{ s }}. The loop adds one slice to `acc` for each offset inside the window. What shape should `acc` have to hold the sums?",
-    "vi": "Tính tổng cho từng cửa sổ 3 × 3 nằm trọn trong ảnh {{ h }} × {{ w }}, với bước trượt {{ s }}. Đoạn mã lặp qua các vị trí bên trong cửa sổ, mỗi lượt cộng một lát cắt vào `acc`. `acc` cần có kích thước nào để khi vòng lặp kết thúc, nó chính là kết quả?",
+    "en": "Sum each full {{ side }} × {{ side }} window of a {{ h }}-row, {{ w }}-column image with stride {{ s }}. Each offset adds one shifted slice to the accumulator `acc`. How many {{ 'rows' if axis == 0 else 'columns' }} does `acc` need?",
+    "vi": "Tính tổng từng cửa sổ {{ side }} × {{ side }} nằm trọn trong ảnh {{ h }} hàng, {{ w }} cột, với bước trượt {{ s }}. Mỗi vị trí trong cửa sổ góp một lát cắt vào `acc`. `acc` cần bao nhiêu {{ 'hàng' if axis == 0 else 'cột' }}?",
 }
-RIGHT = "`({{ shape | join(', ') }})`"
-WRONG = [
-    ("`({{ unit | join(', ') }})`", {"en": "This gives each start a slot as if the stride were 1.", "vi": "Cách này dành một ô cho mỗi vị trí bắt đầu như khi bước trượt bằng 1."}),
-    ("`({{ taps | join(', ') }})`", {"en": "This saves a separate slice for every position inside a window. A running sum combines them as it goes.", "vi": "Cách này dành một lát cắt riêng cho từng vị trí trong cửa sổ. Mảng tổng gộp chúng ngay sau mỗi lượt."}),
-    ("`({{ h }}, {{ w }})`", {"en": "This gives each input pixel a slot even where no window starts.", "vi": "Cách này dành một ô cho mỗi điểm ảnh đầu vào, kể cả chỗ không có cửa sổ bắt đầu."}),
+ANSWER = "answer"
+SLIPS = [
+    ("unit", {"en": "That counts starts at stride 1.", "vi": "Đó là số vị trí bắt đầu với bước trượt 1."}),
+    ("forgot_first", {"en": "Count the window starting at 0 too.", "vi": "Tính cả cửa sổ bắt đầu ở chỉ số 0."}),
 ]
 WHY = {
-    "en": "At each offset the slice has one value per window start. The full windows at stride {{ s }} give a grid of shape `({{ shape | join(', ') }})`, so the sum has that shape too.",
-    "vi": "Ở mỗi vị trí trong cửa sổ, lát cắt có một giá trị cho mỗi cửa sổ. Với bước trượt {{ s }}, các cửa sổ trọn vẹn tạo thành lưới `({{ shape | join(', ') }})`, nên mảng tổng cũng có kích thước đó.",
+    "en": "Starts on that axis go from 0 in steps of {{ s }}, up to {{ last }}. There are {{ answer }} such starts, with one accumulator slot per start.",
+    "vi": "Trên trục đó, cửa sổ bắt đầu ở chỉ số 0 rồi dịch từng bước {{ s }}, không vượt quá {{ last }}. Có {{ answer }} vị trí bắt đầu, mỗi vị trí ứng với một ô trong mảng cộng dồn.",
 }
-
-
 HINTS = [
-    {"en": "What does one entry of `acc` hold?", "vi": "Mỗi ô của `acc` chứa gì?"},
-    {"en": "Window starts at stride {{ s }}.", "vi": "Các vị trí đặt cửa sổ với bước trượt {{ s }}."},
+    {"en": "The last start that still fits.", "vi": "Vị trí bắt đầu xa nhất mà cửa sổ vẫn nằm trọn."},
 ]

@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 20
 SEED = "integral-image/rectangle-sum"
 COMPOSER = "Opus 5.5"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -24,8 +25,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The integral image $S$ has an extra zero row on top and an extra zero column on the left. Here $S[y_1, x_1] = {{ br }}$, $S[y_0, x_1] = {{ tr }}$, $S[y_1, x_0] = {{ bl }}$ and $S[y_0, x_0] = {{ tl }}$. What is the sum of `image[y0:y1, x0:x1]`?",
-    "vi": "Ảnh tích phân $S$ có thêm một hàng 0 ở trên cùng và một cột 0 ở bên trái. Biết $S[y_1, x_1] = {{ br }}$, $S[y_0, x_1] = {{ tr }}$, $S[y_1, x_0] = {{ bl }}$ và $S[y_0, x_0] = {{ tl }}$. Tổng của `image[y0:y1, x0:x1]` là bao nhiêu?",
+    "en": "$S$ is the integral image of `image`, with an extra zero row on top and an extra zero column on the left. Here $S[y_1, x_1] = {{ br }}$, $S[y_0, x_1] = {{ tr }}$, $S[y_1, x_0] = {{ bl }}$ and $S[y_0, x_0] = {{ tl }}$. What is the sum of `image[y0:y1, x0:x1]`?",
+    "vi": "$S$ là ảnh tích phân của `image`, có thêm một hàng 0 ở trên cùng và một cột 0 ở bên trái. Biết $S[y_1, x_1] = {{ br }}$, $S[y_0, x_1] = {{ tr }}$, $S[y_1, x_0] = {{ bl }}$ và $S[y_0, x_0] = {{ tl }}$. Tổng của `image[y0:y1, x0:x1]` là bao nhiêu?",
 }
 ANSWER = "answer"
 SLIPS = [

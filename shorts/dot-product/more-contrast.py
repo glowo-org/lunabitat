@@ -2,6 +2,7 @@
 KIND = "multi"
 SECONDS = 30
 COMPOSER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 COUNT = 10
 
 
@@ -45,6 +46,6 @@ WHY = {
 
 
 HINTS = [
-    {"en": "Where does the factor {{ k | num }} appear?", "vi": "Hệ số {{ k | num }} xuất hiện ở đâu?"},
-    {"en": "Factors in a product, a difference, and a ratio.", "vi": "Hệ số trong tích, hiệu và tỉ số."},
+    {"en": "Length and direction after scaling.", "vi": "Độ dài và hướng sau khi nhân hệ số."},
+    {"en": "How many factors reach each expression?", "vi": "Mỗi biểu thức nhận mấy lần hệ số?"},
 ]
