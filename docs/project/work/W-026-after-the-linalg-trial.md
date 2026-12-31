@@ -9,7 +9,7 @@ links: [W-017, W-029, D-024, D-028, D-029, D-030, F-004]
 updated: 2026-12-31
 ---
 **Now** (2026-12-31; written anew before every compaction, `PROJECT.md` says how)
-- **Shorts revisions** on `codex/shorts-recall-audit`: all 116 revisions and hints independently reviewed and checked. IS-005 resolved. Reports and test results in `data/drafts/shorts-fix-1/agents.txt`. Await owner approval before push. Flag IS-006 before publishing.
+- **Shorts revisions** on `codex/shorts-recall-audit`: all 116 revisions and hints independently reviewed and checked. IS-005 resolved. Reports and test results in `data/drafts/shorts-fix-1/agents.txt`. The owner authorized pushing this branch and opening a PR against main. It is based on PR #76, which was still open when checked. Include IS-006 in the PR description.
 - **D-034 accepted**: check recall for every credited skill and avoid giving away the tested rule in Shorts. Both lines approved in the review and reread briefs. Memory scoring unchanged.
 - **Codex agents** (owner, 2026-12-30): use the Codex assignments in `problems/briefs/README.md`. GPT-6.3 Astra high for ideas, GPT-6.2 Sol high for concepts, See why, blind solving and hint writing, GPT-6.2 Sol xhigh for everything else including all reviews.
 - **Approved** (2026-12-29): support Codex alongside Claude Code in Wayfold and Lunabitat. Keep approved prompts and Claude Code assignments unchanged. Work on `codex/wayfold-integration`, separate from PR #74 for the four exercises. The owner merges after CI passes.
