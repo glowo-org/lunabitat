@@ -2,6 +2,7 @@
 KIND = "line"
 SECONDS = 30
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 RIGHT_CODE = [
     "y, x = np.nonzero(mask)",
@@ -51,10 +52,13 @@ ASK = {
 }
 LINES = ["`{{ lines[%d] }}`" % k for k in range(5)]
 BAD = "bad"
-WHY = {"en": "It should be `{{ fixed }}`. {{ en }}", "vi": "Dòng đúng là `{{ fixed }}`. {{ vi }}"}
+WHY = {
+    'en': 'It should be `{{ fixed }}`. {{ en }}',
+    'vi': 'Dòng đúng là `{{ fixed }}`. {{ vi }}',
+}
 
 
 HINTS = [
-    {"en": "From the centroid to the angle.", "vi": "Từ trọng tâm đến góc của trục dài."},
-    {"en": "Try a tilted bar away from the origin.", "vi": "Thử một thanh nghiêng nằm xa gốc toạ độ."},
+    {"en": "Does moving the whole shape change the angle?", "vi": "Dời cả hình thì góc trục dài có đổi không?"},
+    {"en": "Try a translated, tilted bar with unequal horizontal and vertical spread.", "vi": "Thử dời một thanh nghiêng có độ trải ngang và dọc khác nhau."},
 ]

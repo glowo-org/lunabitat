@@ -1,53 +1,56 @@
-"""Track an edited entry shared by two windows with different maxima."""
-KIND = "choice"
+"""Which single-value edits are hidden by a max-pooled window."""
+KIND = "multi"
 SECONDS = 20
+COUNT = 10
 SEED = "pooling/edits-with-same-maximum"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    middle = int(rng.integers(2, 7))
-    edges = rng.permutation([middle - 1, middle + 1]).tolist()
-    affected = edges.index(middle - 1)
-    return {"row": [edges[0], middle, edges[1]], "new": middle - 2,
-            "right": "AB"[affected], "wrong": "AB"[1 - affected], "high": middle + 1}
+    peak = int(rng.integers(4, 10))
+    base = [peak, peak - 1, peak - 2, peak - 3]
+    tie, lower, raise_past = rng.permutation(base[1:]).tolist()
+    flat = rng.permutation(base).tolist()
+    return {"tile": [flat[:2], flat[2:]], "peak": peak,
+            "keep": [[tie, peak], [lower, lower - 1]],
+            "change": [[raise_past, peak + 1], [peak, peak - 1]]}
 
 
 def check(p):
     import numpy as np
 
-    before = np.array([p["row"], [0, 0, 0]])
-    after = before.copy()
-    after[0, 1] = p["new"]
-    windows = np.lib.stride_tricks.sliding_window_view
-    changed = windows(before, (2, 2)).max(axis=(-1, -2)) != windows(after, (2, 2)).max(axis=(-1, -2))
-    assert [name for name, flag in zip("AB", changed[0]) if flag] == [p["right"]]
-    assert [name for name, flag in zip("AB", changed[0]) if not flag] == [p["wrong"]]
+    window = np.array(p["tile"])
+
+    def pooled(pair):
+        old, new = pair
+        edited = np.where(window == old, new, window)
+        return int(edited.max())
+
+    assert all(pooled(pair) == p["peak"] for pair in p["keep"])
+    assert [pooled(pair) for pair in p["change"]] == [p["peak"] + 1, p["peak"] - 1]
 
 
 ASK = {
-    "en": "Max pool $ {{ [row, [0, 0, 0]] | tex }}$ with 2 × 2 windows and stride 1. Call the outputs A and B, from left to right. Change the top middle entry to {{ new }}. Which outputs change?",
-    "vi": "Áp dụng max pooling cho $ {{ [row, [0, 0, 0]] | tex }}$ với cửa sổ 2 × 2 và bước 1. Gọi hai ô đầu ra lần lượt từ trái sang phải là A và B. Đổi ô giữa hàng trên thành {{ new }}. Ô đầu ra nào đổi giá trị?",
+    "en": "Max pooling takes this entire window ${{ tile | tex }}$. Which edits leave the output unchanged? Try each edit on the original window. Tick all.",
+    "vi": "Max pooling dùng trọn cửa sổ ${{ tile | tex }}$. Thay đổi nào giữ nguyên kết quả? Xét từng thay đổi trên cửa sổ ban đầu. Chọn tất cả.",
 }
-RIGHT = {"en": "Only {{ right }}", "vi": "Chỉ {{ right }}"}
+RIGHT = [
+    {"en": "Replace {{ keep[0][0] }} with {{ keep[0][1] }}.", "vi": "Thay {{ keep[0][0] }} bằng {{ keep[0][1] }}."},
+    {"en": "Replace {{ keep[1][0] }} with {{ keep[1][1] }}.", "vi": "Thay {{ keep[1][0] }} bằng {{ keep[1][1] }}."},
+]
 WRONG = [
-    ({"en": "Only {{ wrong }}", "vi": "Chỉ {{ wrong }}"},
-     {"en": "{{ wrong }} still sees {{ high }}, the higher value.",
-      "vi": "Cửa sổ của {{ wrong }} vẫn chứa giá trị lớn hơn là {{ high }}."}),
-    ({"en": "Both A and B", "vi": "Cả A và B"},
-     {"en": "Both windows see the edit, but {{ wrong }} keeps {{ high }}.",
-      "vi": "Cả hai cửa sổ chứa ô vừa đổi, nhưng {{ wrong }} vẫn giữ giá trị {{ high }}."}),
-    ({"en": "Neither A nor B", "vi": "Cả A và B đều giữ nguyên"},
-     {"en": "{{ right }} loses the only copy of its previous maximum.",
-      "vi": "Cửa sổ của {{ right }} mất ô duy nhất có giá trị lớn nhất cũ."}),
+    ({"en": "Replace {{ change[0][0] }} with {{ change[0][1] }}.", "vi": "Thay {{ change[0][0] }} bằng {{ change[0][1] }}."},
+     {"en": "The new value {{ change[0][1] }} is higher than the old maximum {{ peak }}.",
+      "vi": "Giá trị mới {{ change[0][1] }} lớn hơn giá trị lớn nhất ban đầu là {{ peak }}."}),
+    ({"en": "Replace {{ change[1][0] }} with {{ change[1][1] }}.", "vi": "Thay {{ change[1][0] }} bằng {{ change[1][1] }}."},
+     {"en": "That lowers the only {{ peak }}. The new maximum is {{ change[1][1] }}.",
+      "vi": "Bạn giảm ô duy nhất có giá trị {{ peak }}. Giá trị lớn nhất mới là {{ change[1][1] }}."}),
 ]
 WHY = {
-    "en": "The middle entry belongs to both windows. It was the maximum only in the window for {{ right }}.",
-    "vi": "Ô ở giữa thuộc cả hai cửa sổ. Giá trị cũ của nó chỉ lớn nhất trong cửa sổ cho ra {{ right }}.",
+    "en": "Replacing {{ keep[0][0] }} with {{ peak }} ties the old maximum. Lowering {{ keep[1][0] }} to {{ keep[1][1] }} also leaves the original {{ peak }} in place.",
+    "vi": "Thay {{ keep[0][0] }} bằng {{ peak }} tạo thêm một ô bằng giá trị lớn nhất cũ. Hạ {{ keep[1][0] }} xuống {{ keep[1][1] }} cũng giữ nguyên ô {{ peak }} ban đầu.",
 }
-
-
 HINTS = [
-    {"en": "Which windows contain the edited entry?", "vi": "Cửa sổ nào chứa ô vừa đổi?"},
-    {"en": "What was each window's maximum before?", "vi": "Trước khi đổi, giá trị lớn nhất của từng cửa sổ là gì?"},
+    {"en": "Which entry sets the output?", "vi": "Ô nào quyết định đầu ra?"},
 ]

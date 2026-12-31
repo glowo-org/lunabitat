@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 25
 SEED = "color-segmentation/safe-thresholds"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):

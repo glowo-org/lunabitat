@@ -2,18 +2,21 @@
 from draw import canvas
 
 KIND = "number"
-SECONDS = 25
+SECONDS = 30
 SEED = "otsu/class-zero-from-bins"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
     low = int(rng.integers(10, 30))
-    counts = [1, int(rng.choice([1, 2])), 4]
-    levels = [low, low + 1, low + 7]
+    case = int(rng.integers(3))
+    counts, offsets = [([3, 3, 1], [0, 3, 7]), ([3, 1, 1], [0, 2, 4]),
+                       ([4, 1, 2], [0, 1, 7])][case]
     if rng.integers(2):
         counts.reverse()
-        levels = [low, low + 6, low + 7]
+        offsets = [offsets[-1] - x for x in reversed(offsets)]
+    levels = [low + x for x in offsets]
     n = sum(counts)
     total = sum(v * c for v, c in zip(levels, counts))
     scores = []
@@ -24,7 +27,8 @@ def make(rng):
     cut = scores.index(max(scores)) + 1
     answer = sum(counts[:cut])
     return {"counts": counts, "levels": levels, "cut": cut, "answer": answer, "high": n - answer,
-            "other": sum(counts[:3 - cut])}
+            "other": sum(counts[:3 - cut]), "threshold": levels[cut - 1],
+            "why_scores": [round(s / n**2, 2) for s in scores]}
 
 
 def check(p):
@@ -59,18 +63,16 @@ ASK = {
 }
 ANSWER = "answer"
 SLIPS = [
-    ("high", {"en": "That is the size of the brighter class.",
-              "vi": "Đó là số điểm ảnh của lớp sáng hơn."}),
-    ("other", {"en": "That cut breaks up the two close levels instead of separating the distant one.",
-               "vi": "Cách chia đó tách hai mức xám nằm gần nhau thay vì tách riêng mức ở xa."}),
+    ("other", {"en": "That uses the other split, with the lower Otsu score.",
+               "vi": "Đó là cách chia còn lại, có điểm Otsu thấp hơn."}),
 ]
 WHY = {
-    "en": "Otsu scores this split higher: it keeps the two nearby gray levels together and isolates the distant one. The first {{ cut }} occupied level{% if cut > 1 %}s{% endif %} contain {{ answer }} pixels.",
-    "vi": "Otsu cho điểm cao hơn khi gộp hai mức xám gần nhau và tách riêng mức ở xa. Lớp tối lấy {{ cut }} mức có điểm ảnh đầu tiên, tổng cộng {{ answer }} điểm.",
+    "en": "The two splits score about {{ why_scores | join(' and ') }}, from left to right. The better split puts levels up to {{ threshold }} in class 0, for {{ answer }} pixels.",
+    "vi": "Điểm Otsu của hai cách chia từ trái sang phải xấp xỉ {{ why_scores | join(' và ') }}. Cách có điểm cao hơn đưa các mức đến {{ threshold }} vào lớp 0, gồm {{ answer }} điểm ảnh.",
 }
 
 
 HINTS = [
-    {"en": "Which split keeps each class more compact?", "vi": "Cách chia nào gom các mức xám trong mỗi lớp sát nhau hơn?"},
-    {"en": "Bar heights on the darker side.", "vi": "Chiều cao các cột phía mức xám thấp."},
+    {"en": "Compare the two splits between occupied levels.", "vi": "So sánh hai cách chia giữa các cột có điểm ảnh."},
+    {"en": "Use class sizes as well as mean separation.", "vi": "Xét số điểm mỗi lớp cùng với độ chênh hai trung bình."},
 ]

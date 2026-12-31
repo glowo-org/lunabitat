@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 20
 SEED = "luma/what-a-mean-loses"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 CHANNELS = {"en": ["red", "green", "blue"], "vi": ["đỏ", "xanh lá", "xanh dương"]}
 

@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 20
 SEED = "pooling/peak-crosses-window"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -28,8 +29,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A $2 \\times 4$ image is all {{ base }} except one {{ peak }}, in column {{ old }}. That {{ peak }} moves to column {{ new }}. With $2 \\times 2$ max pooling, stride 2 and columns counted from 0, by how much does the output of the right window change (new minus old)?",
-    "vi": "Ảnh $2 \\times 4$ toàn số {{ base }}, trừ một ô {{ peak }} ở cột {{ old }}. Dời ô {{ peak }} đó sang cột {{ new }}. Với max pooling $2 \\times 2$, bước 2, cột đánh số từ 0, kết quả ở cửa sổ bên phải đổi bao nhiêu (mới trừ cũ)?",
+    "en": "A $2 \\times 4$ image is all {{ base }} except one {{ peak }}, in column {{ old }}. Move the {{ peak }} to column {{ new }}, restoring the old pixel to {{ base }}. With $2 \\times 2$ max pooling, stride 2, how does the right output change (new minus old)? Columns start at 0.",
+    "vi": "Ảnh $2 \\times 4$ toàn số {{ base }}, trừ một ô {{ peak }} ở cột {{ old }}. Dời giá trị {{ peak }} sang cột {{ new }}, trả ô cũ về {{ base }}. Với max pooling $2 \\times 2$, bước 2, cột đánh số từ 0, kết quả ở cửa sổ bên phải đổi bao nhiêu (mới trừ cũ)?",
 }
 ANSWER = "answer"
 SLIPS = [

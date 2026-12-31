@@ -2,18 +2,20 @@
 KIND = "number"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
     seen, missed, perfect, absent = rng.permutation(list("ABCD")).tolist()
-    truth = [seen, missed, perfect, perfect]
-    pred = [seen, seen, perfect, perfect]
-    order = rng.permutation(4).tolist()
+    mistakes = int(rng.integers(1, 4))
+    truth = [seen] * (4 - mistakes) + [missed] * mistakes + [perfect]
+    pred = [seen] * 4 + [perfect]
+    order = rng.permutation(5).tolist()
     truth, pred = [[line[i] for i in order] for line in (truth, pred)]
-    # One false positive for the first class, one miss, one perfect, one absent.
-    scores = [1 / 2, 0, 1, 1]
+    matches = 4 - mistakes
+    scores = [matches / 4, 0, 1, 1]
     return {"truth": truth, "pred": pred, "seen": seen, "missed": missed, "perfect": perfect, "absent": absent,
-            "mean": sum(scores) / 4, "zero": sum(scores[:3]) / 4, "omit": sum(scores[:3]) / 3,
+            "matches": matches, "mean": sum(scores) / 4, "zero": sum(scores[:3]) / 4, "omit": sum(scores[:3]) / 3,
             "accuracy": sum(a == b for a, b in zip(truth, pred)) / len(truth)}
 
 
@@ -27,7 +29,7 @@ def check(p):
         union = gt | pred
         scores[label] = len(gt & pred) / len(union) if union else 1
     assert mean(scores.values()) == p["mean"]
-    assert scores[p["seen"]] == 0.5 and scores[p["missed"]] == 0
+    assert scores[p["seen"]] == p["matches"] / 4 and scores[p["missed"]] == 0
     assert scores[p["perfect"]] == scores[p["absent"]] == 1
 
 
@@ -45,8 +47,8 @@ SLIPS = [
                   "vi": "Đó là tỉ lệ điểm ảnh được đoán đúng. IoU trung bình cho mỗi lớp trọng số bằng nhau."}),
 ]
 WHY = {
-    "en": "{{ seen }} has one match out of two pixels in its union, and {{ missed }} is missed, so they score 0.5 and 0. {{ perfect }} matches perfectly and {{ absent }} is absent, so both add 1.",
-    "vi": "{{ seen }} khớp ở một trong hai điểm ảnh thuộc hợp, còn {{ missed }} bị bỏ sót, nên có điểm lần lượt là 0.5 và 0. {{ perfect }} khớp hoàn toàn, {{ absent }} vắng mặt, nên cả hai đều góp 1.",
+    "en": "{{ seen }} has {{ matches }} matches out of four pixels in its union. No pixel of {{ missed }} is correct. {{ perfect }} matches perfectly and {{ absent }} is absent, so both add 1.",
+    "vi": "{{ seen }} khớp ở {{ matches }} trong bốn điểm ảnh thuộc hợp. Lớp {{ missed }} không có điểm nào được đoán đúng. {{ perfect }} khớp hoàn toàn, {{ absent }} vắng mặt, nên cả hai đều góp 1.",
 }
 
 

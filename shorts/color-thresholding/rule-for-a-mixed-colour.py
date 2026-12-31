@@ -1,54 +1,63 @@
-"""Choose a contrast score that requires both target channels to stand out."""
-KIND = "choice"
+'Choose a contrast score that requires both target channels to stand out.'
+KIND = 'choice'
 SECONDS = 20
-SEED = "color-segmentation/rule-for-a-mixed-colour"
+SEED = 'color-segmentation/rule-for-a-mixed-colour'
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 10
 
 
 def make(rng):
-    low = int(rng.integers(3, 8)) / 10
-    third = int(rng.integers(0, 2)) / 10
-    # A positive score must admit the mixed sample and reject both pure colours and white.
-    samples = [(1, low, third), (1, 0, 0), (0, 1, 0), (1, 1, 1)]
-    scores = [[min(r, g) - b, max(r, g) - b, (r + g) / 2 - b, min(r, g)] for r, g, b in samples]
-    keep = [[s > 0 for s in column] for column in zip(*scores)]
-    right = keep.index([True, False, False, False])
-    return {"mixed": samples[0], "right": right, "score": SCORES[right]}
+    weak = int(rng.integers(2, 7))
+    channels = str(rng.choice(["RGB", "RBG", "GBR"]))
+    a, b, other = ["RGB".index(c) for c in channels]
+    require_both = bool(rng.integers(2))
+    def rgb(x, y, z):
+        pixel = [0, 0, 0]
+        pixel[a], pixel[b], pixel[other] = x, y, z
+        return [v / 10 for v in pixel]
 
-
-SCORES = [r"$\min(R,G)-B$", r"$\max(R,G)-B$", "$(R+G)/2-B$", r"$\min(R,G)$"]
+    colors = [rgb(10, weak, 1), rgb(10, 0, 2), rgb(0, 10, 2), rgb(10, 10, 10)]
+    operators = ["min", "max"] if require_both else ["max", "min"]
+    pair = f"{channels[0]},{channels[1]}"
+    scores = [rf"$\{op}({pair}) - {channels[2]}$" for op in operators]
+    return {"rgb": colors, "pair": [channels[0], channels[1]], "other": channels[2],
+            "both": require_both, "key": operators[0], "scores": scores}
 
 
 def check(p):
     import numpy as np
 
-    pixels = np.array([p["mixed"], (1, 0, 0), (0, 1, 0), (1, 1, 1)])
-    r, g, b = pixels.T
-    expected = (r > b) & (g > b)
-    options = [pixels[:, :2].min(axis=1) > b, pixels[:, :2].max(axis=1) > b,
-               pixels[:, :2].mean(axis=1) > b, (r > 0) & (g > 0)]
-    assert [i for i, o in enumerate(options) if np.array_equal(o, expected)] == [p["right"]]
+    colors = np.array(p["rgb"])
+    pair = colors[:, ["RGB".index(c) for c in p["pair"]]]
+    competing = colors[:, "RGB".index(p["other"])]
+    scores = {"min": pair.min(axis=1) - competing, "max": pair.max(axis=1) - competing,
+              "sum": pair.sum(axis=1) - competing, "product": pair.prod(axis=1)}
+    expected = [True, not p["both"], not p["both"], False]
+    assert [name for name, score in scores.items() if (score > 0).tolist() == expected] == [p["key"]]
 
 
 ASK = {
-    "en": "Keep yellow such as RGB $({{ mixed | join(', ') }})$. Reject pure red, pure green and white. Which score can do this by keeping only pixels with a positive score?",
-    "vi": "Giữ màu vàng như điểm ảnh RGB $({{ mixed | join(', ') }})$, loại đỏ thuần, xanh lá thuần và trắng. Nếu chỉ giữ điểm ảnh có điểm số dương, nên dùng điểm số nào?",
+    'en': 'Keep RGB $({{ rgb[0] | join(", ") }})$. {% if both %}Reject{% else %}Also keep{% endif %} $({{ rgb[1] | join(", ") }})$ and $({{ rgb[2] | join(", ") }})$. Reject white $(1,1,1)$. Which score gives these decisions when you keep positive scores?',
+    'vi': 'Giữ điểm ảnh RGB $({{ rgb[0] | join(", ") }})$. {% if both %}Loại{% else %}Giữ thêm{% endif %} $({{ rgb[1] | join(", ") }})$ và $({{ rgb[2] | join(", ") }})$. Loại trắng $(1,1,1)$. Nếu giữ điểm ảnh có điểm số dương, dùng công thức nào?',
 }
-RIGHT = "{{ score }}"
+RIGHT = "{{ scores[0] }}"
 WRONG = [
-    (SCORES[1], {"en": "One strong channel is enough for this score, so pure red and pure green get through.",
-                 "vi": "Chỉ một kênh mạnh là đủ để điểm này dương, nên cả đỏ thuần và xanh lá thuần đều lọt."}),
-    (SCORES[2], {"en": "Averaging still gives a positive score to pure red and pure green.",
-                 "vi": "Lấy trung bình vẫn cho điểm dương với đỏ thuần và xanh lá thuần."}),
-    (SCORES[3], {"en": "Both channels are high in white too. This score ignores blue.",
-                 "vi": "Ở màu trắng, cả hai kênh này cũng cao. Điểm này bỏ qua kênh xanh dương."}),
+    ("{{ scores[1] }}",
+     {"en": "{% if both %}One strong channel would get through on its own.{% else %}One strong channel alone would be dropped.{% endif %}",
+      "vi": "{% if both %}Một kênh cao đứng riêng cũng lọt qua.{% else %}Điểm ảnh chỉ có một kênh cao sẽ bị loại.{% endif %}"}),
+    ("${{ pair[0] }} + {{ pair[1] }} - {{ other }}$",
+     {"en": "The sum exceeds the third channel even in white.",
+      "vi": "Tổng vẫn vượt kênh thứ ba ngay cả ở màu trắng."}),
+    (r"${{ pair[0] }} \cdot {{ pair[1] }}$",
+     {"en": "The product is positive in white, so white gets through.",
+      "vi": "Tích dương ở điểm ảnh trắng nên màu trắng cũng lọt qua."}),
 ]
 WHY = {
-    "en": "The smaller of $R$ and $G$ must be above $B$. This means both channels win against blue, even if one is weaker than the other.",
-    "vi": "Kênh nhỏ hơn trong $R$ và $G$ phải cao hơn $B$. Như vậy cả hai kênh đều cao hơn xanh dương, dù một kênh thấp hơn kênh kia.",
+    'en': 'Subtract ${{ other }}$ from the {% if both %}smaller{% else %}larger{% endif %} of ${{ pair[0] }}$ and ${{ pair[1] }}$. {% if both %}Both channels must beat ${{ other }}$.{% else %}One winning channel is enough.{% endif %} White gives zero.',
+    'vi': 'Lấy giá trị {% if both %}nhỏ hơn{% else %}lớn hơn{% endif %} trong ${{ pair[0] }}$ và ${{ pair[1] }}$, rồi trừ ${{ other }}$. {% if both %}Cả hai kênh cần vượt ${{ other }}$.{% else %}Chỉ cần một kênh vượt ${{ other }}$.{% endif %} Màu trắng cho điểm 0.',
 }
 
-
 HINTS = [
-    {"en": "Try a colour with a missing channel.", "vi": "Thử một màu có một kênh bằng 0."},
+    {'en': 'Check a pixel with one channel missing, then white.', 'vi': 'Xét điểm ảnh có một kênh bằng 0, rồi xét màu trắng.'},
 ]

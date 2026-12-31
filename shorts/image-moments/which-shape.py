@@ -4,6 +4,7 @@ from draw import bitmap
 KIND = "choice"
 SECONDS = 30
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 SIZE = 7
 # How each bar's shape affects its central moments.
@@ -72,5 +73,5 @@ WHY = {"en": "{{ en[0] }}", "vi": "{{ vi[0] }}"}
 
 
 HINTS = [
-    {"en": "Spread in $x$, spread in $y$.", "vi": "Độ trải theo $x$, độ trải theo $y$."},
+    {"en": "Compare horizontal and vertical spread, then tilt.", "vi": "So độ trải theo hai trục, rồi xét hướng nghiêng."},
 ]

@@ -6,9 +6,10 @@ summary: The one place for the order of the work, and for where the session stan
 level: tech
 status: active
 links: [W-017, W-029, D-024, D-028, D-029, D-030, F-004]
-updated: 2026-12-30
+updated: 2026-12-31
 ---
-**Now** (2026-12-30; written anew before every compaction, `PROJECT.md` says how)
+**Now** (2026-12-31; written anew before every compaction, `PROJECT.md` says how)
+- **Shorts revisions** on `codex/shorts-recall-audit`: all 116 revisions and independent hints saved. C reviewed and integrated including IS-005. A review running, then B. Check `data/drafts/shorts-fix-1/agents.txt` before dispatch. No push authorized. Flag IS-006 before publishing.
 - **D-034 accepted**: check recall for every credited skill and avoid giving away the tested rule in Shorts. Both lines approved in the review and reread briefs. Memory scoring unchanged.
 - **Codex agents** (owner, 2026-12-30): use the Codex assignments in `problems/briefs/README.md`. GPT-6.3 Astra high for ideas, GPT-6.2 Sol high for concepts, See why, blind solving and hint writing, GPT-6.2 Sol xhigh for everything else including all reviews.
 - **Approved** (2026-12-29): support Codex alongside Claude Code in Wayfold and Lunabitat. Keep approved prompts and Claude Code assignments unchanged. Work on `codex/wayfold-integration`, separate from PR #74 for the four exercises. The owner merges after CI passes.

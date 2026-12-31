@@ -1,54 +1,41 @@
-"""Choose the finest pyramid grid that fits a displacement search."""
-KIND = "choice"
+'Choose the finest pyramid grid that fits a displacement search.'
+KIND = 'number'
 SECONDS = 25
-SEED = "image-pyramid/step-at-a-level"
+SEED = 'image-pyramid/step-at-a-level'
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 12
 
 
 def make(rng):
-    scale = int(rng.choice([2, 4]))
-    radius = int(rng.choice([2, 3, 4]))
-    start = scale * int(rng.choice([1, 2]))
-    shift = scale * radius
-    end = start + shift
-    right = next(l for l in range(3) if start % (2 ** l) == end % (2 ** l) == 0 and shift <= radius * (2 ** l))
-    return {"start": start, "end": end, "shift": shift, "radius": radius,
-            "right": right, "other": 3 - right, "scale": scale, "aligned2": start % 4 == end % 4 == 0}
+    level = int(rng.integers(1, 4))
+    spacing = 2**level
+    start = int(rng.integers(0, 5))
+    end = start + int(rng.integers(1, 4))
+    return {"level": level, "start": start, "end": end, "step": end - start,
+            "spacing": spacing, "answer": (end - start) * spacing}
 
 
 def check(p):
-    grid = list(range(31))
-    good = []
-    for level in range(3):
-        if p["start"] in grid and p["end"] in grid:
-            delta = grid.index(p["end"]) - grid.index(p["start"])
-            if delta <= p["radius"]:
-                good.append(level)
-        grid = grid[::2]
-    assert min(good) == p["right"]
-    assert p["aligned2"] == (p["start"] in range(0, 31, 4) and p["end"] in range(0, 31, 4))
+    chain = list(range((p["end"] + 1) * p["spacing"]))
+    for _ in range(p["level"]):
+        chain = chain[::2]
+    assert chain[p["end"]] - chain[p["start"]] == p["answer"]
 
 
 ASK = {
-    "en": "A point moves from column {{ start }} to {{ end }} at level 0. At which finest Gaussian pyramid level do both columns land on sample centres and fit a {{ radius }}-pixel search to the right? Count columns from 0.",
-    "vi": "Một điểm đi từ cột {{ start }} sang cột {{ end }} ở mức 0. Mức nào của kim tự tháp Gauss giữ ảnh lớn nhất mà cả hai cột vẫn trùng tâm lấy mẫu và độ dời không quá {{ radius }} điểm ảnh? Đánh số cột từ 0.",
+    'en': 'At level {{ level }} of a Gaussian pyramid, a feature moves from column {{ start }} to {{ end }}. How many original-image columns does that move cover?',
+    'vi': 'Ở mức {{ level }} của kim tự tháp Gauss, một đặc trưng đi từ cột {{ start }} đến cột {{ end }}. Nó dịch bao nhiêu cột trên ảnh gốc?',
 }
-RIGHT = "{{ right }}"
-WRONG = [
-    ("0", {"en": "The motion is {{ shift }} original pixels, beyond the search limit.",
-           "vi": "Độ dời ở ảnh gốc là {{ shift }} điểm ảnh, vượt giới hạn tìm kiếm."}),
-    ("{{ other }}", {
-        "en": "{% if right == 2 %}Level 1 still sees a motion of {{ 2 * radius }} pixels.{% elif not aligned2 %}At level 2, at least one column falls between sample centres.{% else %}Level 2 fits too, but level 1 already meets the search limit and keeps a larger image.{% endif %}",
-        "vi": "{% if right == 2 %}Ở mức 1, độ dời vẫn là {{ 2 * radius }} điểm ảnh.{% elif not aligned2 %}Ở mức 2, ít nhất một cột nằm giữa hai tâm lấy mẫu.{% else %}Mức 2 cũng được, nhưng mức 1 đã đủ để tìm và giữ ảnh lớn hơn.{% endif %}",
-    }),
+ANSWER = "answer"
+SLIPS = [
+    ('step', {'en': 'That distance is in the smaller image.', 'vi': 'Đó là độ dời trên ảnh nhỏ.'}),
 ]
 WHY = {
-    "en": "At level {{ right }}, the centres are {{ scale }} original columns apart and both columns are on that grid. The motion becomes {{ shift }} / {{ scale }} = {{ radius }} pixels, just within the search.",
-    "vi": "Ở mức {{ right }}, hai tâm kề nhau cách {{ scale }} cột ảnh gốc và cả hai cột đều nằm trên lưới đó. Độ dời còn {{ shift }} / {{ scale }} = {{ radius }} điểm ảnh, vừa đủ để tìm.",
+    'en': 'A step of one column at level {{ level }} spans {{ spacing }} original columns. The move spans {{ step }} such steps, or {{ answer }} original columns.',
+    'vi': 'Một bước sang cột kế bên ở mức {{ level }} ứng với {{ spacing }} cột gốc. Độ dời {{ step }} bước ứng với {{ answer }} cột gốc.',
 }
 
-
 HINTS = [
-    {"en": "Spacing between sample centres at each level.", "vi": "Khoảng cách giữa các tâm lấy mẫu ở từng mức."},
-    {"en": "Search distance in which level's pixels?", "vi": "Độ dời tính theo điểm ảnh của mức nào?"},
+    {'en': 'How far apart are sampling centres?', 'vi': 'Hai tâm lấy mẫu liền nhau cách bao xa?'},
 ]

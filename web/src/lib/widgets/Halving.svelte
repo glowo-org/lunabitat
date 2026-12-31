@@ -1,10 +1,10 @@
 <!--
 	A row of fine stripes, and what is left of it after one, two or three halvings, without a blur and with
 	one, all drawn equally wide so that the stripes can be compared.
-	Config (judge/draw.py Widget "halving"): columns; reflect to blur the displayed row with reflect padding; width, the stripes to start with, and
-	widths [smallest, largest]; times, the halvings to start with (1 to 3); labels { image, bare, blurred, columns,
-	width, times, pixel, stripe, hint }: {n} in `columns` is their number, in `pixel` how many columns a small
-	pixel spans; {n} in `stripe` is how many small pixels a stripe is wide
+	Config (judge/draw.py Widget "halving"): columns, reflect to reflect the finite row at each step,
+	width and widths [smallest, largest] for the stripe slider, times (1 to 3), and labels.
+	The {n} in columns is the row length, in pixel it is the distance between kept centres,
+	and in the optional legacy label stripe it is the stripe width in reduced pixels.
 -->
 <script lang="ts">
 	import { halve, stripes } from './calc';

@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 20
 SEED = "pooling/one-peak-two-rules"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -46,6 +47,5 @@ WHY = {
 
 
 HINTS = [
-    {"en": "Which windows can see the peak?", "vi": "Cửa sổ nào phủ ô có giá trị lớn nhất?"},
-    {"en": "Possible starts at each stride.", "vi": "Các vị trí bắt đầu ứng với từng bước trượt."},
+    {"en": "Which starts can reach the peak?", "vi": "Bắt đầu ở cột nào thì cửa sổ phủ ô lớn nhất?"},
 ]

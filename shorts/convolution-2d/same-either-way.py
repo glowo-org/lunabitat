@@ -3,6 +3,7 @@ KIND = "multi"
 SECONDS = 30
 SEED = "cross-correlation/same-either-way"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 SAME = [
     [[1, 2, 1], [2, 4, 2], [1, 2, 1]],

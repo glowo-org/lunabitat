@@ -204,6 +204,12 @@ test('halving: the middle row of the example of gaussian-pyramid, the border fol
 	assert.deepEqual(halve(row, 3, false), row.filter((_, x) => x % 8 === 0));
 });
 
+test('repeated reflected reductions work after reaching two pixels and then one', () => {
+	assert.deepEqual(halve([12], 3, true), [12]);
+	assert.deepEqual(halve([0, 16], 3, true), [8]);
+	assert.deepEqual(halve([0, 0, 8], 3, true), [2]);
+});
+
 test('Gaussian pyramid summary reflects at both ends of the visible 81-column row', () => {
 	const row = stripes(3, 0, 81);
 	assert.deepEqual([1, 2, 3].map((n) => halve(row, n, true).length), [41, 21, 11]);

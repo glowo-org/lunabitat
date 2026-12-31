@@ -2,13 +2,13 @@
 id: IS-005
 kind: issue
 title: Some existing See why examples disagree with their exercises
-summary: Check finite pyramid sizes and borders, rounded resize coordinates, window sums and the Sobel caption before changing existing explanations.
+summary: Corrected the four existing explanations and both widgets, including reflection for small dimensions.
 level: tech
-status: open
+status: resolved
 area: problems
 severity: medium
 links: [F-012, F-014, W-017]
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 The first review of the Codex batch found these in material that predates the batch. Owner approved the corrections and independent review on 2026-12-30.
 
@@ -18,3 +18,5 @@ The first review of the Codex batch found these in material that predates the ba
 - In `concepts/image-gradients.py` the dashed line on a smooth ramp denotes constant brightness. The current label implies an edge.
 
 Evidence and proposed edits in `data/drafts/shorts-codex-1/review/findings.md` and `review.diff`. Use only the relevant changes and preserve the coverage of the other exercises.
+
+Resolved 2026-12-31. The finite pyramid example now uses actual rounded dimensions and reflected samples. Removed the old fixed total. The resize readout distinguishes exact and rounded values. Checked the bilingual summaries and the two compiled widgets with mouse, touch and keyboard, all 144 resize pairs and 24 pyramid cases. Added regression tests for repeated reductions to a single pixel.

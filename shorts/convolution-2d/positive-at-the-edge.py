@@ -3,6 +3,7 @@ KIND = "choice"
 SECONDS = 20
 SEED = "cross-correlation/positive-at-the-edge"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 GX = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]
 GY = [[-1, -2, -1], [0, 0, 0], [1, 2, 1]]

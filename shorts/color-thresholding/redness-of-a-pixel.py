@@ -1,52 +1,41 @@
-"""Recall which rival channel limits a red mask's contrast score."""
-KIND = "choice"
+"Recall which rival channel limits a red mask's contrast score."
+KIND = 'number'
 SECONDS = 20
-SEED = "color-segmentation/redness-of-a-pixel"
+SEED = 'color-segmentation/redness-of-a-pixel'
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 6
 
 
 def make(rng):
-    rival = int(rng.integers(1, 3))
-    rgb = [0.8, 0.2, 0.2]
-    rgb[rival] = float(rng.choice([0.4, 0.5, 0.6]))
-    scores = [round(rgb[0] - max(rgb[i] - 0.1 if i == c else rgb[i] for i in (1, 2)), 2)
-              for c in (1, 2)]
-    improves = [name for name, score in zip("GB", scores) if score > rgb[0] - max(rgb[1:])]
-    return {"rgb": rgb, "rival": "RGB"[rival], "right": improves[0], "other": "RGB"[3 - rival]}
+    r = int(rng.integers(5, 11))
+    g, b = rng.choice(range(1, 9), 2, replace=False).tolist()
+    return {"rgb": [r / 10, g / 10, b / 10],
+            "answer": (r - max(g, b)) / 10, "rival": max(g, b) / 10,
+            "gap": (r - min(g, b)) / 10, "red": r / 10}
 
 
 def check(p):
-    import numpy as np
+    from fractions import Fraction
 
-    r, g, b = p["rgb"]
-    # Red must clear both channel gaps.
-    original = min(r - g, r - b)
-    changed = np.array([[r - g + 0.1, r - b], [r - g, r - b + 0.1]]).min(axis=1)
-    assert [c for c, score in zip("GB", changed) if score > original + 1e-9] == [p["right"]]
+    r, g, b = [Fraction(str(c)) for c in p["rgb"]]
+    assert float(min(r - g, r - b)) == p["answer"]
 
 
 ASK = {
-    "en": "A pixel is $(R,G,B) = ({{ rgb | join(', ') }})$. For the red laser mask's redness score, which single change raises the score: lowering $G$ by 0.1 or lowering $B$ by 0.1?",
-    "vi": "Một điểm ảnh có $(R,G,B) = ({{ rgb | join(', ') }})$. Để tăng độ đỏ dùng trong mask chấm laser, cần thay đổi gì: giảm $G$ đi 0.1 hay giảm $B$ đi 0.1?",
+    'en': 'A laser-dot detector measures the redness of RGB $({{ rgb | join(", ") }})$. What redness score does it give this pixel?',
+    'vi': 'Bộ dò chấm laser tính độ đỏ của điểm ảnh RGB $({{ rgb | join(", ") }})$. Độ đỏ của điểm ảnh này bằng bao nhiêu?',
 }
-RIGHT = {"en": "Only lower {{ right }}.", "vi": "Chỉ giảm {{ right }}."}
-WRONG = [
-    ({"en": "Only lower {{ other }}.", "vi": "Chỉ giảm {{ other }}."},
-     {"en": "{{ other }} is already the lower rival channel. It does not limit the score.",
-      "vi": "{{ other }} vốn đã là kênh đối thủ thấp hơn, nên không quyết định điểm độ đỏ."}),
-    ({"en": "Either change raises it.", "vi": "Giảm kênh nào điểm cũng tăng."},
-     {"en": "Lowering the smaller rival channel leaves the strongest rival unchanged.",
-      "vi": "Giảm kênh đối thủ thấp hơn vẫn giữ nguyên kênh đối thủ mạnh nhất."}),
-    ({"en": "Neither change raises it.", "vi": "Giảm kênh nào điểm cũng không tăng."},
-     {"en": "A red score compares channels, so it can rise even when $R$ stays fixed.",
-      "vi": "Điểm độ đỏ so sánh các kênh, nên vẫn có thể tăng khi $R$ giữ nguyên."}),
+ANSWER = "answer"
+SLIPS = [
+    ('red', {'en': 'Redness compares red with the other channels.', 'vi': 'Độ đỏ so sánh kênh đỏ với hai kênh kia.'}),
+    ('gap', {'en': 'You subtracted the smaller channel.', 'vi': 'Bạn đã trừ kênh nhỏ hơn.'}),
 ]
 WHY = {
-    "en": "The score is $R - \\max(G,B)$. Only lowering {{ rival }} lowers the larger rival channel.",
-    "vi": "Điểm độ đỏ là $R - \\max(G,B)$. Chỉ khi giảm {{ rival }} thì giá trị lớn hơn trong hai kênh đối thủ mới giảm.",
+    'en': 'Subtract the larger of $G$ and $B$, here {{ rival }}, from $R$. The redness is {{ answer }}.',
+    'vi': 'Lấy $R$ trừ giá trị lớn hơn trong $G$ và $B$, ở đây là {{ rival }}. Độ đỏ bằng {{ answer }}.',
 }
 
-
 HINTS = [
-    {"en": "The two channels competing with red.", "vi": "Hai kênh cạnh tranh với kênh đỏ."},
+    {'en': 'Which other channel comes closest to red?', 'vi': 'Kênh nào cao hơn trong hai kênh còn lại?'},
 ]

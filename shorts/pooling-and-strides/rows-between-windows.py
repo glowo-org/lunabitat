@@ -3,6 +3,7 @@ KIND = "number"
 SECONDS = 20
 SEED = "sliding-windows/rows-between-windows"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):

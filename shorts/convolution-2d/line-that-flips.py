@@ -3,6 +3,7 @@ KIND = "line"
 SECONDS = 25
 SEED = "cross-correlation/line-that-flips"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 CODE = [
     "total = 0",
@@ -49,12 +50,15 @@ def check(p):
 
 
 ASK = {
-    "en": "Compute the cross-correlation of image `I` and a square kernel `K` at interior pixel `(y, x)`. The kernel has width `2*r + 1`. Which line has the bug?",
-    "vi": "Tính tương quan chéo của ảnh `I` với kernel vuông `K` tại điểm ảnh `(y, x)` ở xa biên. Kernel rộng `2*r + 1`. Dòng nào có lỗi?",
+    "en": "Compute the cross-correlation of image `I` and a square kernel `K` at pixel `(y, x)`, at least `r` pixels from the image edges. The kernel has width `2*r + 1`. Which line has the bug?",
+    "vi": "Tính tương quan chéo của ảnh `I` với kernel vuông `K` tại điểm ảnh `(y, x)` cách biên ít nhất `r` điểm ảnh. Kernel rộng `2*r + 1`. Dòng nào có lỗi?",
 }
 LINES = ["`{{ lines[%d] }}`" % k for k in range(5)]
 BAD = "bad"
-WHY = {"en": "Use `{{ fixed }}`. {{ en }}", "vi": "Dùng `{{ fixed }}`. {{ vi }}"}
+WHY = {
+    'en': 'Use `{{ fixed }}`. {{ en }}',
+    'vi': 'Dùng `{{ fixed }}`. {{ vi }}',
+}
 
 
 HINTS = [

@@ -11,9 +11,9 @@ ALSO = ["Sobel", "Sobel operator", "Sobel kernel", "gradient magnitude", "gradie
         "edge strength", "central difference"]
 
 TEXT = {
-    "en": r"""The **gradient** of an image at a pixel is $(I_x, I_y)$, or $(g_x, g_y)$: how fast the gray value grows to the right and downwards. A negative number means that it falls. (With $y$ up, $I_y$ changes sign.)
+    "en": r"""The **gradient** of an image at a pixel is $(I_x, I_y)$, or $(g_x, g_y)$: how fast the gray value grows to the right and downwards. A negative number means that it falls.
 
-The **Sobel** kernels measure it, laid over the pixel [without a flip](concept:convolution-2d): $G_x$ gives $I_x$, right minus left, and $G_y$ gives $I_y$, below minus above.
+The **Sobel** kernels measure it, laid over the pixel [without a flip](concept:convolution-2d): $G_x$ gives $I_x$, right minus left, and $G_y$ gives $I_y$, below minus above. With edge replication, copy the nearest border pixel outside the image.
 
 $$
 G_x = \begin{bmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{bmatrix} \qquad G_y = \begin{bmatrix} -1 & -2 & -1 \\ 0 & 0 & 0 \\ 1 & 2 & 1 \end{bmatrix}
@@ -22,12 +22,12 @@ $$
 ![Gray values around a pixel, and its gradient by Sobel.](figure:window)
 
 - **Strength** (magnitude): $\sqrt{I_x^2 + I_y^2}$, here 40.
-- **Direction**: the angle $\operatorname{atan2}(I_y, I_x)$. The arrow points to the brighter side, so the line of equal brightness runs at a **right angle** to it.
+- **Direction**: the angle $\operatorname{atan2}(I_y, I_x)$. In this ramp, the arrow points toward brighter values, at a **right angle** to the dashed line of equal brightness.
 
 **The trap.** Scales differ. Half the difference of the left and right neighbours, $(21 - 13)/2 = 4$, is the change per pixel. Sobel gives $I_x = 32$ here, 8 times as much.""",
-    "vi": r"""**Gradient** của ảnh tại một điểm ảnh là $(I_x, I_y)$, hay $(g_x, g_y)$: mức xám tăng nhanh bao nhiêu khi đi sang phải và khi đi xuống. Số âm nghĩa là mức xám giảm. (Nếu $y$ hướng lên, $I_y$ đổi dấu.)
+    "vi": r"""**Gradient** của ảnh tại một điểm ảnh là $(I_x, I_y)$, hay $(g_x, g_y)$: mức xám tăng nhanh bao nhiêu khi đi sang phải và khi đi xuống. Số âm nghĩa là mức xám giảm.
 
-Hai kernel **Sobel** đo gradient khi được đặt lên điểm ảnh, [không lật](concept:convolution-2d): $G_x$ cho $I_x$, tức bên phải trừ bên trái, còn $G_y$ cho $I_y$, tức bên dưới trừ bên trên.
+Hai kernel **Sobel** đo gradient khi được đặt lên điểm ảnh, [không lật](concept:convolution-2d): $G_x$ cho $I_x$, tức bên phải trừ bên trái, còn $G_y$ cho $I_y$, tức bên dưới trừ bên trên. Nếu dùng đệm lặp biên, lấy điểm ảnh biên gần nhất cho mỗi vị trí ngoài ảnh.
 
 $$
 G_x = \begin{bmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{bmatrix} \qquad G_y = \begin{bmatrix} -1 & -2 & -1 \\ 0 & 0 & 0 \\ 1 & 2 & 1 \end{bmatrix}
@@ -36,7 +36,7 @@ $$
 ![Mức xám quanh một điểm ảnh, và gradient tại đó tính bằng Sobel.](figure:window)
 
 - **Độ lớn (magnitude)**: $\sqrt{I_x^2 + I_y^2}$, ở đây là 40.
-- **Hướng**: góc $\operatorname{atan2}(I_y, I_x)$. Mũi tên chỉ về phía sáng hơn, nên đường nối các điểm cùng độ sáng **vuông góc** với nó.
+- **Hướng**: góc $\operatorname{atan2}(I_y, I_x)$. Trong dải chuyển sáng này, mũi tên chỉ về phía sáng hơn và **vuông góc** với nét đứt nối các điểm cùng độ sáng.
 
 **Chỗ dễ sai.** Mỗi cách đo có một thang riêng. Nửa hiệu của hai điểm ảnh bên phải và bên trái, $(21 - 13)/2 = 4$, là mức thay đổi trên mỗi điểm ảnh. Còn Sobel cho $I_x = 32$ ở đây, gấp 8 lần.""",
 }

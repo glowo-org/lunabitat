@@ -3,10 +3,15 @@ KIND = "choice"
 SECONDS = 20
 SEED = "pooling/two-windows"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    row = [0, 1, 0, *sorted(rng.choice(range(2, 8), 3, replace=False).tolist(), reverse=True), 0]
+    while True:
+        tail = rng.choice(range(2, 10), 4, replace=False).tolist()
+        row = [0, 1, 0, *tail]
+        if len({max(row[s:s + 2]) for s in (3, 4, 5)}) == 3:
+            break
     strides = [3, 4, 5]
     answer = int(rng.choice(strides))
     wrong = [s for s in strides if s != answer]
@@ -18,7 +23,7 @@ def check(p):
     import numpy as np
 
     windows = np.lib.stride_tricks.sliding_window_view(np.tile(p["row"], (2, 1)), (2, 2))[0]
-    outputs = {s: windows[::s].max(axis=(1, 2)).tolist() for s in [p["answer"], *p["wrong"]]}
+    outputs = {s: windows[::s].max(axis=(1, 2)).tolist() for s in range(1, len(p["row"]) + 1)}
     assert [s for s, row in outputs.items() if row == [1, p["second"]]] == [p["answer"]]
     assert [outputs[s][1] for s in p["wrong"]] == p["other"]
 

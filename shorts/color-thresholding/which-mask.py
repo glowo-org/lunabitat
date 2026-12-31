@@ -5,8 +5,9 @@ KIND = "choice"
 SECONDS = 20
 SEED = "color-segmentation/which-mask"
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
-COLOURS = [(0.9, 0.1, 0.1), (1, 1, 1), (0.6, 0.1, 0.1), (0.3, 0.4, 0.5)]
+COLOURS = [(0.9, 0.2, 0.2), (0.9, 0.5, 0.6), (0.7, 0.2, 0.2), (0.6, 0.2, 0.3)]
 
 
 def make(rng):
@@ -17,8 +18,16 @@ def make(rng):
         for y in range(offsets[i], offsets[i] + colour + 1):
             for x in range(1 + 4 * i, 2 + 4 * i + colour):
                 scene[y][x] = colour
-    bright = [r > 0.7 for r, _, _ in COLOURS]
-    return {"scene": scene, "mask": [[int(bright[c]) for c in row] for row in scene]}
+    bright = [round(10 * r) > 7 for r, _, _ in COLOURS]
+    red = [round(10 * (r - max(g, b))) > 4 for r, g, b in COLOURS]
+    gates = [bright, red, [a and b for a, b in zip(bright, red)], [a or b for a, b in zip(bright, red)]]
+    used = int(rng.integers(4))
+    others = [i for i in range(4) if i != used]
+    errors = [next(c for c in (1, 2) if gates[i][c] != gates[used][c]) for i in others]
+    return {"scene": scene, "mask": [[int(gates[used][c]) for c in row] for row in scene],
+            "used": used, "others": others, "errors": [COLOURS[i] for i in errors],
+            "wrong_keeps": [gates[i][c] for i, c in zip(others, errors)],
+            "triples": [COLOURS[i] for i in order]}
 
 
 def check(p):
@@ -26,10 +35,11 @@ def check(p):
 
     image = np.array(COLOURS)[p["scene"], :]
     r, g, b = np.moveaxis(image, -1, 0)
-    bright = r > 0.7
-    red = (r - g > 0.4) & (r - b > 0.4)
+    r, g, b = np.rint(np.array([r, g, b]) * 10).astype(int)
+    bright = r > 7
+    red = (r - g > 4) & (r - b > 4)
     predicates = [bright, red, bright & red, bright | red]
-    assert [np.array_equal(mask, p["mask"]) for mask in predicates] == [True, False, False, False]
+    assert [np.array_equal(mask, p["mask"]) for mask in predicates] == [i == p["used"] for i in range(4)]
 
 
 def figures(p, lang):
@@ -46,27 +56,27 @@ def figures(p, lang):
 
 
 ASK = {
-    "en": "Image ![Bright red, white and dark red patches](figure:a)\n\nMask ![The mask keeps the bright red and white patches](figure:b)\n\nHere white is bright, and dark red passes the redness test. Which rule made the mask?",
-    "vi": "Ảnh ![Các mảng đỏ tươi, trắng và đỏ sẫm](figure:a)\n\nMask ![Mask giữ mảng đỏ tươi và mảng trắng](figure:b)\n\nỞ đây màu trắng đạt ngưỡng sáng, còn đỏ sẫm đạt ngưỡng độ đỏ. Quy tắc nào tạo ra mask này?",
+    "en": "Patches, left to right: ${{ triples | tex }}$. The laser mask uses brightness and redness cutoffs 0.7 and 0.4 (strictly above). Which rule made it?\n\n![Color scene](figure:a) ![Output mask](figure:b)",
+    "vi": "RGB các mảng từ trái sang phải: ${{ triples | tex }}$. Mask laser dùng ngưỡng sáng 0.7 và ngưỡng độ đỏ 0.4 (phải vượt ngưỡng). Quy tắc nào tạo mask?\n\n![Ảnh màu](figure:a) ![Mask đầu ra](figure:b)",
 }
-RIGHT = {"en": "Test brightness alone.", "vi": "Chỉ xét độ sáng."}
+RULES = [
+    {"en": "Brightness only.", "vi": "Chỉ xét độ sáng."},
+    {"en": "Redness only.", "vi": "Chỉ xét độ đỏ."},
+    {"en": "Both tests.", "vi": "Đòi đạt cả hai."},
+    {"en": "At least one test.", "vi": "Đòi đạt ít nhất một."},
+]
+RULE_LABELS = {lang: [rule[lang] for rule in RULES] for lang in ("en", "vi")}
+RIGHT = {lang: "{{ (['" + "', '".join(RULE_LABELS[lang]) + "'])[used] }}" for lang in ("en", "vi")}
 WRONG = [
-    ({"en": "Test redness alone.", "vi": "Chỉ xét độ đỏ."},
-     {"en": "A redness test rejects white and would keep the dark red patch here.",
-      "vi": "Xét độ đỏ thì loại màu trắng và giữ mảng đỏ sẫm trong ảnh này."}),
-    ({"en": "Require both tests.", "vi": "Đòi đạt cả hai ngưỡng."},
-     {"en": "Requiring redness as well as brightness would drop white.",
-      "vi": "Nếu đòi vừa sáng vừa đỏ thì màu trắng bị loại."}),
-    ({"en": "Require either test.", "vi": "Đạt một trong hai ngưỡng là đủ."},
-     {"en": "Either test would also keep the dark red patch because it passes the redness test.",
-      "vi": "Chỉ cần đạt một ngưỡng thì mảng đỏ sẫm cũng được giữ, vì nó đạt ngưỡng độ đỏ."}),
+    ({lang: "{{ (['" + "', '".join(RULE_LABELS[lang]) + "'])[others[" + str(i) + "]] }}" for lang in ("en", "vi")},
+     {"en": "That rule would {{ 'keep' if wrong_keeps[%d] else 'drop' }} RGB $({{ errors[%d] | join(', ') }})$, which disagrees with the mask." % (i, i),
+      "vi": "Quy tắc đó sẽ {{ 'giữ' if wrong_keeps[%d] else 'loại' }} RGB $({{ errors[%d] | join(', ') }})$, trái với mask." % (i, i)})
+    for i in range(3)
 ]
 WHY = {
-    "en": "The white patch goes through even though its red channel has no advantage over green or blue. The dark red patch is too dim for the brightness test.",
-    "vi": "Mảng trắng lọt qua dù kênh đỏ không cao hơn kênh xanh lá hay xanh dương. Mảng đỏ sẫm không đủ sáng nên bị loại.",
+    "en": "RGB $(0.9,0.5,0.6)$ passes brightness only. RGB $(0.7,0.2,0.2)$ passes redness only. Which of these two the mask keeps distinguishes the four rules.",
+    "vi": "RGB $(0.9,0.5,0.6)$ chỉ đủ sáng. RGB $(0.7,0.2,0.2)$ chỉ đủ đỏ. Mask giữ mảng nào trong hai mảng này sẽ phân biệt được bốn quy tắc.",
 }
-
-
 HINTS = [
-    {"en": "White and dark red as test cases.", "vi": "Thử xét hai mảng trắng và đỏ sẫm."},
+    {"en": "Which patch passes only one test?", "vi": "Mảng nào chỉ đạt một điều kiện?"},
 ]

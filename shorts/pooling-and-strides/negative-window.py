@@ -1,53 +1,39 @@
-"""Compare valid pooling with pooling after adding real zero cells."""
-KIND = "choice"
+'Compare valid pooling with pooling after adding real zero cells.'
+KIND = 'number'
 SECONDS = 20
-SEED = "pooling/negative-window"
+SEED = 'pooling/negative-window'
 COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 12
 
 
 def make(rng):
-    top = int(rng.integers(-8, -2))
-    row = rng.permutation([top - 1, top - 2, top]).tolist()
-    before = [max(row[:2])]
-    return {"row": row, "before": before, "after": before + [max(row[2], 0)]}
+    left, right, edge = rng.choice(range(-12, -1), size=3, replace=False).tolist()
+    fill = int(rng.choice([0, -1, -13]))
+    return {"left": left, "right": right, "edge": edge, "fill": fill,
+            "answer": max(edge, fill), "ignore": min(edge, fill)}
 
 
 def check(p):
     import numpy as np
 
-    image = np.tile(p["row"], (2, 1))
-    padded = np.pad(image, ((0, 0), (0, 1)))
-    for test, key in [(image, "before"), (padded, "after")]:
-        windows = np.lib.stride_tricks.sliding_window_view(test, (2, 2))[0, ::2]
-        assert windows.max(axis=(1, 2)).tolist() == p[key]
+    a = np.tile([p["left"], p["right"], p["edge"], p["fill"]], (2, 1))
+    assert np.lib.stride_tricks.sliding_window_view(a, (2, 2))[0, 2].max() == p["answer"]
 
 
 ASK = {
-    "en": "Both rows of a map are $[{{ row | join(', ') }}]$. Use 2 × 2 max pooling, stride 2, with full windows only. What is the output before and after adding a zero column on the right?",
-    "vi": "Hai hàng của bản đồ đều là $[{{ row | join(', ') }}]$. Dùng max pooling 2 × 2, bước 2, chỉ lấy cửa sổ nằm trọn trong bản đồ. Kết quả trước và sau khi thêm một cột số 0 bên phải là gì?",
+    'en': 'Both rows of a map are $[{{ left }}, {{ right }}, {{ edge }}]$. Add a column of {{ fill }} on the right. With 2 × 2 max pooling and stride 2, what is the new rightmost output?',
+    'vi': 'Hai hàng đều là $[{{ left }}, {{ right }}, {{ edge }}]$. Thêm một cột toàn {{ fill }} ở bên phải. Dùng max pooling 2 × 2 với bước trượt 2. Ô ngoài cùng bên phải của đầu ra bằng bao nhiêu?',
 }
-RIGHT = r"$[{{ before[0] }}] \to [{{ after | join(', ') }}]$"
-WRONG = [
-    (r"$[0] \to [0, 0]$", {
-        "en": "The first window contains only negative values, even after adding the new column.",
-        "vi": "Cửa sổ đầu chỉ chứa số âm, kể cả sau khi thêm cột mới.",
-    }),
-    (r"$[{{ before[0] }}] \to [{{ before[0] }}, {{ row[2] }}]$", {
-        "en": "The added zeros are part of the second window and beat its negative values.",
-        "vi": "Các số 0 mới nằm trong cửa sổ thứ hai và lớn hơn các số âm ở đó.",
-    }),
-    (r"$[{{ before[0] }}, {{ row[2] }}] \to [{{ after | join(', ') }}]$", {
-        "en": "Before adding the column, the final column alone cannot fill a window.",
-        "vi": "Trước khi thêm cột, riêng cột cuối chưa đủ lấp một cửa sổ.",
-    }),
+ANSWER = "answer"
+SLIPS = [
+    ('ignore', {'en': 'That is the smaller value in the right window.', 'vi': 'Đó là giá trị nhỏ hơn trong cửa sổ bên phải.'}),
 ]
 WHY = {
-    "en": "The first window stays negative. Adding the column lets a second window fit, and that window keeps 0 over {{ row[2] }}.",
-    "vi": "Kết quả của cửa sổ đầu vẫn âm. Cột mới giúp cửa sổ thứ hai nằm trọn trong bản đồ, và cửa sổ này giữ 0 vì 0 lớn hơn {{ row[2] }}.",
+    'en': 'The right window contains {{ edge }} and {{ fill }}. Its maximum is {{ answer }}.',
+    'vi': 'Cửa sổ bên phải chứa {{ edge }} và {{ fill }}. Giá trị lớn nhất là {{ answer }}.',
 }
 
-
 HINTS = [
-    {"en": "Which full windows fit each time?", "vi": "Mỗi lần có những cửa sổ nào nằm trọn bên trong?"},
-    {"en": "The largest entry in each window.", "vi": "Giá trị lớn nhất trong từng cửa sổ."},
+    {'en': 'Which two columns form the right window?', 'vi': 'Hai cột nào nằm trong cửa sổ bên phải?'},
 ]
