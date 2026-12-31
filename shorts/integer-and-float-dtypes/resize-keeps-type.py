@@ -3,8 +3,7 @@ KIND = "choice"
 SECONDS = 20
 SEED = "dtype-care/resize-keeps-type"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["interpolation"]
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -36,6 +35,7 @@ WHY = {
     "en": "The only input pixel is {{ v }} of type `{{ dtype }}`. All four output pixels copy that value and keep that type.",
     "vi": "Điểm ảnh duy nhất của ảnh vào có giá trị {{ v }}, kiểu `{{ dtype }}`. Cả bốn điểm ảnh ra đều chép giá trị ấy và giữ nguyên kiểu số.",
 }
+
 HINTS = [
-    {"en": "Nearest-neighbour: compute new pixels, or copy?", "vi": "Điểm gần nhất: tính điểm ảnh mới, hay chép lại?"},
+    {"en": "Array indexing and the source dtype.", "vi": "Lấy phần tử theo chỉ số và kiểu số của mảng gốc."},
 ]

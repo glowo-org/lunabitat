@@ -9,7 +9,7 @@
 	import './controls.css';
 	import { fmt } from './plane';
 
-	type Config = { n_in: number; n_out: number; align?: Align; choose?: Align[]; edge?: boolean; labels: Record<'in' | 'out' | Align | 'hint', string> };
+	type Config = { n_in: number; n_out: number; min?: number; align?: Align; choose?: Align[]; edge?: boolean; labels: Record<'in' | 'out' | Align | 'hint', string> };
 	let { config }: { config: Config } = $props();
 	// svelte-ignore state_referenced_locally
 	let nIn = $state(config.n_in);
@@ -23,6 +23,8 @@
 	const span = W - 2 * L;
 	const tint = (j: number) => `hsl(${Math.round((j * 360) / nIn)} 62% 74%)`;
 	const reads = $derived(Array.from({ length: nOut }, (_, i) => source(i, nIn, nOut, align)));
+	const positions = $derived(reads.map((x) => config.edge ? x + 0.5 : x));
+	const rounded = $derived(positions.some((x) => Math.abs(x * 100 - Math.round(x * 100)) > 1e-9));
 	// i · n_in / n_out can read past the end of the row: both rows shrink until the last dot is in the picture
 	const a = $derived(Math.min(span / nIn, (W - L - 6) / (Math.max(...reads) + 0.5)));
 	const b = $derived((a * nIn) / nOut);
@@ -47,10 +49,10 @@
 	</svg>
 	<div class="sliders">
 		<span>{config.labels.in}</span>
-		<input type="range" min="2" max="12" step="1" bind:value={nIn} aria-label={config.labels.in} />
+		<input type="range" min={config.min ?? 2} max="12" step="1" bind:value={nIn} aria-label={config.labels.in} />
 		<output>{nIn}</output>
 		<span>{config.labels.out}</span>
-		<input type="range" min="2" max="12" step="1" bind:value={nOut} aria-label={config.labels.out} />
+		<input type="range" min={config.min ?? 2} max="12" step="1" bind:value={nOut} aria-label={config.labels.out} />
 		<output>{nOut}</output>
 	</div>
 	{#if choose.length > 1}
@@ -58,7 +60,7 @@
 			{#each choose as c (c)}<button type="button" class={{ on: align === c }} aria-pressed={align === c} onclick={() => (align = c)}>{config.labels[c]}</button>{/each}
 		</div>
 	{/if}
-	<div class="read"><span>{#if config.edge}(i + 0.5) · n<sub>in</sub> / n<sub>out</sub>{:else}x<sub>in</sub>{/if} = {reads.map((x) => fmt(config.edge ? x + 0.5 : x)).join(', ')}</span></div>
+	<div class="read"><span>{#if config.edge}(i + 0.5) · n<sub>in</sub> / n<sub>out</sub>{:else}x<sub>in</sub>{/if} {rounded ? '≈' : '='} {positions.map(fmt).join(', ')}</span></div>
 	<p class="hint">{config.labels.hint}</p>
 </div>
 

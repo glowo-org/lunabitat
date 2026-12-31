@@ -1,36 +1,45 @@
-"""The shift caused by forgetting the half pixel."""
+"""Match a constant resize shift to the missing offset."""
 KIND = "number"
-SECONDS = 30
+SECONDS = 25
 SEED = "pixel-centres/how-far-off"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
-COUNT = 8
+COUNT = 10
 
 
 def make(rng):
-    s = int(rng.choice([3, 4, 5, 6, 8, 9, 10, 16]))
-    return {"s": s, "answer": (s - 1) / 2, "half": 0.5, "full": s / 2}
+    s = int(rng.integers(3, 10))
+    code, answer = [
+        ("i * s", (1 - s) / 2),
+        ("(i + 0.5) * s", 0.5),
+        ("(i + 0.5) * s - 1", -0.5),
+    ][int(rng.integers(3))]
+    return {"s": s, "code": code, "answer": answer, "flipped": -answer}
 
 
 def check(p):
-    right = [(i + 0.5) * p["s"] - 0.5 for i in range(5)]
-    assert all(abs(x - i * p["s"] - p["answer"]) < 1e-12 for i, x in enumerate(right))
+    s = p["s"]
+    for i in range(3):
+        block = list(range(s * i, s * (i + 1)))
+        midpoint = (block[0] + block[-1]) / 2
+        actual = eval(p["code"], {}, {"i": i, "s": s})
+        assert actual - midpoint == p["answer"]
 
 
 ASK = {
-    "en": "You shrink an image {{ s }} times. For output pixel $i$ you read the input at $i \\cdot {{ s }}$ instead of $(i + 0.5) \\cdot {{ s }} - 0.5$. By how many input pixels are you off?",
-    "vi": "Bạn thu nhỏ ảnh {{ s }} lần. Với điểm ảnh ra số $i$, bạn đọc ảnh vào tại $i \\cdot {{ s }}$ thay vì $(i + 0.5) \\cdot {{ s }} - 0.5$. Bạn bị lệch bao nhiêu điểm ảnh của ảnh vào?",
+    "en": "Shrink a row by `s = {{ s }}`. Output index `i` samples at `{{ code }}`. Relative to its correct half-pixel position, what is the signed shift in input pixels? Right is positive. Both first pixel centres are at 0.",
+    "vi": "Thu một hàng đi `s = {{ s }}` lần. Chỉ số ra `i` lấy mẫu tại `{{ code }}`. So với vị trí đúng theo quy ước tâm lệch nửa điểm ảnh, độ lệch là bao nhiêu điểm ảnh vào? Chiều dương sang phải, hai tâm đầu đều ở 0.",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("half", {"en": "The first 0.5 is half an output pixel: it gets scaled too.", "vi": "Số 0.5 đầu tiên là nửa điểm ảnh của ảnh ra: nó cũng được nhân tỉ lệ."}),
-    ("full", {"en": "Do not forget the $-0.5$ at the end.", "vi": "Đừng quên $-0.5$ ở cuối."}),
+    ("flipped", {"en": "The size is right. Take the actual position minus the correct one.",
+                 "vi": "Độ lớn đúng. Lấy vị trí thực tế trừ vị trí đúng."}),
 ]
 WHY = {
-    "en": r"The difference is $0.5 \cdot {{ s }} - 0.5 = {{ answer | num }}$, the same for every pixel. So the whole image shifts, and more the more you shrink.",
-    "vi": r"Hiệu là $0.5 \cdot {{ s }} - 0.5 = {{ answer | num }}$, như nhau với mọi điểm ảnh. Nên cả ảnh bị dịch đi, và thu nhỏ càng nhiều thì dịch càng xa.",
+    "en": "The correct position is `(i + 0.5) * s - 0.5`. Subtracting it from `{{ code }}` gives {{ answer | num }}.",
+    "vi": "Vị trí đúng là `(i + 0.5) * s - 0.5`. Lấy `{{ code }}` trừ vị trí đó được {{ answer | num }}.",
 }
 HINTS = [
-    {"en": "Try $i = 0$.", "vi": "Thử $i = 0$."},
+    {"en": "Where should the first centre land?", "vi": "Tâm đầu tiên đáng lẽ rơi vào đâu?"},
 ]

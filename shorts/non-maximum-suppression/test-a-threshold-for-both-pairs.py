@@ -1,62 +1,59 @@
-"""Choose a threshold that keeps a neighbouring object and removes a duplicate."""
+"""Choose a threshold that lets the second box suppress a third."""
 KIND = "choice"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    people = int(rng.integers(3, 7))
-    duplicate = people + int(rng.integers(2, 4))
-    current = int(rng.choice([people - 1, duplicate]))
-    misses = [people - 3, people - 2, people - 1, duplicate, duplicate + 1]
-    wrong = rng.choice([step for step in misses if step != current], 2, replace=False).tolist()
-    steps = [people + 1, *wrong]
-    right, = [step for step in steps if people <= step < duplicate]
-    return {"people": people / 10, "duplicate": duplicate / 10, "current": current / 10, "lost": current < people,
-            "right": right / 10, "wrong": [step / 10 for step in sorted(wrong)]}
+    m = int(rng.integers(4, 7))
+    d = int(rng.integers(1, 3))
+    removed_by_a = bool(rng.integers(2))
+    if removed_by_a:
+        ab, ac, bc = m - 2, m, m - 1
+        low, right, third = ab - 1, m - 1, m
+        lower, upper = ab, ac
+    else:
+        ab, ac, bc = m, m - 2, m + d
+        low = ac
+        right = m + (d - 1) * int(rng.integers(2))
+        third = bc if rng.integers(2) else ac - 1
+        lower, upper = ab, bc
+    return {"ab": ab / 10, "ac": ac / 10, "bc": bc / 10,
+            "right": right / 10, "low": low / 10, "third": third / 10,
+            "lower": lower / 10, "upper": upper / 10,
+            "who": "A" if removed_by_a else "B"}
 
 
 def check(p):
-    iou = {(0, 1): p["people"], (2, 3): p["duplicate"]}
-    # Four boxes by descending score; the pairs are disjoint from each other.
-    def survivors(t):
-        left, kept = list(range(4)), []
-        while left:
-            best = left.pop(0)
-            kept.append(best)
-            left = [j for j in left if iou.get((best, j), 0) <= t]
-        return kept
-
-    # The goal is both people (0, 1) but only the stronger copy (2).
-    assert survivors(p["right"]) == [0, 1, 2]
-    assert survivors(p["current"]) == ([0, 2] if p["lost"] else [0, 1, 2, 3])
-    for t in p["wrong"]:
-        if t < p["people"]:
-            # Below the people's IoU, the weaker person box goes.
-            assert survivors(t) == [0, 2]
-        else:
-            # At or above the duplicate IoU, both duplicates stay.
-            assert t >= p["duplicate"] and survivors(t) == [0, 1, 2, 3]
+    iou = {"AB": p["ab"], "AC": p["ac"], "BC": p["bc"]}
+    good = []
+    for threshold in (p["low"], p["right"], p["third"]):
+        kept = []
+        for box in "ABC":
+            if all(iou[a + box] <= threshold for a in kept):
+                kept.append(box)
+        if kept == ["A", "B"]:
+            good.append(threshold)
+    assert good == [p["right"]]
 
 
 ASK = {
-    "en": "At threshold {{ current }}, NMS {% if lost %}loses a person{% else %}leaves a duplicate{% endif %}. Two people’s boxes have IoU {{ people }}. A separate duplicate pair has IoU {{ duplicate }}. NMS removes a box only when its IoU is above the threshold. Which threshold keeps both people and drops the duplicate?",
-    "vi": "Ở ngưỡng {{ current }}, NMS {% if lost %}bỏ mất một người{% else %}để sót một hộp trùng{% endif %}. Hai hộp của hai người có IoU {{ people }}. Một cặp hộp trùng nằm riêng có IoU {{ duplicate }}. NMS chỉ loại một hộp khi IoU lớn hơn ngưỡng. Ngưỡng nào giữ cả hai người và bỏ hộp trùng?",
+    "en": "Boxes A, B, C have scores in decreasing order. IoUs: A–B {{ ab }}, A–C {{ ac }}, B–C {{ bc }}. Which of these NMS thresholds keeps A and B but removes C? Equality with the threshold lets a box stay.",
+    "vi": "Ba hộp A, B, C có điểm theo thứ tự giảm dần. IoU: A–B {{ ab }}, A–C {{ ac }}, B–C {{ bc }}. Trong các ngưỡng NMS dưới đây, ngưỡng nào giữ A và B nhưng loại C? Nếu IoU bằng ngưỡng, hộp đang xét được giữ qua lần so đó.",
 }
 RIGHT = "{{ right }}"
 WRONG = [
-    ("{{ wrong[%d] }}" % i,
-     {"en": "{% if wrong[" + str(i) + "] < people %}This threshold drops the person whose box has the lower score.{% else %}The duplicate stays because its IoU does not exceed this threshold.{% endif %}",
-      "vi": "{% if wrong[" + str(i) + "] < people %}Ngưỡng này làm mất hộp người có điểm thấp hơn.{% else %}Hộp trùng vẫn được giữ vì IoU không vượt ngưỡng này.{% endif %}"})
-    for i in range(2)
+    ("{{ low }}", {"en": "This overlap limit is too low for B to survive A.", "vi": "Ngưỡng này quá thấp để B qua được lượt so với A."}),
+    ("{{ third }}", {"en": "{% if third < low %}A removes both B and C at this threshold.{% else %}C survives the comparisons with both A and B at this threshold.{% endif %}", "vi": "{% if third < low %}Ở ngưỡng này A loại cả B và C.{% else %}Ở ngưỡng này C qua được cả hai lần so với A và B.{% endif %}"}),
 ]
 WHY = {
-    "en": "The people’s IoU {{ people }} is below {{ right }}, so both stay. The duplicate IoU {{ duplicate }} exceeds {{ right }}, so the copy with the lower score goes.",
-    "vi": "IoU của hai hộp người là {{ people }}, thấp hơn {{ right }}, nên giữ cả hai. IoU của cặp hộp trùng là {{ duplicate }}, vượt {{ right }}, nên bỏ hộp điểm thấp hơn.",
+    "en": "At {{ lower }}, B starts to survive A. Below {{ upper }}, {{ who }} can still remove C. The working interval is $[{{ lower }}, {{ upper }})$, and only {{ right }} is offered there.",
+    "vi": "Từ {{ lower }}, B qua được lượt so với A. Dưới {{ upper }}, {{ who }} vẫn loại được C. Khoảng đúng là $[{{ lower }}, {{ upper }})$, trong đó chỉ có phương án {{ right }}.",
 }
+
+
 HINTS = [
-    {"en": "Which of the two pairs should lose a box?", "vi": "Trong hai cặp, cặp nào phải mất một hộp?"},
-    {"en": "{% if duplicate in wrong %}And a pair exactly at the threshold?{% else %}Two IoUs: where must the threshold fall?{% endif %}",
-     "vi": "{% if duplicate in wrong %}Còn cặp có IoU đúng bằng ngưỡng thì sao?{% else %}Hai giá trị IoU: ngưỡng phải rơi vào đâu?{% endif %}"},
+    {"en": "The order of the IoU checks.", "vi": "Thứ tự các lần so IoU."},
+    {"en": "Which kept boxes can still remove C?", "vi": "Những hộp nào được giữ và còn có thể loại C?"},
 ]

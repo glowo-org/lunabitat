@@ -3,8 +3,7 @@ KIND = "line"
 SECONDS = 25
 SEED = "region-stats/box-update-line"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["grouped-reductions"]
+REVIEWER = "GPT-6.2 Sol"
 
 LINES_OF_CODE = [
     "np.minimum.at(x0, ids, x)", "np.minimum.at(y0, ids, y)",
@@ -53,8 +52,8 @@ def check(p):
 
 
 ASK = {
-    "en": "An image has several regions. For each region `k`, this code finds the bounding box: columns `x0[k]` to `x1[k]`, rows `y0[k]` to `y1[k]`. Pixel `i` is at column `x[i]`, row `y[i]`, in region `ids[i]`. Which line is wrong?",
-    "vi": "Ảnh có nhiều vùng. Với mỗi vùng `k`, đoạn mã này tìm hộp bao: từ cột `x0[k]` đến cột `x1[k]`, từ hàng `y0[k]` đến hàng `y1[k]`. Điểm ảnh thứ `i` nằm ở cột `x[i]`, hàng `y[i]`, thuộc vùng `ids[i]`. Dòng nào sai?",
+    "en": "An image has several regions. For each region `k`, the code should find the tight bounding box: columns `x0[k]` to `x1[k]`, rows `y0[k]` to `y1[k]`. Pixel `i` is at column `x[i]`, row `y[i]`, in region `ids[i]`. Which line is wrong?",
+    "vi": "Ảnh có nhiều vùng. Với mỗi vùng `k`, đoạn mã cần tìm hộp bao sát: từ cột `x0[k]` đến cột `x1[k]`, từ hàng `y0[k]` đến hàng `y1[k]`. Điểm ảnh thứ `i` nằm ở cột `x[i]`, hàng `y[i]`, thuộc vùng `ids[i]`. Dòng nào sai?",
 }
 LINES = ["`{{ lines[" + str(i) + "] }}`" for i in range(4)]
 BAD = "bad"
@@ -62,7 +61,8 @@ WHY = {
     "en": "`{{ bound }}` is the {{ ['first column', 'first row', 'last column', 'last row'][bad] }} of the region: the {{ ['smallest `x`', 'smallest `y`', 'largest `x`', 'largest `y`'][bad] }} among its pixels. So the line is `{{ fixed }}`.",
     "vi": "`{{ bound }}` là {{ ['cột đầu tiên', 'hàng đầu tiên', 'cột cuối cùng', 'hàng cuối cùng'][bad] }} của vùng, tức là {{ ['`x` nhỏ nhất', '`y` nhỏ nhất', '`x` lớn nhất', '`y` lớn nhất'][bad] }} trong các điểm ảnh của nó. Vậy dòng đúng là `{{ fixed }}`.",
 }
+
+
 HINTS = [
-    {"en": "Take one region: where does its box begin, and where does it end?", "vi": "Lấy một vùng: hộp của nó bắt đầu ở đâu, kết thúc ở đâu?"},
-    {"en": "`min` or `max`? Column or row?", "vi": "`min` hay `max`? Cột hay hàng?"},
+    {"en": "What does each edge measure?", "vi": "Mỗi biên ứng với tọa độ nào?"},
 ]

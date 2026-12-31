@@ -1,56 +1,49 @@
-"""Find the row or column slice that misses a fixed position in each window."""
-KIND = "line"
-SECONDS = 25
+"""Find the smallest exclusive stop for a strided offset slice."""
+KIND = "number"
+SECONDS = 20
 SEED = "sliding-windows/fix-the-strided-slice"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    s = int(rng.integers(2, 5))
-    dy, dx = rng.choice(3, 2, replace=False).tolist()
-    oh, ow = rng.choice([2, 3, 4, 5], 2, replace=False).tolist()
-    bad = int(rng.integers(2))
-    correct = ["rows = slice(dy, dy + s * oh, s)", "cols = slice(dx, dx + s * ow, s)"]
-    lines = correct.copy()
-    if bad == 0:
-        lines[0] = "rows = slice(dy, dy + oh, s)"
-    else:
-        lines[1] = "cols = slice(dx, dx + ow, s)"
-    lines.append("values = image[rows, cols]")
-    return {"s": s, "dy": dy, "dx": dx, "oh": oh, "ow": ow, "lines": lines,
-            "bad": bad, "fixed": correct[bad], "step_span": s * (oh, ow)[bad]}
+    s = int(rng.integers(2, 4))
+    offset = int(rng.integers(1, 3))
+    k = offset + s + 1
+    n_windows = int(rng.integers(3, 5))
+    n = k + (n_windows - 1) * s + int(rng.integers(s))
+    last = offset + (n_windows - 1) * s
+    return {"s": s, "offset": offset, "k": k, "n": n, "last": last,
+            "stop": last + 1, "extra": last + s + 1}
 
 
 def check(p):
     import numpy as np
+    from numpy.lib.stride_tricks import sliding_window_view
 
-    s, oh, ow = p["s"], p["oh"], p["ow"]
-    image = np.arange(((oh - 1) * s + 3) * ((ow - 1) * s + 3)).reshape((oh - 1) * s + 3, -1)
-
-    def run(lines):
-        scope = {**p, "image": image}
-        exec("\n".join(lines), scope)
-        return scope["values"]
-
-    expected = [[image[y * s + p["dy"], x * s + p["dx"]] for x in range(ow)] for y in range(oh)]
-    assert not np.array_equal(run(p["lines"]), expected)
-    fixed = p["lines"].copy()
-    fixed[p["bad"]] = p["fixed"]
-    assert np.array_equal(run(fixed), expected)
+    row = np.arange(p["n"])
+    expected = sliding_window_view(row, p["k"])[::p["s"], p["offset"]]
+    start, step = p["offset"], p["s"]
+    stops = [end for end in range(len(row) + 1)
+             if np.array_equal(row[start:end:step], expected)]
+    assert min(stops) == p["stop"]
+    assert row[start:p["last"]:step].tolist() == expected[:-1].tolist()
+    assert len(row[start:p["extra"]:step]) == len(expected) + 1
 
 
 ASK = {
-    "en": "Windows start every `s={{ s }}` pixels. The output has shape `(oh, ow)=({{ oh }}, {{ ow }})`. The code should take the pixel at offset `(dy, dx)=({{ dy }}, {{ dx }})` of each window. Which line is wrong? `slice(start, stop, step)` sets the slice bounds and step.",
-    "vi": "Cửa sổ trượt với bước `s={{ s }}`. Kết quả có kích thước `(oh, ow)=({{ oh }}, {{ ow }})`. Đoạn mã cần lấy điểm ảnh ở vị trí lệch `(dy, dx)=({{ dy }}, {{ dx }})` trong từng cửa sổ. Dòng nào sai? `slice(start, stop, step)` đặt điểm đầu, điểm dừng và bước lấy mẫu.",
+    "en": "A row `r` has {{ n }} pixels. Full windows of width {{ k }} start at 0 with stride {{ s }}. `r[{{ offset }}:stop:{{ s }}]` should read offset {{ offset }} from each window, counting from 0. What is the smallest nonnegative `stop` that works?",
+    "vi": "Hàng `r` có {{ n }} điểm ảnh. Cửa sổ trọn vẹn rộng {{ k }}, bắt đầu ở 0 với bước trượt {{ s }}. `r[{{ offset }}:stop:{{ s }}]` lấy vị trí {{ offset }} tính từ 0 trong mỗi cửa sổ. `stop` không âm nhỏ nhất là bao nhiêu?",
 }
-LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
-BAD = "bad"
+ANSWER = "stop"
+SLIPS = [
+    ("last", {"en": "A slice excludes its stop, so this misses the last required pixel.", "vi": "Lát cắt không lấy vị trí dừng, nên cách này bỏ sót điểm ảnh cuối cần đọc."}),
+    ("extra", {"en": "This reads one more pixel, from a window that would extend past the row.", "vi": "Cách này đọc thừa một điểm ảnh, ứng với cửa sổ tràn ra ngoài hàng."}),
+]
 WHY = {
-    "en": "Use `{{ fixed }}`. The slice takes {% if bad == 0 %}{{ oh }} row{% else %}{{ ow }} column{% endif %} indices spaced {{ s }} apart, so use {{ step_span }} as the span from start to stop.",
-    "vi": "Dùng `{{ fixed }}`. Lát cắt lấy {% if bad == 0 %}{{ oh }} chỉ số hàng{% else %}{{ ow }} chỉ số cột{% endif %}, cách nhau {{ s }}. Vì vậy điểm dừng cách điểm đầu {{ step_span }}.",
+    "en": "The last full window contributes pixel {{ last }}. The smallest exclusive stop that includes it is {{ stop }}.",
+    "vi": "Cửa sổ trọn vẹn cuối cùng góp điểm ảnh ở chỉ số {{ last }}. Chỉ số dừng nhỏ nhất để vẫn lấy điểm ảnh đó là {{ stop }}.",
 }
 HINTS = [
-    {"en": "Where must each slice stop?", "vi": "Mỗi lát cắt phải dừng ở đâu?"},
-    {"en": "With step `s`, how many indices come out?", "vi": "Với bước `s`, lấy được mấy chỉ số?"},
+    {"en": "The read in the last full window.", "vi": "Vị trí đọc trong cửa sổ trọn vẹn cuối cùng."},
 ]

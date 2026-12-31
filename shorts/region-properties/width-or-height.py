@@ -1,46 +1,47 @@
-"""Count the columns or rows between two inclusive box bounds."""
+"""Measure the inclusive width or height of a region's tight box."""
 KIND = "number"
-SECONDS = 15
+SECONDS = 20
 SEED = "region-stats/width-or-height"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    span, other = rng.choice([2, 4, 6, 8], size=2, replace=False).tolist()
-    x0, y0 = rng.integers(0, 5, size=2).tolist()
-    width = bool(rng.integers(2))
-    w, h = (span, other) if width else (other, span)
-    box = [x0, y0, x0 + w - 1, y0 + h - 1]
-    lo, hi = box[::2] if width else box[1::2]
-    return {"box": box, "width": width, "lo": lo, "hi": hi,
-            "answer": hi - lo + 1, "gap": hi - lo, "other": other}
+    x, y = rng.integers(1, 6, size=2).tolist()
+    w, h = rng.choice([2, 3, 4], 2, replace=False).tolist()
+    points = [(x, y + j) for j in range(1, h)] + [(x + i, y) for i in range(w)]
+    rng.shuffle(points)
+    axis = int(rng.integers(2))
+    lo, size = (x, w) if axis == 0 else (y, h)
+    return {"points": points,
+            "axis": axis, "lo": lo, "hi": lo + size - 1, "answer": size, "exclusive": size - 1}
 
 
 def check(p):
-    x0, y0, x1, y1 = p["box"]
-    points = [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
-    axis = 0 if p["width"] else 1
-    occupied = len({xy[axis] for xy in points})
-    assert occupied == p["answer"] and occupied not in (p["gap"], p["other"])
+    import numpy as np
+
+    grid = np.zeros((10, 10), dtype=bool)
+    for x, y in p["points"]:
+        grid[y, x] = True
+    rows, cols = np.where(grid)
+    a = (cols, rows)[p["axis"]]
+    assert (a.min(), a.max()) == (p["lo"], p["hi"])
+    assert len(range(a.min(), a.max() + 1)) == p["answer"]
+    assert a.max() - a.min() == p["exclusive"]
 
 
 ASK = {
-    "en": "A box covers columns $x_0$ to $x_1$ and rows $y_0$ to $y_1$, both ends included. Here $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$. What is its {{ 'width in columns' if width else 'height in rows' }}?",
-    "vi": "Một hộp gồm các cột từ $x_0$ đến $x_1$ và các hàng từ $y_0$ đến $y_1$, kể cả hai đầu. Ở đây $[x_0,y_0,x_1,y_1] = [{{ box | join(', ') }}]$. Hộp {{ 'rộng bao nhiêu cột' if width else 'cao bao nhiêu hàng' }}?",
+    "en": "A label's pixels are at column–row coordinates {% for x, y in points %}$({{ x }},{{ y }})${{ ', ' if not loop.last }}{% endfor %}. How many {{ 'columns' if axis == 0 else 'rows' }} does its tight bounding box span?",
+    "vi": "Các điểm ảnh của một nhãn có tọa độ (cột, hàng) là {% for x, y in points %}$({{ x }},{{ y }})${{ ', ' if not loop.last }}{% endfor %}. Hộp bao sát nhãn chiếm bao nhiêu {{ 'cột' if axis == 0 else 'hàng' }}?",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("gap", {"en": "Subtracting the bounds alone leaves out one end of the box.",
-             "vi": "Chỉ lấy hiệu hai biên thì thiếu mất một đầu của hộp."}),
-    ("other", {"en": "That counts the {{ 'rows' if width else 'columns' }}. The question asks for {{ 'columns' if width else 'rows' }}.",
-               "vi": "Đó là số {{ 'hàng' if width else 'cột' }}. Câu hỏi cần số {{ 'cột' if width else 'hàng' }}."}),
+    ("exclusive", {"en": "That is the difference between the two extreme indices. Both endpoint pixels belong to the box.", "vi": "Đó là hiệu giữa hai chỉ số ngoài cùng. Hộp bao tính cả hai đầu."}),
 ]
 WHY = {
-    "en": "Count from {{ lo }} through {{ hi }}, including both ends: ${{ hi }} - {{ lo }} + 1 = {{ answer }}$.",
-    "vi": "Đếm từ {{ lo }} đến {{ hi }}, kể cả hai đầu: ${{ hi }} - {{ lo }} + 1 = {{ answer }}$.",
+    "en": "The bounding box covers indices {{ lo }} through {{ hi }} on that axis, including both ends. That makes {{ answer }}.",
+    "vi": "Trên trục đó, hộp bao đi từ chỉ số {{ lo }} đến {{ hi }}, tính cả hai đầu. Vậy có {{ answer }}.",
 }
 HINTS = [
-    {"en": "{% if width %}Width{% else %}Height{% endif %}: which two of the four numbers?", "vi": "{% if width %}Chiều rộng{% else %}Chiều cao{% endif %}: cần hai số nào trong bốn số?"},
-    {"en": "{% if width %}A box with $x_0 = x_1$: how wide?{% else %}A box with $y_0 = y_1$: how tall?{% endif %}", "vi": "{% if width %}Hộp có $x_0 = x_1$ thì rộng mấy cột?{% else %}Hộp có $y_0 = y_1$ thì cao mấy hàng?{% endif %}"},
+    {"en": "The first and last occupied indices.", "vi": "Chỉ số đầu và cuối có điểm ảnh mang nhãn đó."},
 ]

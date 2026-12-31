@@ -1,50 +1,59 @@
-"""Repeated class pairs need one count for every occurrence."""
-KIND = "choice"
-SECONDS = 20
+"""Update a classification error count after correcting a repeated pair."""
+KIND = "number"
+SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["grouped-reductions"]
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    old = int(rng.integers(2, 6))
-    added = int(rng.choice([n for n in range(2, 6) if n != old + 1]))
-    i = int(rng.integers(2))
-    return {"old": old, "added": added, "i": i, "j": 1 - i,
-            "answer": old + added, "once": old + 1}
+    i, j, k = rng.permutation(3).tolist()
+    corrected = int(rng.integers(2, 4))
+    missed = int(rng.integers(1, 4))
+    false_alarms = int(rng.integers(1, 4))
+    query_missed = bool(rng.integers(2))
+    matrix = [[0] * 3 for _ in range(3)]
+    for c in range(3):
+        matrix[c][c] = int(rng.integers(4, 7))
+    matrix[i][j] = corrected
+    matrix[i][k] = missed
+    matrix[k][j] = false_alarms
+    matrix[j][i] = 1
+    answer = missed if query_missed else false_alarms
+    return {"matrix": matrix, "i": i, "j": j, "corrected": corrected, "query_missed": query_missed,
+            "answer": answer, "before": answer + corrected, "once": answer + corrected - 1}
 
 
 def check(p):
-    import numpy as np
+    from collections import Counter
 
-    matrix = np.zeros((2, 2), dtype=int)
-    matrix[p["i"], p["j"]] = p["old"]
-    truth = np.full(p["added"], p["i"])
-    pred = np.full(p["added"], p["j"])
-    np.add.at(matrix, (truth, pred), 1)
-    assert matrix[p["i"], p["j"]] == p["answer"]
+    i, j = p["i"], p["j"]
+    pairs = [(a, b) for a, row in enumerate(p["matrix"])
+             for b, n in enumerate(row) for _ in range(n)]
+    changes = Counter(pairs)[i, j]
+    updated = [(a, i if (a, b) == (i, j) else b) for a, b in pairs]
 
-    buffered = matrix.copy()
-    buffered[p["i"], p["j"]] = p["old"]
-    buffered[truth, pred] += 1
-    assert buffered[p["i"], p["j"]] == p["once"] != p["added"]
+    def errors(samples):
+        return sum(a != b and (a == i if p["query_missed"] else b == j) for a, b in samples)
+
+    once = pairs.copy()
+    once[once.index((i, j))] = (i, i)
+    assert changes == p["corrected"]
+    assert [errors(samples) for samples in (updated, pairs, once)] == [p["answer"], p["before"], p["once"]]
 
 
 ASK = {
-    "en": "$M[{{ i }},{{ j }}]$ already holds {{ old }}. Each of {{ added }} new pixels has true class {{ i }} and predicted class {{ j }}. What does `np.add.at(M, (truth, pred), 1)` leave in that entry?",
-    "vi": "$M[{{ i }},{{ j }}]$ đang bằng {{ old }}. Cả {{ added }} điểm ảnh mới đều có lớp thật {{ i }} và lớp dự đoán {{ j }}. Sau `np.add.at(M, (truth, pred), 1)`, ô đó bằng bao nhiêu?",
+    "en": "Confusion matrix $M={{ matrix | tex }}$ has true classes on rows, numbered from 0. Correct every class {{ i }} pixel predicted as {{ j }}. How many {% if query_missed %}class {{ i }} pixels are still misclassified{% else %}pixels are still wrongly predicted as class {{ j }}{% endif %}?",
+    "vi": "Ma trận nhầm lẫn $M={{ matrix | tex }}$ có hàng ứng với lớp thật, đánh số từ 0. Sửa tất cả điểm ảnh lớp {{ i }} bị đoán thành lớp {{ j }}. Có bao nhiêu điểm ảnh {% if query_missed %}lớp {{ i }} vẫn bị đoán sai{% else %}vẫn bị đoán nhầm thành lớp {{ j }}{% endif %}?",
 }
-RIGHT = "{{ answer }}"
-WRONG = [
-    ("{{ once }}", {"en": "`np.add.at` adds again at a repeated index instead of updating it only once.",
-                    "vi": "`np.add.at` cứ gặp lại một chỉ số thì cộng thêm, không gộp thành một lần cập nhật."}),
-    ("{{ added }}", {"en": "The increments are added to the old count, which was {{ old }}.",
-                     "vi": "Các lượt cộng thêm dồn vào số đếm cũ là {{ old }}."}),
+ANSWER = "answer"
+SLIPS = [
+    ("before", {"en": "This is the count before the corrections.", "vi": "Đây là số đếm trước khi sửa."}),
+    ("once", {"en": "All {{ corrected }} pixels in the cell are corrected.", "vi": "Cả {{ corrected }} điểm ảnh trong ô này đều đã được sửa."}),
 ]
 WHY = {
-    "en": "All {{ added }} index pairs point to $M[{{ i }},{{ j }}]$. Each adds 1, taking it from {{ old }} to {{ answer }}.",
-    "vi": "Cả {{ added }} cặp chỉ số đều trỏ vào $M[{{ i }},{{ j }}]$. Mỗi cặp cộng 1, nên ô đó tăng từ {{ old }} lên {{ answer }}.",
+    "en": "All {{ corrected }} pixels counted at $M[{{ i }},{{ j }}]$ move to the diagonal. The off-diagonal total in {{ 'row ' ~ i if query_missed else 'column ' ~ j }} falls from {{ before }} to {{ answer }}.",
+    "vi": "Cả {{ corrected }} điểm ảnh được đếm ở $M[{{ i }},{{ j }}]$ chuyển sang đường chéo. Tổng ngoài đường chéo của {{ 'hàng ' ~ i if query_missed else 'cột ' ~ j }} giảm từ {{ before }} xuống {{ answer }}.",
 }
 HINTS = [
-    {"en": "Why `np.add.at` and not `M[truth, pred] += 1`?", "vi": "Sao lại dùng `np.add.at` mà không viết `M[truth, pred] += 1`?"},
+    {"en": "Which axis describes the errors asked for?", "vi": "Các lỗi được hỏi nằm theo hàng hay theo cột?"},
 ]

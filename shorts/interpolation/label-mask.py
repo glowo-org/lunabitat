@@ -1,38 +1,43 @@
-"""Why label masks are resized by nearest neighbour."""
+"""Spot a resized mask that cannot have come from nearest neighbour."""
 KIND = "choice"
 SECONDS = 15
 SEED = "nearest-interpolation/label-mask"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
-
-COUNT = 6
-CLASSES = [("road", "đường"), ("person", "người"), ("car", "xe hơi"), ("tree", "cây"), ("sky", "trời")]
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    low = int(rng.integers(0, 3))
-    names = [CLASSES[int(i)] for i in rng.permutation(5)[:3]]
-    return {"lo": low, "mid": low + 1, "hi": low + 2, "en": [n[0] for n in names], "vi": [n[1] for n in names]}
+    lo = int(rng.integers(1, 5))
+    step = int(rng.integers(1, 4))
+    hi = lo + 2 * step
+    absent = int(rng.choice([lo - 1, (lo + hi) // 2, hi + 1]))
+    return {"lo": lo, "hi": hi, "absent": absent}
 
 
 def check(p):
-    assert (p["lo"] + p["hi"]) / 2 == p["mid"]
+    import numpy as np
+
+    row = np.array([p["lo"], p["hi"]])
+    choices = (p["lo"], p["absent"], p["hi"])
+    for size in range(2, 8):
+        source = (2 * np.arange(size) + 1) // size
+        output = np.take(row, source)
+        assert [label for label in choices if label not in output] == [p["absent"]]
 
 
 ASK = {
-    "en": "In a label mask, {{ lo }} is {{ en[0] }}, {{ mid }} is {{ en[1] }} and {{ hi }} is {{ en[2] }}. You resize it by averaging and round the results. What can appear on the border between {{ en[0] }} and {{ en[2] }}?",
-    "vi": "Trong một mask nhãn, {{ lo }} là {{ vi[0] }}, {{ mid }} là {{ vi[1] }} và {{ hi }} là {{ vi[2] }}. Bạn đổi cỡ nó bằng cách lấy trung bình rồi làm tròn. Trên ranh giới giữa {{ vi[0] }} và {{ vi[2] }} có thể xuất hiện gì?",
+    "en": "A class mask contains exactly two IDs: {{ lo }} and {{ hi }}. Which output ID would prove that the resize used something other than nearest neighbour?",
+    "vi": "Một mask nhãn chỉ chứa hai mã lớp {{ lo }} và {{ hi }}. Sau khi đổi kích thước, nhãn nào cho thấy ảnh ra không được tạo theo cách lấy điểm gần nhất (nearest)?",
 }
-RIGHT = {"en": "{{ en[1] }}", "vi": "{{ vi[1] }}"}
+RIGHT = "{{ absent }}"
 WRONG = [
-    ({"en": "only {{ en[0] }} or {{ en[2] }}", "vi": "chỉ {{ vi[0] }} hoặc {{ vi[2] }}"}, {"en": "That is what nearest neighbour gives. An average makes new numbers.", "vi": "Đó là kết quả của nearest. Trung bình tạo ra các số mới."}),
-    ({"en": "a soft mix of {{ en[0] }} and {{ en[2] }}", "vi": "sự pha trộn mềm giữa {{ vi[0] }} và {{ vi[2] }}"}, {"en": "The numbers are names, not amounts. Half of each is the name of something else.", "vi": "Các số là tên, không phải lượng. Mỗi thứ một nửa lại là tên của thứ khác."}),
-    ({"en": "pixels without a label", "vi": "các điểm ảnh không có nhãn"}, {"en": "The rounded average is a perfectly valid label, so nothing warns you.", "vi": "Trung bình làm tròn xong là một nhãn hoàn toàn hợp lệ, nên không có gì cảnh báo bạn."}),
+    ("{{ lo }}", {"en": "An output pixel can inherit this ID directly from an input pixel.", "vi": "Một điểm ảnh ra có thể lấy mã này trực tiếp từ một điểm ảnh vào."}),
+    ("{{ hi }}", {"en": "An output pixel can inherit this ID directly from an input pixel.", "vi": "Một điểm ảnh ra có thể lấy mã này trực tiếp từ một điểm ảnh vào."}),
 ]
 WHY = {
-    "en": "$({{ lo }} + {{ hi }}) / 2 = {{ mid }}$: {{ en[1] }} where there is none. Nearest neighbour only copies, so it never invents a class.",
-    "vi": "$({{ lo }} + {{ hi }}) / 2 = {{ mid }}$: có {{ vi[1] }} ở nơi không hề có. Nearest chỉ chép, nên không bao giờ bịa ra một lớp.",
+    "en": "Nearest neighbour takes one input label for each output pixel. The input has no label {{ absent }} to copy.",
+    "vi": "Cách lấy điểm gần nhất chép một nhãn có sẵn cho mỗi điểm ảnh ra. Ảnh vào không có nhãn {{ absent }} để chép.",
 }
 HINTS = [
-    {"en": "To the resize, labels are only numbers.", "vi": "Với phép đổi cỡ, nhãn chỉ là những con số."},
+    {"en": "What can happen where the labels meet?", "vi": "Ở ranh giới giữa hai nhãn có thể xảy ra gì?"},
 ]

@@ -1,37 +1,49 @@
-"""The step between samples when the corner centres are aligned."""
+"""Distinguish centre spacing for align corners and half-pixel resize."""
 KIND = "number"
-SECONDS = 25
+SECONDS = 18
 SEED = "pixel-centres/corners-aligned"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
-COUNT = 8
-SIZES = [(5, 9), (9, 5), (9, 3), (5, 3), (3, 5), (7, 4), (4, 7), (13, 4), (11, 6), (6, 11), (3, 9), (9, 17)]
+COUNT = 10
+SIZES = [(3, 2, True), (4, 2, True), (4, 3, True), (7, 4, True), (10, 5, True),
+         (3, 2, False), (7, 2, False), (6, 4, False), (9, 4, False), (5, 4, False),
+         (9, 5, True), (6, 2, False)]
 
 
 def make(rng):
-    a, b = SIZES[int(rng.integers(len(SIZES)))]
-    return {"n_in": a, "n_out": b, "answer": (a - 1) / (b - 1), "ratio": round(a / b, 4)}
+    n, m, aligned = SIZES[int(rng.integers(len(SIZES)))]
+    corners, half = (n - 1) / (m - 1), n / m
+    return {"n": n, "m": m, "aligned": aligned,
+            "answer": corners if aligned else half, "other": half if aligned else corners}
 
 
 def check(p):
     import numpy as np
 
-    places = np.linspace(0, p["n_in"] - 1, p["n_out"])
-    assert np.allclose(np.diff(places), p["answer"])
+    n, m = p["n"], p["m"]
+    if p["aligned"]:
+        samples = np.linspace(0, n - 1, m)
+    else:
+        edges = np.linspace(-0.5, n - 0.5, m + 1)
+        samples = (edges[:-1] + edges[1:]) / 2
+    assert np.allclose(np.diff(samples), p["answer"])
+    assert not np.isclose(p["other"], p["answer"])
 
 
 ASK = {
-    "en": "A row of {{ n_in }} pixels is resized to {{ n_out }} so that the first output centre falls on the first input centre, and the last on the last (align corners). How far apart are two neighbouring output centres, in input pixels?",
-    "vi": "Một hàng {{ n_in }} điểm ảnh được đổi cỡ thành {{ n_out }} sao cho tâm đầu của ảnh ra trùng với tâm đầu của ảnh vào, và tâm cuối trùng với tâm cuối (align corners). Hai tâm kề nhau của ảnh ra cách nhau bao nhiêu điểm ảnh của ảnh vào?",
+    "en": "Resize a row from {{ n }} pixels to {{ m }} using {{ 'align corners' if aligned else 'half-pixel centres' }}. How far apart are neighbouring sample positions, in input pixels?",
+    "vi": "Đổi cỡ một hàng từ {{ n }} thành {{ m }} điểm ảnh theo quy ước {{ 'align corners' if aligned else 'tâm lệch nửa điểm ảnh' }}. Hai vị trí lấy mẫu liền nhau cách nhau bao nhiêu, tính theo bề rộng điểm ảnh vào?",
 }
 ANSWER = "answer"
-SLIPS = [("ratio", {"en": "That is the ratio of the sizes, for half-pixel centres. Here count the steps between centres.", "vi": "Đó là tỉ lệ hai kích thước, dùng cho tâm lệch nửa điểm ảnh. Ở đây hãy đếm số bước giữa các tâm."})]
+SLIPS = [
+    ("other", {"en": "That uses {{ 'half-pixel spacing' if aligned else 'align-corners spacing' }}.",
+               "vi": "Số đó dùng khoảng cách theo quy ước {{ 'tâm lệch nửa điểm ảnh' if aligned else 'align corners' }}."}),
+]
 WHY = {
-    "en": r"From the first centre to the last it is {{ n_in - 1 }} input pixels, crossed in {{ n_out - 1 }} steps: $\tfrac{ {{ n_in - 1 }} }{ {{ n_out - 1 }} } = {{ answer | num }}$.",
-    "vi": r"Từ tâm đầu tới tâm cuối là {{ n_in - 1 }} điểm ảnh của ảnh vào, đi trong {{ n_out - 1 }} bước: $\tfrac{ {{ n_in - 1 }} }{ {{ n_out - 1 }} } = {{ answer | num }}$.",
+    "en": "{% if aligned %}The first and last centres span {{ n-1 }} input pixels in {{ m-1 }} equal gaps.{% else %}The whole width of {{ n }} input pixels is split into {{ m }} equal output pixels.{% endif %} The step is {{ answer | num }}.",
+    "vi": "{% if aligned %}Từ tâm đầu đến tâm cuối dài {{ n-1 }} điểm ảnh vào, chia thành {{ m-1 }} khoảng bằng nhau.{% else %}Cả hàng rộng {{ n }} điểm ảnh vào, chia thành {{ m }} điểm ảnh ra bằng nhau.{% endif %} Bước lấy mẫu là {{ answer | num }}.",
 }
 HINTS = [
-    {"en": "First centre to last: how far in the input?", "vi": "Từ tâm đầu đến tâm cuối của ảnh vào: dài bao nhiêu?"},
-    {"en": "The output cuts it into how many gaps?", "vi": "Ảnh ra chia đoạn đó thành mấy khoảng?"},
+    {"en": "Which stretch of the row gets divided?", "vi": "Quy ước này chia đều đoạn nào của hàng?"},
 ]

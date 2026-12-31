@@ -1,48 +1,57 @@
-"""Mean IoU when two classes appear in neither label map."""
+"""Compute the macro IoU with both a missed class and an absent class."""
 KIND = "number"
-SECONDS = 15
+SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.5"
-COUNT = 9
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    # Right pixels of the two classes; 12 more are confused between them: IoU 0.2, 0.4, 0.6, 0.8.
-    diagonal = [int(n) for n in rng.choice([3, 8, 18, 48], size=2, replace=False)]
-    a, b = [n / (n + 12) for n in diagonal]
-    return {"a": a, "b": b, "diagonal": diagonal, "mean": round((a + b + 2) / 4, 4),
-            "omit": round((a + b) / 2, 4), "zero": round((a + b) / 4, 4)}
+    seen, missed, perfect, absent = rng.permutation(list("ABCD")).tolist()
+    mistakes = int(rng.integers(1, 4))
+    truth = [seen] * (4 - mistakes) + [missed] * mistakes + [perfect]
+    pred = [seen] * 4 + [perfect]
+    order = rng.permutation(5).tolist()
+    truth, pred = [[line[i] for i in order] for line in (truth, pred)]
+    matches = 4 - mistakes
+    scores = [matches / 4, 0, 1, 1]
+    return {"truth": truth, "pred": pred, "seen": seen, "missed": missed, "perfect": perfect, "absent": absent,
+            "matches": matches, "mean": sum(scores) / 4, "zero": sum(scores[:3]) / 4, "omit": sum(scores[:3]) / 3,
+            "accuracy": sum(a == b for a, b in zip(truth, pred)) / len(truth)}
 
 
 def check(p):
-    from math import isclose
     from statistics import mean
 
-    a, b = p["diagonal"]
-    gt = [0] * a + [1] * b + [0, 1] * 6
-    pred = [0] * a + [1] * b + [1, 0] * 6
-    scores = []
-    for c in range(4):
-        g = {i for i, label in enumerate(gt) if label == c}
-        s = {i for i, label in enumerate(pred) if label == c}
-        scores.append(len(g & s) / len(g | s) if g or s else 1)
-    assert scores[:2] == [p["a"], p["b"]]
-    assert isclose(mean(scores), p["mean"]) and p["mean"] not in (p["omit"], p["zero"])
+    scores = {}
+    for label in "ABCD":
+        gt = {i for i, c in enumerate(p["truth"]) if c == label}
+        pred = {i for i, c in enumerate(p["pred"]) if c == label}
+        union = gt | pred
+        scores[label] = len(gt & pred) / len(union) if union else 1
+    assert mean(scores.values()) == p["mean"]
+    assert scores[p["seen"]] == p["matches"] / 4 and scores[p["missed"]] == 0
+    assert scores[p["perfect"]] == scores[p["absent"]] == 1
 
 
 ASK = {
-    "en": "Two classes have IoUs of {{ a }} and {{ b }}. Two more classes appear in neither the true nor the predicted label map; such a class counts as IoU 1. What is the mean IoU over all four classes?",
-    "vi": "Hai lớp có IoU lần lượt là {{ a }} và {{ b }}. Hai lớp còn lại không xuất hiện trong bản đồ nhãn thật lẫn bản đồ dự đoán; lớp như vậy được tính IoU bằng 1. IoU trung bình của cả bốn lớp là bao nhiêu?",
+    "en": "Four classes: A, B, C, D. True labels: {{ truth | join(' ') }}. Predicted: {{ pred | join(' ') }}. A class missing from both lists gets IoU 1. What is the mean IoU over all four classes?",
+    "vi": "Bốn lớp A, B, C, D. Nhãn thật: {{ truth | join(' ') }}. Dự đoán: {{ pred | join(' ') }}. Lớp vắng mặt ở cả hai dãy có IoU bằng 1. IoU trung bình của cả bốn lớp là bao nhiêu?",
 }
 ANSWER = "mean"
 SLIPS = [
-    ("omit", {"en": "The question includes the two absent classes in the mean.", "vi": "Đề bài tính trung bình trên cả hai lớp vắng mặt."}),
-    ("zero", {"en": "A class missing from both maps has IoU 1.", "vi": "Lớp vắng mặt ở cả hai bản đồ có IoU bằng 1."}),
+    ("zero", {"en": "{{ absent }} has no true or predicted pixels, so it contributes 1.",
+              "vi": "{{ absent }} không có điểm ảnh thật hay dự đoán, nên đóng góp 1."}),
+    ("omit", {"en": "The absent class {{ absent }} still counts in the four-class mean.",
+              "vi": "Lớp vắng mặt {{ absent }} vẫn được tính vào trung bình của bốn lớp."}),
+    ("accuracy", {"en": "That is the fraction of correct pixels. Mean IoU weights each class equally.",
+                  "vi": "Đó là tỉ lệ điểm ảnh được đoán đúng. IoU trung bình cho mỗi lớp trọng số bằng nhau."}),
 ]
 WHY = {
-    "en": "Each absent class has IoU 1, giving $({{ a }} + {{ b }} + 1 + 1)/4 = {{ mean }}$.",
-    "vi": "Mỗi lớp vắng mặt có IoU bằng 1, nên trung bình là $({{ a }} + {{ b }} + 1 + 1)/4 = {{ mean }}$.",
+    "en": "{{ seen }} has {{ matches }} matches out of four pixels in its union. No pixel of {{ missed }} is correct. {{ perfect }} matches perfectly and {{ absent }} is absent, so both add 1.",
+    "vi": "{{ seen }} khớp ở {{ matches }} trong bốn điểm ảnh thuộc hợp. Lớp {{ missed }} không có điểm nào được đoán đúng. {{ perfect }} khớp hoàn toàn, {{ absent }} vắng mặt, nên cả hai đều góp 1.",
 }
+
+
 HINTS = [
-    {"en": "A mean of how many numbers?", "vi": "Trung bình của mấy con số?"},
+    {"en": "Intersection and union for each class.", "vi": "Phần giao và phần hợp của từng lớp."},
 ]

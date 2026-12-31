@@ -2,22 +2,23 @@
 KIND = "choice"
 SECONDS = 15
 SEED = "gaussian-kernel/wider-sigma"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 ASK = {
-    "en": "You make the $\\sigma$ of a Gaussian kernel larger and normalise the kernel again. What happens to its centre weight?",
-    "vi": "Bạn tăng $\\sigma$ của một kernel Gauss rồi chuẩn hoá lại kernel đó. Hệ số ở tâm của nó thay đổi thế nào?",
+    "en": "Keep a centred Gaussian kernel at the same odd size, at least $3 \\times 3$. Increase $\\sigma$ and normalise it again. What happens to its centre weight?",
+    "vi": "Giữ nguyên kích thước lẻ của kernel Gauss đặt tâm ở giữa, ít nhất $3 \\times 3$. Tăng $\\sigma$ rồi chuẩn hoá lại. Hệ số ở tâm của nó thay đổi thế nào?",
 }
 RIGHT = {"en": "it gets smaller", "vi": "nó nhỏ đi"}
 WRONG = [
-    ({"en": "it stays the same", "vi": "nó giữ nguyên"}, {"en": "Before normalising it does stay 1. But the other weights grow, and so does the sum you divide by.", "vi": "Trước khi chuẩn hoá thì đúng là nó vẫn bằng 1. Nhưng các hệ số khác lớn lên, và tổng mà bạn chia cũng vậy."}),
-    ({"en": "it gets larger", "vi": "nó lớn lên"}, {"en": "A wider bell is a flatter one: the weight spreads out to the neighbours.", "vi": "Quả chuông rộng hơn thì bẹt hơn: trọng lượng dàn ra các điểm lân cận."}),
+    ({"en": "it stays the same", "vi": "nó giữ nguyên"}, {"en": "If you start with centre weight 1, the other weights grow with sigma, making the sum you divide by larger.", "vi": "Nếu lấy trọng số ở tâm bằng 1 trước khi chuẩn hoá, các trọng số khác tăng theo sigma, làm tổng dùng để chia lớn hơn."}),
+    ({"en": "it gets larger", "vi": "nó lớn lên"}, {"en": "A wider bell is a flatter one: more weight goes to the neighbours.", "vi": "Quả chuông rộng hơn thì bẹt hơn: các điểm lân cận nhận thêm trọng số."}),
 ]
 WHY = {
     "en": "The weights always add up to 1. With a wider bell, more of that goes to the neighbours and less to the centre. That is a stronger blur.",
     "vi": "Các hệ số luôn cộng lại bằng 1. Chuông rộng hơn thì các điểm lân cận nhận nhiều hơn và tâm nhận ít đi. Đó là mờ mạnh hơn.",
 }
+
 HINTS = [
-    {"en": "Wider bell, same total: what about the peak?", "vi": "Chuông rộng hơn, tổng như cũ: đỉnh chuông thì sao?"},
+    {"en": "What changes away from the centre?", "vi": "Các trọng số xa tâm thay đổi ra sao?"},
 ]

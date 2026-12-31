@@ -1,48 +1,45 @@
-"""Add the centre and one off-centre slice contribution."""
-KIND = "number"
+"""Align two weighted slices over the same valid windows."""
+KIND = "choice"
 SECONDS = 20
 SEED = "shifted-slices/two-kernel-weights"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["convolution-2d"]
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    row = rng.choice(range(1, 8), 3, replace=False).tolist()
-    dx = int(rng.choice([-1, 1]))
     a, b = rng.choice([2, 3, 4], 2, replace=False).tolist()
-    read = 1 + dx
-    centre = a * row[1]
-    return {"row": row, "dx": dx, "a": a, "b": b, "read": read, "centre": centre,
-            "side_en": "left" if dx < 0 else "right", "side_vi": "bên trái" if dx < 0 else "bên phải",
-            "answer": centre + b * row[read], "flipped": centre + b * row[1 - dx]}
+    side = int(rng.choice([0, 2]))
+    parts = ["r[:-2]", "r[1:-1]", "r[2:]"]
+    term = lambda first, second: f"{a}*{parts[first]} + {b}*{parts[second]}"
+    return {"a": a, "b": b, "side": side, "kernel": [b, a, 0] if side == 0 else [0, a, b],
+            "right": term(1, side), "wrong": [term(1, 2 - side), term(side, 1), term(1, 1)]}
 
 
 def check(p):
     import numpy as np
 
-    row = np.array(p["row"])
-    kernel = np.zeros(3, dtype=int)
-    kernel[1], kernel[p["read"]] = p["a"], p["b"]
-    forward = np.correlate(row, kernel, mode="same")[1]
-    assert forward == p["answer"]
-    assert np.correlate(row, kernel[::-1], mode="same")[1] == p["flipped"]
-    assert len({p["answer"], p["centre"], p["flipped"]}) == 3
+    row = np.arange(1, 7) ** 2
+    expected = np.correlate(row, p["kernel"], mode="valid")
+    for option in [p["right"], *p["wrong"]]:
+        assert np.array_equal(eval(option, {"r": row}), expected) == (option == p["right"])
 
 
 ASK = {
-    "en": "An image row is `{{ row }}`. The kernel's centre weighs {{ a }} and its immediate {{ side_en }} neighbour weighs {{ b }}. All other weights are zero. Without flipping the kernel, what output replaces the middle pixel?",
-    "vi": "Một hàng ảnh là `{{ row }}`. Tâm của kernel có trọng số {{ a }}, ô ngay {{ side_vi }} có trọng số {{ b }}. Các trọng số khác bằng 0. Giữ nguyên chiều của kernel, kết quả ở điểm ảnh giữa là bao nhiêu?",
+    "en": "Slide the three weights `{{ kernel }}` along row `r` with stride 1. Keep only full windows and use the weights in the given order. Which expression computes the weighted sums for all windows?",
+    "vi": "Trượt ba trọng số `{{ kernel }}` dọc hàng `r` với bước trượt 1. Chỉ lấy cửa sổ trọn vẹn và giữ nguyên thứ tự trọng số. Biểu thức nào tính tổng có trọng số cho mọi cửa sổ?",
 }
-ANSWER = "answer"
-SLIPS = [
-    ("flipped", {"en": "That uses the neighbour on the other side, as if the kernel were flipped.", "vi": "Cách này lấy điểm ảnh ở phía kia, như thể đã lật kernel."}),
-    ("centre", {"en": "That is the contribution from the centre alone. The neighbour has a nonzero weight too.", "vi": "Đó mới là phần đóng góp của ô giữa. Ô bên cạnh cũng có trọng số khác 0."}),
+RIGHT = "`{{ right }}`"
+WRONG = [
+    ("`{{ wrong[0] }}`", {"en": "The off-centre slice comes from the opposite side of each window.", "vi": "Lát cắt lấy vị trí đối xứng qua giữa cửa sổ."}),
+    ("`{{ wrong[1] }}`", {"en": "The centre and its neighbour have swapped weights.", "vi": "Trọng số của ô giữa và ô bên cạnh bị đổi chỗ."}),
+    ("`{{ wrong[2] }}`", {"en": "This takes both contributions from the centre slice.", "vi": "Cách này lấy cả hai phần đóng góp từ lát cắt ở giữa."}),
 ]
 WHY = {
-    "en": "The centre uses {{ row[1] }} and the {{ side_en }} neighbour uses {{ row[read] }}. The two slice contributions add to {{ a }} × {{ row[1] }} + {{ b }} × {{ row[read] }} = {{ answer }}.",
-    "vi": "Ô giữa lấy {{ row[1] }}, ô {{ side_vi }} lấy {{ row[read] }}. Cộng đóng góp từ hai lát cắt được {{ a }} × {{ row[1] }} + {{ b }} × {{ row[read] }} = {{ answer }}.",
+    "en": "The centres form `r[1:-1]`. The second slice starts at index {{ side }} to pick the other weighted position in each window.",
+    "vi": "Các ô giữa tạo thành `r[1:-1]`. Lát cắt thứ hai bắt đầu ở chỉ số {{ side }} để lấy ô có trọng số còn lại trong mỗi cửa sổ.",
 }
+
+
 HINTS = [
-    {"en": "Which pixel sits under each weight?", "vi": "Mỗi trọng số nằm trên điểm ảnh nào?"},
+    {"en": "The weighted pixels in the first window.", "vi": "Các điểm ảnh có trọng số trong cửa sổ đầu tiên."},
 ]

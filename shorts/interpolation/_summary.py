@@ -7,31 +7,23 @@ TITLE = {"en": "Nearest and bilinear interpolation", "vi": "Nội suy: điểm g
 ALSO = ["nearest neighbour", "nearest neighbor", "bilinear interpolation", "resampling"]
 
 TEXT = {
-    "en": r"""**Interpolation** gives an image values between its pixels. **Nearest neighbour** copies: output pixel $i$ takes the input pixel its centre falls into:
+    "en": r'''**Nearest neighbour.** Map each output centre to $u=(i+0.5)n_{in}/n_{out}$ on the input, measured from its outer edge. Copy pixel $\lfloor u\rfloor$. Ties go right or below. Work along each axis separately. Copying preserves mask labels.
 
-$$\lfloor (i + 0.5) \cdot \tfrac{n_{in}}{n_{out}} \rfloor$$
+**Bilinear.** Clip $u-0.5$ to $[0,n_{in}-1]$. Its fractional parts $f_x,f_y$ set the weights for the four neighbours. Multiply one weight from each axis: $(1-f_x,f_x)$ and $(1-f_y,f_y)$.
 
-Rows and columns each use their own $n_{in}$ and $n_{out}$. No new value appears. That makes photos blocky, and it is what label masks need: the average of class 1 and class 3 would be class 2, which is not there.
+![](figure:try)''',
+    "vi": r'''**Điểm gần nhất.** Tâm điểm ảnh ra ứng với $u=(i+0.5)n_{in}/n_{out}$, đo từ mép ảnh vào. Chép điểm $\lfloor u\rfloor$. Đúng biên thì lấy bên phải hoặc dưới. Tính riêng hai chiều. Cách này giữ nguyên nhãn.
 
-**Bilinear** mixes the four input pixels around that centre, the nearer the more: smoother photos, with new values in between.
+**Song tuyến tính.** Giới hạn $u-0.5$ trong $[0,n_{in}-1]$. Hai phần lẻ $f_x,f_y$ quyết định trọng số của bốn điểm lân cận. Nhân một trọng số từ mỗi chiều: $(1-f_x,f_x)$ và $(1-f_y,f_y)$.
 
-![](figure:try)""",
-    "vi": r"""**Nội suy** cho ảnh giá trị ở giữa các điểm ảnh. **Điểm gần nhất (nearest)** thì chép: điểm ảnh ra số $i$ lấy điểm ảnh vào mà tâm của nó rơi vào:
-
-$$\lfloor (i + 0.5) \cdot \tfrac{n_{in}}{n_{out}} \rfloor$$
-
-Hàng và cột, mỗi chiều dùng $n_{in}$ và $n_{out}$ của riêng nó. Không có giá trị mới nào xuất hiện. Vì vậy ảnh chụp bị vỡ khối, nhưng mask nhãn lại cần đúng như thế: trung bình của lớp 1 và lớp 3 sẽ là lớp 2, một lớp không hề có ở đó.
-
-**Song tuyến tính (bilinear)** thì trộn bốn điểm ảnh vào quanh tâm đó, điểm càng gần càng được tính nhiều: ảnh chụp mượt hơn, và có giá trị mới ở giữa.
-
-![](figure:try)""",
+![](figure:try)''',
 }
 
 LABELS = {
-    "en": {"in": "input", "out": "output", "centres": "half-pixel centres", "plain": "", "corners": "", "hint": "The dots are the centres of the output pixels. Enlarging copies some pixels more than once, shrinking skips some."},
-    "vi": {"in": "ảnh vào", "out": "ảnh ra", "centres": "tâm lệch nửa điểm ảnh", "plain": "", "corners": "", "hint": "Các chấm là tâm của các điểm ảnh ra. Phóng to thì có điểm ảnh được chép nhiều lần, thu nhỏ thì có điểm ảnh bị bỏ qua."},
+    "en": {"in": "input", "out": "output", "centres": "half-pixel centres", "plain": "", "corners": "", "hint": "Each dot marks an output centre. Its output colour shows which input pixel was copied."},
+    "vi": {"in": "ảnh vào", "out": "ảnh ra", "centres": "tâm lệch nửa điểm ảnh", "plain": "", "corners": "", "hint": "Mỗi chấm đánh dấu một tâm điểm ảnh ra. Màu ở hàng ra cho biết điểm ảnh vào nào được chép."},
 }
 
 
 def figures(p, lang):
-    return {"try": Widget("resize", {"n_in": 5, "n_out": 8, "align": "centres", "choose": ["centres"], "edge": True, "labels": LABELS[lang]})}
+    return {"try": Widget("resize", {"n_in": 4, "n_out": 6, "min": 1, "align": "centres", "choose": ["centres"], "edge": True, "labels": LABELS[lang]})}

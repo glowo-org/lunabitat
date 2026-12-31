@@ -1,39 +1,50 @@
-"""Count the real pixels of a clipped window along a side."""
+"""Normalize a box sum at an edge."""
 KIND = "number"
-SECONDS = 20
+SECONDS = 25
 SEED = "border-handling/count-at-a-side"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 6
 
 
 def make(rng):
-    r = int(rng.integers(1, 7))
-    return {"k": 2 * r + 1, "answer": (r + 1) * (2 * r + 1),
-            "whole": (2 * r + 1) ** 2, "below": r * (2 * r + 1)}
+    side = int(rng.choice([3, 5]))
+    inside = side * (side // 2 + 1)
+    total = int(rng.integers(1, 4)) * inside * side
+    pad = total // (side * side)
+    clipped = total // inside
+    zero = bool(rng.integers(2))
+    return {"side": side, "total": total, "inside": inside, "size": side * side,
+            "zero": zero, "answer": pad if zero else clipped, "other": clipped if zero else pad}
 
 
 def check(p):
-    k = p["k"]
-    r = (k - 1) // 2
-    image = {(y, x) for y in range(k + 2) for x in range(k + 2)}
-    window = {(y, x) for y in range(-r, r + 1) for x in range(1, k + 1)}
-    assert len(window & image) == p["answer"]
+    import numpy as np
+
+    side = p["side"]
+    r = side // 2
+    image = np.full((9, 9), p["total"] // p["inside"])
+    kept = image[:r + 1, 4 - r:5 + r]
+    padded = np.pad(image, r)[:side, 4:4 + side]
+    here, other = (padded, kept) if p["zero"] else (kept, padded)
+    assert here.sum() == p["total"] and here.mean() == p["answer"]
+    assert other.mean() == p["other"] and p["answer"] != p["other"]
 
 
 ASK = {
-    "en": "{{ 'An' if k == 11 else 'A' }} {{ k }} by {{ k }} window is centred on a pixel in the top row. It sticks out of the image only at the top. How many of its positions are inside the image?",
-    "vi": "Cửa sổ {{ k }} × {{ k }} có tâm ở một điểm ảnh trên hàng đầu và chỉ thò ra ngoài ảnh ở phía trên. Có bao nhiêu vị trí trong cửa sổ nằm trong ảnh?",
+    "en": "A {{ side }} × {{ side }} box filter is centred on the top row, far from every other edge. The in-image part sums to {{ total }}. The filter {% if zero %}pads with zeros{% else %}clips at the edge{% endif %}. What value does it output?",
+    "vi": "Tâm bộ lọc hộp {{ side }} × {{ side }} nằm ở hàng trên cùng, cách xa các biên khác. Phần cửa sổ trong ảnh có tổng {{ total }}. Bộ lọc {% if zero %}đệm số 0{% else %}cắt cửa sổ theo biên{% endif %}. Kết quả bằng bao nhiêu?",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("whole", {"en": "That is the whole window. Its rows above the centre row are outside the image.", "vi": "Đó là cả cửa sổ. Các hàng phía trên hàng giữa nằm ngoài ảnh."}),
-    ("below", {"en": "That leaves out the centre row, which lies on the top row of the image.", "vi": "Như vậy là bỏ sót hàng giữa, hàng nằm đúng trên hàng đầu của ảnh."}),
+    ("total", {"en": "That is the window sum. The box filter returns a mean.", "vi": "Đó là tổng trong cửa sổ. Bộ lọc hộp trả về trung bình."}),
+    ("other", {"en": "{% if zero %}The padding zeros also count towards the window size.{% else %}A clipped window counts only pixels inside the image.{% endif %}",
+               "vi": "{% if zero %}Các số 0 ở phần đệm cũng được tính vào số điểm ảnh của cửa sổ.{% else %}Cửa sổ cắt theo biên chỉ tính các điểm ảnh còn nằm trong ảnh.{% endif %}"}),
 ]
 WHY = {
-    "en": "The centre row and every row below it still fit. Each of those rows keeps all {{ k }} columns.",
-    "vi": "Hàng giữa và các hàng phía dưới vẫn nằm trong ảnh. Mỗi hàng đó giữ đủ {{ k }} cột.",
+    "en": "The window has {{ inside }} in-image pixels. {% if zero %}The zeros bring its size to {{ size }}, so divide by {{ size }}.{% else %}Clipping keeps that count as the divisor.{% endif %} The mean is {{ answer }}.",
+    "vi": "Cửa sổ có {{ inside }} điểm ảnh nằm trong ảnh. {% if zero %}Đệm 0 đưa kích thước lên {{ size }} điểm ảnh, nên chia cho {{ size }}.{% else %}Cắt theo biên thì chia cho {{ inside }}.{% endif %} Trung bình bằng {{ answer }}.",
 }
 HINTS = [
-    {"en": "Which rows of the window stick out?", "vi": "Những hàng nào của cửa sổ thò ra ngoài?"},
-    {"en": "And the row through the centre: inside or outside?", "vi": "Còn hàng đi qua tâm: nằm trong hay ngoài ảnh?"},
+    {"en": "Which pixels count towards the divisor?", "vi": "Những điểm ảnh nào được tính vào mẫu số?"},
 ]

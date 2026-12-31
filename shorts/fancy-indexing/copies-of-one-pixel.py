@@ -2,8 +2,7 @@
 KIND = "number"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["interpolation"]
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -35,7 +34,7 @@ WHY = {
     "en": "Row {{ y }} occurs {{ r }} times and column {{ x }} occurs {{ c }} times. Every combination copies the same input pixel, so there are {{ answer }} copies.",
     "vi": "Hàng {{ y }} xuất hiện {{ r }} lần và cột {{ x }} xuất hiện {{ c }} lần. Mỗi cách ghép đều chép cùng điểm ảnh vào, nên có {{ answer }} bản chép.",
 }
+
 HINTS = [
-    {"en": "Pairs, or every row with every column?", "vi": "Ghép theo cặp, hay mọi hàng với mọi cột?"},
-    {"en": "Repeated indices: how many of each?", "vi": "Chỉ số bị lặp: mỗi loại có mấy lần?"},
+    {"en": "A grid made from repeated indices.", "vi": "Một lưới tạo từ các chỉ số lặp lại."},
 ]

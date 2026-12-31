@@ -1,8 +1,8 @@
 """The line of code that breaks the angle of a shape."""
 KIND = "line"
 SECONDS = 30
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 RIGHT_CODE = [
     "y, x = np.nonzero(mask)",
@@ -12,7 +12,7 @@ RIGHT_CODE = [
     "theta = 0.5 * np.arctan2(2 * mu11, mu20 - mu02)",
 ]
 BUGS = [
-    (0, "x, y = np.nonzero(mask)", "`np.nonzero` gives the rows first, then the columns.", "`np.nonzero` trả về hàng trước, cột sau."),
+    (1, "dx, dy = x - y.mean(), y - x.mean()", "Subtract the mean of each coordinate from that same coordinate.", "Với mỗi toạ độ, hãy trừ trung bình của chính toạ độ đó."),
     (1, "dx, dy = x, y", "These sums need distances from the centroid. Otherwise the angle depends on where the shape is.", "Các tổng này cần khoảng cách tới trọng tâm. Nếu không, góc sẽ phụ thuộc vào vị trí của hình."),
     (2, "mu20, mu02 = (dy * dy).sum(), (dx * dx).sum()", "The spread along x comes from `dx`, the spread along y from `dy`.", "Độ trải theo x tính từ `dx`, độ trải theo y tính từ `dy`."),
     (3, "mu11 = dx.sum() * dy.sum()", "Multiply pixel by pixel, then add. `dx.sum()` alone is always 0.", "Nhân từng điểm ảnh rồi mới cộng. Riêng `dx.sum()` thì luôn bằng 0."),
@@ -47,13 +47,18 @@ def check(p):
 
 
 ASK = {
-    "en": "This should find the angle between the $x$ axis and the long axis of a white shape. `x` holds columns, `y` rows; `mu20` is the spread along x, `mu02` along y. Which line has the bug?",
-    "vi": "Đoạn này phải tìm góc giữa trục $x$ và trục dài của một hình trắng. `x` giữ các cột, `y` giữ các hàng; `mu20` là độ trải theo x, `mu02` là độ trải theo y. Dòng nào có lỗi?",
+    "en": "Find the orientation of the shape's unique long axis from $x$, positive toward increasing row index. `mask` marks the shape's pixels. Which line has the bug?",
+    "vi": "Tìm góc của trục dài duy nhất của hình so với trục $x$, lấy chiều tăng của chỉ số hàng làm chiều dương. `mask` đánh dấu các điểm ảnh thuộc hình. Dòng nào có lỗi?",
 }
 LINES = ["`{{ lines[%d] }}`" % k for k in range(5)]
 BAD = "bad"
-WHY = {"en": "It should be `{{ fixed }}`. {{ en }}", "vi": "Dòng đúng là `{{ fixed }}`. {{ vi }}"}
+WHY = {
+    'en': 'It should be `{{ fixed }}`. {{ en }}',
+    'vi': 'Dòng đúng là `{{ fixed }}`. {{ vi }}',
+}
+
+
 HINTS = [
-    {"en": "Centroid first, then moments, then the angle.", "vi": "Trước là trọng tâm, rồi các momen, rồi góc."},
-    {"en": "Picture a tilted bar far from pixel (0, 0).", "vi": "Hình dung một thanh nghiêng, nằm xa điểm ảnh (0, 0)."},
+    {"en": "Does moving the whole shape change the angle?", "vi": "Dời cả hình thì góc trục dài có đổi không?"},
+    {"en": "Try a translated, tilted bar with unequal horizontal and vertical spread.", "vi": "Thử dời một thanh nghiêng có độ trải ngang và dọc khác nhau."},
 ]

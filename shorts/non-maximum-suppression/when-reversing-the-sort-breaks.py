@@ -1,58 +1,54 @@
-"""Find when reversing an ascending score sort keeps the wrong box."""
+"""Trace NMS after reversing a stable ascending sort."""
 KIND = "choice"
-SECONDS = 26
+SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-
-CODE = 'i, j = np.argsort(scores, kind="stable")[::-1]\nkeep = [i] if iou > t else [i, j]'
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    t = int(rng.integers(3, 7)) / 10
-    low = int(rng.integers(4, 7)) / 10
-    high = round(low + 0.2, 1)
-    apart = round(t - 0.1, 1)
-    close = round(t + 0.1, 1)
-    cases = [{"scores": [high, high], "iou": close}, {"scores": [high, high], "iou": apart},
-             {"scores": [high, low] if rng.integers(2) else [low, high], "iou": close}]
-    right, = [v for v in cases if v["scores"][0] == v["scores"][1] and v["iou"] > t]
-    return {"code": CODE, "t": t, "right": right, "wrong": [v for v in cases if v != right]}
+    t = int(rng.integers(3, 6))
+    early, late = rng.permutation([0, 1]).tolist()
+    links = [t - 1, t + 1]
+    if rng.integers(2):
+        links.reverse()
+    reverse_two = links[late] <= t
+    reverse = f"{late}, 2" if reverse_two else str(late)
+    ref = f"{early}, 2" if links[early] <= t else str(early)
+    return {"t": t / 10, "ab": (t + 1) / 10, "ac": links[0] / 10, "bc": links[1] / 10,
+            "early": early, "late": late, "ref": ref, "reverse": reverse,
+            "other": str(late) if reverse_two else f"{late}, 2"}
 
 
 def check(p):
-    import numpy as np
-
-    for v, fails in [(p["right"], True), *((v, False) for v in p["wrong"])]:
-        scores, iou, t = np.array(v["scores"]), v["iou"], p["t"]
-        scope = {"np": np, "scores": scores, "iou": iou, "t": t}
-        exec(p["code"], scope)
-        best, other = sorted(range(2), key=lambda k: (-scores[k], k))
-        want = {best}
-        if iou <= t:
-            want.add(other)
-        assert (set(scope["keep"]) != want) == fails
-        if fails:
-            assert want == {0} and set(scope["keep"]) == {1}
+    iou = {(0, 1): p["ab"], (0, 2): p["ac"], (1, 2): p["bc"]}
+    scores = [0.9, 0.9, 0.6]
+    initial = [p["early"], p["late"], 2]
+    orders = [sorted(initial, key=lambda i: -scores[i]), sorted(initial, key=scores.__getitem__)[::-1]]
+    for order, expected in zip(orders, (p["ref"], p["reverse"])):
+        kept = []
+        while order:
+            best, *order = order
+            kept.append(best)
+            order = [i for i in order if iou[tuple(sorted((best, i)))] <= p["t"]]
+        assert ", ".join(map(str, kept)) == expected
 
 
 ASK = {
-    "en": "Two boxes, NMS at `t={{ t }}`. Ties go to box 0. Stable sorting keeps ties in index order. Which `scores` and IoU keep the wrong boxes? Ignore output order.\n\n```python\n{{ code }}\n```",
-    "vi": "NMS trên hai hộp, ngưỡng `t={{ t }}`. Khi bằng điểm, ưu tiên hộp 0. Phép xếp ổn định giữ các hộp bằng điểm theo thứ tự chỉ số. Với `scores` và IoU nào thì đoạn mã giữ sai hộp? Bỏ qua thứ tự kết quả.\n\n```python\n{{ code }}\n```",
+    "en": "Boxes enter as {{ early }}, {{ late }}, 2, with scores 0.9, 0.9, 0.6. IoUs: 0–1 {{ ab }}, 0–2 {{ ac }}, 1–2 {{ bc }}. NMS reverses a stable ascending score sort to get its processing order. Which boxes survive threshold {{ t }}?",
+    "vi": "Các hộp vào theo thứ tự {{ early }}, {{ late }}, 2, với điểm lần lượt là 0.9, 0.9, 0.6. IoU: 0–1 {{ ab }}, 0–2 {{ ac }}, 1–2 {{ bc }}. NMS sắp xếp ổn định theo điểm tăng dần rồi duyệt ngược. Với ngưỡng {{ t }}, hộp nào được giữ?",
 }
-RIGHT = "`{{ right.scores }}`, IoU {{ right.iou }}"
+RIGHT = "{{ reverse }}"
 WRONG = [
-    ("`{{ wrong[0].scores }}`, IoU {{ wrong[0].iou }}",
-     {"en": "The tie is reversed, but the IoU is low enough that both boxes stay.",
-      "vi": "Hai hộp bằng điểm bị đảo thứ tự, nhưng IoU đủ thấp để cả hai cùng được giữ."}),
-    ("`{{ wrong[1].scores }}`, IoU {{ wrong[1].iou }}",
-     {"en": "These scores differ, so reversing the ascending order puts the higher score first.",
-      "vi": "Hai điểm số khác nhau, nên đảo thứ tự tăng dần sẽ đưa điểm cao hơn lên đầu."}),
+    ("{{ ref }}", {"en": "This keeps the original order of the tied boxes. Reversing the sort also reverses the tie.", "vi": "Cách này giữ nguyên thứ tự của hai hộp bằng điểm. Bước đảo thứ tự cũng đảo chỗ hai hộp đó."}),
+    ("{{ other }}", {"en": "Box {{ late }} wins the tie after reversal. Its IoU with box 2 decides whether 2 stays.", "vi": "Sau khi đảo, hộp {{ late }} đứng đầu trong hai hộp bằng điểm. IoU với hộp {{ late }} quyết định hộp 2 có được giữ hay không."}),
 ]
 WHY = {
-    "en": "Reversing the sort puts index 1 first on the tie at {{ right.scores[0] }}. IoU {{ right.iou }} exceeds {{ t }}, so the code keeps box 1 when it should keep box 0.",
-    "vi": "Đảo thứ tự xếp đưa hộp 1 lên trước khi cả hai cùng được {{ right.scores[0] }} điểm. IoU {{ right.iou }} vượt {{ t }}, nên đoạn mã giữ hộp 1 trong khi phải giữ hộp 0.",
+    "en": "Reversing puts {{ late }} before {{ early }}, so {{ late }} removes {{ early }}. Then box 2 is checked against {{ late }}, giving {{ reverse }}.",
+    "vi": "Đảo thứ tự đưa {{ late }} lên trước {{ early }}, nên {{ late }} loại {{ early }}. Sau đó hộp 2 được so với {{ late }}, cho kết quả {{ reverse }}.",
 }
+
+
 HINTS = [
-    {"en": "Reversed order: what happens to equal scores?", "vi": "Đảo thứ tự thì hai hộp bằng điểm ra sao?"},
-    {"en": "When does it matter which box comes first?", "vi": "Khi nào thứ tự của hai hộp mới quan trọng?"},
+    {"en": "The order within the tie.", "vi": "Thứ tự của hai hộp bằng điểm."},
+    {"en": "Which overlaps matter after the first pick?", "vi": "Sau khi chọn hộp đầu tiên, cần xét IoU nào?"},
 ]

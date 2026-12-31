@@ -1,42 +1,40 @@
-"""Count the integer values in bin 0, when the number of bins divides 256 and when it does not."""
-KIND = "number"
-SECONDS = 20
-SEED = "histogram/uneven-first-bin"
+'Distinguish equal-width ranges from fixed rounded integer widths.'
+KIND = 'number'
+SECONDS = 25
+SEED = 'histogram/uneven-first-bin'
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 10
 
 
 def make(rng):
-    bins = int(rng.choice([3, 4, 5, 6, 7, 8, 9, 10, 12, 15]))
-    width, remainder = divmod(256, bins)
-    last = width if remainder else width - 1  # the largest value in bin 0
-    return {"bins": bins, "width": width, "remainder": remainder, "last": last,
-            "answer": last + 1, "wrong": width if remainder else width + 1}
+    bins = int(rng.choice([3, 5, 6, 7, 9]))
+    index = int(rng.integers(0, min(bins, 3)))
+    start = -(-(256 * index) // bins)
+    end = -(-(256 * (index + 1)) // bins)
+    return {"bins": bins, "index": index, "start": start, "end": end, "last": end - 1,
+            "answer": end - start, "extra": end - start + 1}
 
 
 def check(p):
-    counts = [0] * p["bins"]
-    for value in range(256):
-        counts[value * p["bins"] // 256] += 1
-    assert counts[0] == p["answer"] != p["wrong"]
-    assert p["width"] * p["bins"] + p["remainder"] == 256
+    values = [v for v in range(256) if v * p["bins"] // 256 == p["index"]]
+    assert values == list(range(p["start"], p["end"]))
+    assert len(values) == p["answer"]
 
 
 ASK = {
-    "en": "An integer value `v` from 0 to 255 falls into bin `v * {{ bins }} // 256`. Dividing 256 by {{ bins }} gives {{ width }} remainder {{ remainder }}. How many distinct values fall into bin 0?",
-    "vi": "Một giá trị nguyên `v` từ 0 đến 255 rơi vào khoảng (bin) số `v * {{ bins }} // 256`. Chia 256 cho {{ bins }} được {{ width }} dư {{ remainder }}. Khoảng 0 chứa bao nhiêu giá trị khác nhau?",
+    'en': 'A row contains every 8-bit gray value once. Its histogram uses {{ bins }} equal-width bins from 0 through 255. What is the count in bin {{ index }} (zero-based)?',
+    'vi': 'Một hàng chứa đủ 256 mức xám, mỗi mức một lần. Chia dải mức xám thành {{ bins }} khoảng bằng nhau, đánh số từ 0. Khoảng {{ index }} có bao nhiêu điểm ảnh?',
 }
 ANSWER = "answer"
 SLIPS = [
-    ("wrong", {
-        "en": "{% if remainder %}The values run from 0 to {{ width }}, and both ends count.{% else %}`{{ width }} * {{ bins }}` is exactly 256, so {{ width }} is already in bin 1.{% endif %}",
-        "vi": "{% if remainder %}Các giá trị chạy từ 0 đến {{ width }}, và cả hai đầu đều được tính.{% else %}`{{ width }} * {{ bins }}` bằng đúng 256, nên {{ width }} đã sang khoảng 1.{% endif %}"}),
+    ('extra', {'en': 'That counts the first integer of the next bin.', 'vi': 'Bạn đã tính cả số nguyên đầu tiên của khoảng kế bên.'}),
 ]
 WHY = {
-    "en": "Bin 0 holds every `v` with `v * {{ bins }}` below 256. ${{ last }} \\cdot {{ bins }} = {{ last * bins }}$ is below 256, but ${{ last + 1 }} \\cdot {{ bins }} = {{ (last + 1) * bins }}$ is not. So bin 0 holds the integers from 0 to {{ last }}: {{ answer }} values.",
-    "vi": "Muốn vào khoảng 0 thì `v * {{ bins }}` phải nhỏ hơn 256. ${{ last }} \\cdot {{ bins }} = {{ last * bins }}$ thì được, ${{ last + 1 }} \\cdot {{ bins }} = {{ (last + 1) * bins }}$ thì không. Vậy khoảng 0 gồm các số nguyên từ 0 đến {{ last }}, tất cả là {{ answer }} số.",
+    'en': 'Bin {{ index }} gets gray levels {{ start }} through {{ last }}, giving {{ answer }} pixels. Compute the two boundaries before rounding.',
+    'vi': 'Khoảng {{ index }} nhận các mức từ {{ start }} đến {{ last }}, tổng cộng {{ answer }} điểm ảnh. Tính hai ranh giới trước khi làm tròn.',
 }
+
 HINTS = [
-    {"en": "In bin 0, how large may `v * {{ bins }}` be?", "vi": "Ở khoảng 0, `v * {{ bins }}` được lớn tới đâu?"},
-    {"en": "Is `v = {{ width }}` itself still in? And `v = 0`?", "vi": "Riêng `v = {{ width }}` có còn nằm trong không? Còn `v = 0`?"},
+    {'en': 'What are the unrounded bin edges?', 'vi': 'Hai ranh giới trước khi làm tròn là bao nhiêu?'},
 ]

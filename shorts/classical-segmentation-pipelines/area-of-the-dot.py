@@ -1,27 +1,63 @@
-"""The steps from a colour image to the area of a red dot, with specks to remove on the way."""
-ALSO = ["color-thresholding", "morphological-operations"]
+"""Choose a cleanup and measurement for a dot with isolated specks."""
 KIND = "order"
-SECONDS = 30
+SECONDS = 23
+ALSO = ['morphological-operations']
 SEED = "color-segmentation/area-of-the-dot"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+
+COUNT = 8
+
+
+def make(rng):
+    radius = int(rng.integers(7, 14))
+    k = int(rng.choice([3, 5]))
+    return {"radius": radius, "diameter": 2 * radius + 1, "k": k}
+
+
+def check(p):
+    from itertools import permutations
+
+    import numpy as np
+    from numpy.lib.stride_tricks import sliding_window_view
+
+    radius, k = p["radius"], p["k"]
+    y, x = np.mgrid[-3 * radius:3 * radius + 1, -3 * radius:3 * radius + 1]
+    disk = y * y + x * x <= radius * radius
+    specks = (abs(y) == 2 * radius) & (x == 0)
+    mask = disk | specks
+
+    def morph(m, step):
+        windows = sliding_window_view(np.pad(m, k // 2), (k, k))
+        return windows.all(axis=(-1, -2)) if step == "erode" else windows.any(axis=(-1, -2))
+
+    errors = {}
+    for order in permutations(("erode", "dilate", "count")):
+        current = mask
+        for step in order:
+            if step == "count":
+                if not (specks & current).any():
+                    errors[order] = abs(int(current.sum()) - int(disk.sum()))
+                break
+            current = morph(current, step)
+    best = min(errors.values())
+    assert [order for order, error in errors.items() if error == best] == [("erode", "dilate", "count")]
+
 
 ASK = {
-    "en": "A large red dot lies on a gray wall. Noise has turned a few single wall pixels red too. Put the steps in order to find about how many pixels the dot has.",
-    "vi": "Trên bức tường xám có một chấm đỏ lớn. Nhiễu làm vài điểm ảnh lẻ của tường cũng thành đỏ. Xếp các bước theo đúng thứ tự để biết chấm đỏ có khoảng bao nhiêu điểm ảnh.",
+    "en": "On a black mask are a white disk {{ diameter }} pixels wide and white single-pixel specks. All are far apart and away from the border. Order the steps to remove the specks and measure the disk as closely as possible.",
+    "vi": "Trên mask đen có một đĩa trắng rộng {{ diameter }} điểm ảnh và vài đốm trắng lẻ, mỗi đốm một điểm ảnh. Chúng cách xa nhau và xa biên. Xếp các bước để xoá đốm nhiễu và ước lượng diện tích đĩa sát nhất.",
 }
 STEPS = [
-    {"en": r"at every pixel, compute $R - \max(G, B)$", "vi": r"tại mỗi điểm ảnh, tính $R - \max(G, B)$"},
-    {"en": "compare it with a threshold to get a mask", "vi": "so kết quả với một ngưỡng để được mask"},
-    {"en": "erode the mask with a $3 \\times 3$ square", "vi": "áp dụng phép co (erosion) lên mask với hình vuông $3 \\times 3$"},
-    {"en": "dilate the mask with the same square", "vi": "áp dụng phép giãn (dilation) lên mask với cùng hình vuông đó"},
-    {"en": "count the white pixels", "vi": "đếm số điểm ảnh trắng"},
+    {"en": "erode with a {{ k }} × {{ k }} square", "vi": "co bằng cửa sổ vuông {{ k }} × {{ k }}"},
+    {"en": "dilate with a {{ k }} × {{ k }} square", "vi": "giãn bằng cửa sổ vuông {{ k }} × {{ k }}"},
+    {"en": "count the white pixels", "vi": "đếm các điểm ảnh trắng"},
 ]
 WHY = {
-    "en": "First turn colour into one number, then into a mask. Erosion wipes out the single pixels, and dilation gives the dot its size back. Dilating first makes each speck $3 \\times 3$, and the erosion only brings it back to one pixel.",
-    "vi": "Trước hết đổi màu thành một con số, rồi thành mask. Phép co xoá các điểm lẻ, phép giãn trả lại kích thước cho chấm đỏ. Nếu giãn trước thì mỗi điểm lẻ nở thành $3 \\times 3$, và phép co chỉ đưa nó về lại một điểm.",
+    "en": "Erosion removes the specks and shrinks the disk. Dilation restores most of the disk area before counting. Starting with dilation would keep the specks.",
+    "vi": "Phép co xoá đốm nhiễu và làm đĩa nhỏ đi. Phép giãn khôi phục phần lớn diện tích đĩa trước khi đếm. Nếu giãn trước thì các đốm nhiễu vẫn còn.",
 }
 HINTS = [
-    {"en": "What does each step need as input?", "vi": "Mỗi bước cần đầu vào là gì?"},
-    {"en": "Which removes a lone pixel: erode or dilate?", "vi": "Phép nào xoá được điểm ảnh lẻ: co hay giãn?"},
+    {"en": "Can a single pixel survive either first step?", "vi": "Một đốm đơn lẻ sẽ ra sao sau mỗi phép co hoặc giãn?"},
+    {"en": "Compare the disk’s area before and after dilation.", "vi": "So diện tích đĩa trước và sau phép giãn."},
 ]

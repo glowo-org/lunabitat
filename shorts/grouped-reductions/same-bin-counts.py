@@ -1,43 +1,62 @@
-"""Recognise which changes to repeated indices preserve bin counts."""
+"""Distinguish repeated-index updates from an overwrite or short count."""
 KIND = "multi"
-SECONDS = 20
+SECONDS = 25
 SEED = "scatter-add/same-bin-counts"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
+
+UPDATES = [
+    "np.add.at(counts, idx, 1)",
+    "counts[idx] += 1",
+    "counts = np.bincount(idx, minlength=len(counts))",
+    "counts += np.bincount(idx)",
+    "counts += np.bincount(idx, minlength=len(counts))",
+]
 
 
 def make(rng):
-    first, second, third = rng.choice(range(1, 7), 3, replace=False).tolist()
-    return {"a": first, "b": second, "idx": [first, second, first],
-            "moves": [[second, first, first], [first, first, second], [first, second, second], [first, second, third]]}
+    idx = rng.choice([0, 1, 2], 2, replace=False).tolist()
+    repeated, single = idx
+    idx.insert(int(rng.integers(3)), repeated)
+    start = rng.integers(1, 4, size=4).tolist()
+    target = start.copy()
+    target[repeated] += 2
+    target[single] += 1
+    return {"idx": idx, "start": start, "target": target}
 
 
 def check(p):
     import numpy as np
 
-    bins = max(p["idx"]) + 1
-    expected = np.bincount(p["idx"], minlength=bins)
-    matches = [i for i, moved in enumerate(p["moves"])
-               if np.array_equal(np.bincount(moved, minlength=bins), expected)]
-    assert matches == [0, 1]
+    good = []
+    for expr in UPDATES:
+        scope = {"np": np, "counts": np.array(p["start"]), "idx": np.array(p["idx"])}
+        try:
+            exec(expr, scope)
+        except ValueError:
+            continue
+        if scope["counts"].tolist() == p["target"]:
+            good.append(expr)
+    assert good == [UPDATES[0], UPDATES[4]]
 
 
 ASK = {
-    "en": "A histogram is built from the bin index of each pixel, here [{{ idx | join(', ') }}]. Which lists of indices give exactly the same count in every bin? Tick all.",
-    "vi": "Biểu đồ tần suất (histogram) được đếm từ chỉ số khoảng (bin) của từng điểm ảnh, ở đây là [{{ idx | join(', ') }}]. Những dãy chỉ số nào cho đúng cùng số đếm ở mọi khoảng? Chọn tất cả.",
+    "en": "The NumPy array `counts` holds {{ start }}. The next pixels have bin indices `idx = {{ idx }}`. Which updates would add all these pixels to the existing counts? Tick all.",
+    "vi": "Mảng NumPy `counts` đang chứa {{ start }}. Các điểm ảnh mới có chỉ số khoảng `idx = {{ idx }}`. Những lệnh nào cộng dồn đủ các điểm ảnh này vào số đếm hiện có? Chọn tất cả.",
 }
-RIGHT = [
-    "[{{ moves[0] | join(', ') }}]",
-    "[{{ moves[1] | join(', ') }}]",
-]
+RIGHT = ["`" + UPDATES[i] + "`" for i in (0, 4)]
 WRONG = [
-    ("[{{ moves[2] | join(', ') }}]", {"en":"This repeats {{ b }} instead of {{ a }}, so the two bin counts swap.","vi":"Dãy này lặp {{ b }} thay vì {{ a }}, nên số đếm của hai khoảng đổi chỗ."}),
-    ("[{{ moves[3] | join(', ') }}]", {"en":"Replacing the repeated {{ a }} with another index moves one count to a different bin.","vi":"Thay chỉ số {{ a }} lặp lại bằng chỉ số khác sẽ chuyển một lượt đếm sang khoảng khác."}),
+    ("`" + UPDATES[1] + "`", {"en": "Fancy indexing writes the same increment back at a repeated index, so it counts that bin only once.", "vi": "Lập chỉ số bằng mảng ghi lại cùng một giá trị ở chỉ số lặp, nên khoảng đó chỉ được tăng một lần."}),
+    ("`" + UPDATES[2] + "`", {"en": "This replaces the previous counts with counts from the new pixels only.", "vi": "Cách này thay số đếm cũ bằng số đếm chỉ từ các điểm ảnh mới."}),
+    ("`" + UPDATES[3] + "`", {"en": "`bincount` stops at the largest new index. Its result is too short to add to `counts`.", "vi": "`bincount` dừng ở chỉ số mới lớn nhất. Mảng trả về quá ngắn để cộng vào `counts`."}),
 ]
 WHY = {
-    "en": "Only how often each index occurs matters. Reading the same indices in a different order does not change the counts.",
-    "vi": "Số đếm chỉ phụ thuộc vào số lần mỗi chỉ số xuất hiện. Đổi thứ tự đọc vẫn cho cùng kết quả.",
+    "en": "`add.at` increments for every occurrence. A full-length `bincount` can also be added to the previous counts. Both give {{ target }}.",
+    "vi": "`add.at` tăng một lần cho mỗi lần chỉ số xuất hiện. Kết quả đủ độ dài từ `bincount` cũng cộng được vào số đếm cũ. Cả hai cho {{ target }}.",
 }
+
+
 HINTS = [
-    {"en": "What does a histogram forget?", "vi": "Biểu đồ tần suất không nhớ điều gì?"},
+    {"en": "The bin that appears twice.", "vi": "Khoảng có chỉ số xuất hiện hai lần."},
+    {"en": "The old counts and the unused last bin.", "vi": "Số đếm cũ và khoảng cuối không nhận thêm điểm ảnh."},
 ]

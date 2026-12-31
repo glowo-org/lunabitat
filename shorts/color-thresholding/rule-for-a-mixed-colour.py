@@ -1,53 +1,63 @@
-"""The rule for a colour with two high channels."""
-KIND = "choice"
-SECONDS = 30
-SEED = "color-segmentation/rule-for-a-mixed-colour"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
-
-#: name, the two high channels, the low one
-TARGETS = [("yellow", "vàng", "R", "G", "B"), ("magenta", "hồng tím (magenta)", "R", "B", "G"), ("cyan", "xanh lơ (cyan)", "G", "B", "R")]
-NAMES = {"R": ("red", "đỏ"), "G": ("green", "xanh lá"), "B": ("blue", "xanh dương")}
+'Choose a contrast score that requires both target channels to stand out.'
+KIND = 'choice'
+SECONDS = 20
+SEED = 'color-segmentation/rule-for-a-mixed-colour'
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 10
 
 
 def make(rng):
-    en, vi, a, b, c = TARGETS[int(rng.integers(3))]
-    if rng.integers(2):
-        a, b = b, a
-    high, low = float(rng.choice([0.8, 0.9])), float(rng.choice([0.1, 0.2]))
-    pixel = {a: high, b: 1.0, c: low}
-    return {"en": en, "vi": vi, "a": a, "b": b, "c": c, "a_en": NAMES[a][0], "a_vi": NAMES[a][1], "b_en": NAMES[b][0], "b_vi": NAMES[b][1],
-            "pixel": [pixel[k] for k in "RGB"], "least": high, "low": low}
+    weak = int(rng.integers(2, 7))
+    channels = str(rng.choice(["RGB", "RBG", "GBR"]))
+    a, b, other = ["RGB".index(c) for c in channels]
+    require_both = bool(rng.integers(2))
+    def rgb(x, y, z):
+        pixel = [0, 0, 0]
+        pixel[a], pixel[b], pixel[other] = x, y, z
+        return [v / 10 for v in pixel]
+
+    colors = [rgb(10, weak, 1), rgb(10, 0, 2), rgb(0, 10, 2), rgb(10, 10, 10)]
+    operators = ["min", "max"] if require_both else ["max", "min"]
+    pair = f"{channels[0]},{channels[1]}"
+    scores = [rf"$\{op}({pair}) - {channels[2]}$" for op in operators]
+    return {"rgb": colors, "pair": [channels[0], channels[1]], "other": channels[2],
+            "both": require_both, "key": operators[0], "scores": scores}
 
 
 def check(p):
     import numpy as np
 
-    a, b, c = ("RGB".index(p[k]) for k in "abc")
-    pure = np.eye(3) * 0.9 + 0.1
-    pixels = np.array([p["pixel"], [1, 1, 1], pure[a], pure[b], [0.4, 0.4, 0.4]])
-    A, B, C = pixels[:, a], pixels[:, b], pixels[:, c]
-    rules = [(A - C > 0.5) & (B - C > 0.5), (A - C > 0.5) | (B - C > 0.5), (A > 0.7) & (B > 0.7), A - np.maximum(B, C) > 0.5]
-    assert [r.tolist() == [True, False, False, False, False] for r in rules] == [True, False, False, False]
-    # as the slips say
-    assert rules[1].tolist() == [True, False, True, True, False] and rules[2][1] and rules[3].tolist() == [False, False, True, False, False]
+    colors = np.array(p["rgb"])
+    pair = colors[:, ["RGB".index(c) for c in p["pair"]]]
+    competing = colors[:, "RGB".index(p["other"])]
+    scores = {"min": pair.min(axis=1) - competing, "max": pair.max(axis=1) - competing,
+              "sum": pair.sum(axis=1) - competing, "product": pair.prod(axis=1)}
+    expected = [True, not p["both"], not p["both"], False]
+    assert [name for name, score in scores.items() if (score > 0).tolist() == expected] == [p["key"]]
 
 
 ASK = {
-    "en": "You look for {{ en }} pixels, such as $(R, G, B) = ({{ pixel | map('num') | join(', ') }})$. White, gray, pure {{ a_en }} and pure {{ b_en }} pixels must stay out. Which rule does it?",
-    "vi": "Bạn tìm các điểm ảnh màu {{ vi }}, như $(R, G, B) = ({{ pixel | map('num') | join(', ') }})$. Các điểm trắng, xám, {{ a_vi }} thuần và {{ b_vi }} thuần phải bị loại. Quy tắc nào làm được?",
+    'en': 'Keep RGB $({{ rgb[0] | join(", ") }})$. {% if both %}Reject{% else %}Also keep{% endif %} $({{ rgb[1] | join(", ") }})$ and $({{ rgb[2] | join(", ") }})$. Reject white $(1,1,1)$. Which score gives these decisions when you keep positive scores?',
+    'vi': 'Giữ điểm ảnh RGB $({{ rgb[0] | join(", ") }})$. {% if both %}Loại{% else %}Giữ thêm{% endif %} $({{ rgb[1] | join(", ") }})$ và $({{ rgb[2] | join(", ") }})$. Loại trắng $(1,1,1)$. Nếu giữ điểm ảnh có điểm số dương, dùng công thức nào?',
 }
-RIGHT = r"$\min({{ a }}, {{ b }}) - {{ c }} > 0.5$"
+RIGHT = "{{ scores[0] }}"
 WRONG = [
-    (r"$\max({{ a }}, {{ b }}) - {{ c }} > 0.5$", {"en": "One high channel is enough for this rule, so pure {{ a_en }} and pure {{ b_en }} get in.", "vi": "Quy tắc này chỉ cần một kênh cao, nên {{ a_vi }} thuần và {{ b_vi }} thuần lọt vào."}),
-    ({"en": "${{ a }} > 0.7$ and ${{ b }} > 0.7$", "vi": "${{ a }} > 0.7$ và ${{ b }} > 0.7$"}, {"en": "White passes this too. The rule must also ask for a low ${{ c }}$.", "vi": "Màu trắng cũng qua được. Quy tắc còn phải đòi ${{ c }}$ thấp."}),
-    (r"${{ a }} - \max({{ b }}, {{ c }}) > 0.5$", {"en": "That is the rule for {{ a_en }}. In {{ en }}, ${{ b }}$ is high as well, so the difference is small.", "vi": "Đó là quy tắc cho màu {{ a_vi }}. Ở màu {{ vi }}, ${{ b }}$ cũng cao, nên hiệu này nhỏ."}),
+    ("{{ scores[1] }}",
+     {"en": "{% if both %}One strong channel would get through on its own.{% else %}One strong channel alone would be dropped.{% endif %}",
+      "vi": "{% if both %}Một kênh cao đứng riêng cũng lọt qua.{% else %}Điểm ảnh chỉ có một kênh cao sẽ bị loại.{% endif %}"}),
+    ("${{ pair[0] }} + {{ pair[1] }} - {{ other }}$",
+     {"en": "The sum exceeds the third channel even in white.",
+      "vi": "Tổng vẫn vượt kênh thứ ba ngay cả ở màu trắng."}),
+    (r"${{ pair[0] }} \cdot {{ pair[1] }}$",
+     {"en": "The product is positive in white, so white gets through.",
+      "vi": "Tích dương ở điểm ảnh trắng nên màu trắng cũng lọt qua."}),
 ]
 WHY = {
-    "en": r"Both ${{ a }}$ and ${{ b }}$ must be far above ${{ c }}$, so test the smaller of them: ${{ least | num }} - {{ low | num }}$ here. White and gray give 0.",
-    "vi": r"Cả ${{ a }}$ lẫn ${{ b }}$ phải cao hơn hẳn ${{ c }}$, nên hãy xét kênh nhỏ hơn trong hai kênh: ở đây là ${{ least | num }} - {{ low | num }}$. Trắng và xám cho 0.",
+    'en': 'Subtract ${{ other }}$ from the {% if both %}smaller{% else %}larger{% endif %} of ${{ pair[0] }}$ and ${{ pair[1] }}$. {% if both %}Both channels must beat ${{ other }}$.{% else %}One winning channel is enough.{% endif %} White gives zero.',
+    'vi': 'Lấy giá trị {% if both %}nhỏ hơn{% else %}lớn hơn{% endif %} trong ${{ pair[0] }}$ và ${{ pair[1] }}$, rồi trừ ${{ other }}$. {% if both %}Cả hai kênh cần vượt ${{ other }}$.{% else %}Chỉ cần một kênh vượt ${{ other }}$.{% endif %} Màu trắng cho điểm 0.',
 }
+
 HINTS = [
-    {"en": "In {{ en }}, which channels are high, which low?", "vi": "Màu {{ vi }}: kênh nào cao, kênh nào thấp?"},
-    {"en": "Two high channels: is one of them enough?", "vi": "Hai kênh cao: chỉ một kênh cao thì đã đủ chưa?"},
+    {'en': 'Check a pixel with one channel missing, then white.', 'vi': 'Xét điểm ảnh có một kênh bằng 0, rồi xét màu trắng.'},
 ]

@@ -1,45 +1,50 @@
-"""Recover one missing count from the total number of pixels."""
-KIND = "number"
+'Infer which edit changed bin counts and which changed only the pixel values.'
+KIND = 'number'
 SECONDS = 20
-SEED = "histogram/missing-bin-count"
+SEED = 'histogram/missing-bin-count'
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 12
 
 
 def make(rng):
-    rows, columns = [(2, 4), (3, 3), (2, 5), (3, 4), (2, 7), (3, 5), (4, 4)][int(rng.integers(7))]
-    n = rows * columns
-    missing = int(rng.integers(4))
-    while True:
-        counts = [int(v) for v in rng.integers(0, 5, 4)]
-        known = sum(c for i, c in enumerate(counts) if i != missing)
-        if 0 < known < n and known != n - known:
-            break
-    counts[missing] = n - known
-    return {"rows": rows, "columns": columns, "n": n, "counts": counts, "missing": missing, "answer": n - known, "known": known}
+    bins = int(rng.choice([4, 8]))
+    width = 256 // bins
+    edge = int(rng.integers(1, bins)) * width
+    left = int(rng.integers(1, 4))
+    right = int(rng.integers(1, 4))
+    step = int(rng.choice([-1, 1]))
+    pixels = [edge - 1] * left + [edge] * right
+    old, new = (edge - 1, edge) if step > 0 else (edge, edge - 1)
+    index = int(rng.choice([old // width, new // width]))
+    before = sum(v // width == index for v in pixels)
+    answer = before + int(new // width == index) - int(old // width == index)
+    return {"bins": bins, "pixels": pixels, "old": old, "new": new, "index": index,
+            "before": before, "answer": answer, "edge": edge}
 
 
 def check(p):
     import numpy as np
 
-    pixels = np.repeat([0, 64, 128, 192], p["counts"])
-    assert pixels.reshape(p["rows"], p["columns"]).size == p["n"]
-    counts, _ = np.histogram(pixels, [0, 64, 128, 192, 256])
-    assert counts[p["missing"]] == p["answer"]
+    new = p["pixels"].copy()
+    new[new.index(p["old"])] = p["new"]
+    counts, _ = np.histogram(new, bins=p["bins"], range=(0, 256))
+    assert counts[p["index"]] == p["answer"]
 
 
 ASK = {
-    "en": "A gray-level image has {{ rows }} rows and {{ columns }} columns. Its histogram has four bins, with the counts {% for c in counts %}{{ '?' if loop.index0 == missing else c }}{{ ', ' if not loop.last }}{% endfor %}. What is the missing count?",
-    "vi": "Ảnh xám có {{ rows }} hàng và {{ columns }} cột. Biểu đồ tần suất của nó có bốn khoảng (bin), với số đếm lần lượt là {% for c in counts %}{{ '?' if loop.index0 == missing else c }}{{ ', ' if not loop.last }}{% endfor %}. Số đếm còn thiếu là bao nhiêu?",
+    'en': 'A row has gray values {{ pixels | join(", ") }}. Split 0–255 into {{ bins }} equal bins, numbered from 0. Change one {{ old }} to {{ new }}. What is the new count in bin {{ index }}?',
+    'vi': 'Một hàng có các mức xám {{ pixels | join(", ") }}. Chia 0–255 thành {{ bins }} khoảng bằng nhau, đánh số từ 0. Đổi một điểm từ {{ old }} thành {{ new }}. Khoảng {{ index }} có bao nhiêu điểm?',
 }
 ANSWER = "answer"
 SLIPS = [
-    ("known", {"en": "That is the sum of the three known counts. The missing one is what they lack to reach the number of pixels.", "vi": "Đó là tổng ba số đếm đã biết. Số còn thiếu là phần phải thêm vào để đủ số điểm ảnh của ảnh."}),
+    ('before', {'en': 'That is the original count, before the pixel crosses a bin edge.', 'vi': 'Đó là số cũ, trước khi điểm ảnh đổi khoảng.'}),
 ]
 WHY = {
-    "en": "Each pixel falls into exactly one bin, so the four counts add up to the number of pixels, {{ rows }} times {{ columns }}.",
-    "vi": "Mỗi điểm ảnh thuộc đúng một khoảng, nên tổng bốn số đếm bằng số điểm ảnh, tức {{ rows }} nhân {{ columns }}.",
+    'en': 'The change crosses the edge at {{ edge }}. Bin {{ index }} goes from {{ before }} to {{ answer }} pixels.',
+    'vi': 'Giá trị đổi sang phía bên kia mốc {{ edge }}. Khoảng {{ index }} từ {{ before }} thành {{ answer }} điểm ảnh.',
 }
+
 HINTS = [
-    {"en": "What do all four counts add up to?", "vi": "Bốn số đếm cộng lại thành cái gì?"},
+    {'en': 'Where is the bin edge?', 'vi': 'Ranh giới giữa hai khoảng ở đâu?'},
 ]

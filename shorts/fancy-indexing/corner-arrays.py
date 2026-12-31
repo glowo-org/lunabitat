@@ -1,59 +1,57 @@
-"""Find the swapped query column when gathering one integral-image corner."""
-KIND = "line"
+"""Gather exactly one table value per rectangle corner."""
+KIND = "choice"
 SECONDS = 20
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["integral-images"]
+REVIEWER = "GPT-6.2 Sol"
+
+COUNT = 8
+CORNERS = [
+    ("top-left", "trên bên trái", 0, 1),
+    ("top-right", "trên bên phải", 0, 3),
+    ("bottom-left", "dưới bên trái", 2, 1),
+    ("bottom-right", "dưới bên phải", 2, 3),
+]
 
 
 def make(rng):
-    corner = rng.choice(["top-left", "top-right", "bottom-left", "bottom-right"]).item()
-    expected_y = 2 if corner.startswith("bottom") else 0
-    expected_x = 3 if corner.endswith("right") else 1
-    bad = int(rng.integers(2))
-    correct = [f"y = rects[:, {expected_y}]", f"x = rects[:, {expected_x}]"]
-    lines = correct.copy()
-    column = int(rng.choice([i for i in range(4) if i != (expected_y, expected_x)[bad]]))
-    lines[bad] = f"{'yx'[bad]} = rects[:, {column}]"
-    lines.append("corner = S[y, x]")
-    names = {"top-left": "trên bên trái", "top-right": "trên bên phải", "bottom-left": "dưới bên trái", "bottom-right": "dưới bên phải"}
-    return {"corner": corner, "corner_vi": names[corner], "lines": lines, "bad": bad, "fixed": correct[bad],
-            "subscripts": ("y0", "x0", "y1", "x1")[expected_y] + ", " + ("y0", "x0", "y1", "x1")[expected_x]}
+    en, vi, y, x = CORNERS[int(rng.integers(len(CORNERS)))]
+    cols = [y, x]
+    if rng.integers(2):
+        cols.reverse()
+    row, col = ("p", "q") if cols[0] == y else ("q", "p")
+    return {"en": en, "vi": vi, "cols": cols, "y": y, "x": x, "row": row, "col": col}
 
 
 def check(p):
     import numpy as np
 
-    rects = np.array([[0, 1, 2, 3], [1, 2, 3, 4], [0, 2, 1, 4]])
-    table = np.arange(25).reshape(5, 5)
-
-    def run(lines):
-        scope = {"rects": rects, "S": table}
-        exec("\n".join(lines), scope)
-        return scope["corner"]
-
-    points = {
-        "top-left": [(0, 1), (1, 2), (0, 2)], "top-right": [(0, 3), (1, 4), (0, 4)],
-        "bottom-left": [(2, 1), (3, 2), (1, 2)], "bottom-right": [(2, 3), (3, 4), (1, 4)],
-    }
-    expected = [table[y, x] for y, x in points[p["corner"]]]
-    fixed = p["lines"].copy()
-    fixed[p["bad"]] = p["fixed"]
-    assert np.array_equal(run(fixed), expected)
-    assert not np.array_equal(run(p["lines"]), expected)
+    rects = np.array([[0, 2, 3, 5], [1, 3, 4, 6], [2, 4, 5, 7]])
+    S = np.arange(64).reshape(8, 8)
+    arrays = dict(zip("pq", [rects[:, i] for i in p["cols"]]))
+    y, x = arrays[p["row"]], arrays[p["col"]]
+    want = [S[rect[p["y"]], rect[p["x"]]] for rect in rects]
+    assert np.array_equal(S[y, x], want)
+    assert not np.array_equal(S[x, y], want)
+    assert not np.array_equal(S[y][:, x], want)
 
 
 ASK = {
-    "en": "Each row of `rects` is `[y0, x0, y1, x1]`, for the rectangle `image[y0:y1, x0:x1]`. Read the integral image `S` at the {{ corner }} corner of every rectangle, with these bounds as they are. Which line takes the wrong column of `rects`?",
-    "vi": "Mỗi hàng của `rects` là `[y0, x0, y1, x1]`, ứng với hình chữ nhật `image[y0:y1, x0:x1]`. Cần đọc ảnh tích phân `S` tại góc {{ corner_vi }} của mọi hình, dùng nguyên các cận đó. Dòng nào lấy sai cột của `rects`?",
+    "en": "Each row of `rects` is `[y0, x0, y1, x1]`. Read the 2D lookup table `S` at each rectangle’s {{ en }} bound pair. Take `p = rects[:, {{ cols[0] }}]` and `q = rects[:, {{ cols[1] }}]`. Which returns a 1D array, one value per rectangle?",
+    "vi": "Mỗi hàng của `rects` có dạng `[y0, x0, y1, x1]`. Bảng tra 2D `S` cần được đọc tại cặp cận ở góc {{ vi }} của từng hình. Đặt `p = rects[:, {{ cols[0] }}]` và `q = rects[:, {{ cols[1] }}]`. Biểu thức nào trả về mảng 1D, một giá trị tại góc đó cho mỗi hình?",
 }
-LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`"]
-BAD = "bad"
+RIGHT = "`S[{{ row }}, {{ col }}]`"
+WRONG = [
+    ("`S[{{ col }}, {{ row }}]`", {"en": "The bounds do pair up, but the row and column are swapped.",
+                                    "vi": "Hai cận đã được ghép theo cặp, nhưng hàng và cột bị đảo chỗ."}),
+    ("`S[{{ row }}][:, {{ col }}]`", {"en": "That takes every chosen column from every chosen row, including pairs from different rectangles.",
+                                     "vi": "Cách đó lấy mọi cột đã chọn trên mọi hàng đã chọn, kể cả các cặp thuộc hai hình khác nhau."}),
+]
 WHY = {
-    "en": "The {{ corner }} corner of a rectangle is `S[{{ subscripts }}]`, so use `{{ fixed }}`. The columns of `rects` hold `y0`, `x0`, `y1`, `x1`.",
-    "vi": "Góc {{ corner_vi }} của một hình là `S[{{ subscripts }}]`, nên dùng `{{ fixed }}`. Các cột của `rects` lần lượt là `y0`, `x0`, `y1`, `x1`.",
+    "en": "`{{ row }}` holds row bounds and `{{ col }}` holds column bounds. One pair of index arrays matches their entries position by position.",
+    "vi": "`{{ row }}` chứa cận hàng, còn `{{ col }}` chứa cận cột. Đặt cả hai mảng chỉ số trong cùng cặp ngoặc vuông để ghép từng phần tử tương ứng.",
 }
+
 HINTS = [
-    {"en": "Which two bounds meet at the {{ corner }} corner?", "vi": "Góc {{ corner_vi }} nằm ở hai cận nào?"},
-    {"en": "Columns of `rects` are counted from 0.", "vi": "Các cột của `rects` được đếm từ 0."},
+    {"en": "Follow one rectangle through p and q.", "vi": "Theo dõi một hình chữ nhật qua p và q."},
+    {"en": "Could the row and column come from different rectangles?", "vi": "Hàng và cột có thể lấy từ hai hình khác nhau không?"},
 ]

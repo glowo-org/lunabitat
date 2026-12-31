@@ -1,42 +1,45 @@
-"""The output pixels whose centres fall outside the first and last input centres."""
-KIND = "multi"
-SECONDS = 30
+"""Count the output centres that clip at one end when enlarging."""
+KIND = "number"
+SECONDS = 20
 SEED = "pixel-centres/past-the-outer-centres"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+
+COUNT = 10
 
 
 def make(rng):
-    s, n = int(rng.choice([2, 4, 5])), int(rng.integers(3, 7))
-    m = s * n
-    at = lambda i: round((i + 0.5) / s - 0.5, 4)  # noqa: E731
-    e = max(i for i in range(m) if at(i) < 0)  # the last one before the first input centre
-    right, wrong = [e, m - 1 - e], [e + 1, m - 2 - e, m // 2]
-    return {"s": s, "n_in": n, "n_out": m, "right": right, "right_at": [at(i) for i in right], "wrong": wrong, "wrong_at": [at(i) for i in wrong]}
+    n = int(rng.integers(2, 6))
+    m = int(rng.choice([3, 4, 5, 6, 7, 8, 9])) * n + int(rng.integers(2))
+    s = m / n
+    clipped = [i for i in range(m) if (2 * i + 1) * n < m]
+    answer = len(clipped)
+    return {"n": n, "s": s, "m": m, "answer": answer, "both": 2 * answer, "half": s / 2,
+            "first": clipped[-1], "after": clipped[-1] + 1}
 
 
 def check(p):
-    # in units of a tenth of an output pixel, from the left edge: no halves, no fractions
-    s, n = 10 * p["s"], p["n_in"]
-    first, last = s // 2, s * n - s // 2
-    outside = lambda i: not first <= 10 * i + 5 <= last  # noqa: E731
-    assert [outside(i) for i in p["right"] + p["wrong"]] == [True, True, False, False, False]
-    assert len(set(p["right"] + p["wrong"])) == 5
+    from fractions import Fraction
+
+    # In units of one output pixel, the first input centre is at s/2.
+    assert p["answer"] == sum(Fraction(2 * i + 1, 2) < Fraction(p["m"], 2 * p["n"]) for i in range(p["m"]))
 
 
 ASK = {
-    "en": "A row of {{ n_in }} pixels is enlarged to {{ n_out }}, with half-pixel centres. Some output pixels have their centre before the first input centre or after the last one. Which of these output pixels, counted from 0, do? Tick all.",
-    "vi": "Một hàng {{ n_in }} điểm ảnh được phóng thành {{ n_out }}, với tâm lệch nửa điểm ảnh. Một số điểm ảnh ra có tâm nằm trước tâm đầu tiên hoặc sau tâm cuối cùng của ảnh vào. Đó là những điểm ảnh ra nào dưới đây (đếm từ 0)? Chọn tất cả.",
+    "en": "Enlarge a row from {{ n }} to {{ m }} pixels with half-pixel centres. Before clipping, how many output centres land strictly to the left of the first input centre?",
+    "vi": "Phóng một hàng từ {{ n }} lên {{ m }} điểm ảnh theo quy ước tâm lệch nửa điểm ảnh. Trước khi kéo vị trí lấy mẫu về biên, có bao nhiêu tâm của ảnh ra nằm hẳn bên trái tâm đầu tiên của ảnh vào?",
 }
-RIGHT = [{"en": "output pixel {{ right[%d] }}" % k, "vi": "điểm ảnh ra số {{ right[%d] }}" % k} for k in range(2)]
-WRONG = [({"en": "output pixel {{ wrong[%d] }}" % k, "vi": "điểm ảnh ra số {{ wrong[%d] }}" % k},
-          {"en": "Output pixel {{ wrong[%d] }} falls at {{ wrong_at[%d] | num }}. The input centres run from 0 to {{ n_in - 1 }}, so that is not outside." % (k, k),
-           "vi": "Điểm ảnh ra số {{ wrong[%d] }} rơi vào {{ wrong_at[%d] | num }}. Các tâm của ảnh vào chạy từ 0 đến {{ n_in - 1 }}, nên chỗ đó không nằm ngoài." % (k, k)}) for k in range(3)]
+ANSWER = "answer"
+SLIPS = [
+    ("both", {"en": "That counts both ends. Only the left end is asked for.",
+              "vi": "Số đó tính cả hai đầu. Đề chỉ hỏi đầu bên trái."}),
+]
 WHY = {
-    "en": r"Output pixel {{ right[0] }} falls at $\tfrac{ {{ right[0] }} + 0.5 }{ {{ s }} } - 0.5 = {{ right_at[0] | num }}$, before the first centre at 0.{% if right[0] %} Output pixel 0 lies even further out, but is not among the options.{% endif %} The other end mirrors this. Bilinear resizing clips such positions to the border pixel.",
-    "vi": r"Điểm ảnh ra số {{ right[0] }} rơi vào $\tfrac{ {{ right[0] }} + 0.5 }{ {{ s }} } - 0.5 = {{ right_at[0] | num }}$, trước tâm đầu ở 0.{% if right[0] %} Điểm ảnh ra số 0 còn nằm xa hơn nữa, nhưng không có trong các lựa chọn.{% endif %} Đầu kia đối xứng y như vậy. Khi nội suy song tuyến tính (bilinear), các vị trí này được kéo về điểm ảnh ở biên.",
+    "en": "In output-pixel units, the first input centre is at {{ half | num }} from the edge. {% if first %}Output centres 0 through {{ first }} fall before it.{% else %}Only output centre 0 falls before it.{% endif %} Centre {{ after }} is at it or past it.",
+    "vi": "Tính theo đơn vị điểm ảnh ra, tâm đầu tiên của ảnh vào cách mép trái {{ half | num }}. {% if first %}Các tâm ra từ số 0 đến số {{ first }} nằm trước đó.{% else %}Chỉ tâm ra số 0 nằm trước đó.{% endif %} Tâm số {{ after }} đã chạm hoặc qua vị trí ấy.",
 }
+
 HINTS = [
-    {"en": "Where does each output centre land?", "vi": "Mỗi tâm ra rơi vào đâu?"},
-    {"en": "The first input centre is not at the edge.", "vi": "Tâm đầu tiên của ảnh vào không nằm ngay ở mép."},
+    {"en": "Both rows on the same left edge.", "vi": "Hai hàng đặt chung mép trái."},
+    {"en": "The first input centre in output-pixel units.", "vi": "Tâm đầu tiên của ảnh vào, tính theo bề rộng điểm ảnh ra."},
 ]

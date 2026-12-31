@@ -1,63 +1,54 @@
-"""The line of code that mixes up the two directions of a resize."""
-KIND = "line"
-SECONDS = 30
-ALSO = ["interpolation"]
+"""Trace the source row and column of one pixel in a non-square resize."""
+KIND = "choice"
+SECONDS = 22
 SEED = "nearest-interpolation/rows-and-columns"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
-RIGHT_CODE = [
-    "H, W = image.shape",
-    "rows = (2 * np.arange(h) + 1) * H // (2 * h)",
-    "cols = (2 * np.arange(w) + 1) * W // (2 * w)",
-    "out = image[rows][:, cols]",
-]
-BUGS = [
-    (0, "W, H = image.shape", "`shape` gives the number of rows first, then the number of columns.", "`shape` cho số hàng trước, rồi mới đến số cột."),
-    (1, "rows = (2 * np.arange(h) + 1) * W // (2 * h)", "Row indices must spread over the {H} input rows, not over the columns.", "Chỉ số hàng phải trải đều trên {H} hàng của ảnh vào, không phải trên số cột."),
-    (1, "rows = (2 * np.arange(w) + 1) * H // (2 * w)", "The output needs one row index for each of its {h} rows.", "Ảnh ra cần một chỉ số hàng cho mỗi hàng trong {h} hàng của nó."),
-    (2, "cols = (2 * np.arange(w) + 1) * H // (2 * w)", "Column indices must spread over the {W} input columns, not over the rows.", "Chỉ số cột phải trải đều trên {W} cột của ảnh vào, không phải trên số hàng."),
-    (2, "cols = (2 * np.arange(h) + 1) * W // (2 * h)", "The output needs one column index for each of its {w} columns.", "Ảnh ra cần một chỉ số cột cho mỗi cột trong {w} cột của nó."),
-    (3, "out = image[cols][:, rows]", "The first index picks rows, the second picks columns.", "Chỉ số thứ nhất chọn hàng, chỉ số thứ hai chọn cột."),
-]
-SIZES = [(40, 60, 20, 90), (30, 50, 60, 25), (60, 80, 30, 120), (50, 20, 25, 80)]
+SIZES = [(8, 9, 4, 3), (12, 8, 4, 4), (8, 12, 4, 4), (9, 8, 3, 4), (12, 9, 6, 3)]
 
 
 def make(rng):
-    bad, line, en, vi = BUGS[int(rng.integers(len(BUGS)))]
-    size = dict(zip("HWhw", SIZES[int(rng.integers(len(SIZES)))]))
-    return {**size, "lines": [line if k == bad else c for k, c in enumerate(RIGHT_CODE)], "bad": bad, "fixed": RIGHT_CODE[bad],
-            "en": en.format(**size), "vi": vi.format(**size)}
+    H, W, h, w = SIZES[int(rng.integers(len(SIZES)))]
+    i, j = int(rng.integers(1, h)), int(rng.integers(1, w))
+    y, x = (2 * i + 1) * H // (2 * h), (2 * j + 1) * W // (2 * w)
+    top, left = i * H // h, j * W // w
+    return {"H": H, "W": W, "h": h, "w": w, "i": i, "j": j,
+            "y": y, "x": x, "top": top, "left": left, "later_y": min(y + 1, H - 1), "later_x": min(x + 1, W - 1)}
 
 
 def check(p):
     import numpy as np
 
-    image = np.arange(p["H"] * p["W"]).reshape(p["H"], p["W"])
-
-    def out(lines):
-        scope = {"np": np, "image": image, "h": p["h"], "w": p["w"]}
-        try:
-            exec("\n".join(lines), scope)
-        except IndexError:
-            return None
-        return scope["out"].tolist()
-
-    # the nearest input centre in each direction, by search; at a tie the later one, as the floor does
-    near = lambda n, m: [max(range(n), key=lambda j: (-round(abs((i + 0.5) * n / m - (j + 0.5)), 9), j)) for i in range(m)]  # noqa: E731
-    want = [[int(image[r, c]) for c in near(p["W"], p["w"])] for r in near(p["H"], p["h"])]
-    assert out(p["lines"]) != want
-    assert out([p["fixed"] if k == p["bad"] else c for k, c in enumerate(p["lines"])]) == want
+    # Group the image into output-sized blocks and read the middle of each block.
+    H, W, h, w = (p[k] for k in ("H", "W", "h", "w"))
+    bh, bw = H // h, W // w
+    a = np.arange(H * W).reshape(H, W)
+    expected = a.reshape(h, bh, w, bw)[:, bh // 2, :, bw // 2][p["i"], p["j"]]
+    y, x, top, left = (p[k] for k in ("y", "x", "top", "left"))
+    assert [a[i, j] == expected for i, j in [(y, x), (y, left), (top, x), (top, left), (p["later_y"], p["later_x"])]] == [True, False, False, False, False]
 
 
 ASK = {
-    "en": "`image` has {{ H }} rows and {{ W }} columns. This should resize it to `h` = {{ h }} rows and `w` = {{ w }} columns by nearest neighbour, with half-pixel centres. Which line has the bug?",
-    "vi": "`image` có {{ H }} hàng và {{ W }} cột. Đoạn này phải đổi cỡ nó thành `h` = {{ h }} hàng và `w` = {{ w }} cột theo điểm gần nhất (nearest), với tâm lệch nửa điểm ảnh. Dòng nào có lỗi?",
+    "en": "Resize an image of {{ H }} × {{ W }} pixels to {{ h }} × {{ w }} (rows × columns) with half-pixel centres. Output pixel `[{{ i }}, {{ j }}]` copies the input pixel containing its centre. At a boundary take the higher index. Which input pixel does it copy?",
+    "vi": "Đổi cỡ ảnh {{ H }} × {{ W }} thành {{ h }} × {{ w }} (hàng × cột) theo quy ước tâm lệch nửa điểm ảnh. Điểm ảnh ra `[{{ i }}, {{ j }}]` chép điểm ảnh vào chứa tâm của nó. Nếu tâm đúng ở ranh giới, lấy hàng hoặc cột có chỉ số lớn hơn. Nó chép điểm ảnh nào?",
 }
-LINES = ["`{{ lines[%d] }}`" % k for k in range(4)]
-BAD = "bad"
-WHY = {"en": "It should be `{{ fixed }}`. {{ en }}", "vi": "Dòng đúng là `{{ fixed }}`. {{ vi }}"}
+RIGHT = "`image[{{ y }}, {{ x }}]`"
+WRONG = [
+    ("`image[{{ y }}, {{ left }}]`", {"en": "The row is right. For the column, that uses the left edge instead of the centre.",
+                                    "vi": "Hàng đúng. Với cột, cách đó dùng mép trái thay cho tâm."}),
+    ("`image[{{ top }}, {{ x }}]`", {"en": "The column is right. For the row, that uses the top edge instead of the centre.",
+                                    "vi": "Cột đúng. Với hàng, cách đó dùng mép trên thay cho tâm."}),
+    ("`image[{{ later_y }}, {{ later_x }}]`",
+     {"en": "That moves past the containing cell along an axis.",
+      "vi": "Cách đó đi quá ô chứa tâm theo một trục."}),
+]
+WHY = {
+    "en": "From the top and left edges, scale the centre by {{ H // h }} down and {{ W // w }} across. It lands in row {{ y }}, column {{ x }}.",
+    "vi": "Tính từ mép trên và mép trái, nhân toạ độ tâm theo chiều dọc với {{ H // h }}, theo chiều ngang với {{ W // w }}. Tâm rơi vào hàng {{ y }}, cột {{ x }}.",
+}
+
 HINTS = [
-    {"en": "Which names count rows, which count columns?", "vi": "Tên nào đếm hàng, tên nào đếm cột?"},
-    {"en": "Follow the sizes through each line.", "vi": "Theo dõi các kích thước qua từng dòng."},
+    {"en": "Two axes, two resize ratios.", "vi": "Tỉ lệ theo chiều dọc và theo chiều ngang."},
+    {"en": "Where is the centre of that output cell?", "vi": "Tâm của ô ra đó nằm ở đâu?"},
 ]

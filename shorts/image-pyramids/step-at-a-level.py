@@ -1,39 +1,41 @@
-"""How far a step at a small level reaches in the first image."""
-KIND = "number"
-SECONDS = 15
-SEED = "image-pyramid/step-at-a-level"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+'Choose the finest pyramid grid that fits a displacement search.'
+KIND = 'number'
+SECONDS = 25
+SEED = 'image-pyramid/step-at-a-level'
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 12
 
 
 def make(rng):
-    level, step = int(rng.integers(2, 5)), int(rng.integers(1, 6))
-    return {"level": level, "step": step, "scale": 2**level, "answer": step * 2**level, "less": step * 2 ** (level - 1), "area": step * 4**level}
+    level = int(rng.integers(1, 4))
+    spacing = 2**level
+    start = int(rng.integers(0, 5))
+    end = start + int(rng.integers(1, 4))
+    return {"level": level, "start": start, "end": end, "step": end - start,
+            "spacing": spacing, "answer": (end - start) * spacing}
 
 
 def check(p):
-    import numpy as np
-
-    columns = np.arange(400)  # each pixel remembers its column in the first image
+    chain = list(range((p["end"] + 1) * p["spacing"]))
     for _ in range(p["level"]):
-        columns = columns[::2]
-    assert columns[3 + p["step"]] - columns[3] == p["answer"]
+        chain = chain[::2]
+    assert chain[p["end"]] - chain[p["start"]] == p["answer"]
 
 
 ASK = {
-    "en": "In a pyramid, the image itself is level 0, and each level has half the height and half the width of the one before. At level {{ level }}, an object moves {{ step }} pixel{{ 's' if step > 1 }} to the right. How many pixels is that in the image itself?",
-    "vi": "Trong một kim tự tháp ảnh (image pyramid), ảnh gốc là tầng 0, và mỗi tầng cao bằng một nửa, rộng bằng một nửa tầng trước. Ở tầng {{ level }}, một vật dịch sang phải {{ step }} điểm ảnh. Trong ảnh gốc, nó dịch bao nhiêu điểm ảnh?",
+    'en': 'At level {{ level }} of a Gaussian pyramid, a feature moves from column {{ start }} to {{ end }}. How many original-image columns does that move cover?',
+    'vi': 'Ở mức {{ level }} của kim tự tháp Gauss, một đặc trưng đi từ cột {{ start }} đến cột {{ end }}. Nó dịch bao nhiêu cột trên ảnh gốc?',
 }
 ANSWER = "answer"
 SLIPS = [
-    ("less", {"en": "That is one halving too few. The image itself is level 0, so level {{ level }} has been halved {{ level }} times.", "vi": "Như vậy là thiếu một lần giảm nửa. Ảnh gốc là tầng 0, nên tầng {{ level }} đã giảm nửa {{ level }} lần."}),
-    ("area", {"en": "The number of pixels shrinks 4 times per level, but a length only 2 times.", "vi": "Số điểm ảnh giảm 4 lần sau mỗi tầng, nhưng độ dài chỉ giảm 2 lần."}),
+    ('step', {'en': 'That distance is in the smaller image.', 'vi': 'Đó là độ dời trên ảnh nhỏ.'}),
 ]
 WHY = {
-    "en": "Each level halves every length, so one pixel at level {{ level }} is $2^{{ level }} = {{ scale }}$ pixels wide in the image: ${{ step }} \\cdot {{ scale }} = {{ answer }}$.",
-    "vi": "Mỗi tầng giảm mọi độ dài đi một nửa, nên một điểm ảnh ở tầng {{ level }} rộng bằng $2^{{ level }} = {{ scale }}$ điểm ảnh trong ảnh gốc: ${{ step }} \\cdot {{ scale }} = {{ answer }}$.",
+    'en': 'A step of one column at level {{ level }} spans {{ spacing }} original columns. The move spans {{ step }} such steps, or {{ answer }} original columns.',
+    'vi': 'Một bước sang cột kế bên ở mức {{ level }} ứng với {{ spacing }} cột gốc. Độ dời {{ step }} bước ứng với {{ answer }} cột gốc.',
 }
+
 HINTS = [
-    {"en": "How wide is one pixel of level {{ level }}?", "vi": "Một điểm ảnh ở tầng {{ level }} rộng bằng bao nhiêu?"},
-    {"en": "Count the halvings from level 0.", "vi": "Đếm số lần giảm nửa kể từ tầng 0."},
+    {'en': 'How far apart are sampling centres?', 'vi': 'Hai tâm lấy mẫu liền nhau cách bao xa?'},
 ]

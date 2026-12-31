@@ -3,8 +3,7 @@ KIND = "multi"
 SECONDS = 25
 SEED = "scatter-add/start-column-extrema"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["region-properties"]
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -33,8 +32,8 @@ def check(p):
 
 
 ASK = {
-    "en": "An image has {{ width }} columns, numbered from 0, and every label occurs in it. `minimum.at` and `maximum.at` collect the smallest and the largest column of each label. Which starting values work for every label? Tick all.",
-    "vi": "Ảnh có {{ width }} cột, đánh số từ 0, và nhãn nào cũng xuất hiện trong ảnh. `minimum.at` và `maximum.at` tìm cột nhỏ nhất và cột lớn nhất của từng nhãn. Giá trị khởi tạo nào cho kết quả đúng với mọi nhãn? Chọn tất cả.",
+    "en": "An image has {{ width }} columns, numbered from 0, and every label occurs in it. `minimum.at` and `maximum.at` collect the smallest and the largest column of each label. Which starting values work for any such image? Tick all.",
+    "vi": "Ảnh có {{ width }} cột, đánh số từ 0, và nhãn nào cũng xuất hiện trong ảnh. `minimum.at` và `maximum.at` tìm cột nhỏ nhất và cột lớn nhất của từng nhãn. Giá trị khởi tạo nào cho kết quả đúng với mọi ảnh như vậy? Chọn tất cả.",
 }
 RIGHT = [
     {"en": "Start each minimum at {{ low }}.", "vi": "Khởi tạo mỗi giá trị nhỏ nhất bằng {{ low }}."},
@@ -48,7 +47,8 @@ WHY = {
     "en": "A minimum can only go down, so it must not start below the last column, {{ last }}. A maximum can only go up, so it must not start above column 0.",
     "vi": "Giá trị nhỏ nhất chỉ có thể giảm, nên không được khởi tạo nhỏ hơn cột cuối, {{ last }}. Giá trị lớn nhất chỉ có thể tăng, nên không được khởi tạo lớn hơn cột 0.",
 }
+
+
 HINTS = [
-    {"en": "Which way can a running minimum move? A maximum?", "vi": "Giá trị nhỏ nhất chỉ đổi theo chiều nào? Giá trị lớn nhất?"},
-    {"en": "Hard cases: a label only in column 0, or only in column {{ last }}.", "vi": "Trường hợp khó: một nhãn chỉ nằm ở cột 0, hoặc chỉ ở cột {{ last }}."},
+    {"en": "A label in just one column.", "vi": "Một nhãn chỉ xuất hiện ở một cột."},
 ]

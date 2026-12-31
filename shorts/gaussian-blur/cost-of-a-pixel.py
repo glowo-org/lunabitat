@@ -1,39 +1,43 @@
-"""Multiplications per pixel for a separable Gaussian."""
-ALSO = ["separable-filters"]
+"""Decide whether an exact Gaussian blur fits a multiplication budget."""
 KIND = "number"
-SECONDS = 15
+SECONDS = 20
 SEED = "gaussian-kernel/cost-of-a-pixel"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
-COUNT = 8
+COUNT = 9
 
 
 def make(rng):
-    n = int(rng.choice([5, 7, 9, 11, 13, 15, 21, 25, 31]))
-    return {"n": n, "answer": 2 * n, "square": n * n}
+    n = int(rng.choice([3, 5, 7, 9, 11, 13, 15]))
+    m = int(rng.choice([3, 5, 7]))
+    return {"n": n, "m": m, "direct": n * m, "answer": n + m}
 
 
 def check(p):
     import numpy as np
 
-    k = np.arange(1, p["n"] + 1, dtype=float)
-    assert np.linalg.matrix_rank(np.outer(k, k)) == 1 and p["answer"] == k.size + k.size
+    x = np.arange(p["n"]) - p["n"] // 2
+    y = np.arange(p["m"]) - p["m"] // 2
+    grid = np.exp(-(y[:, None] ** 2 + x[None, :] ** 2) / 20)
+    left, singular, right = np.linalg.svd(grid)
+    assert np.count_nonzero(singular > 1e-10) == 1
+    assert np.count_nonzero(left[:, 0]) + np.count_nonzero(right[0]) == p["answer"]
 
 
 ASK = {
-    "en": "You blur with a{{ 'n' if n == 11 }} ${{ n }} \\times {{ n }}$ Gaussian the fast way, as two 1D passes. How many multiplications does each pixel cost?",
-    "vi": "Bạn làm mờ bằng Gauss ${{ n }} \\times {{ n }}$ theo cách nhanh, gồm hai lượt 1D. Mỗi điểm ảnh tốn bao nhiêu phép nhân?",
+    "en": "You need an exact isotropic Gaussian blur with a {{ m }} × {{ n }} kernel. What is the fewest multiplications per pixel using filter passes? Count one multiplication per weight in each pass.",
+    "vi": "Cần làm mờ Gauss đẳng hướng chính xác bằng kernel {{ m }} × {{ n }}. Số phép nhân ít nhất cho mỗi điểm ảnh là bao nhiêu? Mỗi trọng số trong mỗi lượt lọc tính một phép nhân.",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("square", {"en": "That is the direct way, one multiplication per entry of the 2D kernel.", "vi": "Đó là cách trực tiếp, mỗi phần tử của kernel 2D một phép nhân."}),
-    ("n", {"en": "That is one pass. There are two.", "vi": "Đó là một lượt. Có hai lượt."}),
+    ("direct", {"en": "That uses the full 2D grid in one pass.", "vi": "Số đó tính một lượt dùng cả lưới trọng số 2D."}),
+    ("n", {"en": "That counts only the row pass.", "vi": "Số đó chỉ tính lượt theo hàng."}),
 ]
 WHY = {
-    "en": "{{ n }} along the row and {{ n }} along the column make ${{ answer }}$, instead of ${{ n }}^2 = {{ square }}$.",
-    "vi": "{{ n }} phép theo hàng và {{ n }} phép theo cột, tất cả ${{ answer }}$, thay vì ${{ n }}^2 = {{ square }}$.",
+    "en": "The Gaussian factors along the axes. The row pass takes {{ n }} multiplications and the column pass takes {{ m }}, for {{ answer }} in all.",
+    "vi": "Kernel Gauss tách được theo hai trục. Lượt theo hàng cần {{ n }} phép nhân, lượt theo cột cần {{ m }}, tổng cộng {{ answer }}.",
 }
 HINTS = [
-    {"en": "In one pass, how long is the kernel?", "vi": "Trong một lượt, kernel dài bao nhiêu?"},
+    {"en": "Can the same blur use separate axes?", "vi": "Có thể làm mờ như vậy theo từng trục riêng không?"},
 ]

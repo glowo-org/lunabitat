@@ -3,8 +3,7 @@ KIND = "number"
 SECONDS = 20
 SEED = "pooling/peak-crosses-window"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["sliding-window-views"]
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -30,8 +29,8 @@ def check(p):
 
 
 ASK = {
-    "en": "A $2 \\times 4$ image is all {{ base }} except one {{ peak }}, in column {{ old }}. That {{ peak }} moves to column {{ new }}. With $2 \\times 2$ max pooling, stride 2 and columns counted from 0, by how much does the output of the right window change (new minus old)?",
-    "vi": "Ảnh $2 \\times 4$ toàn số {{ base }}, trừ một ô {{ peak }} ở cột {{ old }}. Dời ô {{ peak }} đó sang cột {{ new }}. Với max pooling $2 \\times 2$, bước 2, cột đánh số từ 0, kết quả ở cửa sổ bên phải đổi bao nhiêu (mới trừ cũ)?",
+    "en": "A $2 \\times 4$ image is all {{ base }} except one {{ peak }}, in column {{ old }}. Move the {{ peak }} to column {{ new }}, restoring the old pixel to {{ base }}. With $2 \\times 2$ max pooling, stride 2, how does the right output change (new minus old)? Columns start at 0.",
+    "vi": "Ảnh $2 \\times 4$ toàn số {{ base }}, trừ một ô {{ peak }} ở cột {{ old }}. Dời giá trị {{ peak }} sang cột {{ new }}, trả ô cũ về {{ base }}. Với max pooling $2 \\times 2$, bước 2, cột đánh số từ 0, kết quả ở cửa sổ bên phải đổi bao nhiêu (mới trừ cũ)?",
 }
 ANSWER = "answer"
 SLIPS = [
@@ -43,7 +42,8 @@ WHY = {
     "en": "The right window covers columns 2 and 3. Its maximum goes from {{ before }} to {{ after }}, a change of {{ answer }}.",
     "vi": "Cửa sổ bên phải phủ cột 2 và 3. Giá trị lớn nhất đổi từ {{ before }} thành {{ after }}, nên hiệu là {{ answer }}.",
 }
+
+
 HINTS = [
-    {"en": "Which columns does the right window cover?", "vi": "Cửa sổ bên phải phủ những cột nào?"},
-    {"en": "Is the {{ peak }} in it before the move? After?", "vi": "Trước khi dời, ô {{ peak }} có ở trong cửa sổ đó không? Sau khi dời thì sao?"},
+    {"en": "Which columns can the right window see?", "vi": "Cửa sổ bên phải phủ những cột nào?"},
 ]

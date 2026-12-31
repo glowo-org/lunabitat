@@ -1,42 +1,45 @@
-"""Relate height and width to the two output axes."""
+"""Identify the window-grid and within-window axes of a view."""
 KIND = "choice"
 SECONDS = 20
 SEED = "sliding-windows/output-shape"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    k = int(rng.integers(2, 5))
-    h, w = rng.choice(range(k + 1, k + 7), 2, replace=False).tolist()
-    return {"h": h, "w": w, "k": k, "oh": h - k + 1, "ow": w - k + 1}
+    k = int(rng.integers(2, 4))
+    h, w = rng.choice(range(k + 2, k + 6), 2, replace=False).tolist()
+    oh, ow = h - k + 1, w - k + 1
+    return {"h": h, "w": w, "k": k, "shape": (oh, ow, k, k),
+            "front": (k, k, oh, ow), "flat": (oh, ow, k * k), "same": (h, w, k, k)}
 
 
 def check(p):
     import numpy as np
+    from numpy.lib.stride_tricks import sliding_window_view
 
-    image = np.zeros((p["h"], p["w"]))
-    windows = np.lib.stride_tricks.sliding_window_view(image, (p["k"], p["k"]))
-    shape = windows.max(axis=(-1, -2)).shape
-    assert shape == (p["oh"], p["ow"])
-    assert shape not in [(p["ow"], p["oh"]), image.shape, (p["h"] - p["k"], p["w"] - p["k"])]
+    view = sliding_window_view(np.zeros((p["h"], p["w"])), (p["k"], p["k"]))
+    assert list(view.shape) == p["shape"]
+    assert list(view.shape) not in (p["front"], p["flat"], p["same"])
 
 
 ASK = {
-    "en": "An image has {{ h }} rows and {{ w }} columns. Slide a {{ k }} × {{ k }} window one pixel at a time, keeping only windows that fit. With one maximum per window, what is the shape (rows, columns)?",
-    "vi": "Ảnh có {{ h }} hàng và {{ w }} cột. Trượt cửa sổ {{ k }} × {{ k }} từng điểm ảnh, chỉ lấy cửa sổ nằm trọn trong ảnh. Mỗi cửa sổ cho một giá trị lớn nhất. Kết quả có bao nhiêu hàng và cột?",
+    "en": "The NumPy image `I` has shape `({{ h }}, {{ w }})`. What shape does `sliding_window_view(I, ({{ k }}, {{ k }}))` return?",
+    "vi": "Ảnh NumPy `I` có kích thước `({{ h }}, {{ w }})`. Mảng do `sliding_window_view(I, ({{ k }}, {{ k }}))` trả về có kích thước nào?",
 }
-RIGHT = "`({{ oh }}, {{ ow }})`"
+RIGHT = "`({{ shape | join(', ') }})`"
 WRONG = [
-    ("`({{ ow }}, {{ oh }})`", {"en": "That puts columns first. The number of row starts gives the output height.", "vi": "Cách này đặt số cột trước. Số vị trí bắt đầu theo hàng cho chiều cao của kết quả."}),
-    ("`({{ h }}, {{ w }})`", {"en": "That keeps edge positions where a window no longer fits.", "vi": "Cách này giữ cả những vị trí ở mép mà cửa sổ không còn vừa."}),
-    ("`({{ h - k }}, {{ w - k }})`", {"en": "This leaves out the full window that ends right at each edge.", "vi": "Cách này bỏ sót cửa sổ nằm vừa khít đến tận mép theo mỗi chiều."}),
+    ("`({{ front | join(', ') }})`", {"en": "This puts the axes inside a window first. The view puts the window positions first.", "vi": "Cách này đặt các trục bên trong cửa sổ lên đầu. Mảng trả về đặt các trục chỉ vị trí cửa sổ lên trước."}),
+    ("`({{ flat | join(', ') }})`", {"en": "This flattens each window into a list. The view keeps its rows and columns separate.", "vi": "Cách này dàn mỗi cửa sổ thành một danh sách. Mảng trả về giữ riêng trục hàng và trục cột của cửa sổ."}),
+    ("`({{ same | join(', ') }})`", {"en": "This includes starts at which a window would run outside the image.", "vi": "Cách này tính cả những vị trí bắt đầu khiến cửa sổ tràn ra ngoài ảnh."}),
 ]
 WHY = {
-    "en": "The top row can be 0 through {{ h - k }} and the left column 0 through {{ w - k }}. That makes {{ oh }} row starts and {{ ow }} column starts.",
-    "vi": "Hàng trên cùng có thể từ 0 đến {{ h - k }}, cột trái nhất từ 0 đến {{ w - k }}. Vậy có {{ oh }} vị trí theo hàng và {{ ow }} vị trí theo cột.",
+    "en": "The first two axes locate a window that fits. The last two give the row and column inside that window, so the shape is `{{ shape }}`.",
+    "vi": "Hai trục đầu xác định vị trí của cửa sổ nằm trọn trong ảnh. Hai trục cuối xác định hàng và cột bên trong cửa sổ, nên kích thước là `{{ shape }}`.",
 }
+
+
 HINTS = [
-    {"en": "How many places can the window start?", "vi": "Cửa sổ có thể bắt đầu ở bao nhiêu chỗ?"},
-    {"en": "Where is the last start that still fits?", "vi": "Chỗ bắt đầu cuối cùng còn vừa là ở đâu?"},
+    {"en": "Window positions and pixels inside each window.", "vi": "Vị trí cửa sổ và điểm ảnh bên trong."},
+    {"en": "Where can the last full window start?", "vi": "Cửa sổ trọn vẹn cuối cùng bắt đầu ở đâu?"},
 ]

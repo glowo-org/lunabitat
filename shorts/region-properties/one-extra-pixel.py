@@ -1,49 +1,50 @@
-"""Find exactly which box bounds move when a label gains a pixel."""
+"""Choose two coordinates of the tight box enclosing two merged labels."""
 KIND = "multi"
 SECONDS = 20
 SEED = "region-stats/one-extra-pixel"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    x0, y0 = rng.integers(2, 5, size=2).tolist()
-    x1, y1 = x0 + 2, y0 + 2
-    left, top = rng.integers(0, 2, size=2).tolist()
-    x = x0 - 1 if left else x1 + 1
-    y = y0 - 1 if top else y1 + 1
-    return {"box": [x0, y0, x1, y1], "x": x, "y": y,
-            "x_change": "x_0" if x < x0 else "x_1", "x_stay": "x_1" if x < x0 else "x_0",
-            "y_change": "y_0" if y < y0 else "y_1", "y_stay": "y_1" if y < y0 else "y_0"}
+    x, y = rng.integers(0, 5, size=2).tolist()
+    a, b = [x, y + 1, x + 2, y + 4], [x + 1, y, x + 3, y + 3]
+    if rng.integers(2):
+        a, b = [a[0], b[1], a[2], b[3]], [b[0], a[1], b[2], a[3]]
+    if rng.integers(2):
+        a, b = b, a
+    bounds = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
+    i, j = rng.choice(4, size=2, replace=False).tolist()
+    return {"a": a, "b": b, "i": i, "j": j, "bounds": bounds,
+            "names": ["x_0", "y_0", "x_1", "y_1"], "other_i": a[i] + b[i] - bounds[i],
+            "other_j": a[j] + b[j] - bounds[j]}
 
 
 def check(p):
     import numpy as np
 
-    x0, y0, x1, y1 = p["box"]
-    points = np.array([[x0, y0], [x1, y1], [p["x"], p["y"]]])
-    new = [*points.min(axis=0), *points.max(axis=0)]
-    names = ("x_0", "y_0", "x_1", "y_1")
-    changed = {k for k, a, b in zip(names, p["box"], new) if a != b}
-    assert changed == {p["x_change"], p["y_change"]}
-    assert set(names) - changed == {p["x_stay"], p["y_stay"]}
+    mask = np.zeros((10, 10), dtype=bool)
+    for x0, y0, x1, y1 in (p["a"], p["b"]):
+        mask[y0:y1 + 1, x0:x1 + 1] = True
+    y, x = np.nonzero(mask)
+    assert [x.min(), y.min(), x.max(), y.max()] == p["bounds"]
+    for name in ("i", "j"):
+        assert p["other_" + name] != p["bounds"][p[name]]
 
 
 ASK = {
-    "en": "In a label map, the bounding box of one label goes from column $x_0 = {{ box[0] }}$ to column $x_1 = {{ box[2] }}$ and from row $y_0 = {{ box[1] }}$ to row $y_1 = {{ box[3] }}$, both ends included. Add a pixel of that label at column {{ x }}, row {{ y }}. Which bounds change? Tick all.",
-    "vi": "Trên bản đồ nhãn, hộp bao của một nhãn đi từ cột $x_0 = {{ box[0] }}$ đến cột $x_1 = {{ box[2] }}$ và từ hàng $y_0 = {{ box[1] }}$ đến hàng $y_1 = {{ box[3] }}$, kể cả hai đầu. Thêm một điểm ảnh cùng nhãn ở cột {{ x }}, hàng {{ y }}. Những biên nào thay đổi? Chọn tất cả.",
+    "en": "Merge two regions whose tight boxes are $[{{ a | join(', ') }}]$ and $[{{ b | join(', ') }}]$. Which two statements about their new tight box are true? Use inclusive $[x_0,y_0,x_1,y_1]$.",
+    "vi": "Gộp hai vùng có hộp bao sát $[{{ a | join(', ') }}]$ và $[{{ b | join(', ') }}]$. Hai nhận xét nào về hộp bao sát mới là đúng? Dùng $[x_0,y_0,x_1,y_1]$, tính cả hai đầu.",
 }
-RIGHT = ["${{ x_change }}$", "${{ y_change }}$"]
+RIGHT = ["${{ names[i] }}={{ bounds[i] }}$", "${{ names[j] }}={{ bounds[j] }}$"]
 WRONG = [
-    ("${{ x_stay }}$", {"en": "Column {{ x }} extends the box at ${{ x_change }}$ only.",
-                        "vi": "Cột {{ x }} chỉ nới hộp ở biên ${{ x_change }}$."}),
-    ("${{ y_stay }}$", {"en": "Row {{ y }} extends the box at ${{ y_change }}$ only.",
-                        "vi": "Hàng {{ y }} chỉ nới hộp ở biên ${{ y_change }}$."}),
+    ("${{ names[i] }}={{ other_i }}$", {"en": "This edge would cut into one of the two regions.", "vi": "Biên này sẽ cắt mất một phần của một trong hai vùng."}),
+    ("${{ names[j] }}={{ other_j }}$", {"en": "This edge would cut into one of the two regions.", "vi": "Biên này sẽ cắt mất một phần của một trong hai vùng."}),
 ]
 WHY = {
-    "en": "Column {{ x }} is outside {{ box[0] }}–{{ box[2] }} and becomes ${{ x_change }}$. Row {{ y }} is outside {{ box[1] }}–{{ box[3] }} and becomes ${{ y_change }}$.",
-    "vi": "Cột {{ x }} nằm ngoài khoảng {{ box[0] }}–{{ box[2] }} nên thành biên ${{ x_change }}$. Hàng {{ y }} nằm ngoài khoảng {{ box[1] }}–{{ box[3] }} nên thành biên ${{ y_change }}$.",
+    "en": "The outer edges are the smaller starting coordinates and the larger ending coordinates. The box is $[{{ bounds | join(', ') }}]$.",
+    "vi": "Lấy tọa độ bắt đầu nhỏ hơn và tọa độ kết thúc lớn hơn trên mỗi trục. Hộp bao là $[{{ bounds | join(', ') }}]$.",
 }
 HINTS = [
-    {"en": "Column, then row: outside on which side?", "vi": "Xét cột, rồi hàng: điểm mới vượt ra phía nào?"},
+    {"en": "Which edge encloses both regions?", "vi": "Biên nào bao được cả hai vùng?"},
 ]

@@ -3,7 +3,7 @@ KIND = "line"
 SECONDS = 15
 SEED = "otsu/threshold-boundary-line"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.5"
+REVIEWER = "GPT-6.2 Sol"
 
 SPLIT = ["low = pixels[pixels <= t]", "high = pixels[pixels > t]"]
 
@@ -36,8 +36,8 @@ def check(p):
 
 
 ASK = {
-    "en": "The pixels are {{ pixels | join(', ') }}. This code should split them at threshold {{ t }}: class 0 (`low`) takes the values up to and including {{ t }}. Which line is wrong?",
-    "vi": "Ba điểm ảnh có giá trị {{ pixels | join(', ') }}. Đoạn mã này cần chia chúng ở ngưỡng {{ t }}: lớp 0 (`low`) lấy các giá trị không lớn hơn {{ t }}. Dòng nào sai?",
+    "en": "The gray values in `pixels` are {{ pixels | join(', ') }}. This code splits them at Otsu threshold `t` into class 0 (`low`) and class 1 (`high`). Which line is wrong?",
+    "vi": "Các mức xám trong `pixels` là {{ pixels | join(', ') }}. Mã chia chúng ở ngưỡng Otsu `t` thành lớp 0 (`low`) và lớp 1 (`high`). Dòng nào sai?",
 }
 LINES = ["`t = {{ t }}`", "`{{ lines[0] }}`", "`{{ lines[1] }}`"]
 BAD = "bad"

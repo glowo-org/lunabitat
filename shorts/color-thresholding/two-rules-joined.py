@@ -1,43 +1,57 @@
-"""How many pixels are left when two colour masks are joined with and, or with or."""
-KIND = "number"
+'Identify what leaks into a bright-red mask when AND becomes OR.'
+KIND = 'number'
 SECONDS = 20
-SEED = "color-segmentation/two-rules-joined"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+SEED = 'color-segmentation/two-rules-joined'
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 9
 
 
 def make(rng):
-    dot = int(rng.choice([20, 30, 40, 50, 60, 80]))
-    white, dull = [int(v) * 100 for v in rng.choice(range(1, 9), 2, replace=False)]
-    either, both = dot + white + dull, bool(rng.integers(2))
-    return {"dot": dot, "white": white, "dull": dull, "both": both, "op": "&" if both else "|",
-            "answer": dot if both else either, "other": either if both else dot, "twice": either + dot}
+    threshold = int(rng.choice([3, 4, 5]))
+    op = str(rng.choice(["AND", "OR"]))
+    a, b, c = rng.integers(0, 2, size=3).tolist()
+    if a and not (b or c):
+        c = 1
+    pixels = [[9, 1, 2], [8, 1, 8 - threshold - a],
+              [7, 7 - threshold - b, 1], [6, 6 - threshold - c, 0]]
+    r_ok = [r > 7 for r, _, _ in pixels]
+    red_ok = [r - max(g, b) > threshold for r, g, b in pixels]
+    both = sum(a and b for a, b in zip(r_ok, red_ok))
+    either = sum(a or b for a, b in zip(r_ok, red_ok))
+    return {"pixels": [[c / 10 for c in pixel] for pixel in pixels], "threshold": threshold / 10,
+            "op": op, "vi_op": "VÀ" if op == "AND" else "HOẶC",
+            "answer": both if op == "AND" else either, "other": either if op == "AND" else both,
+            "redness": [(r - max(g, b)) / 10 for r, g, b in pixels]}
 
 
 def check(p):
     import numpy as np
 
-    bright = np.repeat([True, True, False, False], [p["dot"], p["white"], p["dull"], 1000])
-    red = np.repeat([True, False, True, False], [p["dot"], p["white"], p["dull"], 1000])
-    assert np.count_nonzero(eval(f"bright {p['op']} red")) == p["answer"]
-    assert p["twice"] == bright.sum() + red.sum()
+    rgb = np.rint(np.array(p["pixels"]) * 10).astype(int)
+    r, g, b = rgb.T
+    u = round(p["threshold"] * 10)
+    a = r > 7
+    b = (r - g > u) & (r - b > u)
+    fn = np.logical_and if p["op"] == "AND" else np.logical_or
+    other = np.logical_or if p["op"] == "AND" else np.logical_and
+    assert fn(a, b).sum() == p["answer"] and other(a, b).sum() == p["other"]
+    assert p["answer"] != p["other"]
 
 
 ASK = {
-    "en": "The mask `bright` holds a red dot ({{ dot }} pixels) and some white highlights ({{ white }} pixels). The mask `red` holds the same dot and some dark red patches ({{ dull }} pixels). How many pixels are in `bright {{ op }} red`?",
-    "vi": "Mask `bright` gồm một chấm đỏ ({{ dot }} điểm ảnh) và vài đốm sáng trắng ({{ white }} điểm ảnh). Mask `red` gồm chính chấm đỏ đó và vài mảng đỏ sẫm ({{ dull }} điểm ảnh). `bright {{ op }} red` có bao nhiêu điểm ảnh?",
+    'en': 'Each RGB triple is one pixel: ${{ pixels | tex }}$. A laser mask joins $R > 0.7$ {{ op }} redness $> {{ threshold }}$. How many pixels pass?',
+    'vi': 'Mỗi bộ RGB là một điểm ảnh: ${{ pixels | tex }}$. Mask dò laser ghép hai điều kiện $R > 0.7$ {{ vi_op }} độ đỏ $> {{ threshold }}$. Có bao nhiêu điểm ảnh đạt?',
 }
 ANSWER = "answer"
 SLIPS = [
-    ("other", {"en": "{% if both %}That is `|`, which keeps what is in either mask. `&` asks for both.{% else %}That is `&`, which asks for both. `|` keeps what is in either mask.{% endif %}",
-               "vi": "{% if both %}Đó là `|`, giữ những gì có trong ít nhất một mask. `&` đòi có trong cả hai.{% else %}Đó là `&`, đòi có trong cả hai. `|` giữ những gì có trong ít nhất một mask.{% endif %}"}),
-    ("twice", {"en": "{% if both %}That adds up the two masks. `&` keeps only what they share.{% else %}That counts the dot twice. It is in both masks, but its pixels are the same.{% endif %}",
-               "vi": "{% if both %}Đó là tổng số điểm ảnh của hai mask. `&` chỉ giữ phần chung.{% else %}Bạn đã đếm chấm đỏ hai lần. Nó có trong cả hai mask, nhưng vẫn là những điểm ảnh ấy.{% endif %}"}),
+    ('other', {'en': 'That uses the other join.', 'vi': 'Bạn đã dùng cách ghép còn lại.'}),
 ]
 WHY = {
-    "en": "{% if both %}Highlights are not red and the patches are not bright, so only the dot is in both masks. That is why the rule for the dot asks for both.{% else %}${{ dot }} + {{ white }} + {{ dull }} = {{ answer }}$: the dot once, and everything that each mask let in by mistake.{% endif %}",
-    "vi": "{% if both %}Đốm trắng thì không đỏ, mảng đỏ sẫm thì không sáng, nên chỉ chấm đỏ có trong cả hai mask. Vì vậy quy tắc tìm chấm đỏ đòi cả hai điều kiện.{% else %}${{ dot }} + {{ white }} + {{ dull }} = {{ answer }}$: chấm đỏ tính một lần, cộng với mọi thứ mà từng mask để lọt vào.{% endif %}",
+    'en': 'The redness scores are {{ redness | join(", ") }}. Count pixels that pass {% if op == "AND" %}both tests{% else %}at least one test{% endif %}: {{ answer }}.',
+    'vi': 'Độ đỏ lần lượt là {{ redness | join(", ") }}. Có {{ answer }} điểm ảnh đạt {% if op == "AND" %}cả hai điều kiện{% else %}ít nhất một điều kiện{% endif %}.',
 }
+
 HINTS = [
-    {"en": "Which pixels are in both masks?", "vi": "Những điểm ảnh nào có trong cả hai mask?"},
+    {'en': 'Which pixels sit right at a cutoff?', 'vi': 'Điểm ảnh nào có giá trị đúng bằng ngưỡng?'},
 ]

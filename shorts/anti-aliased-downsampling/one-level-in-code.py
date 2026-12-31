@@ -1,65 +1,50 @@
-"""The line that breaks one level of a pyramid."""
-KIND = "line"
-SECONDS = 30
+"""Trace the value of one sample when a blur and slice change order."""
+KIND = "number"
+SECONDS = 22
 SEED = "image-pyramid/one-level-in-code"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
-RIGHT_CODE = [
-    'p = np.pad(image, 2, mode="reflect")',
-    "a = sum(k[i] * p[:, i : i+w] for i in range(5))",
-    "b = sum(k[i] * a[i : i+h, :] for i in range(5))",
-    "small = b[::2, ::2]",
-]
-BUGS = {
-    "odd": (3, "small = b[1::2, 1::2]"),
-    "no_blur": (3, "small = image[::2, ::2]"),
-    "crop": (3, "small = b[: h//2, : w//2]"),
-    "lost_pass": (2, "b = sum(k[i] * p[i : i+h, :] for i in range(5))"),
-    "early": (1, "a = sum(k[i] * p[:, i : i+w : 2] for i in range(5))"),
-    "pad": (0, 'p = np.pad(image, 1, mode="reflect")'),
-}
-COUNT = 6
-
-
+COUNT = 8
 def make(rng):
-    slip = str(rng.choice(list(BUGS)))
-    bad, line = BUGS[slip]
-    return {"lines": [line if i == bad else c for i, c in enumerate(RIGHT_CODE)], "bad": bad, "slip": slip, "fixed": RIGHT_CODE[bad]}
+    d = int(rng.choice([2, 4, 6]))
+    a = int(rng.integers(0, 8))
+    b = a + 4
+    blur_first = bool(rng.integers(2))
+
+    def value(step):
+        neighbours = [a if i % 2 == 0 else b for i in (d - step, d, d + step)]
+        return (neighbours[0] + 2 * neighbours[1] + neighbours[2]) // 4
+
+    before, after = value(1), value(d)
+    return {"d": d, "a": a, "b": b, "blur_first": blur_first,
+            "answer": before if blur_first else after, "swapped": after if blur_first else before}
 
 
 def check(p):
     import numpy as np
 
-    image, h, w = np.random.default_rng(6).random((9, 12)), 9, 12
-    k = np.array([1, 4, 6, 4, 1]) / 16
-
-    def works(lines):
-        scope = {"np": np, "image": image, "k": k, "h": h, "w": w}
-        try:
-            exec("\n".join(lines), scope)
-        except ValueError:  # shapes that do not match
-            return False
-        return scope["small"].shape == want.shape and np.allclose(scope["small"], want)
-
-    padded = np.pad(image, 2, mode="reflect")
-    want = np.array([[(padded[y:y + 5, x:x + 5] * np.outer(k, k)).sum() for x in range(0, w, 2)] for y in range(0, h, 2)])
-    assert not works(p["lines"])
-    repairs = [i for i, c in enumerate(RIGHT_CODE) if works(p["lines"][:i] + [c] + p["lines"][i + 1:])]
-    assert repairs == [p["bad"]]
+    row = np.tile([p["a"], p["b"]], 12)
+    k = np.array([1, 2, 1]) / 4
+    blur_then_slice = np.convolve(row, k, mode="same")[::p["d"]]
+    slice_then_blur = np.convolve(row[::p["d"]], k, mode="same")
+    actual, other = (blur_then_slice, slice_then_blur) if p["blur_first"] else (slice_then_blur, blur_then_slice)
+    assert actual[1] == p["answer"] and other[1] == p["swapped"] != p["answer"]
 
 
 ASK = {
-    "en": "This should make the next level of a pyramid from an `h` × `w` image: blur it, then keep rows and columns 0, 2, 4, …. `k` holds the weights $(1, 4, 6, 4, 1) / 16$. Which line is wrong?",
-    "vi": "Đoạn này phải tạo tầng tiếp theo của kim tự tháp ảnh (image pyramid) từ một ảnh `h` × `w`: làm mờ, rồi giữ các hàng và cột 0, 2, 4, …. `k` chứa các trọng số $(1, 4, 6, 4, 1) / 16$. Dòng nào sai?",
+    "en": "`row` repeats {{ a }}, {{ b }}, {{ a }}, {{ b }}, …. With `d = {{ d }}`, what is `out[1]`? The centred blur has weights (1, 2, 1)/4.\n\n`out = {{ 'blur(row)[::d]' if blur_first else 'blur(row[::d])' }}`",
+    "vi": "`row` lặp lại {{ a }}, {{ b }}, {{ a }}, {{ b }}, …. Với `d = {{ d }}`, `out[1]` bằng bao nhiêu? Bộ lọc làm mờ đặt tâm ở giữa, có trọng số (1, 2, 1)/4.\n\n`out = {{ 'blur(row)[::d]' if blur_first else 'blur(row[::d])' }}`",
 }
-LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[3] }}`"]
-BAD = "bad"
+ANSWER = "answer"
+SLIPS = [
+    ("swapped", {"en": "That would be the value with the slice and blur in the opposite order.",
+                 "vi": "Giá trị đó ứng với thứ tự cắt lấy mẫu và làm mờ đảo ngược."}),
+]
 WHY = {
-    "en": "It should be `{{ fixed }}`. {% if slip == 'odd' %}`1::2` keeps rows and columns 1, 3, 5, ….{% elif slip == 'no_blur' %}This halves the original, so the blur is never used.{% elif slip == 'crop' %}This cuts out the top left quarter instead of taking every second pixel.{% elif slip == 'lost_pass' %}The second pass must go on from `a`, or the first one is lost.{% elif slip == 'early' %}As it stands, it already drops every second column, and the last line halves the columns once more.{% else %}A kernel of 5 weights reaches 2 pixels to each side.{% endif %}",
-    "vi": "Dòng đúng là `{{ fixed }}`. {% if slip == 'odd' %}`1::2` giữ các hàng và cột 1, 3, 5, ….{% elif slip == 'no_blur' %}Dòng này lấy từ ảnh gốc, nên phần làm mờ không hề được dùng.{% elif slip == 'crop' %}Dòng này cắt lấy góc phần tư trên bên trái, chứ không lấy cách một điểm.{% elif slip == 'lost_pass' %}Lượt sau phải làm tiếp từ `a`, nếu không thì lượt đầu bị bỏ mất.{% elif slip == 'early' %}Viết như trên thì đã bỏ một nửa số cột, rồi dòng cuối lại bỏ thêm một nửa số cột còn lại.{% else %}Kernel có 5 trọng số thì với ra 2 điểm ảnh về mỗi phía.{% endif %}",
+    "en": "{% if blur_first %}The blur sees both values and mixes them to {{ answer }} before any samples are dropped.{% else %}The slice keeps only the {{ a }} entries. The blur of that constant row stays {{ answer }}.{% endif %}",
+    "vi": "{% if blur_first %}Bộ lọc nhận cả hai giá trị và trộn thành {{ answer }} trước khi bỏ mẫu.{% else %}Lát cắt chỉ giữ các giá trị {{ a }}. Làm mờ hàng đồng nhất ấy vẫn cho {{ answer }}.{% endif %}",
 }
 HINTS = [
-    {"en": "Each line: what goes in, what should come out?", "vi": "Mỗi dòng: lấy gì vào, phải cho ra gì?"},
-    {"en": "One pixel of `small`: which pixels of `image` is it made from?", "vi": "Một điểm ảnh của `small` được tính từ những điểm nào của `image`?"},
+    {"en": "Which samples are neighbours when the blur runs?", "vi": "Khi làm mờ, những mẫu nào nằm cạnh nhau?"},
 ]

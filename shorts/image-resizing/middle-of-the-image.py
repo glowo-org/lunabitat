@@ -1,32 +1,44 @@
-"""The centre of an image when pixel centres are whole numbers."""
-KIND = "number"
-SECONDS = 12
+"""Find the output centre that stays at the input midpoint for two resize maps."""
+KIND = "multi"
+SECONDS = 20
 SEED = "pixel-centres/middle-of-the-image"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
-COUNT = 10
+COUNT = 8
+COUNT = 8
 
 
 def make(rng):
-    w = int(rng.choice([4, 5, 8, 9, 10, 15, 16, 20, 21, 32, 64, 100]))
-    return {"w": w, "answer": (w - 1) / 2, "half": w / 2}
+    n = int(rng.choice([6, 8, 9, 10, 11, 12]))
+    odd = rng.choice([3, 5, 7, 9, 11], size=2, replace=False).tolist()
+    even = rng.choice([2, 4, 6, 8, 10], size=2, replace=False).tolist()
+    return {"n": n, "odd": sorted(odd), "even": sorted(even)}
 
 
 def check(p):
-    assert sum(range(p["w"])) / p["w"] == p["answer"]
+    from fractions import Fraction
+
+    for m in p["odd"] + p["even"]:
+        starts = [Fraction(i * p["n"], m) for i in range(m + 1)]
+        centres = [(a + b) / 2 for a, b in zip(starts, starts[1:])]
+        assert (Fraction(p["n"], 2) in centres) == (m in p["odd"])
 
 
 ASK = {
-    "en": "An image is {{ w }} pixels wide, and column 0 has its centre at $x = 0$. At which $x$ is the middle of the image?",
-    "vi": "Một ảnh rộng {{ w }} điểm ảnh, và cột 0 có tâm tại $x = 0$. Giữa ảnh nằm ở $x$ bằng bao nhiêu?",
+    "en": "Resize a {{ n }}-pixel row with half-pixel centres. For which output widths does a sample land exactly at the input midpoint? Tick all.",
+    "vi": "Đổi cỡ một hàng {{ n }} điểm ảnh theo quy ước tâm lệch nửa điểm ảnh. Với những chiều rộng đầu ra nào, một vị trí lấy mẫu rơi đúng giữa hàng vào? Chọn tất cả.",
 }
-ANSWER = "answer"
-SLIPS = [("half", {"en": "That is right when $x = 0$ is the left edge of the image. Here it is the centre of the first column.", "vi": "Điều đó đúng khi $x = 0$ là mép trái của ảnh. Ở đây nó là tâm của cột đầu tiên."})]
+RIGHT = ["{{ odd[0] }}", "{{ odd[1] }}"]
+WRONG = [
+    ("{{ even[%d] }}" % i, {"en": "The midpoint is between the two middle output centres.",
+                           "vi": "Điểm giữa nằm giữa hai tâm của hai điểm ảnh ra ở giữa hàng."})
+    for i in range(2)
+]
 WHY = {
-    "en": r"The columns run from 0 to {{ w - 1 }}, so the middle is $\tfrac{ {{ w - 1 }} }{2} = {{ answer | num }}$. Turn an image about {{ half | num }} instead and it also slides a little.",
-    "vi": r"Các cột chạy từ 0 đến {{ w - 1 }}, nên giữa ảnh là $\tfrac{ {{ w - 1 }} }{2} = {{ answer | num }}$. Nếu quay ảnh quanh {{ half | num }} thì nó còn trượt đi một chút.",
+    "en": "The input and output midpoints line up. With an odd width, the middle output centre is at that point. With an even width, that point lies on a pixel boundary.",
+    "vi": "Điểm giữa của hai hàng trùng nhau. Nếu số điểm ảnh ra lẻ, có một tâm rơi đúng vào đó. Nếu số điểm ảnh ra chẵn, chỗ đó là ranh giới giữa hai điểm ảnh.",
 }
 HINTS = [
-    {"en": "Where is the centre of the last column?", "vi": "Tâm của cột cuối nằm ở đâu?"},
+    {"en": "Picture the output grid halfway across the input.", "vi": "Hình dung lưới ảnh ra ở giữa hàng vào."},
 ]

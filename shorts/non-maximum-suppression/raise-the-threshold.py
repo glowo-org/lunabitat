@@ -1,43 +1,52 @@
-"""What a higher IoU threshold does to the boxes kept."""
+"""Predict what changing the threshold does to one pair."""
 KIND = "choice"
 SECONDS = 15
 SEED = "nms/raise-the-threshold"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
-
-COUNT = 12
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    low, high = float(rng.choice([0.3, 0.4, 0.5])), float(rng.choice([0.7, 0.8]))
-    up = bool(rng.integers(2))
-    return {"a": low if up else high, "b": high if up else low, "up": up}
+    iou = int(rng.integers(3, 7))
+    offsets = rng.choice([-2, -1, 1, 2], size=2, replace=False).tolist()
+    allowed = [delta > 0 for delta in offsets]
+    return {"iou": iou / 10, "ts": [(iou + delta) / 10 for delta in offsets],
+            "allowed": allowed}
 
 
 def check(p):
-    # two boxes with IoU 0.6: how many stay
-    stay = lambda t: 2 if 0.6 <= t else 1  # noqa: E731
-    assert (stay(p["b"]) > stay(p["a"])) == p["up"]
+    def kept(t):
+        scores = [("A", 0.9), ("B", 0.6)]
+        best = max(scores, key=lambda item: item[1])
+        rest = [b for b, _ in scores if b != best[0] and p["iou"] <= t]
+        return ", ".join([best[0], *rest])
+
+    runs = [kept(t) for t in p["ts"]]
+    assert runs == ["A, B" if stay else "A" for stay in p["allowed"]]
 
 
 ASK = {
-    "en": "You change the IoU threshold of NMS from {{ a }} to {{ b }}. What do you expect to see?",
-    "vi": "Bạn đổi ngưỡng IoU của NMS từ {{ a }} thành {{ b }}. Bạn sẽ thấy gì?",
+    "en": "Box A scores 0.9 and box B scores 0.6. Their IoU is {{ iou }}. Run NMS with threshold {{ ts[0] }}, then on the same pair with {{ ts[1] }}. Which boxes stay in the first run and in the second?",
+    "vi": "Hộp A được 0.9 điểm, hộp B được 0.6 điểm, IoU giữa chúng là {{ iou }}. Chạy NMS với ngưỡng {{ ts[0] }}, rồi chạy lại trên cùng cặp hộp với ngưỡng {{ ts[1] }}. Mỗi lần giữ những hộp nào?",
 }
-MORE = {"en": "more duplicate boxes on the same object", "vi": "nhiều hộp trùng hơn trên cùng một vật"}
-FEWER = {"en": "fewer boxes, and close neighbours lost", "vi": "ít hộp hơn, và mất các vật đứng sát nhau"}
-RIGHT = {lang: "{% if up %}" + MORE[lang] + "{% else %}" + FEWER[lang] + "{% endif %}" for lang in MORE}
+def outcome(first, second):
+    return "{{ 'A, B' if " + first + " else 'A' }} → {{ 'A, B' if " + second + " else 'A' }}"
+
+
+RIGHT = outcome("allowed[0]", "allowed[1]")
 WRONG = [
-    ({lang: "{% if up %}" + FEWER[lang] + "{% else %}" + MORE[lang] + "{% endif %}" for lang in MORE},
-     {"en": "The other way: a box goes only when its IoU is above the threshold.", "vi": "Ngược lại: một hộp chỉ bị loại khi IoU của nó vượt ngưỡng."}),
-    ({"en": "more of the low-score boxes that stand alone", "vi": "nhiều hộp điểm thấp đứng riêng hơn"}, {"en": "A box that stands alone is always kept, whatever the IoU threshold. Low scores are cut by another threshold.", "vi": "Hộp đứng một mình luôn được giữ, dù ngưỡng IoU là bao nhiêu. Điểm thấp bị cắt bởi một ngưỡng khác."}),
-    ({"en": "the same boxes, with new scores", "vi": "vẫn các hộp đó, với điểm mới"}, {"en": "NMS never changes a score. It only keeps or removes.", "vi": "NMS không bao giờ đổi điểm. Nó chỉ giữ hoặc bỏ."}),
+    (outcome("not allowed[0]", "allowed[1]"),
+     {"en": "Look again at B's overlap with A in the first run.", "vi": "Xét lại IoU giữa B và A ở lần chạy đầu."}),
+    (outcome("allowed[0]", "not allowed[1]"),
+     {"en": "Look again at B's overlap with A in the second run.", "vi": "Xét lại IoU giữa B và A ở lần chạy thứ hai."}),
+    (outcome("not allowed[0]", "not allowed[1]"),
+     {"en": "The two decisions for B are both reversed. Compare the overlap with each threshold separately.",
+      "vi": "Cả hai quyết định về B đều bị đảo ngược. So IoU với từng ngưỡng riêng."}),
 ]
 WHY = {
-    "en": "The threshold says how much overlap is allowed. {% if up %}Allow more, and near-copies of a kept box survive.{% else %}Allow less, and a real object next to another one is taken for a copy.{% endif %}",
-    "vi": "Ngưỡng cho biết được phép chồng nhau bao nhiêu. {% if up %}Cho phép nhiều hơn thì các bản gần trùng với hộp đã giữ sống sót.{% else %}Cho phép ít hơn thì một vật thật đứng cạnh vật khác bị coi là bản trùng.{% endif %}",
+    "en": "A stays in both runs because it has the higher score. B is removed whenever the threshold is below {{ iou }}.",
+    "vi": "A có điểm cao hơn nên được giữ ở cả hai lần. B bị loại mỗi khi ngưỡng thấp hơn {{ iou }}.",
 }
 HINTS = [
-    {"en": "When exactly is a box removed?", "vi": "Chính xác thì khi nào một hộp bị loại?"},
-    {"en": "Picture two boxes with IoU 0.6, before and after.", "vi": "Hình dung hai hộp có IoU 0.6, trước và sau khi đổi ngưỡng."},
+    {"en": "How much overlap does each threshold allow?", "vi": "Mỗi ngưỡng cho phép chồng lấn đến mức nào?"},
 ]

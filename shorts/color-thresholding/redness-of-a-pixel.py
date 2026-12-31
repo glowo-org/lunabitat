@@ -1,42 +1,41 @@
-"""How far the red channel stands above both other channels."""
-KIND = "number"
-SECONDS = 15
-SEED = "color-segmentation/redness-of-a-pixel"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+"Recall which rival channel limits a red mask's contrast score."
+KIND = 'number'
+SECONDS = 20
+SEED = 'color-segmentation/redness-of-a-pixel'
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 6
 
 
 def make(rng):
-    while True:
-        # the answer first: with three channels drawn at random it is 0.1 more often than not
-        answer, top = int(rng.integers(1, 7)), int(rng.integers(2, 9))
-        r, low = answer + top, int(rng.integers(1, top))
-        # the order follows from the numbers, so no version is another one with G and B swapped
-        g, b = (top, low) if (answer + low) % 2 else (low, top)
-        out = {"answer": answer, "low": r - low, "both": r - g - b}
-        if 6 <= r <= 10 and out["both"] != 0:
-            return {"r": r / 10, "g": g / 10, "b": b / 10, "top": max(g, b) / 10, **{k: v / 10 for k, v in out.items()}}
+    r = int(rng.integers(5, 11))
+    g, b = rng.choice(range(1, 9), 2, replace=False).tolist()
+    return {"rgb": [r / 10, g / 10, b / 10],
+            "answer": (r - max(g, b)) / 10, "rival": max(g, b) / 10,
+            "gap": (r - min(g, b)) / 10, "red": r / 10}
 
 
 def check(p):
-    # the largest step, in tenths, by which R can come down and still not be below G or below B
-    r, g, b = (round(10 * p[k]) for k in "rgb")
-    assert max(s for s in range(11) if r - s >= g and r - s >= b) == round(10 * p["answer"])
+    from fractions import Fraction
+
+    r, g, b = [Fraction(str(c)) for c in p["rgb"]]
+    assert float(min(r - g, r - b)) == p["answer"]
 
 
 ASK = {
-    "en": "To find red things, you compute `r - np.maximum(g, b)` for every pixel. What does it give for the pixel $(R, G, B) = ({{ r | num }}, {{ g | num }}, {{ b | num }})$?",
-    "vi": "Để tìm các vật màu đỏ, bạn tính `r - np.maximum(g, b)` cho từng điểm ảnh. Điểm ảnh $(R, G, B) = ({{ r | num }}, {{ g | num }}, {{ b | num }})$ cho kết quả bao nhiêu?",
+    'en': 'A laser-dot detector measures the redness of RGB $({{ rgb | join(", ") }})$. What redness score does it give this pixel?',
+    'vi': 'Bộ dò chấm laser tính độ đỏ của điểm ảnh RGB $({{ rgb | join(", ") }})$. Độ đỏ của điểm ảnh này bằng bao nhiêu?',
 }
 ANSWER = "answer"
 SLIPS = [
-    ("low", {"en": "That takes off the smaller of the two. Red has to stand out from the larger one too.", "vi": "Bạn đã trừ kênh nhỏ hơn. Đỏ phải nổi hơn cả kênh lớn hơn nữa."}),
-    ("both", {"en": "That takes off both channels. `np.maximum` keeps only the larger one.", "vi": "Bạn đã trừ cả hai kênh. `np.maximum` chỉ giữ kênh lớn hơn."}),
+    ('red', {'en': 'Redness compares red with the other channels.', 'vi': 'Độ đỏ so sánh kênh đỏ với hai kênh kia.'}),
+    ('gap', {'en': 'You subtracted the smaller channel.', 'vi': 'Bạn đã trừ kênh nhỏ hơn.'}),
 ]
 WHY = {
-    "en": "${{ r | num }} - {{ top | num }} = {{ answer | num }}$. Red is at least this much above each of the other two channels.",
-    "vi": "${{ r | num }} - {{ top | num }} = {{ answer | num }}$. Kênh đỏ cao hơn mỗi kênh kia ít nhất chừng đó.",
+    'en': 'Subtract the larger of $G$ and $B$, here {{ rival }}, from $R$. The redness is {{ answer }}.',
+    'vi': 'Lấy $R$ trừ giá trị lớn hơn trong $G$ và $B$, ở đây là {{ rival }}. Độ đỏ bằng {{ answer }}.',
 }
+
 HINTS = [
-    {"en": "Here `np.maximum(g, b)` is just one number.", "vi": "Ở đây `np.maximum(g, b)` chỉ là một con số."},
+    {'en': 'Which other channel comes closest to red?', 'vi': 'Kênh nào cao hơn trong hai kênh còn lại?'},
 ]

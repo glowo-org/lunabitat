@@ -1,49 +1,38 @@
-"""Identify histogram counts that a byte cannot store."""
-KIND = "multi"
-SECONDS = 15
+"""Read histogram counts after narrowing to unsigned bytes."""
+KIND = "number"
+SECONDS = 20
 SEED = "dtype-care/byte-histogram-counts"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["histograms-and-tone-curves"]
-
+REVIEWER = "GPT-6.2 Sol"
 
 def make(rng):
-    counts = rng.permutation([int(rng.integers(245, 255)), 255,
-                              int(rng.integers(256, 260)), int(rng.integers(260, 271))]).tolist()
-    return {"counts": counts, "good": [i for i, c in enumerate(counts) if c > 255],
-            "bad": [i for i, c in enumerate(counts) if c <= 255]}
+    count = int(rng.choice([256, 512, 768])) + int(rng.choice([-2, 0, 1, 2, 3, 5, 7, 9, 10]))
+    if count < 256:
+        count += 256
+    return {"count": count, "answer": count % 256, "cap": 255}
 
 
 def check(p):
     import numpy as np
 
-    pixels = np.repeat(np.arange(4), p["counts"])
-    histogram = np.bincount(pixels)
-    equal = histogram == histogram.astype(np.uint8)
-    assert np.flatnonzero(~equal).tolist() == p["good"]
-    assert np.flatnonzero(equal).tolist() == p["bad"]
+    pixels = np.ones(p["count"], dtype=np.uint8)
+    histogram = np.bincount(pixels).astype(np.uint8)
+    assert histogram[1] == p["answer"] != p["cap"]
 
 
 ASK = {
-    "en": "Four histogram bins count {{ counts | join(', ') }} pixels, in order. Counts are stored as `uint8` (0 to 255). Which bins lose their true count? Tick all.",
-    "vi": "Bốn khoảng của biểu đồ tần suất lần lượt đếm được {{ counts | join(', ') }} điểm ảnh. Số đếm được lưu bằng `uint8` (0 đến 255). Khoảng nào không giữ được số đếm thật? Chọn tất cả.",
+    "en": "A histogram bin has a count of {{ count }}. NumPy casts the integer count array with `counts.astype('uint8')`. What value is stored for that bin?",
+    "vi": "Một khoảng của biểu đồ tần suất có số đếm {{ count }}. NumPy đổi kiểu mảng số đếm nguyên bằng `counts.astype('uint8')`. Khoảng đó lưu giá trị bao nhiêu?",
 }
-RIGHT = [
-    {"en": "Bin {{ good[0] + 1 }}", "vi": "Khoảng {{ good[0] + 1 }}"},
-    {"en": "Bin {{ good[1] + 1 }}", "vi": "Khoảng {{ good[1] + 1 }}"},
-]
-WRONG = [
-    (
-        {"en": "Bin {{ bad[%d] + 1 }}" % i, "vi": "Khoảng {{ bad[%d] + 1 }}" % i},
-        {"en": "Its count of {{ counts[bad[%d]] }} still fits in `uint8`." % i,
-         "vi": "Số đếm {{ counts[bad[%d]] }} của khoảng này vẫn nằm trong miền của `uint8`." % i},
-    )
-    for i in range(2)
+ANSWER = "answer"
+SLIPS = [
+    ("cap", {"en": "The cast wraps rather than clipping the count.",
+             "vi": "Khi đổi kiểu, số đếm quay vòng chứ không bị chặn ở 255."}),
 ]
 WHY = {
-    "en": "{{ counts[good[0]] }} and {{ counts[good[1]] }} exceed 255. The stored counts would be {{ counts[good[0]] - 256 }} and {{ counts[good[1]] - 256 }}.",
-    "vi": "{{ counts[good[0]] }} và {{ counts[good[1]] }} vượt 255. Khi lưu, chúng quay vòng thành {{ counts[good[0]] - 256 }} và {{ counts[good[1]] - 256 }}.",
+    "en": "The cast keeps the remainder modulo 256. For {{ count }}, that is {{ answer }}.",
+    "vi": "Phép đổi kiểu giữ số dư khi chia cho 256. Số {{ count }} cho số dư {{ answer }}.",
 }
 HINTS = [
-    {"en": "Compare each count with the `uint8` range.", "vi": "Đối chiếu từng số đếm với miền của `uint8`."},
+    {"en": "What happens past the byte’s range?", "vi": "Điều gì xảy ra khi vượt miền giá trị của một byte?"},
 ]

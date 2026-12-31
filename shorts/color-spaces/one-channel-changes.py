@@ -1,46 +1,46 @@
-"""Use the weight of the only RGB channel that changes."""
-KIND = "number"
-SECONDS = 20
-SEED = "luma/one-channel-changes"
+'Choose the equal-size edit that creates the weakest luma contrast.'
+KIND = 'number'
+SECONDS = 15
+SEED = 'luma/one-channel-changes'
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 12
 
 
 def make(rng):
-    grey = int(rng.integers(4, 8)) * 10
-    delta = int(rng.choice([-30, 30]))
     channel = int(rng.integers(3))
-    weight = [3, 6, 1][channel]
-    shifted = delta * weight // 10
-    return {"grey": grey, "delta": delta, "channel": "RGB"[channel],
-            "level": grey + delta, "weight": weight / 10, "shifted": shifted,
-            "answer": grey + shifted, "mean": grey + delta // 3}
+    step = int(rng.choice([10, 20, 30, 40]))
+    weights = [299, 587, 114]
+    differences = [(step * w + 500) // 1000 for w in weights]
+    return {"channel": "RGB"[channel], "step": step, "weight": weights[channel] / 1000,
+            "answer": differences[channel], "mean": 0,
+            "swapped": differences[(channel + 1) % 3]}
 
 
 def check(p):
-    from fractions import Fraction
+    import numpy as np
 
-    rgb = [p["level"] if name == p["channel"] else p["grey"] for name in "RGB"]
-    y = sum(w * c for w, c in zip(map(Fraction, ("0.3", "0.6", "0.1")), rgb))
-    assert y == p["answer"] and y not in (p["mean"], p["grey"])
-    assert sum(rgb) / 3 == p["mean"]
+    original = np.full(3, 100)
+    updated = original.copy()
+    updated["RGB".index(p["channel"])] += p["step"]
+    luma = lambda rgb: int(np.floor(rgb @ [0.299, 0.587, 0.114] + 0.5))
+    assert luma(updated) - luma(original) == p["answer"]
 
 
 ASK = {
-    "en": "An RGB pixel starts with all channels at {{ grey }}. Only {{ channel }} changes, to {{ level }}. Using $Y = 0.3R + 0.6G + 0.1B$, what is the new grayscale value?",
-    "vi": "Một điểm ảnh RGB ban đầu có cả ba kênh bằng {{ grey }}. Chỉ kênh {{ channel }} đổi thành {{ level }}. Dùng $Y = 0.3R + 0.6G + 0.1B$, mức xám mới bằng bao nhiêu?",
+    'en': 'A pixel starts with RGB $(100,100,100)$. Increase only {{ channel }} by {{ step }}. By how much does its BT.601 gray value rise? Round the gray values to the nearest integer.',
+    'vi': 'Điểm ảnh ban đầu có RGB $(100,100,100)$. Chỉ tăng kênh {{ channel }} thêm {{ step }}. Mức xám BT.601 tăng bao nhiêu? Làm tròn mức xám đến số nguyên gần nhất.',
 }
 ANSWER = "answer"
 SLIPS = [
-    ("mean", {"en": "That gives each channel one third of the weight. Channel {{ channel }} has weight {{ weight | num }} here.",
-              "vi": "Bạn cho mỗi kênh trọng số một phần ba. Ở đây kênh {{ channel }} có trọng số {{ weight | num }}."}),
-    ("grey", {"en": "That is the old grayscale value, before channel {{ channel }} changed.",
-              "vi": "Đó là mức xám cũ, trước khi kênh {{ channel }} thay đổi."}),
+    ('mean', {'en': 'That omits the changed channel’s contribution.', 'vi': 'Cách đó bỏ qua phần đóng góp của kênh vừa đổi.'}),
+    ('swapped', {'en': 'That uses another channel’s weight.', 'vi': 'Cách đó dùng trọng số của kênh khác.'}),
 ]
 WHY = {
-    "en": "The weights sum to 1, so the starting grayscale value is {{ grey }}. Channel {{ channel }} changes by {{ delta }}, moving the gray by ${{ weight | num }} \\cdot ({{ delta }}) = {{ shifted }}$ to {{ answer }}.",
-    "vi": "Tổng trọng số bằng 1 nên mức xám ban đầu là {{ grey }}. Kênh {{ channel }} đổi một lượng {{ delta }}, làm mức xám đổi ${{ weight | num }} \\cdot ({{ delta }}) = {{ shifted }}$, thành {{ answer }}.",
+    'en': 'Only {{ channel }} changes. Its luma weight is {{ weight }}, so the increase after rounding is {{ answer }}.',
+    'vi': 'Chỉ kênh {{ channel }} thay đổi. Trọng số luma của kênh đó là {{ weight }}, nên sau khi làm tròn, mức xám tăng {{ answer }}.',
 }
+
 HINTS = [
-    {"en": "One more unit of {{ channel }}: how much more $Y$?", "vi": "Kênh {{ channel }} tăng 1 thì $Y$ tăng bao nhiêu?"},
+    {'en': 'Only one term in the weighted sum changes.', 'vi': 'Chỉ một hạng tử trong tổng có trọng số thay đổi.'},
 ]

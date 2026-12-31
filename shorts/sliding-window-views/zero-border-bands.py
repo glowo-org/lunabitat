@@ -1,53 +1,54 @@
-"""Find the rows and columns zero padding removes from one diagonal contribution."""
-KIND = "multi"
-SECONDS = 20
+"""Crop and pad a diagonal shifted slice without wrapping."""
+KIND = "choice"
+SECONDS = 25
 SEED = "shifted-slices/zero-border-bands"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["boundary-handling"]
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    h, w = rng.choice([4, 5, 6, 7], 2, replace=False).tolist()
-    dy, dx = rng.choice([-1, 1], 2, replace=True).tolist()
-    return {"h": h, "w": w, "dy": dy, "dx": dx, "zero_row": h - 1 if dy > 0 else 0,
-            "zero_col": w - 1 if dx > 0 else 0, "other_row": 0 if dy > 0 else h - 1,
-            "other_col": 0 if dx > 0 else w - 1}
+    dy, dx = rng.choice([-2, -1, 1, 2], 2).tolist()
+    cuts = {1: "1:", 2: "2:", -1: ":-1", -2: ":-2"}
+    pads = {1: (0, 1), 2: (0, 2), -1: (1, 0), -2: (2, 0)}
+
+    def expression(y, x, py, px):
+        return f"np.pad(I[{cuts[y]}, {cuts[x]}], {(pads[py], pads[px])})"
+
+    return {"dy": dy, "dx": dx, "right": expression(dy, dx, dy, dx),
+            "wrong": [expression(-dy, -dx, -dy, -dx), expression(dy, dx, -dy, -dx),
+                      expression(dy, -dx, dy, -dx)]}
 
 
 def check(p):
     import numpy as np
 
-    h, w = p["h"], p["w"]
-    image = np.pad(np.ones((h, w), dtype=int), 1)
-    y, x = p["dy"] + 1, p["dx"] + 1
-    shifted = image[y:y + h, x:x + w]
-    assert np.flatnonzero((shifted == 0).all(axis=1)).tolist() == [p["zero_row"]]
-    assert np.flatnonzero((shifted == 0).all(axis=0)).tolist() == [p["zero_col"]]
+    image = np.arange(1, 21).reshape(4, 5)
+    expected = np.zeros_like(image)
+    for y, x in np.ndindex(image.shape):
+        yy, xx = y + p["dy"], x + p["dx"]
+        if 0 <= yy < 4 and 0 <= xx < 5:
+            expected[y, x] = image[yy, xx]
+    for option in [p["right"], *p["wrong"]]:
+        assert np.array_equal(eval(option, {"np": np, "I": image}), expected) == (option == p["right"])
 
 
 ASK = {
-    "en": "For a {{ h }} × {{ w }} image, one shifted slice reads `image[y + ({{ dy }}), x + ({{ dx }})]` at output position `[y, x]`. Outside pixels are zero. Which entire row or column reads only outside pixels? Tick all.",
-    "vi": "Với ảnh {{ h }} × {{ w }}, một lát cắt lệch đọc `image[y + ({{ dy }}), x + ({{ dx }})]` ở vị trí ra `[y, x]`. Điểm ảnh ngoài biên bằng 0. Hàng hoặc cột nào chỉ đọc điểm ảnh ngoài biên? Chọn tất cả.",
+    "en": "Shift image `I` of shape `(4, 5)` without changing its shape. At `[y, x]` read `I[y + ({{ dy }}), x + ({{ dx }})]`, or 0 if outside. Which crop and pad expression works? `np.pad` here pads with zeros.",
+    "vi": "Dịch ảnh `I` kích thước `(4, 5)` mà giữ nguyên kích thước. Tại `[y, x]`, đọc `I[y + ({{ dy }}), x + ({{ dx }})]`, hoặc lấy 0 nếu ra ngoài ảnh. Biểu thức cắt và đệm nào đúng? Ở đây `np.pad` đệm bằng số 0.",
 }
-RIGHT = [
-    {"en": "Row {{ zero_row }}", "vi": "Hàng {{ zero_row }}"},
-    {"en": "Column {{ zero_col }}", "vi": "Cột {{ zero_col }}"},
-]
+RIGHT = "`{{ right }}`"
 WRONG = [
-    (
-        {"en": "Row {{ other_row }}", "vi": "Hàng {{ other_row }}"},
-        {"en": "This row reads input row {{ other_row + dy }}, which is inside. Some of its columns are also inside.", "vi": "Hàng này đọc hàng {{ other_row + dy }} nằm trong ảnh. Một số cột của hàng đó cũng nằm trong ảnh."},
-    ),
-    (
-        {"en": "Column {{ other_col }}", "vi": "Cột {{ other_col }}"},
-        {"en": "This column reads input column {{ other_col + dx }}, which is inside. Some of its rows are also inside.", "vi": "Cột này đọc cột {{ other_col + dx }} nằm trong ảnh. Một số hàng của cột đó cũng nằm trong ảnh."},
-    ),
+    ("`{{ wrong[0] }}`", {"en": "The crop and the padding shift the read in the opposite direction on both axes.", "vi": "Cách cắt và đệm này dịch vị trí đọc theo hướng ngược lại trên cả hai trục."}),
+    ("`{{ wrong[1] }}`", {"en": "The crop picks the right source pixels, but the zeros go on the wrong edges.", "vi": "Lát cắt lấy đúng các điểm ảnh nguồn, nhưng các số 0 nằm ở nhầm mép."}),
+    ("`{{ wrong[2] }}`", {"en": "The row shift is right, but the column shift goes the other way.", "vi": "Dịch theo hàng thì đúng, nhưng dịch theo cột lại ngược hướng."}),
 ]
 WHY = {
-    "en": "Output row {{ zero_row }} would read row {{ zero_row + dy }} and output column {{ zero_col }} would read column {{ zero_col + dx }}. Both source indices are outside.",
-    "vi": "Hàng ra {{ zero_row }} đọc hàng {{ zero_row + dy }}, còn cột ra {{ zero_col }} đọc cột {{ zero_col + dx }}. Cả hai chỉ số nguồn đều nằm ngoài ảnh.",
+    "en": "The crop keeps the in-bounds source rows and columns. The padding puts zeros where the shifted read would leave the image.",
+    "vi": "Phần cắt giữ lại các hàng và cột nguồn còn nằm trong ảnh. Phần đệm đặt số 0 vào những vị trí đọc ra ngoài ảnh.",
 }
+
+
 HINTS = [
-    {"en": "Which `y` sends `y + ({{ dy }})` off the image?", "vi": "`y` nào làm `y + ({{ dy }})` rơi ra ngoài ảnh?"},
+    {"en": "Which edge would read outside the image?", "vi": "Ở mép nào thì vị trí đọc nằm ngoài ảnh?"},
+    {"en": "The source pixels that are never read.", "vi": "Những điểm ảnh nguồn không được đọc đến."},
 ]

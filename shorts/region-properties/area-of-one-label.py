@@ -1,50 +1,47 @@
-"""Count label pixels rather than the space in their box."""
+"""Count the area that a box crop would include beyond the target label."""
 KIND = "number"
-SECONDS = 15
+SECONDS = 20
 SEED = "region-stats/area-of-one-label"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 9
 
 
 def make(rng):
-    label = int(rng.integers(1, 3))
-    count = int(rng.integers(2, 6))
-    grid = [[0] * 3 for _ in range(3)]
-    corners = [0, 8] if rng.integers(2) else [2, 6]
-    free = rng.permutation([i for i in range(9) if i not in corners]).tolist()
-    for i in corners + free[:count - 2]:
-        grid[i // 3][i % 3] = label
-    for i in free[count - 2:count]:
-        grid[i // 3][i % 3] = 3 - label
-    return {"grid": grid, "label": label, "answer": count, "box_area": 9,
-            "foreground": count + 2}
+    import numpy as np
+
+    label = int(rng.choice([1, 2]))
+    h, w = rng.choice([2, 3, 4], 2, replace=False).tolist()
+    grid = np.zeros((4, 4), dtype=int)
+    grid[0, :w] = grid[:h, 0] = label
+    grid[1:h, 1:w] = rng.choice([0, 3 - label], size=(h - 1, w - 1))
+    grid = np.rot90(grid, int(rng.integers(4)))
+    return {"label": label, "grid": grid.tolist(), "box": h * w, "area": h + w - 1,
+            "answer": (h - 1) * (w - 1)}
 
 
 def check(p):
     import numpy as np
 
-    grid = np.array(p["grid"])
-    y, x = np.nonzero(grid == p["label"])
-    assert len(x) == p["answer"]
-    assert (np.ptp(x) + 1) * (np.ptp(y) + 1) == p["box_area"]
-    assert np.count_nonzero(grid) == p["foreground"]
+    labels = np.array(p["grid"])
+    y, x = np.where(labels == p["label"])
+    crop = labels[y.min():y.max() + 1, x.min():x.max() + 1]
+    assert np.count_nonzero(crop != p["label"]) == p["answer"]
+    assert crop.size == p["box"] and len(y) == p["area"]
 
 
 ASK = {
-    "en": "In this label map, ${{ grid | tex }}$, what is the area of label {{ label }}, in pixels?",
-    "vi": "Trong bản đồ nhãn ${{ grid | tex }}$, vùng mang nhãn {{ label }} có diện tích bao nhiêu điểm ảnh?",
+    "en": "A label map is ${{ grid | tex }}$. You crop to the tight bounding box of label {{ label }}. How many pixels in the crop do not belong to label {{ label }}?",
+    "vi": "Bản đồ nhãn là ${{ grid | tex }}$. Bạn cắt ảnh theo hộp bao sát nhãn {{ label }}. Vùng cắt chứa bao nhiêu điểm ảnh không mang nhãn {{ label }}?",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("box_area", {"en": "That counts the whole box, including pixels with other labels or background.",
-                  "vi": "Đó là diện tích cả hộp, kể cả điểm ảnh mang nhãn khác hoặc thuộc nền."}),
-    ("foreground", {"en": "That includes the two pixels of label {{ 3 - label }}.",
-                    "vi": "Bạn đã đếm thêm hai điểm ảnh mang nhãn {{ 3 - label }}."}),
+    ("box", {"en": "That is the whole box area, including the pixels of the target label.", "vi": "Đó là diện tích cả hộp, tính luôn các điểm ảnh mang nhãn cần tìm."}),
 ]
 WHY = {
-    "en": "The map has {{ answer }} entries equal to {{ label }}. Each contributes one pixel to its area.",
-    "vi": "Có {{ answer }} ô mang nhãn {{ label }}. Mỗi ô góp một điểm ảnh vào diện tích vùng.",
+    "en": "The first and last rows and columns of label {{ label }} bound a crop of {{ box }} pixels. Only {{ area }} have that label, leaving {{ answer }} others.",
+    "vi": "Các hàng và cột ngoài cùng của nhãn {{ label }} tạo thành vùng cắt có {{ box }} điểm ảnh. Trong đó chỉ {{ area }} điểm ảnh mang nhãn này, còn lại {{ answer }}.",
 }
 HINTS = [
-    {"en": "A region's area: its box, or its pixels?", "vi": "Diện tích vùng: tính cả hộp, hay chỉ điểm ảnh của vùng?"},
+    {"en": "Find the box before counting.", "vi": "Tìm hộp bao trước khi đếm."},
 ]

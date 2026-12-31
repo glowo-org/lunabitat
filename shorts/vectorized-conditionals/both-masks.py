@@ -1,48 +1,53 @@
-"""Combine two pixel conditions with elementwise and."""
+"""Combine two pixel thresholds and a glare exception."""
 KIND = "multi"
-SECONDS = 20
+SECONDS = 26
 SEED = "vector-branches/both-masks"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
+
+from itertools import product
 
 
 def make(rng):
-    patterns = [(True, True), (True, True), (True, False), (False, True)]
-    order = rng.permutation(len(patterns))
-    pairs = [patterns[i] for i in order]
-    a = [x for x, _ in pairs]
-    b = [y for _, y in pairs]
-    right = ["ABCD"[i] for i, (x, y) in enumerate(pairs) if x and y]
-    a_only = "ABCD"[pairs.index((True, False))]
-    b_only = "ABCD"[pairs.index((False, True))]
-    return {"a": a, "b": b, "right": right, "a_only": a_only, "b_only": b_only}
+    either = bool(rng.integers(2))
+    good, bad = [], []
+    for a, b, g in product((False, True), repeat=3):
+        keeps = (a or b) and not g if either else a and (b or not g)
+        (good if keeps else bad).append((a, b, g))
+
+    cases = [good[i] for i in rng.choice(len(good), 2, replace=False)]
+    cases.extend(bad[i] for i in rng.choice(len(bad), 2, replace=False))
+    rng.shuffle(cases)
+    a, b, g = map(list, zip(*cases))
+    kept = [i for i, case in enumerate(cases) if case in good]
+    return {"a": a, "b": b, "g": g, "either": either,
+            "kept": kept, "rejected": [i for i in range(4) if i not in kept]}
 
 
 def check(p):
     import numpy as np
 
-    a, b = np.array(p["a"]), np.array(p["b"])
-    labels = np.array(list("ABCD"))
-    assert labels[np.logical_and(a, b)].tolist() == p["right"]
-    assert labels[a & ~b].tolist() == [p["a_only"]]
-    assert labels[b & ~a].tolist() == [p["b_only"]]
+    a, b, g = [np.array(p[key], dtype=bool) for key in ("a", "b", "g")]
+    selected = (a | b) & ~g if p["either"] else a & (b | ~g)
+    assert np.flatnonzero(selected).tolist() == p["kept"]
+    assert np.flatnonzero(~selected).tolist() == p["rejected"]
 
 
 ASK = {
-    "en": "The masks for pixels A, B, C, D are `a = {{ a }}` and `b = {{ b }}`. Which pixels have `True` in `a & b` (both masks true)? Tick all.",
-    "vi": "Hai mask theo thứ tự điểm ảnh A, B, C, D là `a = {{ a }}` và `b = {{ b }}`. Điểm nào có `True` trong `a & b` (cả hai mask cùng đúng)? Chọn tất cả.",
+    "en": "For four pixels, `a` marks high redness, `b` high brightness, and `g` glare. Counting from 0, which indices does `{{ '(a | b) & ~g' if either else 'a & (b | ~g)' }}` keep? Tick all.\n\n`a = {{ a }}`\n\n`b = {{ b }}`\n\n`g = {{ g }}`",
+    "vi": "Với bốn điểm ảnh, `a` đánh dấu độ đỏ cao, `b` độ sáng cao, `g` vùng loá. Biểu thức `{{ '(a | b) & ~g' if either else 'a & (b | ~g)' }}` giữ các chỉ số nào? Đếm từ 0 và chọn tất cả.\n\n`a = {{ a }}`\n\n`b = {{ b }}`\n\n`g = {{ g }}`",
 }
-RIGHT = ["{{ right[0] }}", "{{ right[1] }}"]
+RIGHT = ["{{ kept[0] }}", "{{ kept[1] }}"]
 WRONG = [
-    ("{{ a_only }}", {"en": "For {{ a_only }}, only `a` is true. The `&` needs both.",
-                       "vi": "Ở {{ a_only }}, chỉ `a` là `True`. Toán tử `&` cần cả hai cùng đúng."}),
-    ("{{ b_only }}", {"en": "For {{ b_only }}, only `b` is true. The `&` needs both.",
-                       "vi": "Ở {{ b_only }}, chỉ `b` là `True`. Toán tử `&` cần cả hai cùng đúng."}),
+    ("{{ rejected[%d] }}" % i,
+     {"en": "{% if either %}Check the glare flag and whether either score is high at that index.{% else %}Check redness, then evaluate the conditions inside the parentheses.{% endif %}",
+      "vi": "{% if either %}Xem điểm ảnh đó có bị loá không và có đạt ít nhất một ngưỡng không.{% else %}Kiểm tra độ đỏ, rồi tính phần trong ngoặc.{% endif %}"})
+    for i in range(2)
 ]
 WHY = {
-    "en": "Only {{ right[0] }} and {{ right[1] }} have two true entries. {{ a_only }} is false in `b` and {{ b_only }} is false in `a`.",
-    "vi": "Chỉ {{ right[0] }} và {{ right[1] }} có `True` ở cả hai mask. Điểm {{ a_only }} có `False` trong `b`, còn {{ b_only }} có `False` trong `a`.",
+    "en": "{% if either %}The mask keeps a pixel with at least one high score and no glare.{% else %}The mask needs high redness. Then it accepts either high brightness or no glare.{% endif %} That holds at indices {{ kept | join(' and ') }}.",
+    "vi": "{% if either %}Mask giữ điểm ảnh đạt ít nhất một ngưỡng và không bị loá.{% else %}Mask cần độ đỏ cao, và thêm ít nhất một trong hai điều kiện: độ sáng cao hoặc không bị loá.{% endif %} Điều kiện đúng tại chỉ số {{ kept | join(' và ') }}.",
 }
 HINTS = [
-    {"en": "`a` and `b`, one position at a time.", "vi": "`a` và `b`: xét từng vị trí một."},
+    {"en": "Work inside the parentheses for each pixel.", "vi": "Xét phần trong ngoặc riêng cho từng điểm ảnh."},
 ]

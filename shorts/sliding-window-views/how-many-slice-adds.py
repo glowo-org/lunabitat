@@ -1,42 +1,47 @@
-"""Count whole-slice additions rather than individual pixel additions."""
+"""Find the accumulator axis length for aligned slices at non-unit stride."""
 KIND = "number"
-SECONDS = 15
+SECONDS = 20
 SEED = "shifted-slices/how-many-slice-adds"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    k = int(rng.choice([3, 5, 7, 9]))
-    h, w = rng.choice(range(10, 15), 2, replace=False).tolist()
-    return {"k": k, "h": h, "w": w, "answer": k ** 2, "pixels": h * w}
+    side = int(rng.choice([3, 4]))
+    stride = int(rng.choice([2, 3]))
+    h, w = rng.choice([9, 11, 13, 14], 2, replace=False).tolist()
+    axis = int(rng.integers(2))
+    dim = (h, w)[axis]
+    return {"side": side, "s": stride, "h": h, "w": w, "axis": axis,
+            "last": dim - side, "answer": (dim - side) // stride + 1,
+            "unit": dim - side + 1, "forgot_first": (dim - side) // stride}
 
 
 def check(p):
     import numpy as np
+    from numpy.lib.stride_tricks import sliding_window_view
 
-    k, h, w = p["k"], p["h"], p["w"]
-    image, kernel = np.arange(h * w).reshape(h, w) % 11, np.arange(1, k * k + 1).reshape(k, k)
-    pad = np.pad(image, k // 2)
-    slices = [kernel[dy, dx] * pad[dy:dy + h, dx:dx + w] for dy in range(k) for dx in range(k)]
-    windows = np.lib.stride_tricks.sliding_window_view(pad, (k, k))
-    assert np.array_equal(sum(slices), (windows * kernel).sum((2, 3)))
-    assert len(slices) == p["answer"] and len({p["answer"], k, p["pixels"]}) == 3
+    image = np.arange(p["h"] * p["w"]).reshape(p["h"], p["w"])
+    s, k = p["s"], p["side"]
+    view = sliding_window_view(image, (k, k))
+    totals = view[::s, ::s].sum(axis=(-2, -1))
+    assert (totals.shape[p["axis"]], view.shape[p["axis"]]) == (p["answer"], p["unit"])
+    assert len(range(s, p["last"] + 1, s)) == p["forgot_first"]
 
 
 ASK = {
-    "en": "The code filters an image of shape {{ h }} × {{ w }} with a {{ k }} × {{ k }} kernel without zeros. It does not loop over pixels: it adds up shifted slices, each as large as the image, times one weight. How many slices does it add?",
-    "vi": "Đoạn mã lọc ảnh {{ h }} × {{ w }} bằng kernel {{ k }} × {{ k }} không có ô nào bằng 0. Nó không lặp qua từng điểm ảnh mà cộng các lát cắt lệch, mỗi lát cắt to bằng cả ảnh và nhân với một trọng số. Có bao nhiêu lát cắt được cộng?",
+    "en": "Sum each full {{ side }} × {{ side }} window of a {{ h }}-row, {{ w }}-column image with stride {{ s }}. Each offset adds one shifted slice to the accumulator `acc`. How many {{ 'rows' if axis == 0 else 'columns' }} does `acc` need?",
+    "vi": "Tính tổng từng cửa sổ {{ side }} × {{ side }} nằm trọn trong ảnh {{ h }} hàng, {{ w }} cột, với bước trượt {{ s }}. Mỗi vị trí trong cửa sổ góp một lát cắt vào `acc`. `acc` cần bao nhiêu {{ 'hàng' if axis == 0 else 'cột' }}?",
 }
 ANSWER = "answer"
 SLIPS = [
-    ("k", {"en": "That counts only one row or column of the kernel.", "vi": "Đó mới là số ô trong một hàng hoặc một cột của kernel."}),
-    ("pixels", {"en": "That counts image pixels. Each addition works on a whole slice and corresponds to one kernel entry.", "vi": "Đó là số điểm ảnh. Mỗi phép cộng xử lý cả một lát cắt và ứng với một ô của kernel."}),
+    ("unit", {"en": "That counts starts at stride 1.", "vi": "Đó là số vị trí bắt đầu với bước trượt 1."}),
+    ("forgot_first", {"en": "Count the window starting at 0 too.", "vi": "Tính cả cửa sổ bắt đầu ở chỉ số 0."}),
 ]
 WHY = {
-    "en": "Each kernel entry has its own slice, so the code adds {{ k }} × {{ k }} = {{ answer }} slices. The size of the image does not matter.",
-    "vi": "Mỗi ô của kernel có một lát cắt riêng, nên đoạn mã cộng {{ k }} × {{ k }} = {{ answer }} lát cắt. Kích thước của ảnh không ảnh hưởng.",
+    "en": "Starts on that axis go from 0 in steps of {{ s }}, up to {{ last }}. There are {{ answer }} such starts, with one accumulator slot per start.",
+    "vi": "Trên trục đó, cửa sổ bắt đầu ở chỉ số 0 rồi dịch từng bước {{ s }}, không vượt quá {{ last }}. Có {{ answer }} vị trí bắt đầu, mỗi vị trí ứng với một ô trong mảng cộng dồn.",
 }
 HINTS = [
-    {"en": "What does the loop walk over?", "vi": "Vòng lặp đi qua những gì?"},
+    {"en": "The last start that still fits.", "vi": "Vị trí bắt đầu xa nhất mà cửa sổ vẫn nằm trọn."},
 ]

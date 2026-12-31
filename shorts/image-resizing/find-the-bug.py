@@ -1,20 +1,19 @@
 """The line of code that shifts a nearest-neighbour resize."""
-ALSO = ["interpolation"]
 KIND = "line"
 SECONDS = 30
 SEED = "pixel-centres/find-the-bug"
-COMPOSER = "Opus 5.5"
-REVIEWER = "Opus 5.5"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 COUNT = 10
 BUGS = {
-    1: ("src = i * {a} / {b}", "Without the half pixel the corners line up instead of the centres.", "Thiếu nửa điểm ảnh thì các góc được căn thẳng, không phải các tâm."),
-    2: ("src = np.ceil(src).astype(int)", "From the left edge, pixel k covers k to k + 1. Rounding up takes the pixel after the right one.", "Tính từ mép trái, điểm ảnh k phủ từ k đến k + 1. Làm tròn lên thì lấy nhầm điểm ảnh kế sau."),
+    1: ("pos = i * {a} / {b}", "Without the half pixel the code maps each output pixel's left edge.", "Thiếu nửa điểm ảnh thì đoạn mã đổi toạ độ mép trái của từng điểm ảnh ra."),
+    2: ("src = np.ceil(pos).astype(int)", "From the left edge, pixel k covers k to k + 1. For a centre inside a pixel, rounding up takes the next pixel.", "Tính từ mép trái, điểm ảnh k phủ từ k đến k + 1. Với tâm nằm trong một điểm ảnh, làm tròn lên sẽ lấy nhầm điểm ảnh kế sau."),
 }
 
 
 def code(a, b):
-    return [f"i = np.arange({b})", f"src = (i + 0.5) * {a} / {b}", "src = np.floor(src).astype(int)", "out = row[src]"]
+    return [f"i = np.arange({b})", f"pos = (i + 0.5) * {a} / {b}", "src = np.floor(pos).astype(int)", "out = row[src]"]
 
 
 def run(lines, a):
@@ -41,13 +40,13 @@ def check(p):
 
 
 ASK = {
-    "en": "This should resize `row` from {{ a }} to {{ b }} pixels, each output pixel copying the input pixel its centre falls into. Which line has the bug?",
-    "vi": "Đoạn này phải đổi cỡ `row` từ {{ a }} thành {{ b }} điểm ảnh, mỗi điểm ảnh ra chép điểm ảnh vào mà tâm của nó rơi vào. Dòng nào có lỗi?",
+    "en": "Resize `row` from {{ a }} to {{ b }} pixels with half-pixel centres. `pos` measures their positions from the input’s left edge. `src` indexes the containing pixels, choosing the right pixel at a boundary. Which line is wrong?",
+    "vi": "Đổi cỡ `row` từ {{ a }} thành {{ b }} điểm ảnh theo quy ước tâm lệch nửa điểm ảnh. `pos` đo vị trí các tâm ra từ mép trái hàng vào. `src` lấy chỉ số ô chứa tâm, lấy ô bên phải tại ranh giới. Dòng nào sai?",
 }
 LINES = ["`{{ lines[0] }}`", "`{{ lines[1] }}`", "`{{ lines[2] }}`", "`{{ lines[3] }}`"]
 BAD = "bad"
 WHY = {"en": "{{ en }} It should be `{{ fixed }}`.", "vi": "{{ vi }} Dòng đúng là `{{ fixed }}`."}
+
 HINTS = [
-    {"en": "Run output pixel 0 through the code.", "vi": "Chạy thử điểm ảnh ra số 0 qua đoạn mã."},
-    {"en": "From the left edge, pixel $k$ spans $k$ to $k + 1$.", "vi": "Tính từ mép trái, điểm ảnh $k$ phủ từ $k$ đến $k + 1$."},
+    {"en": "The first output pixel on the input grid.", "vi": "Điểm ảnh ra đầu tiên trên lưới ảnh vào."},
 ]

@@ -1,54 +1,46 @@
-"""Apply the RGB-to-HSV branch priority when channels tie."""
+"""Resolve overlapping maximum masks in nested NumPy branches."""
 KIND = "choice"
 SECONDS = 20
 SEED = "vector-branches/first-max-branch"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-ALSO = ["color-spaces"]
-
+REVIEWER = "GPT-6.2 Sol"
 
 def make(rng):
-    ties = [(0, 1), (0, 2), (1, 2)]
-    first, second = rng.choice(len(ties), size=2, replace=False).tolist()
-    pairs = [ties[first], ties[second]]
-    high = rng.choice([0.5, 0.75, 1], size=2).tolist()
-    pixels = [[h if i in tied else 0 for i in range(3)] for tied, h in zip(pairs, high)]
-    answer = ["RGB"[min(tied)] for tied in pairs]
-    last = ["RGB"[max(tied)] for tied in pairs]
-    one_branch = last == ["B", "B"]
-    mistaken = [answer[0]] * 2 if one_branch else ["B", "B"]
-    return {"pixels": pixels, "high": high,
-            "ties": [" = ".join("RGB"[i] for i in tied) for tied in pairs],
-            "answer": answer, "last": last, "mistaken": mistaken, "one_branch": one_branch}
+    pairs = [(True, True), (True, False), (False, True), (False, False)]
+    a, b = zip(*(pairs[i] for i in rng.permutation(len(pairs))))
+    labels = [(1 if x else 2 if y else 3) for x, y in zip(a, b)]
+    reversed_order = [(2 if y else 1 if x else 3) for x, y in zip(a, b)]
+    unset_green = [1 if x else 3 for x in a]
+    return {"a": list(a), "b": list(b), "answer": labels, "later": reversed_order,
+            "ignored": unset_green, "tie": list(zip(a, b)).index((True, True))}
 
 
 def check(p):
     import numpy as np
 
-    rgb = np.array(p["pixels"])
-    r, g, b = rgb.T
-    maximum = np.maximum(np.maximum(r, g), b)
-    chosen = np.where(r == maximum, "R", np.where(g == maximum, "G", "B"))
-    assert chosen.tolist() == p["answer"]
-    assert len({tuple(p[k]) for k in ("answer", "last", "mistaken")}) == 3
+    a, b = (np.array(p[k]) for k in ("a", "b"))
+    assert np.where(a, 1, np.where(b, 2, 3)).tolist() == p["answer"]
+    assert np.where(b, 2, np.where(a, 1, 3)).tolist() == p["later"]
+    assert np.where(a, 1, 3).tolist() == p["ignored"]
+    assert len({tuple(p[k]) for k in ("answer", "later", "ignored")}) == 3
 
 
 ASK = {
-    "en": "HSV hue uses the first channel in R, G, B order that equals the largest value. For RGB pixels $({{ pixels[0] | map('num') | join(', ') }})$ and $({{ pixels[1] | map('num') | join(', ') }})$, which channel decides the hue of each?",
-    "vi": "Khi tính sắc độ HSV, lấy kênh đầu tiên theo thứ tự R, G, B có giá trị lớn nhất. Với hai điểm ảnh RGB $({{ pixels[0] | map('num') | join(', ') }})$ và $({{ pixels[1] | map('num') | join(', ') }})$, sắc độ của mỗi điểm tính theo kênh nào?",
+    "en": "For four RGB pixels, `a = {{ a }}` marks pixels whose red channel equals their largest channel value, and `b = {{ b }}` does the same for green. What does `np.where(a, 1, np.where(b, 2, 3))` return?",
+    "vi": "Với bốn điểm ảnh RGB, `a = {{ a }}` đánh dấu nơi kênh đỏ đạt giá trị lớn nhất trong ba kênh. `b = {{ b }}` đánh dấu tương tự cho kênh xanh lục. `np.where(a, 1, np.where(b, 2, 3))` trả về gì?",
 }
-RIGHT = "{{ answer | join(', ') }}"
+RIGHT = "`{{ answer }}`"
 WRONG = [
-    ("{{ last | join(', ') }}", {"en": "That uses the last channel in each tie, instead of the first.",
-                                 "vi": "Bạn đã lấy kênh cuối trong mỗi cặp bằng nhau, thay vì kênh đầu."}),
-    ("{{ mistaken | join(', ') }}",
-     {"en": "{% if one_branch %}The second pixel needs its own channel comparison.{% else %}That is what strict `>` tests give: in a tie neither channel is larger, so the pixel falls through to B. Equality with the maximum is enough here.{% endif %}",
-      "vi": "{% if one_branch %}Điểm ảnh thứ hai cần được so các kênh riêng.{% else %}Đó là kết quả khi so bằng dấu `>`: hai kênh bằng nhau thì không kênh nào lớn hơn, nên điểm ảnh rơi xuống nhánh cuối, B. Ở đây chỉ cần bằng giá trị lớn nhất.{% endif %}"}),
+    ("`{{ later }}`", {"en": "At the tie, the outer where picks 1, even though the inner where produces 2.",
+                      "vi": "Khi cả hai mask cùng đúng, hàm where bên ngoài chọn 1 dù hàm bên trong cho 2."}),
+    ("`{{ ignored }}`", {"en": "That skips the inner where. A green maximum must get 2 where the red mask is false.",
+                        "vi": "Dãy đó bỏ qua hàm where bên trong. Kênh xanh lục đạt cực đại thì nhận 2 ở nơi mask đỏ sai."}),
 ]
 WHY = {
-    "en": "The first pixel ties at ${{ ties[0] }} = {{ high[0] | num }}$, so take {{ answer[0] }}. The second ties at ${{ ties[1] }} = {{ high[1] | num }}$, so take {{ answer[1] }}.",
-    "vi": "Ở điểm đầu, ${{ ties[0] }} = {{ high[0] | num }}$ nên lấy {{ answer[0] }}. Ở điểm sau, ${{ ties[1] }} = {{ high[1] | num }}$ nên lấy {{ answer[1] }}.",
+    "en": "At index {{ tie }}, both masks are true. The outer where takes 1 there and uses the inner result only at positions where `a` is false.",
+    "vi": "Tại chỉ số {{ tie }}, cả hai mask đều đúng. Hàm where bên ngoài chọn 1 ở đó, và chỉ dùng kết quả bên trong tại những vị trí `a` sai.",
 }
+
 HINTS = [
-    {"en": "Which channels share the maximum in each pixel?", "vi": "Ở mỗi điểm ảnh, những kênh nào cùng lớn nhất?"},
+    {"en": "Where do the two masks overlap?", "vi": "Hai mask cùng đúng ở điểm ảnh nào?"},
 ]

@@ -1,41 +1,43 @@
-"""How many pixels all the smaller levels of a pyramid hold."""
-KIND = "number"
-SECONDS = 20
-SEED = "image-pyramid/all-the-levels"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
-COUNT = 8
+'Find the first Gaussian level within a finite pixel budget.'
+KIND = 'number'
+SECONDS = 25
+SEED = 'image-pyramid/all-the-levels'
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 12
 
 
 def make(rng):
-    n = 12 * int(rng.integers(1, 11))
-    return {"n": n, "answer": n // 3, "halves": n, "first": n // 4}
+    height, width = rng.integers(5, 16, size=2).tolist()
+    cap = int(rng.choice([6, 9, 12, 16, 20, 25, 30]))
+    h, w = height, width
+    levels = [h * w]
+    while levels[-1] > cap:
+        h, w = (h + 1) // 2, (w + 1) // 2
+        levels.append(h * w)
+    return {"height": height, "width": width, "cap": cap, "answer": len(levels) - 1,
+            "levels": levels, "late": len(levels)}
 
 
 def check(p):
-    h, w = 3000, 1000 * p["n"] // 3  # an image of n million pixels
-    assert h * w == p["n"] * 10**6
-    total = 0
-    while min(h, w) > 1:
-        h, w = (h + 1) // 2, (w + 1) // 2
-        total += h * w
-    assert round(total / 10**6) == p["answer"]
+    candidates = [len(range(0, p["height"], 2**level)) * len(range(0, p["width"], 2**level))
+                  for level in range(5)]
+    assert next(i for i, size in enumerate(candidates) if size <= p["cap"]) == p["answer"]
 
 
 ASK = {
-    "en": "An image has {{ n }} million pixels. You build its pyramid: each level has half the height and half the width of the one before, down to a few pixels. To the nearest million, how many million pixels do all the **smaller** levels hold together?",
-    "vi": "Một ảnh có {{ n }} triệu điểm ảnh. Bạn dựng kim tự tháp ảnh (image pyramid) của nó: mỗi tầng cao bằng một nửa và rộng bằng một nửa tầng trước, đến khi chỉ còn vài điểm ảnh. Tất cả các tầng **nhỏ hơn** cộng lại có bao nhiêu triệu điểm ảnh, làm tròn đến triệu?",
+    'en': 'Level 0 of a Gaussian pyramid is {{ height }} × {{ width }}. Sampling starts at the top-left pixel. What is the first level with at most {{ cap }} pixels?',
+    'vi': 'Mức 0 của kim tự tháp Gauss có kích thước {{ height }} × {{ width }}. Lưới lấy mẫu bắt đầu từ điểm ảnh góc trên trái. Mức đầu tiên có tối đa {{ cap }} điểm ảnh là mức nào?',
 }
 ANSWER = "answer"
 SLIPS = [
-    ("halves", {"en": "That would be right if each level had half the pixels. Half the height and half the width leave a quarter.", "vi": "Điều đó đúng nếu mỗi tầng còn một nửa số điểm ảnh. Cao một nửa và rộng một nửa thì chỉ còn một phần tư."}),
-    ("first", {"en": "That is the first smaller level alone. The others add a little more.", "vi": "Đó mới là tầng nhỏ đầu tiên. Các tầng sau còn thêm một ít nữa."}),
+    ('late', {'en': 'That goes one level too far.', 'vi': 'Bạn giảm thêm một mức nữa.'}),
 ]
 WHY = {
-    "en": "Each level has a quarter of the pixels of the one before, and $\\tfrac14 + \\tfrac1{16} + \\tfrac1{64} + \\dots = \\tfrac13$. A whole pyramid costs only a third more than the image: ${{ n }} / 3 = {{ answer }}$.",
-    "vi": "Mỗi tầng có số điểm ảnh bằng một phần tư tầng trước, và $\\tfrac14 + \\tfrac1{16} + \\tfrac1{64} + \\dots = \\tfrac13$. Cả kim tự tháp chỉ tốn thêm một phần ba so với ảnh gốc: ${{ n }} / 3 = {{ answer }}$.",
+    'en': 'Each axis rounds up when halved. From level 0 the pixel counts are {{ levels | join(", ") }}, first reaching the limit at level {{ answer }}.',
+    'vi': 'Khi giảm nửa, làm tròn lên trên từng chiều. Từ mức 0, số điểm ảnh lần lượt là {{ levels | join(", ") }}. Mức {{ answer }} là mức đầu tiên đạt giới hạn.',
 }
+
 HINTS = [
-    {"en": "Each level: what share of the one before?", "vi": "Mỗi tầng bằng bao nhiêu phần của tầng trước?"},
-    {"en": "As shares of the image, they get smaller and smaller: where does their sum stop?", "vi": "So với ảnh gốc, các phần cứ nhỏ dần: tổng của chúng tiến tới đâu?"},
+    {'en': 'What happens to each odd dimension?', 'vi': 'Mỗi chiều có kích thước lẻ giảm thế nào?'},
 ]

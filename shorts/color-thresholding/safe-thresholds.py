@@ -1,43 +1,46 @@
-"""Thresholds that keep all of the dot and nothing of the dull patch."""
-KIND = "multi"
+"""Set the lowest redness cutoff that blocks a bright distractor."""
+KIND = "number"
 SECONDS = 25
 SEED = "color-segmentation/safe-thresholds"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    while True:
-        patch, dot = int(rng.choice([25, 35, 45])), int(rng.choice([55, 65, 75]))  # in hundredths
-        between = list(range(patch + 5, dot, 10))
-        if len(between) >= 2:
-            break
-    right = sorted(int(t) for t in rng.choice(between, 2, replace=False))
-    return {"patch": [(patch - 20) / 100, patch / 100], "dot": [dot / 100, 0.95], "right": [t / 100 for t in right],
-            "low": (patch - 5) / 100, "high": [(dot + 5) / 100, (dot + 15) / 100]}
+    r = int(rng.choice([8, 9, 10]))
+    strong = int(rng.choice([5, 6, 7]))
+    weak = int(rng.choice([2, 3]))
+    other = rng.permutation([strong, weak]).tolist()
+    return {"dot": [r / 10, 0.1, 0.1], "wall": [r / 10, *[v / 10 for v in other]],
+            "answer": (r - strong) / 10, "weak": (r - weak) / 10, "dot_score": (r - 1) / 10}
 
 
 def check(p):
     import numpy as np
 
-    dot, patch = np.linspace(*p["dot"], 50), np.linspace(*p["patch"], 50)
-    fits = lambda t: bool((dot > t).all() and not (patch > t).any())  # noqa: E731
-    assert [fits(t) for t in [*p["right"], p["low"], *p["high"]]] == [True, True, False, False, False]
+    dot, wall = np.rint(np.array([p["dot"], p["wall"]]) * 10).astype(int)
+    cuts = [t for t in range(11) if np.all(dot[0] - dot[1:] > t) and not np.all(wall[0] - wall[1:] > t)]
+    assert min(cuts) / 10 == p["answer"]
 
 
 ASK = {
-    "en": r"Redness is $R - \max(G, B)$. The pixels of a red dot have redness {{ dot[0] | num }} to {{ dot[1] | num }}, those of a dull red patch {{ patch[0] | num }} to {{ patch[1] | num }}. For which $t$ does `redness > t` keep the whole dot and nothing of the patch? Tick all.",
-    "vi": r"Độ đỏ là $R - \max(G, B)$. Các điểm ảnh của một chấm đỏ có độ đỏ từ {{ dot[0] | num }} đến {{ dot[1] | num }}, của một mảng đỏ xỉn từ {{ patch[0] | num }} đến {{ patch[1] | num }}. Với $t$ nào thì `redness > t` giữ trọn chấm đỏ và không giữ chút nào của mảng xỉn? Chọn tất cả.",
+    "en": "The laser dot is RGB $({{ dot | join(', ') }})$. A distractor is $({{ wall | join(', ') }})$. Keep pixels with redness strictly above $t$. What is the smallest $t$ that blocks the distractor and keeps the dot?",
+    "vi": "Chấm laser có RGB $({{ dot | join(', ') }})$. Điểm ảnh gây nhiễu có RGB $({{ wall | join(', ') }})$. Chỉ giữ điểm ảnh có độ đỏ lớn hơn $t$. Ngưỡng $t$ nhỏ nhất loại được điểm nhiễu mà vẫn giữ chấm laser là bao nhiêu?",
 }
-RIGHT = ["$t = {{ right[0] | num }}$", "$t = {{ right[1] | num }}$"]
-WRONG = [
-    ("$t = {{ low | num }}$", {"en": "$t = {{ low | num }}$: patch pixels with redness up to {{ patch[1] | num }} still pass.", "vi": "$t = {{ low | num }}$: các điểm của mảng xỉn có độ đỏ tới {{ patch[1] | num }} vẫn lọt qua."}),
-    *[("$t = {{ high[%d] | num }}$" % k, {"en": "$t = {{ high[%d] | num }}$: the dot loses its pixels with redness from {{ dot[0] | num }} up to {{ high[%d] | num }}." % (k, k), "vi": "$t = {{ high[%d] | num }}$: chấm đỏ mất các điểm có độ đỏ từ {{ dot[0] | num }} đến {{ high[%d] | num }}." % (k, k)}) for k in range(2)],
+ANSWER = "answer"
+SLIPS = [
+    ("weak", {"en": "Subtract the stronger of the two rival channels. The weaker one gives a cutoff higher than necessary.",
+              "vi": "Hãy trừ kênh đối thủ mạnh hơn. Trừ kênh yếu hơn thì đặt ngưỡng cao hơn mức cần thiết."}),
+    ("dot_score", {"en": "This equals the dot's own score, so a strict cutoff would drop the dot.",
+                   "vi": "Ngưỡng này bằng độ đỏ của chấm laser, nên điều kiện lớn hơn sẽ loại luôn chấm."}),
 ]
 WHY = {
-    "en": "The threshold must lie above the reddest patch pixel, {{ patch[1] | num }}, and below the least red dot pixel, {{ dot[0] | num }}. Lower lets the patch in, higher eats into the dot.",
-    "vi": "Ngưỡng phải nằm trên điểm đỏ nhất của mảng xỉn, {{ patch[1] | num }}, và dưới điểm kém đỏ nhất của chấm, {{ dot[0] | num }}. Thấp hơn thì mảng xỉn lọt vào, cao hơn thì chấm bị mất dần.",
+    "en": "Subtract the larger of $G$ and $B$ from $R$. The distractor scores {{ answer }}, which fails at equality, and the dot scores {{ dot_score }}, which passes.",
+    "vi": "Lấy $R$ trừ kênh lớn hơn trong $G$ và $B$. Điểm nhiễu có độ đỏ {{ answer }}, vừa bằng ngưỡng nên bị loại, còn chấm laser có độ đỏ {{ dot_score }} nên được giữ.",
 }
+
+
 HINTS = [
-    {"en": "Dot and patch: where is the gap?", "vi": "Chấm đỏ và mảng xỉn: khoảng trống nằm ở đâu?"},
+    {"en": "Redness scores for the two pixels.", "vi": "Độ đỏ của hai điểm ảnh."},
+    {"en": "What happens right at the threshold?", "vi": "Nếu độ đỏ đúng bằng ngưỡng thì sao?"},
 ]

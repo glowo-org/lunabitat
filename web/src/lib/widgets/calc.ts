@@ -117,11 +117,16 @@ export const redness = ([r, g, b]: number[]) => Math.round((r - Math.max(g, b)) 
  * pixels `from` to `to` - 1. */
 export const stripes = (width: number, from: number, to: number): number[] => Array.from({ length: to - from }, (_, k) => Math.abs(Math.floor((from + k) / width) % 2));
 /** The row after `times` halvings, each keeping pixels 0, 2, 4, …; with `blur`, each blurs first with
- * (1, 4, 6, 4, 1) / 16 and reflect padding that does not repeat the edge pixel. Rows of 3 pixels or more. */
+ * (1, 4, 6, 4, 1) / 16 and reflect padding that does not repeat the edge pixel. A one-pixel row stays unchanged. */
 export function halve(row: number[], times: number, blur: boolean): number[] {
 	for (; times > 0; times--) {
 		const n = row.length;
-		const at = (x: number) => row[x < 0 ? -x : x < n ? x : 2 * (n - 1) - x];
+		if (n <= 1) return row;
+		const period = 2 * (n - 1);
+		const at = (x: number) => {
+			const j = Math.abs(x) % period;
+			return row[Math.min(j, period - j)];
+		};
 		const blurred = blur ? row.map((v, x) => (at(x - 2) + 4 * at(x - 1) + 6 * v + 4 * at(x + 1) + at(x + 2)) / 16) : row;
 		row = blurred.filter((_, x) => x % 2 === 0);
 	}

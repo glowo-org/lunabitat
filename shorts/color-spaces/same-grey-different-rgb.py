@@ -1,55 +1,54 @@
-"""Recognise different RGB mixtures with the same weighted sum."""
-KIND = "multi"
+'Trade intensity between pure channels to nearly preserve luma.'
+KIND = 'multi'
 SECONDS = 25
-SEED = "luma/same-grey-different-rgb"
+SEED = 'luma/same-grey-different-rgb'
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 12
 
 
 def make(rng):
-    n = int(rng.choice([10, 20, 30]))
-    first = int(rng.integers(2))
-    same_total = [0, 0, n] if first else [n, 0, n]
-    candidates = [[2 * n, 0, 0], [0, n, 0], [0, 0, 6 * n], same_total, [0, n, n]]
-    base = candidates.pop(first)
-    grey = sum(w * v for w, v in zip((3, 6, 1), base)) // 10
-    right = [p for p in candidates if sum(w * v for w, v in zip((3, 6, 1), p)) == 10 * grey]
-    wrong = [p for p in candidates if p not in right]
-    values = [sum(w * v for w, v in zip((3, 6, 1), p)) // 10 for p in wrong]
-    return {"base": base, "grey": grey, "right": right, "wrong": wrong, "values": values,
-            "terms": [f"{w} · {max(rgb)}" for rgb in right
-                      for w, v in zip(("0.3", "0.6", "0.1"), rgb) if v]}
+    base = [int(rng.choice([60, 80, 100, 120, 140, 160]))] * 3
+    r, g, b = base
+    sign = int(rng.choice([-1, 1]))
+    k = int(rng.choice([1, 2, 3]))
+    d = 10 * sign
+    candidates = [
+        [r + 2 * sign * k, g - sign * k, b],
+        [r, g + sign * k, b - 5 * sign * k],
+        [r + d, g - d, b],
+        [r + d, g, b - d],
+    ]
+    values = [(299 * x + 587 * y + 114 * z + 500) // 1000 for x, y, z in candidates]
+    return {"base": base, "right": [rgb for rgb, y in zip(candidates, values) if y == r],
+            "wrong": [rgb for rgb, y in zip(candidates, values) if y != r],
+            "values": [y for y in values if y != r]}
 
 
 def check(p):
-    from fractions import Fraction
+    import numpy as np
 
-    def grey(rgb):
-        r, g, b = rgb
-        return Fraction(3 * (r + 2 * g) + b, 10)
-
-    assert grey(p["base"]) == p["grey"]
-    assert all(grey(rgb) == p["grey"] for rgb in p["right"])
-    assert [grey(rgb) for rgb in p["wrong"]] == p["values"]
-    assert all(value != p["grey"] for value in p["values"])
+    values = np.floor(np.array([*p["right"], *p["wrong"]]) @ [0.299, 0.587, 0.114] + 0.5)
+    assert values.tolist() == [p["base"][0], p["base"][0], *p["values"]]
+    assert all(v != p["base"][0] for v in p["values"])
 
 
 ASK = {
-    "en": "Use $Y = 0.3R + 0.6G + 0.1B$. Which other RGB pixels have the same grayscale value as $({{ base | join(', ') }})$? Tick all.",
-    "vi": "Dùng $Y = 0.3R + 0.6G + 0.1B$. Những điểm ảnh RGB nào có cùng mức xám với $({{ base | join(', ') }})$? Chọn tất cả.",
+    'en': 'Which RGB pixels have the same rounded BT.601 gray value as $({{ base | join(", ") }})$? Round to the nearest integer. Tick all.',
+    'vi': 'Những điểm ảnh RGB nào cho cùng mức xám BT.601 với $({{ base | join(", ") }})$ sau khi làm tròn đến số nguyên gần nhất? Chọn tất cả.',
 }
 RIGHT = ["$({{ right[0] | join(', ') }})$", "$({{ right[1] | join(', ') }})$"]
 WRONG = [
-    ("$({{ wrong[0] | join(', ') }})$", {"en": "The same total across channels can give a lower weighted sum, here {{ values[0] }}.",
-                                         "vi": "Tổng ba kênh có thể bằng nhau nhưng khi nhân trọng số thì mức xám thấp hơn, ở đây là {{ values[0] }}."}),
-    ("$({{ wrong[1] | join(', ') }})$", {"en": "Green alone already gives {{ grey }}. The added blue raises it to {{ values[1] }}.",
-                                         "vi": "Riêng kênh xanh lá đã cho {{ grey }}. Thêm xanh dương làm mức xám tăng lên {{ values[1] }}."}),
+    ("$({{ wrong[%d] | join(', ') }})$" % i,
+     {"en": "Equal channel changes have unequal luma effects. This pixel rounds to {{ values[%d] }}." % i,
+      "vi": "Hai kênh đổi cùng một lượng nhưng ảnh hưởng khác nhau. Điểm ảnh này cho mức xám làm tròn là {{ values[%d] }}." % i})
+    for i in range(2)
 ]
 WHY = {
-    "en": "The given pixel gives {{ grey }}. The two matching pixels give {{ terms[0] }} = {{ grey }} and {{ terms[1] }} = {{ grey }}.",
-    "vi": "Điểm ảnh đã cho có mức xám {{ grey }}. Hai điểm ảnh cùng mức xám cho {{ terms[0] }} = {{ grey }} và {{ terms[1] }} = {{ grey }}.",
+    'en': 'Red weighs about half as much as green, and blue about one fifth. The two matches trade those contributions closely enough to preserve the rounded value.',
+    'vi': 'Trọng số đỏ xấp xỉ nửa trọng số xanh lá, còn xanh dương xấp xỉ một phần năm. Ở hai đáp án đúng, phần tăng và phần giảm gần bằng nhau nên kết quả làm tròn giữ nguyên.',
 }
+
 HINTS = [
-    {"en": "What number must each pixel reach?", "vi": "Mỗi điểm ảnh phải đạt đúng con số nào?"},
-    {"en": "Same channel total, same gray?", "vi": "Tổng ba kênh bằng nhau thì mức xám có bằng nhau không?"},
+    {'en': 'How much luma does each change add or remove?', 'vi': 'Mỗi thay đổi thêm hoặc bớt bao nhiêu luma?'},
 ]

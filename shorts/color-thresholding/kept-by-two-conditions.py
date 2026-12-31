@@ -2,8 +2,8 @@
 KIND = "multi"
 SECONDS = 25
 SEED = "color-segmentation/kept-by-two-conditions"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -15,7 +15,7 @@ def make(rng):
             reds.append(c)
     white = [int(v) for v in rng.integers(9, 11, 3)]
     dark = [7, int(rng.integers(0, 2)), int(rng.integers(0, 2))]
-    mixed = [int(rng.integers(9, 11)), int(rng.integers(7, 9)), low()]
+    mixed = [int(rng.integers(9, 11)), int(rng.integers(5, 7)), low()]
     if rng.integers(2):  # yellowish or pinkish: one other channel is high
         mixed = [mixed[0], mixed[2], mixed[1]]
     tenths = lambda c: [v / 10 for v in c]  # noqa: E731
@@ -36,8 +36,8 @@ def rgb(name):
 
 
 ASK = {
-    "en": r"A rule keeps a pixel when $R > 0.8$ and $R - \max(G, B) > 0.5$. Which of these pixels $(R, G, B)$ does it keep? Tick all.",
-    "vi": r"Một quy tắc giữ lại điểm ảnh khi $R > 0.8$ và $R - \max(G, B) > 0.5$. Nó giữ những điểm ảnh $(R, G, B)$ nào dưới đây? Chọn tất cả.",
+    "en": r"A rule keeps a pixel when $R > 0.8$ and laser-dot redness above $0.5$. Which of these pixels $(R, G, B)$ does it keep? Tick all.",
+    "vi": r"Một quy tắc giữ lại điểm ảnh khi $R > 0.8$ và độ đỏ dùng khi dò chấm laser lớn hơn $0.5$. Nó giữ những điểm ảnh $(R, G, B)$ nào dưới đây? Chọn tất cả.",
 }
 RIGHT = [rgb("right[0]"), rgb("right[1]")]
 WRONG = [
@@ -50,5 +50,5 @@ WHY = {
     "vi": "Chỉ xét sáng thì màu trắng lọt vào, chỉ xét đỏ thì đỏ sẫm lọt vào. Điểm ảnh phải đạt cả hai, và $R$ phải vượt xa kênh lớn hơn trong $G$ và $B$.",
 }
 HINTS = [
-    {"en": "$R$, and the larger of the other two.", "vi": "$R$, và kênh lớn hơn trong hai kênh còn lại."},
+    {"en": "Check how far red clears the stronger rival.", "vi": "Kênh đỏ hơn kênh mạnh nhất còn lại bao nhiêu?"},
 ]

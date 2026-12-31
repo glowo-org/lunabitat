@@ -1,60 +1,46 @@
-"""Choose what to change when the RGB differences do not fit in memory."""
-KIND = "choice"
+"""Count the scalars in the temporary array for RGB differences."""
+KIND = "number"
 SECONDS = 25
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    n = int(rng.choice([10, 20, 25, 50]))
-    k = int(rng.choice([100, 200, 250, 400]))
-    table = n * k * 8 // 1000
-    budget = 5 * table // 4
-    approaches = {"expand": table, "swap": 3 * table, "float32": 3 * table // 2}
-    right, = [name for name, size in approaches.items() if size <= budget]
-    return {"n": n, "k": k, "table": table, "budget": budget, "tensor": 3 * table, "half": 3 * table // 2, "right": right}
+    n, k = rng.choice([2, 3, 4, 5], 2, replace=False).tolist()
+    one_channel = bool(rng.integers(2))
+    take = "0" if one_channel else ":"
+    expr = f"x[:, None, {take}] - c[None, :, {take}]"
+    answer = n * k if one_channel else n * k * 3
+    return {"n": n, "k": k, "one_channel": one_channel, "expr": expr, "answer": answer,
+            "other": n * k * 3 if one_channel else n * k}
 
 
 def check(p):
     import numpy as np
 
-    pixels = np.array([[1, 3, 5], [2, 4, 6]], dtype=np.float64)
-    centres = np.array([[2, 1, 0], [3, 4, 5]], dtype=np.float64)
-    direct = ((pixels[:, None] - centres) ** 2).sum(axis=2)
-    expanded = (pixels ** 2).sum(1)[:, None] + (centres ** 2).sum(1) - 2 * (pixels @ centres.T)
-    assert np.array_equal(expanded, direct)
-
-    n, k = p["n"] * 1000, p["k"]
-    # The largest array each change builds, from its shape and the bytes of one number.
-    largest = {"expand": ((n, 1), (1, k), np.float64), "swap": ((n, 3), (k, 1, 3), np.float64),
-               "float32": ((n, 1, 3), (k, 3), np.float32)}
-    size = {name: int(np.prod(np.broadcast_shapes(a, b))) * np.dtype(kind).itemsize
-            for name, (a, b, kind) in largest.items()}
-    assert [name for name in size if size[name] <= p["budget"] * 1_000_000] == [p["right"]]
-    assert size["swap"] == p["tensor"] * 1_000_000 and size["float32"] == p["half"] * 1_000_000
+    scope = {"x": np.zeros((p["n"], 3)), "c": np.zeros((p["k"], 3))}
+    values = eval(p["expr"], scope)
+    shape = [p["n"], p["k"]]
+    if not p["one_channel"]:
+        shape.append(3)
+    assert list(values.shape) == shape and values.size == p["answer"]
+    other = "x[:, None, :] - c[None, :, :]" if p["one_channel"] else "x[:, None, 0] - c[None, :, 0]"
+    assert eval(other, scope).size == p["other"] != values.size
 
 
 ASK = {
-    "en": "You need the table of squared distances from {{ n }},000 pixels to the centres of {{ k }} colour groups, all RGB in float64. It fits the {{ budget }} MB limit, but the array of RGB differences takes {{ tensor }} MB. Which change keeps every array within the limit?",
-    "vi": "Bạn cần bảng bình phương khoảng cách từ {{ n }} nghìn điểm ảnh tới tâm của {{ k }} nhóm màu, tất cả là RGB ở float64. Bảng này nằm trong giới hạn {{ budget }} MB, nhưng mảng hiệu theo ba kênh chiếm {{ tensor }} MB. Cách nào giữ được mọi mảng trong giới hạn?",
+    "en": "RGB pixels `x` have shape `({{ n }}, 3)` and RGB centres `c` have shape `({{ k }}, 3)`. How many numbers are in the temporary array from `{{ expr }}`?",
+    "vi": "Mảng điểm ảnh RGB `x` có kích thước `({{ n }}, 3)`, còn mảng tâm màu `c` có kích thước `({{ k }}, 3)`. Mảng tạm từ `{{ expr }}` có bao nhiêu phần tử?",
 }
-RIGHT = {
-    "en": "{% if right == 'expand' %}Expand the square and use a matrix product.{% endif %}",
-    "vi": "{% if right == 'expand' %}Khai triển bình phương rồi dùng phép nhân ma trận.{% endif %}",
-}
-WRONG = [
-    ({"en": "Swap the pixel and centre axes.", "vi": "Đổi chỗ trục điểm ảnh và trục tâm."},
-     {"en": "Swapping axes leaves the same three differences per pair.",
-      "vi": "Đổi trục xong, mỗi cặp vẫn có ba hiệu."}),
-    ({"en": "Compute the RGB differences in float32.", "vi": "Tính các hiệu RGB bằng float32."},
-     {"en": "Half of {{ tensor }} MB is {{ half }} MB, still over the limit.",
-      "vi": "Một nửa của {{ tensor }} MB là {{ half }} MB, vẫn vượt giới hạn."}),
+ANSWER = "answer"
+SLIPS = [
+    ("other", {"en": "{% if one_channel %}The index 0 keeps a single scalar per pair.{% else %}This counts pairs only. Each pair contributes three channels.{% endif %}",
+               "vi": "{% if one_channel %}Chỉ số 0 lấy một giá trị cho mỗi cặp.{% else %}Đó mới là số cặp. Mỗi cặp góp ba kênh màu.{% endif %}"}),
 ]
 WHY = {
-    "en": r"The differences hold three numbers per pair ({{ tensor }} MB), the table only one ({{ table }} MB). In $\lVert x \rVert^2 - 2\,x \cdot c + \lVert c \rVert^2$ no term needs more than one number per pair.",
-    "vi": r"Mảng hiệu giữ ba số cho mỗi cặp ({{ tensor }} MB), bảng khoảng cách chỉ giữ một ({{ table }} MB). Trong $\lVert x \rVert^2 - 2\,x \cdot c + \lVert c \rVert^2$, không số hạng nào cần quá một số cho mỗi cặp.",
+    "en": "The two length-one axes expand to give every pixel–centre pair. Each pair gives {{ 'one channel' if one_channel else 'three channels' }}, so the temporary holds {{ answer }} numbers.",
+    "vi": "Hai trục dài 1 được mở rộng để có đủ các cặp điểm ảnh và tâm màu. Mỗi cặp cho {{ 'một kênh' if one_channel else 'ba kênh' }}, nên mảng tạm chứa {{ answer }} số.",
 }
 HINTS = [
-    {"en": "Which axis do the differences have and the table does not?", "vi": "Mảng hiệu có trục nào mà bảng khoảng cách không có?"},
-    {"en": "A dot product of one pixel and one centre: how many numbers?", "vi": "Tích vô hướng của một điểm ảnh với một tâm: mấy số?"},
+    {"en": "The axes added and dropped by indexing.", "vi": "Các trục được thêm và bỏ khi lấy chỉ số."},
 ]

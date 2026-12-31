@@ -1,43 +1,51 @@
-"""Take a separate maximum for each window in a tiny map."""
+"""Infer the stride from the second pooled response."""
 KIND = "choice"
 SECONDS = 20
 SEED = "pooling/two-windows"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    left, right = rng.choice([2, 3, 4, 5, 6, 7, 8], size=2, replace=False).tolist()
-    a, b, c, d = rng.permutation([left, left - 1, left - 1, left - 2]).tolist()
-    e, f, g, h = rng.permutation([right, right - 1, right - 1, right - 2]).tolist()
-    return {"tile": [[a, b, e, f], [c, d, g, h]], "out": [max(a, b, c, d), max(e, f, g, h)],
-            "whole": [max(left, right)] * 2, "mean": [left - 1, right - 1]}
+    while True:
+        tail = rng.choice(range(2, 10), 4, replace=False).tolist()
+        row = [0, 1, 0, *tail]
+        if len({max(row[s:s + 2]) for s in (3, 4, 5)}) == 3:
+            break
+    strides = [3, 4, 5]
+    answer = int(rng.choice(strides))
+    wrong = [s for s in strides if s != answer]
+    return {"row": row, "second": max(row[answer:answer + 2]), "answer": answer, "wrong": wrong,
+            "other": [max(row[s:s + 2]) for s in wrong]}
 
 
 def check(p):
     import numpy as np
 
-    halves = np.array(p["tile"]).reshape(2, 2, 2).transpose(1, 0, 2)
-    assert halves.max(axis=(1, 2)).tolist() == p["out"]
-    assert halves.mean(axis=(1, 2)).tolist() == p["mean"]
-    assert p["out"] != p["whole"]
+    windows = np.lib.stride_tricks.sliding_window_view(np.tile(p["row"], (2, 1)), (2, 2))[0]
+    outputs = {s: windows[::s].max(axis=(1, 2)).tolist() for s in range(1, len(p["row"]) + 1)}
+    assert [s for s, row in outputs.items() if row == [1, p["second"]]] == [p["answer"]]
+    assert [outputs[s][1] for s in p["wrong"]] == p["other"]
 
 
 ASK = {
-    "en": "Max pool ${{ tile | tex }}$ with one $2 \\times 2$ window on the left and one on the right. What are the two outputs, left to right?",
-    "vi": "Áp dụng max pooling cho ${{ tile | tex }}$ với một cửa sổ $2 \\times 2$ bên trái và một cửa sổ bên phải. Hai kết quả từ trái sang phải là gì?",
+    "en": "Both rows of a map are $[{{ row | join(', ') }}]$. Max pooling with full $2 × 2$ windows gives $[1, {{ second }}]$. Which stride was used?",
+    "vi": "Hai hàng của bản đồ đều là $[{{ row | join(', ') }}]$. Max pooling $2 × 2$ chỉ lấy cửa sổ nằm trọn bên trong và cho kết quả $[1, {{ second }}]$. Bước trượt bằng bao nhiêu?",
 }
-RIGHT = "$[{{ out | join(', ') }}]$"
+RIGHT = "{{ answer }}"
 WRONG = [
-    ("$[{{ whole | join(', ') }}]$", {"en": "You used the maximum of the whole map for both windows.",
-                                      "vi": "Bạn dùng giá trị lớn nhất của cả ảnh cho cả hai cửa sổ."}),
-    ("$[{{ mean | join(', ') }}]$", {"en": "Those are the two window means, computed by averaging their four entries.",
-                                     "vi": "Đó là hai giá trị trung bình, mỗi giá trị lấy từ bốn ô của một cửa sổ."}),
+    ("{{ wrong[%d] }}" % i, {
+        "en": "With that stride, the second window returns {{ other[%d] }}." % i,
+        "vi": "Với bước trượt đó, cửa sổ thứ hai cho giá trị {{ other[%d] }}." % i,
+    })
+    for i in range(2)
 ]
 WHY = {
-    "en": "The largest of the four values on the left is {{ out[0] }}. On the right it is {{ out[1] }}.",
-    "vi": "Giá trị lớn nhất trong bốn ô bên trái là {{ out[0] }}. Bên phải, giá trị lớn nhất là {{ out[1] }}.",
+    "en": "The second window starts {{ answer }} columns to the right of the first. Its two columns have values {{ row[answer] }} and {{ row[answer + 1] }}, so it returns {{ second }}.",
+    "vi": "Cửa sổ thứ hai bắt đầu cách cửa sổ đầu {{ answer }} cột về bên phải. Hai cột của nó có giá trị {{ row[answer] }} và {{ row[answer + 1] }}, nên kết quả là {{ second }}.",
 }
+
+
 HINTS = [
-    {"en": "Which four numbers does each window see?", "vi": "Mỗi cửa sổ thấy bốn số nào?"},
+    {"en": "What sets the second window's start?", "vi": "Vị trí bắt đầu của cửa sổ thứ hai do đâu?"},
 ]

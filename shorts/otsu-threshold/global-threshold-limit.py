@@ -1,50 +1,69 @@
-"""An object pixel no brighter than the background prevents a perfect global threshold."""
-KIND = "choice"
-SECONDS = 20
-SEED = "otsu/global-threshold-limit"
+'Determine which shared-intensity pixel the best Otsu split misses.'
+KIND = 'choice'
+SECONDS = 30
+SEED = 'otsu/global-threshold-limit'
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.5"
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 12
 
 
 def make(rng):
-    top = int(rng.integers(12, 230))
-    background = [top - 4, top]
-    dark = top - int(rng.integers(0, 4))  # as bright as the brightest background pixel, or darker
-    candidates = [[dark, top + 6], [top + 1, top + 4], [top + 2, top + 9]]
-    impossible, possible = [], []
-    for pair in candidates:
-        (impossible if min(pair) <= max(background) else possible).append(pair)
-    return {"background": background, "right": impossible[0], "wrong": possible, "dark": dark, "top": top}
+    start = int(rng.integers(10, 41))
+    offsets, n0, n2 = [([0, 5, 11], 2, 1), ([0, 3, 6], 2, 1), ([0, 2, 6], 1, 2)][int(rng.integers(3))]
+    if rng.integers(2):
+        offsets = [offsets[-1] - x for x in reversed(offsets)]
+        n0, n2 = n2, n0
+    lo, shared, hi = [start + x for x in offsets]
+    background = [lo] * n0 + [shared]
+    object_pixels = [shared] + [hi] * n2
+    values = background + object_pixels
+    # Within-class sum of squared differences, divided by class size.
+    def cost(xs):
+        return sum((a-b)**2 for i, a in enumerate(xs) for b in xs[:i]) / len(xs)
+
+    costs = [cost([x for x in values if x <= t]) + cost([x for x in values if x > t])
+             for t in (lo, shared)]
+    assert costs[0] != costs[1]
+    low_cut = costs[0] < costs[1]
+    return {"background": background, "object_pixels": object_pixels, "shared": shared,
+            "lo": lo, "low_cut": low_cut, "costs": [round(c, 2) for c in costs]}
 
 
 def check(p):
     import numpy as np
 
-    pairs = [p["right"], *p["wrong"]]
-    for pair, expected in zip(pairs, [False, True, True]):
-        pixels = np.array([*p["background"], *pair])
-        truth = [False, False, True, True]
-        assert any((pixels > t).tolist() == truth for t in range(256)) == expected
+    gray = np.array(p["background"] + p["object_pixels"])
+    n = len(gray)
+    candidates = np.unique(gray)[:-1]
+    scores = []
+    for t in candidates:
+        left, right = gray[gray <= t], gray[gray > t]
+        scores.append(len(left) * len(right) * (left.mean() - right.mean())**2 / n**2)
+    assert scores[0] != scores[1]
+    assert (int(np.argmax(scores)) == 0) == p["low_cut"]
 
 
 ASK = {
-    "en": "The background has only the values {{ background | join(' and ') }}. Object pixels must be above the threshold, background pixels must not. For which object values does no threshold work?",
-    "vi": "Nền chỉ có hai mức xám {{ background | join(' và ') }}. Điểm ảnh của vật phải lớn hơn ngưỡng, điểm ảnh nền thì không. Với cặp giá trị nào của vật thì không ngưỡng nào tách đúng?",
+    'en': 'Background: {{ background | join(", ") }}. Object: {{ object_pixels | join(", ") }}. With Otsu, the class above the threshold is the object. Which label error does this cause?',
+    'vi': 'Nền: {{ background | join(", ") }}. Vật: {{ object_pixels | join(", ") }}. Với Otsu, lớp trên ngưỡng là vật. Nhãn nào bị gán sai?',
 }
-RIGHT = "{{ right | join(', ') }}"
+FP = {"en": "A background pixel is labeled object.", "vi": "Một điểm nền bị gán nhãn vật."}
+FN = {"en": "An object pixel is labeled background.", "vi": "Một điểm của vật bị gán nhãn nền."}
+RIGHT = {lang: "{% if low_cut %}" + FP[lang] + "{% else %}" + FN[lang] + "{% endif %}" for lang in FP}
 WRONG = [
-    ("{{ wrong[0] | join(', ') }}",
-     {"en": "A gap of one gray level is enough when the brightest background value can be the threshold.",
-      "vi": "Chênh một mức xám là đủ vì có thể chọn giá trị nền sáng nhất làm ngưỡng."}),
-    ("{{ wrong[1] | join(', ') }}",
-     {"en": "A range of object values is fine when even the darkest object pixel is brighter than the background.",
-      "vi": "Vật có thể có nhiều mức xám, miễn là điểm ảnh tối nhất của vật vẫn sáng hơn mọi điểm ảnh nền."}),
+    ({lang: "{% if low_cut %}" + FN[lang] + "{% else %}" + FP[lang] + "{% endif %}" for lang in FP},
+     {"en": "That error goes with the other split, whose Otsu score is lower.",
+      "vi": "Lỗi đó thuộc về cách chia còn lại, có điểm Otsu thấp hơn."}),
+    ({"en": "All labels are correct.", "vi": "Mọi nhãn đều đúng."},
+     {"en": "Equal gray levels cannot be split by one threshold.",
+      "vi": "Một ngưỡng không thể tách các điểm ảnh có cùng mức xám."}),
 ]
 WHY = {
-    "en": "The threshold must be at least {{ top }} to keep all the background in class 0. Then the object pixels of value {{ dark }} land in class 0 too.",
-    "vi": "Ngưỡng phải từ {{ top }} trở lên thì cả nền mới nằm trong lớp 0. Khi đó các điểm ảnh của vật có giá trị {{ dark }} cũng rơi vào lớp 0.",
+    'en': 'Otsu minimizes total squared spread within the classes. The left and right splits give about {{ costs | join(", ") }}. All {{ shared }} pixels land on the same side, so at least one label is wrong.',
+    'vi': 'Otsu chọn cách chia có tổng bình phương độ lệch trong hai lớp nhỏ nhất. Hai cách từ trái sang phải cho khoảng {{ costs | join(" và ") }}. Mọi điểm mức {{ shared }} vào cùng một lớp nên có nhãn sai.',
 }
+
 HINTS = [
-    {"en": "Which background value and which object value decide?", "vi": "Giá trị nền nào và giá trị vật nào quyết định?"},
-    {"en": "Darkest object pixel against brightest background pixel.", "vi": "Điểm ảnh tối nhất của vật so với điểm ảnh sáng nhất của nền."},
+    {'en': 'Compare splits on either side of the shared gray value.', 'vi': 'So sánh hai cách chia quanh mức xám có ở cả nền và vật.'},
+    {'en': 'Count pixels as well as measuring separation.', 'vi': 'Xét cả số điểm ảnh lẫn độ tách giữa hai lớp.'},
 ]

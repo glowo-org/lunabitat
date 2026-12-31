@@ -1,33 +1,56 @@
-"""A final integer cast cannot recover labels already lost in a float."""
+"""Find the round trip that merges adjacent integer labels."""
 KIND = "multi"
-SECONDS = 20
+SECONDS = 27
 SEED = "dtype-care/lost-label"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
+
+COUNT = 8
+
+
+def make(rng):
+    k = int(rng.choice([4, 8, 12, 16, 20, 24]))
+    pairs = [(k - 1, k), (k + 4, k + 5), (k + 1, k + 2), (k + 2, k + 3)]
+    if rng.integers(2):
+        pairs[3] = (-k - 1, -k)
+
+    def rounded(offset):
+        return offset if offset <= 0 else 2 * round(offset / 2)
+
+    hits = [f"{a:+}, {b:+}" for a, b in pairs if rounded(a) == rounded(b)]
+    misses = [f"{a:+}, {b:+}" for a, b in pairs if rounded(a) != rounded(b)]
+    return {"hits": hits, "misses": misses}
+
+
+def check(p):
+    import numpy as np
+
+    for key in ("hits", "misses"):
+        for pair in p[key]:
+            labels = 2 ** 24 + np.array(pair.split(", "), dtype=np.int32)
+            converted = labels.astype(np.float32).astype(np.int32)
+            assert (converted[0] == converted[1]) == (key == "hits")
+
 
 ASK = {
-    "en": "A nearest resize must keep two distinct `int32` labels. Both become 16 777 216 if cast to `float32`. Which sequences preserve the labels and return an `int32` image? Tick all.",
-    "vi": "Đổi cỡ theo điểm gần nhất phải giữ hai nhãn `int32` khác nhau. Cả hai thành 16 777 216 nếu đổi sang `float32`. Những cách nào giữ nguyên nhãn và trả ảnh kiểu `int32`? Chọn tất cả.",
+    "en": r"A mask stores `int32` labels. It is cast to `float32` and back. Which pairs of labels merge? Each pair shows offsets from $2^{24}$. Tick all.",
+    "vi": r"Mask chứa các nhãn kiểu `int32`. Mask được đổi sang `float32` rồi đổi lại. Những cặp nhãn nào nhập thành một? Mỗi cặp ghi hai độ lệch so với $2^{24}$. Chọn tất cả.",
 }
-RIGHT = [
-    {"en": "Copy the pixels directly in `int32`.", "vi": "Chép trực tiếp các điểm ảnh kiểu `int32`."},
-    {"en": "Copy in `int64`, then cast to `int32`.", "vi": "Chép bằng `int64`, rồi đổi về `int32`."},
-]
+def pair(key, index):
+    return "{{ " + key + "[" + str(index) + "] }}"
+
+
+RIGHT = [pair("hits", i) for i in range(2)]
 WRONG = [
-    (
-        {"en": "Copy in `float32`, then cast to `int32`.", "vi": "Chép bằng `float32`, rồi đổi về `int32`."},
-        {"en": "The cast back gives two copies of the same integer. The earlier cast erased the difference.", "vi": "Đổi kiểu trở lại cho hai bản chép của cùng một số nguyên. Lần đổi kiểu trước đã làm mất sự khác biệt."},
-    ),
-    (
-        {"en": "Copy in `int32`, then cast to `float32`.", "vi": "Chép bằng `int32`, rồi đổi sang `float32`."},
-        {"en": "The final cast makes both labels equal and changes the requested output type.", "vi": "Lần đổi kiểu cuối làm hai nhãn bằng nhau và đổi cả kiểu số đầu ra."},
-    ),
+    (pair("misses", i), {"en": "These two labels round to different float32 values.",
+                        "vi": "Hai nhãn này làm tròn thành hai giá trị float32 khác nhau."})
+    for i in range(2)
 ]
 WHY = {
-    "en": "Both labels fit exactly in `int32` and in the wider `int64`. Any step through `float32` turns both into the same 16 777 216.",
-    "vi": "Cả hai nhãn đều giữ nguyên trong `int32` và kiểu rộng hơn là `int64`. Qua `float32` thì cả hai thành cùng một số 16 777 216.",
+    "en": "Here float32 can store every integer below the cutoff and only even integers above it. At a tie, it rounds to the even significand, so an odd label rounds to the neighbouring multiple of four.",
+    "vi": "Ở đây float32 biểu diễn được mọi số nguyên dưới mốc, và chỉ các số chẵn phía trên mốc. Nếu nằm chính giữa, nó làm tròn về số có phần định trị chẵn, tức bội số của 4.",
 }
 HINTS = [
-    {"en": "At which step could the two labels merge?", "vi": "Ở bước nào hai nhãn có thể nhập làm một?"},
-    {"en": "The type that comes out matters too.", "vi": "Kiểu số ở đầu ra cũng quan trọng."},
+    {"en": "Spacing above and below the cutoff.", "vi": "Khoảng cách giữa các số biểu diễn được ở hai phía của mốc."},
+    {"en": "Nearest even significand at a tie.", "vi": "Khi cách đều, chọn số có phần định trị chẵn."},
 ]

@@ -1,47 +1,41 @@
-"""Keep the bin counts for one channel separate from the others."""
-KIND = "choice"
+"""Find a flattened histogram key for a channel and bin."""
+KIND = "number"
 SECONDS = 20
 SEED = "scatter-add/bincount-per-channel"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
-    target, other = rng.choice(4, 2, replace=False).tolist()
-    red_count = int(rng.integers(1, 4))
-    green_count = int(rng.choice([n for n in range(1, 4) if n != red_count]))
-    red = rng.permutation([target] * red_count + [other] * (3 - red_count)).tolist()
-    green = rng.permutation([target] * green_count + [other] * (3 - green_count)).tolist()
-    return {"red": red, "green": green, "target": target,
-            "answer": red.count(target), "other": green.count(target),
-            "pooled": (red + green).count(target)}
+    b = int(rng.integers(4, 8))
+    ch = int(rng.integers(1, 3))
+    idx = int(rng.integers(1, b))
+    answer = ch * b + idx
+    return {"bins": b, "ch": ch, "idx": idx, "answer": answer,
+            "added": ch + idx}
 
 
 def check(p):
     import numpy as np
 
-    pixels = np.column_stack([p["red"], p["green"]])
-    counts = np.stack([np.bincount(channel, minlength=4) for channel in pixels.T])
-    got = counts[0, p["target"]]
-    assert got == p["answer"]
-    assert counts[1, p["target"]] == p["other"]
-    assert counts[:, p["target"]].sum() == p["pooled"]
-    assert len({p["answer"], p["other"], p["pooled"]}) == 3
+    counts = np.zeros((3, p["bins"]), dtype=int)
+    counts[p["ch"], p["idx"]] = 1
+    assert np.flatnonzero(counts.ravel()).tolist() == [p["answer"]]
+    assert p["added"] != p["answer"]
 
 
 ASK = {
-    "en": "Three pixels have red bin indices [{{ red | join(', ') }}] and green bin indices [{{ green | join(', ') }}]. How many go into bin {{ target }} of the red histogram?",
-    "vi": "Ba điểm ảnh có chỉ số khoảng (bin) ở kênh đỏ là [{{ red | join(', ') }}] và ở kênh lục là [{{ green | join(', ') }}]. Khoảng {{ target }} của biểu đồ tần suất kênh đỏ đếm được bao nhiêu điểm ảnh?",
+    "en": "An RGB histogram has 3 channel rows and {{ bins }} bin columns. You count flat keys with `np.bincount`, then reshape in row order. What key should an observation in channel {{ ch }}, bin {{ idx }} use? Indices start at 0.",
+    "vi": "Bảng tần suất RGB có 3 hàng ứng với các kênh và {{ bins }} cột ứng với các khoảng (bin). Bạn đếm chỉ số phẳng bằng `np.bincount` rồi reshape theo thứ tự từng hàng. Kênh {{ ch }}, khoảng {{ idx }} dùng chỉ số phẳng nào? Chỉ số bắt đầu từ 0.",
 }
-RIGHT = "{{ answer }}"
-WRONG = [
-    ("{{ other }}", {"en":"That counts the selected bin in the green channel.","vi":"Đó là số đếm của khoảng này ở kênh lục."}),
-    ("{{ pooled }}", {"en":"That pools both channels. Each channel has its own counts.","vi":"Số này gộp cả hai kênh. Mỗi kênh có số đếm riêng."}),
+ANSWER = "answer"
+SLIPS = [
+    ("added", {"en": "Adding the indices allows different pairs to share a counter.", "vi": "Cộng hai chỉ số có thể khiến các cặp khác nhau dùng chung một ô đếm."}),
 ]
 WHY = {
-    "en": "Count occurrences of {{ target }} in the red indices only.",
-    "vi": "Chỉ đếm số lần {{ target }} xuất hiện trong dãy chỉ số của kênh đỏ.",
+    "en": "Each earlier channel takes {{ bins }} counters. Skip those blocks, then move {{ idx }} places within channel {{ ch }} to reach {{ answer }}.",
+    "vi": "Mỗi kênh trước đó chiếm {{ bins }} ô đếm. Bỏ qua các khối đó rồi dịch thêm {{ idx }} ô trong kênh {{ ch }} để đến chỉ số {{ answer }}.",
 }
 HINTS = [
-    {"en": "One channel, one histogram.", "vi": "Mỗi kênh một biểu đồ tần suất riêng."},
+    {"en": "The start of the channel's row.", "vi": "Vị trí đầu hàng của kênh đó."},
 ]

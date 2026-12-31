@@ -1,27 +1,54 @@
-"""See how replacing luma weights by a mean erases a difference."""
+"""Recognise a brightness difference lost to an equal-channel average."""
 KIND = "choice"
-SECONDS = 15
+SECONDS = 20
 SEED = "luma/what-a-mean-loses"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
+
+CHANNELS = {"en": ["red", "green", "blue"], "vi": ["đỏ", "xanh lá", "xanh dương"]}
+
+
+def make(rng):
+    a, b = rng.choice(3, 2, replace=False).tolist()
+    level = int(rng.choice([60, 90, 120, 150, 180, 210]))
+    weights = [299, 587, 114]
+    sums = [level * weights[a], level * weights[b]]
+    brighter = "AB"[int(sums[1] > sums[0])]
+    return {"channels": {lang: [names[a], names[b]] for lang, names in CHANNELS.items()},
+            "level": level, "a": a, "b": b, "right": brighter, "other": "BA"["AB".index(brighter)]}
+
+
+def check(p):
+    import numpy as np
+
+    pixels = (np.eye(3, dtype=int) * p["level"])[[p["a"], p["b"]]]
+    gray = (pixels @ [299, 587, 114] + 500) // 1000
+    assert pixels[0].mean() == pixels[1].mean()
+    assert gray[0] != gray[1] and "AB"[int(gray.argmax())] == p["right"]
+
 
 ASK = {
-    "en": "A pure red pixel $(90,0,0)$ and a pure blue pixel $(0,0,90)$ give different grayscale values with luma weights. What happens if you use the mean of the three channels instead?",
-    "vi": "Điểm ảnh đỏ thuần $(90,0,0)$ và xanh dương thuần $(0,0,90)$ cho hai mức xám khác nhau khi dùng trọng số luma. Nếu lấy trung bình ba kênh thì sao?",
+    "en": "Pixel A is pure {{ channels.en[0] }} and B is pure {{ channels.en[1] }}, each with its active channel at {{ level }}. Which is brighter under an RGB mean, then under BT.601 luma?",
+    "vi": "Điểm ảnh A có màu {{ channels.vi[0] }} thuần, B có màu {{ channels.vi[1] }} thuần. Kênh duy nhất khác 0 ở mỗi điểm đều bằng {{ level }}. Điểm nào sáng hơn khi lấy trung bình RGB, rồi khi dùng luma BT.601?",
 }
-RIGHT = {"en": "The two grayscale values become equal.", "vi": "Hai điểm ảnh cho cùng mức xám."}
+RIGHT = {"en": "Tie, then {{ right }}.", "vi": "Bằng nhau, rồi {{ right }}."}
 WRONG = [
-    ({"en": "The red pixel still gives a higher grayscale value.", "vi": "Điểm ảnh đỏ vẫn cho mức xám cao hơn."},
-     {"en": "Red has more weight in luma. The mean gives all channels equal weight.",
-      "vi": "Trong luma, đỏ có trọng số cao hơn. Phép lấy trung bình cho ba kênh trọng số như nhau."}),
-    ({"en": "The blue pixel now gives a higher grayscale value.", "vi": "Điểm ảnh xanh dương chuyển sang có mức xám cao hơn."},
-     {"en": "Blue loses its smaller weight in the mean, but it does not get more weight than red.",
-      "vi": "Khi lấy trung bình, kênh xanh dương có trọng số bằng kênh đỏ."}),
+    ({"en": "Tie, then {{ other }}.", "vi": "Bằng nhau, rồi {{ other }}."},
+     {"en": "The mean ties, but luma weights the active channel of {{ right }} more.",
+      "vi": "Khi lấy trung bình thì bằng nhau, nhưng luma cho kênh khác 0 của {{ right }} trọng số lớn hơn."}),
+    ({"en": "Tie in both cases.", "vi": "Bằng nhau trong cả hai trường hợp."},
+     {"en": "That treats the channels as equally important even under luma.",
+      "vi": "Cách này coi các kênh có trọng số bằng nhau ngay cả khi dùng luma."}),
+    ({"en": "{{ right }} in both cases.", "vi": "{{ right }} trong cả hai trường hợp."},
+     {"en": "The mean gives each channel the same weight, so it ties here.",
+      "vi": "Trung bình cho các kênh cùng trọng số, nên ở đây hai điểm bằng nhau."}),
 ]
 WHY = {
-    "en": "Both pixels have a channel sum of 90, so the mean gives $90/3 = 30$ for both.",
-    "vi": "Tổng ba kênh của cả hai điểm ảnh đều bằng 90, nên đều có trung bình là $90/3 = 30$.",
+    "en": "The mean sees the same total at both pixels. Luma weights green most, then red, then blue, so {{ right }} is brighter.",
+    "vi": "Hai điểm có tổng ba kênh bằng nhau. Luma cho trọng số lớn nhất ở xanh lá, rồi đỏ, rồi xanh dương, nên {{ right }} sáng hơn.",
 }
+
+
 HINTS = [
-    {"en": "What weight does a mean give each channel?", "vi": "Phép trung bình cho mỗi kênh trọng số bao nhiêu?"},
+    {"en": "Same RGB total. Same channel weights?", "vi": "Cùng tổng RGB. Trọng số các kênh có như nhau không?"},
 ]

@@ -1,9 +1,10 @@
 """Which single-value edits are hidden by a max-pooled window."""
 KIND = "multi"
 SECONDS = 20
+COUNT = 10
 SEED = "pooling/edits-with-same-maximum"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -51,5 +52,5 @@ WHY = {
     "vi": "Thay {{ keep[0][0] }} bằng {{ peak }} tạo thêm một ô bằng giá trị lớn nhất cũ. Hạ {{ keep[1][0] }} xuống {{ keep[1][1] }} cũng giữ nguyên ô {{ peak }} ban đầu.",
 }
 HINTS = [
-    {"en": "Only one value of the window gets out.", "vi": "Cả cửa sổ chỉ có một giá trị đi ra."},
+    {"en": "Which entry sets the output?", "vi": "Ô nào quyết định đầu ra?"},
 ]

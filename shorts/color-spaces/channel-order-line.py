@@ -3,19 +3,19 @@ KIND = "line"
 SECONDS = 20
 SEED = "luma/channel-order-line"
 COMPOSER = "GPT-6.2 Sol"
-REVIEWER = "Opus 5.6"
-COUNT = 6
+REVIEWER = "GPT-6.2 Sol"
+COUNT = 12
 
 
 def make(rng):
-    bgr = bool(rng.integers(2))
-    indices = [2, 1, 0] if bgr else [0, 1, 2]
+    order = "".join(rng.permutation(list("RGB")).tolist())
+    indices = [order.index(c) for c in "RGB"]
     bad = int(rng.integers(3))
     wrong = indices.copy()
-    wrong[bad] = indices[(bad + 1) % 3]
+    wrong[bad] = (indices[bad] + int(rng.integers(1, 3))) % 3
     rgb = [100, 200, 0]
-    pixel = [rgb[i] for i in indices]
-    return {"order": "BGR" if bgr else "RGB", "indices": indices,
+    pixel = [rgb["RGB".index(c)] for c in order]
+    return {"order": order, "indices": indices,
             "wrong": wrong, "bad": bad, "channel": "RGB"[bad],
             "slot": indices[bad], "pixel": pixel, "value": rgb[bad]}
 
@@ -27,6 +27,9 @@ def check(p):
     rgb = [pixel[p["order"].index(channel)] for channel in "RGB"]
     weights = [Fraction(w, 1000) for w in (299, 587, 114)]
     want = sum(w * v for w, v in zip(weights, rgb))
+    per_slot = [weights["RGB".index(c)] for c in p["order"]]
+    assert per_slot.index(max(per_slot)) == p["indices"][1]
+    assert per_slot.index(min(per_slot)) == p["indices"][2]
     actual = sum(w * pixel[i] for w, i in zip(weights, p["wrong"]))
     assert actual != want
     changed = [i for i, (a, b) in enumerate(zip(p["indices"], p["wrong"])) if a != b]
@@ -35,17 +38,17 @@ def check(p):
 
 
 ASK = {
-    "en": "Pixel `p` stores its three channels in {{ order }} order, starting at index 0. Which line reads the wrong channel for the grayscale sum?",
-    "vi": "Điểm ảnh `p` lưu ba kênh theo thứ tự {{ order }}, chỉ số bắt đầu từ 0. Dòng nào lấy nhầm kênh khi tính mức xám?",
+    "en": "Pixel `p` stores RGB values in an unknown order. Setting each slot alone to the same value (others zero) gives the highest BT.601 luma at slot {{ indices[1] }}, the lowest at {{ indices[2] }}. Which line reads the wrong channel?",
+    "vi": "Chưa biết thứ tự kênh của điểm ảnh `p`. Khi đặt riêng từng kênh cùng một giá trị (hai kênh kia bằng 0), luma BT.601 cao nhất ở ô {{ indices[1] }}, thấp nhất ở ô {{ indices[2] }}. Dòng nào đọc nhầm kênh?",
 }
 LINES = [
     "`r = p[{{ wrong[0] }}]`", "`g = p[{{ wrong[1] }}]`", "`b = p[{{ wrong[2] }}]`",
 ]
 BAD = "bad"
 WHY = {
-    "en": "In {{ order }} order, channel {{ channel }} is at index {{ slot }}. For `p = {{ pixel }}` it must read {{ value }}.",
-    "vi": "Theo thứ tự {{ order }}, kênh {{ channel }} nằm ở chỉ số {{ slot }}. Với `p = {{ pixel }}`, dòng đó phải lấy giá trị {{ value }}.",
+    "en": "The largest response identifies green and the smallest identifies blue. The order is {{ order }}, so {{ channel }} is at index {{ slot }}.",
+    "vi": "Kênh xanh lá cho luma cao nhất, kênh xanh dương cho luma thấp nhất. Thứ tự là {{ order }}, nên kênh {{ channel }} ở chỉ số {{ slot }}.",
 }
 HINTS = [
-    {"en": "{{ order }}: which letter sits at 0, 1, 2?", "vi": "{{ order }}: chữ nào ở chỉ số 0, 1, 2?"},
+    {"en": "Which BT.601 weight is largest?", "vi": "Kênh nào có trọng số BT.601 lớn nhất?"},
 ]

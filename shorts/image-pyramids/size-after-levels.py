@@ -2,8 +2,8 @@
 KIND = "number"
 SECONDS = 20
 SEED = "image-pyramid/size-after-levels"
-COMPOSER = "Opus 5.6"
-REVIEWER = "Opus 5.6"
+COMPOSER = "GPT-6.2 Sol"
+REVIEWER = "GPT-6.2 Sol"
 
 
 def make(rng):
@@ -25,18 +25,18 @@ def check(p):
 
 
 ASK = {
-    "en": "Each level of a pyramid blurs the image, then keeps only rows 0, 2, 4, … and columns 0, 2, 4, …. The first image has {{ rows }} rows. How many rows are left after {{ levels }} levels?",
-    "vi": "Mỗi tầng của kim tự tháp ảnh (image pyramid) làm mờ ảnh, rồi chỉ giữ các hàng 0, 2, 4, … và các cột 0, 2, 4, …. Ảnh đầu tiên có {{ rows }} hàng. Sau {{ levels }} tầng còn lại bao nhiêu hàng?",
+    "en": "Level 0 of a Gaussian pyramid has {{ rows }} rows. Sampling starts at the top left. How many rows does level {{ levels }} have?",
+    "vi": "Mức 0 của kim tự tháp Gauss có {{ rows }} hàng. Lưới lấy mẫu bắt đầu từ góc trên trái. Mức {{ levels }} có bao nhiêu hàng?",
 }
 ANSWER = "answer"
 SLIPS = [
     ("down", {"en": "An odd number of rows rounds up: of rows 0, 1, 2 you keep two, 0 and 2.", "vi": "Số hàng lẻ thì làm tròn lên: trong các hàng 0, 1, 2, bạn giữ hai hàng, 0 và 2."}),
-    ("early", {"en": "That is one level too few.", "vi": "Như vậy là thiếu một tầng."}),
+    ("early", {"en": "That is one level too few.", "vi": "Như vậy là thiếu một mức."}),
 ]
 WHY = {
     "en": "Row 0 always stays, so half of an odd number rounds up, at every level: ${{ steps | join(' \\\\to ') }}$.",
-    "vi": "Hàng 0 luôn được giữ, nên một nửa của số lẻ thì làm tròn lên, ở tầng nào cũng vậy: ${{ steps | join(' \\\\to ') }}$.",
+    "vi": "Hàng 0 luôn được giữ, nên một nửa của số lẻ thì làm tròn lên, ở mỗi mức: ${{ steps | join(' \\\\to ') }}$.",
 }
 HINTS = [
-    {"en": "Is the last row kept? Check every level.", "vi": "Hàng cuối có được giữ không? Xét ở từng tầng."},
+    {"en": "Is the last row kept? Check every level.", "vi": "Hàng cuối có được giữ không? Xét ở mỗi mức."},
 ]
